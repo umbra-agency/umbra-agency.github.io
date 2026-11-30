@@ -44,15 +44,20 @@
 /* ===== più foto, più movimento ===== */
 (function(){
   var d=document,U=window.U||{},R=U.reduce,io=function(el,cb,th){if(!('IntersectionObserver' in window)){cb(true);return}new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting,e)})},{threshold:th||0}).observe(el)};
+  /* le foto rimandate si caricano solo quando servono */
+  function load(p,cb){if(!p.hasAttribute('data-defer')){if(cb)cb();return}p.removeAttribute('data-defer');var im=p.querySelector('img');
+    p.querySelectorAll('source').forEach(function(x){x.srcset=x.getAttribute('data-srcset')});
+    if(cb){im.addEventListener('load',cb,{once:true});im.addEventListener('error',cb,{once:true})}
+    im.srcset=im.getAttribute('data-srcset');im.src=im.getAttribute('data-src')}
   /* foto dell'hero che si danno il cambio */
   d.querySelectorAll('[data-slides]').forEach(function(h){
     var ps=[].slice.call(h.querySelectorAll('.slides picture')),dots=h.querySelector('.dots'),k=0,t=null,vis=true;
     if(dots)dots.innerHTML=ps.map(function(_,i){return '<button type="button" aria-label="Foto '+(i+1)+'"></button>'}).join('');
     var bs=dots?[].slice.call(dots.children):[];
-    function go(n){ps[k].classList.remove('on');if(bs[k])bs[k].classList.remove('on');k=(n+ps.length)%ps.length;ps[k].classList.add('on');if(bs[k]){void bs[k].offsetWidth;bs[k].classList.add('on')}clearTimeout(t);if(!R&&vis)t=setTimeout(function(){go(k+1)},6000)}
+    function go(n){n=(n+ps.length)%ps.length;load(ps[n]);load(ps[(n+1)%ps.length]);ps[k].classList.remove('on');if(bs[k])bs[k].classList.remove('on');k=n;ps[k].classList.add('on');if(bs[k]){void bs[k].offsetWidth;bs[k].classList.add('on')}clearTimeout(t);if(!R&&vis)t=setTimeout(function(){go(k+1)},6000)}
     bs.forEach(function(b,i){b.onclick=function(){go(i)}});
     io(h,function(v){vis=v;if(v){clearTimeout(t);if(!R)t=setTimeout(function(){go(k+1)},6000)}else clearTimeout(t)});
-    go(0);
+    ps[0].classList.add('on');if(bs[0])bs[0].classList.add('on');if(!R)t=setTimeout(function(){go(1)},6000);
   });
   /* nastri che scorrono solo quando si vedono */
   d.querySelectorAll('.ribbon').forEach(function(r){io(r,function(v){r.classList.toggle('off',!v)})});
@@ -67,7 +72,7 @@
     function size(){var W=t.clientWidth,H=t.clientHeight;ps.forEach(function(p,i){var im=p.querySelector('img'),r=(+im.getAttribute('height')||667)/(+im.getAttribute('width')||1000),w=Math.max(H/r*1.02,W*1.22),h=w*r;
       var o=S[i]||{x:-(w-W)/2,fy:bs[i]?+bs[i].getAttribute('data-y'):.5};o.w=w;o.h=h;o.mx=w-W;o.my=h-H;if(o.y==null||!o.touched)o.y=-o.my*o.fy;S[i]=o;im.style.setProperty('--w',w+'px');im.style.setProperty('--h',h+'px');im.draggable=false;put(i)})}
     function put(i){var o=S[i],im=ps[i].querySelector('img');o.x=Math.max(-o.mx,Math.min(0,o.x));o.y=Math.max(-o.my,Math.min(0,o.y));im.style.setProperty('--tx',o.x.toFixed(1)+'px');im.style.setProperty('--ty',o.y.toFixed(1)+'px')}
-    function room(n){k=n;ps.forEach(function(p,i){p.classList.toggle('on',i===n)});bs.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)})}
+    function room(n){bs.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});load(ps[n],function(){k=n;ps.forEach(function(p,i){p.classList.toggle('on',i===n)})})}
     bs.forEach(function(b,i){b.addEventListener('click',function(e){e.stopPropagation();room(i);idle=0});b.addEventListener('pointerdown',function(e){e.stopPropagation()})});
     t.addEventListener('dragstart',function(e){e.preventDefault()});
     t.addEventListener('pointerdown',function(e){down=true;x0=e.clientX;y0=e.clientY;sx=S[k].x;sy=S[k].y;t.classList.add('drag','used');try{t.setPointerCapture(e.pointerId)}catch(_){}});
