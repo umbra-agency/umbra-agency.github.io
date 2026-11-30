@@ -309,7 +309,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* virtual tour: un panorama da trascinare */
 .tour{position:relative;height:clamp(360px,62vh,640px);overflow:hidden;cursor:grab;touch-action:pan-y;border-radius:2px;margin-top:clamp(30px,4vw,56px);background:var(--ink)}
 .tour.drag{cursor:grabbing}
-.tour img{position:absolute;top:0;left:0;height:100%;width:180%;object-fit:cover;max-width:none;transform:translateX(var(--tx,0px));will-change:transform}
+.tour{user-select:none;-webkit-user-select:none}
+.tour picture{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.tour picture.on{opacity:1}
+.tour img{pointer-events:none;-webkit-user-drag:none;position:absolute;top:0;left:0;max-width:none;width:var(--w,150%);height:var(--h,auto);transform:translate3d(var(--tx,0px),var(--ty,0px),0);will-change:transform}
+.tour .rooms{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+.tour .rooms button{min-height:40px;padding:0 13px;border:1px solid #ffffff80;background:#1a1c1f66;color:#fff;font:700 13.5px/1 var(--m);border-radius:2px;cursor:pointer;transition:background .3s,color .3s}
+.tour .rooms button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+@media(max-width:700px){.tour .hud{flex-direction:column;align-items:flex-start}.tour .rooms{justify-content:flex-start}.tour .hud span{display:none}}
 .tour .hud{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;color:#fff;background:linear-gradient(0deg,#0c0d0fb3,transparent);font-size:14px;font-weight:600;pointer-events:none}
 .tour .hud i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
 .tour .hud i::before{content:"";width:8px;height:8px;border-radius:50%;background:#e44;box-shadow:0 0 0 0 #e448;animation:rec 1.6s infinite}
