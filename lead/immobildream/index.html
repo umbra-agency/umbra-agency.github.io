@@ -10,82 +10,104 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="../lib/fonts/libre-caslon-display-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../lib/u2.css">
-<link rel="stylesheet" href="s4/casa.css?v=10">
+<link rel="stylesheet" href="s4/casa.css?v=12">
 <style>
-/* l'ingresso: due porte, una linea da trascinare (come nella prima anteprima) */
-.porte{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--ink);color:#fff;--x:50%}
-.porta{position:absolute;inset:0;display:block;color:#fff;text-decoration:none}
-.porta picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s var(--e)}
-.porta:hover picture img{transform:scale(1.11)}
+/* l'ingresso: due porte affiancate, una domanda sola. Si sceglie cliccando su una delle due. */
+.porte{position:relative;height:100svh;min-height:660px;display:flex;background:var(--ink);color:#fff;overflow:hidden}
+.porta{position:relative;flex:1 1 50%;display:block;color:#fff;text-decoration:none;overflow:hidden;transition:flex-grow 1.1s var(--e2)}
+.porta picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 2.4s var(--e),filter .9s}
+.porta--a picture img{object-position:50% 38%}
+.porta--b picture img{object-position:46% 30%}
 .js .porta picture img{animation:kb 2.8s var(--e) both}
-.porta::after{content:"";position:absolute;inset:0}
-.porta--a::after{background:linear-gradient(90deg,#0c0d0fd9 0,#0c0d0f59 45%,transparent 72%),linear-gradient(0deg,#0c0d0fbf,transparent 50%)}
-.porta--b{clip-path:inset(0 0 0 var(--x));transition:clip-path .08s linear}
-.porta--b picture img{filter:saturate(.8)}
-.porta--b::after{background:linear-gradient(270deg,#152036f2 0,#152036b3 42%,#15203640 76%),linear-gradient(0deg,#152036e6,transparent 55%)}
-.porte.anim .porta--b{transition:clip-path 1s var(--e2)}
-.p-txt{position:absolute;bottom:clamp(44px,9vh,100px);z-index:2;width:min(520px,40vw)}
-.p-txt .k{color:var(--ott2);margin-bottom:16px}
-.p-txt h2{font-size:clamp(38px,4.2vw,68px);margin:0 0 18px}
-.p-txt p{margin:0 0 26px;font-size:17px;opacity:.88;max-width:40ch}
-.porta--a .p-txt{left:var(--pad);opacity:var(--oa,1);transition:opacity .5s}
-.porta--b .p-txt{right:var(--pad);text-align:right;opacity:var(--ob,1);transition:opacity .5s}
-.porta--b .p-txt .k{flex-direction:row-reverse}
-.porta--b .p-txt p{margin-left:auto}
-.lama{position:absolute;top:0;bottom:0;left:var(--x);z-index:3;width:1px;background:#ffffffb3;transition:left .08s linear}
-.porte.anim .lama{transition:left 1s var(--e2)}
-.lama button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid #fff;background:#1a1c1f73;cursor:ew-resize;display:grid;place-items:center;color:#fff;font-size:19px;touch-action:none;transition:width .5s var(--e),height .5s var(--e),background .4s}
-.lama button:hover{width:76px;height:76px;background:#1a1c1fb3}
-.top{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
+.porta::after{content:"";position:absolute;inset:0;transition:opacity .9s}
+.porta--a::after{background:linear-gradient(0deg,#0c0d0ff2 0,#0c0d0f99 34%,#0c0d0f0d 62%),linear-gradient(180deg,#0c0d0fb3,transparent 32%)}
+.porta--b::after{background:linear-gradient(0deg,#152036f5 0,#152036a6 34%,#1520361f 62%),linear-gradient(180deg,#0c0d0fcc,transparent 30%)}
+.porta .velo{position:absolute;inset:0;z-index:1;background:#0c0d0f;opacity:0;transition:opacity .9s;pointer-events:none}
+@media(hover:hover) and (min-width:761px){
+  .porte:has(.porta:hover) .porta{flex-grow:.8}
+  .porte .porta:hover{flex-grow:1.25}
+  .porte:has(.porta:hover) .porta:not(:hover) .velo{opacity:.45}
+  .porta:hover picture img{transform:scale(1.09)}
+}
+.p-txt{position:absolute;left:clamp(26px,4vw,64px);right:clamp(26px,4vw,64px);bottom:clamp(74px,10vh,110px);z-index:2;max-width:560px}
+.p-num{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ott2)}
+.p-num b{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ott2);border-radius:50%;font:400 20px/1 var(--c);letter-spacing:0;color:#fff}
+.p-txt h2{font-size:clamp(40px,4.4vw,72px);margin:0 0 16px}
+.p-txt p{margin:0 0 26px;font-size:17px;opacity:.9;max-width:40ch}
+.p-txt .btn{font-size:16px;padding:17px 26px}
+.porta--b .btn{background:#fff;color:var(--ink);border-color:#fff}
+.porta:hover .btn i{transform:translateX(5px)}
+.btn i{display:inline-block;transition:transform .5s var(--e)}
+/* la domanda in alto, sopra le due porte */
+.scelta{position:absolute;z-index:4;top:clamp(92px,13vh,140px);left:0;right:0;text-align:center;pointer-events:none;padding-inline:var(--pad)}
+.scelta h1{font:400 clamp(40px,4.6vw,76px)/1.02 var(--c);margin:0;text-shadow:0 2px 30px #0008}
+.scelta p{margin:14px auto 0;font-size:clamp(15px,1.2vw,18px);opacity:.9;max-width:52ch;text-shadow:0 1px 14px #000a}
+.scelta .fr{display:inline-flex;gap:26px;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ott2)}
+/* il bivio: la linea e "oppure" */
+.bivio{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(#fff0 36%,#ffffffa6 50%,#ffffffa6 80%,#fff0);pointer-events:none;transition:left 1.1s var(--e2)}
+.bivio span{position:absolute;top:62%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--carta);color:var(--ink);display:grid;place-items:center;font:400 italic 21px/1 var(--c);box-shadow:0 10px 40px #0007}
+@media(hover:hover) and (min-width:761px){
+  .porte:has(.porta--a:hover) .bivio{left:61%}
+  .porte:has(.porta--b:hover) .bivio{left:39%}
+}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
 .top .wm{font:400 27px/1 var(--c);color:#fff;text-decoration:none}
 .top a.t{color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid #ffffff80;padding:11px 16px;border-radius:2px}
-.motto{position:absolute;z-index:4;top:clamp(96px,17vh,170px);left:0;right:0;text-align:center;pointer-events:none;padding-inline:var(--pad)}
-.motto em{display:block;font:400 italic clamp(22px,2.2vw,34px)/1.2 var(--c)}
-.motto small{display:block;font-size:13px;letter-spacing:.04em;opacity:.75;margin-top:10px}
 .base{background:var(--carta)}
 .base .g{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,100px);align-items:end;padding-block:clamp(70px,9vw,130px) clamp(40px,5vw,60px)}
 .base h2{font-size:clamp(40px,5vw,80px);margin:16px 0 0}
 @media(max-width:760px){
-  .porte{height:auto;min-height:0;display:flex;flex-direction:column;--x:100%!important}
-  .porta{position:relative;height:78svh;min-height:500px}
-  .porta--b{clip-path:none!important}
-  .lama{display:none}
-  .p-txt{width:auto;left:var(--pad)!important;right:var(--pad)!important;text-align:left!important}
-  .porta--b .p-txt .k{flex-direction:row}
-  .porta--b .p-txt p{margin-left:0}
-  .porta--a .p-txt,.porta--b .p-txt{opacity:1!important}
-  .motto{top:84px;text-align:left}
-  .porta--a{padding-top:40px}
+  .porte{height:auto;min-height:0;flex-direction:column;padding-top:68px}
+  .scelta{position:relative;top:auto;padding:14px var(--pad) 20px;text-align:left}
+  .scelta h1{font-size:36px}
+  .scelta p{margin:10px 0 0;font-size:15.5px}
+  .scelta .fr{display:none}
+  .porta{flex:none;height:max(290px,calc((100svh - 226px) / 2))}
+  .p-txt{left:22px;right:22px;bottom:22px}
+  .porta--a .p-txt{bottom:58px}
+  .porta--b .p-txt{bottom:30px}
+  .p-num{margin-bottom:10px}
+  .p-num b{width:32px;height:32px;font-size:17px}
+  .p-txt h2{font-size:34px;margin-bottom:8px}
+  .p-txt p{display:none}
+  .p-txt .btn{padding:14px 20px;font-size:15px}
+  .bivio{left:0;right:0;top:auto;width:auto;height:0;background:none;position:relative}
+  .bivio span{top:0;width:66px;height:66px;font-size:18px;z-index:4}
   .base .g{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.porta--b,.lama,.porta picture img{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.porta,.bivio,.porta picture img{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body data-umbra="un'anteprima per Immobildream" data-note="Anteprima preparata da Umbra per Immobildream. Due porte, due pagine: chi vende e chi vuole lavorare con voi. Foto d'esempio; da queste pagine non parte nessun dato.">
+<body data-umbra="un'anteprima per Immobildream" data-note="Anteprima preparata da Umbra per Immobildream. Due porte, due pagine: chi vende e chi vuole lavorare con voi. Si sceglie cliccando su una delle due. Foto d'esempio; da queste pagine non parte nessun dato.">
 
 <section class="porte" id="top" data-dark>
-  <h1 class="sr">Immobildream: vendere casa a Roma o lavorare con noi</h1>
-  <a class="porta porta--a" href="vendere/">
-    <picture><img src="s4/img/villa-1200.webp" srcset="s4/img/villa-800.webp 800w, s4/img/villa-1200.webp 1200w, s4/img/villa-1600.webp 1600w" sizes="(max-width:700px) 70vw, 100vw" alt="Un portone aperto su un giardino di pini, in una villa romana" width="1000" height="667" fetchpriority="high"></picture>
-    <div class="p-txt">
-      <span class="k">Per chi vende</span>
-      <h2><span class="ln"><span class="li" style="--i:1">Ho una casa</span></span><span class="ln"><span class="li" style="--i:2">da vendere.</span></span></h2>
-      <p class="fx" style="--i:3">Quanto vale oggi, in due minuti. Poi un consulente viene a vederla, di persona. Gratuita, riservata, senza impegno.</p>
-      <span class="btn btn--o fx" style="--i:4">Scopra quanto vale <i>→</i></span>
-    </div>
-  </a>
-  <a class="porta porta--b" href="carriere/" id="pb">
-    <picture><source type="image/avif" srcset="foto/studio-480.avif 480w, foto/studio-800.avif 800w, foto/studio-1200.avif 1200w, foto/studio-1800.avif 1800w" sizes="(max-width:700px) 70vw, 100vw"><img src="foto/studio-1200.webp" srcset="foto/studio-480.webp 480w, foto/studio-800.webp 800w, foto/studio-1200.webp 1200w, foto/studio-1800.webp 1800w" sizes="(max-width:700px) 70vw, 100vw" alt="Una scrivania di legno in uno studio con la luce del pomeriggio" width="1000" height="1500" fetchpriority="high"></picture>
-    <div class="p-txt">
-      <span class="k">Per chi vende case di mestiere</span>
-      <h2><span class="ln"><span class="li" style="--i:2">Voglio lavorare</span></span><span class="ln"><span class="li" style="--i:3">con voi.</span></span></h2>
-      <p class="fx" style="--i:4">Agenti, consulenti, team manager. Autonomi, dentro un marchio che a Roma conoscono tutti.</p>
-      <span class="btn btn--l fx" style="--i:5">Fai il primo colloquio <i>→</i></span>
-    </div>
-  </a>
-  <div class="lama" id="lama"><button id="lamaB" type="button" aria-label="Sposta la divisione tra le due porte">↔</button></div>
   <header class="top"><a class="wm" href="./">Immobil<span>dream</span></a><a class="t" href="tel:+39063200007">06 3200007</a></header>
-  <div class="motto"><em class="fx" style="--i:1">Non vendiamo sogni, ma solide realtà.</em><small class="fx" style="--i:2">Due porte. Scelga la sua.</small></div>
+  <div class="scelta">
+    <h1 class="fx" style="--i:1">Da quale porta entra?</h1>
+    <p class="fx" style="--i:2">Scelga una delle due: una è per chi vende casa, l'altra per chi vuole lavorare con noi.</p>
+    <div class="fr fx" style="--i:3" aria-hidden="true"><span>← Vendo casa</span><span>Lavoro con voi →</span></div>
+  </div>
+  <a class="porta porta--a" href="vendere/">
+    <picture><img src="s4/img/porta-casa-1200.webp" srcset="s4/img/porta-casa-800.webp 800w, s4/img/porta-casa-1200.webp 1200w, s4/img/porta-casa-1600.webp 1600w, s4/img/porta-casa-2000.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Una finestra aperta da una casa romana sulla cupola di San Pietro" width="1000" height="1500" fetchpriority="high"></picture>
+    <i class="velo"></i>
+    <div class="p-txt">
+      <span class="p-num"><b>1</b>Per chi vende casa</span>
+      <h2><span class="ln"><span class="li" style="--i:2">Ho una casa</span></span><span class="ln"><span class="li" style="--i:3">da vendere.</span></span></h2>
+      <p class="fx" style="--i:4">Quanto vale oggi, in due minuti. Poi un consulente la viene a vedere: gratuita e riservata.</p>
+      <span class="btn btn--o fx" style="--i:5">Entra: scopra quanto vale <i>→</i></span>
+    </div>
+  </a>
+  <div class="bivio" aria-hidden="true"><span>oppure</span></div>
+  <a class="porta porta--b" href="carriere/">
+    <picture><img src="s4/img/porta-agenti-1200.webp" srcset="s4/img/porta-agenti-800.webp 800w, s4/img/porta-agenti-1200.webp 1200w, s4/img/porta-agenti-1600.webp 1600w, s4/img/porta-agenti-2400.webp 2400w" sizes="(max-width:700px) 70vw, 100vw" alt="Un uomo in abito blu che si abbottona la giacca" width="1000" height="667" fetchpriority="high"></picture>
+    <i class="velo"></i>
+    <div class="p-txt">
+      <span class="p-num"><b>2</b>Per chi vende case di mestiere</span>
+      <h2><span class="ln"><span class="li" style="--i:3">Voglio lavorare</span></span><span class="ln"><span class="li" style="--i:4">con voi.</span></span></h2>
+      <p class="fx" style="--i:5">Agenti, consulenti, team manager. Autonomi, dentro un marchio che a Roma conoscono tutti.</p>
+      <span class="btn fx" style="--i:6">Entra: fai il primo colloquio <i>→</i></span>
+    </div>
+  </a>
 </section>
 
 <section class="base">
@@ -117,22 +139,7 @@
 </aside>
 
 <script src="../lib/u2.js"></script>
-<script src="s4/casa.js?v=10"></script>
-<script>
-(function(){
-  var P=document.getElementById('top'),b=document.getElementById('lamaB'),drag=false,mob=matchMedia('(max-width:760px)');
-  function set(x){x=U.clamp(x,8,92);P.style.setProperty('--x',x+'%');P.style.setProperty('--oa',U.clamp((x-36)/12,0,1));P.style.setProperty('--ob',U.clamp((64-x)/12,0,1))}
-  function fromE(e){var r=P.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
-  b.addEventListener('pointerdown',function(e){drag=true;P.classList.remove('anim');b.setPointerCapture(e.pointerId);e.preventDefault()});
-  b.addEventListener('pointermove',function(e){if(drag)fromE(e)});
-  b.addEventListener('pointerup',function(){drag=false});
-  b.addEventListener('click',function(e){e.preventDefault()});
-  b.addEventListener('keydown',function(e){var x=parseFloat(getComputedStyle(P).getPropertyValue('--x'))||50;if(e.key=='ArrowLeft'){set(x-5);e.preventDefault()}if(e.key=='ArrowRight'){set(x+5);e.preventDefault()}});
-  if(U.fine)P.addEventListener('pointermove',function(e){if(drag||mob.matches)return;var r=P.getBoundingClientRect(),t=(e.clientX-r.left)/r.width;P.classList.add('anim');set(t<.5?63:37)});
-  if(U.fine)P.addEventListener('pointerleave',function(){if(!drag&&!mob.matches){P.classList.add('anim');set(50)}});
-  var hold=U.reduce||/[?&]nointro/.test(location.search)?0:1150;
-  if(!U.reduce&&!mob.matches){P.classList.add('anim');setTimeout(function(){set(66)},hold+700);setTimeout(function(){set(34)},hold+1900);setTimeout(function(){set(50)},hold+3100)}
-})();
-</script>
+<script src="s4/casa.js?v=12"></script>
+
 </body>
 </html>
