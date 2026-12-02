@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lorenzo Gelato &amp; Dessert · Torte gelato di Natale a Fiorano Modenese</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Baloo;src:url(../lib/fonts/baloo-2-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Franklin;src:url(../lib/fonts/libre-franklin-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Playpen;src:url(../lib/fonts/playpen-sans-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  /* Fiorano, distretto della ceramica: smalto bianco, fughe, il blu cobalto delle maioliche e i colori dei gusti */
+  --tile:#F5F6F3; --bisque:#E9E5DA; --grout:#DAD6CB; --cob:#2342A6; --cob2:#142A6B; --cob3:#E6EBF8;
+  --ink:#142A6B; --mut:#4F5B7E; --rule:#142A6B1f;
+  --h:Baloo,"Arial Rounded MT Bold",system-ui,sans-serif; --b:Franklin,system-ui,sans-serif; --pad:clamp(20px,4vw,56px);
+}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--tile)}
+:focus-visible{outline:3px solid #E39A1F;outline-offset:3px}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:.98;letter-spacing:-.01em;text-wrap:balance;color:var(--cob2)}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;font:700 18px/1 var(--h);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s}
+.btn.cb{background:var(--cob);color:#fff}
+.btn.cb:hover{background:#1A3488}
+.btn.ln{border-color:var(--cob);color:var(--cob);background:#fff}
+.btn.ln:hover{background:var(--cob3)}
+.btn svg{flex:none}
+
+/* testata */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px}
+.logo{text-decoration:none;color:var(--cob2);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.logo b{font:800 30px/1 var(--h);letter-spacing:-.02em}
+.logo span{font:600 15px/1 var(--h);color:var(--mut)}
+.top .btn{min-height:44px;padding:0 14px;font-size:16px}
+
+/* la parete di piastrelle */
+.hero{position:relative;padding-bottom:clamp(40px,6vw,90px)}
+.wall{display:grid;grid-template-columns:repeat(var(--c,6),minmax(0,1fr));gap:3px;background:var(--grout);border-block:3px solid var(--grout)}
+.wall i{position:relative;aspect-ratio:1;background:var(--bisque);overflow:hidden}
+.wall i::before{content:"";position:absolute;inset:0;background:var(--g);clip-path:circle(150% at 0 0)}
+.wall i::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff8c 0,#ffffff00 38%,#ffffff00 70%,#0000000d 100%)}
+.js .wall i::before{clip-path:circle(0% at 0 0)}
+.js.is-in .wall i::before{clip-path:circle(150% at 0 0);transition:clip-path .9s cubic-bezier(.5,0,.2,1);transition-delay:calc(var(--d)*55ms + .2s)}
+.panel{position:relative;z-index:2;background:#fff;border-radius:8px;padding:26px 22px 28px;margin-top:-48px;box-shadow:0 1px 0 var(--grout),0 26px 50px -30px #142A6B55}
+.hero h1{font-size:clamp(44px,11.4vw,92px)}
+.hero p.lead{margin-top:16px;max-width:46ch;font-size:clamp(17px,1.4vw,19px);color:#36426A}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dl{margin-top:18px;font-size:15.5px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.dl i{width:12px;height:12px;border-radius:3px;background:#E39A1F;flex:none}
+
+/* configuratore */
+.cfg{background:#fff;border-block:3px solid var(--grout)}
+.cfg .hd h2{font-size:clamp(40px,5.4vw,70px)}
+.cfg .hd p{margin-top:12px;max-width:52ch;color:#36426A}
+.cg{display:grid;gap:0 clamp(28px,4vw,64px);margin-top:clamp(20px,3vw,40px);align-items:start}
+.prev{position:sticky;top:0;z-index:4;background:#fff;margin-inline:calc(var(--pad)*-1);padding:8px var(--pad) 10px;border-bottom:1px solid var(--rule)}
+.prev svg{display:block;width:100%;height:clamp(180px,27vh,230px);overflow:visible}
+.prev .pp{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15.5px;color:var(--mut)}
+.prev .pp b{font:800 26px/1 var(--h);color:var(--cob2)}
+.cake{transform-box:fill-box;transform-origin:50% 100%}
+.cake.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.035,.97)}}
+.band,.cop{transition:fill .35s}
+.opts{display:grid}
+.fs{border:0;margin:0;padding:22px 0;min-width:0;border-bottom:1px solid var(--rule)}
+.fs:last-child{border-bottom:0}
+.lg{float:left;width:100%;font:800 22px/1.1 var(--h);color:var(--cob2);margin-bottom:12px;padding:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lg+*{clear:both}
+.lg small{font:500 14.5px var(--b);color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.fl button,.days button,.seg button{min-height:46px;padding:0 14px;border-radius:10px;border:2px solid var(--grout);background:var(--tile);font:600 17px/1.15 var(--h);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true],.days button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.layer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.layer button{display:grid;gap:2px;text-align:left;min-height:62px;padding:8px 12px;border-radius:10px;border:2px solid var(--grout);background:#fff;cursor:pointer;color:var(--ink);font:500 14px/1.2 var(--b)}
+.layer button b{font:700 18px/1.1 var(--h)}
+.layer button[aria-pressed=true]{border-color:var(--cob);box-shadow:inset 0 0 0 1px var(--cob);background:var(--cob3)}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fl button{display:flex;align-items:center;gap:10px;text-align:left;padding:0 10px 0 8px;background:#fff}
+.fl button i{width:28px;height:28px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px #0000001a;background:var(--c)}
+.fl button[data-on]{border-color:var(--cob)}
+.fl button span{display:grid;line-height:1.15}
+.fl button small{font:600 13px/1.2 var(--b);color:#B5651D}
+.inp{width:100%;min-height:52px;border:2px solid var(--grout);border-radius:10px;background:#fff;padding:10px 14px;font:600 20px/1.2 var(--h);color:var(--ink)}
+.inp:focus{outline:0;border-color:var(--cob)}
+.hint{font-size:15px;color:var(--mut);margin-top:6px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.days button{padding:6px 2px;font:600 14px/1.2 var(--b)}
+.days button b{display:block;font:800 22px/1 var(--h)}
+.days input{grid-column:1/-1}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.sum{background:var(--cob3);border-radius:12px;padding:16px;margin-top:4px;font-size:16px;white-space:pre-line}
+.err{color:#B3261E;font-weight:600;margin-top:10px}
+.err:empty{display:none}
+.go{display:grid;gap:8px;margin-top:14px}
+
+/* natale */
+.xm{background:var(--cob2);color:#E8ECF8}
+.xm h2{color:#fff;font-size:clamp(40px,5.4vw,70px)}
+.xm .hd p{margin-top:12px;max-width:52ch;color:#C3CCE9}
+.xg{display:grid;gap:14px;margin-top:clamp(28px,4vw,48px)}
+.xc{background:#fff;color:var(--ink);border-radius:8px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:16px}
+.xc>svg{grid-row:1/4;width:96px;height:96px;background:var(--tile);border-radius:6px}
+.xc h3{font-size:24px;line-height:1.05}
+.xc p{font-size:15.5px;color:#36426A;line-height:1.5}
+.xc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.xc .row b{font:800 22px/1 var(--h)}
+.xc .row span{font-size:15px;color:var(--mut)}
+.xc .btn{grid-column:1/-1;margin-top:10px;width:100%}
+.xm .fine{margin-top:18px;font-size:15.5px;color:#AEB9E0}
+
+/* gusti di oggi */
+.gu .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.gu h2{font-size:clamp(40px,5.4vw,70px)}
+.gu .hd p{color:#36426A;max-width:40ch}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--grout);border:3px solid var(--grout);margin-top:clamp(24px,4vw,44px)}
+.tiles li{position:relative;aspect-ratio:1;background:var(--c);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;overflow:hidden}
+.tiles li::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff80 0,#ffffff00 40%)}
+.tiles li b{position:relative;z-index:1;font:700 17px/1.05 var(--h);color:var(--t,#142A6B)}
+.tiles li small{position:relative;z-index:1;font:600 12.5px/1.2 var(--b);color:var(--t,#142A6B);opacity:.85;margin-top:3px}
+.tiles li em{position:absolute;z-index:1;top:8px;right:8px;font:700 12px/1 var(--b);font-style:normal;background:#fff;color:var(--cob2);border-radius:4px;padding:4px 6px}
+.gu .fine{margin-top:14px;font-size:15.5px;color:var(--mut)}
+
+/* dove */
+.dv{background:var(--bisque)}
+.dv .w{display:grid;gap:clamp(28px,5vw,72px)}
+.dv h2{font-size:clamp(40px,5.4vw,70px)}
+.dv p.lead{margin-top:14px;color:#36426A;max-width:44ch}
+.lk{display:grid;margin-top:20px;border-top:2px solid var(--grout)}
+.lk a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;border-bottom:2px solid var(--grout);text-decoration:none;color:var(--ink);font:700 19px/1.2 var(--h)}
+.lk a span{font:400 15.5px var(--b);color:var(--mut);text-align:right}
+.hrs{background:#fff;border-radius:8px;padding:clamp(20px,3vw,30px)}
+.hrs h3{font-size:28px}
+.hrs dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:14px 0 0}
+.hrs dt{color:var(--mut)}
+.hrs dd{margin:0;font-weight:500}
+.hrs p{margin-top:14px;font-size:15px;color:var(--mut)}
+
+.float{position:fixed;right:14px;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:12px;background:var(--cob);color:#fff;text-decoration:none;font:700 17px/1 var(--h);box-shadow:0 12px 26px -12px #142A6Bbb;transform:translateY(150%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.float.on{transform:none}
+
+@media (min-width:600px){
+  .fl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .xg{grid-template-columns:1fr 1fr}
+}
+@media (min-width:980px){
+  .hero{padding:0;min-height:min(86vh,760px);display:grid;align-items:center;overflow:hidden}
+  .wall{position:absolute;inset:0;border:0;align-content:start}
+  .hero .w{position:relative;z-index:2;width:100%}
+  .panel{margin:56px 0;max-width:700px;padding:44px 46px 46px}
+  .hero h1{font-size:clamp(56px,5.4vw,78px)}
+  .cg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .prev{top:24px;margin:0;padding:0;border:0;background:transparent}
+  .prev svg{height:auto;max-height:440px}
+  .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .dv .w{grid-template-columns:1.1fr .9fr}
+  .float{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .wall i::before{clip-path:circle(150% at 0 0);transition:none}
+  .cake.bump{animation:none}
+  .band,.cop{transition:none}
+  .float{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Lorenzo Gelato &amp; Dessert" data-note="Anteprima preparata da Umbra per Lorenzo Gelato &amp; Dessert. Gusti, torte, prezzi, giorni di ritiro e orari sono d'esempio: con i vostri diventa il sito vero. Il pulsante WhatsApp apre un messaggio già scritto al numero della gelateria, senza inviarlo.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="spk" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M2 3l4 1M9 8l3-1M5 10l2 1" stroke="#3B2218" stroke-width="2" stroke-linecap="round"/></pattern>
+    <pattern id="bit" width="18" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#8E5A2B"/><circle cx="13" cy="10" r="1.6" fill="#B07A3E"/><circle cx="12" cy="3" r="1.2" fill="#6E3F1F"/></pattern>
+    <pattern id="rip" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8c6-6 10-6 14 0s8 6 12 0 10-6 14 0" stroke="#8E1B33" stroke-width="2.6" fill="none"/></pattern>
+    <pattern id="nut" width="16" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.8" fill="#8A5A30"/><circle cx="12" cy="10" r="1.5" fill="#C99A62"/></pattern>
+    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
+  </defs>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path fill="currentColor" d="M9.3 8.2c.3-.3.7-.3.9 0l.9 1.6c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.6.9c.3.2.3.6 0 .9-.9.9-2 1.1-3.3.4-1.6-.8-2.9-2.1-3.7-3.7-.6-1.3-.4-2.4.5-3.2z"/></symbol>
+</svg>
+
+<header class="w top">
+  <a class="logo" href="#top"><b>Lorenzo</b><span>Gelato &amp; Dessert</span></a>
+  <a class="btn cb" href="https://wa.me/393514127820" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h-h">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="w">
+    <div class="panel">
+      <h1 id="h-h"><span class="ln"><span class="li" style="--i:1">La torta gelato</span></span><span class="ln"><span class="li" style="--i:2">di Natale,</span></span><span class="ln"><span class="li" style="--i:3">come la vuoi tu.</span></span></h1>
+      <p class="lead fx" style="--i:4">Base, due gusti, copertura e la scritta sopra: la componi qui, l'ordine arriva a Lorenzo su WhatsApp e la ritiri in gelateria a Fiorano il giorno che scegli.</p>
+      <div class="cta fx" style="--i:5"><a class="btn cb" href="#crea">Crea la tua torta</a><a class="btn ln" href="#natale">Semifreddi di Natale</a></div>
+      <p class="dl fx" style="--i:6"><i></i>Per Natale si ordina entro lunedì 21 dicembre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cfg sec" id="crea" aria-labelledby="h-c">
+  <div class="w">
+    <div class="hd"><h2 id="h-c">Crea la tua torta gelato.</h2><p>Ogni scelta si vede subito sulla torta. Il prezzo è indicativo: te lo conferma Lorenzo quando risponde.</p></div>
+    <div class="cg">
+      <div class="prev" aria-live="polite">
+        <svg viewBox="0 92 360 214" id="cake" role="img" aria-label="Anteprima della torta"></svg>
+        <div class="pp"><span id="pp-t"></span><b id="pp-p"></b></div>
+      </div>
+      <form class="opts" id="opts" onsubmit="return false" novalidate>
+        <fieldset class="fs"><legend class="lg">Per quante persone</legend><div class="chips" id="o-pers"></div></fieldset>
+        <fieldset class="fs"><legend class="lg">La base</legend><div class="chips" id="o-base"></div></fieldset>
+        <fieldset class="fs"><legend class="lg">I due gusti <small>tocca lo strato, poi il gusto</small></legend>
+          <div class="layer" id="o-layer"><button type="button" aria-pressed="true" data-l="g1">Strato sotto<b id="l-g1"></b></button><button type="button" aria-pressed="false" data-l="g2">Strato sopra<b id="l-g2"></b></button></div>
+          <div class="fl" id="o-fl"></div>
+        </fieldset>
+        <fieldset class="fs"><legend class="lg">La copertura</legend><div class="chips" id="o-cop"></div></fieldset>
+        <fieldset class="fs"><legend class="lg">Decorazione <small>anche più di una</small></legend><div class="chips" id="o-dec"></div></fieldset>
+        <div class="fs"><label class="lg" for="o-txt">La scritta <small>fino a 22 lettere</small></label><input class="inp" id="o-txt" maxlength="22" value="Buon Natale!" autocomplete="off"><p class="hint">La scriviamo sulla torta con il cioccolato.</p></div>
+        <fieldset class="fs"><legend class="lg">Quando la ritiri</legend><div class="days" id="o-day"></div><div class="seg" id="o-fas"><button type="button" aria-pressed="false">Mattina</button><button type="button" aria-pressed="true">Pomeriggio</button><button type="button" aria-pressed="false">Sera</button></div></fieldset>
+        <div class="fs">
+          <label class="lg" for="o-nome">Il tuo nome</label><input class="inp" id="o-nome" autocomplete="name" maxlength="40">
+          <p class="err" id="err" role="alert"></p>
+          <div class="sum" id="sum"></div>
+          <div class="go"><a class="btn cb" id="go" href="#" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Manda l'ordine su WhatsApp</a><a class="btn ln" href="tel:+393514127820">Oppure chiama il 351 412 7820</a></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="xm sec" id="natale" data-dark aria-labelledby="h-x">
+  <div class="w">
+    <div class="hd"><h2 id="h-x">Semifreddi e tronchetti di Natale.</h2><p>Già pensati da Lorenzo, per chi non vuole scegliere tutto: si prenotano con un messaggio e si ritirano in gelateria.</p></div>
+    <div class="xg" id="xg"></div>
+    <p class="fine">Torte, prezzi e date d'esempio.</p>
+  </div>
+</section>
+
+<section class="gu sec" aria-labelledby="h-g">
+  <div class="w">
+    <div class="hd"><div><h2 id="h-g">In vetrina oggi.</h2></div><p id="g-day">I gusti cambiano spesso: qui trovi quelli del giorno.</p></div>
+    <ul class="tiles" id="tiles"></ul>
+    <p class="fine">Gusti d'esempio.</p>
+  </div>
+</section>
+
+<section class="dv sec" aria-labelledby="h-d">
+  <div class="w">
+    <div>
+      <h2 id="h-d">Ci trovi a Fiorano Modenese.</h2>
+      <p class="lead">Passa in gelateria o scrivici: le torte su ordinazione si concordano anche su WhatsApp.</p>
+      <nav class="lk" aria-label="Contatti">
+        <a href="https://wa.me/393514127820" target="_blank" rel="noopener">WhatsApp<span>351 412 7820</span></a>
+        <a href="tel:+393514127820">Telefono<span>351 412 7820</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Lorenzo%20Gelato%20e%20Dessert%20Fiorano%20Modenese" target="_blank" rel="noopener">Mappa<span>indicazioni stradali</span></a>
+      </nav>
+    </div>
+    <div class="hrs">
+      <h3>Orari d'inverno</h3>
+      <dl><dt>Mar – ven</dt><dd>14:30 – 19:30</dd><dt>Sab e dom</dt><dd>11:00 – 13:00, 14:30 – 20:00</dd><dt>Dal 20 al 31/12</dt><dd>tutti i giorni, anche la mattina</dd></dl>
+      <p>Orari d'esempio, da confermare.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="float" id="flt" href="#crea"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Crea la tua torta</a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito della gelateria, con le torte gelato che si ordinano da telefono.</h2>
+    <ul>
+      <li><b>Sito della gelateria</b>Gusti, torte, semifreddi, orari e mappa, con le vostre foto.</li>
+      <li><b>Ordini delle torte di Natale</b>Base, gusti, copertura, scritta e ritiro: l'ordine arriva su WhatsApp già completo. Pronto in pochi giorni anche da solo.</li>
+      <li><b>Gusti del giorno dal telefono</b>La vetrina del sito si cambia in un minuto, quando cambiano le vaschette.</li>
+      <li><b>Logo e menu da banco</b>Se servono, nello stesso stile del sito.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Lorenzo Gelato &amp; Dessert. Gusti, prezzi, date e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},WA='393514127820';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var FL={
+    fior:{n:'Fiordilatte',c:'#FBF8F0'}, crema:{n:'Crema',c:'#F3D98A'}, ciocc:{n:'Cioccolato fondente',c:'#5A3324',t:'#fff'},
+    nocc:{n:'Nocciola',c:'#C49A6C'}, pist:{n:'Pistacchio',c:'#A9C07B',plus:2}, strac:{n:'Stracciatella',c:'#F7F2E6',p:'spk'},
+    amar:{n:'Amarena',c:'#EBCAD1',p:'rip'}, frag:{n:'Fragola',c:'#F0A2AF'}, pane:{n:'Panettone',c:'#EBCB8E',p:'bit',x:1}, torr:{n:'Torrone',c:'#EADCBF',p:'nut',x:1}
+  };
+  var BASE={spagna:{n:'Pan di Spagna',c:'#F1D18A'},cacao:{n:'Biscotto al cacao',c:'#4E2E21'},nocc:{n:'Croccante alle nocciole',c:'#B8844E',p:'nut'},mer:{n:'Meringa',c:'#FBF6EA'}};
+  var COP={panna:{n:'Panna montata',c:'#FFFDF8',ink:'#5A3324'},ciocc:{n:'Cioccolato fondente',c:'#3F2117',ink:'#FFF6E6'},frutti:{n:'Glassa ai frutti rossi',c:'#B3263E',ink:'#FFF6EE',plus:3}};
+  var DEC={pist:'Granella di pistacchio',scag:'Scaglie di cioccolato',stel:'Stelline di zucchero',bosco:'Frutti di bosco'};
+  var PERS={6:24,8:30,10:36,12:42};
+  var S={pers:8,base:'cacao',g1:'pist',g2:'pane',cop:'ciocc',dec:{stel:1},txt:'Buon Natale!',day:4,fas:1,date:'',nome:'',layer:'g1'};
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],G3=['dom','lun','mar','mer','gio','ven','sab'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var DAYS=[20,21,22,23,24,25,26,31].map(function(n){return new Date(2026,11,n)});
+
+  /* la parete */
+  var wall=$('wall'),COLS=['#A9C07B','#FBFBF8','#F0A2AF','#F3D98A','#FBFBF8','#C49A6C','#2342A6','#EBCB8E','#FBFBF8','#5A3324','#EBCAD1','#FBFBF8','#F7F2E6','#A9C07B','#FBFBF8','#2342A6','#F0A2AF','#EADCBF'];
+  function buildWall(){var wide=innerWidth>=980,cols=wide?Math.max(10,Math.round(innerWidth/118)):6,rows=wide?Math.ceil(Math.min(innerHeight*.86,760)/(innerWidth/cols))+1:3;
+    wall.style.setProperty('--c',cols);var h='';for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var k=(r*7+c*5+r*c)%COLS.length;h+='<i style="--g:'+COLS[k]+';--d:'+(r+c)+'"></i>'}wall.innerHTML=h}
+  buildWall();var bw=innerWidth>=980;addEventListener('resize',function(){var nw=innerWidth>=980;if(nw!==bw){bw=nw;buildWall()}});
+
+  /* torta */
+  function star(x,y,r,f){var p='';for(var i=0;i<10;i++){var a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return '<path d="'+p+'Z" fill="'+f+'"/>'}
+  function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
+  function cake(bump){
+    var R={6:98,8:110,10:120,12:130}[S.pers],cx=180,ry=R*.3,y0=246,hb=20,hg=42,top=y0-hb-2*hg,h='';
+    var pr=R+40;h+='<ellipse cx="'+cx+'" cy="'+(y0+10)+'" rx="'+pr+'" ry="'+(pr*.27).toFixed(1)+'" fill="#fff" stroke="#DAD6CB" stroke-width="2"/><ellipse cx="'+cx+'" cy="'+(y0+10)+'" rx="'+(pr-12)+'" ry="'+((pr-12)*.27).toFixed(1)+'" fill="none" stroke="#2342A6" stroke-width="3"/><ellipse cx="'+cx+'" cy="'+(y0+10)+'" rx="'+(pr-20)+'" ry="'+((pr-20)*.27).toFixed(1)+'" fill="none" stroke="#2342A6" stroke-width="1" stroke-dasharray="3 5"/>';
+    h+='<g class="cake'+(bump?' bump':'')+'">';
+    var bands=[[BASE[S.base],y0-hb,y0],[FL[S.g1],y0-hb-hg,y0-hb],[FL[S.g2],top,y0-hb-hg]];
+    bands.forEach(function(b){var f=b[0],yt=b[1],yb=b[2],path='M'+(cx-R)+' '+yt+'V'+yb+'A'+R+' '+ry.toFixed(1)+' 0 0 0 '+(cx+R)+' '+yb+'V'+yt+'Z';
+      h+='<path class="band" d="'+path+'" style="fill:'+f.c+'"/>'+(f.p?'<path d="'+path+'" fill="url(#'+f.p+')" opacity=".9"/>':'')});
+    h+='<path d="M'+(cx-R)+' '+top+'V'+y0+'A'+R+' '+ry.toFixed(1)+' 0 0 0 '+(cx+R)+' '+y0+'V'+top+'Z" fill="url(#shade)"/>';
+    var c=COP[S.cop],dr='M'+(cx-R)+' '+top;
+    for(var a=180;a>=0;a-=3){var t=a*Math.PI/180,x=cx+R*Math.cos(t),y=top+ry*Math.sin(t),dd=7+20*Math.pow(Math.max(0,Math.sin(t*9+.7)),3)*Math.sin(t);dr+='L'+x.toFixed(1)+' '+(y+dd).toFixed(1)}
+    for(a=0;a<=180;a+=6){t=a*Math.PI/180;dr+='L'+(cx+R*Math.cos(t)).toFixed(1)+' '+(top+ry*Math.sin(t)).toFixed(1)}
+    h+='<path class="cop" d="'+dr+'Z" style="fill:'+c.c+'"/><ellipse class="cop" cx="'+cx+'" cy="'+top+'" rx="'+R+'" ry="'+ry.toFixed(1)+'" style="fill:'+c.c+'"/>';
+    h+='<ellipse cx="'+(cx-R*.3)+'" cy="'+(top-ry*.35).toFixed(1)+'" rx="'+(R*.42).toFixed(1)+'" ry="'+(ry*.28).toFixed(1)+'" fill="#fff" opacity="'+(S.cop==='panna'?'.5':'.16')+'"/>';
+    var rn=rnd(7),k;
+    if(S.dec.bosco){for(k=0;k<12;k++){var aa=Math.PI+k*Math.PI/11,bx=cx+R*.84*Math.cos(aa),by=top+ry*.84*Math.sin(aa);h+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(k%3?5:6)+'" fill="'+(k%3===1?'#3B3F8C':'#C2223F')+'"/><circle cx="'+(bx-1.5).toFixed(1)+'" cy="'+(by-1.8).toFixed(1)+'" r="1.4" fill="#fff" opacity=".6"/>'}}
+    if(S.dec.pist){for(k=0;k<46;k++){var ang=rn()*Math.PI*2,rad=Math.sqrt(rn())*.92;h+='<circle cx="'+(cx+R*rad*Math.cos(ang)).toFixed(1)+'" cy="'+(top+ry*rad*Math.sin(ang)).toFixed(1)+'" r="'+(1.4+rn()*1.4).toFixed(1)+'" fill="'+(k%3?'#7FA046':'#A9C66B')+'"/>'}}
+    if(S.dec.scag){for(k=0;k<16;k++){ang=rn()*Math.PI*2;rad=.25+Math.sqrt(rn())*.65;var sx=cx+R*rad*Math.cos(ang),sy=top+ry*rad*Math.sin(ang);h+='<rect x="'+(sx-5).toFixed(1)+'" y="'+(sy-2).toFixed(1)+'" width="10" height="4" rx="1" fill="'+(S.cop==='ciocc'?'#8A5A44':'#3B2218')+'" transform="rotate('+Math.round(rn()*160-80)+' '+sx.toFixed(1)+' '+sy.toFixed(1)+')"/>'}}
+    if(S.dec.stel){for(k=0;k<7;k++){ang=-Math.PI*.95+k*Math.PI*.95/6;h+=star(cx+R*.8*Math.cos(ang),top+ry*.78*Math.sin(ang)-2,7,'#F2C14E')}}
+    var txt=S.txt.trim();if(txt){var fs=Math.min(40,R*1.7/(txt.length*.52)),tl=txt.length*fs*.52>R*1.55;
+      h+='<g transform="translate('+cx+' '+(top+ry*.18).toFixed(1)+') scale(1 .5)"><text x="0" y="'+(fs*.35).toFixed(1)+'" text-anchor="middle" font-family="Playpen,cursive" font-weight="600" font-size="'+fs.toFixed(1)+'" fill="'+c.ink+'"'+(tl?' textLength="'+(R*1.55).toFixed(0)+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(txt)+'</text></g>'}
+    h+='</g>';
+    $('cake').innerHTML=h;
+    $('cake').setAttribute('aria-label','Torta per '+S.pers+' persone: base '+BASE[S.base].n.toLowerCase()+', '+FL[S.g1].n.toLowerCase()+' e '+FL[S.g2].n.toLowerCase()+', '+c.n.toLowerCase()+(txt?', scritta '+txt:''));
+  }
+  function price(){var p=PERS[S.pers]+(FL[S.g1].plus||0)+(S.g2!==S.g1?(FL[S.g2].plus||0):0)+(COP[S.cop].plus||0)+Object.keys(S.dec).length;return p}
+  function chips(id,obj,key,lab){$(id).innerHTML=Object.keys(obj).map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(String(S[key])===k)+'">'+(lab?lab(k):obj[k].n)+'</button>'}).join('')}
+  function decs(){$('o-dec').innerHTML=Object.keys(DEC).map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+!!S.dec[k]+'">'+DEC[k]+'</button>'}).join('')}
+  function flav(){$('o-fl').innerHTML=Object.keys(FL).map(function(k){var f=FL[k],on=S[S.layer]===k;return '<button type="button" data-k="'+k+'" aria-pressed="'+on+'"'+(on?' data-on':'')+'><i style="--c:'+f.c+'"></i><span>'+f.n+(f.x?'<small>gusto di Natale</small>':'')+'</span></button>'}).join('');
+    $('l-g1').textContent=FL[S.g1].n;$('l-g2').textContent=FL[S.g2].n;[].forEach.call($('o-layer').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===S.layer)})}
+  function days(){$('o-day').innerHTML=DAYS.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(S.day===i)+'">'+G3[x.getDay()]+'<b>'+x.getDate()+'</b></button>'}).join('')+'<button type="button" data-i="8" aria-pressed="'+(S.day===8)+'" style="grid-column:span 4">Un altro giorno</button>'+(S.day===8?'<input class="inp" type="date" id="o-date" aria-label="Scegli il giorno del ritiro" value="'+S.date+'">':'');
+    var di=$('o-date');if(di){var mn=new Date();mn.setDate(mn.getDate()+2);di.min=mn.toISOString().slice(0,10);di.oninput=function(){S.date=this.value;out()}}}
+  function dayTxt(){if(S.day===8){if(!S.date)return 'giorno da concordare';var p=S.date.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]);return GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]}var x2=DAYS[S.day];return GG[x2.getDay()]+' '+x2.getDate()+' dicembre'}
+  function msg(){var dec=Object.keys(S.dec).map(function(k){return DEC[k].toLowerCase()});
+    return ['Ciao Lorenzo! Vorrei ordinare una torta gelato.','Per: '+S.pers+' persone','Base: '+BASE[S.base].n.toLowerCase(),'Gusti: '+FL[S.g1].n.toLowerCase()+' (sotto) e '+FL[S.g2].n.toLowerCase()+' (sopra)','Copertura: '+COP[S.cop].n.toLowerCase()+(dec.length?', con '+dec.join(', '):''),'Scritta: '+(S.txt.trim()?'"'+S.txt.trim()+'"':'nessuna'),'Ritiro: '+dayTxt()+', '+['mattina','pomeriggio','sera'][S.fas],'Nome: '+(S.nome||'...'),'Prezzo indicativo visto sul sito: '+price()+' €','Grazie!'].join('\n')}
+  function out(bump){cake(bump);var p=price();$('pp-t').textContent=S.pers+' persone, '+FL[S.g1].n.toLowerCase()+' e '+FL[S.g2].n.toLowerCase();$('pp-p').textContent=p+' €';
+    var m=msg();$('sum').textContent=m;$('go').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+  function all(b){chips('o-pers',PERS,'pers',function(k){return k+' persone'});$('o-pers').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',+x.getAttribute('data-k')===S.pers)});
+    chips('o-base',BASE,'base');chips('o-cop',COP,'cop');decs();flav();days();[].forEach.call($('o-fas').children,function(x,i){x.setAttribute('aria-pressed',i===S.fas)});out(b)}
+  function keep(cont,sel){var n=cont.querySelector(sel);if(n)n.focus()}
+  $('o-pers').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.pers=+b.getAttribute('data-k');all(true);keep(this,'[data-k="'+S.pers+'"]')});
+  $('o-base').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.base=b.getAttribute('data-k');all(true);keep(this,'[data-k="'+S.base+'"]')});
+  $('o-cop').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.cop=b.getAttribute('data-k');all(true);keep(this,'[data-k="'+S.cop+'"]')});
+  $('o-dec').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');if(S.dec[k])delete S.dec[k];else S.dec[k]=1;all(true);keep(this,'[data-k="'+k+'"]')});
+  $('o-layer').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.layer=b.getAttribute('data-l');flav()});
+  $('o-fl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');S[S.layer]=k;var was=S.layer;if(S.layer==='g1')S.layer='g2';all(true);keep(this,'[data-k="'+k+'"]');if(was==='g1'){var l=$('o-layer').children[1];l.animate&&!U.reduce&&l.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:400})}});
+  $('o-txt').addEventListener('input',function(){S.txt=this.value;out(false)});
+  $('o-day').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.day=+b.getAttribute('data-i');days();out(false);keep(this,'[data-i="'+S.day+'"]')});
+  $('o-fas').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.fas=[].indexOf.call(this.children,b);[].forEach.call(this.children,function(x,i){x.setAttribute('aria-pressed',i===S.fas)});out(false)});
+  $('o-nome').addEventListener('input',function(){S.nome=this.value.trim();if(S.nome)$('err').textContent='';out(false)});
+  $('go').addEventListener('click',function(e){if(!S.nome){e.preventDefault();$('err').textContent='Scrivi il tuo nome: Lorenzo deve sapere di chi è la torta.';$('o-nome').focus()}});
+
+  /* natale */
+  var XS=[
+    {n:'Tronchetto gelato',d:'Nocciola e cioccolato, ricoperto di fondente come un ceppo, con le stelline.',per:'10 persone',p:32,svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M14 40h62a10 16 0 0 1 0 32H14z" fill="#3F2117"/><path d="M20 46c14 2 30-2 50 1M22 58c16 2 28-1 48 1M24 66c12 1 22 0 36 0" stroke="#6E4334" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="56" rx="10" ry="16" fill="#C49A6C"/><path d="M14 44a6 12 0 1 0 0.1 0M14 50a3 6 0 1 0 0.1 0" stroke="#5A3324" stroke-width="2" fill="none"/><path d="M58 40l3-6 3 6" fill="#F2C14E"/></svg>'},
+    {n:'Zuccotto gelato',d:'Pan di Spagna bagnato, gelato alla crema e amarena, cuore di cioccolato.',per:'8 persone',p:28,svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M14 72C14 42 29 24 48 24s34 18 34 48z" fill="#E9C27E"/><path d="M48 24v48M31 30c-5 12-7 26-7 42M65 30c5 12 7 26 7 42" stroke="#C99A55" stroke-width="2.4"/><ellipse cx="48" cy="73" rx="36" ry="6" fill="#fff" stroke="#DAD6CB"/><path d="M28 40c4-8 10-12 18-13" stroke="#FFF1D0" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="40" cy="36" r="1.5"/><circle cx="56" cy="46" r="1.5"/><circle cx="36" cy="56" r="1.5"/><circle cx="62" cy="60" r="1.5"/></g></svg>'},
+    {n:'Semifreddo al torrone',d:'Con croccante di mandorle e un filo di caramello salato.',per:'8 persone',p:26,svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M12 42l12-10h60l-12 10z" fill="#F7EEDB"/><path d="M12 42h60v28H12z" fill="#EADCBF"/><path d="M72 42l12-10v28l-12 10z" fill="#D9C7A3"/><g fill="#9A6A3A"><circle cx="22" cy="52" r="2.2"/><circle cx="34" cy="60" r="1.8"/><circle cx="46" cy="50" r="2"/><circle cx="58" cy="62" r="2.2"/><circle cx="64" cy="50" r="1.6"/></g><path d="M18 40c10-3 20 2 30-1s20 1 28-2" stroke="#C47A2C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'},
+    {n:'Panettone farcito di gelato',d:'Un panettone artigianale svuotato e riempito di gelato al mascarpone.',per:'1 kg, 8 fette',p:34,svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M18 50C16 26 31 14 48 14s32 12 30 36z" fill="#A9541F"/><path d="M19 48h58l-3 34H22z" fill="#E2C597"/><path d="M28 50v31M38 50v32M48 50v32M58 50v32M68 50v31" stroke="#C9A571" stroke-width="2"/><path d="M48 14L48 48 74 48C74 30 62 18 48 14z" fill="#F7F0DE"/><path d="M48 14c14 4 26 16 26 34" stroke="#EBCB8E" stroke-width="3" fill="none"/><g fill="#6E3F1F"><circle cx="56" cy="34" r="1.6"/><circle cx="64" cy="42" r="1.6"/><circle cx="54" cy="44" r="1.4"/></g></svg>'}
+  ];
+  $('xg').innerHTML=XS.map(function(x){var m='Ciao Lorenzo! Vorrei prenotare per Natale: 1 '+x.n.toLowerCase()+' ('+x.per+', '+x.p+' €).\nRitiro il giorno: \nNome: ';
+    return '<article class="xc">'+x.svg+'<h3>'+x.n+'</h3><p>'+x.d+'</p><div class="row"><span>'+x.per+'</span><b>'+x.p+' €</b></div><a class="btn cb" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m)+'" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Prenota su WhatsApp</a></article>'}).join('');
+
+  /* gusti di oggi */
+  var oggi=new Date();$('g-day').textContent='I gusti di '+GG[oggi.getDay()]+' '+oggi.getDate()+' '+MM[oggi.getMonth()]+': cambiano spesso, qui trovi quelli in vetrina.';
+  var T=[['pist','tostato'],['nocc','tostata'],['ciocc','extra fondente'],['fior',''],['crema','all\'uovo'],['strac',''],['amar','con le amarene'],['frag',''],['pane','di Natale'],['torr','di Natale'],['zab','Zabaione'],['bals','Fiordilatte e balsamico']];
+  var EXTRA={zab:{n:'Zabaione',c:'#F1D27A'},bals:{n:'Balsamico',c:'#F4EEE2'}};
+  $('tiles').innerHTML=T.map(function(t){var f=FL[t[0]]||EXTRA[t[0]],nm=f.n,sub=t[1];if(EXTRA[t[0]]){nm=t[0]==='bals'?'Aceto balsamico':'Zabaione';sub=t[0]==='bals'?'su fiordilatte':'al Marsala'}
+    return '<li style="--c:'+f.c+(f.t?';--t:'+f.t:'')+'">'+(f.x?'<em>Natale</em>':'')+'<b>'+nm+'</b>'+(sub&&sub!=='di Natale'?'<small>'+sub+'</small>':'')+'</li>'}).join('');
+
+  /* pulsante sul telefono */
+  var cfg=$('crea'),flt=$('flt'),hero=d.querySelector('.hero');
+  U.onScroll(function(){var r=cfg.getBoundingClientRect(),past=hero.getBoundingClientRect().bottom<0,inC=r.top<innerHeight&&r.bottom>0,end=d.querySelector('.u-end').getBoundingClientRect().top<innerHeight;flt.classList.toggle('on',past&&!inC&&!end)});
+
+  all(false);
+})();
+</script>
+</body>
+</html>
