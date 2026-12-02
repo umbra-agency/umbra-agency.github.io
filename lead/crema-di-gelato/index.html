@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crema di Gelato: le gelaterie di Acqui Terme, Savona, Imperia e Sanremo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Asap;src:url(../lib/fonts/asap-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-display:swap}
+:root{
+  /* Riviera di Ponente in inverno: il giallo della crema e delle facciate, il blu del mare di sera */
+  --gi:#F3C246;--gi2:#F8DA87;--blu:#0D2C54;--blu2:#173E70;--ink:#0A2140;--mut:#4A5A6E;--neb:#EEF2F6;--rule:#0D2C5424;
+  --f:Asap,system-ui,sans-serif;--pad:clamp(18px,5vw,64px);--focus:var(--blu)
+}
+html{scroll-padding-top:84px}
+body{font:400 17px/1.6 var(--f);color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.w{width:min(1240px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:800;font-stretch:75%;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+button{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:0;font:700 16.5px/1.1 var(--f);text-decoration:none;text-align:center}
+.btn--blu{background:var(--blu);color:#fff}
+.btn--gi{background:var(--gi);color:var(--blu)}
+.btn--line{box-shadow:inset 0 0 0 2px var(--blu);color:var(--blu);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--rule)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.logo{font:800 24px/1 var(--f);font-stretch:75%;color:var(--blu);text-decoration:none;letter-spacing:-.005em}
+.bar nav{display:none;gap:26px}
+.bar nav a{color:var(--blu);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.mine{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:0;background:var(--gi);color:var(--blu);font:700 15.5px/1 var(--f);text-decoration:none}
+.mine svg{width:18px;height:22px;flex:none}
+
+/* apertura: la linea dei quattro negozi */
+.hero{background:var(--gi);color:var(--blu);padding-block:clamp(30px,5vw,64px) clamp(40px,6vw,80px)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "map" "shop";gap:22px clamp(28px,5vw,72px)}
+.htxt{grid-area:txt}
+.hero h1{font-size:clamp(48px,12.6vw,112px);font-stretch:75%;font-weight:800}
+.hero .sub{margin-top:18px;max-width:46ch;font-size:clamp(17px,1.5vw,19.5px);color:#1C355C}
+.map{grid-area:map}
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map .lab{font:700 21px/1 var(--f);font-stretch:80%;fill:var(--blu)}
+.map .lab--sea{fill:var(--gi)}
+.map .reg{font:500 15px/1 var(--f);fill:#0D2C54;opacity:.6;letter-spacing:.02em}
+.map .sea{font:italic 500 17px/1 var(--f);fill:var(--gi);opacity:.9}
+.st{cursor:pointer}
+.st .dot{fill:#fff;stroke:var(--blu);stroke-width:5;transition:r .35s cubic-bezier(.34,1.5,.64,1)}
+.st.on .dot{fill:var(--blu);r:13px}
+.pin{transition:transform .55s cubic-bezier(.34,1.4,.64,1)}
+.line{fill:none;stroke:var(--blu);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.js .line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js.is-in .line{transition:stroke-dashoffset 1.7s cubic-bezier(.65,0,.35,1) .25s;stroke-dashoffset:0}
+.js .st,.js .lab-g{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center}
+.js.is-in .st,.js.is-in .lab-g{opacity:1;transform:none;transition:opacity .4s ease,transform .6s cubic-bezier(.34,1.6,.64,1);transition-delay:var(--d)}
+.js .pin-g{opacity:0}
+.js.is-in .pin-g{opacity:1;transition:opacity .4s 2.1s}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.seg button{min-height:52px;border-radius:12px;border:2px solid var(--blu);background:transparent;color:var(--blu);font:700 17px/1.1 var(--f);font-stretch:85%;padding:6px 10px}
+.seg button[aria-pressed=true]{background:var(--blu);color:var(--gi)}
+.shop{grid-area:shop;background:#fff;border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:0 24px 50px -34px #0D2C5480}
+.shop .nm{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.shop h2{font-size:clamp(40px,5vw,60px)}
+.shop .pv{font-weight:700;color:var(--mut)}
+.shop .motto{margin-top:8px;font:500 italic 20px/1.35 var(--f);color:var(--blu2)}
+.shop .ad{margin-top:16px;font-size:17px}
+.shop dl{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--rule)}
+.shop dt,.shop dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule)}
+.shop dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.shop .ex{margin-top:8px;font-size:15px;color:var(--mut)}
+.shop .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.shop .acts .btn{flex:1 1 auto}
+
+/* Natale */
+.nat{padding-block:clamp(64px,9vw,120px)}
+.nat-h{max-width:780px}
+.nat-h h2{font-size:clamp(42px,7vw,84px);color:var(--blu)}
+.nat-h p{margin-top:16px;max-width:52ch;font-size:18px;color:#24395A}
+.ng{display:grid;grid-template-columns:minmax(0,1fr);gap:34px clamp(28px,5vw,72px);margin-top:34px}
+.prods{display:grid;border-top:2px solid var(--blu)}
+.pd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.pd svg{width:72px;height:72px;grid-row:span 2}
+.pd h3{font-size:28px;font-stretch:80%}
+.pd p{color:var(--mut);font-size:16px;margin-top:2px}
+.pd .row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.sz{display:flex;gap:6px;flex-wrap:wrap}
+.sz button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #0D2C5440;background:#fff;color:var(--ink);font:600 15.5px/1.1 var(--f)}
+.sz button[aria-pressed=true]{border-color:var(--blu);background:var(--neb);box-shadow:inset 0 0 0 1px var(--blu)}
+.qty{display:flex;align-items:center;gap:4px;background:var(--neb);border-radius:12px;padding:4px}
+.qty button{width:44px;height:44px;border-radius:9px;border:0;background:#fff;color:var(--blu);font:700 22px/1 var(--f)}
+.qty output{min-width:30px;text-align:center;font:800 20px/1 var(--f)}
+.qty .pz{font-weight:700;min-width:64px;text-align:right;padding-right:8px;font-variant-numeric:tabular-nums}
+.pick{margin-top:30px}
+.fs{border:0;margin:22px 0 0;padding:0;min-width:0}
+.fs legend,.lab2{display:block;padding:0;font-weight:700;font-size:16px;margin-bottom:9px}
+.seg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg2 button,.chips button{min-height:46px;border-radius:10px;border:1.5px solid #0D2C5440;background:#fff;color:var(--ink);font:600 16px/1.1 var(--f);padding:0 12px}
+.seg2 button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--blu);border-color:var(--blu);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.in2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+.in2 input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid #0D2C5455;background:#fff;padding:0 14px;font:400 17px var(--f);color:var(--ink)}
+.side{align-self:start}
+.ticket{background:var(--blu);color:#fff;border-radius:18px;position:relative;--focus:var(--gi)}
+.tk-top{padding:22px 22px 18px}
+.tk-k{font-size:15.5px;color:#C5D3E6}
+.tk-top b{display:block;font:800 44px/1 var(--f);font-stretch:75%;color:var(--gi);margin-top:4px}
+.tk-ad{display:block;margin-top:4px;color:#DCE6F2;font-size:16px}
+.tk-when{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tk-when span{display:block;font-size:15px;color:#C5D3E6}
+.tk-when strong{display:block;font-size:18px;font-weight:700;margin-top:2px}
+.perf{position:relative;height:2px;margin:0 18px;background:repeating-linear-gradient(90deg,#ffffff70 0 8px,transparent 8px 15px)}
+.perf::before,.perf::after{content:"";position:absolute;top:-14px;width:30px;height:30px;border-radius:50%;background:#fff}
+.perf::before{left:-35px}.perf::after{right:-35px}
+.tk-items{padding:16px 22px 4px;display:grid;gap:8px}
+.tk-items li{display:flex;justify-content:space-between;gap:14px;font-size:16.5px}
+.tk-items li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk-items .empty{color:#C5D3E6}
+.tk-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 22px 22px;margin-top:8px;border-top:1px solid #ffffff26}
+.tk-tot span{color:#C5D3E6;font-size:15.5px}
+.tk-tot b{font:800 34px/1 var(--f);font-stretch:75%;color:var(--gi)}
+.side .btn{width:100%;margin-top:14px;min-height:56px;font-size:17.5px}
+.note{margin-top:12px;font-size:15.5px;color:var(--mut)}
+
+/* prodotti originali */
+.orig{background:var(--blu);color:#fff;padding-block:clamp(60px,8vw,104px);--focus:var(--gi)}
+.orig h2{font-size:clamp(40px,6vw,72px);color:var(--gi)}
+.orig p{margin-top:14px;max-width:52ch;color:#DCE6F2;font-size:18px}
+.ol{display:grid;grid-template-columns:minmax(0,1fr);margin-top:28px;border-top:1px solid #ffffff33}
+.ol a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff33;color:#fff;text-decoration:none;min-height:44px}
+.ol a b{font:800 clamp(34px,5vw,54px)/1 var(--f);font-stretch:75%}
+.ol a span{color:#C5D3E6;font-size:16px}
+.ol a:hover b{color:var(--gi)}
+.cont{padding-block:clamp(48px,6vw,80px)}
+.cont h2{font-size:clamp(34px,4.6vw,52px);color:var(--blu)}
+.cont .cg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px;margin-top:20px}
+.cont a{display:inline-flex;align-items:center;min-height:44px;color:var(--blu);font-weight:700;text-underline-offset:4px;overflow-wrap:anywhere}
+.cont .fb{display:flex;flex-wrap:wrap;gap:4px 22px}
+.u-end{--focus:#fff}
+
+@media (min-width:620px){
+  .seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seg2{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .in2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ol{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+  .cont .cg{grid-template-columns:auto 1fr}
+}
+@media (min-width:1000px){
+  .bar nav{display:flex}
+  .hg{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"txt map" "shop map";align-items:start}
+  .hero h1{font-size:clamp(56px,5.6vw,84px)}
+  .map{align-self:center}
+  .ng{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .side{position:sticky;top:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .line,.js.is-in .line{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
+  .js .st,.js .lab-g,.js .pin-g{opacity:1;transform:none;transition:none}
+  .pin,.st .dot{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Crema di Gelato" data-note="Anteprima preparata da Umbra per Crema di Gelato. Indirizzi, motti e pagine Facebook dei quattro negozi sono quelli del vostro sito; orari, torte, prezzi e date sono d'esempio. Toccate un negozio sulla mappa.">
+
+<header class="bar">
+  <div class="w">
+    <a class="logo" href="#top">Crema di Gelato</a>
+    <nav aria-label="Sezioni"><a href="#negozi">I negozi</a><a href="#natale">Torte di Natale</a><a href="#originali">Prodotti originali</a></nav>
+    <a class="mine" href="#negozi" id="mine"><svg viewBox="0 0 18 22" aria-hidden="true"><circle cx="9" cy="7" r="6" fill="#fff" stroke="#0D2C54" stroke-width="2"/><path d="M4 11l5 10 5-10z" fill="#0D2C54"/></svg><span id="mineT">Savona</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="negozi" aria-labelledby="hH">
+  <div class="w hg">
+    <div class="htxt">
+      <h1 id="hH" class="fx" style="--i:0">Dalle colline di Acqui al mare di Sanremo.</h1>
+      <p class="sub fx" style="--i:1">Quattro gelaterie Crema di Gelato: Acqui Terme, Savona, Imperia e Sanremo. Scegli la tua sulla mappa e trovi indirizzo, orari e le torte gelato di Natale da ritirare lì.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 420 372" role="img" aria-labelledby="mT">
+        <title id="mT">Mappa dei quattro negozi: Acqui Terme in Piemonte, Savona, Imperia e Sanremo sulla costa ligure</title>
+        <path d="M420 244C400 240 372 242 352 250C340 254 334 252 324 256C306 262 300 268 288 270C276 272 272 266 262 270C244 276 232 282 220 288C212 292 214 298 204 300C188 304 176 298 166 304C160 308 160 314 150 312C132 310 120 318 104 320C90 322 84 328 70 326C54 324 40 330 24 332C14 333 6 334 0 335V372H420Z" fill="#0D2C54"/>
+        
+        <path d="M150 168C210 150 270 178 330 160S400 150 420 156" fill="none" stroke="#0D2C54" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round" opacity=".7"/>
+        <text class="reg" x="160" y="146">Piemonte</text><text class="reg" x="160" y="198">Liguria</text>
+        <text class="sea" x="300" y="350">Mar Ligure</text>
+        <g transform="translate(26 30)" aria-hidden="true"><path d="M0 18L7 0L14 18L7 13Z" fill="#0D2C54"/><text x="7" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0D2C54" font-family="Asap,sans-serif">N</text></g>
+        <path class="line" id="line" d="M330 66V214C330 222 326 228 318 231C270 248 206 268 152 286C120 295 92 301 64 305"/>
+        <g id="sts"></g>
+      </svg>
+      <div class="seg" id="seg" role="group" aria-label="Scegli il negozio"></div>
+    </div>
+    <article class="shop" id="shop" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="nat" id="natale" aria-labelledby="nH">
+  <div class="w">
+    <div class="nat-h">
+      <h2 id="nH">Torte gelato di Natale, da ritirare a Savona</h2>
+      <p>Scegli torte e quantità, poi negozio, giorno e fascia oraria. L'ordine parte per email già scritto e la gelateria ti risponde per confermare.</p>
+    </div>
+    <div class="ng">
+      <div>
+        <div class="prods" id="prods"></div>
+        <div class="pick">
+          <fieldset class="fs"><legend>Negozio del ritiro</legend><div class="seg2" id="pShop"></div></fieldset>
+          <fieldset class="fs"><legend>Giorno</legend><div class="chips" id="pDay"></div></fieldset>
+          <fieldset class="fs"><legend>Fascia oraria</legend><div class="chips" id="pWin"></div></fieldset>
+          <div class="in2">
+            <div><label class="lab2" for="nm">Nome</label><input id="nm" autocomplete="name" maxlength="60"></div>
+            <div><label class="lab2" for="ph">Telefono, per la conferma</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="24"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="side" aria-label="Riepilogo dell'ordine">
+        <div class="ticket">
+          <div class="tk-top">
+            <span class="tk-k">Ritiro a</span>
+            <b id="tkShop">Savona</b>
+            <span class="tk-ad" id="tkAd">Via Paolo Boselli 9</span>
+            <div class="tk-when"><div><span>Giorno</span><strong id="tkDay">–</strong></div><div><span>Fascia</span><strong id="tkWin">–</strong></div></div>
+          </div>
+          <div class="perf" aria-hidden="true"></div>
+          <ul class="tk-items" id="tkItems"></ul>
+          <div class="tk-tot"><span>Totale d'esempio</span><b id="tkTot">0 €</b></div>
+        </div>
+        <a class="btn btn--blu" id="send" href="#">Invia l'ordine per email</a>
+        <p class="note">Si apre la tua app di posta con l'ordine già scritto per info@cremadigelato.it: controlla e invia.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="orig" id="originali" aria-labelledby="oH">
+  <div class="w">
+    <h2 id="oH">I prodotti originali</h2>
+    <p>Prodotti originali e registrati di Crema di Gelato, ognuno con il suo sito: dal sito nuovo ci si arriva con un tocco.</p>
+    <div class="ol">
+      <a href="https://bontok.it" target="_blank" rel="noopener"><b>Bontok</b><span>bontok.it</span></a>
+      <a href="https://contemagno.it" target="_blank" rel="noopener"><b>Conte Magno</b><span>contemagno.it</span></a>
+      <a href="https://cheesecup.it" target="_blank" rel="noopener"><b>Cheese Cup</b><span>cheesecup.it</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cont" aria-labelledby="cH">
+  <div class="w">
+    <h2 id="cH">Scrivici</h2>
+    <div class="cg">
+      <a href="mailto:info@cremadigelato.it?subject=Richiesta%20dal%20sito">info@cremadigelato.it</a>
+      <div class="fb">
+        <a href="https://www.facebook.com/profile.php?id=100063664716063" target="_blank" rel="noopener">Facebook Acqui Terme</a>
+        <a href="https://www.facebook.com/profile.php?id=100057473650265" target="_blank" rel="noopener">Facebook Savona</a>
+        <a href="https://www.facebook.com/profile.php?id=100057257957416" target="_blank" rel="noopener">Facebook Imperia</a>
+        <a href="https://www.facebook.com/profile.php?id=100086990264889" target="_blank" rel="noopener">Facebook Sanremo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Quattro gelaterie, un sito solo. E ognuna con la sua pagina.</h2>
+    <ul>
+      <li><b>Sito multi-negozio</b>Mappa, indirizzo, orari e contatti di ogni gelateria, con il negozio scelto che resta in evidenza in tutto il sito.</li>
+      <li><b>Ordini di Natale con ritiro</b>Torte e quantità, negozio, giorno e fascia oraria: l'email arriva completa e già indirizzata.</li>
+      <li><b>Orari e torte aggiornabili</b>Ogni negozio cambia i suoi orari e le sue torte dal telefono, senza toccare gli altri.</li>
+      <li><b>Logo, se serve</b>Se il marchio va ridisegnato per il web e per le vetrine, ce ne occupiamo noi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Crema di Gelato. Orari, torte, prezzi e date d'esempio; indirizzi e motti sono quelli del vostro sito.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  /* negozi: indirizzi, motti e Facebook dal sito attuale; orari d'esempio */
+  var SH=[
+    {id:'acqui',n:'Acqui Terme',pv:'AL',a:'Via Cardinal Raimondi 2',c:'15011 Acqui Terme (AL)',m:'La prima gelateria non si scorda mai.',fb:'https://www.facebook.com/profile.php?id=100063664716063',x:330,y:66,lx:312,ly:73,la:'end',d:.2,
+      h:{0:[750,1170],1:null,2:[750,1170],3:[750,1170],4:[750,1170],5:[750,1170],6:[750,1170]},hl:[['Martedì – Domenica','12:30 – 19:30'],['Lunedì','chiuso']]},
+    {id:'savona',n:'Savona',pv:'SV',a:'Via Paolo Boselli 9',c:'17100 Savona',m:'Gelati sì, ma anche caffetteria.',fb:'https://www.facebook.com/profile.php?id=100057473650265',x:330,y:226,lx:350,ly:224,la:'start',d:.95,
+      h:{0:[450,1170],1:[450,1170],2:[450,1170],3:[450,1170],4:[450,1170],5:[450,1170],6:[450,1170]},hl:[['Tutti i giorni','7:30 – 19:30']]},
+    {id:'imperia',n:'Imperia',pv:'IM',a:'Piazza Dante 26',c:'18100 Imperia',m:'La più grande di sempre.',fb:'https://www.facebook.com/profile.php?id=100057257957416',x:152,y:286,lx:152,ly:340,la:'middle',sea:1,d:1.45,
+      h:{0:[660,1200],1:[660,1200],2:[660,1200],3:[660,1200],4:[660,1200],5:[660,1200],6:[660,1200]},hl:[['Tutti i giorni','11:00 – 20:00']]},
+    {id:'sanremo',n:'Sanremo',pv:'IM',a:'Piazza Cesare Battisti 23',c:'18038 Sanremo (IM)',m:'Che musica questo gelato.',fb:'https://www.facebook.com/profile.php?id=100086990264889',x:64,y:305,lx:58,ly:356,la:'middle',sea:1,d:1.8,
+      h:{0:[630,1260],1:[660,1200],2:[660,1200],3:[660,1200],4:[660,1200],5:[660,1200],6:[630,1260]},hl:[['Lunedì – Venerdì','11:00 – 20:00'],['Sabato e domenica','10:30 – 21:00']]}
+  ];
+  /* torte di Natale d'esempio */
+  var P=[
+    {id:'pan',n:'Panettone gelato',d:'Il panettone artigianale farcito di gelato alla crema, da tagliare a fette.',s:[['8 persone',34],['12 persone',46]],q:1,si:0},
+    {id:'tro',n:'Tronchetto crema e cioccolato',d:'Rotolo di gelato alla crema con cuore di cioccolato fondente, ricoperto di cacao.',s:[['6 persone',26],['10 persone',38]],q:0,si:0},
+    {id:'ste',n:'Stella nocciola e cioccolato',d:'Torta gelato a forma di stella, nocciola e cioccolato con granella.',s:[['8 persone',30],['12 persone',42]],q:0,si:0},
+    {id:'sem',n:'Semifreddo al torrone',d:'Semifreddo con torrone alle mandorle e una colata di cioccolato.',s:[['6 persone',24],['10 persone',36]],q:0,si:0}
+  ];
+  var ICO={
+    pan:'<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 38h44v20a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z" fill="#fff" stroke="#0D2C54" stroke-width="2.5"/><path d="M22 38v25M30 38v25M38 38v25M46 38v25" stroke="#0D2C54" stroke-width="1.5" opacity=".5"/><path d="M11 39c0-16 11-27 25-27s25 11 25 27z" fill="#F3C246" stroke="#0D2C54" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 20l14 8M43 20l-14 8" stroke="#0D2C54" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="32" r="1.8" fill="#0D2C54"/><circle cx="50" cy="31" r="1.8" fill="#0D2C54"/><circle cx="36" cy="34" r="1.6" fill="#0D2C54"/></svg>',
+    tro:'<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="24" width="52" height="30" rx="15" fill="#0D2C54"/><path d="M14 33c10-3 18 2 28-1M12 44c12-3 20 2 30-1" stroke="#F3C246" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="54" cy="39" rx="11" ry="15" fill="#F3C246" stroke="#0D2C54" stroke-width="2.5"/><path d="M54 39m-6 0a6 8 0 1 0 12 0a4 5 0 1 0-8 0a2 2.5 0 1 0 4 0" fill="none" stroke="#0D2C54" stroke-width="2"/></svg>',
+    ste:'<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 7l8.2 18.3 19.8 2.2-14.8 13.4 4.2 19.6L36 50.6 18.6 60.5l4.2-19.6L8 27.5l19.8-2.2z" fill="#F3C246" stroke="#0D2C54" stroke-width="2.5" stroke-linejoin="round"/><circle cx="36" cy="36" r="7" fill="#0D2C54"/><g fill="#0D2C54"><circle cx="30" cy="25" r="1.5"/><circle cx="44" cy="27" r="1.5"/><circle cx="25" cy="40" r="1.5"/><circle cx="47" cy="42" r="1.5"/><circle cx="37" cy="48" r="1.5"/></g></svg>',
+    sem:'<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 30l12-10h42l-12 10z" fill="#F8DA87" stroke="#0D2C54" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 30h42v26H10z" fill="#fff" stroke="#0D2C54" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 30l12-10v26l-12 10z" fill="#F3C246" stroke="#0D2C54" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 30c4 6 8-2 12 5s8-3 12 4 8-4 14-3" fill="none" stroke="#0D2C54" stroke-width="2.4" stroke-linecap="round"/><g fill="#F3C246" stroke="#0D2C54" stroke-width="1.6"><rect x="17" y="42" width="7" height="5" rx="1"/><rect x="30" y="46" width="7" height="5" rx="1"/><rect x="40" y="40" width="7" height="5" rx="1"/></g></svg>'
+  };
+  var G=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],GS=['dom','lun','mar','mer','gio','ven','sab'],M=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var cur=1;try{var sv=localStorage.getItem('cdg-shop');SH.forEach(function(s,i){if(s.id===sv)cur=i})}catch(e){}
+  var day=null,win=1;
+  function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function eur(n){return n+' €'}
+
+  /* mappa */
+  var line=$('line'),len=Math.ceil(line.getTotalLength());line.style.setProperty('--len',len);
+  $('sts').innerHTML=SH.map(function(s,i){
+    return '<g class="st" data-i="'+i+'" style="--d:'+s.d+'s"><circle cx="'+s.x+'" cy="'+s.y+'" r="28" fill="transparent"/><circle class="dot" cx="'+s.x+'" cy="'+s.y+'" r="10"/></g>'+
+      '<g class="lab-g" style="--d:'+(s.d+.1)+'s"><text class="lab'+(s.sea?' lab--sea':'')+'" x="'+s.lx+'" y="'+s.ly+'" text-anchor="'+s.la+'">'+s.n+'</text></g>'}).join('')+
+    '<g class="pin-g"><g class="pin" id="pin"><path d="M0 0L-9-22h18z" fill="#0D2C54"/><path d="M-9-22h18" stroke="#F3C246" stroke-width="1.5"/><circle cx="0" cy="-31" r="11" fill="#fff" stroke="#0D2C54" stroke-width="3"/><path d="M-11-29q2.7 4 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#0D2C54" stroke-width="2"/></g></g>';
+  $('sts').addEventListener('click',function(e){var g=e.target.closest('.st');if(g)select(+g.getAttribute('data-i'))});
+  $('seg').innerHTML=SH.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+s.n+'</button>'}).join('');
+  $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)select(+b.getAttribute('data-i'))});
+  $('pShop').innerHTML=SH.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+s.n+'</button>'}).join('');
+  $('pShop').addEventListener('click',function(e){var b=e.target.closest('button');if(b)select(+b.getAttribute('data-i'))});
+
+  function select(i){cur=i;var s=SH[i];try{localStorage.setItem('cdg-shop',s.id)}catch(e){}
+    document.querySelectorAll('#sts .st').forEach(function(g,k){g.classList.toggle('on',k===i)});
+    $('pin').setAttribute('transform','translate('+s.x+' '+(s.y-6)+')');
+    ['seg','pShop'].forEach(function(id){[].forEach.call($(id).children,function(b,k){b.setAttribute('aria-pressed',k===i)})});
+    $('mineT').textContent=s.n;$('mine').setAttribute('aria-label','Il tuo negozio: '+s.n);
+    var mp='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Crema di Gelato, '+s.a+', '+s.c);
+    $('shop').innerHTML='<div class="nm"><h2>'+s.n+'</h2><span class="pv">'+s.pv+'</span></div><p class="motto">«'+s.m+'»</p><p class="ad">'+s.a+'<br>'+s.c+'</p>'+
+      '<dl>'+s.hl.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl><p class="ex">Orari di dicembre d\'esempio: ogni negozio aggiorna i suoi.</p>'+
+      '<div class="acts"><a class="btn btn--blu" href="#natale">Torte di Natale qui</a><a class="btn btn--line" href="'+mp+'" target="_blank" rel="noopener">Indicazioni</a><a class="btn btn--line" href="'+s.fb+'" target="_blank" rel="noopener">Facebook</a></div>';
+    $('nH').textContent='Torte gelato di Natale, da ritirare a '+s.n;
+    days()}
+
+  /* torte */
+  function prods(){
+    $('prods').innerHTML=P.map(function(p,i){
+      return '<div class="pd">'+ICO[p.id]+'<h3>'+p.n+'</h3><p>'+p.d+'</p><div class="row"><div class="sz" role="group" aria-label="Formato di '+p.n+'">'+
+        p.s.map(function(s,k){return '<button type="button" data-p="'+i+'" data-s="'+k+'" aria-pressed="'+(p.si===k)+'">'+s[0]+'</button>'}).join('')+'</div>'+
+        '<div class="qty"><button type="button" data-p="'+i+'" data-d="-1" aria-label="Togli un '+p.n+'">−</button><output aria-label="Quantità">'+p.q+'</output><button type="button" data-p="'+i+'" data-d="1" aria-label="Aggiungi un '+p.n+'">+</button><span class="pz">'+eur(p.s[p.si][1])+'</span></div></div></div>'}).join('')}
+  $('prods').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=P[+b.getAttribute('data-p')];
+    if(b.hasAttribute('data-s'))p.si=+b.getAttribute('data-s');else p.q=Math.max(0,Math.min(9,p.q+(+b.getAttribute('data-d'))));
+    var y=b.getBoundingClientRect().top;prods();sum();
+    var nb=$('prods').querySelector('button[data-p="'+b.getAttribute('data-p')+'"]'+(b.hasAttribute('data-s')?'[data-s="'+b.getAttribute('data-s')+'"]':'[data-d="'+b.getAttribute('data-d')+'"]'));if(nb)nb.focus({preventScroll:true})});
+
+  /* giorni e fasce */
+  var D=[];
+  function days(){var s=SH[cur],now=new Date();now.setHours(12,0,0,0);var min=new Date(now.getTime()+2*864e5),y=now.getFullYear(),list=[];
+    var xmas=now.getMonth()===10||now.getMonth()===11&&now.getDate()<=28;
+    if(xmas)[19,20,21,22,23,24,31].forEach(function(d){var x=new Date(y,11,d,12);if(x>=min)list.push(x)});
+    else for(var i=2;i<10;i++)list.push(new Date(now.getTime()+i*864e5));
+    D=list;
+    if(day===null||!D[day]||!s.h[D[day].getDay()]){day=null;D.forEach(function(x,i){if(day===null&&s.h[x.getDay()]&&x.getDate()===23)day=i});if(day===null)D.forEach(function(x,i){if(day===null&&s.h[x.getDay()])day=i})}
+    $('pDay').innerHTML=D.map(function(x,i){var c=!s.h[x.getDay()];return '<button type="button" data-i="'+i+'" aria-pressed="'+(day===i)+'"'+(c?' disabled title="Chiuso"':'')+'>'+GS[x.getDay()]+' '+x.getDate()+(c?' (chiuso)':'')+'</button>'}).join('');
+    wins()}
+  function W(){var h=SH[cur].h[D[day].getDay()];var mid=Math.max(h[0]+60,840);return [[h[0],mid],[mid,1020],[1020,h[1]]]}
+  function wins(){var w=W();$('pWin').innerHTML=w.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(win===i)+'">'+hm(x[0])+' – '+hm(x[1])+'</button>'}).join('');sum()}
+  $('pDay').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;day=+b.getAttribute('data-i');days()});
+  $('pWin').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;win=+b.getAttribute('data-i');wins()});
+  ['nm','ph'].forEach(function(id){$(id).addEventListener('input',sum)});
+
+  function sum(){var s=SH[cur],x=D[day],w=W()[win],its=P.filter(function(p){return p.q>0}),tot=0;
+    its.forEach(function(p){tot+=p.q*p.s[p.si][1]});
+    $('tkShop').textContent=s.n;$('tkAd').textContent=s.a;
+    $('tkDay').textContent=GS[x.getDay()]+' '+x.getDate()+' '+M[x.getMonth()].slice(0,3);
+    $('tkWin').textContent=hm(w[0])+' – '+hm(w[1]);
+    $('tkItems').innerHTML=its.length?its.map(function(p){return '<li><span>'+p.q+' × '+p.n+', '+p.s[p.si][0]+'</span><span>'+eur(p.q*p.s[p.si][1])+'</span></li>'}).join(''):'<li class="empty">Scegli almeno una torta con il tasto +.</li>';
+    $('tkTot').textContent=eur(tot);
+    var dl=G[x.getDay()]+' '+x.getDate()+' '+M[x.getMonth()],nm=$('nm').value.trim(),ph=$('ph').value.trim();
+    var body='Buongiorno,\nvorrei ordinare per Natale, con ritiro nella gelateria di '+s.n+' ('+s.a+').\n\n'+its.map(function(p){return '• '+p.q+' × '+p.n+', '+p.s[p.si][0]}).join('\n')+
+      '\n\nRitiro: '+dl+', tra le '+hm(w[0])+' e le '+hm(w[1])+'\nTotale indicato sul sito: '+eur(tot)+'\n\nNome: '+nm+'\nTelefono: '+ph+'\n\nAspetto la vostra conferma. Grazie!';
+    var a=$('send');
+    if(its.length){a.href='mailto:info@cremadigelato.it?subject='+encodeURIComponent('Ordine di Natale: ritiro a '+s.n+', '+dl)+'&body='+encodeURIComponent(body);a.removeAttribute('aria-disabled')}
+    else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}}
+
+  prods();select(cur);
+})();
+</script>
+</body>
+</html>
