@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Termoidraulica Arioli, impianti e antincendio a Giussago (PV)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Ovp;src:url(../lib/fonts/overpass-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* locale caldaia: grafite delle centrali, ottone dei collettori, rosso della leva e dell'antincendio; le tubazioni hanno ciascuna il suo colore */
+  --gr:#172024; --gr2:#212C31; --gr3:#33424A; --ln:#ffffff1c;
+  --wh:#FFFFFF; --zn:#EEF2F1; --zn2:#D8E0DE; --ink:#172024; --mut:#53626A; --mut2:#A9B6BB;
+  --rd:#D2232A; --rd2:#A8171D; --ot:#C9A253;
+  --c-acq:#4FB3A8; --c-ris:#EA8A52; --c-gas:#E0B848; --c-ant:#EC4B50; --c-aria:#8EB7E2; --c-irr:#89BC63;
+  --f:Ovp,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(18px,5vw,64px);
+}
+html{scroll-padding-top:80px}
+body{font:400 17px/1.55 var(--f);color:var(--ink);background:var(--wh)}
+:focus-visible{outline:3px solid var(--rd);outline-offset:3px}
+.w{width:min(1220px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+button{cursor:pointer;background:none;border:0;padding:0}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:var(--gr);color:#fff;border-bottom:1px solid var(--ln)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{display:block;font-size:22px;font-weight:850;line-height:1;letter-spacing:-.02em}
+.brand small{display:block;font-size:13px;font-weight:500;line-height:1.2;color:var(--mut2);margin-top:4px}
+.call{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:22px;background:var(--rd);color:#fff;font-weight:750;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.call svg{width:18px;height:18px}
+
+/* apertura: la valvola si apre e l'impianto si riempie */
+.hero{background:var(--gr);color:#F1F4F3;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.hg{position:relative;display:grid;gap:30px;padding-block:38px 26px}
+.hero h1{font-size:clamp(46px,14.2vw,108px);font-weight:850;letter-spacing:-.04em;line-height:.9}
+.hero .sub{margin-top:24px;max-width:46ch;color:#C3CDD0;font-size:clamp(17px,1.45vw,19.5px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:27px;font-weight:750;font-size:16.5px;text-decoration:none;border:2px solid transparent;text-align:center}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.rd{background:var(--rd);color:#fff}
+.btn.rd:hover{background:#B91C22}
+.btn.gh{border-color:#ffffff47;color:#fff}
+.btn.gh:hover{border-color:#fff}
+.sch{margin:0;position:relative}
+.sch svg{width:100%;height:auto;max-height:600px;overflow:visible}
+.sch .lb{font:700 15px var(--f);fill:#E9EEEC}
+.sch .vs{fill:none;stroke:#7F8E94;stroke-width:1.6;stroke-linejoin:round}
+.lev{transform-box:view-box;transform-origin:64px 62px;transform:rotate(-90deg)}
+.fl{stroke-dasharray:1;stroke-dashoffset:0}
+.sch .lab{opacity:1}
+.js:not(.is-in) .lev{transform:none}
+.js:not(.is-in) .fl{stroke-dashoffset:1}
+.js:not(.is-in) .sch .lab{opacity:0}
+.js .lev{transition:transform .9s cubic-bezier(.34,1.45,.5,1) .35s}
+.js .fl{transition:stroke-dashoffset .7s cubic-bezier(.45,0,.2,1);transition-delay:calc(1.05s + var(--k,0)*110ms)}
+.js .fl.in0{transition-duration:.5s;transition-delay:.75s}
+.js .sch .lab{transition:opacity .6s ease;transition-delay:calc(1.35s + var(--k,0)*110ms)}
+
+/* servizi */
+.svc{padding-block:clamp(64px,9vw,128px)}
+.svc h2{font-size:clamp(34px,5.6vw,72px);max-width:17ch}
+.svc .lead{margin-top:20px;max-width:54ch;color:var(--mut);font-size:18px}
+.rows{margin-top:44px;border-top:1px solid var(--zn2)}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;padding:28px 0 24px;border-bottom:1px solid var(--zn2)}
+.row .ic{width:60px;height:60px;color:var(--ink)}
+.row h3{font-size:25px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.band{display:inline-block;width:34px;height:8px;border-radius:4px;background:var(--c)}
+.row p{margin-top:10px;color:#3C4950;max-width:52ch}
+.row .go{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:750;color:var(--rd2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.row .go:hover{color:var(--rd)}
+.also{margin-top:30px;max-width:64ch;color:#3C4950}
+.also b{color:var(--ink)}
+
+/* richiesta guidata */
+.req{background:var(--gr);color:#EEF2F1;padding-block:clamp(64px,9vw,124px)}
+.rq{display:grid;gap:32px}
+.req h2{font-size:clamp(34px,5.6vw,72px);color:#fff;max-width:13ch}
+.rq-t p{margin-top:20px;color:#BAC5C9;max-width:44ch;font-size:18px}
+.rq-t ul{margin-top:24px;display:grid;gap:10px;color:#BAC5C9;font-size:16px}
+.rq-t li{display:flex;gap:12px;align-items:baseline}
+.rq-t li i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--rd);transform:translateY(-1px)}
+.card{background:#fff;color:var(--ink);border-radius:22px;padding:18px 16px 16px;box-shadow:0 40px 80px -40px #000}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
+.ch b{color:var(--ink);font-weight:800;font-size:16px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+.bar i{height:6px;border-radius:3px;background:var(--zn2);transition:background .4s}
+.bar i.on{background:var(--rd)}
+.stage{margin-top:20px;min-height:300px}
+.stage>div{animation:stin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes stin{from{opacity:0;transform:translateX(22px)}}
+.stage h3{font-size:clamp(25px,3vw,30px);letter-spacing:-.025em;outline:none}
+.stage .hint{margin-top:6px;color:var(--mut);font-size:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:104px;padding:14px 13px;border:1.5px solid var(--zn2);border-radius:14px;background:#fff;text-align:left;color:var(--ink);transition:border-color .2s,background .2s}
+.opt svg{width:26px;height:26px;flex:none}
+.opt b{font-size:17px;font-weight:750;line-height:1.15}
+.opt small{font-size:14.5px;color:var(--mut);line-height:1.3}
+.opt:hover{border-color:#93A2A8}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--zn);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.gas svg{color:var(--rd)}
+.urg{display:grid;gap:8px;margin-top:16px}
+.urg .opt{min-height:74px;flex-direction:row;align-items:center;gap:14px}
+.urg .opt i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.urg .opt:nth-child(1) i{background:var(--rd);border-color:var(--rd)}
+.urg .opt:nth-child(2) i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.urg .opt span{display:grid;gap:3px}
+.warn{margin-top:14px;border:2px solid var(--rd);border-radius:14px;padding:14px 14px 14px 16px;background:#FFF4F4;color:#4A1013;font-size:16px}
+.warn b{display:block;color:var(--rd2);font-size:17px;margin-bottom:4px}
+.tip{margin-top:14px;border-left:4px solid var(--c-acq);padding:4px 0 4px 14px;color:#2E3D43;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{min-height:46px;padding:0 16px;border:1.5px solid var(--zn2);border-radius:23px;font-weight:650;font-size:16px;color:var(--ink);background:#fff}
+.chips button:hover{border-color:#93A2A8}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fld{display:block;margin-top:16px}
+.fld span{display:block;font-size:15px;font-weight:650;color:var(--mut);margin-bottom:6px}
+.fld input{width:100%;height:54px;border:1.5px solid #B9C5C9;border-radius:12px;padding:0 14px;font-size:17px;background:#fff;color:var(--ink)}
+.fld input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px #17202430}
+.next{margin-top:16px;width:100%;min-height:54px;border-radius:27px;background:var(--ink);color:#fff;font-weight:750;font-size:16.5px}
+.next:disabled{background:#C7D0D3;color:#56656B;cursor:not-allowed}
+.ph{margin-top:14px;display:grid;gap:6px}
+.ph label{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 12px;border-radius:12px;background:var(--zn);font-size:16px;cursor:pointer}
+.ph input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;background:#fff;display:grid;place-items:center;margin:0}
+.ph input:checked{background:var(--ink)}
+.ph input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.wa{margin-top:18px;background:#E8EEEB;border-radius:16px;padding:12px}
+.wa .wh{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut);padding:2px 2px 10px}
+.wa .wh i{width:32px;height:32px;border-radius:50%;background:var(--gr);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:14px}
+.wa .wh b{color:var(--ink);font-size:15.5px}
+.bub{background:#D9F7C6;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:16px;line-height:1.45;white-space:pre-wrap;color:#12251A;overflow-wrap:anywhere}
+.send{margin-top:14px;width:100%;min-height:58px;font-size:17px}
+.alt{display:block;text-align:center;margin-top:10px;font-size:15.5px;color:var(--mut)}
+.alt a{color:var(--ink);font-weight:700;display:inline-block;padding:10px 4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--zn2);min-height:44px}
+.back{min-height:44px;padding:0 6px;font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.back[hidden]{display:none}
+.sum{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.sum button{min-height:34px;padding:0 11px;border-radius:17px;background:var(--zn);font-size:14px;font-weight:650;color:var(--ink)}
+
+/* contatti */
+.ct{padding-block:clamp(60px,8vw,104px)}
+.ct h2{font-size:clamp(32px,4.8vw,56px)}
+.ct .who{margin-top:10px;color:var(--mut);font-size:18px}
+.cl{margin-top:30px;border-top:2px solid var(--ink)}
+.cl a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 2px;border-bottom:1px solid var(--zn2);text-decoration:none;min-height:72px}
+.cl small{display:block;font-size:14.5px;color:var(--mut)}
+.cl b{display:block;font-size:clamp(19px,2.2vw,24px);font-weight:750;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cl svg{width:26px;height:26px;flex:none;color:var(--rd)}
+.cl a:hover b{text-decoration:underline;text-underline-offset:4px}
+.zona{margin-top:24px;color:var(--mut);max-width:62ch;font-size:16px}
+
+@media (min-width:700px){
+  .opts{grid-template-columns:repeat(4,1fr)}
+  .card{padding:24px 24px 20px}
+}
+@media (min-width:960px){
+  .hero h1{font-size:min(8.2vw,108px)}
+  .hg{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;min-height:min(calc(100vh - 64px),820px);padding-block:44px}
+  .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+  .row{grid-template-columns:76px minmax(0,1fr);gap:22px}
+  .row .ic{width:76px;height:76px}
+  .rq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+  .rq-t{position:sticky;top:110px}
+  .opts{grid-template-columns:repeat(4,1fr)}
+  .cl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.4fr);column-gap:40px}
+}
+@media (max-width:380px){.opt{padding:12px 10px}.opt b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){
+  .stage>div{animation:none}
+  .js .lev,.js .fl,.js .sch .lab{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Lorenzo Arioli" data-note="Anteprima preparata da Umbra per Termoidraulica Arioli. I testi dei servizi, i comuni della zona e i consigli sono d’esempio: con i tuoi lavori e le tue foto diventa il sito vero.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="Termoidraulica Arioli, torna all’inizio">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 10v14l14-7zM31 10v14l-14-7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 17V5M11 5h12" stroke="#D2232A" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Arioli</b><small>termoidraulica e antincendio</small></span>
+    </a>
+    <a class="call" href="tel:+393393022580"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Chiama</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" data-dark aria-labelledby="h1">
+  <div class="w hg">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Dalla caldaia</span></span><span class="ln"><span class="li" style="--i:2">all’idrante.</span></span></h1>
+      <p class="sub fx" style="--i:3">Lorenzo Arioli installa, certifica e ripara impianti idraulici, di riscaldamento, gas, condizionamento, irrigazione e antincendio. E quando c’è una perdita, trova il punto prima di aprire il muro. A Giussago e nei comuni intorno.</p>
+      <div class="cta fx" style="--i:4">
+        <a class="btn rd" href="#richiesta">Richiedi un intervento</a>
+        <a class="btn gh" href="tel:+393393022580">Chiama 339 302 2580</a>
+      </div>
+    </div>
+    <figure class="sch">
+      <svg viewBox="0 0 360 470" role="img" aria-label="Schema: una valvola d’ingresso apre un collettore con sei linee, una per impianto: idraulico, riscaldamento, gas, antincendio, condizionamento, irrigazione.">
+        <defs>
+          <linearGradient id="ot" x1="0" x2="1"><stop offset="0" stop-color="#8E6F2B"/><stop offset=".35" stop-color="#E2C57E"/><stop offset=".6" stop-color="#C9A253"/><stop offset="1" stop-color="#7F6226"/></linearGradient>
+        </defs>
+        <path d="M64 0V126" stroke="#33424A" stroke-width="20"/>
+        <path class="fl in0" d="M64 0V126" pathLength="1" stroke="#DCE3E1" stroke-width="6"/>
+        <rect x="50" y="34" width="28" height="9" rx="2" fill="#9C7B32"/>
+        <rect x="44" y="42" width="40" height="40" rx="6" fill="url(#ot)"/>
+        <rect x="50" y="81" width="28" height="9" rx="2" fill="#9C7B32"/>
+        <g class="lev"><rect x="58" y="56" width="72" height="12" rx="6" fill="#D2232A"/><circle cx="64" cy="62" r="7.5" fill="#8F1218"/><circle cx="64" cy="62" r="2.5" fill="#E9EEEC"/></g>
+        <rect x="48" y="120" width="32" height="336" rx="7" fill="url(#ot)"/>
+        <path d="M48 140h32M48 436h32" stroke="#7F6226" stroke-width="2"/>
+        <g id="outs"></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="svc" id="servizi" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Installare, certificare, riparare, trovare la perdita.</h2>
+    <p class="lead">Quattro lavori sugli impianti di casa, del condominio e dell’azienda. Ogni servizio ha il suo colore, lo stesso delle linee qui sopra.</p>
+    <div class="rows">
+      <article class="row">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="5" width="36" height="42" rx="5"/><rect x="21" y="12" width="22" height="11" rx="2"/><path d="M27 17.5h10" stroke="#EA8A52" stroke-width="3"/><circle cx="24" cy="34" r="2.2"/><circle cx="32" cy="34" r="2.2"/><circle cx="40" cy="34" r="2.2"/><path d="M22 47v10M32 47v12M42 47v10"/></svg>
+        <div><h3>Caldaie e riscaldamento <i class="band" style="--c:var(--c-ris)"></i></h3><p>Sostituzione e manutenzione della caldaia, controllo dei fumi, radiatori e impianti a pavimento. Se la caldaia è in blocco, il codice sul display dice già molto: basta una foto.</p><a class="go" href="#richiesta" data-pick="caldaia">Richiedi per la caldaia</a></div>
+      </article>
+      <article class="row">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 30h18M42 30h18M4 40h18M42 40h18"/><rect x="22" y="25" width="20" height="20" rx="3"/><path d="M32 25v-6"/><path d="M30 19h24" stroke="#E0B848" stroke-width="5" stroke-linecap="round"/><path d="M14 30v10M50 30v10"/></svg>
+        <div><h3>Impianti idraulici e gas <i class="band" style="--c:var(--c-acq)"></i><i class="band" style="--c:var(--c-gas)"></i></h3><p>Bagni e cucine da rifare, colonne, scarichi e allacci del gas con prova di tenuta. A fine lavoro, la dichiarazione di conformità dell’impianto.</p><a class="go" href="#richiesta" data-pick="nuovo">Richiedi un preventivo</a></div>
+      </article>
+      <article class="row">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h56M4 22h56M4 36h56M4 50h56M18 8v14M40 8v14M28 22v14M52 22v14M14 36v14M38 36v14"/><circle cx="34" cy="42" r="11" stroke="#4FB3A8" stroke-width="2.6" fill="#fff"/><path d="M34 27v6M34 51v6M19 42h6M43 42h6" stroke="#4FB3A8" stroke-width="2.6"/><path d="M34 37.5c2 2.6 3.2 4.3 3.2 5.7a3.2 3.2 0 0 1-6.4 0c0-1.4 1.2-3.1 3.2-5.7z" fill="#4FB3A8" stroke="none"/></svg>
+        <div><h3>Ricerca perdite <i class="band" style="--c:var(--c-acq)"></i></h3><p>Bolletta dell’acqua che sale, macchie sul soffitto, pressione della caldaia che scende da sola: prima si cerca il punto esatto, poi si apre solo lì.</p><a class="go" href="#richiesta" data-pick="perdita">Segnala una perdita</a></div>
+      </article>
+      <article class="row">
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="3"/><circle cx="30" cy="32" r="15" stroke="#EC4B50" stroke-width="2.6"/><circle cx="30" cy="32" r="9.5" stroke="#EC4B50" stroke-width="2.6"/><circle cx="30" cy="32" r="4"/><path d="M45 32h6v14" /><path d="M48 46h6l-1 6h-4z"/></svg>
+        <div><h3>Antincendio <i class="band" style="--c:var(--c-ant)"></i></h3><p>Reti idranti, naspi e sprinkler per aziende, condomini e magazzini: installazione, verifiche periodiche, riparazioni e certificazione.</p><a class="go" href="#richiesta" data-pick="anti">Richiedi per l’antincendio</a></div>
+      </article>
+    </div>
+    <p class="also">E poi <b>condizionamento</b> e <b>irrigazione</b>: climatizzatori installati e controllati prima dell’estate, impianti per il giardino con centralina e manutenzione a stagione.</p>
+  </div>
+</section>
+
+<section class="req" id="richiesta" data-dark aria-labelledby="h-r">
+  <div class="w rq">
+    <div class="rq-t">
+      <h2 id="h-r">Scrivi a Lorenzo in quattro tocchi.</h2>
+      <p>Scegli cosa succede, quanto è urgente e dove sei. WhatsApp si apre con il messaggio già scritto: tu controlli, invii e alleghi le foto nella stessa chat.</p>
+      <ul>
+        <li><i></i>Lorenzo legge il problema prima di richiamarti.</li>
+        <li><i></i>Le foto giuste gli dicono che pezzi portare.</li>
+        <li><i></i>Nessun modulo da compilare, nessuna registrazione.</li>
+      </ul>
+    </div>
+    <div class="card" id="card">
+      <div class="ch"><b>Richiesta d’intervento</b><span id="cnt">Passo 1 di 4</span></div>
+      <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="stage" id="stage"></div>
+      <div class="foot"><button type="button" class="back" id="back" hidden>Indietro</button><div class="sum" id="sum" aria-label="Le tue scelte"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" aria-labelledby="h-c">
+  <div class="w">
+    <h2 id="h-c">Termoidraulica Arioli</h2>
+    <p class="who">di Lorenzo Arioli, Giussago (PV)</p>
+    <div class="cl">
+      <a href="tel:+393393022580"><span><small>Telefono e WhatsApp</small><b>339 302 2580</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+      <a id="waq" href="https://wa.me/393393022580" target="_blank" rel="noopener"><span><small>Messaggio veloce</small><b>Scrivi su WhatsApp</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg></a>
+      <a href="mailto:lorenzo@termoidraulicaarioli.it?subject=Richiesta%20dal%20sito"><span><small>Email, per preventivi e documenti</small><b>lorenzo@termoidraulicaarioli.it</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    </div>
+    <p class="zona">Zona di lavoro d’esempio: Giussago, Certosa di Pavia, Pavia, Binasco, Casarile, Lacchiarella, Vellezzo Bellini, Borgarello e dintorni.</p>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito nuovo, e le chiamate che arrivano già spiegate.</h2>
+    <ul>
+      <li><b>Sito completo</b>Servizi, zona e contatti, leggibili dal telefono in cantiere come dal computer di un amministratore di condominio.</li>
+      <li><b>Richiesta d’intervento</b>Problema, urgenza, comune e foto: il messaggio arriva su WhatsApp già scritto, senza moduli da gestire.</li>
+      <li><b>Lavori fatti</b>Una galleria che aggiorni da solo con le foto dal telefono: caldaie, bagni, centrali antincendio.</li>
+      <li><b>Logo, se serve</b>Un marchio pulito per furgone, preventivi e biglietti da visita.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Lorenzo Arioli. Testi dei servizi, comuni e consigli sono d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393393022580';
+
+  /* le sei linee del collettore */
+  var L=[['Idraulico','#4FB3A8'],['Riscaldamento','#EA8A52'],['Gas','#E0B848'],['Antincendio','#EC4B50'],['Condizionamento','#8EB7E2'],['Irrigazione','#89BC63']];
+  $('outs').innerHTML=L.map(function(l,k){var y=162+k*56;
+    return '<rect x="78" y="'+(y-8)+'" width="18" height="16" fill="#9C7B32"/>'+
+      '<path d="M96 '+y+'H346" stroke="#2C3940" stroke-width="14"/>'+
+      '<path class="fl" style="--k:'+k+'" d="M96 '+y+'H346" pathLength="1" stroke="'+l[1]+'" stroke-width="5"/>'+
+      '<path class="vs" d="M108 '+(y-9)+'v18l13-9zM134 '+(y-9)+'v18l-13-9z"/>'+
+      '<g class="lab" style="--k:'+k+'"><text class="lb" x="146" y="'+(y-14)+'">'+l[0]+'</text><path d="M338 '+(y-7)+'l9 7-9 7" fill="none" stroke="'+l[1]+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  }).join('');
+
+  /* icone dei problemi */
+  var I={
+    drop:'<path d="M12 3c3.6 4.7 6 8 6 11.2a6 6 0 0 1-12 0C6 11 8.4 7.7 12 3z"/>',
+    boiler:'<rect x="5" y="2.5" width="14" height="15" rx="2"/><path d="M9 7h6M8.5 21v-3.5M12 21v-3.5M15.5 21v-3.5"/>',
+    rad:'<rect x="3.5" y="5" width="4" height="14" rx="2"/><rect x="10" y="5" width="4" height="14" rx="2"/><rect x="16.5" y="5" width="4" height="14" rx="2"/><path d="M2 8h1.5M2 16h1.5"/>',
+    gas:'<path d="M12 2.5c.8 3 5.5 5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.2-4 2.4-5 0 2 .9 3.2 2 3.2 0-3.2-1.2-5.5 1.1-8.7z"/>',
+    ac:'<rect x="2.5" y="4" width="19" height="8.5" rx="2"/><path d="M6 9.5h12M8 16c0 2-1 3-2 4.5M12 16v4.5M16 16c0 2 1 3 2 4.5"/>',
+    hyd:'<rect x="3.5" y="3" width="17" height="18" rx="1.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/>',
+    spr:'<path d="M12 21v-7M8.5 21h7M12 14C8 13 5 10 4 5.5M12 14c4-1 7-4 8-8.5M12 14V4"/>',
+    plan:'<path d="M3.5 3.5h17v17h-17zM3.5 12h8v8.5M11.5 3.5v4.5M15 12h5.5"/>'
+  };
+  function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'}
+
+  var P=[
+    {k:'perdita',t:'Perde acqua',s:'Tubo, rubinetto o macchia sul muro',ic:'drop',m:'perdita d’acqua',f:['il punto dove esce l’acqua o la macchia','il contatore dell’acqua']},
+    {k:'caldaia',t:'Caldaia ferma',s:'In blocco o senza acqua calda',ic:'boiler',m:'caldaia ferma o in blocco',f:['la caldaia intera','il display con il codice di errore','la targhetta con marca e modello']},
+    {k:'termo',t:'Termosifoni freddi',s:'O la pressione che scende',ic:'rad',m:'termosifoni freddi o pressione che scende',f:['il manometro della caldaia','i termosifoni che restano freddi']},
+    {k:'gas',t:'Odore di gas',s:'Prima leggi cosa fare',ic:'gas',m:'odore di gas, da controllare',f:['il contatore del gas','la caldaia o il piano cottura']},
+    {k:'clima',t:'Condizionatore',s:'Non raffresca, gocciola o è da montare',ic:'ac',m:'condizionatore da controllare o installare',f:['l’unità interna','l’unità esterna','la targhetta con il modello']},
+    {k:'anti',t:'Antincendio',s:'Idranti, naspi, verifiche',ic:'hyd',m:'impianto antincendio: idranti, naspi o verifica',f:['il cartellino dell’ultima verifica','la cassetta idrante o la centrale']},
+    {k:'irr',t:'Irrigazione',s:'Centralina, perdite o impianto nuovo',ic:'spr',m:'impianto di irrigazione',f:['la centralina','la zona del giardino']},
+    {k:'nuovo',t:'Lavoro nuovo',s:'Bagno, impianto, preventivo',ic:'plan',m:'lavoro nuovo, vorrei un preventivo',f:['il locale com’è oggi','la planimetria, se c’è']}
+  ];
+  var U2=[
+    {t:'Oggi, è urgente',s:'Acqua che esce, caldaia ferma d’inverno, niente acqua calda',m:'oggi, è urgente',c:'Oggi'},
+    {t:'Nei prossimi giorni',s:'Funziona male, ma si può aspettare qualche giorno',m:'nei prossimi giorni',c:'Prossimi giorni'},
+    {t:'Da programmare',s:'Un preventivo o un lavoro da mettere in calendario',m:'da programmare, nessuna fretta',c:'Da programmare'}
+  ];
+  var C=['Giussago','Certosa di Pavia','Pavia','Binasco','Casarile','Lacchiarella','Vellezzo Bellini','Borgarello'];
+  var S={p:-1,u:-1,c:'',f:[],n:''},step=0,stage=$('stage'),card=$('card');
+  var TITLES=['Cosa succede?','Quanto è urgente?','Dove sei?','Le foto, e il messaggio'];
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function text(){
+    var p=P[S.p],lines=['Buongiorno Lorenzo, scrivo dal sito per un intervento.',''];
+    lines.push('*Problema:* '+p.m);
+    if(S.u>-1)lines.push('*Urgenza:* '+U2[S.u].m);
+    if(S.c)lines.push('*Dove:* '+S.c);
+    if(S.f.length)lines.push('','Subito dopo mando le foto: '+S.f.join(', ')+'.');
+    lines.push('',S.n?'Grazie, '+S.n:'Grazie');
+    return lines.join('\n');
+  }
+  function bubble(t){return esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>')}
+
+  function render(focus){
+    [].forEach.call(card.querySelectorAll('.bar i'),function(b,i){b.classList.toggle('on',i<=step)});
+    $('cnt').textContent='Passo '+(step+1)+' di 4';
+    $('back').hidden=step===0;
+    var h='<div><h3 tabindex="-1">'+TITLES[step]+'</h3>';
+    if(step===0){
+      h+='<p class="hint">Tocca la voce che ti somiglia di più.</p><div class="opts">'+P.map(function(p,i){return '<button type="button" class="opt'+(p.k==='gas'?' gas':'')+'" data-p="'+i+'" aria-pressed="'+(S.p===i)+'">'+ic(p.ic)+'<b>'+p.t+'</b><small>'+p.s+'</small></button>'}).join('')+'</div>';
+    }else if(step===1){
+      if(P[S.p].k==='gas')h+='<div class="warn" role="note"><b>Se senti odore di gas adesso</b>Non accendere luci né interruttori, non usare fiamme, apri le finestre, chiudi la valvola al contatore ed esci. Se l’odore è forte chiama subito il pronto intervento gas (il numero verde è sulla bolletta) o i Vigili del Fuoco al 115. Per il controllo dell’impianto, poi, scrivi qui.</div>';
+      h+='<div class="urg">'+U2.map(function(u,i){return '<button type="button" class="opt" data-u="'+i+'" aria-pressed="'+(S.u===i)+'"><i></i><span><b>'+u.t+'</b><small>'+u.s+'</small></span></button>'}).join('')+'</div>';
+      if(P[S.p].k==='perdita')h+='<p class="tip">Intanto chiudi il rubinetto generale dell’acqua: di solito è vicino al contatore.</p>';
+    }else if(step===2){
+      h+='<p class="hint">Basta il comune: l’indirizzo lo dai a Lorenzo quando ti richiama.</p><div class="chips">'+C.map(function(c){return '<button type="button" data-c="'+c+'" aria-pressed="'+(S.c===c)+'">'+c+'</button>'}).join('')+'</div>'+
+        '<label class="fld"><span>Un altro comune</span><input id="oc" autocomplete="address-level2" placeholder="Scrivi il comune" value="'+(C.indexOf(S.c)<0?esc(S.c):'')+'"></label>'+
+        '<button type="button" class="next" id="nx"'+(S.c?'':' disabled')+'>Avanti</button>';
+    }else{
+      var p=P[S.p];
+      h+='<p class="hint">Spunta le foto che puoi fare: le alleghi subito dopo, nella stessa chat.</p><div class="ph">'+p.f.map(function(f,i){return '<label><input type="checkbox" data-f="'+i+'"'+(S.f.indexOf(f)>-1?' checked':'')+'>'+f.charAt(0).toUpperCase()+f.slice(1)+'</label>'}).join('')+'</div>'+
+        '<label class="fld"><span>Il tuo nome, se vuoi</span><input id="nm" autocomplete="given-name" placeholder="Per esempio Marco" value="'+esc(S.n)+'"></label>'+
+        '<div class="wa" aria-live="polite"><div class="wh"><i>LA</i><span><b>Lorenzo Arioli</b><br>il messaggio che riceve</span></div><div class="bub" id="bub"></div></div>'+
+        '<a class="btn rd send" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>Continua su WhatsApp</a>'+
+        '<p class="alt">Preferisci chiamare? <a href="tel:+'+TEL+'">339 302 2580</a></p>';
+    }
+    stage.innerHTML=h+'</div>';
+    if(step===3)upd();
+    sum();
+    if(focus){var hd=stage.querySelector('h3');hd.focus({preventScroll:true});var r=card.getBoundingClientRect();if(r.top<56||r.top>innerHeight*.5)U.scrollTo(card)}
+  }
+  function upd(){var t=text();$('bub').innerHTML=bubble(t);$('send').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+  function sum(){
+    var b=[];if(S.p>-1&&step>0)b.push([0,P[S.p].t]);if(S.u>-1&&step>1)b.push([1,U2[S.u].c]);if(S.c&&step>2)b.push([2,S.c]);
+    $('sum').innerHTML=b.map(function(x){return '<button type="button" data-s="'+x[0]+'" aria-label="Cambia: '+esc(x[1])+'">'+esc(x[1])+'</button>'}).join('');
+  }
+  function go(s){step=s;render(true)}
+
+  stage.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-p')){var np=+b.getAttribute('data-p');if(np!==S.p){S.p=np;S.f=P[np].f.slice(0,2)}go(1)}
+    else if(b.hasAttribute('data-u')){S.u=+b.getAttribute('data-u');go(2)}
+    else if(b.hasAttribute('data-c')){S.c=b.getAttribute('data-c');go(3)}
+    else if(b.id==='nx'&&S.c){go(3)}
+  });
+  stage.addEventListener('input',function(e){
+    if(e.target.id==='oc'){S.c=e.target.value.trim();[].forEach.call(stage.querySelectorAll('.chips button'),function(x){x.setAttribute('aria-pressed','false')});$('nx').disabled=!S.c}
+    if(e.target.id==='nm'){S.n=e.target.value.trim();upd()}
+  });
+  stage.addEventListener('keydown',function(e){if(e.target.id==='oc'&&e.key==='Enter'&&S.c){e.preventDefault();go(3)}});
+  stage.addEventListener('change',function(e){
+    if(e.target.hasAttribute('data-f')){var p=P[S.p];S.f=p.f.filter(function(f,i){var x=stage.querySelector('[data-f="'+i+'"]');return x&&x.checked});upd()}
+  });
+  $('back').addEventListener('click',function(){if(step>0)go(step-1)});
+  $('sum').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.getAttribute('data-s'))});
+  [].forEach.call(document.querySelectorAll('[data-pick]'),function(a){a.addEventListener('click',function(){
+    var k=a.getAttribute('data-pick');P.forEach(function(p,i){if(p.k===k){S.p=i;S.f=p.f.slice(0,2)}});step=1;render(false);
+  })});
+  $('waq').href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Buongiorno Lorenzo, scrivo dal sito.');
+  render(false);
+})();
+</script>
+</body>
+</html>
