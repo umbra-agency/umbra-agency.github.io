@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SOLEA · Centro abbronzatura ed estetica avanzata · San Prisco</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Sul;src:url(../lib/fonts/sulphur-point-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Sul;src:url(../lib/fonts/sulphur-point-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sul;src:url(../lib/fonts/sulphur-point-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* luce delle lampade (viola), sole d'oro, carta lilla chiarissima */
+  --lil:#F4F0FA; --lil2:#E9E2F6; --vio:#2D1D5A; --vio2:#46358C; --uv:#8C78E6; --sol:#F6B42C; --sol2:#FFD873; --mut:#5A5075; --line:#2D1D5A1f; --white:#FFFFFF;
+  --f:Sul,"Century Gothic",system-ui,sans-serif; --pad:clamp(18px,4.6vw,72px);
+}
+html{scroll-padding-top:80px}
+body{font:400 17px/1.6 var(--f);word-spacing:-.07em;color:var(--vio);background:var(--lil)}
+:focus-visible{outline:3px solid var(--uv);outline-offset:3px}
+.w{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.01em;word-spacing:-.12em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,68px)}
+b,strong{font-weight:700}
+p{text-wrap:pretty}
+.lead{color:var(--mut);max-width:50ch;margin-top:16px;font-size:clamp(17px,1.4vw,19px)}
+.sec{padding-block:clamp(76px,10vw,140px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 16px/1 var(--f);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s}
+.btn--v{background:var(--vio);color:var(--lil)}
+.btn--v:hover{background:var(--vio2)}
+.btn--s{background:var(--sol);color:var(--vio)}
+.btn--s:hover{background:var(--sol2)}
+.btn--l{background:transparent;color:var(--vio);box-shadow:inset 0 0 0 1.5px var(--vio)}
+.btn--l:hover{background:var(--white)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--lil) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+.bar .mk{display:block;width:104px;color:var(--vio)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{padding:12px 14px;color:var(--mut);text-decoration:none;font-size:16px}
+.bar nav a:hover{color:var(--vio)}
+.bar .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:820px){.bar nav{display:none}}
+
+/* hero: il sole sorge nella O */
+.hero{text-align:center;padding-block:clamp(34px,6vw,90px) clamp(70px,9vw,120px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:clamp(150px,22vw,330px);width:min(1400px,180vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#FFE7A6 0%,#F9DDB466 30%,#E9E2F600 70%);opacity:0;transition:opacity 2.4s ease .5s;pointer-events:none}
+.is-in .hero::before{opacity:1}
+.hero>.w{position:relative}
+.over{font-size:clamp(15px,1.3vw,17px);color:var(--mut);letter-spacing:.02em}
+.word{display:flex;justify-content:center;align-items:baseline;font-weight:300;font-size:clamp(88px,23vw,280px);line-height:1;letter-spacing:.015em;margin-top:clamp(10px,2vw,24px);color:var(--vio)}
+.word .o{position:relative;display:inline-block;width:.75em;height:.7em;margin-bottom:-.012em;clip-path:inset(-60% -60% 0 -60%)}
+.word .o i{position:absolute;left:50%;top:0;width:.69em;height:.69em;margin-left:-.345em;border-radius:50%;background:radial-gradient(circle at 38% 34%,var(--sol2),var(--sol) 62%);box-shadow:0 0 0 0 #F6B42C00}
+.js .word .o i{transform:translateY(105%)}
+.js.is-in .word .o i{transform:none;box-shadow:0 0 .22em .04em #F6B42C55;transition:transform 1.7s cubic-bezier(.22,1,.36,1) .15s,box-shadow 1.6s ease 1.2s}
+.horizon{height:1.5px;background:var(--vio);margin-top:clamp(6px,1vw,14px);transform-origin:center}
+.js .horizon{transform:scaleX(.1);opacity:0}
+.js.is-in .horizon{transform:none;opacity:1;transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity .6s}
+.hero h1{font-size:clamp(20px,2.4vw,30px);font-weight:400;margin-top:clamp(22px,3vw,34px)}
+.hero .lead{margin-inline:auto}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.xmas{display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--white);color:var(--vio);text-decoration:none;font-size:15.5px;box-shadow:0 1px 0 var(--line)}
+.xmas i{width:12px;height:12px;border-radius:50%;background:var(--sol)}
+
+/* listino */
+.list-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(30px,4vw,46px)}
+.seg button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--white);color:var(--mut);font:700 15px/1 var(--f);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button[aria-selected="true"]{background:var(--vio);color:var(--lil);box-shadow:none}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:26px;align-items:start}
+.panel[hidden]{display:none}
+.panel p.cat{color:var(--mut);margin-bottom:8px;max-width:56ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row .n{font-weight:700;font-size:18px}
+.row .d{grid-column:1;color:var(--mut);font-size:15.5px}
+.row .p{grid-row:1/span 2;grid-column:2;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .add{grid-row:1/span 2;grid-column:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--white);color:var(--vio);box-shadow:inset 0 0 0 1.5px var(--vio);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.row .add svg{width:18px;height:18px;transition:transform .3s}
+.row .add[aria-pressed="true"]{background:var(--vio);color:var(--sol)}
+.row .add[aria-pressed="true"] svg{transform:rotate(45deg)}
+.note{margin-top:20px;font-size:15px;color:var(--mut);max-width:60ch}
+.note b{color:var(--vio)}
+
+.appt{position:sticky;top:96px;background:var(--white);border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 40px 80px -50px #2D1D5A55}
+.appt h3{font-size:28px}
+.sel{margin-top:14px;min-height:28px}
+.sel li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.sel .empty{color:var(--mut);border:0}
+.tot{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}
+fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
+legend,.lb{display:block;font-weight:700;font-size:15.5px;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;min-height:46px;min-width:46px;padding:4px 14px;border-radius:14px;background:var(--lil);font-size:15px;line-height:1.15;text-align:center}
+.chip span small{font-size:12.5px;color:var(--mut)}
+.chip input:checked+span{background:var(--vio);color:var(--lil)}
+.chip input:checked+span small{color:#D9D1F0}
+.chip input:focus-visible+span{outline:3px solid var(--uv);outline-offset:2px}
+input[type=text],textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:0;background:var(--lil);color:var(--vio);font-size:16px;font-family:var(--f)}
+textarea{min-height:84px;resize:vertical}
+input[type=text]:focus-visible,textarea:focus-visible{outline:3px solid var(--uv);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:10px;font-size:15.5px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--vio)}
+.appt .btn{width:100%;margin-top:18px}
+.appt .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.appt .hint{margin-top:10px;font-size:14px;color:var(--mut)}
+.float{position:fixed;left:16px;right:16px;bottom:60px;z-index:60;display:none}
+.float a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 20px;border-radius:999px;background:var(--vio);color:var(--lil);text-decoration:none;font-weight:700;box-shadow:0 20px 40px -16px #2D1D5A99}
+.float a span:last-child{color:var(--sol)}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr}.appt{position:static}.has-sel .float{display:block}.has-sel.appt-vis .float{display:none}}
+
+/* abbonamenti */
+.packs{background:var(--white)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(30px,4vw,50px)}
+.pk article{border-radius:22px;background:var(--lil);padding:26px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.pk h3{font-size:24px;font-weight:400}
+.pk .pr{font-size:42px;font-weight:300;margin-top:4px}
+.pk .pr small{font-size:15px;color:var(--mut);font-weight:400}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.dots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--vio)}
+.dots i:nth-child(-n+3){background:var(--sol);box-shadow:none}
+.pk p{color:var(--mut);font-size:15.5px}
+@media (max-width:820px){.pk{grid-template-columns:1fr}}
+
+/* buono regalo */
+.gift{background:var(--vio);color:var(--lil)}
+.gift .lead{color:#CFC6EA}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(30px,4vw,54px);align-items:start}
+.card{position:sticky;top:100px}
+.card svg{width:100%;height:auto;border-radius:22px;box-shadow:0 50px 90px -40px #000}
+.card p{margin-top:14px;font-size:14.5px;color:#CFC6EA}
+.gift legend,.gift .lb{color:var(--lil)}
+.gift .chip span{background:#ffffff14;color:var(--lil)}
+.gift .chip input:checked+span{background:var(--sol);color:var(--vio)}
+.gift input[type=text],.gift textarea{background:#ffffff14;color:var(--lil)}
+.gift input::placeholder,.gift textarea::placeholder{color:#CFC6EAaa}
+.gift select{width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:0;background:#ffffff14;color:var(--lil);font:400 16px var(--f)}
+.gift select option{color:var(--vio)}
+.gift .btn{margin-top:22px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt{display:block;text-align:right;font-size:13px;color:#CFC6EA;margin-top:4px}
+@media (max-width:900px){.gg{grid-template-columns:1fr}.card{position:static}}
+
+/* proposta */
+.tagp{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:var(--sol);color:var(--vio);font-size:14px;font-weight:700}
+.lg{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:clamp(30px,4vw,50px)}
+.lg figure{position:relative;border-radius:24px;display:grid;place-items:center;min-height:250px;padding:40px 22px}
+.lg figcaption{position:absolute;left:18px;bottom:14px;font-size:14px}
+.lg .a{background:var(--white)}.lg .b{background:var(--vio);color:var(--lil)}
+.lg .c{background:var(--sol)}.lg .d{background:var(--lil2)}
+.lg svg{width:min(100%,360px);height:auto}
+.lg .b svg,.lg .c svg,.lg .d svg{width:min(100%,180px)}
+.lg .c svg{width:min(100%,120px)}
+@media (max-width:760px){.lg{grid-template-columns:1fr 1fr}.lg .a{grid-column:1/-1}.lg figure{min-height:190px}}
+.shop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.shop figure svg{width:100%;height:auto;border-radius:24px}
+.shop h3,.stamp h3{font-size:clamp(26px,2.6vw,34px)}
+.shop p,.stamp p{color:var(--mut);margin-top:10px;max-width:44ch}
+@media (max-width:860px){.shop{grid-template-columns:1fr}}
+.stamp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cards2 svg{width:100%;height:auto;border-radius:12px;box-shadow:0 26px 50px -30px #2D1D5A88}
+.cards2 figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+@media (max-width:860px){.stamp{grid-template-columns:1fr}}
+@media (max-width:520px){.cards2{grid-template-columns:1fr}}
+
+/* dove */
+.dove{background:var(--white)}
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.hrs li{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hrs li span:last-child{color:var(--mut);text-align:right}
+.ctc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.info{margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--lil);font-size:15.5px;color:var(--mut)}
+.info b{color:var(--vio)}
+@media (max-width:760px){.dv{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .word .o i,.js .horizon{transform:none!important;opacity:1!important;transition:none!important}
+  .hero::before{transition:none;opacity:1}
+  .row .add svg{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per SOLEA, San Prisco" data-note="Anteprima preparata da Umbra per SOLEA. Trattamenti, durate, prezzi, abbonamenti, orari e indirizzo sono d'esempio; logo, insegna e stampati sono una proposta da rifinire insieme.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sol-word" viewBox="0 0 272 100">
+      <text x="0" y="84" font-family="Sul,sans-serif" font-weight="300" font-size="100" fill="currentColor">S</text>
+      <circle cx="91" cy="50.5" r="34.5" style="fill:var(--sun,#F6B42C)"/>
+      <text x="130" y="84" font-family="Sul,sans-serif" font-weight="300" font-size="100" fill="currentColor">LEA</text>
+    </symbol>
+    <symbol id="sol-icon" viewBox="0 0 100 100">
+      <clipPath id="hz"><rect x="0" y="0" width="100" height="66"/></clipPath>
+      <circle cx="50" cy="66" r="34" clip-path="url(#hz)" style="fill:var(--sun,#F6B42C)"/>
+      <rect x="6" y="70" width="88" height="3" fill="currentColor"/>
+      <rect x="22" y="79" width="56" height="3" fill="currentColor" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="w">
+    <a class="mk" href="#top" aria-label="SOLEA, torna su"><svg viewBox="0 0 272 100" aria-hidden="true"><use href="#sol-word"/></svg></a>
+    <nav aria-label="Sezioni"><a href="#listino">Listino</a><a href="#abbonamenti">Abbonamenti</a><a href="#buono">Buoni regalo</a><a href="#proposta">Logo e insegna</a></nav>
+    <a class="btn btn--v" href="#listino">Prenota</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <p class="over fx" style="--i:0">San Prisco, Caserta</p>
+    <div class="word" aria-hidden="true"><span>S</span><span class="o"><i></i></span><span>LEA</span></div>
+    <div class="horizon" aria-hidden="true"></div>
+    <h1 id="h1" class="fx" style="--i:3">Centro abbronzatura ed estetica avanzata, per donna e per uomo.</h1>
+    <p class="lead fx" style="--i:4">Docce solari e lettini, viso e corpo con i macchinari, massaggi olistici e unghie. Scegli i trattamenti, il giorno e la fascia: l'appuntamento lo chiedi su WhatsApp.</p>
+    <div class="cta fx" style="--i:5">
+      <a class="btn btn--v" href="#listino">Scegli e prenota</a>
+      <a class="btn btn--l" href="#buono">Regala un buono</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="listino" aria-labelledby="h-list" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="w">
+    <div class="list-h">
+      <div>
+        <h2 id="h-list">Il listino</h2>
+        <p class="lead">Tocca + sui trattamenti che vuoi: li ritrovi nell'appuntamento qui accanto. Prezzi e durate d'esempio.</p>
+      </div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Categorie del listino" id="seg"></div>
+    <div class="lgrid">
+      <div id="panels"></div>
+      <aside class="appt" id="appt" aria-labelledby="h-appt">
+        <h3 id="h-appt">Il tuo appuntamento</h3>
+        <ul class="sel" id="sel" aria-live="polite"></ul>
+        <div class="tot"><span id="dur">0 minuti</span><span id="sum">0 €</span></div>
+        <fieldset><legend>Giorno</legend><div class="chips" id="days"></div></fieldset>
+        <fieldset><legend>Fascia</legend><div class="chips" id="slots"></div></fieldset>
+        <div style="margin-top:20px"><label class="lb" for="nm">Nome</label><input type="text" id="nm" autocomplete="given-name" placeholder="Come ti chiami"></div>
+        <label class="check"><input type="checkbox" id="first"> È la mia prima volta da SOLEA</label>
+        <a class="btn btn--v" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          Chiedi l'appuntamento</a>
+        <p class="hint" id="hint">Scegli almeno un trattamento dal listino.</p>
+      </aside>
+    </div>
+    <p class="note"><b>Lampade e docce UV:</b> non sono consentite ai minori di 18 anni. Alla prima seduta compiliamo insieme la scheda sul fototipo e decidiamo tempi e frequenza.</p>
+  </div>
+</section>
+
+<section class="sec packs" id="abbonamenti" aria-labelledby="h-pk">
+  <div class="w">
+    <h2 id="h-pk">Abbonamenti</h2>
+    <p class="lead">Una tessera, un timbro a ogni seduta. Pacchetti e prezzi d'esempio.</p>
+    <div class="pk">
+      <article><h3>10 docce solari</h3><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="pr">65 € <small>invece di 80 €</small></p><p>Da usare in sei mesi, anche condivisa con una persona di famiglia.</p></article>
+      <article><h3>5 lettini integrali</h3><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="pr">45 € <small>invece di 50 €</small></p><p>Tempi decisi insieme alla prima seduta, in base alla scheda.</p></article>
+      <article><h3>5 pressoterapie</h3><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="pr">150 € <small>invece di 175 €</small></p><p>Sedute da 40 minuti, da fissare quando ti è comodo.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec gift" id="buono" aria-labelledby="h-gift">
+  <div class="w">
+    <h2 id="h-gift">Buono regalo per Natale</h2>
+    <p class="lead">Scegli valore, nomi e dedica: il buono si compone mentre scrivi. Poi chiedilo su WhatsApp, cartoncino da ritirare o PDF.</p>
+    <div class="gg">
+      <div class="card">
+        <svg viewBox="0 0 600 360" role="img" aria-label="Anteprima del buono regalo" id="gcard">
+          <defs>
+            <radialGradient id="gsun" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FFD873"/><stop offset=".62" stop-color="#F6B42C"/></radialGradient>
+            <clipPath id="gclip"><rect width="600" height="360" rx="22"/></clipPath>
+          </defs>
+          <g clip-path="url(#gclip)">
+            <rect width="600" height="360" fill="#F4F0FA"/>
+            <circle cx="470" cy="300" r="150" fill="url(#gsun)"/>
+            <rect x="0" y="298" width="600" height="62" fill="#2D1D5A"/>
+            <rect x="0" y="296" width="600" height="2" fill="#2D1D5A"/>
+            <g transform="translate(40 40) scale(.5)" style="color:#2D1D5A"><use href="#sol-word" width="272" height="100"/></g>
+            <text x="40" y="118" font-family="Sul,sans-serif" font-size="17" fill="#5A5075">Buono regalo</text>
+            <text x="40" y="186" font-family="Sul,sans-serif" font-weight="300" font-size="50" fill="#2D1D5A" id="gVal">50 €</text>
+            <text x="40" y="226" font-family="Sul,sans-serif" font-weight="700" font-size="19" fill="#2D1D5A" id="gTo">per Giulia</text>
+            <text x="40" y="254" font-family="Sul,sans-serif" font-size="16" fill="#5A5075" id="gMsg">Buon Natale!</text>
+            <text x="40" y="334" font-family="Sul,sans-serif" font-size="15" fill="#F4F0FA" id="gFrom">da Marco</text>
+            <text x="560" y="334" text-anchor="end" font-family="Sul,sans-serif" font-size="13" fill="#CFC6EA">San Prisco · WhatsApp 392 595 2999</text>
+          </g>
+        </svg>
+        <p>Formato 21 × 12,6 cm, stampato su cartoncino; validità e condizioni d'esempio.</p>
+      </div>
+      <form id="gf" novalidate>
+        <fieldset style="margin-top:0"><legend>Valore</legend><div class="chips" id="vals"></div></fieldset>
+        <div id="trtBox" hidden style="margin-top:14px"><label class="lb" for="trt">Trattamento</label><select id="trt"></select></div>
+        <div class="two" style="margin-top:20px">
+          <div><label class="lb" for="gto">Per</label><input type="text" id="gto" placeholder="Giulia"></div>
+          <div><label class="lb" for="gfr">Da parte di</label><input type="text" id="gfr" placeholder="Marco"></div>
+        </div>
+        <div style="margin-top:16px"><label class="lb" for="gmsg">Dedica</label><textarea id="gmsg" maxlength="60" placeholder="Buon Natale!"></textarea><span class="cnt" id="gcnt">0/60</span></div>
+        <fieldset><legend>Come lo vuoi</legend><div class="chips" id="how"></div></fieldset>
+        <a class="btn btn--s" id="gwa" href="#" target="_blank" rel="noopener">Chiedi il buono su WhatsApp</a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proposta" aria-labelledby="h-kit">
+  <div class="w">
+    <span class="tagp">Proposta Umbra per l'apertura</span>
+    <h2 id="h-kit" style="margin-top:18px">Il marchio è un sole che sorge nella O.</h2>
+    <p class="lead">Lo stesso segno sull'insegna, sulla tessera, sui buoni e sui social. È una proposta: proporzioni, colori e scritte si decidono insieme.</p>
+    <div class="lg">
+      <figure class="a"><svg viewBox="0 0 272 100" style="color:#2D1D5A" role="img" aria-label="Logo SOLEA su bianco"><use href="#sol-word"/></svg><figcaption>Logo principale</figcaption></figure>
+      <figure class="b"><svg viewBox="0 0 272 100" style="color:#F4F0FA" role="img" aria-label="Logo SOLEA su viola"><use href="#sol-word"/></svg><figcaption>Su viola</figcaption></figure>
+      <figure class="c"><svg viewBox="0 0 100 100" style="color:#2D1D5A;--sun:#FFFFFF" role="img" aria-label="Simbolo SOLEA: sole sull'orizzonte"><use href="#sol-icon"/></svg><figcaption>Simbolo per social e vetrofanie</figcaption></figure>
+      <figure class="d"><svg viewBox="0 0 100 100" style="color:#2D1D5A" role="img" aria-label="Simbolo SOLEA su lilla"><use href="#sol-icon"/></svg><figcaption>Simbolo su lilla</figcaption></figure>
+    </div>
+
+    <div class="shop">
+      <figure>
+        <svg viewBox="0 0 800 540" role="img" aria-label="Vetrina d'esempio con l'insegna SOLEA e il simbolo del sole sulla vetrata">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#F4F0FA"/></linearGradient></defs>
+          <rect width="800" height="540" fill="url(#sky)"/>
+          <rect x="60" y="30" width="680" height="480" fill="#EFE7DA"/>
+          <g fill="#E2D6C3"><rect x="60" y="30" width="680" height="14"/><rect x="60" y="214" width="680" height="10"/></g>
+          <g>
+            <rect x="110" y="70" width="120" height="120" fill="#8FA9C4"/><rect x="110" y="150" width="120" height="40" fill="#E2D6C3"/>
+            <rect x="340" y="70" width="120" height="120" fill="#8FA9C4"/><rect x="340" y="150" width="120" height="40" fill="#E2D6C3"/>
+            <rect x="570" y="70" width="120" height="120" fill="#8FA9C4"/><rect x="570" y="150" width="120" height="40" fill="#E2D6C3"/>
+            <g stroke="#6B6157" stroke-width="3" fill="none"><path d="M96 150 H244 M326 150 H474 M556 150 H704"/><path d="M106 150 V190 M126 150 V190 M146 150 V190 M166 150 V190 M186 150 V190 M206 150 V190 M226 150 V190 M336 150 V190 M356 150 V190 M376 150 V190 M396 150 V190 M416 150 V190 M436 150 V190 M456 150 V190 M566 150 V190 M586 150 V190 M606 150 V190 M626 150 V190 M646 150 V190 M666 150 V190 M686 150 V190"/></g>
+          </g>
+          <rect x="96" y="246" width="608" height="74" rx="4" fill="#2D1D5A"/>
+          <g transform="translate(290 254) scale(.58)" style="color:#F4F0FA"><use href="#sol-word" width="272" height="100"/></g>
+          <rect x="96" y="336" width="608" height="174" fill="#3B3355"/>
+          <rect x="110" y="346" width="380" height="164" fill="#C9C1E6"/>
+          <rect x="110" y="346" width="380" height="164" fill="#8C78E6" opacity=".35"/>
+          <rect x="110" y="400" width="380" height="54" fill="#F4F0FA" opacity=".86"/>
+          <g transform="translate(130 404) scale(.46)" style="color:#2D1D5A"><use href="#sol-icon" width="100" height="100"/></g>
+          <text x="186" y="434" font-family="Sul,sans-serif" font-size="17" fill="#2D1D5A">abbronzatura ed estetica avanzata</text>
+          <rect x="506" y="346" width="184" height="164" fill="#C9C1E6"/>
+          <rect x="506" y="346" width="184" height="164" fill="#8C78E6" opacity=".25"/>
+          <rect x="596" y="346" width="4" height="164" fill="#3B3355"/>
+          <rect x="580" y="420" width="10" height="34" rx="3" fill="#F6B42C"/>
+          <g transform="translate(718 420)"><path d="M-14 90 h28 l-4 -34 h-20z" fill="#2D1D5A"/><path d="M0 56 C-30 30 -26 -10 0 -30 C26 -10 30 30 0 56Z" fill="#5E8C6A"/></g>
+          <rect x="0" y="510" width="800" height="30" fill="#BDB4A6"/>
+        </svg>
+      </figure>
+      <div>
+        <h3>Insegna e vetrofania</h3>
+        <p>Cassonetto viola con il logo chiaro e il sole retroilluminato; sulla vetrata una fascia satinata che lascia luce ma protegge la privacy delle cabine. Facciata disegnata a titolo d'esempio.</p>
+      </div>
+    </div>
+
+    <div class="stamp">
+      <div>
+        <h3>Da stampare</h3>
+        <p>La tessera degli abbonamenti, con un sole da timbrare a ogni seduta, e il biglietto da visita con il WhatsApp per prenotare. Il buono regalo è quello che hai composto sopra.</p>
+      </div>
+      <div class="cards2">
+        <figure>
+          <svg viewBox="0 0 340 214" role="img" aria-label="Tessera abbonamento dieci sedute">
+            <rect width="340" height="214" rx="14" fill="#FFFFFF"/>
+            <g transform="translate(22 20) scale(.36)" style="color:#2D1D5A"><use href="#sol-word" width="272" height="100"/></g>
+            <text x="318" y="44" text-anchor="end" font-family="Sul,sans-serif" font-size="13" fill="#5A5075">Tessera 10 docce</text>
+            <g id="punch"></g>
+            <text x="22" y="190" font-family="Sul,sans-serif" font-size="13" fill="#5A5075">Nome ______________________</text>
+          </svg>
+          <figcaption>Tessera abbonamento, 8,5 × 5,4 cm</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 340 214" role="img" aria-label="Biglietto da visita SOLEA">
+            <rect width="340" height="214" rx="14" fill="#2D1D5A"/>
+            <circle cx="300" cy="214" r="92" fill="#F6B42C"/>
+            <rect y="212" width="340" height="2" fill="#F4F0FA"/>
+            <g transform="translate(22 24) scale(.4)" style="color:#F4F0FA"><use href="#sol-word" width="272" height="100"/></g>
+            <text x="22" y="104" font-family="Sul,sans-serif" font-size="13" fill="#CFC6EA">Centro abbronzatura</text>
+            <text x="22" y="122" font-family="Sul,sans-serif" font-size="13" fill="#CFC6EA">ed estetica avanzata</text>
+            <text x="22" y="160" font-family="Sul,sans-serif" font-weight="700" font-size="15" fill="#F4F0FA">WhatsApp 392 595 2999</text>
+            <text x="22" y="182" font-family="Sul,sans-serif" font-size="13" fill="#CFC6EA">San Prisco (CE)</text>
+          </svg>
+          <figcaption>Biglietto da visita, 8,5 × 5,4 cm</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dove" id="dove" aria-labelledby="h-dove">
+  <div class="w dv">
+    <div>
+      <h2 id="h-dove">A San Prisco</h2>
+      <p class="lead">L'indirizzo con la mappa e il parcheggio più vicino vanno qui: lo aggiungiamo appena ce lo date.</p>
+      <div class="ctc">
+        <a class="btn btn--v" id="wa2" href="#" target="_blank" rel="noopener">Scrivi su WhatsApp</a>
+        <a class="btn btn--l" href="tel:+393925952999">Chiama il 392 595 2999</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="lb" style="font-size:18px">Orari d'esempio</h3>
+      <ul class="hrs">
+        <li><span>Lunedì – venerdì</span><span>9:00 – 20:30</span></li>
+        <li><span>Sabato</span><span>9:00 – 18:00</span></li>
+        <li><span>Domenica</span><span>chiuso</span></li>
+      </ul>
+      <p class="info"><b>Su appuntamento</b> per estetica, massaggi e unghie; docce solari anche al momento, se la cabina è libera.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="float" id="float"><a href="#appt"><span id="fl">1 trattamento</span><span>Prenota</span></a></div>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Per l'apertura: sito, prenotazioni, buoni regalo e grafica, insieme.</h2>
+    <ul>
+      <li><b>Sito del centro</b>Listino, abbonamenti, orari e dove siete, leggero dal telefono e con il vostro dominio.</li>
+      <li><b>Prenotazione guidata</b>Trattamenti, giorno e fascia arrivano su WhatsApp in un messaggio già completo.</li>
+      <li><b>Contenuti aggiornabili</b>Prezzi, pacchetti e promozioni li cambiate voi, in pochi minuti.</li>
+      <li><b>Logo, insegna e stampati</b>Proposta da rifinire insieme; tessere, buoni e biglietti escono pronti per la tipografia.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per SOLEA, San Prisco. Trattamenti, prezzi, pacchetti e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var NUM='393925952999';
+  var C=[
+    {k:'sole',n:'Abbronzatura',d:'Docce solari, lettini e viso. Anche abbronzatura spray, senza UV.',it:[
+      ['Doccia solare',8,8],['Lettino integrale',12,10],['Lampada viso',10,5],['Abbronzatura spray, senza UV',20,25]]},
+    {k:'viso',n:'Viso e corpo',d:'Trattamenti estetici di base e con i macchinari, per donna e per uomo.',it:[
+      ['Pulizia del viso',60,45],['Viso con radiofrequenza',45,60],['Pressoterapia',40,35],['Ceretta gambe intere',30,25]]},
+    {k:'mass',n:'Massaggi',d:'Massaggi olistici in cabina riservata, con luce bassa e musica.',it:[
+      ['Massaggio olistico',50,45],['Massaggio schiena',30,30],['Massaggio con pietre calde',60,55]]},
+    {k:'mani',n:'Unghie',d:'Mani e piedi, con smalto classico o semipermanente.',it:[
+      ['Manicure con semipermanente',45,25],['Ricostruzione in gel',90,45],['Pedicure estetico',50,30]]}
+  ];
+  var sel=[],seg=document.getElementById('seg'),panels=document.getElementById('panels');
+  var plus='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  C.forEach(function(c,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tb-'+c.k;b.setAttribute('aria-controls','pn-'+c.k);b.setAttribute('aria-selected',i===0);b.tabIndex=i===0?0:-1;b.textContent=c.n;seg.appendChild(b);
+    var p=document.createElement('div');p.className='panel';p.id='pn-'+c.k;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tb-'+c.k);p.hidden=i!==0;
+    var h='<p class="cat">'+c.d+'</p>';
+    c.it.forEach(function(x,j){var id=c.k+j;h+='<div class="row"><span class="n">'+x[0]+'</span><span class="d">'+x[1]+' minuti</span><span class="p">'+x[2]+' €</span><button type="button" class="add" data-id="'+id+'" aria-pressed="false" aria-label="Aggiungi '+x[0]+'">'+plus+'</button></div>'});
+    p.innerHTML=h;panels.appendChild(p)});
+  var tabs=[].slice.call(seg.children);
+  function selTab(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
+  tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selTab(j);tabs[j].focus()}}});
+  function item(id){var c=C.filter(function(q){return id.indexOf(q.k)===0})[0];return c.it[+id.slice(c.k.length)]}
+  panels.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;var id=b.getAttribute('data-id'),k=sel.indexOf(id),x=item(id);
+    if(k<0){sel.push(id);b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Togli '+x[0])}else{sel.splice(k,1);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Aggiungi '+x[0])}upd()});
+
+  // giorni: i prossimi sei giorni di apertura (domenica chiuso)
+  var days=document.getElementById('days'),dd=[],t=new Date();t.setHours(12,0,0,0);
+  for(var i=0;dd.length<6;i++){var x=new Date(t);x.setDate(t.getDate()+i);if(x.getDay()!==0)dd.push(x)}
+  dd.forEach(function(x,i){var l=document.createElement('label');l.className='chip';var wd=x.toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');
+    l.innerHTML='<input type="radio" name="day" value="'+i+'"'+(i===1?' checked':'')+'><span>'+wd+'<small>'+x.getDate()+' '+x.toLocaleDateString('it-IT',{month:'short'}).replace('.','')+'</small></span>';days.appendChild(l)});
+  var S=[['Mattina','9–13'],['Pomeriggio','13–17'],['Sera','17–20:30']],slots=document.getElementById('slots');
+  S.forEach(function(s,i){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="slot" value="'+i+'"'+(i===1?' checked':'')+'><span>'+s[0]+'<small>'+s[1]+'</small></span>';slots.appendChild(l)});
+  var nm=document.getElementById('nm'),first=document.getElementById('first');
+  document.getElementById('appt').addEventListener('change',upd);nm.addEventListener('input',upd);
+
+  function upd(){
+    var ul=document.getElementById('sel'),tot=0,min=0;ul.innerHTML='';
+    if(!sel.length)ul.innerHTML='<li class="empty">Nessun trattamento scelto.</li>';
+    sel.forEach(function(id){var x=item(id);tot+=x[2];min+=x[1];var li=document.createElement('li');li.innerHTML='<span>'+x[0]+'</span><span>'+x[2]+' €</span>';ul.appendChild(li)});
+    document.getElementById('dur').textContent=min+' minuti';document.getElementById('sum').textContent=tot+' €';
+    var di=+days.querySelector('input:checked').value,si=+slots.querySelector('input:checked').value,day=dd[di];
+    var dl=day.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+    var m='Ciao Alessandro, vorrei prenotare da SOLEA:\n'+sel.map(function(id){var x=item(id);return '• '+x[0]+' ('+x[1]+' min)'}).join('\n')+
+      '\nGiorno: '+dl+', '+S[si][0].toLowerCase()+' ('+S[si][1]+')\nNome: '+(nm.value.trim()||'…')+(first.checked?'\nÈ la mia prima volta da voi.':'')+'\nGrazie!';
+    var a=document.getElementById('wa');a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(m);
+    var on=sel.length>0;if(on){a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}else{a.setAttribute('aria-disabled','true');a.tabIndex=-1}
+    document.getElementById('hint').textContent=on?'Totale indicativo: '+tot+' €. L\'orario preciso te lo conferma Alessandro.':'Scegli almeno un trattamento dal listino.';
+    document.body.classList.toggle('has-sel',on);
+    document.getElementById('fl').textContent=sel.length+(sel.length===1?' trattamento':' trattamenti')+', '+tot+' €';
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){document.body.classList.toggle('appt-vis',e[0].isIntersecting)},{threshold:.15}).observe(document.getElementById('appt'))}
+
+  // buono regalo
+  var V=['30 €','50 €','80 €','100 €','Un trattamento'],vals=document.getElementById('vals'),trt=document.getElementById('trt'),trtBox=document.getElementById('trtBox');
+  V.forEach(function(v,i){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="val" value="'+i+'"'+(i===1?' checked':'')+'><span>'+v+'</span>';vals.appendChild(l)});
+  C.forEach(function(c){c.it.forEach(function(x){var o=document.createElement('option');o.textContent=x[0]+' ('+x[2]+' €)';o.value=x[0];trt.appendChild(o)})});
+  trt.value='Massaggio olistico';
+  var H=['Cartoncino da ritirare','PDF su WhatsApp'],how=document.getElementById('how');
+  H.forEach(function(v,i){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="how" value="'+i+'"'+(i===0?' checked':'')+'><span>'+v+'</span>';how.appendChild(l)});
+  var gto=document.getElementById('gto'),gfr=document.getElementById('gfr'),gmsg=document.getElementById('gmsg');
+  document.getElementById('gf').addEventListener('input',gup);document.getElementById('gf').addEventListener('change',gup);
+  function gup(){
+    var vi=+vals.querySelector('input:checked').value,tr=vi===4;trtBox.hidden=!tr;
+    var val=tr?trt.value:V[vi],to=gto.value.trim(),fr=gfr.value.trim(),ms=gmsg.value.trim(),hw=H[+how.querySelector('input:checked').value];
+    var gv=document.getElementById('gVal');gv.textContent=val;gv.setAttribute('font-size',tr?(val.length>22?26:32):50);
+    document.getElementById('gTo').textContent='per '+(to||'Giulia');
+    document.getElementById('gFrom').textContent='da '+(fr||'Marco');
+    document.getElementById('gMsg').textContent=ms||'Buon Natale!';
+    document.getElementById('gcnt').textContent=gmsg.value.length+'/60';
+    var m='Ciao Alessandro, vorrei un buono regalo SOLEA per Natale.\nValore: '+val+'\nPer: '+(to||'…')+'\nDa parte di: '+(fr||'…')+(ms?'\nDedica: «'+ms+'»':'')+'\nLo preferisco: '+hw.toLowerCase()+'.\nCome posso pagarlo?';
+    document.getElementById('gwa').href='https://wa.me/'+NUM+'?text='+encodeURIComponent(m);
+  }
+
+  // tessera: 10 soli da timbrare
+  var pg=document.getElementById('punch'),ns='http://www.w3.org/2000/svg';
+  for(var k=0;k<10;k++){var c=document.createElementNS(ns,'circle'),cx=40+(k%5)*64,cy=88+Math.floor(k/5)*52;c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',18);
+    if(k<3){c.setAttribute('fill','#F6B42C')}else{c.setAttribute('fill','none');c.setAttribute('stroke','#2D1D5A');c.setAttribute('stroke-width','1.5');c.setAttribute('stroke-dasharray','3 4')}pg.appendChild(c)}
+
+  document.getElementById('wa2').href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Ciao Alessandro, vorrei qualche informazione su SOLEA.');
+  upd();gup();
+})();
+</script>
+</body>
+</html>

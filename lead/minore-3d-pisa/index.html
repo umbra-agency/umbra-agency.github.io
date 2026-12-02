@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MinoRe 3D · Puzzle 3D in legno nel centro di Pisa · anteprima</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Tilt;src:url(../lib/fonts/tilt-warp-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lex;src:url(../lib/fonts/lexend-deca-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* foglio di istruzioni (blu), compensato di betulla, bordo bruciato dal laser, evidenziatore giallo */
+  --blu:#1C3DB8; --blu2:#2A4FD0; --carta:#EEF2FB; --bet:#E8C98F; --bet2:#D2A862; --bru:#4A2913; --gia:#FFD23F; --ink:#14204F; --mut:#46507A; --line:#14204F22;
+  --h:Tilt,"Arial Black",sans-serif; --b:Lex,system-ui,sans-serif; --pad:clamp(18px,4.4vw,64px);
+}
+html{scroll-padding-top:80px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--carta)}
+:focus-visible{outline:3px solid var(--gia);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,62px)}
+p{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lead{color:var(--mut);max-width:52ch;margin-top:14px;font-size:clamp(17px,1.35vw,19px)}
+.sec{padding-block:clamp(72px,10vw,136px)}
+.grid-bg{background-color:var(--blu);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:28px 28px;color:#fff}
+.grid-bg .lead{color:#D6DEFA}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;border:0;font:600 16px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn--w{background:var(--bet);color:var(--bru);box-shadow:0 4px 0 var(--bet2)}
+.btn--w:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--bet2)}
+.btn--w:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bet2)}
+.btn--b{background:var(--ink);color:#fff;box-shadow:0 4px 0 #000a}
+.btn--l{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:40;background:var(--carta);border-bottom:2px solid var(--ink)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.logo{display:block;width:150px;color:var(--ink)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{padding:12px;color:var(--mut);text-decoration:none;font-size:15.5px}
+.bar nav a:hover{color:var(--ink)}
+.bag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px/1 var(--b)}
+.bag b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--gia);color:var(--ink);font-size:13px}
+.bag.bump b{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.45)}}
+@media (max-width:880px){.bar nav{display:none}.logo{width:128px}}
+
+/* hero */
+.hero{padding-block:clamp(36px,6vw,80px) clamp(60px,8vw,110px);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero .k{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--gia);color:var(--ink);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(52px,7.2vw,106px);line-height:.94;margin-top:18px}
+.hero h1 .wd{display:inline-block;white-space:nowrap}
+.hero h1 .ch{display:inline-block;font-variation-settings:"XROT" 0,"YROT" 0}
+.js .hero h1 .ch{font-variation-settings:"XROT" 45,"YROT" -40;opacity:0}
+.js.is-in .hero h1.go .ch{font-variation-settings:"XROT" 0,"YROT" 0;opacity:1;transition:font-variation-settings 1.1s cubic-bezier(.2,1.4,.4,1),opacity .4s;transition-delay:calc(var(--c)*45ms)}
+.hero .sub{font:400 clamp(22px,2.4vw,32px)/1.15 var(--h);margin-top:14px;color:var(--blu)}
+.hero .lead{margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.build{position:relative}
+.build svg{width:100%;height:auto;overflow:visible}
+.pc{transform-box:fill-box;transform-origin:center}
+.js .pc{transform:translate(var(--dx),var(--dy)) rotate(-4deg)}
+.js.is-in .build.go .pc{transform:none;transition:transform 1s cubic-bezier(.5,-.25,.25,1.25);transition-delay:calc(1.1s + var(--o)*170ms)}
+.js .pc-shadow{opacity:0}
+.js.is-in .build.go .pc-shadow{opacity:1;transition:opacity .6s 2.4s}
+.build figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:6px}
+@media (max-width:860px){.hero .w{grid-template-columns:1fr;gap:0}.hero .txt{display:contents}.hero .k{order:1;justify-self:start}.hero h1{order:2}.hero .sub{order:3}.build{order:4;max-width:400px;width:100%;margin:14px auto 0}.hero .lead{order:5}.hero .cta{order:6}}
+
+/* vetrina */
+.filters{display:grid;gap:14px;margin-top:clamp(28px,4vw,44px)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow>span{font-weight:600;font-size:15px;min-width:86px}
+.fb{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#fff;color:var(--ink);font:500 15px/1 var(--b);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fb[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1.5px var(--line)}
+.card[hidden]{display:none}
+.card.rec{box-shadow:0 0 0 3px var(--gia),0 0 0 5px var(--ink)}
+.card .pic{position:relative;aspect-ratio:4/3;background-color:var(--blu);background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:20px 20px;display:grid;place-items:center}
+.card .pic svg{width:58%;height:auto}
+.card .pic .rb{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:8px;background:var(--gia);color:var(--ink);font-size:13px;font-weight:600}
+.card .bd{padding:18px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:24px}
+.card .ds{color:var(--mut);font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--mut)}
+.diff{display:inline-flex;gap:3px;align-items:center}
+.diff i{width:14px;height:14px;background:var(--line);clip-path:path("M0 3h4a2 2 0 1 1 4 0h4v4a2 2 0 1 0 0 4v3H0z")}
+.diff i.on{background:var(--blu)}
+.card .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.card .pr{font:400 26px/1 var(--h)}
+.keep{min-height:46px;padding:0 16px;border-radius:10px;border:0;background:var(--bet);color:var(--bru);font:600 15px/1 var(--b);cursor:pointer;box-shadow:0 3px 0 var(--bet2)}
+.keep[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
+.empty-f{margin-top:20px;color:var(--mut)}
+@media (max-width:560px){.cards{grid-template-columns:1fr;gap:12px}.card{flex-direction:row}.card .pic{aspect-ratio:auto;width:96px;flex:none;background-size:16px 16px}.card .pic svg{width:80%}.card .bd{padding:14px 14px 14px 16px;gap:6px;min-width:0}.card h3{font-size:21px}.meta{font-size:14px;gap:4px 10px}.card .pr{font-size:22px}.keep{padding:0 12px;font-size:14.5px}}
+
+/* quiz */
+.quiz .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.strip{display:flex;margin-top:30px}
+.strip svg{width:min(100%,360px);height:auto;overflow:visible}
+.strip .qp{transition:transform .6s cubic-bezier(.3,1.5,.5,1),fill .3s;transform-box:fill-box}
+.strip .qp.off{transform:translate(0,-26px) rotate(-8deg);fill:#ffffff22}
+.q{border:0;margin:0 0 22px;padding:0}
+.q legend{font:400 22px/1.2 var(--h);margin-bottom:12px;padding:0}
+.q .ops{display:flex;flex-wrap:wrap;gap:8px}
+.q label{position:relative}
+.q input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.q span{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:10px;background:#ffffff1a;color:#fff;font-size:15.5px}
+.q input:checked+span{background:var(--gia);color:var(--ink);font-weight:600}
+.q input:focus-visible+span{outline:3px solid var(--gia);outline-offset:2px}
+.res{margin-top:8px;padding:20px;border-radius:14px;background:#fff;color:var(--ink);min-height:120px}
+.res h3{font-size:22px}
+.res ul{margin-top:10px;display:grid;gap:8px}
+.res li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.res li:last-child{border:0}
+.res p{color:var(--mut);margin-top:6px}
+@media (max-width:860px){.quiz .w{grid-template-columns:1fr}}
+
+/* messi da parte */
+.keepbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+.klist{background:#fff;border-radius:16px;padding:20px;box-shadow:0 0 0 1.5px var(--line)}
+.klist li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.klist li:last-child{border-bottom:0}
+.klist .x{width:44px;height:44px;border-radius:10px;border:0;background:var(--carta);color:var(--ink);cursor:pointer;font-size:18px}
+.klist .none{display:block;color:var(--mut);border:0}
+.klist .tot{display:flex;justify-content:space-between;font-weight:600;margin-top:10px;padding-top:12px;border-top:2px solid var(--ink)}
+fieldset.f{border:0;margin:0 0 20px;padding:0;min-width:0}
+fieldset.f legend,.lb{display:block;font-weight:600;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;min-width:52px;padding:4px 14px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;line-height:1.15}
+.chip span small{font-size:12.5px;color:var(--mut)}
+.chip input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.chip input:checked+span small{color:#C9D3F7}
+.chip input:focus-visible+span{outline:3px solid var(--gia);outline-offset:2px}
+input[type=text]{width:100%;min-height:52px;padding:0 16px;border-radius:10px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-size:16px}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:12px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--blu)}
+.send{margin-top:20px;width:100%}
+.send[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.hint{font-size:14.5px;color:var(--mut);margin-top:10px}
+@media (max-width:860px){.keepbox{grid-template-columns:1fr}}
+
+/* laboratorio */
+.lab{background:var(--bet);color:var(--bru)}
+.lab .lead{color:#6B4526}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,48px);counter-reset:s}
+.steps li{position:relative;background:#F3DDB2;border-radius:14px;padding:66px 22px 22px;box-shadow:inset 0 0 0 1.5px #4A291326}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:22px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--bru);color:var(--bet);display:grid;place-items:center;font:400 20px/1 var(--h)}
+.steps h3{font-size:24px}
+.steps p{margin-top:6px;color:#6B4526;font-size:16px}
+.labf{display:flex;flex-wrap:wrap;align-items:end;gap:16px 24px;margin-top:30px}
+.lab .chip span{background:#F3DDB2;box-shadow:inset 0 0 0 1.5px #4A291333;color:var(--bru)}
+.lab .chip input:checked+span{background:var(--bru);color:var(--bet)}
+.lab .chip span small{color:#7a5634}
+.lab .chip input:checked+span small{color:#E8C98F}
+.step{display:inline-flex;align-items:center;border-radius:12px;background:#F3DDB2;box-shadow:inset 0 0 0 1.5px #4A291333}
+.step button{width:50px;height:50px;border:0;background:transparent;color:var(--bru);font:500 22px/1 var(--b);cursor:pointer;border-radius:12px}
+.step output{min-width:44px;text-align:center;font:400 22px/1 var(--h)}
+.lab .btn--b{background:var(--bru)}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+.en{background:#fff;border-radius:16px;padding:clamp(20px,3vw,30px);margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;box-shadow:inset 0 0 0 1.5px #4A291326;color:var(--ink)}
+.en b.fl{font:400 15px/1 var(--h);padding:8px 10px;border-radius:8px;background:var(--ink);color:#fff}
+.en p{color:var(--mut);max-width:60ch}
+.en h3{font-size:22px}
+
+/* proposta */
+.tagp{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--gia);color:var(--ink);font-weight:600;font-size:14px}
+.lgs{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-top:clamp(30px,4vw,50px)}
+.lgs figure{position:relative;border-radius:16px;min-height:240px;display:grid;place-items:center;padding:30px 20px 44px}
+.lgs figcaption{position:absolute;left:16px;bottom:12px;font-size:14px}
+.lgs .a{background:#fff;color:var(--ink)}
+.lgs .b{background:var(--bet);color:var(--bru)}
+.lgs .c{background:var(--ink);color:#fff}
+.lgs .a svg{width:min(100%,340px)}
+.lgs .b svg,.lgs .c svg{width:min(100%,130px)}
+@media (max-width:760px){.lgs{grid-template-columns:1fr 1fr}.lgs .a{grid-column:1/-1}.lgs figure{min-height:190px}}
+.fac{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.fac svg{width:100%;height:auto;border-radius:16px}
+.fac h3,.prt h3{font-size:clamp(26px,2.8vw,36px)}
+.fac p,.prt p{color:#D6DEFA;margin-top:10px;max-width:44ch}
+.prt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.prt .two{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:center}
+.prt svg{width:100%;height:auto}
+.prt figcaption{font-size:14px;color:#D6DEFA;margin-top:8px}
+@media (max-width:860px){.fac,.prt{grid-template-columns:1fr}}
+@media (max-width:480px){.prt .two{grid-template-columns:1fr}.prt .two figure:first-child{max-width:220px}}
+
+/* dove */
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.hrs li{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1.5px solid var(--line)}
+.hrs li span:last-child{color:var(--mut);text-align:right}
+.ctc{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media (max-width:760px){.dv{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .hero h1 .ch,.js.is-in .hero h1.go .ch{font-variation-settings:"XROT" 0,"YROT" 0;opacity:1;transition:none}
+  .js .pc,.js.is-in .build.go .pc{transform:none;transition:none}
+  .js .pc-shadow{opacity:1}
+  .strip .qp,.bag.bump b{transition:none;animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per MinoRe 3D, Pisa" data-note="Anteprima preparata da Umbra per MinoRe 3D. Modelli, pezzi, tempi, prezzi, orari e indirizzo sono d'esempio; il laboratorio a 5 € è da confermare. Logo, insegna e stampati sono una proposta da rifinire insieme.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cube" viewBox="0 0 100 100">
+      <path d="M50 8 L88 30 L50 52 L12 30Z" style="fill:var(--ct,#E8C98F)"/>
+      <path d="M12 30 L50 52 V94 L12 72Z" style="fill:var(--cl,#D2A862)"/>
+      <path d="M88 30 L50 52 V94 L88 72Z" style="fill:var(--cr,#B88743)"/>
+      <path d="M50 8 L88 30 L50 52 L12 30Z M12 30 L50 52 V94 L12 72Z M88 30 L50 52 V94 L88 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M31 41 a6 6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M69 41 a6 6 0 0 0 0 11" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="word" viewBox="0 0 340 92">
+      <path d="M153 31 l7 -14 l7 9 l7 -12 l7 12 l7 -9 l7 14z" fill="#FFD23F" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="0" y="80" font-family="Tilt,Arial Black,sans-serif" font-size="66" fill="currentColor" style="font-variation-settings:'XROT' 0,'YROT' -18">MinoRe</text>
+      <g transform="translate(244 22) scale(.56)"><use href="#cube" width="100" height="100"/></g>
+      <text x="304" y="80" font-family="Tilt,Arial Black,sans-serif" font-size="28" fill="currentColor">3D</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="w">
+    <a class="logo" href="#top" aria-label="MinoRe 3D, torna su"><svg viewBox="0 0 340 92" aria-hidden="true"><use href="#word"/></svg></a>
+    <nav aria-label="Sezioni"><a href="#vetrina">Vetrina</a><a href="#quiz">Il puzzle giusto</a><a href="#laboratorio">Laboratorio</a><a href="#proposta">Logo e insegna</a></nav>
+    <a class="bag" id="bag" href="#parte">Da parte <b id="bagN">0</b></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div class="txt">
+      <span class="k fx" style="--i:0">Prossima apertura nel centro di Pisa</span>
+      <h1 id="h1"><span class="sr">Puzzle 3D in legno</span><span aria-hidden="true" id="h1v">Puzzle 3D in legno</span></h1>
+      <p class="sub fx" style="--i:3">Si scelgono, si regalano, si montano anche qui.</p>
+      <p class="lead fx" style="--i:4">Modelli in legno tagliati al laser, da montare senza colla: meccanismi che si muovono, monumenti, veicoli, case in miniatura. Vedi cosa c'è, scegli il tuo e scrivi a Roberto: te lo mettiamo da parte.</p>
+      <div class="cta fx" style="--i:5"><a class="btn btn--w" href="#vetrina">Guarda la vetrina</a><a class="btn btn--l" href="#quiz">Trova il puzzle giusto</a></div>
+    </div>
+    <figure class="build fx" style="--i:2">
+      <svg viewBox="0 196 600 388" role="img" aria-label="Un foglio di compensato da cui escono i pezzi che si montano in una torre pendente">
+        <!-- foglio di compensato -->
+        <g>
+          <rect x="22" y="318" width="290" height="252" rx="10" fill="#E8C98F" stroke="#4A2913" stroke-width="2.5"/>
+          <g stroke="#D2A862" stroke-width="2" fill="none" opacity=".8"><path d="M30 350 C110 340 200 360 304 346"/><path d="M30 420 C120 410 210 432 304 416"/><path d="M30 500 C100 492 220 510 304 494"/><path d="M30 548 C130 540 200 556 304 542"/></g>
+          <g fill="#B88743" stroke="#4A2913" stroke-width="1.6" stroke-dasharray="5 4">
+            <rect x="40" y="332" width="120" height="44" rx="3"/><rect x="172" y="332" width="120" height="44" rx="3"/>
+            <rect x="40" y="388" width="120" height="44" rx="3"/><rect x="172" y="388" width="120" height="44" rx="3"/>
+            <rect x="40" y="444" width="120" height="44" rx="3"/><rect x="172" y="444" width="120" height="44" rx="3"/>
+            <rect x="55" y="500" width="90" height="40" rx="3"/>
+          </g>
+          <g fill="#4A2913"><circle cx="210" cy="520" r="9"/><circle cx="240" cy="520" r="9"/><circle cx="270" cy="520" r="9"/></g>
+          <text x="167" y="562" text-anchor="middle" font-family="Lex,sans-serif" font-size="12" fill="#4A2913">foglio 1 di 3</text>
+        </g>
+        <!-- base -->
+        <ellipse class="pc-shadow" cx="438" cy="566" rx="120" ry="10" fill="#14204F" fill-opacity=".14"/>
+        <rect x="330" y="540" width="200" height="20" rx="4" fill="#D2A862" stroke="#4A2913" stroke-width="2.5"/>
+        <!-- pezzi della torre (dal basso) -->
+        <g id="tower"></g>
+      </svg>
+      <figcaption>Disegno d'esempio: i pezzi escono dal foglio e si incastrano.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="vetrina" aria-labelledby="h-vet" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="w">
+    <h2 id="h-vet">In vetrina</h2>
+    <p class="lead">Modelli, pezzi, tempi e prezzi d'esempio: con i vostri articoli e le vostre foto diventa la vetrina vera, aggiornabile dal telefono.</p>
+    <div class="filters">
+      <div class="frow" role="group" aria-label="Categoria"><span aria-hidden="true">Categoria</span><div class="frow" id="fCat"></div></div>
+      <div class="frow" role="group" aria-label="Prezzo"><span aria-hidden="true">Prezzo</span><div class="frow" id="fPr"></div></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty-f" id="emptyF" hidden>Nessun modello con questi filtri: prova un'altra fascia di prezzo.</p>
+  </div>
+</section>
+
+<section class="sec grid-bg quiz" id="quiz" aria-labelledby="h-quiz">
+  <div class="w">
+    <div>
+      <h2 id="h-quiz">Il puzzle giusto, in tre risposte.</h2>
+      <p class="lead">Per chi è, quanto tempo c'è, cosa lo incuriosisce. A ogni risposta un pezzo va al suo posto.</p>
+      <div class="strip" aria-hidden="true">
+        <svg viewBox="0 0 360 120">
+          <path class="qp off" id="qp0" fill="#FFD23F" stroke="#fff" stroke-width="2.5" d="M10 20 H110 V48 a12 12 0 1 1 0 24 V100 H10 Z"/>
+          <path class="qp off" id="qp1" fill="#FFD23F" stroke="#fff" stroke-width="2.5" d="M122 20 H222 V48 a12 12 0 1 1 0 24 V100 H122 V72 a12 12 0 1 0 0 -24 Z"/>
+          <path class="qp off" id="qp2" fill="#FFD23F" stroke="#fff" stroke-width="2.5" d="M234 20 H334 V100 H234 V72 a12 12 0 1 0 0 -24 Z"/>
+        </svg>
+      </div>
+    </div>
+    <form id="qf" novalidate>
+      <fieldset class="q"><legend>Per chi è?</legend><div class="ops">
+        <label><input type="radio" name="q0" value="kid"><span>Bambino, dagli 8 anni</span></label>
+        <label><input type="radio" name="q0" value="teen"><span>Ragazzo o adulto</span></label>
+        <label><input type="radio" name="q0" value="duo"><span>Da montare in due</span></label></div></fieldset>
+      <fieldset class="q"><legend>Quanto tempo c'è?</legend><div class="ops">
+        <label><input type="radio" name="q1" value="1"><span>Un pomeriggio</span></label>
+        <label><input type="radio" name="q1" value="2"><span>Un fine settimana</span></label>
+        <label><input type="radio" name="q1" value="3"><span>Più serate, con calma</span></label></div></fieldset>
+      <fieldset class="q"><legend>Cosa lo incuriosisce?</legend><div class="ops">
+        <label><input type="radio" name="q2" value="mec"><span>Cose che si muovono</span></label>
+        <label><input type="radio" name="q2" value="arc"><span>Monumenti e case</span></label>
+        <label><input type="radio" name="q2" value="vei"><span>Treni, auto, barche</span></label>
+        <label><input type="radio" name="q2" value="ani"><span>Animali</span></label></div></fieldset>
+      <div class="res" id="res" aria-live="polite"><h3>Rispondi alle tre domande</h3><p>Qui compaiono i due modelli più adatti, da mettere da parte con un tocco.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="parte" aria-labelledby="h-parte">
+  <div class="w">
+    <h2 id="h-parte">Mettilo da parte</h2>
+    <p class="lead">Scegli il giorno in cui passi: il messaggio per Roberto è pronto, lo mandi su WhatsApp e al ritiro paghi in negozio.</p>
+    <div class="keepbox">
+      <div class="klist"><ul id="klist"></ul><div class="tot"><span>Totale indicativo</span><span id="ktot">0 €</span></div></div>
+      <form id="kf" novalidate>
+        <fieldset class="f"><legend>Passo a ritirarlo</legend><div class="chips" id="kdays"></div></fieldset>
+        <label class="lb" for="knm">Nome</label>
+        <input type="text" id="knm" autocomplete="given-name" placeholder="Il tuo nome">
+        <label class="check"><input type="checkbox" id="kgift" checked> Confezione regalo per Natale</label>
+        <a class="btn btn--b send" id="kwa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          Manda a Roberto su WhatsApp</a>
+        <p class="hint" id="khint">Aggiungi almeno un modello dalla vetrina o dal quiz.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec lab" id="laboratorio" aria-labelledby="h-lab">
+  <div class="w">
+    <h2 id="h-lab">Il tavolo del laboratorio</h2>
+    <p class="lead">Chi vuole monta in negozio, con qualcuno accanto che spiega i passaggi difficili. 5 € a persona per il tavolo: idea da confermare con voi.</p>
+    <ol class="steps">
+      <li><h3>Scegli il modello</h3><p>In negozio o dalla vetrina qui sopra, in base al tempo che hai.</p></li>
+      <li><h3>Montalo al tavolo</h3><p>Attrezzi e istruzioni li trovi lì; se un pezzo non entra, chiedi.</p></li>
+      <li><h3>Portalo a casa</h3><p>Finito, o nella sua scatola per finirlo con calma.</p></li>
+    </ol>
+    <div class="labf">
+      <fieldset class="f" style="margin:0"><legend>Giorno</legend><div class="chips" id="ldays"></div></fieldset>
+      <div><span class="lb" id="l-seats">Posti</span><div class="step" role="group" aria-labelledby="l-seats"><button type="button" id="lm" aria-label="Un posto in meno">−</button><output id="ls" aria-live="polite">2</output><button type="button" id="lp" aria-label="Un posto in più">+</button></div></div>
+      <a class="btn btn--b" id="lwa" href="#" target="_blank" rel="noopener">Prenota il tavolo</a>
+    </div>
+    <div class="en" lang="en">
+      <b class="fl" aria-hidden="true">EN</b>
+      <div><h3>Visiting Pisa?</h3><p>Wooden 3D puzzles, the Leaning Tower included, packed flat for your suitcase. Message Roberto on WhatsApp and we'll keep yours aside; in the shop we speak English.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid-bg" id="proposta" aria-labelledby="h-kit">
+  <div class="w">
+    <span class="tagp">Proposta Umbra per l'apertura</span>
+    <h2 id="h-kit" style="margin-top:18px">Un cubo di legno, e una piccola corona sulla R.</h2>
+    <p class="lead">Il cubo dice «3D» senza spiegarlo; la corona gioca con il «Re» del nome. È una proposta: forma, colori e dettagli si decidono insieme.</p>
+    <div class="lgs">
+      <figure class="a"><svg viewBox="0 0 340 92" role="img" aria-label="Logo MinoRe 3D su bianco"><use href="#word"/></svg><figcaption>Logo principale</figcaption></figure>
+      <figure class="b"><svg viewBox="0 0 100 100" role="img" aria-label="Simbolo a cubo su legno" style="--ct:#F3DDB2;--cl:#E8C98F;--cr:#D2A862"><use href="#cube"/></svg><figcaption>Inciso sul legno</figcaption></figure>
+      <figure class="c"><svg viewBox="0 0 100 100" role="img" aria-label="Simbolo a cubo su blu notte"><use href="#cube"/></svg><figcaption>Per social e adesivi</figcaption></figure>
+    </div>
+
+    <div class="fac">
+      <svg viewBox="0 0 800 560" role="img" aria-label="Facciata d'esempio nel centro di Pisa con insegna in legno e insegna a bandiera a forma di cubo">
+        <rect width="800" height="560" fill="#BFD3EE"/>
+        <rect x="40" y="20" width="720" height="510" fill="#E7B98A"/>
+        <rect x="40" y="20" width="720" height="12" fill="#C99A6B"/>
+        <g fill="#5F7F64"><rect x="110" y="70" width="26" height="110"/><rect x="194" y="70" width="26" height="110"/><rect x="330" y="70" width="26" height="110"/><rect x="414" y="70" width="26" height="110"/><rect x="550" y="70" width="26" height="110"/><rect x="634" y="70" width="26" height="110"/></g>
+        <g fill="#3B4A63"><rect x="136" y="70" width="58" height="110"/><rect x="356" y="70" width="58" height="110"/><rect x="576" y="70" width="58" height="110"/></g>
+        <g fill="#C99A6B"><rect x="126" y="180" width="78" height="8"/><rect x="346" y="180" width="78" height="8"/><rect x="566" y="180" width="78" height="8"/></g>
+        <rect x="40" y="232" width="720" height="8" fill="#C99A6B"/>
+        <path d="M200 530 V360 a130 130 0 0 1 260 0 V530Z" fill="#9EA4A8"/>
+        <path d="M218 530 V362 a112 112 0 0 1 224 0 V530Z" fill="#26346B"/>
+        <rect x="236" y="300" width="188" height="38" rx="4" fill="#E8C98F" stroke="#4A2913" stroke-width="2"/>
+        <g transform="translate(262 304) scale(.42)" style="color:#4A2913"><use href="#word" width="340" height="92"/></g>
+        <g transform="translate(250 370)">
+          <rect width="160" height="10" fill="#E8C98F"/><rect y="70" width="160" height="10" fill="#E8C98F"/>
+          <g transform="translate(14 22) scale(.46)"><use href="#cube" width="100" height="100"/></g>
+          <path d="M80 66 l12 -40 l14 0 l-2 40z" fill="#E8C98F" stroke="#4A2913" stroke-width="1.5"/>
+          <g fill="#FFD23F" stroke="#4A2913" stroke-width="1.5"><rect x="118" y="44" width="28" height="22"/></g>
+          <rect y="80" width="160" height="80" fill="#1C3DB8" opacity=".5"/>
+        </g>
+        <rect x="40" y="530" width="720" height="30" fill="#8E8A83"/>
+        <g transform="translate(560 270)">
+          <rect x="-4" y="0" width="120" height="8" fill="#4A2913"/>
+          <path d="M20 8 V30 M96 8 V30" stroke="#4A2913" stroke-width="3"/>
+          <g transform="translate(12 30) scale(.92)" style="color:#4A2913"><use href="#cube" width="100" height="100"/></g>
+        </g>
+      </svg>
+      <div>
+        <h3>Insegna in legno e bandiera a cubo</h3>
+        <p>Una fascia in compensato inciso sopra l'arco e, sporgente sulla via, un cubo di legno visibile da chi cammina sul marciapiede. Facciata disegnata a titolo d'esempio.</p>
+      </div>
+    </div>
+
+    <div class="prt">
+      <div>
+        <h3>Da stampare</h3>
+        <p>Il cartellino «Messo da parte», da legare alla scatola con il nome e il giorno di ritiro, e il biglietto da visita con il WhatsApp. Il nome sul cartellino è quello che scrivi nel modulo.</p>
+      </div>
+      <div class="two">
+        <figure>
+          <svg viewBox="0 0 200 300" role="img" aria-label="Cartellino Messo da parte">
+            <path d="M100 8 C130 8 150 -6 170 4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M30 40 L70 10 H130 L170 40 V290 H30Z" fill="#E8C98F" stroke="#4A2913" stroke-width="2.5"/>
+            <circle cx="100" cy="36" r="9" fill="#1C3DB8" stroke="#4A2913" stroke-width="2"/>
+            <g transform="translate(70 62) scale(.6)" style="color:#4A2913"><use href="#cube" width="100" height="100"/></g>
+            <text x="100" y="150" text-anchor="middle" font-family="Tilt,sans-serif" font-size="16" fill="#4A2913">Messo da parte</text>
+            <text x="100" y="186" text-anchor="middle" font-family="Lex,sans-serif" font-size="13" fill="#6B4526">per</text>
+            <text x="100" y="210" text-anchor="middle" font-family="Tilt,sans-serif" font-size="20" fill="#14204F" id="tagName">Giulia</text>
+            <text x="100" y="244" text-anchor="middle" font-family="Lex,sans-serif" font-size="13" fill="#6B4526">ritiro</text>
+            <text x="100" y="266" text-anchor="middle" font-family="Lex,sans-serif" font-weight="600" font-size="14" fill="#14204F" id="tagDay">sabato 5 dicembre</text>
+          </svg>
+          <figcaption>Cartellino, 6 × 9 cm</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 340 210" role="img" aria-label="Biglietto da visita MinoRe 3D">
+            <rect width="340" height="210" rx="10" fill="#EEF2FB"/>
+            <g stroke="#14204F" stroke-opacity=".08"><path d="M0 30H340M0 60H340M0 90H340M0 120H340M0 150H340M0 180H340M30 0V210M60 0V210M90 0V210M120 0V210M150 0V210M180 0V210M210 0V210M240 0V210M270 0V210M300 0V210"/></g>
+            <g transform="translate(22 22) scale(.6)" style="color:#14204F"><use href="#word" width="340" height="92"/></g>
+            <text x="22" y="126" font-family="Lex,sans-serif" font-size="14" fill="#46507A">Puzzle 3D in legno</text>
+            <text x="22" y="146" font-family="Lex,sans-serif" font-size="14" fill="#46507A">Pisa centro</text>
+            <text x="22" y="182" font-family="Lex,sans-serif" font-weight="600" font-size="16" fill="#14204F">WhatsApp 338 541 2998</text>
+          </svg>
+          <figcaption>Biglietto da visita, 8,5 × 5,5 cm</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dove" aria-labelledby="h-dove">
+  <div class="w dv">
+    <div>
+      <h2 id="h-dove">Nel centro di Pisa</h2>
+      <p class="lead">Via e data di apertura le aggiungiamo appena ce le date, con la mappa dalla stazione e da Piazza dei Miracoli.</p>
+      <div class="ctc"><a class="btn btn--b" id="wa2" href="#" target="_blank" rel="noopener">Scrivi a Roberto</a><a class="btn btn--l" href="tel:+393385412998">Chiama il 338 541 2998</a></div>
+    </div>
+    <div>
+      <h3 class="lb" style="font:400 22px/1.2 var(--h)">Orari d'esempio</h3>
+      <ul class="hrs">
+        <li><span>Martedì – sabato</span><span>10:00 – 13:00, 15:30 – 19:30</span></li>
+        <li><span>Domenica di dicembre</span><span>10:00 – 19:30</span></li>
+        <li><span>Lunedì</span><span>chiuso la mattina</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Per l'apertura: vetrina online, «mettilo da parte» e grafica, insieme.</h2>
+    <ul>
+      <li><b>Sito del negozio</b>Vetrina per categorie e difficoltà, laboratorio, orari e mappa, anche in inglese.</li>
+      <li><b>Richiesta guidata</b>«Mettilo da parte» e posti al laboratorio arrivano su WhatsApp in un messaggio completo.</li>
+      <li><b>Contenuti aggiornabili</b>Modelli, prezzi e disponibilità li cambiate voi dal telefono.</li>
+      <li><b>Logo, insegna e stampati</b>Proposta da rifinire insieme; file pronti per incisione, insegnista e tipografia.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per MinoRe 3D, Pisa. Modelli, prezzi, tempi e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var NUM='393385412998',ns='http://www.w3.org/2000/svg';
+
+  // titolo: lettere che ruotano al loro posto
+  var hv=document.getElementById('h1v'),c=0;
+  hv.innerHTML=hv.textContent.split(' ').map(function(w){return '<span class="wd">'+w.split('').map(function(ch){return '<span class="ch" style="--c:'+(c++)+'">'+ch+'</span>'}).join('')+'</span>'}).join(' ');
+
+  // torre: sei piani + cella campanaria, ognuno parte dal suo posto nel foglio
+  var T=document.getElementById('tower'),slots=[[100,354],[232,354],[100,410],[232,410],[100,466],[232,466],[100,520]];
+  var order=[4,1,5,0,3,2,6];
+  for(var i=0;i<7;i++){
+    var top=i===6,h=top?40:44,wdt=top?90:120,cy=540-h/2-i*44-(top?0:0),cx=430+(540-cy)*0.07;
+    if(top){cy=540-264-20;cx=430+(540-cy)*0.07}
+    var s=slots[order[i]],g=document.createElementNS(ns,'g');g.setAttribute('class','pc');
+    g.style.setProperty('--dx',(s[0]-cx)+'px');g.style.setProperty('--dy',(s[1]-cy)+'px');g.style.setProperty('--o',i);
+    var inner='<g transform="rotate(4 '+cx+' '+cy+')"><rect x="'+(cx-wdt/2)+'" y="'+(cy-h/2)+'" width="'+wdt+'" height="'+h+'" rx="3" fill="'+(i%2?'#EFD5A3':'#E8C98F')+'" stroke="#4A2913" stroke-width="2.2"/>';
+    var n=top?3:(i===0?4:6),sp=wdt/(n+1);
+    for(var k=1;k<=n;k++){var ax=cx-wdt/2+sp*k,ay=cy+h/2-8,aw=i===0?12:9,ah=i===0?26:22;
+      inner+='<path d="M'+(ax-aw/2)+' '+ay+' V'+(ay-ah+aw/2)+' a'+aw/2+' '+aw/2+' 0 0 1 '+aw+' 0 V'+ay+'Z" fill="#4A2913" opacity=".78"/>'}
+    inner+='<path d="M'+(cx-wdt/2)+' '+(cy-h/2+5)+' h'+wdt+'" stroke="#4A2913" stroke-width="1.4" opacity=".5"/>';
+    if(!top)inner+='<path d="M'+(cx+wdt/2)+' '+(cy-6)+' a6 6 0 0 1 0 12" fill="#E8C98F" stroke="#4A2913" stroke-width="2"/>';
+    inner+='</g>';g.innerHTML=inner;T.appendChild(g)}
+  /* la regia parte dopo l'apertura, con lo stato iniziale già disegnato */
+  (function go(){if(document.documentElement.classList.contains('is-in'))requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelector('.build').classList.add('go');document.getElementById('h1').classList.add('go')})});else setTimeout(go,40)})();
+
+  // catalogo d'esempio
+  var I={
+    torre:'<g transform="rotate(6 60 104)"><rect x="40" y="88" width="40" height="14"/><rect x="40" y="74" width="40" height="14"/><rect x="40" y="60" width="40" height="14"/><rect x="40" y="46" width="40" height="14"/><rect x="40" y="32" width="40" height="14"/><rect x="46" y="18" width="28" height="14"/><path d="M48 98v-6M56 98v-6M64 98v-6M72 98v-6M48 84v-6M56 84v-6M64 84v-6M72 84v-6M48 70v-6M56 70v-6M64 70v-6M72 70v-6M48 56v-6M56 56v-6M64 56v-6M72 56v-6"/></g><path d="M24 106h76"/>',
+    ponte:'<path d="M8 66h104M8 66v30M112 66v30M8 96h104"/><path d="M18 96v-6a16 16 0 0 1 32 0v6M70 96v-6a16 16 0 0 1 32 0v6"/><path d="M8 58h104M20 58v8M40 58v8M60 58v8M80 58v8M100 58v8"/>',
+    carillon:'<rect x="24" y="56" width="62" height="40" rx="3"/><path d="M24 56l8-16h62l-8 16M94 40v40l-8 16"/><circle cx="102" cy="72" r="8"/><path d="M102 72l10 10"/><path d="M40 30v-14l14-4v14"/><circle cx="37" cy="30" r="4"/><circle cx="51" cy="26" r="4"/>',
+    orologio:'<rect x="38" y="10" width="44" height="100" rx="6"/><circle cx="60" cy="36" r="15"/><path d="M60 36v-9M60 36l7 4"/><path d="M60 56v32"/><circle cx="60" cy="92" r="7"/><path d="M38 60h44"/>',
+    biglie:'<path d="M20 108V14M100 108V14M20 30l70 14M100 56L30 70M20 84l70 14"/><circle cx="34" cy="26" r="6"/><circle cx="86" cy="54" r="6"/><circle cx="44" cy="82" r="6"/><path d="M12 108h96"/>',
+    treno:'<rect x="18" y="50" width="56" height="30" rx="8"/><rect x="74" y="34" width="28" height="46" rx="3"/><path d="M30 50V34h12v16M70 34h36"/><circle cx="32" cy="88" r="10"/><circle cx="60" cy="88" r="10"/><circle cx="90" cy="88" r="10"/><path d="M8 80h10"/>',
+    auto:'<path d="M12 80V66c0-6 4-10 10-10h16l12-16h30l12 16h8c6 0 8 4 8 10v14z"/><circle cx="34" cy="82" r="11"/><circle cx="88" cy="82" r="11"/><path d="M52 44v12M58 56h28"/>',
+    veliero:'<path d="M14 80h92l-12 18H26z"/><path d="M60 80V12M60 16l30 50H60M58 24L30 66h28"/><path d="M60 12l14 6-14 6"/>',
+    gufo:'<ellipse cx="60" cy="66" rx="30" ry="38"/><circle cx="48" cy="54" r="11"/><circle cx="72" cy="54" r="11"/><circle cx="48" cy="54" r="3"/><circle cx="72" cy="54" r="3"/><path d="M34 34l6 12M86 34l-6 12M56 66l4 6 4-6M48 104v6M72 104v6"/>',
+    dino:'<path d="M14 96l20-26c4-18 16-26 32-26h14l8-14h22l4 10-8 6H90l-4 8c0 18-8 32-22 36l-4 16M46 84l-4 12M80 60h8"/><circle cx="98" cy="36" r="2"/>',
+    nook:'<rect x="14" y="14" width="18" height="92"/><rect x="88" y="14" width="18" height="92"/><rect x="34" y="20" width="52" height="86"/><path d="M34 60l20-10v56M86 54l-18-8v60"/><path d="M60 30v18M56 48h8"/><circle cx="60" cy="52" r="3"/>',
+    casa:'<path d="M18 58l42-36 42 36M28 50v52h64V50"/><rect x="40" y="70" width="16" height="16"/><rect x="64" y="70" width="16" height="32"/><path d="M80 34V18h10v24"/>'
+  };
+  var P=[
+    {id:'torre',n:'Torre pendente',cat:'arc',pz:140,h:3,d:2,e:'10+',p:29,ds:'La pendenza giusta è già nei pezzi.'},
+    {id:'ponte',n:'Ponte ad archi',cat:'arc',pz:120,h:2,d:1,e:'8+',p:19,ds:'Arcate a incastro, senza colla.'},
+    {id:'carillon',n:'Carillon a manovella',cat:'mec',pz:120,h:3,d:2,e:'12+',p:35,ds:'Giri la manovella e suona.'},
+    {id:'orologio',n:'Orologio a pendolo',cat:'mec',pz:300,h:8,d:4,e:'14+',p:69,ds:'Ingranaggi a vista, segna le ore.'},
+    {id:'biglie',n:'Pista per biglie',cat:'mec',pz:250,h:6,d:3,e:'12+',p:59,ds:'Le biglie salgono da sole con la manovella.'},
+    {id:'treno',n:'Locomotiva a vapore',cat:'vei',pz:310,h:7,d:4,e:'14+',p:55,ds:'Ruote e bielle che si muovono insieme.'},
+    {id:'auto',n:'Auto d\'epoca',cat:'vei',pz:220,h:5,d:3,e:'12+',p:45,ds:'Sterzo e motore a pistoni che girano.'},
+    {id:'veliero',n:'Veliero',cat:'vei',pz:180,h:4,d:3,e:'12+',p:39,ds:'Vele in legno sottile, da mettere sulla mensola.'},
+    {id:'gufo',n:'Gufo',cat:'ani',pz:60,h:1,d:1,e:'8+',p:15,ds:'Il primo puzzle 3D, in un pomeriggio.'},
+    {id:'dino',n:'Tirannosauro',cat:'ani',pz:90,h:2,d:1,e:'8+',p:19,ds:'Testa e coda snodate.'},
+    {id:'nook',n:'Vicolo tra i libri',cat:'arc',pz:190,h:6,d:4,e:'14+',p:49,ds:'Si infila nella libreria e si illumina.'},
+    {id:'casa',n:'Casetta con le luci',cat:'arc',pz:260,h:10,d:5,e:'14+',p:65,ds:'Arredi in miniatura e luce interna.'}
+  ];
+  var CATS=[['all','Tutti'],['mec','Meccanismi'],['arc','Monumenti e case'],['vei','Veicoli'],['ani','Animali']],PRS=[['all','Tutti'],['20','Fino a 20 €'],['40','20 – 40 €'],['99','Oltre 40 €']];
+  var f={cat:'all',pr:'all'},kept=[];
+  var cards=document.getElementById('cards');
+  P.forEach(function(x){var a=document.createElement('article');a.className='card';a.id='c-'+x.id;
+    var dots='';for(var k=1;k<=5;k++)dots+='<i class="'+(k<=x.d?'on':'')+'"></i>';
+    a.innerHTML='<div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+I[x.id]+'</svg></div>'+
+      '<div class="bd"><h3>'+x.n+'</h3><p class="ds">'+x.ds+'</p><div class="meta"><span>'+x.pz+' pezzi</span><span>circa '+x.h+(x.h===1?' ora':' ore')+'</span><span>'+x.e+' anni</span><span class="diff" role="img" aria-label="Difficoltà '+x.d+' su 5">'+dots+'</span></div>'+
+      '<div class="ft"><span class="pr">'+x.p+' €</span><button type="button" class="keep" data-id="'+x.id+'" aria-pressed="false">Mettilo da parte</button></div></div>';
+    cards.appendChild(a)});
+  function mk(box,arr,key){arr.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.className='fb';b.textContent=o[1];b.setAttribute('aria-pressed',i===0);b.onclick=function(){f[key]=o[0];[].forEach.call(box.children,function(z){z.setAttribute('aria-pressed',z===b)});filt()};box.appendChild(b)})}
+  mk(document.getElementById('fCat'),CATS,'cat');mk(document.getElementById('fPr'),PRS,'pr');
+  function inPr(p){return f.pr==='all'||(f.pr==='20'&&p<=20)||(f.pr==='40'&&p>20&&p<=40)||(f.pr==='99'&&p>40)}
+  function filt(){var n=0;P.forEach(function(x){var on=(f.cat==='all'||x.cat===f.cat)&&inPr(x.p);document.getElementById('c-'+x.id).hidden=!on;if(on)n++});document.getElementById('emptyF').hidden=n>0}
+
+  function toggle(id,force){var k=kept.indexOf(id);if(k<0&&force!==false){kept.push(id)}else if(k>=0&&force!==true){kept.splice(k,1)}render();
+    var bag=document.getElementById('bag');bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump')}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b){toggle(b.getAttribute('data-id'))}var r=e.target.closest('[data-rm]');if(r){toggle(r.getAttribute('data-rm'),false)}});
+
+  // giorni di ritiro
+  var kd=document.getElementById('kdays'),ld=document.getElementById('ldays'),days=[],t=new Date();t.setHours(12,0,0,0);
+  for(var j=1;days.length<5;j++){var x=new Date(t);x.setDate(t.getDate()+j);if(x.getDay()!==1)days.push(x)}
+  function dayChips(box,name,sel){days.forEach(function(x,i){var l=document.createElement('label');l.className='chip';
+    l.innerHTML='<input type="radio" name="'+name+'" value="'+i+'"'+(i===sel?' checked':'')+'><span>'+x.toLocaleDateString('it-IT',{weekday:'short'}).replace('.','')+'<small>'+x.getDate()+' '+x.toLocaleDateString('it-IT',{month:'short'}).replace('.','')+'</small></span>';box.appendChild(l)})}
+  dayChips(kd,'kd',2);dayChips(ld,'ld',3);
+  var knm=document.getElementById('knm'),kgift=document.getElementById('kgift');
+  document.getElementById('kf').addEventListener('input',render);document.getElementById('kf').addEventListener('change',render);
+  function dl(i){return days[i].toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+
+  function render(){
+    var ul=document.getElementById('klist'),tot=0;ul.innerHTML='';
+    if(!kept.length)ul.innerHTML='<li class="none">Ancora niente da parte: tocca «Mettilo da parte» su un modello.</li>';
+    kept.forEach(function(id){var x=P.filter(function(q){return q.id===id})[0];tot+=x.p;var li=document.createElement('li');
+      li.innerHTML='<span>'+x.n+'</span><span>'+x.p+' €</span><button type="button" class="x" data-rm="'+id+'" aria-label="Togli '+x.n+'">×</button>';ul.appendChild(li)});
+    document.getElementById('ktot').textContent=tot+' €';document.getElementById('bagN').textContent=kept.length;
+    document.querySelectorAll('.keep').forEach(function(b){var on=kept.indexOf(b.getAttribute('data-id'))>=0;b.setAttribute('aria-pressed',on);b.textContent=on?'Messo da parte':'Mettilo da parte'});
+    var di=+kd.querySelector('input:checked').value,name=knm.value.trim();
+    var m='Ciao Roberto, potete mettermi da parte questi puzzle?\n'+kept.map(function(id){var x=P.filter(function(q){return q.id===id})[0];return '• '+x.n+' ('+x.p+' €)'}).join('\n')+
+      '\nPasso a ritirarli: '+dl(di)+'\n'+(kgift.checked?'Con confezione regalo, sono per Natale.\n':'')+'Nome: '+(name||'…')+'\nGrazie!';
+    var a=document.getElementById('kwa');a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(m);
+    if(kept.length){a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}else{a.setAttribute('aria-disabled','true');a.tabIndex=-1}
+    document.getElementById('khint').textContent=kept.length?'Al ritiro paghi in negozio; Roberto ti conferma la disponibilità.':'Aggiungi almeno un modello dalla vetrina o dal quiz.';
+    document.getElementById('tagName').textContent=name||'Giulia';document.getElementById('tagDay').textContent=dl(di);
+  }
+
+  // quiz
+  var qf=document.getElementById('qf');
+  qf.addEventListener('change',function(){
+    var a=[0,1,2].map(function(i){var r=qf.querySelector('input[name=q'+i+']:checked');return r?r.value:null});
+    a.forEach(function(v,i){document.getElementById('qp'+i).classList.toggle('off',!v)});
+    document.querySelectorAll('.card.rec').forEach(function(c){c.classList.remove('rec')});
+    if(a.indexOf(null)>=0)return;
+    var maxD=a[0]==='kid'?2:a[0]==='duo'?5:5,hrs=+a[1];
+    var sc=P.map(function(x){var s=0;if(x.cat===a[2])s+=5;if(x.d<=maxD)s+=3;else s-=6;
+      var want=hrs===1?2:hrs===2?5:9;s-=Math.abs(x.h-want)*.6;if(a[0]==='duo'&&x.pz>=180)s+=1;if(a[0]==='kid'&&x.d===1)s+=1;return{x:x,s:s}}).sort(function(p,q){return q.s-p.s}).slice(0,2);
+    var r=document.getElementById('res');
+    r.innerHTML='<h3>Ti consigliamo</h3><ul>'+sc.map(function(o){return '<li><span><b>'+o.x.n+'</b><br><small>'+o.x.pz+' pezzi, circa '+o.x.h+(o.x.h===1?' ora':' ore')+', '+o.x.p+' €</small></span><button type="button" class="keep" data-id="'+o.x.id+'" aria-pressed="false">Mettilo da parte</button></li>'}).join('')+'</ul>';
+    sc.forEach(function(o){document.getElementById('c-'+o.x.id).classList.add('rec')});
+    render();
+  });
+
+  // laboratorio
+  var seats=2,ls=document.getElementById('ls');
+  function lab(){var di=+ld.querySelector('input:checked').value;
+    document.getElementById('lwa').href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Ciao Roberto, vorrei prenotare il tavolo del laboratorio.\nGiorno: '+dl(di)+'\nPosti: '+seats+'\nA che ora conviene venire?')}
+  document.getElementById('lm').onclick=function(){seats=Math.max(1,seats-1);ls.textContent=seats;lab()};
+  document.getElementById('lp').onclick=function(){seats=Math.min(8,seats+1);ls.textContent=seats;lab()};
+  ld.addEventListener('change',lab);
+  document.getElementById('wa2').href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Ciao Roberto, vorrei qualche informazione su MinoRe 3D.');
+  render();lab();
+})();
+</script>
+</body>
+</html>

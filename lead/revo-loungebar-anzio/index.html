@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>REVO Loungebar &amp; Fun · Anzio · serate, menu e tavoli su WhatsApp</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Kro;src:url(../lib/fonts/krona-one-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Exa;src:url(../lib/fonts/lexend-exa-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* velluto rosso scuro dei divanetti, ottone del bancone, luce fredda del maxischermo */
+  --vel:#3A0C1E; --vel2:#4E1229; --vel3:#651A36; --ott:#E6B657; --ott2:#F6DA97; --ice:#BFE6FF;
+  --txt:#F6EAEE; --mut:#D2B3BE; --line:#F6EAEE26; --carta:#F5EFE6; --inch:#2B0A16;
+  --h:Kro,"Arial Black",sans-serif; --b:Exa,system-ui,sans-serif; --pad:clamp(18px,4.4vw,64px);
+}
+html{scroll-padding-top:76px}
+body{font:400 16px/1.62 var(--b);letter-spacing:-.012em;color:var(--txt);background:var(--vel)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,54px)}
+p{text-wrap:pretty}
+.lead{color:var(--mut);max-width:52ch;margin-top:14px}
+.sec{padding-block:clamp(72px,10vw,140px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font:600 15.5px/1 var(--b);letter-spacing:0;text-decoration:none;cursor:pointer}
+.btn--o{background:var(--ott);color:var(--inch)}
+.btn--o:hover{background:var(--ott2)}
+.btn--l{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px #F6EAEE55}
+.btn--l:hover{box-shadow:inset 0 0 0 1.5px var(--txt)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--vel) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.scrolled .bar{border-bottom-color:var(--line)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt)}
+.mark svg{width:96px;height:auto}
+.bar nav{display:flex;gap:4px;font-size:14.5px}
+.bar nav a{padding:12px 12px;text-decoration:none;color:var(--mut);border-radius:8px}
+.bar nav a:hover{color:var(--txt)}
+.bar .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media (max-width:860px){.bar nav{display:none}}
+
+/* hero con la ruota della settimana */
+.hero{padding-block:clamp(28px,5vw,72px) clamp(64px,8vw,110px);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(28px,5vw,80px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ott2)}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--ott);box-shadow:0 0 0 5px #E6B65733}
+.hero h1{font-size:clamp(36px,6.3vw,84px);margin-top:20px;line-height:1.04}
+.hero h1 .ln{padding-bottom:.06em}
+.hero .lead{font-size:clamp(16.5px,1.35vw,19px);margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+.dial{--R:162px;--a:0deg;position:relative;width:min(100%,440px);aspect-ratio:1;margin-inline:auto}
+.dial__disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--vel2) 0 42%,#2E0916 42.4% 44%,var(--vel2) 44.4% 100%);box-shadow:inset 0 0 0 2px #E6B65740,0 30px 80px -30px #000}
+.dial__grooves{position:absolute;inset:0;width:100%;height:100%}
+.dial__rot{position:absolute;inset:0;transform:rotate(var(--a));transition:transform .9s cubic-bezier(.5,0,.15,1)}
+.js .dial__rot{transform:rotate(calc(var(--a) - 300deg));opacity:0}
+.js.is-in .dial__rot{transform:rotate(var(--a));opacity:1;transition:transform 1.9s cubic-bezier(.16,1,.3,1),opacity .6s}
+.js.is-in .dial__rot.ready{transition:transform .9s cubic-bezier(.5,0,.15,1)}
+.day{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:0;padding:0;background:transparent;color:var(--mut);cursor:pointer;transform:rotate(calc(var(--k)*51.4286deg)) translateY(calc(var(--R)*-1))}
+.day span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font:600 14px/1 var(--b);letter-spacing:.02em;transform:rotate(calc(var(--k)*-51.4286deg - var(--a)));transition:transform .9s cubic-bezier(.5,0,.15,1),background .3s,color .3s}
+.day:hover span{color:var(--txt);background:#ffffff12}
+.day[aria-pressed="true"] span{background:var(--ott);color:var(--inch)}
+.day.off span{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.7}
+.needle{position:absolute;left:50%;top:-2px;width:2px;height:34px;margin-left:-1px;background:var(--ice);box-shadow:0 0 12px var(--ice);border-radius:2px}
+.dial__c{position:absolute;inset:27%;border-radius:50%;display:grid;place-content:center;text-align:center;gap:6px;padding:8px}
+.dial__c small{font-size:13px;color:var(--mut)}
+.dial__c strong{font:400 clamp(17px,2.2vw,22px)/1.15 var(--h);color:var(--txt)}
+.dial__c span{font-size:14px;color:var(--ice)}
+.dial__c a{margin-top:4px;font-size:14px;color:var(--ott2);text-underline-offset:3px;min-height:44px;display:inline-grid;place-items:center}
+.dial__c.swap{animation:sw .45s ease}
+@keyframes sw{from{opacity:.15;transform:scale(.97)}}
+.dial-cap{margin-top:14px;text-align:center;font-size:14px;color:var(--mut)}
+@media (max-width:900px){.hero .w{grid-template-columns:1fr}.dial{--R:min(41vw,162px);max-width:380px}}
+@media (max-width:420px){.day{width:48px;height:48px;margin:-24px 0 0 -24px}.day span{font-size:13px}.dial__c{inset:25%}}
+
+/* una sera */
+.night{background:var(--vel2)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--ott) 0 75%,#E6B65733 75%)}
+.tl li{position:relative;padding:40px 24px 0 0}
+.tl li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--vel2);box-shadow:inset 0 0 0 3px var(--ott)}
+.tl li:last-child::before{box-shadow:inset 0 0 0 3px #E6B65766}
+.tl time{font:400 clamp(26px,3vw,38px)/1 var(--h);color:var(--ott2)}
+.tl h3{font:600 18px/1.3 var(--b);margin-top:14px;letter-spacing:0}
+.tl p{color:var(--mut);margin-top:6px;font-size:15.5px;max-width:30ch}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--ott) 0 80%,#E6B65733 80%)}.tl li{padding:0 0 34px 44px}.tl li::before{top:6px}}
+
+/* menu */
+.menu-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tabs{display:inline-flex;padding:5px;border-radius:999px;background:var(--vel2);gap:4px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:600 14.5px/1 var(--b);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--txt);color:var(--inch)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin-top:clamp(30px,4vw,48px)}
+.mgrid[hidden]{display:none}
+.mgroup h3{font:400 15px/1.3 var(--h);color:var(--ott2);padding-bottom:12px;border-bottom:1px solid var(--line);margin-top:30px}
+.mgroup:nth-child(-n+2) h3{margin-top:0}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:600}
+.it em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ott2);font-weight:500}
+.it span{grid-column:1/-1;color:var(--mut);font-size:14.5px;max-width:48ch}
+.mnote{margin-top:22px;font-size:14px;color:var(--mut)}
+@media (max-width:760px){.mgrid{grid-template-columns:1fr}.mgroup:nth-child(2) h3{margin-top:30px}}
+
+/* prenota */
+.book{background:linear-gradient(180deg,var(--vel2),var(--vel) 70%)}
+.bk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);margin-top:clamp(30px,4vw,50px);align-items:start}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:12px;padding:0}
+.grp+.grp{margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;color:var(--txt);transition:background .2s}
+.chip input:checked+span{background:var(--ott);color:var(--inch);box-shadow:none;font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--ice);outline-offset:2px}
+.chip input:disabled+span{opacity:.4;text-decoration:line-through}
+.step{display:inline-flex;align-items:center;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);background:#ffffff0d}
+.step button{width:52px;height:52px;border:0;background:transparent;color:var(--txt);font:500 24px/1 var(--b);cursor:pointer;border-radius:14px}
+.step button:hover{background:#ffffff14}
+.step output{min-width:76px;text-align:center;font:400 22px/1 var(--h)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.plan svg{width:100%;height:auto;border-radius:16px;background:#2A0815}
+.plan .z{cursor:pointer;transition:fill .25s,stroke .25s}
+.plan .z rect,.plan .z path{fill:#ffffff0f;stroke:#F6EAEE44;stroke-width:1.5}
+.plan .z.on rect,.plan .z.on path{fill:#E6B65733;stroke:var(--ott);stroke-width:2.5}
+.plan .z text{fill:var(--mut);font:600 13px var(--b)}
+.plan .z.on text{fill:var(--ott2)}
+.zones{display:grid;gap:8px}
+.zones .chip span{width:100%;justify-content:space-between;gap:10px}
+.zones .chip small{font-size:13px;opacity:.8}
+input[type=text]{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:0;background:#ffffff0f;box-shadow:inset 0 0 0 1px var(--line);color:var(--txt);font-size:16px}
+input[type=text]::placeholder{color:#D2B3BEaa}
+input[type=text]:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:10px;cursor:pointer;font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--ott)}
+.slip{position:sticky;top:90px;background:var(--carta);color:var(--inch);border-radius:18px;padding:clamp(22px,3vw,32px);box-shadow:0 40px 80px -40px #000}
+.slip h3{font:400 18px/1.2 var(--h)}
+.slip pre{margin:16px 0 0;white-space:pre-wrap;font:400 15.5px/1.6 var(--b);letter-spacing:-.01em;color:#3a1a26}
+.slip .btn{width:100%;margin-top:20px}
+.slip .btn--o{background:var(--inch);color:var(--carta)}
+.slip .btn--o:hover{background:#4a1328}
+.slip .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.slip p{margin-top:12px;font-size:13.5px;color:#6b4652}
+@media (max-width:900px){.bk{grid-template-columns:1fr}.slip{position:static}}
+
+/* proposta grafica */
+.kit{background:var(--carta);color:var(--inch)}
+.kit .lead{color:#5d3a47}
+.tagp{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:999px;background:var(--inch);color:var(--carta);font-size:13px;font-weight:600}
+.logos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:clamp(30px,4vw,50px)}
+.logos figure{border-radius:18px;display:grid;place-items:center;padding:clamp(26px,4vw,48px) 18px;min-height:230px;position:relative}
+.logos figcaption{position:absolute;left:16px;bottom:12px;font-size:13px;opacity:.75}
+.lg1{background:var(--vel)}.lg2{background:var(--ott)}.lg3{background:#fff;box-shadow:inset 0 0 0 1px #2B0A161f}
+.logos svg{width:min(100%,300px);height:auto}
+.lg2 svg,.lg3 svg{width:min(100%,150px)}
+@media (max-width:760px){.logos{grid-template-columns:1fr 1fr}.logos .lg1{grid-column:1/-1}.logos figure{min-height:180px}}
+
+.facade{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fac{border-radius:20px;overflow:hidden;background:#1a0a10}
+.fac svg{width:100%;height:auto}
+.fac .sky{fill:#9FC6DF;transition:fill .8s}
+.fac .wall{fill:#EBCB9E;transition:fill .8s}
+.fac .wall2{fill:#DDB585;transition:fill .8s}
+.fac .shut{fill:#3F6B5C;transition:fill .8s}
+.fac .glass{fill:#5E7F8C;transition:fill .8s}
+.fac .street{fill:#8C8275;transition:fill .8s}
+.fac .palm{fill:#355C3C;transition:fill .8s}
+.fac .lt{fill:#E6B657;transition:fill .8s,filter .8s}
+.fac .box{fill:#3A0C1E}
+.fac .lto{stroke:#E6B657;transition:stroke .8s,filter .8s}
+.fac.is-night .lto{stroke:#FFE6A6;filter:drop-shadow(0 0 6px #FFC94D) drop-shadow(0 0 16px #E6B657)}
+.fac .sun{fill:#FFF3C9;transition:opacity .8s}
+.fac .moon{fill:#F6EAEE;opacity:0;transition:opacity .8s}
+.fac.is-night .sky{fill:#140812}.fac.is-night .wall{fill:#5B3A3C}.fac.is-night .wall2{fill:#4A2E31}.fac.is-night .shut{fill:#2A3A35}
+.fac.is-night .glass{fill:#F2C46B}.fac.is-night .street{fill:#2B2226}.fac.is-night .palm{fill:#0E1A12}
+.fac.is-night .lt{fill:#FFE6A6;filter:drop-shadow(0 0 6px #FFC94D) drop-shadow(0 0 16px #E6B657)}
+.fac.is-night .sun{opacity:0}.fac.is-night .moon{opacity:1}
+.toggle{display:inline-flex;padding:5px;border-radius:999px;background:#2B0A1612;margin-top:20px;gap:4px}
+.toggle button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;font:600 14.5px/1 var(--b);color:var(--inch);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--inch);color:var(--carta)}
+.facade h3,.prints h3{font:400 clamp(20px,2.2vw,26px)/1.2 var(--h)}
+.facade p,.prints p{color:#5d3a47;margin-top:10px;max-width:46ch}
+@media (max-width:860px){.facade{grid-template-columns:1fr}}
+
+.prints{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.a5{background:#fff;border-radius:6px;box-shadow:0 30px 60px -30px #2B0A1666,0 0 0 1px #2B0A1612;padding:clamp(22px,3vw,34px);aspect-ratio:148/210;max-width:380px;display:flex;flex-direction:column}
+.a5 svg{width:96px;height:auto}
+.a5 h4{font:400 13px/1 var(--h);margin-top:22px;color:#7a3048}
+.a5 ul{margin-top:8px;font-size:12.5px;line-height:1.5}
+.a5 li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #2B0A1633}
+.a5 .ft{margin-top:auto;padding-top:14px;font-size:11px;color:#7a5a64}
+.tent{max-width:380px}
+.tent svg{width:100%;height:auto;overflow:visible}
+@media (max-width:760px){.prints{grid-template-columns:1fr}.a5{max-width:none}}
+
+/* dove */
+.dove .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.hours{margin-top:10px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+.contact{display:grid;gap:10px;margin-top:26px}
+.contact .btn{justify-content:flex-start}
+@media (max-width:760px){.dove .w{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .dial__rot,.day span,.js .dial__rot,.js.is-in .dial__rot{transition:none!important;opacity:1!important}
+  .dial__c.swap{animation:none}
+  .fac *{transition:none!important}
+}
+</style>
+</head>
+<body data-umbra="per REVO Loungebar &amp; Fun" data-note="Anteprima preparata da Umbra per REVO, Anzio. Serate, orari, drink, piatti, prezzi, piantina e indirizzo sono d'esempio. Logo, insegna e stampati sono una proposta da rifinire insieme.">
+
+<header class="bar">
+  <div class="w">
+    <a class="mark" href="#top" aria-label="REVO, torna su">
+      <svg viewBox="0 0 166 52" aria-hidden="true"><use href="#revo-word"/></svg>
+    </a>
+    <nav aria-label="Sezioni"><a href="#sera">Una sera</a><a href="#menu">Menu</a><a href="#prenota">Prenota</a><a href="#proposta">Logo e insegna</a></nav>
+    <a class="btn btn--o" href="#prenota">Prenota un tavolo</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="revo-word" viewBox="0 0 166 52">
+      <text x="0" y="44" font-family="Kro,Arial Black,sans-serif" font-size="46" fill="currentColor" letter-spacing="-1">REV</text>
+      <circle cx="139" cy="26" r="14.5" fill="none" stroke="currentColor" stroke-width="7"/>
+      <circle cx="139" cy="26" r="3.2" fill="currentColor"/>
+      <circle cx="149.3" cy="15.7" r="4.8" style="fill:var(--mk,#E6B657)"/>
+    </symbol>
+    <symbol id="revo-badge" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="9"/>
+      <path d="M44 82 V38 H64 a12 12 0 0 1 0 24 H52 L72 82" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="96.8" cy="23.2" r="9" style="fill:var(--mk,#E6B657)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="top">
+<section class="hero" data-dark aria-labelledby="h1">
+  <div class="w">
+    <div>
+      <p class="kick fx" style="--i:0"><i aria-hidden="true"></i>Apre a dicembre ad Anzio</p>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Aperitivo,</span></span><span class="ln"><span class="li" style="--i:2">partita, musica.</span></span><span class="ln"><span class="li" style="--i:3">Scegli la sera.</span></span></h1>
+      <p class="lead fx" style="--i:4">REVO è il nuovo loungebar di Anzio: drink e analcolici, panini e taglieri, le partite sul maxischermo e una serata diversa per ogni giorno. Il tavolo lo prenoti su WhatsApp.</p>
+      <div class="cta fx" style="--i:5">
+        <a class="btn btn--o" href="#prenota">Prenota un tavolo</a>
+        <a class="btn btn--l" href="#menu">Guarda il menu</a>
+      </div>
+    </div>
+    <div class="fx" style="--i:2">
+      <div class="dial" id="dial">
+        <div class="dial__disc" aria-hidden="true"></div>
+        <svg class="dial__grooves" viewBox="0 0 400 400" aria-hidden="true">
+          <g fill="none" stroke="#F6EAEE" stroke-opacity=".07"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="176"/><circle cx="200" cy="200" r="122"/><circle cx="200" cy="200" r="112"/></g>
+        </svg>
+        <div class="needle" aria-hidden="true"></div>
+        <div class="dial__rot" id="rot" role="group" aria-label="Sere della settimana"></div>
+        <div class="dial__c" id="dc" aria-live="polite"></div>
+      </div>
+      <p class="dial-cap">Tocca un giorno: la ruota gira sulla sera scelta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="sera" data-dark aria-labelledby="h-sera">
+  <div class="w">
+    <h2 id="h-sera">Una sera da REVO, dall'aperitivo alla chiusura.</h2>
+    <p class="lead">Orari d'esempio di un venerdì: si cambiano dal telefono in un minuto.</p>
+    <ol class="tl">
+      <li><time>18:30</time><h3>Aperitivo</h3><p>Taglieri, fritti e un drink, anche analcolico. Divanetti e tavoli alti.</p></li>
+      <li><time>20:45</time><h3>Partita</h3><p>Maxischermo e audio in sala nelle sere di campionato e di coppa.</p></li>
+      <li><time>22:30</time><h3>Musica</h3><p>DJ set, karaoke o quiz a squadre: dipende dalla sera.</p></li>
+      <li><time>02:00</time><h3>Chiusura</h3><p>Ultimo giro al bancone mezz'ora prima.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="menu" data-dark aria-labelledby="h-menu">
+  <div class="w">
+    <div class="menu-h">
+      <div>
+        <h2 id="h-menu">Il menu</h2>
+        <p class="lead">Piatti, drink e prezzi d'esempio, da sostituire con i vostri.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu">
+        <button role="tab" id="t-bere" aria-selected="true" aria-controls="p-bere">Da bere</button>
+        <button role="tab" id="t-mang" aria-selected="false" aria-controls="p-mang" tabindex="-1">Da mangiare</button>
+      </div>
+    </div>
+    <div class="mgrid" id="p-bere" role="tabpanel" aria-labelledby="t-bere">
+      <div class="mgroup">
+        <h3>Della casa</h3>
+        <div class="it"><b>Revo Spritz</b><em>8 €</em><span>Bitter, arancia, bollicine e un giro di rosmarino.</span></div>
+        <div class="it"><b>Nerone</b><em>10 €</em><span>Scuro e amaro, per chi sa che Nerone è nato qui.</span></div>
+        <div class="it"><b>Tor Caldara</b><em>10 €</em><span>Gin, cetriolo, lime e soda: verde come la riserva.</span></div>
+        <div class="it"><b>Ponente</b><em>9 €</em><span>Agrumi e mandarino, da bere guardando il mare.</span></div>
+      </div>
+      <div class="mgroup">
+        <h3>Analcolici e altro</h3>
+        <div class="it"><b>Revo Zero</b><em>6 €</em><span>Pompelmo rosa, sciroppo di lampone, tonica.</span></div>
+        <div class="it"><b>Centrifughe</b><em>5 €</em><span>Mela e zenzero, oppure carota e arancia.</span></div>
+        <div class="it"><b>Birra alla spina</b><em>5 € · 6 €</em><span>Piccola e media, chiara o rossa.</span></div>
+        <div class="it"><b>I classici</b><em>da 8 €</em><span>Gin tonic, Negroni, Moscow Mule e gli altri che conoscete.</span></div>
+      </div>
+    </div>
+    <div class="mgrid" id="p-mang" role="tabpanel" aria-labelledby="t-mang" hidden>
+      <div class="mgroup">
+        <h3>Panini</h3>
+        <div class="it"><b>Il Revo</b><em>9 €</em><span>Porchetta, cicoria ripassata e provola, pane casereccio.</span></div>
+        <div class="it"><b>Pescatore</b><em>11 €</em><span>Polpo alla piastra, patate schiacciate e salsa verde.</span></div>
+        <div class="it"><b>Vegetale</b><em>8 €</em><span>Melanzane, pomodori secchi, stracciatella e basilico.</span></div>
+      </div>
+      <div class="mgroup">
+        <h3>Da dividere</h3>
+        <div class="it"><b>Supplì</b><em>2,50 € l'uno</em><span>Classico al telefono, oppure cacio e pepe.</span></div>
+        <div class="it"><b>Tagliere per due</b><em>16 €</em><span>Salumi e formaggi del Lazio, miele e pane tostato.</span></div>
+        <div class="it"><b>Aperitivo REVO</b><em>12 €</em><span>Un drink a scelta e il piatto di stuzzichini della sera.</span></div>
+      </div>
+    </div>
+    <p class="mnote">Allergeni e ingredienti: chiedete al bancone, li teniamo scritti.</p>
+  </div>
+</section>
+
+<section class="sec book" id="prenota" data-dark aria-labelledby="h-book">
+  <div class="w">
+    <h2 id="h-book">Prenota il tavolo</h2>
+    <p class="lead">Scegli sera, persone e dove sederti: il messaggio per Claudia si scrive da solo, tu lo mandi su WhatsApp.</p>
+    <div class="bk">
+      <form id="bf" novalidate>
+        <fieldset class="grp"><legend>Sera</legend><div class="chips" id="nights"></div></fieldset>
+        <div class="grp">
+          <span class="lbl" id="l-ppl">Persone</span>
+          <div class="step" role="group" aria-labelledby="l-ppl">
+            <button type="button" id="mn" aria-label="Una persona in meno">−</button>
+            <output id="ppl" aria-live="polite">4</output>
+            <button type="button" id="pl" aria-label="Una persona in più">+</button>
+          </div>
+        </div>
+        <fieldset class="grp"><legend>Arrivo</legend><div class="chips" id="times"></div></fieldset>
+        <fieldset class="grp">
+          <legend>Dove sedersi</legend>
+          <div class="plan">
+            <svg viewBox="0 0 520 300" aria-hidden="true" id="planSvg">
+              <rect x="10" y="10" width="500" height="280" rx="14" fill="none" stroke="#F6EAEE33" stroke-width="2"/>
+              <rect x="20" y="70" width="8" height="160" rx="3" fill="#BFE6FF" opacity=".85"/>
+              <text x="40" y="58" fill="#BFE6FF" font-size="12" font-family="Exa,sans-serif">maxischermo</text>
+              <path d="M230 284 h70" stroke="#E6B657" stroke-width="4"/>
+              <text x="242" y="276" fill="#D2B3BE" font-size="11" font-family="Exa,sans-serif">ingresso</text>
+              <g class="z" data-z="alti"><rect x="44" y="70" width="170" height="160" rx="12"/>
+                <g fill="#F6EAEE55"><circle cx="90" cy="110" r="14"/><circle cx="160" cy="110" r="14"/><circle cx="90" cy="180" r="14"/><circle cx="160" cy="180" r="14"/></g>
+                <text x="64" y="220">tavoli alti</text></g>
+              <g class="z" data-z="lounge"><path d="M330 70 h166 v206 h-166 z"/>
+                <g fill="#F6EAEE55"><rect x="350" y="90" width="126" height="20" rx="8"/><rect x="350" y="200" width="126" height="20" rx="8"/><rect x="390" y="134" width="46" height="46" rx="10" fill="#F6EAEE33"/></g>
+                <text x="350" y="252">divanetti lounge</text></g>
+              <g class="z" data-z="banco"><rect x="230" y="24" width="266" height="34" rx="8"/>
+                <text x="244" y="46">bancone</text></g>
+            </svg>
+            <div class="zones" id="zones"></div>
+          </div>
+        </fieldset>
+        <div class="grp">
+          <label class="lbl" for="nm">A nome di</label>
+          <input type="text" id="nm" autocomplete="given-name" placeholder="Il tuo nome">
+          <label class="check"><input type="checkbox" id="bday"> Festeggiamo un compleanno</label>
+        </div>
+      </form>
+      <aside class="slip" aria-labelledby="h-slip">
+        <h3 id="h-slip">Il messaggio per Claudia</h3>
+        <pre id="msg"></pre>
+        <a class="btn btn--o" id="wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          Manda su WhatsApp</a>
+        <p>Il tavolo è confermato quando Claudia risponde.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec kit" id="proposta" aria-labelledby="h-kit">
+  <div class="w">
+    <span class="tagp">Proposta Umbra per l'apertura</span>
+    <h2 id="h-kit" style="margin-top:18px">Logo, insegna e stampati, già coordinati.</h2>
+    <p class="lead">La «O» di REVO è un disco che gira: la stessa idea della ruota delle serate. È una proposta: colori, forma e scritte si decidono insieme.</p>
+
+    <div class="logos">
+      <figure class="lg1"><svg viewBox="0 0 166 52" style="color:#F6EAEE" role="img" aria-label="Logo REVO, versione chiara su velluto"><use href="#revo-word"/></svg><figcaption style="color:#F6EAEE">Su velluto</figcaption></figure>
+      <figure class="lg2"><svg viewBox="0 0 120 120" style="color:#2B0A16;--mk:#FFF4DA" role="img" aria-label="Marchio rotondo REVO su ottone"><use href="#revo-badge"/></svg><figcaption>Marchio per social e bicchieri</figcaption></figure>
+      <figure class="lg3"><svg viewBox="0 0 166 52" style="color:#3A0C1E" role="img" aria-label="Logo REVO su bianco"><use href="#revo-word"/></svg><figcaption>Su carta</figcaption></figure>
+    </div>
+
+    <div class="facade">
+      <figure class="fac" id="fac">
+        <svg viewBox="0 0 800 520" role="img" aria-label="Facciata d'esempio con l'insegna REVO luminosa sopra gli archi d'ingresso">
+          <rect class="sky" width="800" height="520"/>
+          <circle class="sun" cx="690" cy="70" r="30"/>
+          <g class="moon"><circle cx="690" cy="70" r="22"/><circle cx="700" cy="64" r="20" class="sky"/></g>
+          <rect class="wall" x="70" y="40" width="560" height="440"/>
+          <rect class="wall2" x="70" y="40" width="560" height="16"/>
+          <rect class="wall2" x="70" y="250" width="560" height="10"/>
+          <g>
+            <g transform="translate(120 90)"><rect class="shut" width="34" height="96"/><rect class="glass" x="34" width="52" height="96"/><rect class="shut" x="86" width="34" height="96"/></g>
+            <g transform="translate(290 90)"><rect class="shut" width="34" height="96"/><rect class="glass" x="34" width="52" height="96"/><rect class="shut" x="86" width="34" height="96"/></g>
+            <g transform="translate(460 90)"><rect class="shut" width="34" height="96"/><rect class="glass" x="34" width="52" height="96"/><rect class="shut" x="86" width="34" height="96"/></g>
+            <rect class="wall2" x="110" y="190" width="140" height="8"/><rect class="wall2" x="280" y="190" width="140" height="8"/><rect class="wall2" x="450" y="190" width="140" height="8"/>
+          </g>
+          <rect class="box" x="200" y="272" width="300" height="88" rx="6"/>
+          <text class="lt" x="282" y="320" font-family="Kro,Arial Black,sans-serif" font-size="40" letter-spacing="-1">REV</text>
+          <circle class="lto" cx="403.6" cy="304.4" r="12.6" fill="none" stroke-width="6"/>
+          <circle class="lt" cx="403.6" cy="304.4" r="2.8"/>
+          <circle class="lt" cx="412.5" cy="295.5" r="4"/>
+          <text x="350" y="344" text-anchor="middle" class="lt" font-family="Exa,sans-serif" font-size="12" letter-spacing="4">LOUNGEBAR &amp; FUN</text>
+          <g>
+            <path class="glass" d="M120 480 V420 a40 40 0 0 1 80 0 V480 Z"/>
+            <path class="glass" d="M310 480 V412 a40 40 0 0 1 80 0 V480 Z"/>
+            <path class="glass" d="M500 480 V420 a40 40 0 0 1 80 0 V480 Z"/>
+                      </g>
+          <rect class="street" y="480" width="800" height="40"/>
+          <g class="palm" transform="translate(700 250)">
+            <rect x="-5" y="0" width="10" height="232" rx="4"/>
+            <path d="M0 0 C-40 -20 -80 -10 -100 20 C-70 0 -40 0 0 6Z"/><path d="M0 0 C40 -24 84 -14 104 16 C72 -2 40 -2 0 6Z"/>
+            <path d="M0 2 C-20 -40 -10 -70 10 -86 C2 -60 4 -30 4 2Z"/><path d="M0 4 C-30 10 -60 40 -64 72 C-44 44 -24 24 2 8Z"/><path d="M2 4 C32 12 58 42 60 74 C42 46 24 26 0 8Z"/>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h3>L'insegna, di giorno e di sera</h3>
+        <p>Cassonetto color velluto con lettere in ottone retroilluminate: si legge dalla strada anche quando il locale è pieno. Facciata disegnata a titolo d'esempio.</p>
+        <div class="toggle" role="group" aria-label="Vista della facciata">
+          <button type="button" id="fd" aria-pressed="true">Di giorno</button>
+          <button type="button" id="fn" aria-pressed="false">Di sera</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prints">
+      <div>
+        <h3>Da stampare</h3>
+        <p>La drink list A5 per i tavoli e il segnaposto «Riservato»: quello qui accanto prende il nome che scrivi nella prenotazione.</p>
+        <div class="a5" style="margin-top:26px" aria-label="Drink list A5 d'esempio">
+          <svg viewBox="0 0 166 52" style="color:#3A0C1E" aria-hidden="true"><use href="#revo-word"/></svg>
+          <h4>Della casa</h4>
+          <ul><li><span>Revo Spritz</span><span>8</span></li><li><span>Nerone</span><span>10</span></li><li><span>Tor Caldara</span><span>10</span></li><li><span>Ponente</span><span>9</span></li></ul>
+          <h4>Senza alcol</h4>
+          <ul><li><span>Revo Zero</span><span>6</span></li><li><span>Centrifughe</span><span>5</span></li></ul>
+          <p class="ft">Prenota il tavolo su WhatsApp · 327 498 6903</p>
+        </div>
+      </div>
+      <div class="tent">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Segnaposto Riservato da tavolo" id="tentSvg">
+          <ellipse cx="200" cy="268" rx="170" ry="14" fill="#2B0A16" opacity=".14"/>
+          <path d="M60 262 L120 40 H280 L340 262 Z" fill="#3A0C1E"/>
+          <path d="M120 40 H280 L300 52 H140 Z" fill="#651A36"/>
+          <text x="200" y="118" text-anchor="middle" fill="#E6B657" font-family="Exa,sans-serif" font-size="15" letter-spacing="5">RISERVATO</text>
+          <text x="200" y="168" text-anchor="middle" fill="#F6EAEE" font-family="Kro,Arial Black,sans-serif" font-size="24" id="tentName">per Marco</text>
+          <text x="200" y="204" text-anchor="middle" fill="#D2B3BE" font-family="Exa,sans-serif" font-size="14" id="tentWhen">venerdì · ore 22:00</text>
+          <g transform="translate(176 222) scale(.4)" style="color:#E6B657"><use href="#revo-badge" width="120" height="120"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dove" id="dove" data-dark aria-labelledby="h-dove">
+  <div class="w">
+    <div>
+      <h2 id="h-dove">Ad Anzio, da dicembre.</h2>
+      <p class="lead">Indirizzo e data di apertura arrivano a giorni: qui andrà la mappa con il percorso dal porto.</p>
+      <div class="contact">
+        <a class="btn btn--o" id="wa2" href="#" target="_blank" rel="noopener">Scrivi a Claudia su WhatsApp</a>
+        <a class="btn btn--l" href="tel:+393274986903">Chiama il 327 498 6903</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="lbl" style="font:400 18px/1.2 var(--h)">Orari d'esempio</h3>
+      <ul class="hours">
+        <li><span>Martedì, mercoledì, giovedì</span><span>18:00 – 01:00</span></li>
+        <li><span>Venerdì e sabato</span><span>18:00 – 02:00</span></li>
+        <li><span>Domenica</span><span>15:00 – 01:00</span></li>
+        <li><span>Lunedì</span><span>riposo</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il kit per aprire: sito, prenotazioni e grafica, pronti insieme.</h2>
+    <ul>
+      <li><b>Sito del locale</b>Serate, menu, orari e come arrivare, veloce dal telefono e con il vostro dominio.</li>
+      <li><b>Prenotazione guidata</b>Il messaggio arriva su WhatsApp già completo: sera, persone, zona e nome.</li>
+      <li><b>Contenuti aggiornabili</b>Serate, piatti e prezzi li cambiate voi, senza chiamare nessuno.</li>
+      <li><b>Logo, insegna e stampati</b>La proposta si rifinisce insieme; i file escono pronti per tipografia e insegnista.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per REVO Loungebar &amp; Fun, Anzio. Serate, menu, prezzi, orari e piantina d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var NUM='393274986903';
+  var D=[ /* k=0 è in alto quando --a=0; ordine da martedì */
+    {d:2,s:'Mar',n:'Martedì',t:'Aperitivo lungo',h:'dalle 18:00, lounge fino all\'una',times:['19:00','20:30','22:00']},
+    {d:3,s:'Mer',n:'Mercoledì',t:'Notte di coppe',h:'partite sul maxischermo',times:['19:30','20:30','21:00']},
+    {d:4,s:'Gio',n:'Giovedì',t:'Karaoke e quiz',h:'squadre dalle 21:30',times:['20:00','21:00','21:30']},
+    {d:5,s:'Ven',n:'Venerdì',t:'DJ set',h:'dalle 22:30',times:['19:00','21:00','22:00','23:30']},
+    {d:6,s:'Sab',n:'Sabato',t:'REVO Night',h:'musica fino alle 2',times:['19:00','21:00','22:00','23:30']},
+    {d:0,s:'Dom',n:'Domenica',t:'Partita e aperitivo',h:'campionato dalle 15',times:['15:00','18:00','20:30']},
+    {d:1,s:'Lun',n:'Lunedì',t:'Riposo',h:'ci vediamo martedì',off:true,times:[]}
+  ];
+  var Z=[{z:'lounge',n:'Divanetti lounge',s:'comodi, per gruppi'},{z:'alti',n:'Tavoli alti',s:'davanti al maxischermo'},{z:'banco',n:'Al bancone',s:'per due o tre'}];
+  var st={i:0,ppl:4,time:'',zone:'lounge'};
+  var rot=document.getElementById('rot'),dc=document.getElementById('dc'),acc=0;
+
+  // giorno di oggi come partenza (se lunedì, martedì)
+  var today=new Date().getDay(); st.i=D.findIndex(function(x){return x.d===today}); if(D[st.i].off)st.i=0;
+
+  D.forEach(function(x,k){var b=document.createElement('button');b.type='button';b.className='day'+(x.off?' off':'');b.style.setProperty('--k',k);
+    b.setAttribute('aria-label',x.n+(x.off?', riposo':', '+x.t));b.innerHTML='<span>'+x.s+'</span>';b.onclick=function(){pick(k,true)};rot.appendChild(b)});
+
+  function nextDate(dow){var n=new Date();n.setHours(12,0,0,0);var add=(dow-n.getDay()+7)%7;n.setDate(n.getDate()+add);return n}
+  function fmt(dt){return dt.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
+
+  function pick(k,user){
+    var step=360/7,target=-k*step,cur=acc,delta=((target-cur)%360+540)%360-180;acc=cur+delta;
+    rot.style.setProperty('--a',acc+'deg');
+    st.i=k;var x=D[k];
+    [].forEach.call(rot.children,function(b,j){b.setAttribute('aria-pressed',j===k)});
+    dc.innerHTML='<small>'+(x.d===today?'Stasera, ':'')+x.n.toLowerCase()+'</small><strong>'+x.t+'</strong><span>'+x.h+'</span>'+(x.off?'':'<a href="#prenota">Prenota per '+x.n.toLowerCase()+'</a>');
+    if(user){dc.classList.remove('swap');void dc.offsetWidth;dc.classList.add('swap')}
+    syncNight();
+  }
+
+  // modulo
+  var nights=document.getElementById('nights'),times=document.getElementById('times'),zones=document.getElementById('zones');
+  D.forEach(function(x,k){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="night" value="'+k+'"'+(x.off?' disabled':'')+'><span>'+x.s+' · '+x.t+'</span>';
+    l.querySelector('input').onchange=function(){pick(k,true)};nights.appendChild(l)});
+  Z.forEach(function(x){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="zone" value="'+x.z+'"><span><b>'+x.n+'</b><small>'+x.s+'</small></span>';
+    l.querySelector('input').onchange=function(){setZone(x.z)};zones.appendChild(l)});
+  document.querySelectorAll('#planSvg .z').forEach(function(g){g.addEventListener('click',function(){setZone(g.getAttribute('data-z'))})});
+
+  function syncNight(){var r=nights.querySelector('input[value="'+st.i+'"]');if(r)r.checked=true;
+    var x=D[st.i];times.innerHTML='';if(x.times.indexOf(st.time)<0)st.time=x.times[Math.min(1,x.times.length-1)]||'';
+    x.times.forEach(function(t){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="time" value="'+t+'"'+(t===st.time?' checked':'')+'><span>'+t+'</span>';
+      l.querySelector('input').onchange=function(){st.time=t;msg()};times.appendChild(l)});
+    msg()}
+  function setZone(z){st.zone=z;var r=zones.querySelector('input[value="'+z+'"]');if(r)r.checked=true;
+    document.querySelectorAll('#planSvg .z').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-z')===z)});msg()}
+  var out=document.getElementById('ppl');
+  document.getElementById('mn').onclick=function(){st.ppl=Math.max(1,st.ppl-1);out.textContent=st.ppl;msg()};
+  document.getElementById('pl').onclick=function(){st.ppl=Math.min(30,st.ppl+1);out.textContent=st.ppl;msg()};
+  var nm=document.getElementById('nm'),bd=document.getElementById('bday');nm.oninput=msg;bd.onchange=msg;
+
+  function msg(){var x=D[st.i],zn=Z.filter(function(q){return q.z===st.zone})[0],name=nm.value.trim();
+    var dt=fmt(nextDate(x.d));
+    var t='Ciao Claudia, vorrei prenotare un tavolo da REVO.\n'+
+      'Sera: '+x.n.toLowerCase()+' '+dt+' ('+x.t+')\n'+
+      'Persone: '+st.ppl+'\n'+
+      'Arrivo: verso le '+(st.time||'—')+'\n'+
+      'Zona: '+zn.n.toLowerCase()+'\n'+
+      'Nome: '+(name||'…')+
+      (bd.checked?'\nFesteggiamo un compleanno.':'')+'\nGrazie!';
+    document.getElementById('msg').textContent=t;
+    var a=document.getElementById('wa');a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+    if(x.off){a.setAttribute('aria-disabled','true');a.tabIndex=-1}else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}
+    document.getElementById('tentName').textContent='per '+(name||'Marco');
+    document.getElementById('tentWhen').textContent=x.n.toLowerCase()+' · ore '+(st.time||'22:00');
+  }
+  document.getElementById('wa2').href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Ciao Claudia, vorrei qualche informazione su REVO.');
+
+  // schede del menu
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function(t,i){t.onclick=function(){sel(i)};t.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;sel(j);tabs[j].focus()}}});
+  function sel(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
+
+  // facciata giorno / sera
+  var fac=document.getElementById('fac'),fd=document.getElementById('fd'),fn=document.getElementById('fn');
+  function night(on){fac.classList.toggle('is-night',on);fd.setAttribute('aria-pressed',!on);fn.setAttribute('aria-pressed',on)}
+  fd.onclick=function(){night(false)};fn.onclick=function(){night(true)};
+
+  setZone('lounge');pick(st.i,false);
+  setTimeout(function(){rot.classList.add('ready')},(U.reduce?0:1150)+2000);
+})();
+</script>
+</body>
+</html>
