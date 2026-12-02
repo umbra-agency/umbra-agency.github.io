@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Centro Veterinario Empolitano a Tivoli: visite, specialisti e prenotazione su WhatsApp</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:ESX;src:url(../lib/fonts/encode-sans-expanded-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:ESX;src:url(../lib/fonts/encode-sans-expanded-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:ESX;src:url(../lib/fonts/encode-sans-expanded-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:HM;src:url(../lib/fonts/hind-madurai-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:HM;src:url(../lib/fonts/hind-madurai-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  /* il prugna delle divise del centro, il verde-giallo dell'armadietto in ambulatorio, rosa e lilla per gli animali */
+  --pl:#5C1A43; --pl2:#3A0F2B; --ch:#D9DE4A; --ch2:#B5BA2A; --ro:#E9A6C3; --li:#F3E8EF;
+  --bg:#F8F4F6; --sf:#EFE6EC; --ink:#24101D; --mut:#6B5563; --rule:#5C1A4324; --ruleD:#F3E8EF2e;
+  --h:ESX,system-ui,sans-serif; --b:HM,system-ui,sans-serif; --pad:clamp(16px,4.4vw,56px);
+}
+html{scroll-padding-top:76px}
+body{font:400 17.5px/1.6 var(--b);color:var(--ink);background:var(--bg)}
+:focus-visible{outline:3px solid var(--ch2);outline-offset:3px}
+[data-dark] :focus-visible,.top :focus-visible{outline-color:var(--ch)}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+a{text-underline-offset:3px}
+button{cursor:pointer}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:var(--pl);color:var(--li);transition:box-shadow .3s}
+.scrolled .top{box-shadow:0 1px 0 var(--ruleD)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-height:44px}
+.brand svg{width:28px;height:28px;flex:none}
+.brand span{display:block;font:600 12.5px/1.1 var(--b);color:#D9C3D1;letter-spacing:.01em}
+.brand b{display:block;font:800 18px/1.05 var(--h);color:#fff;letter-spacing:-.01em}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--ch);color:var(--pl2);font:700 15px/1 var(--h);text-decoration:none;border:0;letter-spacing:-.01em}
+.wa svg{width:19px;height:19px;flex:none}
+.wa:hover{background:#E6EA6A}
+
+/* apertura: la sala d'attesa */
+.hero{background:var(--pl);color:var(--li);overflow:hidden}
+.hero .w{padding-block:clamp(26px,5vw,64px) 0}
+.hero h1{font-size:clamp(38px,7.2vw,96px);color:#fff;max-width:14ch}
+.hero .sub{margin-top:20px;max-width:52ch;font-size:clamp(17.5px,1.5vw,20px);color:#E4D3DE}
+.hg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:20px 48px;align-items:end}
+.hg .sub{margin-top:0;padding-bottom:10px}
+.bench{margin-top:clamp(30px,5vw,56px)}
+.bench h2{font:700 clamp(19px,1.8vw,23px)/1.2 var(--h);color:var(--ch);letter-spacing:-.01em}
+.bench h2 small{display:block;font:400 15.5px/1.45 var(--b);color:#D9C3D1;letter-spacing:0;margin-top:4px}
+.pets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.4vw,18px);margin-top:18px;border-bottom:3px solid #F3E8EF33}
+.pet{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;border:0;background:transparent;color:var(--li);border-radius:18px 18px 0 0;font:600 16px/1.2 var(--b);transition:background .25s}
+.pet svg{width:100%;max-width:150px;height:auto;aspect-ratio:1;overflow:visible}
+.pet:hover{background:#ffffff0f}
+.pet span{padding:4px 10px;border-radius:999px}
+.pet:hover span{background:#ffffff14}
+.js .pet svg{transform:translateY(70%);opacity:0}
+.js.is-in .pet svg{animation:pop .9s cubic-bezier(.3,1.45,.5,1) both;animation-delay:calc(.55s + var(--k)*.09s)}
+@keyframes pop{0%{transform:translateY(70%);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+
+/* urgenze */
+.urg{background:var(--ch);color:var(--pl2)}
+.urg .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px 40px;align-items:center;padding-block:22px}
+.urg h2{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.02em}
+.urg p{margin-top:4px;font-size:16.5px}
+.urg .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.call{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--pl2);color:#fff;font:700 15.5px/1 var(--h);text-decoration:none;letter-spacing:-.01em}
+.call svg{width:18px;height:18px}
+details.signs{grid-column:1/-1;border-top:1.5px solid #3A0F2B2e;padding-top:8px}
+details.signs summary{cursor:pointer;font:700 15.5px/1.3 var(--h);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;letter-spacing:-.01em}
+details.signs summary::-webkit-details-marker{display:none}
+details.signs summary::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:4px;transition:transform .25s}
+details.signs[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details.signs ul{columns:2 260px;column-gap:40px;padding-bottom:10px}
+details.signs li{padding:7px 0 7px 22px;position:relative;break-inside:avoid;font-size:16.5px}
+details.signs li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--pl)}
+details.signs p.nb{font-size:15px;margin-top:4px;padding-bottom:6px}
+
+/* sezioni */
+.sec{padding-block:clamp(60px,8vw,112px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(26px,4vw,44px)}
+.sh h2{font-size:clamp(31px,4.4vw,58px);color:var(--pl)}
+.sh p{color:var(--mut);max-width:50ch}
+
+/* servizi */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,5vw,72px)}
+.svc h3{font-size:21px;letter-spacing:-.015em;color:var(--ink);padding-bottom:12px;border-bottom:2.5px solid var(--pl)}
+.svc dl{margin:0}
+.svc .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.svc dt{font-weight:600;font-size:17.5px}
+.svc dd{grid-column:1/-1;color:var(--mut);font-size:16px;margin:0}
+.svc .doc{grid-column:2;grid-row:1;font-size:14.5px;color:var(--pl);font-weight:600;text-align:right}
+.exo{margin-top:clamp(30px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--sf);border-radius:22px;padding:clamp(16px,2.6vw,26px)}
+.exo svg{width:clamp(76px,9vw,110px);height:auto}
+.exo b{font:700 19px/1.25 var(--h);letter-spacing:-.015em;color:var(--pl);display:block}
+.exo p{color:var(--ink);margin-top:4px;font-size:16.5px}
+
+/* prenotazione */
+.book{background:var(--sf)}
+.bk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(26px,4vw,56px);align-items:start}
+fieldset{border:0;margin:0;padding:0 0 26px;min-width:0}
+fieldset+fieldset{border-top:1px solid var(--rule);padding-top:22px}
+legend{float:left;width:100%;font:800 19px/1.2 var(--h);color:var(--pl);letter-spacing:-.015em;padding:0;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+legend+*{clear:both}
+legend i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pl);color:var(--ch);font:800 14px/1 var(--h)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid #5C1A4340;background:#fff;color:var(--ink);font:600 16px/1.15 var(--b);text-align:left}
+.chip svg{width:30px;height:30px;flex:none}
+.chip[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:#fff}
+.chip:hover{border-color:var(--pl)}
+.chip.day{flex-direction:column;justify-content:center;gap:0;min-width:74px;padding:7px 10px;border-radius:16px}
+.chip.day b{font:800 21px/1.05 var(--h)}
+.chip.day small{font-size:13.5px;line-height:1.2}
+.lbl{display:block;font-weight:600;font-size:15.5px;margin:16px 0 6px}
+.in{width:100%;min-height:48px;border:1.5px solid #5C1A4340;border-radius:14px;background:#fff;padding:10px 14px;font:400 17px/1.4 var(--b);color:var(--ink)}
+.in:focus{border-color:var(--pl);outline:none;box-shadow:0 0 0 3px #5C1A4330}
+textarea.in{min-height:84px;resize:vertical}
+.hint{margin-top:10px;font-size:15.5px;color:var(--pl);min-height:1.5em}
+.spec[hidden]{display:none}
+.spec{margin-top:14px;padding:14px;border-radius:16px;background:#fff}
+.spec p{font-size:15px;color:var(--mut);margin-bottom:10px}
+
+/* la scheda */
+.card{position:sticky;top:88px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -40px #3A0F2B80}
+.card .hd{background:var(--pl);color:#fff;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px}
+.card .hd svg{width:76px;height:76px}
+.card .hd small{display:block;font-size:14px;color:#D9C3D1}
+.card .hd b{display:block;font:800 23px/1.1 var(--h);letter-spacing:-.02em;overflow-wrap:anywhere}
+.rows{padding:6px 18px 0}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px dashed #5C1A4333;font-size:16px}
+.row span{color:var(--mut)}
+.row b{font-weight:600;overflow-wrap:anywhere}
+.msg{margin:16px 18px 0;padding:14px 16px;border-radius:16px 16px 16px 4px;background:var(--bg);font-size:15.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.card .go{padding:16px 18px 20px;display:grid;gap:10px}
+.card .go .wa{width:100%;min-height:52px;font-size:16px}
+.card .go p{font-size:14.5px;color:var(--mut);text-align:center}
+
+/* il team */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,40px)}
+.pp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:18px 0;border-top:1px solid var(--rule)}
+.pp i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--pl);color:var(--pl);font:800 16px/1 var(--h);font-style:normal;letter-spacing:-.02em}
+.pp b{display:block;font:700 17px/1.25 var(--h);letter-spacing:-.015em}
+.pp span{display:block;color:var(--mut);font-size:15.5px;line-height:1.45;margin-top:4px}
+.src{margin-top:22px;font-size:14.5px;color:var(--mut)}
+
+/* dove */
+.where{background:var(--pl2);color:var(--li)}
+.wg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,72px);align-items:start}
+.where h2{font-size:clamp(31px,4.4vw,58px);color:#fff}
+.where .addr{font:700 clamp(20px,2vw,25px)/1.3 var(--h);color:var(--ch);margin-top:18px;letter-spacing:-.015em}
+.where p{color:#D9C3D1;margin-top:12px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ghost{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #F3E8EF66;color:#fff;text-decoration:none;font:700 15px/1 var(--h);letter-spacing:-.01em}
+.ghost:hover{border-color:#fff}
+.ghost svg{width:18px;height:18px}
+.hours{border-top:1.5px solid var(--ruleD)}
+.hours h3{font:700 15.5px/1.3 var(--b);color:#D9C3D1;padding:16px 0 6px}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--ruleD);font-size:17px}
+.hours div b{font-weight:600;color:#fff}
+.hours small{display:block;font-size:14px;color:#BFA6B6;margin-top:12px}
+
+@media (max-width:900px){
+  .sh,.svc,.bk,.wg,.urg .w{grid-template-columns:minmax(0,1fr)}
+  .urg .acts{justify-content:flex-start}
+  .svc>div+div{margin-top:34px}
+  .card{position:relative;top:0}
+  .hg{grid-template-columns:minmax(0,1fr)}
+  .hg .sub{padding-bottom:0}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .pets{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px;border-bottom:0}
+  .pet{border-bottom:3px solid #F3E8EF33;border-radius:16px 16px 0 0}
+  .pet svg{max-width:104px}
+  #day{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .chip.day{min-width:0;padding:7px 2px}
+  .team{grid-template-columns:minmax(0,1fr)}
+  .top .w{height:64px}
+  .brand span{font-size:11.5px}
+  .brand b{font-size:16.5px}
+  .wa.sm{padding:0 15px}
+}
+@media (max-width:360px){.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .pet svg,.js.is-in .pet svg{animation:none;transform:none;opacity:1}
+}
+</style>
+</head>
+<body data-umbra="per il Centro Veterinario Empolitano" data-note="Anteprima preparata da Umbra per il Centro Veterinario Empolitano. Specialità e nomi del team vengono dalla vostra pagina; testi, orari e messaggi sono d'esempio.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="a-cane" viewBox="0 0 120 120">
+    <path d="M83 106c11-3 17-12 17-24" fill="none" stroke="var(--c1)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 66c-15 0-25 14-25 31v17h50V97c0-17-10-31-25-31z" fill="var(--c1)"/>
+    <path d="M52 92v22M68 92v22" stroke="var(--c3)" stroke-opacity=".22" stroke-width="2.5"/>
+    <circle cx="60" cy="46" r="21" fill="var(--c1)"/>
+    <path d="M42 31c-9 1-14 14-12 27 1 7 8 8 10 2 3-8 5-18 7-26z" fill="var(--c2)"/>
+    <path d="M78 31c9 1 14 14 12 27-1 7-8 8-10 2-3-8-5-18-7-26z" fill="var(--c2)"/>
+    <ellipse cx="60" cy="56" rx="11" ry="8" fill="var(--c4)"/>
+    <circle cx="52" cy="44" r="2.7" fill="var(--c3)"/><circle cx="68" cy="44" r="2.7" fill="var(--c3)"/>
+    <path d="M55.5 51.5h9l-4.5 5z" fill="var(--c3)"/>
+  </symbol>
+  <symbol id="a-gatto" viewBox="0 0 120 120">
+    <path d="M82 110c16 1 22-12 15-22" fill="none" stroke="var(--c1)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M60 64c-14 0-23 16-23 33 0 9 2 17 4 17h38c2 0 4-8 4-17 0-17-9-33-23-33z" fill="var(--c1)"/>
+    <path d="M40 33l-3-22 19 13zM80 33l3-22-19 13z" fill="var(--c1)"/>
+    <path d="M42 27l-1-10 9 7zM78 27l1-10-9 7z" fill="var(--c2)"/>
+    <ellipse cx="60" cy="45" rx="23" ry="20" fill="var(--c1)"/>
+    <ellipse cx="51" cy="44" rx="2.6" ry="3.6" fill="var(--c3)"/><ellipse cx="69" cy="44" rx="2.6" ry="3.6" fill="var(--c3)"/>
+    <path d="M57 52h6l-3 3.5z" fill="var(--c2)"/>
+    <path d="M45 53l-11-2M45 56l-11 3M75 53l11-2M75 56l11 3" stroke="var(--c3)" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-coniglio" viewBox="0 0 120 120">
+    <g transform="rotate(-11 51 44)"><rect x="44" y="2" width="14" height="46" rx="7" fill="var(--c1)"/><rect x="48" y="9" width="6" height="32" rx="3" fill="var(--c2)"/></g>
+    <g transform="rotate(11 69 44)"><rect x="62" y="2" width="14" height="46" rx="7" fill="var(--c1)"/><rect x="66" y="9" width="6" height="32" rx="3" fill="var(--c2)"/></g>
+    <circle cx="86" cy="103" r="7" fill="var(--c4)"/>
+    <ellipse cx="60" cy="93" rx="26" ry="21" fill="var(--c1)"/>
+    <circle cx="60" cy="58" r="18" fill="var(--c1)"/>
+    <circle cx="53.5" cy="56" r="2.5" fill="var(--c3)"/><circle cx="66.5" cy="56" r="2.5" fill="var(--c3)"/>
+    <path d="M57 63h6l-3 3z" fill="var(--c2)"/>
+  </symbol>
+  <symbol id="a-tartaruga" viewBox="0 0 120 120">
+    <rect x="30" y="94" width="14" height="19" rx="6" fill="var(--c1)"/><rect x="72" y="94" width="14" height="19" rx="6" fill="var(--c1)"/>
+    <path d="M88 96c5-15 15-21 24-17 7 3 6 13-1 16-6 2-12 1-17 5z" fill="var(--c1)"/>
+    <circle cx="105" cy="85" r="2.5" fill="var(--c3)"/>
+    <path d="M20 97l-11 5 11 3z" fill="var(--c1)"/>
+    <path d="M17 99c0-27 19-45 43-45s43 18 43 45z" fill="var(--c2)"/>
+    <path d="M60 64l-12 8v14l12 8 12-8V72zM48 72l-15-4M72 72l15-4M48 86l-14 11M72 86l14 11M60 94v5M60 64v-9" fill="none" stroke="var(--c3)" stroke-opacity=".3" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M13 99h94" stroke="var(--c1)" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-uccello" viewBox="0 0 120 120">
+    <path d="M51 90l-13 24h13l9-20z" fill="var(--c2)"/>
+    <path d="M62 33c15 0 23 13 23 29 0 19-11 33-25 35-11 1-17-6-17-19 0-23 7-45 19-45z" fill="var(--c1)"/>
+    <path d="M51 57c11-2 19 6 17 21-2 10-10 17-19 19 4-13 4-26 2-40z" fill="var(--c2)"/>
+    <circle cx="64" cy="38" r="16" fill="var(--c1)"/>
+    <path d="M78 33c8 0 11 6 10 11-1 5-5 7-8 7 1-4 0-8-3-9z" fill="var(--c3)"/>
+    <circle cx="71" cy="35" r="2.6" fill="var(--c3)"/>
+    <circle cx="72" cy="44" r="3.4" fill="var(--c4)"/>
+    <path d="M28 103h66" stroke="var(--c3)" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+    <path d="M55 96v7M65 95v8" stroke="var(--c3)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-altro" viewBox="0 0 120 120">
+    <path d="M60 64c-15 0-27 15-27 28 0 10 8 15 17 13 5-1 7-3 10-3s5 2 10 3c9 2 17-3 17-13 0-13-12-28-27-28z" fill="var(--c1)"/>
+    <ellipse cx="37" cy="59" rx="8.5" ry="11" transform="rotate(-22 37 59)" fill="var(--c1)"/>
+    <ellipse cx="52" cy="43" rx="8.5" ry="12" transform="rotate(-6 52 43)" fill="var(--c1)"/>
+    <ellipse cx="68" cy="43" rx="8.5" ry="12" transform="rotate(6 68 43)" fill="var(--c1)"/>
+    <ellipse cx="83" cy="59" rx="8.5" ry="11" transform="rotate(22 83 59)" fill="var(--c1)"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1c-1.6-.1-6.5-.1-8.1 0-1.6.1-3 .4-4.2 1.6S2.2 6.4 2.1 8c-.1 1.6-.1 6.5 0 8.1.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.5.1 8.1 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.5 0-8.1zm-2.1 9.9a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="Centro Veterinario Empolitano, torna su">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="1" width="8" height="26" rx="4" fill="#D9DE4A"/><rect x="1" y="10" width="26" height="8" rx="4" fill="#D9DE4A"/></svg>
+      <div><span>Centro Veterinario</span><b>Empolitano</b></div>
+    </a>
+    <a class="wa sm" href="#prenota"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prenota</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" data-dark aria-labelledby="h1">
+  <div class="w">
+    <div class="hg"><h1 id="h1"><span class="ln"><span class="li" style="--i:1">Cura per chi</span></span><span class="ln"><span class="li" style="--i:2">non sa dire</span></span><span class="ln"><span class="li" style="--i:3">dove fa male.</span></span></h1>
+    <p class="sub fx" style="--i:4">Centro Veterinario Empolitano, in strada Rivellese 10 a Tivoli. Visite, vaccini e chirurgia, e specialisti per ecografie, cuore, ortopedia e occhi. Per prenotare basta un messaggio su WhatsApp.</p></div>
+    <div class="bench">
+      <h2 class="fx" style="--i:5">Chi porti da noi?<small>Tocca il tuo animale: la prenotazione parte già da lì.</small></h2>
+      <div class="pets" id="pets"></div>
+    </div>
+  </div>
+</section>
+
+<section class="urg" aria-labelledby="h-u">
+  <div class="w">
+    <div>
+      <h2 id="h-u">È un'urgenza? Non scrivere: chiama.</h2>
+      <p>Negli orari di apertura ti diciamo subito se e quando venire.</p>
+    </div>
+    <div class="acts"><a class="call" href="tel:+393312179189"><svg aria-hidden="true"><use href="#i-tel"/></svg>Chiama 331 217 9189</a></div>
+    <details class="signs">
+      <summary>Quando è meglio non aspettare</summary>
+      <ul>
+        <li>Respira a fatica o con la bocca aperta (il gatto)</li>
+        <li>Ha avuto un trauma, una caduta, un incidente</li>
+        <li>Potrebbe aver mangiato veleno, farmaci o cibo tossico</li>
+        <li>Ha convulsioni o non si regge in piedi</li>
+        <li>Pancia gonfia e dura, conati senza vomitare</li>
+        <li>Il gatto maschio va in lettiera e non urina</li>
+      </ul>
+      <p class="nb">Fuori orario rivolgiti a un pronto soccorso veterinario aperto 24 ore. Elenco d'esempio: il centro lo rivede prima della pubblicazione.</p>
+    </details>
+  </div>
+</section>
+
+<section class="sec w" id="servizi" aria-labelledby="h-s">
+  <div class="sh"><h2 id="h-s">Visite, chirurgia e specialisti.</h2><p>Il medico di base del tuo animale e, quando serve, lo specialista: tutto nello stesso posto, con chi conosce già la sua storia.</p></div>
+  <div class="svc">
+    <div>
+      <h3>In ambulatorio</h3>
+      <dl>
+        <div class="it"><dt>Visite cliniche e controlli</dt><dd>Il punto della situazione, dal primo controllo del cucciolo all'anziano di casa.</dd></div>
+        <div class="it"><dt>Vaccinazioni e profilassi</dt><dd>Un piano su misura per lo stile di vita del tuo animale, con i richiami ricordati da noi.</dd></div>
+        <div class="it"><dt>Chirurgia dei tessuti molli</dt><dd>Sterilizzazioni e interventi, con il consulto prima e i controlli dopo.</dd></div>
+        <div class="it"><dt>Esami diagnostici e di laboratorio</dt><dd>Esami del sangue, radiologia e diagnostica per avere risposte in fretta.</dd></div>
+        <div class="it"><dt>Comportamento</dt><dd class="doc">Dott.ssa Di Gianfrancesco</dd><dd>Paure, aggressività, convivenza difficile: se ne parla con calma.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Specialistiche</h3>
+      <dl>
+        <div class="it"><dt>Ecografia specialistica</dt><dd class="doc">Dott. Gallo</dd></div>
+        <div class="it"><dt>Cardiologia</dt><dd class="doc">Dott. Falcini</dd></div>
+        <div class="it"><dt>Chirurgia specialistica e ortopedia</dt><dd class="doc">Dott. Masci</dd></div>
+        <div class="it"><dt>Ozonoterapia</dt><dd class="doc">Dott. La Malfa</dd></div>
+        <div class="it"><dt>Oncologia ed elettrochemioterapia</dt></div>
+        <div class="it"><dt>Endoscopia clinica e chirurgica</dt></div>
+        <div class="it"><dt>Oftalmologia e fisioterapia</dt></div>
+        <div class="it"><dt>Interventi assistiti con gli animali</dt><dd class="doc">Dott.ssa Di Gianfrancesco</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="exo">
+    <svg viewBox="0 0 120 120" aria-hidden="true" style="--c1:#5C1A43;--c2:#B5BA2A;--c3:#F8F4F6"><use href="#a-tartaruga"/></svg>
+    <div><b>Anche tartarughe, conigli e uccelli.</b><p>Il centro segue anche gli animali non convenzionali: scrivici prima che tipo di animale è, così trovi il medico giusto.</p></div>
+  </div>
+</section>
+
+<section class="book sec" id="prenota" aria-labelledby="h-b">
+  <div class="w">
+    <div class="sh"><h2 id="h-b">Prenota in tre tocchi.</h2><p>Scegli chi viene, per cosa e quando preferisci. Il messaggio parte già scritto su WhatsApp e il centro ti risponde per confermare giorno e ora.</p></div>
+    <div class="bk">
+      <div>
+        <fieldset>
+          <legend><i>1</i>Chi viene</legend>
+          <div class="chips" id="petc" role="group" aria-label="Animale"></div>
+          <label class="lbl" for="pn">Come si chiama? <span style="font-weight:400;color:var(--mut)">(facoltativo)</span></label>
+          <input class="in" id="pn" maxlength="30" placeholder="Per esempio Luna" autocomplete="off">
+        </fieldset>
+        <fieldset>
+          <legend><i>2</i>Per cosa</legend>
+          <div class="chips" id="mot" role="group" aria-label="Motivo"></div>
+          <div class="spec" id="spec" hidden><p>Quale specialità?</p><div class="chips" id="spc" role="group" aria-label="Specialità"></div></div>
+          <p class="hint" id="hint" aria-live="polite"></p>
+          <label class="lbl" for="nt">Due parole su cosa succede <span style="font-weight:400;color:var(--mut)">(facoltativo)</span></label>
+          <textarea class="in" id="nt" maxlength="240" placeholder="Per esempio: da due giorni mangia poco"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend><i>3</i>Quando</legend>
+          <div class="chips" id="day" role="group" aria-label="Giorno"></div>
+          <div class="chips" id="fas" role="group" aria-label="Fascia" style="margin-top:10px"></div>
+          <label class="lbl" for="yn">Il tuo nome</label>
+          <input class="in" id="yn" maxlength="40" placeholder="Nome e cognome" autocomplete="name">
+        </fieldset>
+      </div>
+      <aside class="card" aria-live="polite" aria-label="Riepilogo della prenotazione">
+        <div class="hd"><svg viewBox="0 0 120 120" aria-hidden="true" style="--c1:#D9DE4A;--c2:#B5BA2A;--c3:#3A0F2B;--c4:#ECEF9A"><use id="cu" href="#a-cane"/></svg><div><small>Scheda per la visita</small><b id="cn">Il tuo cane</b></div></div>
+        <div class="rows">
+          <div class="row"><span>Motivo</span><b id="cm"></b></div>
+          <div class="row"><span>Quando</span><b id="cq"></b></div>
+        </div>
+        <p class="msg" id="msg"></p>
+        <div class="go"><a class="wa" id="send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Invia su WhatsApp</a><p>Si apre WhatsApp con il messaggio pronto: lo mandi tu.</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="team" aria-labelledby="h-t">
+  <div class="sh"><h2 id="h-t">Chi ti visita.</h2><p>Medici del centro e specialisti che collaborano con noi. Quando prenoti una visita specialistica, sai già con chi parlerai.</p></div>
+  <div class="team">
+    <div class="pp"><i>PD</i><div><b>Dott. Paolo De Bonis</b><span>Direttore sanitario. Clinica e chirurgia dei tessuti molli, animali non convenzionali</span></div></div>
+    <div class="pp"><i>LG</i><div><b>Dott.ssa Lucia Di Gianfrancesco</b><span>Clinica medica, comportamento, interventi assistiti con gli animali</span></div></div>
+    <div class="pp"><i>LM</i><div><b>Dott. Luigi La Malfa</b><span>Clinica e chirurgia dei tessuti molli, ozonoterapia</span></div></div>
+    <div class="pp"><i>PG</i><div><b>Dott. Pietro Gallo</b><span>Ecografia specialistica</span></div></div>
+    <div class="pp"><i>SM</i><div><b>Dott. Stefano Masci</b><span>Chirurgia specialistica, ortopedia</span></div></div>
+    <div class="pp"><i>RF</i><div><b>Dott. Roberto Falcini</b><span>Cardiologia</span></div></div>
+    <div class="pp"><i>SD</i><div><b>Sara De Bonis</b><span>Segreteria: risponde ai messaggi e conferma gli appuntamenti</span></div></div>
+  </div>
+  <p class="src">Nomi e specialità come sulla vostra pagina «Squadra»; al posto delle iniziali andranno le vostre foto.</p>
+</section>
+
+<section class="where sec" data-dark aria-labelledby="h-d">
+  <div class="w wg">
+    <div>
+      <h2 id="h-d">Ci trovi a Tivoli.</h2>
+      <p class="addr">Strada Rivellese 10<br>00019 Tivoli (RM)</p>
+      <p>Porta il libretto sanitario e, se li hai, gli esami recenti: alla prima visita servono per partire dalla sua storia.</p>
+      <div class="btns">
+        <a class="wa" href="https://wa.me/393312179189?text=Buongiorno%2C%20vorrei%20un%27informazione." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Scrivi su WhatsApp</a>
+        <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20Veterinario%20Empolitano%20Strada%20Rivellese%2010%20Tivoli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Indicazioni</a>
+        <a class="ghost" href="https://www.instagram.com/centro_veterinario_empolitano/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="hours">
+      <h3>Orari</h3>
+      <div><span>Lunedì – venerdì</span><b>9:30–13 e 16–19:30</b></div>
+      <div><span>Sabato</span><b>9:30–13</b></div>
+      <div><span>Domenica e festivi</span><b>chiuso</b></div>
+      <small>Orari d'esempio: qui vanno i vostri, insieme ai giorni di chiusura per le feste.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il vostro sito, con le prenotazioni che arrivano già compilate.</h2>
+    <ul>
+      <li><b>Il sito completo</b>Servizi, specialisti, team, orari e come arrivare: partiamo da quello che avete già scritto e lo finiamo.</li>
+      <li><b>Prenotazione guidata su WhatsApp</b>Chi scrive indica animale, motivo e giorno; a voi resta solo confermare l'orario.</li>
+      <li><b>Aggiornabile da voi</b>Orari, chiusure per ferie e nuovi specialisti si cambiano in un minuto, dal telefono.</li>
+      <li><b>Il vostro logo, pulito</b>Lo stesso marchio ridisegnato in vettoriale, in versione chiara e scura, se vi serve.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Centro Veterinario Empolitano. Specialità e team dalla vostra pagina; testi, orari e messaggi d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var WA='393312179189';
+  var PETS=[
+    {k:'cane',n:'Cane',c:['#D9DE4A','#B5BA2A','#3A0F2B','#ECEF9A']},
+    {k:'gatto',n:'Gatto',c:['#E9A6C3','#C9799F','#3A0F2B','#F3D3E1']},
+    {k:'coniglio',n:'Coniglio',c:['#F3E8EF','#E9A6C3','#3A0F2B','#FFFFFF']},
+    {k:'tartaruga',n:'Tartaruga',c:['#ECEF9A','#B5BA2A','#3A0F2B','#ECEF9A']},
+    {k:'uccello',n:'Uccello',c:['#E9A6C3','#F3E8EF','#3A0F2B','#C9799F']},
+    {k:'altro',n:'Altro',c:['#F3E8EF','#E9A6C3','#3A0F2B','#FFFFFF']}
+  ];
+  var MOT=['Visita di controllo','Vaccino o richiamo','Non sta bene','Visita specialistica','Consulto per un intervento','Esami del sangue'];
+  var SPEC=[['Ecografia','Dott. Pietro Gallo'],['Cardiologia','Dott. Roberto Falcini'],['Ortopedia','Dott. Stefano Masci'],['Comportamento','Dott.ssa Lucia Di Gianfrancesco'],['Ozonoterapia','Dott. Luigi La Malfa'],['Oncologia',''],['Oftalmologia',''],['Endoscopia',''],['Fisioterapia','']];
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],G3=['dom','lun','mar','mer','gio','ven','sab'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var FEST=['1-1','6-1','25-4','1-5','2-6','15-8','1-11','8-12','25-12','26-12'];
+  var days=[],d=new Date();d.setHours(12,0,0,0);
+  while(days.length<6){d=new Date(d.getTime()+864e5);if(d.getDay()!==0&&FEST.indexOf(d.getDate()+'-'+(d.getMonth()+1))<0)days.push(new Date(d))}
+  var S={pet:0,mot:0,spec:-1,day:0,fas:0};
+  var FAS=['Di mattina','Di pomeriggio','Il primo orario libero'];
+  function sty(p){return '--c1:'+p.c[0]+';--c2:'+p.c[1]+';--c3:'+p.c[2]+';--c4:'+p.c[3]}
+  function chips(id,arr,cur,fn){$(id).innerHTML=arr.map(function(x,i){return '<button type="button" class="chip'+(id==='day'?' day':'')+'" aria-pressed="'+(i===cur)+'" data-i="'+i+'">'+fn(x,i)+'</button>'}).join('')}
+
+  $('pets').innerHTML=PETS.map(function(p,i){return '<button type="button" class="pet" data-i="'+i+'" style="--k:'+i+'" aria-label="Prenota per: '+p.n.toLowerCase()+'"><svg viewBox="0 0 120 120" aria-hidden="true" style="'+sty(p)+'"><use href="#a-'+p.k+'"/></svg><span>'+p.n+'</span></button>'}).join('');
+  var CHIP=['#5C1A43','#B5BA2A','#F8F4F6','#ECEF9A'];
+  function drawPets(){chips('petc',PETS,S.pet,function(p){return '<svg viewBox="0 0 120 120" aria-hidden="true" style="--c1:currentColor;--c2:currentColor;--c3:'+(PETS.indexOf(p)===S.pet?'#5C1A43':'#fff')+';--c4:currentColor"><use href="#a-'+p.k+'"/></svg>'+p.n})}
+  chips('mot',MOT,S.mot,function(x){return x});
+  chips('spc',SPEC,S.spec,function(x){return x[0]});
+  chips('day',days,S.day,function(x){return '<small>'+G3[x.getDay()]+'</small><b>'+x.getDate()+'</b><small>'+MM[x.getMonth()].slice(0,3)+'</small>'});
+  chips('fas',FAS,S.fas,function(x){return x});
+  drawPets();
+
+  function pick(id,i){[].forEach.call($(id).children,function(b,j){b.setAttribute('aria-pressed',j===i)})}
+  function upd(){
+    var p=PETS[S.pet],nm=$('pn').value.trim(),you=$('yn').value.trim(),nt=$('nt').value.trim();
+    var an=p.k==='altro'?'animale (specifico nel messaggio)':p.n.toLowerCase();
+    var who=nm?nm:(p.k==='altro'?'Il tuo animale':(p.k==='tartaruga'||p.k==='uccello'?'La tua ':'Il tuo ')+p.n.toLowerCase());
+    var mot=MOT[S.mot],sp=S.mot===3&&S.spec>-1?SPEC[S.spec]:null;
+    var motT=mot+(sp?', '+sp[0].toLowerCase():'');
+    var x=days[S.day],when=GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+', '+FAS[S.fas].toLowerCase();
+    $('cu').setAttribute('href','#a-'+p.k);
+    var hs=$('cu').parentNode;hs.setAttribute('style',sty({c:p.k==='cane'||p.k==='tartaruga'?['#D9DE4A','#B5BA2A','#3A0F2B','#ECEF9A']:p.c}));
+    $('cn').textContent=who;$('cm').textContent=motT;$('cq').textContent=when.charAt(0).toUpperCase()+when.slice(1);
+    $('spec').hidden=S.mot!==3;
+    $('hint').textContent=sp?(sp[1]?'Nel team: '+sp[1]+', '+sp[0].toLowerCase()+'.':'Il centro ti indica lo specialista e la prima data utile.'):(S.mot===2?'Se è grave o peggiora in fretta, chiama invece di scrivere.':'');
+    var t='Buongiorno, vorrei prenotare una visita al Centro Veterinario Empolitano.\n'+
+      '• Animale: '+an+(nm?', si chiama '+nm:'')+'\n'+
+      '• Motivo: '+motT.charAt(0).toLowerCase()+motT.slice(1)+'\n'+
+      (nt?'• Cosa succede: '+nt+'\n':'')+
+      '• Quando preferisco: '+when+'\n'+
+      (you?'Sono '+you+'. ':'')+'Aspetto la vostra conferma, grazie.';
+    $('msg').textContent=t;$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  }
+  function grp(id,key,after){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=+b.getAttribute('data-i');if(after)after();else pick(id,S[key]);upd()})}
+  grp('petc','pet',drawPets);grp('mot','mot',function(){pick('mot',S.mot);if(S.mot===3&&S.spec<0){S.spec=0;pick('spc',0)}});grp('spc','spec');grp('day','day');grp('fas','fas');
+  ['pn','nt','yn'].forEach(function(i){$(i).addEventListener('input',upd)});
+  $('pets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.pet=+b.getAttribute('data-i');drawPets();upd();U.scrollTo($('prenota'));setTimeout(function(){var f=$('petc').children[S.pet];if(f)f.focus({preventScroll:true})},U.reduce?0:900)});
+  upd();
+})();
+</script>
+</body>
+</html>
