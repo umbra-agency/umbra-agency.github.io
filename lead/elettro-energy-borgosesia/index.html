@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elettro Energy Impianti, Borgosesia: impianti elettrici, fotovoltaico con accumulo e domotica</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Rx;src:url(../lib/fonts/readex-pro-normal.woff2) format("woff2");font-weight:160 700;font-display:swap}
+:root{
+  /* il grigio dei quadri elettrici, la grafite dei cavi, il giallo-verde della terra; marrone e blu solo nei fili */
+  --gr:#1F2427; --gr2:#2B3236; --ral:#E4E7E3; --ral2:#D3D8D3; --wh:#FFFFFF; --ink:#1B2023; --mut:#555E62;
+  --vt:#1E7B46; --vt2:#17663A; --gt:#F2C230; --br:#8A4B26; --bl:#2F6DB5; --rule:#1B202324; --ruleD:#ffffff22;
+  --f:Rx,system-ui,sans-serif; --pad:clamp(16px,4.4vw,56px);
+}
+html{scroll-padding-top:76px}
+body{font:400 17px/1.62 var(--f);color:var(--ink);background:var(--ral)}
+:focus-visible{outline:3px solid var(--vt);outline-offset:3px}
+[data-dark] :focus-visible{outline-color:var(--gt)}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:600;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+button{cursor:pointer}
+.earth{display:inline-block;width:12px;height:30px;border-radius:3px;background:repeating-linear-gradient(-35deg,#F2C230 0 7px,#1E7B46 7px 14px);flex:none}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:#E4E7E3ee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .3s}
+.scrolled .top{box-shadow:0 1px 0 var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-height:44px}
+.brand b{display:block;font-weight:700;font-size:18px;line-height:1;letter-spacing:-.03em}
+.brand small{display:block;font-size:12.5px;line-height:1.2;color:var(--mut);margin-top:3px;letter-spacing:.01em}
+.tb{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--vt);color:#fff;font:500 16px/1 var(--f);text-decoration:none;letter-spacing:-.01em}
+.btn:hover{background:var(--vt2)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.gh:hover{background:#1B20230d}
+.btn.ic{width:48px;padding:0}
+
+/* apertura */
+.hero .w{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:28px clamp(24px,4vw,56px);align-items:center;padding-block:clamp(22px,4vw,56px) clamp(48px,6vw,84px)}
+.hero h1{font-size:clamp(42px,5.6vw,80px)}
+.hero .sub{margin-top:22px;max-width:46ch;font-size:clamp(17px,1.4vw,19.5px);color:#3B4448}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.scene{margin:0}
+.frame{position:relative;height:clamp(320px,38vw,540px);border-radius:22px;overflow:hidden;background:#16203A}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.scene figcaption{display:flex;gap:10px;align-items:baseline;margin-top:12px;color:var(--mut);font-size:15.5px;line-height:1.4}
+.scene figcaption i{width:10px;height:10px;border-radius:50%;background:var(--gt);flex:none;box-shadow:0 0 0 2px #1B202322}
+
+/* la scena: base = sera; prima della regia = giorno */
+.sky-n,.stars{opacity:1}.dusk{opacity:.42}.lit{opacity:1}
+.sunrot{transform-box:view-box;transform-origin:600px 640px;transform:rotate(68deg)}
+.b4{opacity:.18}
+.fl{stroke-dasharray:7 9}
+.flow1{opacity:0}
+.js:not(.is-in) .sky-n,.js:not(.is-in) .stars,.js:not(.is-in) .dusk,.js:not(.is-in) .lit{opacity:0}
+.js:not(.is-in) .sunrot{transform:rotate(-62deg)}
+.js.is-in .sunrot{animation:sun 3.8s cubic-bezier(.45,0,.55,1) .3s both}
+.js.is-in .sky-n{animation:fade 1.6s ease 3.1s both}
+.js.is-in .dusk{animation:dusk 1.6s ease 3.1s both}
+.js.is-in .stars{animation:fade 1.2s ease 4.1s both}
+.js.is-in .lit{animation:fade .5s ease both;animation-delay:calc(3.9s + var(--l,0)*.16s)}
+.js.is-in .gl{animation:glint 1.4s ease both;animation-delay:calc(.9s + var(--g,0)*.07s)}
+.gl{opacity:0}
+.js.is-in .bb{animation:fill .4s ease both;animation-delay:calc(.9s + var(--b,0)*.55s)}
+.js.is-in .b4{animation:fill4 2.6s ease .9s both}
+.js.is-in .flow1{animation:flow1 3.2s linear .5s both}
+.js.is-in .flow2{animation:flow2 3s linear 4s 2 both,fade .4s ease 3.9s both}
+@keyframes sun{from{transform:rotate(-62deg)}to{transform:rotate(68deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes dusk{from{opacity:0}to{opacity:.42}}
+@keyframes glint{0%,100%{opacity:0}45%{opacity:.32}}
+@keyframes fill{from{opacity:.18}to{opacity:1}}
+@keyframes fill4{0%{opacity:.18}55%{opacity:.18}62%,85%{opacity:1}100%{opacity:.18}}
+@keyframes flow1{0%{opacity:0;stroke-dashoffset:0}8%,88%{opacity:1}100%{opacity:0;stroke-dashoffset:-160}}
+@keyframes flow2{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+
+/* sezioni */
+.sec{padding-block:clamp(60px,8vw,112px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(26px,4vw,44px)}
+.sh h2{font-size:clamp(32px,4.4vw,60px)}
+.sh p{color:var(--mut);max-width:50ch}
+
+/* servizi */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.sv{background:var(--wh);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
+.sv svg{width:44px;height:44px}
+.sv h3{font-size:22px;letter-spacing:-.025em}
+.sv p{color:var(--mut);font-size:16.5px}
+.sv.main{grid-column:span 2;background:var(--gr);color:#E8ECEA}
+.sv.main p{color:#C2CACC}
+.sv.main h3{font-size:clamp(24px,2.4vw,30px);color:#fff}
+.sv ul{display:grid;gap:6px;margin-top:6px}
+.sv li{display:flex;gap:10px;align-items:baseline;font-size:16.5px}
+.sv li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--gt);flex:none;transform:translateY(-1px)}
+
+/* il quadro */
+.calc{background:var(--wh)}
+.cg{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,4vw,56px);align-items:start}
+.lbl{display:block;font-weight:500;font-size:16px;margin:0 0 10px;letter-spacing:-.01em}
+.lbl small{font-weight:400;color:var(--mut);font-size:14.5px}
+.box{background:#D9DDD8;border-radius:18px;padding:16px;position:relative;box-shadow:inset 0 0 0 1px #00000012,inset 0 -3px 0 #0000000f}
+.box::before,.box::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F4F5F2,#9BA19C);box-shadow:inset 0 0 0 1px #0000001f}
+.box::before{left:8px}.box::after{right:8px}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px 8px;border-radius:8px;background:repeating-linear-gradient(90deg,#C3C8C3 0 3px,#B4BAB5 3px 6px) center/100% 18px no-repeat}
+.mod{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px 12px;border:0;border-radius:6px;background:#F6F7F4;box-shadow:0 1px 0 #00000014,inset 0 0 0 1px #0000000d;color:var(--ink);font:500 14.5px/1.2 var(--f);text-align:center;min-height:150px}
+.mod .win{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:4px;background:#E1E4E0;color:var(--mut);letter-spacing:.02em}
+.mod .slot{width:30px;height:58px;border-radius:7px;background:#2B3236;position:relative;box-shadow:inset 0 2px 4px #0000004d}
+.mod .slot i{position:absolute;left:3px;right:3px;height:26px;border-radius:5px;background:linear-gradient(#FFFFFF,#DADDD8);bottom:3px;transition:bottom .28s cubic-bezier(.3,1.4,.5,1)}
+.mod[aria-checked=true] .slot i{bottom:29px}
+.mod[aria-checked=true] .win{background:var(--vt);color:#fff}
+.mod .lab{min-height:2.4em;display:flex;align-items:center}
+.mod:hover{background:#fff}
+.inp{margin-top:26px}
+.range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.range output{font-weight:600;font-size:22px;letter-spacing:-.02em;min-width:5.6em;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--vt) var(--v,40%),#C9CEC9 var(--v,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--vt);margin-top:-11px;box-shadow:0 2px 6px #0000002e}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#C9CEC9}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--vt)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--vt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #1B20232e;background:#fff;color:var(--ink);font:400 16px/1.2 var(--f)}
+.chip[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+.chip:hover{border-color:var(--ink)}
+.in{width:100%;min-height:48px;border:1.5px solid #1B20232e;border-radius:12px;background:#fff;padding:10px 14px;font:400 17px/1.4 var(--f);color:var(--ink)}
+.in:focus{outline:none;border-color:var(--vt);box-shadow:0 0 0 3px #1E7B4630}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+
+.meter{position:sticky;top:88px;background:var(--gr);color:#E8ECEA;border-radius:20px;padding:clamp(18px,2.4vw,26px)}
+.meter .scr{background:#141A1D;border-radius:12px;padding:16px;box-shadow:inset 0 0 0 1px #ffffff14}
+.meter .scr small{display:block;color:#9DA6A9;font-size:14px}
+.meter .kwp{font-weight:600;font-size:clamp(46px,5vw,64px);line-height:1;letter-spacing:-.04em;color:#fff;margin-top:6px;font-variant-numeric:tabular-nums}
+.meter .kwp span{font-size:.42em;font-weight:500;letter-spacing:-.01em;color:var(--gt);margin-left:6px}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:14px;background:#ffffff1a;border-radius:10px;overflow:hidden}
+.mg div{background:#1A2124;padding:12px}
+.mg span{display:block;font-size:13.5px;color:#9DA6A9}
+.mg b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.off{padding:18px 4px;color:#C2CACC}
+.disc{font-size:14px;color:#9DA6A9;margin-top:12px;line-height:1.5}
+.meter h3{font-size:18px;letter-spacing:-.02em;margin:20px 0 8px;color:#fff}
+.mail{background:#11171A;border-radius:12px;padding:14px;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;color:#D6DCDD;max-height:300px;overflow:auto}
+.meter .btn{width:100%;margin-top:14px;min-height:54px}
+.meter .alt{display:block;text-align:center;margin-top:12px;font-size:14.5px;color:#C2CACC}
+.meter .alt a{color:#fff}
+
+/* come lavoriamo */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.steps li{position:relative;padding:34px 18px 0 0}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--br)}
+.steps li:nth-child(2)::before{background:var(--bl)}
+.steps li:nth-child(3)::before{background:repeating-linear-gradient(90deg,#F2C230 0 10px,#1E7B46 10px 20px)}
+.steps li:nth-child(4)::before{background:#8D9497}
+.steps li:nth-child(5)::before{background:var(--gr)}
+.steps li span{position:absolute;top:0;left:0;width:27px;height:27px;border-radius:50%;background:var(--ral);border:3px solid var(--ink);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.steps b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.steps p{color:var(--mut);font-size:16px;margin-top:6px}
+.fine{margin-top:26px;font-size:14.5px;color:var(--mut);max-width:80ch}
+
+/* contatti */
+.ct{background:var(--gr);color:#E8ECEA}
+.ctg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,72px);align-items:start}
+.ct h2{font-size:clamp(32px,4.4vw,60px);color:#fff}
+.ct p{color:#C2CACC;margin-top:14px;max-width:46ch}
+.lines{border-top:1px solid var(--ruleD)}
+.lines a,.lines div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;border-bottom:1px solid var(--ruleD);color:#fff;text-decoration:none;font-size:17px}
+.lines span{color:#9DA6A9;font-size:15px}
+.lines a:hover b{text-decoration:underline;text-underline-offset:4px}
+.lines b{font-weight:500;text-align:right;overflow-wrap:anywhere}
+
+@media (max-width:980px){
+  .hero .w,.cg,.ctg,.sh{grid-template-columns:minmax(0,1fr)}
+  .meter{position:relative;top:0}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .steps li{padding:0 0 22px 46px}
+  .steps li::before{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .steps li:nth-child(3)::before{background:repeating-linear-gradient(180deg,#F2C230 0 10px,#1E7B46 10px 20px)}
+}
+@media (max-width:640px){
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .sv.main{grid-column:auto}
+  .rail{grid-template-columns:repeat(3,minmax(0,1fr));background-size:100% 18px;background-position:center 64px}
+  .trio{grid-template-columns:minmax(0,1fr)}
+  .tb .btn.txt{display:none}
+  .brand small{font-size:11.5px}
+  .top .w{height:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js.is-in .sunrot,.js.is-in .sky-n,.js.is-in .dusk,.js.is-in .stars,.js.is-in .lit,.js.is-in .gl,.js.is-in .bb,.js.is-in .b4,.js.is-in .flow1,.js.is-in .flow2{animation:none}
+  .mod .slot i{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Elettro Energy Impianti" data-note="Anteprima preparata da Umbra per Elettro Energy Impianti. Servizi, testi e calcolo sono d'esempio: la stima usa numeri semplificati e non promette risparmi. «Dal 1995» viene dal titolo della vostra pagina.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.2 7 12 11.5 18.8 7H5.2z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="Elettro Energy Impianti, torna su"><i class="earth" aria-hidden="true"></i><div><b>Elettro Energy</b><small>Impianti, Borgosesia</small></div></a>
+    <div class="tb"><a class="btn gh ic" href="tel:+390163209076" aria-label="Chiama lo 0163 209076"><svg aria-hidden="true"><use href="#i-tel"/></svg></a><a class="btn" href="#stima">Sopralluogo</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Il sole di oggi,</span></span><span class="ln"><span class="li" style="--i:2">acceso stasera.</span></span></h1>
+      <p class="sub fx" style="--i:3">Elettro Energy Impianti, a Borgosesia dal 1995: impianti elettrici, fotovoltaico con accumulo e domotica per case e aziende. Fai una stima d'esempio del tuo impianto e chiedi il sopralluogo con un'email già scritta.</p>
+      <div class="acts fx" style="--i:4"><a class="btn" href="#stima">Fai la stima</a><a class="btn gh" href="tel:+390163209076"><svg aria-hidden="true"><use href="#i-tel"/></svg>0163 209076</a></div>
+    </div>
+    <figure class="scene fx" style="--i:2" aria-label="Una casa di pietra della Valsesia con i pannelli sul tetto: di giorno il sole carica l'accumulo, la sera la casa si accende">
+      <div class="frame"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CBDD"/><stop offset="1" stop-color="#EAF0EA"/></linearGradient>
+          <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131C34"/><stop offset=".62" stop-color="#34385C"/><stop offset="1" stop-color="#7E6274"/></linearGradient>
+          <pattern id="stone" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#A8A397"/><path d="M0 17.5h36M18 0v9M0 9h36M5 9v9M27 9v9" stroke="#8E897E" stroke-width="1.2"/></pattern>
+          <pattern id="wood" width="14" height="80" patternUnits="userSpaceOnUse"><rect width="14" height="80" fill="#8A6544"/><path d="M13.5 0v80" stroke="#6C4E34" stroke-width="1.4"/></pattern>
+        </defs>
+        <rect width="1200" height="560" fill="url(#sd)"/>
+        <rect class="sky-n" width="1200" height="560" fill="url(#sn)"/>
+        <g class="stars" fill="#F4F1E6"><circle cx="380" cy="60" r="1.6"/><circle cx="460" cy="110" r="1.2"/><circle cx="540" cy="48" r="1.8"/><circle cx="660" cy="86" r="1.3"/><circle cx="730" cy="40" r="1.5"/><circle cx="820" cy="96" r="1.2"/><circle cx="880" cy="56" r="1.7"/><circle cx="330" cy="130" r="1.1"/><circle cx="600" cy="130" r="1.1"/><circle cx="910" cy="140" r="1.3"/></g>
+        <g class="sunrot"><circle cx="600" cy="150" r="46" fill="#FFE07A" opacity=".35"/><circle cx="600" cy="150" r="30" fill="#FFD23F"/></g>
+        <path d="M0 330L110 286 190 300 300 222 360 246 430 196 480 214 540 150 588 186 626 160 690 214 760 190 840 246 930 226 1030 276 1120 258 1200 290V560H0Z" fill="#9AAEBA"/>
+        <path d="M540 150L512 182 528 178 540 190 556 176 572 184 588 186 566 168zM626 160L606 182 622 178 640 188 656 180 690 214 660 180zM430 196L412 214 428 210 444 218 456 206 480 214 452 200zM300 222L284 240 300 236 314 242 330 236 360 246 322 230z" fill="#F3F5F2"/>
+        <path d="M0 384C110 344 220 366 330 336 450 304 530 352 650 344 770 336 860 304 980 332 1080 356 1140 346 1200 342V560H0Z" fill="#577A60"/>
+        <g fill="#3F5E47"><path d="M352 352l16-50 16 50z"/><path d="M380 350l13-40 13 40z"/><path d="M410 344l18-56 18 56z"/><path d="M866 330l16-50 16 50z"/><path d="M896 336l13-42 13 42z"/><path d="M930 344l18-56 18 56z"/><path d="M262 360l14-44 14 44z"/></g>
+        <path d="M0 472C200 452 400 462 600 458 800 452 1000 464 1200 458V560H0Z" fill="#7C996A"/>
+        <path d="M612 470C600 500 560 530 520 560H600C626 530 640 500 640 470Z" fill="#B7B2A6"/>
+        <!-- casa -->
+        <rect x="498" y="368" width="236" height="104" fill="url(#stone)"/>
+        <rect x="498" y="300" width="236" height="70" fill="url(#wood)"/>
+        <rect x="488" y="362" width="256" height="9" fill="#5B412D"/>
+        <path d="M494 340v22M512 340v22M530 340v22M548 340v22M566 340v22M584 340v22M602 340v22M620 340v22M638 340v22M656 340v22M674 340v22M692 340v22M710 340v22M728 340v22" stroke="#5B412D" stroke-width="3"/>
+        <rect x="488" y="337" width="256" height="5" fill="#5B412D"/>
+        <rect x="694" y="190" width="22" height="44" fill="#8E897E"/><rect x="690" y="186" width="30" height="7" fill="#6E6A61"/>
+        <polygon points="470,305 760,305 724,214 506,214" fill="#6E7274"/>
+        <path d="M474.0 294.9L756.0 294.9M478.0 284.8L752.0 284.8M482.0 274.7L748.0 274.7M486.0 264.6L744.0 264.6M490.0 254.4L740.0 254.4M494.0 244.3L736.0 244.3M498.0 234.2L732.0 234.2M502.0 224.1L728.0 224.1M496.7 305.0L499.9 294.9M521.8 305.0L524.4 294.9M549.8 305.0L551.6 294.9M576.3 305.0L577.4 294.9M598.8 305.0L599.2 294.9M624.8 305.0L624.5 294.9M656.9 305.0L655.7 294.9M679.2 305.0L677.5 294.9M705.4 305.0L702.9 294.9M737.1 305.0L733.7 294.9M486.6 294.9L490.3 284.8M514.7 294.9L517.6 284.8M537.9 294.9L540.1 284.8M564.7 294.9L566.1 284.8M587.0 294.9L587.8 284.8M615.9 294.9L615.9 284.8M643.1 294.9L642.3 284.8M666.4 294.9L665.0 284.8M693.5 294.9L691.3 284.8M718.7 294.9L715.8 284.8M740.2 294.9L736.7 284.8M503.5 284.8L506.8 274.7M526.5 284.8L529.1 274.7M549.6 284.8L551.6 274.7M580.0 284.8L581.1 274.7M602.4 284.8L602.7 274.7M628.9 284.8L628.5 274.7M654.9 284.8L653.7 274.7M678.7 284.8L676.8 274.7M705.0 284.8L702.3 274.7M726.4 284.8L723.1 274.7M496.0 274.7L499.6 264.6M517.9 274.7L520.8 264.6M545.2 274.7L547.3 264.6M569.1 274.7L570.4 264.6M588.2 274.7L589.1 264.6M612.7 274.7L612.7 264.6M637.4 274.7L636.7 264.6M666.3 274.7L664.8 264.6M687.1 274.7L685.0 264.6M712.5 274.7L709.6 264.6M734.6 274.7L731.0 264.6M508.7 264.6L512.0 254.4M532.0 264.6L534.6 254.4M556.9 264.6L558.7 254.4M580.3 264.6L581.4 254.4M605.8 264.6L606.1 254.4M627.9 264.6L627.5 254.4M652.8 264.6L651.7 254.4M675.8 264.6L674.0 254.4M700.1 264.6L697.5 254.4M721.6 264.6L718.3 254.4M499.3 254.4L503.0 244.3M526.3 254.4L529.1 244.3M549.6 254.4L551.7 244.3M572.0 254.4L573.4 244.3M592.7 254.4L593.4 244.3M616.3 254.4L616.2 244.3M636.0 254.4L635.3 244.3M662.4 254.4L660.9 244.3M683.6 254.4L681.4 244.3M704.6 254.4L701.8 244.3M726.0 254.4L722.5 244.3M518.8 244.3L522.0 234.2M535.6 244.3L538.2 234.2M561.7 244.3L563.5 234.2M581.5 244.3L582.6 234.2M602.0 244.3L602.4 234.2M624.8 244.3L624.5 234.2M649.6 244.3L648.4 234.2M672.2 244.3L670.3 234.2M689.4 244.3L686.9 234.2M714.7 244.3L711.4 234.2M506.1 234.2L509.8 224.1M531.1 234.2L534.0 224.1M550.2 234.2L552.4 224.1M574.6 234.2L576.0 224.1M596.4 234.2L597.1 224.1M615.0 234.2L615.0 224.1M639.1 234.2L638.2 224.1M656.5 234.2L655.1 224.1M676.4 234.2L674.3 224.1M700.7 234.2L697.7 224.1M718.7 234.2L715.2 224.1M522.0 224.1L525.3 214.0M543.7 224.1L546.2 214.0M561.8 224.1L563.7 214.0M581.7 224.1L582.9 214.0M606.7 224.1L607.0 214.0M624.3 224.1L623.9 214.0M648.3 224.1L647.1 214.0M668.5 224.1L666.6 214.0M686.2 224.1L683.7 214.0M707.2 224.1L704.0 214.0" stroke="#4F5456" stroke-width="1.3" fill="none"/>
+<polygon points="516.1,287.7 550.3,287.7 555.1,262.2 523.3,262.2" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M533.2 287.7L539.2 262.2M519.7 275.0L552.7 275.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="557.0,287.7 591.2,287.7 593.0,262.2 561.2,262.2" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M574.1 287.7L577.1 262.2M559.1 275.0L592.1 275.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="597.9,287.7 632.1,287.7 630.9,262.2 599.1,262.2" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M615.0 287.7L615.0 262.2M598.5 275.0L631.5 275.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="638.8,287.7 673.0,287.7 668.8,262.2 637.0,262.2" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M655.9 287.7L652.9 262.2M637.9 275.0L670.9 275.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="679.7,287.7 713.9,287.7 706.7,262.2 674.9,262.2" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M696.8 287.7L690.8 262.2M677.3 275.0L710.3 275.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="524.8,256.8 556.1,256.8 560.8,231.3 532.1,231.3" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M540.5 256.8L546.4 231.3M528.4 244.0L558.4 244.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="562.1,256.8 593.3,256.8 595.1,231.3 566.3,231.3" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M577.7 256.8L580.7 231.3M564.2 244.0L594.2 244.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="599.4,256.8 630.6,256.8 629.4,231.3 600.6,231.3" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M615.0 256.8L615.0 231.3M600.0 244.0L630.0 244.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="636.7,256.8 667.9,256.8 663.7,231.3 634.9,231.3" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M652.3 256.8L649.3 231.3M635.8 244.0L665.8 244.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon points="673.9,256.8 705.2,256.8 697.9,231.3 669.2,231.3" fill="#1D2B3A" stroke="#9FB3C4" stroke-width="1"/><path d="M689.5 256.8L683.6 231.3M671.6 244.0L701.6 244.0" stroke="#4A6178" stroke-width=".8"/>
+<polygon class="gl" style="--g:0" points="516.1,287.7 550.3,287.7 555.1,262.2 523.3,262.2" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:1" points="557.0,287.7 591.2,287.7 593.0,262.2 561.2,262.2" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:2" points="597.9,287.7 632.1,287.7 630.9,262.2 599.1,262.2" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:3" points="638.8,287.7 673.0,287.7 668.8,262.2 637.0,262.2" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:4" points="679.7,287.7 713.9,287.7 706.7,262.2 674.9,262.2" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:5" points="524.8,256.8 556.1,256.8 560.8,231.3 532.1,231.3" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:6" points="562.1,256.8 593.3,256.8 595.1,231.3 566.3,231.3" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:7" points="599.4,256.8 630.6,256.8 629.4,231.3 600.6,231.3" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:8" points="636.7,256.8 667.9,256.8 663.7,231.3 634.9,231.3" fill="#E8F4FF"/>
+<polygon class="gl" style="--g:9" points="673.9,256.8 705.2,256.8 697.9,231.3 669.2,231.3" fill="#E8F4FF"/>
+        <rect x="462" y="303" width="306" height="6" rx="2" fill="#4B4F51"/>
+        <g fill="#33424B"><rect x="522" y="396" width="28" height="36" rx="2"/><rect x="684" y="396" width="28" height="36" rx="2"/><rect x="603" y="404" width="30" height="68" rx="2" fill="#5B412D"/><rect x="530" y="308" width="28" height="26" rx="2"/><rect x="604" y="308" width="28" height="26" rx="2"/><rect x="678" y="308" width="28" height="26" rx="2"/></g>
+        <!-- legnaia con accumulo -->
+        <rect x="740" y="398" width="100" height="74" fill="url(#wood)"/>
+        <polygon points="732,400 848,400 840,384 740,384" fill="#4B4F51"/>
+        <rect class="dusk" width="1200" height="560" fill="#0B1430"/>
+        <g class="lit"><rect x="522" y="396" width="28" height="36" rx="2" fill="#FFC85C" style="--l:0"/></g>
+        <g class="lit" style="--l:1"><rect x="604" y="308" width="28" height="26" rx="2" fill="#FFC85C"/></g>
+        <g class="lit" style="--l:2"><rect x="684" y="396" width="28" height="36" rx="2" fill="#FFC85C"/></g>
+        <g class="lit" style="--l:3"><rect x="530" y="308" width="28" height="26" rx="2" fill="#FFD98A"/><rect x="678" y="308" width="28" height="26" rx="2" fill="#FFC85C"/></g>
+        <g class="lit" style="--l:4"><rect x="603" y="404" width="30" height="5" fill="#FFC85C"/><circle cx="618" cy="396" r="4" fill="#FFE3A3"/></g>
+        <path d="M744 262C770 276 812 300 812 406" fill="none" stroke="#2B3236" stroke-width="4" stroke-linecap="round"/>
+        <path class="fl flow1" d="M744 262C770 276 812 300 812 406" fill="none" stroke="#F2C230" stroke-width="4" stroke-linecap="round"/>
+        <path d="M770 452H734" stroke="#2B3236" stroke-width="4" stroke-linecap="round"/>
+        <path class="fl flow2" d="M770 452H734" fill="none" stroke="#F2C230" stroke-width="4"/>
+        <rect x="800" y="404" width="28" height="34" rx="4" fill="#DADDD8"/><rect x="806" y="410" width="16" height="8" rx="1.5" fill="#2E3A30"/>
+        <rect x="752" y="408" width="34" height="56" rx="6" fill="#F2F3F0"/>
+        <rect x="758" y="414" width="22" height="44" rx="3" fill="#2B3236"/>
+        <rect class="bb b4" x="761" y="417" width="16" height="8" rx="1.5" fill="#3FBF6E"/>
+        <rect class="bb" style="--b:2" x="761" y="427" width="16" height="8" rx="1.5" fill="#3FBF6E"/>
+        <rect class="bb" style="--b:1" x="761" y="437" width="16" height="8" rx="1.5" fill="#3FBF6E"/>
+        <rect class="bb" style="--b:0" x="761" y="447" width="16" height="8" rx="1.5" fill="#3FBF6E"/>
+      </svg></div>
+      <figcaption><i></i>Di giorno i pannelli caricano l'accumulo; la sera la casa usa quell'energia.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec w" id="servizi" aria-labelledby="h-s">
+  <div class="sh"><h2 id="h-s">Dal quadro al tetto, la stessa squadra.</h2><p>L'impianto elettrico e quello fotovoltaico parlano la stessa lingua: progettati insieme, funzionano meglio e hanno un solo riferimento quando serve assistenza.</p></div>
+  <div class="svc">
+    <div class="sv main">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 30l8-18h24l-8 18z" fill="none" stroke="#F2C230" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 21h24M20 12l-4 18M28 12l-4 18" stroke="#F2C230" stroke-width="1.8"/><path d="M18 36h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <h3>Fotovoltaico con accumulo</h3>
+      <p>Pannelli dimensionati sui consumi veri della casa, una batteria per usare la sera quello che il tetto produce di giorno, e un'app per vedere tutto dal telefono.</p>
+      <ul><li>Sopralluogo e progetto sul vostro tetto</li><li>Accumulo anche su impianti già installati</li><li>Pratiche per la connessione alla rete</li></ul>
+    </div>
+    <div class="sv"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="28" height="32" rx="3" fill="none" stroke="#1B2023" stroke-width="2.4"/><path d="M14 14v8M22 14v8M30 14v8" stroke="#1E7B46" stroke-width="3" stroke-linecap="round"/><path d="M12 30h20" stroke="#1B2023" stroke-width="2"/></svg><h3>Impianti elettrici</h3><p>Case, negozi e capannoni: nuovi impianti, rifacimenti, quadri e messa a norma, con dichiarazione di conformità.</p></div>
+    <div class="sv"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22L22 9l14 13v14H8z" fill="none" stroke="#1B2023" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="26" r="4" fill="#1E7B46"/><path d="M15 19a10 10 0 0 1 14 0" fill="none" stroke="#1E7B46" stroke-width="2" stroke-linecap="round"/></svg><h3>Domotica</h3><p>Luci, tapparelle, clima e carichi gestiti da un'app o da scenari: la casa fa da sola le cose di tutti i giorni.</p></div>
+    <div class="sv"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="6" width="18" height="30" rx="3" fill="none" stroke="#1B2023" stroke-width="2.4"/><path d="M21 12l-4 8h6l-4 8" fill="none" stroke="#1E7B46" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 26h4a3 3 0 0 0 3-3v-6" fill="none" stroke="#1B2023" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Wallbox per l'auto</h3><p>La ricarica dell'auto elettrica in garage, collegata al fotovoltaico quando c'è.</p></div>
+    <div class="sv"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M28 8a8 8 0 0 0-8 10L8 30l6 6 12-12a8 8 0 0 0 10-8l-5 2-5-5z" fill="none" stroke="#1B2023" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>Assistenza e verifiche</h3><p>Guasti, interruttori che saltano, controlli periodici sugli impianti di casa e dell'azienda.</p></div>
+  </div>
+</section>
+
+<section class="calc sec" id="stima" aria-labelledby="h-c">
+  <div class="w">
+    <div class="sh"><h2 id="h-c">Il tuo impianto, in una stima.</h2><p>Accendi nel quadro quello che ti interessa, metti il consumo che trovi in bolletta e guarda una prima idea di impianto. Poi la richiesta di sopralluogo parte per email, con tutti i dati dentro.</p></div>
+    <div class="cg">
+      <div>
+        <span class="lbl" id="l-q">Cosa ti serve <small>(tocca gli interruttori)</small></span>
+        <div class="box"><div class="rail" id="rail" role="group" aria-labelledby="l-q"></div></div>
+        <div class="inp">
+          <label class="lbl" for="kwh">Consumo annuo <small>(in bolletta, alla voce «consumo annuo»)</small></label>
+          <div class="range"><input type="range" id="kwh" min="1500" max="9000" step="100" value="3300"><output id="kwho" for="kwh">3.300 kWh</output></div>
+        </div>
+        <div class="inp"><span class="lbl" id="l-o">Il tetto guarda verso</span><div class="chips" id="ori" role="group" aria-labelledby="l-o"></div></div>
+        <div class="inp"><span class="lbl" id="l-u">Quando usate più corrente</span><div class="chips" id="uso" role="group" aria-labelledby="l-u"></div></div>
+        <div class="inp"><span class="lbl" id="l-e">Che edificio è</span><div class="chips" id="edi" role="group" aria-labelledby="l-e"></div></div>
+        <div class="inp trio">
+          <div><label class="lbl" for="com">Comune</label><input class="in" id="com" value="Borgosesia" maxlength="40" autocomplete="address-level2"></div>
+          <div><label class="lbl" for="nom">Nome</label><input class="in" id="nom" maxlength="40" placeholder="Nome e cognome" autocomplete="name"></div>
+          <div><label class="lbl" for="tel">Telefono</label><input class="in" id="tel" maxlength="20" placeholder="Per richiamarti" inputmode="tel" autocomplete="tel"></div>
+        </div>
+      </div>
+      <aside class="meter" aria-live="polite" aria-label="Stima d'esempio e richiesta di sopralluogo">
+        <div class="scr" id="scr"></div>
+        <p class="disc">Stima d'esempio con calcoli semplificati: dimensione, resa e costi veri si decidono solo al sopralluogo, guardando tetto, ombre e quadro.</p>
+        <h3>L'email che parte</h3>
+        <p class="mail" id="mail"></p>
+        <a class="btn" id="send" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg>Chiedi il sopralluogo via email</a>
+        <span class="alt">Preferisci parlarne? <a href="tel:+390163209076">Chiama lo 0163 209076</a></span>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" aria-labelledby="h-l">
+  <div class="sh"><h2 id="h-l">Come lavoriamo.</h2><p>Cinque passaggi, con un preventivo scritto prima di cominciare.</p></div>
+  <ol class="steps">
+    <li><span>1</span><b>Sopralluogo</b><p>Vediamo tetto, ombre, quadro e contatore, e parliamo di come usate la corrente.</p></li>
+    <li><span>2</span><b>Progetto e preventivo</b><p>Impianto, accumulo, tempi e costi, scritti e spiegati.</p></li>
+    <li><span>3</span><b>Installazione</b><p>Pannelli, inverter, batteria e quadro, con la squadra di Elettro Energy.</p></li>
+    <li><span>4</span><b>Pratiche e collaudo</b><p>Connessione alla rete, verifiche e dichiarazione di conformità.</p></li>
+    <li><span>5</span><b>Assistenza</b><p>Un numero a cui rispondere quando serve, anche anni dopo.</p></li>
+  </ol>
+  <p class="fine">Le fasce colorate sono i fili che usiamo ogni giorno: marrone e blu per fase e neutro, giallo-verde per la terra.</p>
+</section>
+
+<section class="ct sec" data-dark aria-labelledby="h-k">
+  <div class="w ctg">
+    <div>
+      <h2 id="h-k">Elettro Energy Impianti, Borgosesia.</h2>
+      <p>Per un sopralluogo, un preventivo o un guasto: chiamate, scrivete o passate da via per Rozzo.</p>
+      <div class="acts"><a class="btn" href="#stima">Fai la stima</a></div>
+    </div>
+    <div class="lines">
+      <a href="tel:+390163209076"><span>Telefono</span><b>0163 209076</b></a>
+      <a href="mailto:info@elettroenergy.it?subject=Informazioni%20dal%20sito"><span>Email</span><b>info@elettroenergy.it</b></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Elettro%20Energy%20Impianti%20via%20per%20Rozzo%20Borgosesia" target="_blank" rel="noopener"><span>Indirizzo</span><b>Via per Rozzo, Borgosesia (VC)</b></a>
+      <a href="https://www.facebook.com/ElettroEnergySrl/" target="_blank" rel="noopener"><span>Facebook</span><b>ElettroEnergySrl</b></a>
+      <a href="https://www.instagram.com/elettro_energy/" target="_blank" rel="noopener"><span>Instagram</span><b>@elettro_energy</b></a>
+      <div><span>Orari d'esempio</span><b>lun–ven 8–12 e 13:30–17:30</b></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il portale che avete annunciato, con le richieste di sopralluogo già complete.</h2>
+    <ul>
+      <li><b>Il sito completo</b>Impianti elettrici, fotovoltaico, domotica e assistenza, con i vostri lavori e i vostri testi.</li>
+      <li><b>Stima e richiesta guidata</b>Chi scrive indica consumi, tetto e cosa gli serve: l'email vi arriva già ordinata, pronta per fissare il sopralluogo.</li>
+      <li><b>Aggiornabile da voi</b>Nuovi lavori, foto dei cantieri e orari si cambiano da soli, anche dal telefono.</li>
+      <li><b>Marchio sistemato, se serve</b>Una versione pulita di Elettro Energy per sito, furgoni e preventivi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Elettro Energy Impianti. Servizi, orari e calcolo d'esempio; nessuna promessa di risparmio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var MODS=[['fv','Fotovoltaico',true],['acc','Accumulo',true],['wb','Wallbox auto',false],['dom','Domotica',false],['imp','Impianto elettrico',false],['ass','Guasto o verifica',false]];
+  var ORI=[['Sud',1],['Sud-est o sud-ovest',.95],['Est e ovest',.85],['Tetto piano',.9]];
+  var USO=[['Di giorno',.25],['La sera',.5],['Tutto il giorno',.4]];
+  var EDI=['Casa singola','Bifamiliare o villetta','Condominio','Negozio o capannone'];
+  var S={on:{},ori:0,uso:1,edi:0};
+  MODS.forEach(function(m){S.on[m[0]]=m[2]});
+  $('rail').innerHTML=MODS.map(function(m){return '<button type="button" class="mod" role="switch" data-k="'+m[0]+'" aria-checked="'+m[2]+'"><span class="win">'+(m[2]?'I':'O')+'</span><span class="slot"><i></i></span><span class="lab">'+m[1]+'</span></button>'}).join('');
+  function chips(id,arr,cur){$(id).innerHTML=arr.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===cur)+'">'+(x.join?x[0]:x)+'</button>'}).join('')}
+  chips('ori',ORI,S.ori);chips('uso',USO,S.uso);chips('edi',EDI,S.edi);
+  var nf=function(n,d){var x=(d?n.toFixed(d):String(Math.round(n))).split('.');return x[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(x[1]?','+x[1]:'')};
+  function calc(){
+    var c=+$('kwh').value,ev=S.on.wb?2000:0,tot=c+ev,y=1150*ORI[S.ori][1];
+    var kwp=Math.min(15,Math.max(2.5,Math.round(tot/y*2)/2));
+    var pan=Math.ceil(kwp*1000/440),area=Math.round(pan*2.1),prod=Math.round(kwp*y/100)*100;
+    var bat=tot/365*USO[S.uso][1],sizes=[5,7.5,10,12.5,15],b=sizes.filter(function(s){return s>=bat*.9})[0]||15;
+    return {c:c,ev:ev,kwp:kwp,pan:pan,area:area,prod:prod,bat:b};
+  }
+  function upd(){
+    var k=$('kwh');k.style.setProperty('--v',((k.value-k.min)/(k.max-k.min)*100)+'%');$('kwho').textContent=nf(+k.value)+' kWh';
+    var r=calc(),fv=S.on.fv,acc=S.on.acc;
+    $('scr').innerHTML=fv?'<small>Impianto indicativo</small><div class="kwp">'+nf(r.kwp,r.kwp%1?1:0)+'<span>kWp</span></div><div class="mg"><div><span>Pannelli</span><b>circa '+r.pan+'</b></div><div><span>Tetto occupato</span><b>circa '+r.area+' m²</b></div><div><span>Produzione annua, kWh</span><b>'+nf(r.prod)+'</b></div><div><span>Accumulo'+(acc?', kWh':'')+'</span><b>'+(acc?'circa '+nf(r.bat,r.bat%1?1:0):'senza')+'</b></div></div>'+(r.ev?'<p class="disc">Con la wallbox abbiamo aggiunto circa 2.000 kWh l\'anno per l\'auto.</p>':'')
+      :'<p class="off">Accendi «Fotovoltaico» nel quadro per vedere una stima d\'esempio. La richiesta di sopralluogo parte lo stesso.</p>';
+    var list=MODS.filter(function(m){return S.on[m[0]]}).map(function(m){return m[1].toLowerCase()});
+    var com=$('com').value.trim()||'(comune)',nom=$('nom').value.trim(),tel=$('tel').value.trim();
+    var t='Buongiorno,\nvorrei un sopralluogo per: '+(list.length?list.join(', '):'(da definire)')+'.\n'+
+      'Dove: '+com+', '+EDI[S.edi].toLowerCase()+'.\n'+
+      (fv?'Consumo annuo in bolletta: circa '+nf(r.c)+' kWh. Tetto verso '+ORI[S.ori][0].toLowerCase()+'. Usiamo più corrente '+USO[S.uso][0].toLowerCase()+'.\n'+
+      'Stima d\'esempio dal sito: impianto da circa '+nf(r.kwp,r.kwp%1?1:0)+' kWp, '+r.pan+' pannelli'+(acc?', accumulo intorno a '+nf(r.bat,r.bat%1?1:0)+' kWh':'')+'.\n':'')+
+      'Nome: '+(nom||'')+'\nTelefono: '+(tel||'')+'\nGrazie.';
+    $('mail').textContent=t;
+    var subj='Richiesta di sopralluogo: '+(list.length?list.slice(0,3).join(', '):'impianto')+', '+com;
+    $('send').href='mailto:info@elettroenergy.it?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);
+  }
+  $('rail').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k'),v=!S.on[k];S.on[k]=v;b.setAttribute('aria-checked',v);b.querySelector('.win').textContent=v?'I':'O';upd()});
+  function grp(id,key){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=+b.getAttribute('data-i');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});upd()})}
+  grp('ori','ori');grp('uso','uso');grp('edi','edi');
+  ['kwh','com','nom','tel'].forEach(function(i){$(i).addEventListener('input',upd)});
+  upd();
+})();
+</script>
+</body>
+</html>
