@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Osteria Due Archi, osteria e mescita a Lazise sul Garda</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Bes;src:url(../lib/fonts/besley-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bes;src:url(../lib/fonts/besley-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Afa;src:url(../lib/fonts/afacad-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  /* il Garda d'inverno e il Chiaretto: acqua verde-blu, pietra chiara degli archi, rosa buccia di cipolla, rosso Bardolino, ulivo */
+  --lago:#163F45; --lago2:#22585F; --chi:#EBA79A; --chi2:#F6D6CD; --bard:#7D2131; --oliva:#5F6B38; --calce:#F3F4EF; --pietra:#DCDDD2; --ink:#122B2F; --mut:#4D5F61;
+  --h:Bes,Georgia,serif; --b:Afa,system-ui,sans-serif; --pad:clamp(18px,5vw,56px);
+}
+body{font:400 18px/1.55 var(--b);color:var(--ink);background:var(--calce)}
+:focus-visible{outline:3px solid var(--bard);outline-offset:3px;border-radius:4px}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font:700 17px/1 var(--b);text-decoration:none;cursor:pointer;border:0}
+.btn.r{background:var(--bard);color:#fff}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* barra */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad);max-width:1180px;margin-inline:auto}
+.mk{display:flex;align-items:center;gap:10px;font:700 21px/1.05 var(--h);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mk svg{width:34px;height:30px;flex:none}
+.lang{display:flex;gap:2px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 0 0 1px #122B2F1a}
+.lang button{min-width:46px;min-height:44px;border:0;background:none;border-radius:999px;font:700 15.5px var(--b);color:var(--mut);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--lago);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(16px,4vw,48px) clamp(56px,8vw,110px)}
+.hero h1{font-size:clamp(46px,6.6vw,98px);font-weight:750}
+.hero h1 .it2{font-style:italic;font-weight:500}
+.hero p{margin-top:22px;max-width:44ch;font-size:clamp(18px,1.5vw,21px);color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.archi svg{width:100%;height:auto;overflow:visible}
+.archi .fr{fill:none;stroke:var(--pietra);stroke-width:16;stroke-dasharray:1100;stroke-dashoffset:1100;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1)}
+.archi .fr2{transition-delay:.25s}
+.archi .scn{opacity:0;transition:opacity 1s .9s}
+.archi .wine{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.4s 1.6s cubic-bezier(.16,1,.3,1)}
+.archi .boat{transition:transform 3.4s 1s cubic-bezier(.16,1,.3,1);transform:translateX(-40px)}
+.is-in .archi .fr{stroke-dashoffset:0}
+.is-in .archi .scn{opacity:1}
+.is-in .archi .wine{transform:none}
+.is-in .archi .boat{transform:none}
+
+/* carta vini */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;margin-bottom:30px}
+.hd h2{font-size:clamp(38px,5vw,70px)}
+.hd p{color:var(--mut);max-width:48ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #122B2F33;background:#fff;color:var(--ink);font:600 16.5px var(--b);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button i{width:12px;height:12px;border-radius:50%;flex:none}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wl{border-top:2px solid var(--ink)}
+.wh{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:12px;padding:12px 0;font:600 15px var(--b);color:var(--mut);text-align:right;border-bottom:1px solid #122B2F26}
+.wh span:first-child{text-align:left}
+.wr{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 84px;gap:4px 12px;align-items:baseline;padding:18px 0;border-bottom:1px solid #122B2F26}
+.wr i{width:14px;height:14px;border-radius:50%;align-self:center}
+.wr b{font:700 clamp(22px,2.2vw,28px)/1.1 var(--h);letter-spacing:-.01em}
+.wr small{grid-column:2;display:block;color:var(--mut);font-size:16.5px;line-height:1.4}
+.wr .p{grid-row:1;text-align:right;font:600 20px var(--h);font-variant-numeric:tabular-nums;color:var(--bard)}
+.wr .p.c{grid-column:3}.wr .p.bt{grid-column:4}
+.note{font-size:15px;color:var(--mut);margin-top:16px}
+
+/* cucina e banco */
+.dark{background:var(--lago);color:#E7EFEE}
+.dark .hd p{color:#B9CFCF}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.two h3{font-size:clamp(30px,3.4vw,44px);color:#fff;margin-bottom:10px}
+.two h3 em{font-weight:500;color:var(--chi)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid #ffffff22}
+.it b{font:700 21px/1.2 var(--h);color:#fff}
+.it span{font:600 19px var(--h);color:var(--chi);font-variant-numeric:tabular-nums}
+.it small{grid-column:1/-1;color:#B9CFCF;font-size:16px;line-height:1.4}
+.dark .note{color:#B9CFCF}
+
+/* prenota */
+.pink{background:var(--chi)}
+.bk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.bk h2{font-size:clamp(38px,5vw,70px)}
+.bk>div>p{margin-top:16px;max-width:42ch;color:#3A2A28}
+.f{display:grid;gap:18px;background:var(--calce);border-radius:26px;padding:clamp(18px,3vw,32px)}
+.f fieldset{border:0;margin:0;padding:0;min-width:0}
+.f legend,.f label.l{display:block;font:700 16px var(--b);margin-bottom:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.days button{flex:none;width:64px;min-height:72px;border-radius:16px;border:1.5px solid #122B2F2b;background:#fff;cursor:pointer;font:600 14.5px/1.2 var(--b);color:var(--ink)}
+.days button b{display:block;font:700 24px/1.1 var(--h)}
+.days button[aria-pressed=true]{background:var(--lago);color:#fff;border-color:var(--lago)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid #122B2F2b;background:#fff;font:600 16.5px var(--b);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--lago);color:#fff;border-color:var(--lago)}
+.step{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:3px;box-shadow:0 0 0 1.5px #122B2F2b}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pietra);font:700 22px/1 var(--b);color:var(--ink);cursor:pointer}
+.step output{min-width:56px;text-align:center;font:700 22px var(--h)}
+.f input{width:100%;min-height:50px;border-radius:14px;border:1.5px solid #122B2F2b;background:#fff;padding:0 16px;font:500 18px var(--b);color:var(--ink)}
+.msg{border-top:1.5px dashed #122B2F40;padding-top:16px;display:grid;gap:10px}
+.msg h4{font:700 16px var(--b)}
+.msg pre{margin:0;white-space:pre-wrap;font:500 16.5px/1.5 var(--b);background:#fff;border-radius:14px;padding:14px 16px;color:var(--ink)}
+.msg pre.tr{background:transparent;padding:0 2px;color:var(--mut);font-size:15.5px}
+.msg .btn{justify-self:start}
+
+/* dove */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.info h3{font-size:28px;margin-bottom:8px}
+.info p{color:var(--mut)}
+.info a{color:var(--bard);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+
+@media (max-width:900px){
+  .hero,.hd,.two,.bk,.info{grid-template-columns:1fr}
+  .archi{order:-1;max-width:520px}
+}
+@media (max-width:520px){
+  .mk{font-size:17px}
+  .mk span{max-width:9ch}
+  .wh{grid-template-columns:minmax(0,1fr) 62px 62px}
+  .wr{grid-template-columns:16px minmax(0,1fr) 62px 62px;gap:4px 8px}
+  .wr i{width:12px;height:12px}
+  .wr .p{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .archi .fr,.archi .scn,.archi .wine,.archi .boat{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per l'Osteria Due Archi" data-note="Anteprima preparata da Umbra per l'Osteria Due Archi. Vini, prezzi e orari sono d'esempio; taglieri, birre e grappe vengono dalla vostra carta. Con i vostri diventa il sito vero, in italiano, tedesco e inglese.">
+
+<header class="bar">
+  <a class="mk" href="#top" aria-label="Osteria Due Archi, inizio pagina"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 30V12a7.5 7.5 0 0 1 15 0v18M17 30V12a7.5 7.5 0 0 1 15 0v18" fill="none" stroke="#7D2131" stroke-width="3"/></svg><span>Osteria Due Archi</span></a>
+  <div class="lang" role="group" aria-label="Lingua / Sprache / Language"><button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="de" aria-pressed="false">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main id="top">
+<section class="w hero">
+  <div>
+    <h1><span class="ln"><span class="li" style="--i:1" data-de="Ein Glas Wein" data-en="A glass of wine">Un calice</span></span><span class="ln"><span class="li it2" style="--i:2" data-de="unter den" data-en="under the">sotto i</span></span><span class="ln"><span class="li" style="--i:3" data-de="zwei Bögen." data-en="two arches.">due archi.</span></span></h1>
+    <p class="fx" style="--i:4" data-de="Osteria und Weinausschank in Lazise am Gardasee: Weine aus der Region im Glas, Wurst- und Käseplatten, Bier vom Fass und Grappa." data-en="Osteria and wine bar in Lazise on Lake Garda: local wines by the glass, cured meat and cheese platters, beer and grappa.">Osteria e mescita a Lazise, sul lago di Garda: vini del territorio al bicchiere, taglieri di salumi e formaggi, birre e grappe.</p>
+    <div class="cta fx" style="--i:5"><a class="btn r" href="#prenota" data-de="Tisch reservieren" data-en="Book a table">Prenota un tavolo</a><a class="btn o" href="#vini" data-de="Zur Weinkarte" data-en="See the wine list">Guarda la carta</a></div>
+  </div>
+  <div class="archi" aria-hidden="true">
+    <svg viewBox="0 0 560 420">
+      <defs>
+        <clipPath id="a1"><path d="M28 420V150a122 122 0 0 1 244 0v270z"/></clipPath>
+        <clipPath id="a2"><path d="M288 420V150a122 122 0 0 1 244 0v270z"/></clipPath>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D6CD"/><stop offset=".62" stop-color="#EBA79A"/><stop offset="1" stop-color="#E39A8B"/></linearGradient>
+        <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6E73"/><stop offset="1" stop-color="#163F45"/></linearGradient>
+        <linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22585F"/><stop offset="1" stop-color="#163F45"/></linearGradient>
+      </defs>
+      <g class="scn" clip-path="url(#a1)">
+        <rect x="20" y="20" width="260" height="400" fill="url(#sky)"/>
+        <circle cx="200" cy="200" r="26" fill="#FBEDE6"/>
+        <path d="M20 258c40-22 70-30 104-22s58-14 92-18 46 8 64 14v40H20z" fill="#9AA77A"/>
+        <path d="M20 270c30-10 64-18 100-10s60-6 100-6 50 6 60 10v30H20z" fill="#5F6B38"/>
+        <rect x="20" y="282" width="260" height="140" fill="url(#wt)"/>
+        <path d="M44 318h60M150 336h80M70 360h90M190 384h60M40 398h70" stroke="#F6D6CD" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="boat"><path d="M120 300h56l-8 10h-40z" fill="#F3F4EF"/><path d="M146 298V236l28 58z" fill="#F3F4EF"/><path d="M143 298V246l-20 48z" fill="#FBEDE6"/></g>
+      </g>
+      <g class="scn" clip-path="url(#a2)">
+        <rect x="280" y="20" width="260" height="400" fill="url(#in)"/>
+        <path d="M296 200h228M296 262h228" stroke="#0E3236" stroke-width="5"/>
+        <g fill="#0E3236"><rect x="310" y="150" width="16" height="50" rx="3"/><rect x="314" y="138" width="8" height="14"/><rect x="334" y="158" width="16" height="42" rx="3"/><rect x="338" y="146" width="8" height="14"/><rect x="458" y="152" width="16" height="48" rx="3"/><rect x="462" y="140" width="8" height="14"/><rect x="482" y="160" width="16" height="40" rx="3"/><rect x="486" y="148" width="8" height="14"/><rect x="380" y="214" width="16" height="48" rx="3"/><rect x="384" y="202" width="8" height="14"/><rect x="404" y="220" width="16" height="42" rx="3"/><rect x="408" y="208" width="8" height="14"/></g>
+        <rect x="280" y="352" width="260" height="70" fill="#5E4535"/>
+        <rect x="280" y="352" width="260" height="6" fill="#7A5A45"/>
+        <path d="M318 352l36-18h58l-10 18z" fill="#C9A56B"/><path d="M340 334l14-10 14 10z" fill="#F0D79A"/><path d="M372 334l10-8 12 8z" fill="#F3E3B8"/>
+        <path d="M444 236h52c0 34-10 58-26 64-16-6-26-30-26-64z" fill="#ffffff26" stroke="#F3F4EF" stroke-width="2.5"/>
+        <path class="wine" d="M447 258h46c-2 22-10 36-23 40-13-4-21-18-23-40z" fill="#EBA79A"/>
+        <path d="M470 300v44M452 352h36" stroke="#F3F4EF" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path class="fr" d="M28 420V150a122 122 0 0 1 244 0v270"/>
+      <path class="fr fr2" d="M288 420V150a122 122 0 0 1 244 0v270"/>
+      <path class="scn" d="M142 22h16l-2 14h-12zM402 22h16l-2 14h-12z" fill="#C7C9BC"/>
+    </svg>
+  </div>
+</section>
+
+<section class="sec w" id="vini" aria-labelledby="h-v" style="padding-top:0">
+  <div class="hd"><h2 id="h-v" data-de="Gardasee-Weine, im Glas." data-en="Lake Garda wines, by the glass.">I vini del Garda, al bicchiere.</h2><p data-de="Chiaretto, Bardolino und Lugana entstehen nur wenige Kilometer von hier. Wähle die Farbe: zu jedem Wein der Preis pro Glas und pro Flasche." data-en="Chiaretto, Bardolino and Lugana are made a few kilometres from here. Pick a colour: every wine shows the price by the glass and by the bottle.">Chiaretto, Bardolino e Lugana nascono a pochi chilometri da qui. Scegli il colore: per ogni vino il prezzo al calice e alla bottiglia.</p></div>
+  <div class="chips" id="flt" role="group" aria-label="Filtro"></div>
+  <div class="wl"><div class="wh"><span data-de="Wein" data-en="Wine">Vino</span><span data-de="Glas" data-en="Glass">Calice</span><span data-de="Flasche" data-en="Bottle">Bottiglia</span></div><div id="wines" aria-live="polite"></div></div>
+  <p class="note" data-de="Beispielweine und -preise: hier steht später Ihre echte Karte." data-en="Example wines and prices: your real list goes here.">Vini e prezzi d'esempio: qui va la vostra carta vera.</p>
+</section>
+
+<section class="dark sec" data-dark aria-labelledby="h-m">
+  <div class="w">
+    <div class="hd"><h2 id="h-m" style="color:#fff" data-de="Und zum Wein?" data-en="And with the wine?">E con il vino?</h2><p data-de="Platten, Salate, Bier und Grappa: die Namen stammen aus Ihrer Karte, Beschreibungen und Preise sind Beispiele." data-en="Platters, salads, beer and grappa: the names come from your menu, descriptions and prices are examples.">Taglieri, insalate, birre e grappe: i nomi vengono dalla vostra carta, descrizioni e prezzi sono d'esempio.</p></div>
+    <div class="two">
+      <div><h3 data-de="Aus der Küche" data-en="From the kitchen">Gastronomia</h3><div id="food"></div></div>
+      <div><h3 data-de="Vom Tresen" data-en="From the bar">Dal banco</h3><div id="bar"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pink sec" id="prenota" aria-labelledby="h-b">
+  <div class="w bk">
+    <div>
+      <h2 id="h-b" data-de="Ein Tisch, in deiner Sprache." data-en="A table, in your language.">Un tavolo, nella tua lingua.</h2>
+      <p data-de="Wähle Tag, Uhrzeit und Personen. Die E-Mail an die Osteria wird auf Italienisch geschrieben, mit einer Kopie auf Deutsch darunter: so versteht jeder alles." data-en="Pick the day, time and number of people. The email to the osteria is written in Italian, with an English copy underneath: everyone understands everything.">Scegli giorno, ora e quanti siete. L'email per l'osteria si scrive da sola in italiano; se il cliente usa il tedesco o l'inglese, sotto c'è la copia nella sua lingua.</p>
+    </div>
+    <div class="f">
+      <fieldset><legend data-de="Tag" data-en="Day">Giorno</legend><div class="days" id="fDay"></div></fieldset>
+      <fieldset><legend data-de="Uhrzeit" data-en="Time">Ora</legend><div class="opts" id="fTime"></div></fieldset>
+      <div style="display:flex;flex-wrap:wrap;gap:18px 28px">
+        <fieldset><legend data-de="Personen" data-en="People">Persone</legend><div class="step"><button type="button" id="pm" aria-label="−1">−</button><output id="pn" aria-live="polite">2</output><button type="button" id="pp" aria-label="+1">+</button></div></fieldset>
+        <fieldset><legend data-de="Wo" data-en="Where">Dove</legend><div class="opts" id="fWhere"></div></fieldset>
+      </div>
+      <div><label class="l" for="fName" data-de="Name" data-en="Name">Nome</label><input id="fName" autocomplete="name" maxlength="40" placeholder="Anna Müller"></div>
+      <div class="msg" aria-live="polite">
+        <h4 data-de="Nachricht an die Osteria" data-en="Message to the osteria">Messaggio per l'osteria</h4>
+        <pre id="mIt"></pre>
+        <pre class="tr" id="mTr" hidden></pre>
+        <a class="btn r" id="mGo" href="#" data-de="Per E-Mail senden" data-en="Send by email">Invia via email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" aria-labelledby="h-i">
+  <h2 id="h-i" style="font-size:clamp(36px,4.6vw,62px);margin-bottom:30px" data-de="So findest du uns." data-en="How to find us.">Dove siamo.</h2>
+  <div class="info">
+    <div><h3>Lazise</h3><p data-de="Am Ostufer des Gardasees. Adresse und Karte kommen hierher, wie auf Ihrer Seite „Dove siamo“." data-en="On the eastern shore of Lake Garda. Address and map go here, as on your “Dove siamo” page.">Sulla sponda veronese del Garda. Indirizzo e mappa vanno qui, come nella vostra pagina «Dove siamo».</p></div>
+    <div><h3 data-de="Öffnungszeiten" data-en="Opening hours">Orari</h3><p data-de="Dienstag bis Sonntag, 11–15 und 17–23 Uhr. Montag Ruhetag (Beispiel)." data-en="Tuesday to Sunday, 11am–3pm and 5–11pm. Closed Mondays (example).">Da martedì a domenica, 11–15 e 17–23. Lunedì chiuso (orari d'esempio).</p></div>
+    <div><h3 data-de="Schreib uns" data-en="Write to us">Scrivici</h3><p><a href="mailto:info@osteriaduearchi.it?subject=Informazioni">info@osteriaduearchi.it</a></p></div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito dell'osteria, in tre lingue, pronto per la stagione.</h2>
+    <ul>
+      <li><b>Sito in italiano, tedesco e inglese</b>Carta dei vini, taglieri, birre e orari: chi arriva da Monaco o da Londra legge tutto nella sua lingua.</li>
+      <li><b>Prenotazione guidata</b>Giorno, ora, persone e dove sedersi: l'email vi arriva sempre in italiano, con la copia nella lingua del cliente.</li>
+      <li><b>Carta che cambiate voi</b>Vini al calice e prezzi si aggiornano da telefono, senza rifare il PDF.</li>
+      <li><b>Logo, se serve</b>Partiamo dai vostri due archi e lo ridisegniamo pulito per il sito e la carta.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per l'Osteria Due Archi, Lazise. Vini, prezzi e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L='it';
+  function t(o){return o[L]||o.it}
+  var COL={ros:'#EBA79A',bia:'#E3D98E',ros2:'#7D2131',bol:'#BFD7C9'};
+  var F=[['all',{it:'Tutti',de:'Alle',en:'All'}],['ros',{it:'Rosati',de:'Rosé',en:'Rosé'}],['bia',{it:'Bianchi',de:'Weißweine',en:'White'}],['ros2',{it:'Rossi',de:'Rotweine',en:'Red'}],['bol',{it:'Bollicine',de:'Schaumweine',en:'Sparkling'}]];
+  var W=[
+    ['Bardolino Chiaretto','ros',{it:'Rosa chiaro e fresco: il vino del lago',de:'Hellrosa und frisch: der Wein des Sees',en:'Pale pink and fresh: the wine of the lake'},'5','22'],
+    ['Lugana','bia',{it:'Bianco sapido della sponda sud',de:'Mineralischer Weißwein vom Südufer',en:'Savoury white from the southern shore'},'6','26'],
+    ['Custoza','bia',{it:'Bianco profumato delle colline moreniche',de:'Duftiger Weißwein aus den Moränenhügeln',en:'Fragrant white from the moraine hills'},'5','20'],
+    ['Bardolino Classico','ros2',{it:'Rosso leggero, buono anche fresco',de:'Leichter Rotwein, gut auch leicht gekühlt',en:'Light red, good slightly chilled'},'5','22'],
+    ['Valpolicella Ripasso','ros2',{it:'Rosso pieno, ripassato sulle vinacce dell\'Amarone',de:'Kräftiger Rotwein, auf Amarone-Trester nachvergoren',en:'Full-bodied red, refermented on Amarone skins'},'7','32'],
+    ['Amarone della Valpolicella','ros2',{it:'Da uve appassite, per chiudere la serata',de:'Aus getrockneten Trauben, zum Ausklang des Abends',en:'From dried grapes, to end the evening'},'12','60'],
+    ['Lessini Durello','bol',{it:'Spumante vivace dei Monti Lessini',de:'Lebhafter Schaumwein aus den Lessinischen Bergen',en:'Lively sparkling wine from the Lessini hills'},'6','28'],
+    ['Chiaretto spumante','bol',{it:'Il Chiaretto, con le bollicine',de:'Der Chiaretto, prickelnd',en:'Chiaretto, with bubbles'},'6','26']];
+  var flt='all';
+  function wines(){
+    $('flt').innerHTML=F.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===flt)+'">'+(COL[f[0]]?'<i style="background:'+COL[f[0]]+'"></i>':'')+t(f[1])+'</button>'}).join('');
+    $('wines').innerHTML=W.filter(function(w){return flt==='all'||w[1]===flt}).map(function(w){return '<div class="wr"><i style="background:'+COL[w[1]]+'"></i><b>'+w[0]+'</b><span class="p c">'+w[3]+' €</span><span class="p bt">'+w[4]+' €</span><small>'+t(w[2])+'</small></div>'}).join('');
+  }
+  $('flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;flt=b.getAttribute('data-f');wines()});
+
+  var FOOD=[
+    [{it:'Piatto selezione salumi',de:'Diverse Schinkensorten',en:'Mixed hams'},{it:'Salumi del territorio, pane',de:'Wurst aus der Region, Brot',en:'Local cured meats, bread'},'12'],
+    [{it:'Piatto selezione formaggi',de:'Diverse Käsesorten',en:'Mixed cheeses'},{it:'Formaggi veneti e del Baldo',de:'Käse aus Venetien und vom Monte Baldo',en:'Cheeses from Veneto and Monte Baldo'},'12'],
+    [{it:'Selezione salumi e formaggi',de:'Gemischter Schinken und Käse',en:'Mixed hams and cheeses'},{it:'Il tagliere grande, da dividere',de:'Die große Platte zum Teilen',en:'The big platter, to share'},'18'],
+    [{it:'Caprese',de:'Caprese',en:'Caprese'},{it:'Pomodoro, mozzarella, basilico',de:'Tomaten, Mozzarella, Basilikum',en:'Tomato, mozzarella, basil'},'9'],
+    [{it:'Insalata Osteria',de:'Salat Osteria',en:'Osteria salad'},{it:'Pomodoro, insalata verde, rucola, carota, cipolla, mais',de:'Tomaten, grüner Salat, Rucola, Karotte, Zwiebel, Mais',en:'Tomato, green salad, rocket, carrot, onion, corn'},'9']];
+  var BAR=[
+    [{it:'Birre bavaresi',de:'Bayerisches Bier',en:'Bavarian beers'},{it:'1516 Hell, Mooser Liesl Helles, Schmankerl Weisse',de:'1516 Hell, Mooser Liesl Helles, Schmankerl Weisse',en:'1516 Hell, Mooser Liesl Helles, Schmankerl Weisse'},'5'],
+    [{it:'Spritz',de:'Spritz',en:'Spritz'},{it:'Aperol, Campari o Hugo',de:'Aperol, Campari oder Hugo',en:'Aperol, Campari or Hugo'},'6'],
+    [{it:'Grappa di Lugana',de:'Grappa aus Lugana',en:'Lugana grappa'},{it:'4 cl, anche riserva 24 mesi in barrique',de:'4 cl, auch Riserva, 24 Monate im Barrique',en:'4 cl, also a 24-month barrique riserva'},'4'],
+    [{it:'Grappa di Amarone',de:'Grappa aus Amarone',en:'Amarone grappa'},{it:'4 cl, anche riserva 5 anni in barrique',de:'4 cl, auch Riserva, 5 Jahre im Barrique',en:'4 cl, also a 5-year barrique riserva'},'5'],
+    [{it:'Caffè',de:'Kaffee',en:'Coffee'},{it:'Espresso, decaffeinato, cappuccino',de:'Espresso, entkoffeiniert, Cappuccino',en:'Espresso, decaf, cappuccino'},'1,5']];
+  function menu(){
+    function row(x){return '<div class="it"><b>'+t(x[0])+'</b><span>'+x[2]+' €</span><small>'+t(x[1])+'</small></div>'}
+    $('food').innerHTML=FOOD.map(row).join('');$('bar').innerHTML=BAR.map(row).join('');
+  }
+
+  /* prenotazione */
+  var LOC={it:'it-IT',de:'de-DE',en:'en-GB'},days=[],d=new Date();d.setHours(12,0,0,0);
+  for(var i=0;i<10;i++){days.push(new Date(d.getTime()+i*864e5))}
+  var di=1,ti=2,wi=0,people=2,TIMES=['12:30','18:00','19:30','21:00'];
+  var WH=[{it:'In sala',de:'Drinnen',en:'Inside'},{it:'Fuori, al tavolone',de:'Draußen am langen Tisch',en:'Outside, at the long table'}];
+  function fmt(x,l,o){return x.toLocaleDateString(LOC[l],o)}
+  function lc(x){return x.charAt(0).toLowerCase()+x.slice(1)}
+  function form(){
+    $('fDay').innerHTML=days.map(function(x,i){return '<button type="button" aria-pressed="'+(i===di)+'">'+fmt(x,L,{weekday:'short'})+'<b>'+x.getDate()+'</b>'+fmt(x,L,{month:'short'})+'</button>'}).join('');
+    $('fTime').innerHTML=TIMES.map(function(x,i){return '<button type="button" aria-pressed="'+(i===ti)+'">'+x+'</button>'}).join('');
+    $('fWhere').innerHTML=WH.map(function(x,i){return '<button type="button" aria-pressed="'+(i===wi)+'">'+t(x)+'</button>'}).join('');
+    $('pn').textContent=people;msg();
+  }
+  function msg(){
+    var x=days[di],nm=$('fName').value.trim(),long={weekday:'long',day:'numeric',month:'long'};
+    var it='Buongiorno,\nvorrei prenotare un tavolo per '+people+(people===1?' persona':' persone')+'\n'+fmt(x,'it',long)+' alle '+TIMES[ti]+', '+lc(WH[wi].it)+'.\n\nGrazie,\n'+(nm||'(nome)');
+    var tr={de:'Guten Tag,\nich möchte einen Tisch für '+people+(people===1?' Person':' Personen')+' reservieren,\n'+fmt(x,'de',long)+' um '+TIMES[ti]+' Uhr, '+lc(WH[wi].de)+'.\n\nDanke,\n'+(nm||'(Name)'),
+            en:'Hello,\nI would like to book a table for '+people+(people===1?' person':' people')+'\non '+fmt(x,'en',long)+' at '+TIMES[ti]+', '+lc(WH[wi].en)+'.\n\nThank you,\n'+(nm||'(name)')}[L];
+    $('mIt').textContent=it;
+    if(tr){$('mTr').hidden=false;$('mTr').textContent=tr}else $('mTr').hidden=true;
+    var sub='Prenotazione: '+fmt(x,'it',{weekday:'long',day:'numeric',month:'long'})+', '+people+(people===1?' persona':' persone')+(L!=='it'?' ('+L.toUpperCase()+')':'');
+    $('mGo').href='mailto:info@osteriaduearchi.it?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(it+(tr?'\n\n---\n'+tr:''));
+  }
+  function pick(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fn([].indexOf.call(this.children,b));form()})}
+  pick('fDay',function(i){di=i});pick('fTime',function(i){ti=i});pick('fWhere',function(i){wi=i});
+  $('pm').onclick=function(){people=Math.max(1,people-1);form()};
+  $('pp').onclick=function(){people=Math.min(30,people+1);form()};
+  $('fName').addEventListener('input',msg);
+
+  /* lingua */
+  var tr=[].slice.call(document.querySelectorAll('[data-en]'));
+  tr.forEach(function(e){e.setAttribute('data-it',e.innerHTML)});
+  function lang(l){L=l;document.documentElement.lang=l;
+    tr.forEach(function(e){e.innerHTML=e.getAttribute('data-'+l)});
+    [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l)});
+    wines();menu();form()}
+  document.querySelector('.lang').addEventListener('click',function(e){var b=e.target.closest('button');if(b)lang(b.getAttribute('data-l'))});
+  var q=/[?&]lang=(de|en)/.exec(location.search);
+  if(q)lang(q[1]);else{wines();menu();form()}
+})();
+</script>
+</body>
+</html>
