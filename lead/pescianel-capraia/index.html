@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pescianel · crudi e pesce isolano sulla Banchina dei Pescatori, Capraia Isola</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Bun;src:url(../lib/fonts/bungee-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Glu;src:url(../lib/fonts/gluten-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Cha;src:url(../lib/fonts/changa-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  /* ghiaccio del banco, mare profondo di Capraia, la roccia rossa di Cala Rossa, limone sulle ostriche */
+  --ice:#EEF5F6; --ice2:#DCE9EC; --abi:#0B2E3B; --mar:#0D5B74; --mar2:#0A4A5F; --ros:#B8432B; --ros2:#93321F; --lim:#F3D34A; --pes:#F8DCC0;
+  --mut:#45606A; --rule:#0B2E3B1f;
+  --d:Bun,system-ui,sans-serif; --h:Glu,cursive; --b:Cha,system-ui,sans-serif; --pad:clamp(20px,4.6vw,64px);
+}
+body{font:400 17.5px/1.55 var(--b);color:var(--abi);background:var(--ice)}
+:focus-visible{outline:3px solid var(--ros);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2{font-family:var(--d);font-weight:400;line-height:1;letter-spacing:0;text-wrap:balance}
+h3{font-family:var(--b);font-weight:700;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;border:0;font:700 17px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.r{background:var(--ros);color:#fff}
+.btn.r:hover{filter:brightness(1.08)}
+.btn.o{background:transparent;color:var(--abi);box-shadow:inset 0 0 0 2px var(--abi)}
+.btn.wa{background:#1E8F4F;color:#fff}
+
+/* testata */
+.top{position:absolute;inset:0 0 auto;z-index:20}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+.top .nm{font:400 22px/1 var(--d);color:var(--abi);text-decoration:none;display:flex;align-items:center;gap:10px}
+.top .nm svg{width:42px;height:auto}
+.top .btn{min-height:44px;padding:0 16px;font-size:16px}
+
+/* apertura: il chiosco apre la ribalta */
+.hero{position:relative;background:linear-gradient(#F4EBDD,#F8D8B6 calc(100% - clamp(300px,42vw,560px)),#F8D8B6);padding-top:96px;overflow:hidden}
+.hero .txt{position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,7.2vw,104px);color:var(--mar2);max-width:12ch}
+.hero .lead{margin-top:18px;max-width:46ch;font-size:clamp(17.5px,1.4vw,20px);color:#24424D}
+.season{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px;border-radius:10px;background:#ffffff8c;font-weight:600;font-size:15.5px}
+.season i{width:10px;height:10px;border-radius:50%;background:var(--ros)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.scene{display:block;width:100%;height:clamp(300px,42vw,560px);margin-top:clamp(-40px,-2vw,0px)}
+.flap{transform-box:fill-box;transform-origin:50% 0;transition:transform .7s cubic-bezier(.6,0,.4,1) .5s}
+.js .flap{transform:none}
+.js.is-in .flap{transform:scaleY(0)}
+.awn{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,1.4,.4,1) 1.15s}
+.js .awn{transform:scaleY(0)}
+.js.is-in .awn{transform:none}
+.goods{opacity:0;transition:opacity .6s ease 1.3s}
+.js.is-in .goods{opacity:1}
+
+/* la giornata */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.sh h2{font-size:clamp(34px,4.6vw,64px);color:var(--mar2);max-width:15ch}
+.sh p{max-width:46ch;color:var(--mut)}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden}
+.day>div{padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;gap:12px}
+.day .am{background:#FFF8E3}
+.day .pm{background:var(--mar);color:#E6F2F5}
+.day small{font:400 15px/1 var(--d);letter-spacing:.02em}
+.day .am small{color:var(--ros)}
+.day .pm small{color:var(--lim)}
+.day h3{font:400 clamp(30px,3vw,44px)/1.05 var(--h);font-weight:700}
+.day p{max-width:42ch}
+.day .pm p{color:#CFE4EA}
+.chalk{margin-top:auto;background:#24443F;color:#F3F1E8;border-radius:14px;padding:16px 18px;border:6px solid #8A6A48;font:500 20px/1.35 var(--h)}
+.chalk b{display:block;font:400 13px/1 var(--d);color:var(--lim);margin-bottom:8px;letter-spacing:.04em}
+.chalk span{display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{padding:7px 13px;border-radius:999px;background:#ffffff17;font-size:15.5px}
+
+/* il plateau */
+.pl{background:var(--ice2)}
+.pg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3.4vw,48px);align-items:start}
+.trayw{position:sticky;top:20px;background:var(--mar);border-radius:28px;padding:clamp(14px,2.4vw,28px)}
+.trayw svg{width:100%;height:auto}
+.trayw p{color:#CFE4EA;font-size:15px;text-align:center;margin-top:8px}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.pop{transform-box:fill-box;transform-origin:center}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.ctl h3{font-size:16px;color:var(--mut);margin-bottom:10px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.itm{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;min-height:66px;padding:10px 12px;border-radius:16px;border:2px solid #0B2E3B1a;background:#fff;text-align:left;cursor:pointer;font:600 16.5px/1.2 var(--b);color:var(--abi)}
+.itm svg{width:44px;height:44px}
+.itm b{position:absolute;top:-8px;right:-6px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--ros);color:#fff;font:700 15px/28px var(--b);text-align:center;transform:scale(0);transition:transform .25s}
+.itm.has b{transform:scale(1)}
+.itm.has{border-color:var(--ros)}
+.itm small{display:block;font-weight:400;font-size:13.5px;color:var(--mut)}
+.less{display:flex;flex-wrap:wrap;gap:8px;min-height:0}
+.less button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#0B2E3B14;font:600 15px var(--b);color:var(--abi);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:grid;gap:8px;font:700 16px/1.2 var(--b);color:var(--mut)}
+label.f input,label.f select{width:100%;min-height:52px;border-radius:12px;border:2px solid #0B2E3B26;background:#fff;padding:0 12px;font:500 17px var(--b);color:var(--abi)}
+label.f select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230B2E3B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+label.f input:focus,label.f select:focus{border-color:var(--mar);outline:none}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:52px;height:52px;border-radius:12px;border:0;background:#fff;color:var(--abi);cursor:pointer;display:grid;place-items:center}
+.step output{min-width:56px;text-align:center;font:400 28px/1 var(--d)}
+.chk{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:12px;background:#fff;cursor:pointer;font-weight:600}
+.chk input{width:24px;height:24px;accent-color:var(--ros);flex:none}
+.msg{background:#fff;border-radius:16px;padding:16px 18px;white-space:pre-line;font-size:16px;border-left:5px solid var(--ros)}
+.go{display:grid;gap:10px}
+.go .btn{width:100%}
+.fine{font-size:14.5px;color:var(--mut)}
+
+/* monika */
+.vin{background:var(--abi);color:#E6F2F5}
+.vin .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.vin h2{font-size:clamp(34px,4.6vw,64px);color:#fff}
+.vin p{margin-top:16px;color:#C5DAE0;max-width:46ch}
+.team{display:grid;gap:0;border-top:1px solid #ffffff24}
+.team div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid #ffffff24}
+.team b{font:400 26px/1.1 var(--h);font-weight:700;color:#fff}
+.team span{color:#A9C6CE;font-size:15.5px;text-align:right;align-self:center}
+
+/* dove */
+.dove .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.dove h2{font-size:clamp(34px,4.6vw,64px);color:var(--mar2)}
+.dove p{margin-top:16px;max-width:44ch;color:var(--mut)}
+.dove .cta{margin-top:24px}
+.map{background:var(--mar);border-radius:28px;overflow:hidden}
+.map svg{width:100%;height:auto}
+
+/* proposta */
+.kit{background:var(--pes)}
+.pill{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--abi);color:var(--lim);font:400 13px/1 var(--d);letter-spacing:.03em}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.card{background:#FFFBF6;border-radius:28px;padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card header b{font:400 20px/1.1 var(--d);color:var(--mar2)}
+.card p{color:var(--mut);font-size:16.5px}
+.lg{background:var(--ice);border-radius:20px;display:grid;place-items:center;padding:clamp(24px,4vw,44px) 12px}
+.lg svg{width:min(100%,420px);height:auto}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.minis>div{border-radius:20px;display:grid;place-items:center;min-height:190px;padding:10px}
+.minis svg{width:100%;height:auto;max-height:190px}
+.wide{grid-column:1/-1}
+.ins{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.ins h3{font:400 clamp(26px,2.8vw,38px)/1.05 var(--d);color:var(--mar2)}
+.ins p{margin-top:12px}
+.kio{border-radius:20px;overflow:hidden}
+.kio svg{width:100%;height:auto;display:block}
+.ins textarea{width:100%;min-height:132px;margin-top:8px;border-radius:12px;border:2px solid #0B2E3B26;background:#fff;padding:12px;font:500 20px/1.35 var(--h);color:var(--abi);resize:vertical}
+.ins textarea:focus{border-color:var(--mar);outline:none}
+.ins label{display:block;margin-top:18px;font-weight:700;color:var(--mut)}
+
+@media (max-width:900px){
+  .pg,.vin .w,.dove .w,.ins{grid-template-columns:minmax(0,1fr)}
+  .day,.kg{grid-template-columns:minmax(0,1fr)}
+  .trayw{position:relative;top:0}
+  .team div{grid-template-columns:minmax(0,1fr)}
+  .team span{text-align:left}
+}
+@media (max-width:520px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .itm{grid-template-columns:36px minmax(0,1fr);gap:8px;padding:10px;font-size:15.5px}
+  .itm svg{width:36px;height:36px}
+  .top .nm span{display:none}
+  .minis>div{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .flap,.js.is-in .flap{transform:scaleY(0);transition:none}
+  .js .awn{transform:none;transition:none}
+  .goods{opacity:1;transition:none}
+  .pop{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per Pescianel, Capraia Isola" data-note="Anteprima preparata da Umbra per Pescianel, pensata per la stagione 2027. Indirizzo, telefono, crudi, squadra e «Fatti un Crudino!!!» vengono dal vostro sito; date, orari prenotabili e pescato in lavagna sono d'esempio. Logo e insegna sono una proposta: se il vostro marchio c'è già, il sito usa quello.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="fish" viewBox="0 0 120 64"><path d="M6 32c14-20 44-28 70-20 10 3 18 9 24 16l16-12c-2 9-2 23 0 32l-16-12c-6 7-14 13-24 16-26 8-56 0-70-20z" fill="var(--f1)"/><circle cx="24" cy="28" r="4.5" fill="var(--f3)"/><g fill="var(--f2)"><rect x="40" y="18" width="5" height="19" rx="2.5"/><circle cx="42.5" cy="44" r="3.4"/><rect x="52" y="16" width="5" height="21" rx="2.5"/><circle cx="54.5" cy="44" r="3.4"/><rect x="64" y="18" width="5" height="19" rx="2.5"/><circle cx="66.5" cy="44" r="3.4"/></g></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="w">
+    <a class="nm" href="#" aria-label="Pescianel, torna su"><svg viewBox="0 0 120 64" aria-hidden="true" style="--f1:#B8432B;--f2:#F3D34A;--f3:#0B2E3B"><use href="#fish"/></svg><span>Pescianel</span></a>
+    <a class="btn r" href="#plateau">Prenota il plateau</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w txt">
+    <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Fatti un</span></span><span class="ln"><span class="li" style="--i:2">crudino!!!</span></span></h1>
+    <p class="lead fx" style="--i:3">Pescianel è il chiosco del pesce sulla Banchina dei Pescatori di Capraia Isola. La mattina il pesce isolano appena sbarcato, dalle 17 i plateau di crudi con vini locali e bollicine.</p>
+    <p class="season fx" style="--i:4"><i></i>Il chiosco è stagionale: questa pagina guarda già alla stagione 2027.</p>
+    <div class="cta fx" style="--i:5">
+      <a class="btn r" href="#plateau">Componi il plateau</a>
+      <a class="btn o" href="tel:+393407360915">340 736 0915</a>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Il chiosco Pescianel sulla banchina del porto di Capraia al tramonto, con la ribalta che si apre sul banco dei crudi">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8D8B6"/><stop offset=".3" stop-color="#F8D8B6"/><stop offset="1" stop-color="#F4B183"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F7E93"/><stop offset="1" stop-color="#0D5B74"/></linearGradient>
+      <pattern id="plk" width="22" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#F3EEE4"/><rect width="2" height="10" fill="#D9D0C0"/></pattern>
+    </defs>
+    <rect width="1200" height="520" fill="url(#sky)"/>
+    <circle cx="960" cy="300" r="54" fill="#F7B34C" opacity=".9"/>
+    <path d="M820 318c40-10 80-14 130-8s90 2 140-6 70 0 110 4v20H820z" fill="#C8A0A0" opacity=".45"/>
+    <path d="M0 330 C60 250 120 210 190 200 C250 192 300 230 350 262 C390 288 420 300 470 318 L470 340 L0 340z" fill="#B8432B"/>
+    <path d="M0 340 C70 300 140 270 210 276 C270 282 320 310 380 330 L380 340z" fill="#93321F"/>
+    <path d="M110 214c20-6 40-4 58 6M220 230c14 10 30 18 44 30" stroke="#93321F" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="0" y="330" width="1200" height="190" fill="url(#sea)"/>
+    <g stroke="#9CD1DD" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M40 370h70M180 392h90M560 366h60M760 380h110M1010 362h80M1080 398h60"/></g>
+    <path d="M930 340h60M900 356h120" stroke="#FCE3A8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <g transform="translate(170 352)"><path d="M0 22h180l-24 30H24z" fill="#F3EEE4"/><path d="M0 22h180l-4 6H4z" fill="#B8432B"/><rect x="70" y="0" width="54" height="22" fill="#F3EEE4"/><rect x="78" y="6" width="14" height="10" fill="#0D5B74"/><rect x="98" y="6" width="14" height="10" fill="#0D5B74"/><path d="M96 0V-40" stroke="#6B4E3A" stroke-width="4"/><path d="M180 30 C210 40 230 60 260 70" stroke="#6B4E3A" stroke-width="2" fill="none"/></g>
+    <rect x="0" y="430" width="1200" height="90" fill="#CFC6B8"/>
+    <rect x="0" y="430" width="1200" height="8" fill="#B5AC9E"/>
+    <g fill="#5E5A57"><rect x="300" y="414" width="22" height="20" rx="6"/><rect x="1060" y="414" width="22" height="20" rx="6"/></g>
+    <g stroke="#8F887C" stroke-width="2" opacity=".6"><path d="M0 470h1200M0 500h1200"/></g>
+    <!-- il chiosco -->
+    <g transform="translate(440 150)">
+      <rect x="-14" y="0" width="348" height="30" rx="4" fill="#0D5B74"/>
+      <rect x="0" y="30" width="320" height="250" fill="url(#plk)"/>
+      <rect x="0" y="30" width="320" height="250" fill="none" stroke="#C9BFAE" stroke-width="3"/>
+      <rect x="58" y="-48" width="206" height="42" rx="5" fill="#0B2E3B"/>
+      <rect x="96" y="-6" width="6" height="8" fill="#0B2E3B"/><rect x="218" y="-6" width="6" height="8" fill="#0B2E3B"/>
+      <use href="#fish" x="66" y="-41" width="52" height="28" style="--f1:#B8432B;--f2:#F3D34A;--f3:#F3EEE4"/>
+      <text x="124" y="-19" font-family="Bun" font-size="19" fill="#F3EEE4">PESCIANEL</text>
+      <rect x="24" y="66" width="272" height="116" fill="#0B2E3B"/>
+      <g class="goods">
+        <rect x="34" y="150" width="252" height="22" rx="4" fill="#DCE9EC"/>
+        <g fill="#fff" opacity=".9"><circle cx="50" cy="154" r="3"/><circle cx="90" cy="158" r="3"/><circle cx="140" cy="152" r="3"/><circle cx="200" cy="157" r="3"/><circle cx="250" cy="153" r="3"/></g>
+        <g fill="#8E9DA3" stroke="#5E6E74" stroke-width="2"><ellipse cx="66" cy="152" rx="14" ry="7"/><ellipse cx="102" cy="150" rx="14" ry="7"/><ellipse cx="138" cy="152" rx="14" ry="7"/></g>
+        <g fill="#F3D34A"><ellipse cx="178" cy="150" rx="11" ry="7"/><ellipse cx="200" cy="153" rx="11" ry="7"/></g>
+        <g fill="#E46A4E"><path d="M226 156c4-14 22-16 30-6-6-2-12 0-14 8z"/><path d="M246 158c4-14 22-16 30-6-6-2-12 0-14 8z"/></g>
+        <rect x="78" y="96" width="14" height="50" rx="4" fill="#2F6B4F"/><rect x="81" y="86" width="8" height="14" fill="#2F6B4F"/><rect x="80" y="112" width="10" height="16" fill="#F3EEE4"/>
+        <path d="M112 112h22l-3 22h-16z" fill="#F3EEE4" opacity=".5"/><rect x="121" y="134" width="4" height="14" fill="#F3EEE4" opacity=".5"/>
+      </g>
+      <g class="awn"><path d="M6 66h308l26-58H-20z" fill="#B8432B"/><path d="M-20 8h360" stroke="#93321F" stroke-width="5"/><text x="160" y="46" text-anchor="middle" font-family="Bun" font-size="19" fill="#F3EEE4">FATTI UN CRUDINO!!!</text></g>
+      <rect class="flap" x="24" y="66" width="272" height="116" fill="#B8432B" stroke="#93321F" stroke-width="3"/>
+      <rect x="12" y="182" width="296" height="16" fill="#C9BFAE"/>
+      <g transform="translate(-118 128)"><rect width="96" height="128" rx="6" fill="#24443F" stroke="#8A6A48" stroke-width="7"/><path d="M14 152l10-24M82 152l-10-24" stroke="#8A6A48" stroke-width="6"/><text x="48" y="28" text-anchor="middle" font-family="Glu" font-weight="700" font-size="15" fill="#F3D34A">Oggi</text><text x="48" y="54" text-anchor="middle" font-family="Glu" font-weight="500" font-size="13" fill="#F3F1E8">ostriche</text><text x="48" y="76" text-anchor="middle" font-family="Glu" font-weight="500" font-size="13" fill="#F3F1E8">gamberi</text><text x="48" y="98" text-anchor="middle" font-family="Glu" font-weight="500" font-size="12" fill="#F3F1E8">pesce isolano</text></g>
+    </g>
+  </svg>
+</section>
+
+<section class="sec w" aria-labelledby="h-g">
+  <div class="sh"><h2 id="h-g">Due momenti in banchina.</h2><p>La giornata di Pescianel segue le barche: prima il pesce che arriva, poi il crudo con il sole che scende.</p></div>
+  <div class="day">
+    <div class="am">
+      <small>LA MATTINA</small>
+      <h3>Il pesce isolano appena sbarcato.</h3>
+      <p>Al banco del chiosco si compra il pescato della notte, da cucinare a casa o in barca. Quello che c'è lo dice la lavagna.</p>
+      <div class="chalk" aria-live="polite"><b>OGGI IN BANCHINA</b><div id="chalk2"></div></div>
+    </div>
+    <div class="pm">
+      <small>DALLE 17</small>
+      <h3>Il plateau di crudi.</h3>
+      <p>Ostriche, gamberi, carpacci, tartare e pinzimonio di verdure dell'isola, con vini locali, bollicine e prodotti a chilometro zero.</p>
+      <div class="tags"><span>ostriche</span><span>gamberi</span><span>carpacci</span><span>tartare</span><span>pinzimonio</span><span>bollicine</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pl sec" id="plateau" aria-labelledby="h-p">
+  <div class="w">
+    <div class="sh"><h2 id="h-p">Il vostro plateau.</h2><p>Toccate quello che vi va: il vassoio si riempie e la prenotazione parte su WhatsApp, già scritta. Il prezzo segue il pescato del giorno e ve lo diciamo in conferma.</p></div>
+    <div class="pg">
+      <div class="trayw">
+        <svg viewBox="0 0 400 270" id="tray" role="img" aria-label="Il vassoio del plateau con quello che avete scelto"></svg>
+        <p id="tcap">Il vassoio è vuoto: cominciate dalle ostriche.</p>
+      </div>
+      <div class="ctl" aria-live="polite">
+        <div><h3 id="h-i">Sul vassoio</h3><div class="items" id="items" role="group" aria-labelledby="h-i"></div><div class="less" id="less" style="margin-top:10px"></div></div>
+        <div class="two">
+          <label class="f">Il giorno<input type="date" id="dt" min="2027-04-01" max="2027-10-31" value="2027-06-05"></label>
+          <label class="f">A che ora<select id="hr"></select></label>
+        </div>
+        <div class="two">
+          <div><h3>Quanti siete</h3><div class="step"><button type="button" id="mn" aria-label="Una persona in meno"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><output id="pp">2</output><button type="button" id="pl" aria-label="Una persona in più"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></div>
+          <label class="f">A che nome<input id="nm" placeholder="Il vostro nome" maxlength="40" autocomplete="name"></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="vn" checked>Il vino lo lasciamo scegliere a Monika</label>
+        <p class="msg" id="msg"></p>
+        <div class="go">
+          <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Prenota su WhatsApp</a>
+        </div>
+        <p class="fine">Date della stagione 2027 e orari dalle 17 sono d'esempio: li decidete voi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vin sec" aria-labelledby="h-v" data-dark>
+  <div class="w">
+    <div>
+      <h2 id="h-v">Il vino lo sceglie Monika.</h2>
+      <p>Monika Privitera ha ideato Pescianel e lo ha aperto il 2 giugno 2017. È sommelier per passione: vini locali, bollicine e champagne li abbina lei, crudo per crudo.</p>
+      <p>Dietro il banco c'è una squadra intera, e sul sito la si presenta per nome.</p>
+    </div>
+    <div class="team">
+      <div><b>Monika</b><span>titolare, ideatrice, sommelier per passione</span></div>
+      <div><b>Nadia</b><span>braccio destro ed economista del gruppo</span></div>
+      <div><b>Grazia, Dady e Pina</b><span>la Pescianel Family</span></div>
+      <div><b>Ary e Ale</b><span>le Pescianelline</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dove sec" aria-labelledby="h-d">
+  <div class="w">
+    <div>
+      <h2 id="h-d">Banchina dei Pescatori.</h2>
+      <p>Via Assunzione 5, al porto di Capraia Isola. Si arriva in traghetto da Livorno o in barca: il chiosco è sulla banchina, dove attraccano i pescatori.</p>
+      <div class="cta">
+        <a class="btn r" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Assunzione%205%2C%20Capraia%20Isola%20LI" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <a class="btn o" id="wa2" href="https://wa.me/393407360915" target="_blank" rel="noopener">Chiedi il pescato di domani</a>
+      </div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Schema: la rotta del traghetto da Livorno a Capraia Isola">
+        <rect width="600" height="360" fill="#0D5B74"/>
+        <g stroke="#2F7E93" stroke-width="2" opacity=".6"><path d="M0 60h600M0 140h600M0 220h600M0 300h600M100 0v360M250 0v360M400 0v360M550 0v360"/></g>
+        <path d="M600 0 L600 360 L520 360 C500 300 510 240 530 200 C545 160 530 110 545 70 C555 40 560 20 560 0z" fill="#E9DCC5"/>
+        <circle cx="528" cy="120" r="7" fill="#B8432B"/><text x="512" y="104" text-anchor="end" font-family="Cha" font-weight="700" font-size="18" fill="#F3EEE4">Livorno</text>
+        <path d="M150 170c10-26 40-34 56-18 12 12 8 40-6 54-14 14-40 12-48-4-6-12-6-22-2-32z" fill="#B8432B"/>
+        <circle cx="196" cy="162" r="6" fill="#F3D34A"/>
+        <text x="150" y="246" font-family="Bun" font-size="18" fill="#F3EEE4">CAPRAIA ISOLA</text>
+        <path d="M204 162 C300 120 420 110 520 120" stroke="#F3D34A" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+        <text x="300" y="104" font-family="Cha" font-weight="600" font-size="15" fill="#CFE4EA">in traghetto da Livorno</text>
+        <path d="M30 360 C40 320 20 290 40 250 C60 210 40 170 60 120 L0 100 V360z" fill="#E9DCC5" opacity=".35"/>
+        <text x="16" y="340" font-family="Cha" font-weight="600" font-size="14" fill="#CFE4EA" opacity=".9">Corsica</text><text x="584" y="346" text-anchor="end" font-family="Cha" font-weight="500" font-size="13" fill="#3A2A22">schema, non in scala</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="kit sec" aria-labelledby="h-k">
+  <div class="w">
+    <div class="sh"><div><span class="pill">PROPOSTA</span><h2 id="h-k" style="margin-top:16px">Un pesce con tre punti esclamativi.</h2></div><p>Il vostro «Fatti un Crudino!!!» diventa un segno: una triglia rossa con i tre punti esclamativi al posto delle branchie. Se il vostro marchio c'è già, il sito usa quello.</p></div>
+    <div class="kg">
+      <article class="card">
+        <header><b>IL MARCHIO</b><span class="pill">PROPOSTA</span></header>
+        <div class="lg">
+          <svg viewBox="0 0 440 170" role="img" aria-label="Logo proposto: una triglia rossa con tre punti esclamativi gialli e la scritta Pescianel, Capraia Isola">
+            <use href="#fish" x="0" y="22" width="190" height="101" style="--f1:#B8432B;--f2:#F3D34A;--f3:#0B2E3B"/>
+            <text x="200" y="92" font-family="Bun" font-size="40" fill="#0B2E3B">PESCIANEL</text>
+            <text x="202" y="126" font-family="Glu" font-weight="600" font-size="22" fill="#0D5B74">crudi a Capraia Isola</text>
+          </svg>
+        </div>
+        <p>Due colori più il blu del mare. La triglia da sola fa da icona, da timbro e da adesivo.</p>
+      </article>
+      <article class="card">
+        <header><b>SUL BANCO</b><span class="pill">PROPOSTA</span></header>
+        <div class="minis">
+          <div style="background:var(--mar)"><svg viewBox="0 0 160 190" role="img" aria-label="Bandierina con il marchio piantata in una tartare">
+            <ellipse cx="80" cy="164" rx="62" ry="16" fill="#DCE9EC"/>
+            <path d="M44 160c0-24 16-36 36-36s36 12 36 36z" fill="#E46A4E"/>
+            <g fill="#F7A78F"><circle cx="64" cy="146" r="4"/><circle cx="88" cy="138" r="4"/><circle cx="96" cy="152" r="4"/></g>
+            <path d="M80 140V30" stroke="#C9A26E" stroke-width="4" stroke-linecap="round"/>
+            <path d="M82 32h66l-10 20 10 20H82z" fill="#FFFBF6"/>
+            <use href="#fish" x="88" y="38" width="50" height="27" style="--f1:#B8432B;--f2:#F3D34A;--f3:#0B2E3B"/>
+          </svg></div>
+          <div style="background:var(--ice2)"><svg viewBox="0 0 180 190" role="img" aria-label="Pacchetto di carta per il pesce con l'adesivo del marchio">
+            <path d="M24 70l64-36 70 40-64 40z" fill="#E9DCC5"/>
+            <path d="M24 70v60l70 36v-52z" fill="#D9C8AA"/>
+            <path d="M94 114v52l64-38V74z" fill="#CDB995"/>
+            <path d="M40 80l54 30M60 68l54 30" stroke="#BFA97F" stroke-width="2"/>
+            <circle cx="126" cy="118" r="26" fill="#FFFBF6" stroke="#B8432B" stroke-width="3"/>
+            <use href="#fish" x="104" y="106" width="44" height="23" style="--f1:#B8432B;--f2:#F3D34A;--f3:#0B2E3B"/>
+          </svg></div>
+        </div>
+        <p>La bandierina sul crudo e l'adesivo sulla carta del pesce: il marchio va a casa con chi compra la mattina.</p>
+      </article>
+      <article class="card wide">
+        <div class="ins">
+          <div class="kio">
+            <svg viewBox="0 0 800 480" role="img" aria-label="Il chiosco con l'insegna proposta e la lavagna del pescato" id="kio">
+              <defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8D8B6"/><stop offset="1" stop-color="#F4B183"/></linearGradient><pattern id="plk2" width="26" height="10" patternUnits="userSpaceOnUse"><rect width="26" height="10" fill="#F3EEE4"/><rect width="2" height="10" fill="#D9D0C0"/></pattern></defs>
+              <rect width="800" height="480" fill="url(#sk2)"/>
+              <rect y="250" width="800" height="120" fill="#2F7E93"/>
+              <g stroke="#9CD1DD" stroke-width="3" opacity=".5" stroke-linecap="round"><path d="M30 290h80M640 300h120M560 330h60"/></g>
+              <rect y="370" width="800" height="110" fill="#CFC6B8"/><rect y="370" width="800" height="8" fill="#B5AC9E"/>
+              <rect x="226" y="40" width="380" height="58" rx="6" fill="#0B2E3B"/>
+              <use href="#fish" x="244" y="48" width="78" height="42" style="--f1:#B8432B;--f2:#F3D34A;--f3:#F3EEE4"/>
+              <text x="336" y="84" font-family="Bun" font-size="34" fill="#F3EEE4">PESCIANEL</text>
+              <rect x="240" y="98" width="352" height="270" fill="url(#plk2)" stroke="#C9BFAE" stroke-width="3"/>
+              <path d="M240 150h352l26-46H214z" fill="#B8432B"/>
+              <text x="416" y="138" text-anchor="middle" font-family="Bun" font-size="20" fill="#F3EEE4">FATTI UN CRUDINO!!!</text>
+              <rect x="262" y="150" width="308" height="110" fill="#0B2E3B"/>
+              <rect x="270" y="232" width="292" height="20" rx="4" fill="#DCE9EC"/>
+              <g fill="#8E9DA3" stroke="#5E6E74" stroke-width="2"><ellipse cx="300" cy="234" rx="14" ry="7"/><ellipse cx="336" cy="232" rx="14" ry="7"/></g>
+              <g fill="#F3D34A"><ellipse cx="380" cy="234" rx="10" ry="6"/></g>
+              <rect x="252" y="260" width="328" height="16" fill="#C9BFAE"/>
+              <g transform="translate(40 150)">
+                <rect width="160" height="210" rx="8" fill="#24443F" stroke="#8A6A48" stroke-width="9"/>
+                <path d="M24 236l14-28M136 236l-14-28" stroke="#8A6A48" stroke-width="8"/>
+                <text x="80" y="36" text-anchor="middle" font-family="Glu" font-weight="700" font-size="17" fill="#F3D34A">Pescato di oggi</text>
+                <text id="kch" x="80" y="72" text-anchor="middle" font-family="Glu" font-weight="500" font-size="19" fill="#F3F1E8"></text>
+              </g>
+              <g fill="#5E5A57"><rect x="660" y="352" width="24" height="22" rx="6"/></g>
+            </svg>
+          </div>
+          <div>
+            <span class="pill">PROPOSTA</span>
+            <h3 style="margin-top:14px">La lavagna la scrivete voi.</h3>
+            <p style="color:var(--mut)">L'insegna in alto e la ribalta con «Fatti un Crudino!!!». La lavagna del pescato si aggiorna dal telefono: provate a scriverci qui sotto, cambia anche sul sito.</p>
+            <label for="ta">Il pescato di oggi (una riga per voce)</label>
+            <textarea id="ta" maxlength="90">ostriche
+gamberi rossi
+pesce isolano
+polpo</textarea>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Pescianel per la stagione 2027: sito, plateau e marchio.</h2>
+    <ul>
+      <li><b>Sito per chi arriva sull'isola</b>Il chiosco, gli orari della stagione, come arrivare e la squadra, leggibili dal telefono in banchina.</li>
+      <li><b>Plateau su WhatsApp</b>Chi vuole il crudo delle 17 compone il vassoio e prenota con un messaggio già scritto.</li>
+      <li><b>Lavagna aggiornabile</b>Il pescato del giorno e le date di apertura si cambiano dal telefono in un minuto.</li>
+      <li><b>Marchio e insegna, se servono</b>La proposta definita insieme, con i file per insegna, adesivi e bandierine.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Pescianel, Capraia Isola. Date, orari prenotabili e pescato in lavagna d'esempio; logo e insegna sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393407360915',ns='http://www.w3.org/2000/svg';
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+
+  /* vassoio */
+  var I=[
+    {k:'o',n:'Ostriche',s:'una alla volta',one:'ostrica',many:'ostriche',max:12,q:0},
+    {k:'g',n:'Gamberi',s:'crudi, dal pescato',one:'gambero',many:'gamberi',max:10,q:0},
+    {k:'t',n:'Tartare',s:'del giorno',one:'tartare del giorno',many:'tartare del giorno',max:3,q:0},
+    {k:'c',n:'Carpaccio',s:'del giorno',one:'carpaccio del giorno',many:'carpacci del giorno',max:3,q:0},
+    {k:'p',n:'Pinzimonio',s:'verdure dell\'isola',one:'pinzimonio di verdure dell\'isola',many:'pinzimoni di verdure dell\'isola',max:2,q:0}];
+  var IC={o:'<ellipse cx="22" cy="24" rx="17" ry="11" fill="#8E9DA3" stroke="#5E6E74" stroke-width="2.5"/><ellipse cx="22" cy="23" rx="10" ry="5" fill="#DCE9EC"/>',
+    g:'<path d="M8 30c6-20 32-24 36-6-8-4-18-2-22 10z" fill="#E46A4E" stroke="#93321F" stroke-width="2"/><path d="M38 22l4-8M40 24l6-4" stroke="#93321F" stroke-width="2" stroke-linecap="round"/>',
+    t:'<ellipse cx="22" cy="34" rx="17" ry="5" fill="#DCE9EC"/><path d="M8 33c0-12 6-18 14-18s14 6 14 18z" fill="#E46A4E"/><circle cx="17" cy="24" r="2.5" fill="#F7A78F"/><circle cx="26" cy="21" r="2.5" fill="#F7A78F"/>',
+    c:'<ellipse cx="22" cy="24" rx="19" ry="12" fill="#DCE9EC"/><g fill="#F09A7E" stroke="#E46A4E" stroke-width="1.5"><path d="M22 24 8 18a15 15 0 0 1 10-7z"/><path d="M22 24l-2-14a15 15 0 0 1 12 3z"/><path d="M22 24l12-10a15 15 0 0 1 4 12z"/></g>',
+    p:'<path d="M12 40h20l2-14H10z" fill="#DCE9EC" stroke="#5E6E74" stroke-width="2"/><g stroke-width="4" stroke-linecap="round"><path d="M16 28l-4-18" stroke="#3E8A4E"/><path d="M22 28V6" stroke="#F0A043"/><path d="M28 28l5-16" stroke="#C9475A"/></g>'};
+  /* posti sul vassoio */
+  var S={o:[],g:[],t:[[268,118],[300,152],[262,178]],c:[[136,112],[112,150],[150,178]],p:[[30,40],[370,40]]};
+  for(var a=0;a<12;a++){var an=-Math.PI/2+a*Math.PI*2/12;S.o.push([200+156*Math.cos(an),148+86*Math.sin(an)])}
+  for(var j=0;j<10;j++)S.g.push([190+(j%2)*30,92+Math.floor(j/2)*24]);
+  var tray=$('tray'),base='<ellipse cx="200" cy="156" rx="196" ry="108" fill="#0A4A5F"/><ellipse cx="200" cy="148" rx="192" ry="106" fill="#C9D3D6"/><ellipse cx="200" cy="148" rx="180" ry="96" fill="#EDF4F6"/>';
+  var ice='';for(var z=0;z<60;z++){var ra=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random());ice+='<circle cx="'+(200+170*rr*Math.cos(ra)).toFixed(1)+'" cy="'+(148+88*rr*Math.sin(ra)).toFixed(1)+'" r="'+(2+Math.random()*3).toFixed(1)+'" fill="#fff" opacity=".9"/>'}
+  base+=ice+'<g fill="#F3D34A" stroke="#D9B21F" stroke-width="2"><path d="M196 196a14 9 0 0 1 28 0z"/><path d="M160 92a14 9 0 0 0 28 0z"/></g>';
+  tray.innerHTML=base+'<g id="tg"></g>';
+  var tg=$('tg'),last=null;
+  function drawTray(){var h='';I.forEach(function(it){for(var q=0;q<it.q;q++){var p=S[it.k][q],sc=it.k==='p'?1.1:it.k==='o'?1:1.05;
+      h+='<g transform="translate('+(p[0]-22*sc).toFixed(1)+' '+(p[1]-24*sc).toFixed(1)+') scale('+sc+')"><g'+(last&&last[0]===it.k&&last[1]===q?' class="pop"':'')+'>'+IC[it.k]+'</g></g>'}});
+    tg.innerHTML=h;
+    var tot=I.reduce(function(s,i){return s+i.q},0);
+    $('tcap').textContent=tot?'Sul vassoio: '+list()+'.':'Il vassoio è vuoto: cominciate dalle ostriche.'}
+  function list(){return I.filter(function(i){return i.q}).map(function(i){return i.q+' '+(i.q>1?i.many:i.one)}).join(', ')}
+  function renderItems(){$('items').innerHTML=I.map(function(it,i){return '<button type="button" class="itm'+(it.q?' has':'')+'" data-i="'+i+'" aria-label="Aggiungi '+it.one+(it.q?', ora '+it.q:'')+'"><svg viewBox="0 0 44 44" aria-hidden="true">'+IC[it.k]+'</svg><span>'+it.n+'<small>'+it.s+'</small></span><b>'+it.q+'</b></button>'}).join('');
+    $('less').innerHTML=I.filter(function(it){return it.q}).map(function(it){return '<button type="button" data-k="'+it.k+'" aria-label="Togli un\'unità: '+it.one+'"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'+it.n.toLowerCase()+'</button>'}).join('')}
+  $('items').addEventListener('click',function(e){var b=e.target.closest('.itm');if(!b)return;var it=I[+b.getAttribute('data-i')];if(it.q>=it.max)return;last=[it.k,it.q];it.q++;renderItems();drawTray();msg();var nb=$('items').querySelector('[data-i="'+b.getAttribute('data-i')+'"]');if(nb)nb.focus()});
+  $('less').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var it=I.filter(function(x){return x.k===b.getAttribute('data-k')})[0];it.q=Math.max(0,it.q-1);last=null;renderItems();drawTray();msg()});
+
+  /* quando e quanti */
+  var o='';for(var m=17*60;m<=20*60+30;m+=30)o+='<option'+(m===18*60+30?' selected':'')+'>'+Math.floor(m/60)+':'+('0'+m%60).slice(-2)+'</option>';$('hr').innerHTML=o;
+  var n=2;function setN(v){n=Math.max(1,Math.min(20,v));$('pp').textContent=n;msg()}
+  $('mn').onclick=function(){setN(n-1)};$('pl').onclick=function(){setN(n+1)};
+  ['dt','hr','nm','vn'].forEach(function(id){$(id).addEventListener(id==='hr'||id==='vn'||id==='dt'?'change':'input',msg)});
+  $('nm').addEventListener('input',msg);
+  function msg(){var v=$('dt').value,d=v?new Date(v+'T12:00:00'):null,when=d&&!isNaN(d)?GG[d.getDay()]+' '+d.getDate()+' '+MM[d.getMonth()]+' '+d.getFullYear():'(giorno da scegliere)';
+    var l=list(),nm=$('nm').value.trim();
+    var t='Ciao Pescianel! Vorrei prenotare un plateau per '+when+', alle '+$('hr').value+':\n• '+n+(n===1?' persona':' persone')+', a nome '+(nm||'…')+'\n• '+(l||'lo componiamo con voi, in base al pescato')+($('vn').checked?'\n• il vino lo lasciamo scegliere a Monika':'')+'\nA presto in banchina!';
+    $('msg').textContent=t;$('wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+  renderItems();drawTray();msg();
+  $('wa2').href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Ciao Pescianel! Domattina vorrei del pesce isolano per 4 persone: cosa arriva con le barche?');
+
+  /* lavagna */
+  function chalk(){var L=$('ta').value.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,5).map(function(x){return x.slice(0,18)});
+    var t=$('kch');while(t.firstChild)t.removeChild(t.firstChild);
+    L.forEach(function(x,i){var s=document.createElementNS(ns,'tspan');s.setAttribute('x','80');s.setAttribute('dy',i?'28':'0');s.textContent=x;t.appendChild(s)});
+    $('chalk2').innerHTML='';L.forEach(function(x){var s=document.createElement('span');s.textContent=x;$('chalk2').appendChild(s)});
+    if(!L.length)$('chalk2').textContent='(la lavagna è vuota)'}
+  $('ta').addEventListener('input',chalk);chalk();
+})();
+</script>
+</body>
+</html>
