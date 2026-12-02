@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF0EE">
+<title>Gymnasium Club, palestra a Massa · corsi, abbonamenti e lezione di prova</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:NSD;src:url(../lib/fonts/noto-serif-display-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap}
+@font-face{font-family:GT;src:url(../lib/fonts/golos-text-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  /* marmo delle Apuane, ghisa dei dischi; i colori dei dischi olimpici solo per dire che tipo di corso è */
+  --mar:#EEF0EE; --mar2:#E1E4E2; --fe:#1A1B1E; --fe2:#2B2D32; --gr:#565A60; --line:rgba(26,27,30,.14);
+  --c:#C1323A; --t:#2C58A6; --d:#E0B12F; --m:#2E7F52; --a:#FAFAF7;
+  --h:NSD,"Bodoni 72",Georgia,serif; --b:GT,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(18px,4.5vw,60px);
+}
+html{scroll-padding-top:80px}
+body{font:400 17px/1.6 var(--b);color:var(--fe);background:var(--mar)}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.w{max-width:1260px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-stretch:62.5%;font-weight:900;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+p{text-wrap:pretty}
+
+.top{position:sticky;top:0;z-index:30;background:var(--fe);color:#fff}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{font:900 26px/1 var(--h);font-stretch:62.5%;text-decoration:none;letter-spacing:.01em}
+.nav{display:none;gap:28px;font-size:15.5px}
+.nav a{color:#D5D8DD;text-decoration:none;padding:10px 0}
+.nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border:2px solid var(--fe);border-radius:6px;background:var(--fe);color:#fff;font:700 16.5px/1.2 var(--b);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fe2)}
+.btn.red{background:var(--c);border-color:var(--c)}
+.btn.red:hover{background:#A92A31}
+.btn.ghost{background:transparent;color:var(--fe)}
+.btn.ghost:hover{background:var(--mar2)}
+.top .btn{min-height:44px;padding:0 14px;font-size:15px;background:var(--c);border-color:var(--c)}
+
+/* apertura */
+.hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,70px) 190px;background:var(--mar)}
+.veins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.veins path{fill:none;stroke:#8E9596;stroke-linecap:round}
+.hero .w{position:relative}
+.hero h1{font-size:clamp(56px,17.6vw,232px);line-height:.84;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.open{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:6px 14px 6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:15.5px;margin-bottom:22px}
+.open i{width:10px;height:10px;border-radius:50%;background:var(--m);box-shadow:0 0 0 4px rgba(46,127,82,.18)}
+.open.closed i{background:var(--c);box-shadow:0 0 0 4px rgba(193,50,58,.16)}
+.hero .lead{max-width:34ch;margin-top:26px;font-size:clamp(17.5px,1.6vw,21px);position:relative;z-index:2}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.plate{position:absolute;right:-56px;bottom:-96px;width:min(270px,68vw);z-index:1}
+.plate svg{width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(26,27,30,.32))}
+
+/* l'unica regia: il disco arriva rotolando e si ferma */
+.js .plate{transform:translateX(110vw) rotate(300deg)}
+.js.is-in .plate{transform:none;transition:transform 1.9s cubic-bezier(.12,.75,.25,1) .15s}
+.js .open{opacity:0}
+.js.is-in .open{opacity:1;transition:opacity .6s ease 1.7s}
+
+.sec{padding-block:clamp(70px,9vw,130px)}
+.sec h2{font-size:clamp(54px,9vw,120px)}
+.sub{max-width:52ch;margin-top:16px;color:var(--gr)}
+.dark{background:var(--fe);color:#fff}
+.dark .sub{color:#B9BDC4}
+
+/* corsi */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--line);background:#fff;font:600 15.5px/1.2 var(--b);color:var(--fe);cursor:pointer}
+.pl i{width:30px;height:30px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 11px var(--k),inset 0 0 0 12px rgba(0,0,0,.25)}
+.pl[data-k=a] i{box-shadow:inset 0 0 0 1.5px var(--fe),inset 0 0 0 5px #E7E7E2,inset 0 0 0 11px var(--k),inset 0 0 0 12px rgba(0,0,0,.25)}
+.pl[aria-pressed=false]{opacity:.55}
+.pl[aria-pressed=false] i{filter:grayscale(1)}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:18px}
+.days button{min-height:52px;border:0;border-radius:6px;background:var(--mar2);font:700 15.5px/1.1 var(--b);color:var(--fe);cursor:pointer}
+.days button[aria-pressed=true]{background:var(--fe);color:#fff}
+.cal{display:grid;gap:clamp(24px,4vw,48px);margin-top:20px}
+.list{display:grid}
+.cl{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:14px;min-height:76px;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--fe)}
+.cl:first-child{border-top:1px solid var(--line)}
+.cl time{font:800 30px/1 var(--h);font-stretch:62.5%}
+.cl b{display:block;font-weight:700;font-size:18px}
+.cl small{display:flex;align-items:center;gap:8px;color:var(--gr);font-size:14.5px}
+.cl small i{width:12px;height:12px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.cl em{font-style:normal;font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:6px;border:2px solid var(--fe)}
+.cl[aria-pressed=true]{background:#fff}
+.cl[aria-pressed=true] em{background:var(--fe);color:#fff}
+.empty{padding:22px 0;color:var(--gr)}
+.board{display:none}
+.trial{background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.6vw,28px);align-self:start}
+.trial h3{font-size:44px}
+.trial .pick{margin-top:12px;padding:14px 16px;border-radius:8px;background:var(--mar);font-size:16.5px}
+.trial .pick b{display:block;font:800 26px/1.05 var(--h);font-stretch:62.5%}
+.fld{display:grid;gap:6px;margin-top:14px}
+.fld label{font-size:15px;color:var(--gr)}
+input[type=text],input[type=tel]{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:6px;background:#fff;font:400 17px var(--b);color:var(--fe)}
+input:focus{border-color:var(--fe)}
+.trial .btn{width:100%;margin-top:18px}
+.tiny{font-size:14.5px;color:var(--gr);margin-top:10px}
+.tiny a{color:var(--fe);font-weight:700}
+
+/* abbonamenti */
+.pr{width:100%;border-collapse:collapse;margin-top:30px}
+.pr th,.pr td{padding:16px 8px;border-bottom:1px solid rgba(255,255,255,.16);text-align:right}
+.pr th:first-child,.pr td:first-child{text-align:left;padding-left:0}
+.pr thead th{font:600 14.5px var(--b);color:#B9BDC4;vertical-align:bottom}
+.pr tbody th{font:800 clamp(28px,4vw,40px)/1 var(--h);font-stretch:62.5%}
+.pr td{font:700 clamp(19px,2.4vw,26px) var(--b);white-space:nowrap}
+.pr td small{display:block;font-size:13.5px;font-weight:400;color:#B9BDC4}
+.dark .tiny{color:#B9BDC4}
+
+/* regalo */
+.gift{display:grid;gap:clamp(30px,5vw,70px);align-items:center;margin-top:34px}
+.card{position:relative;aspect-ratio:1.586;width:min(100%,440px);border-radius:16px;background:radial-gradient(120% 90% at 85% 10%,#3A3C43,#16171A 60%);color:#fff;padding:7% 7%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(26,27,30,.6)}
+.card::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);pointer-events:none}
+.card .cb{font:900 clamp(26px,6vw,34px)/1 var(--h);font-stretch:62.5%}
+.card .cf{position:absolute;left:7%;bottom:9%;right:40%}
+.card .cf small{display:block;color:#B9BDC4;font-size:13.5px}
+.card .cf b{display:block;font:800 clamp(30px,7.4vw,44px)/1 var(--h);font-stretch:62.5%;word-break:break-word;margin-top:4px}
+.card .cf span{display:block;font-size:14.5px;margin-top:6px;color:#E1E4E2}
+.card svg{position:absolute;right:-16%;bottom:-24%;width:62%;opacity:.95}
+.card .ribbon{position:absolute;top:0;bottom:0;right:17%;width:12px;background:var(--c)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:8px 16px;border-radius:6px;border:2px solid var(--line);background:#fff;font:600 15.5px/1.25 var(--b);color:var(--fe);cursor:pointer;text-align:left}
+.opt[aria-pressed=true]{border-color:var(--fe);background:var(--fe);color:#fff}
+.opt small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* storia e orari */
+.story{display:grid;gap:clamp(24px,4vw,60px);margin-top:30px}
+.yr{border-top:3px solid var(--fe);padding-top:14px}
+.yr b{display:block;font:900 clamp(64px,10vw,120px)/.9 var(--h);font-stretch:62.5%}
+.yr p{margin-top:10px;max-width:38ch}
+.info{display:grid;gap:clamp(30px,5vw,60px);margin-top:30px}
+.hrs{width:100%;border-collapse:collapse}
+.hrs th,.hrs td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.hrs td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.hrs tr.today th,.hrs tr.today td{color:var(--c);font-weight:700}
+.ct{display:grid;gap:10px}
+.ct a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;min-height:60px;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--fe)}
+.ct a span{color:var(--gr);font-size:15px}
+.ct a b{font-size:clamp(15.5px,4.3vw,18px);overflow-wrap:anywhere}
+.foot{padding:30px 0 40px;border-top:1px solid var(--line);font-size:14.5px;color:var(--gr)}
+
+@media (min-width:760px){
+  .nav{display:flex}
+  .hero h1{font-size:clamp(120px,15.4vw,236px)}
+  .hero h1 span{display:inline}
+  .hero{padding-bottom:clamp(40px,6vw,80px)}
+  .plate{right:2%;bottom:-70px;width:min(360px,30vw)}
+  .gift{grid-template-columns:1fr 1fr}
+  .story,.info{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){
+  .cal{grid-template-columns:1fr 300px}
+  .board .cl small span{display:none}
+  .days,.list{display:none}
+  .board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .board h3{font:700 15px var(--b);padding:10px 0;border-bottom:2px solid var(--fe);margin-bottom:6px}
+  .board .cl{width:100%;grid-template-columns:1fr;gap:4px;min-height:0;padding:10px 10px 12px;border:0;border-left:4px solid var(--k);border-radius:4px;background:#fff;margin-bottom:6px}
+  .board .cl:first-child{border-top:0}
+  .board .cl time{font-size:24px}
+  .board .cl b{font-size:15.5px}
+  .board .cl em{display:none}
+  .board .cl[aria-pressed=true]{background:var(--fe);color:#fff}
+  .board .cl[aria-pressed=true] small{color:#C9CCD2}
+  .board .cl.off{opacity:.22}
+  .trial{position:sticky;top:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .plate{transform:none}
+  .js .open{opacity:1}
+}
+</style>
+</head>
+<body data-umbra="per il Gymnasium Club" data-note="Anteprima preparata da Umbra per il Gymnasium Club. Indirizzo, contatti, storia, orari di apertura e tipi di corso vengono dalla vostra pagina attuale; il calendario delle lezioni, i prezzi, la lezione di prova e le formule regalo sono d'esempio, da sostituire con i vostri.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top">Gymnasium Club</a>
+    <nav class="nav" aria-label="Sezioni"><a href="#corsi">Corsi</a><a href="#abbonamenti">Abbonamenti</a><a href="#regalo">Regalo</a><a href="#orari">Orari</a></nav>
+    <a class="btn" href="#corsi">Prova gratis</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <svg class="veins" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-20 120 C180 160 260 90 430 150 C560 196 600 300 760 310 C900 318 1010 250 1220 300" stroke-width="1.2" opacity=".35"/>
+    <path d="M430 150 C470 200 455 250 500 300 C540 344 520 400 560 450" stroke-width=".7" opacity=".28"/>
+    <path d="M-20 520 C140 470 300 560 470 520 C640 480 700 600 880 590 C1000 584 1100 520 1220 540" stroke-width="1.6" opacity=".22"/>
+    <path d="M760 310 C800 360 860 370 900 430 C930 476 990 480 1040 520" stroke-width=".6" opacity=".3"/>
+    <path d="M120 -10 C150 80 110 160 170 250 C220 330 190 400 240 480" stroke-width=".8" opacity=".2"/>
+    <path d="M980 -10 C1000 60 960 120 1010 190 C1050 250 1040 300 1090 360" stroke-width=".9" opacity=".22"/>
+  </svg>
+  <div class="w">
+    <p class="open" id="open"><i></i><span id="openT">Orari di apertura</span></p>
+    <h1 id="h1"><span>Gymnasium</span> <span>Club</span></h1>
+    <p class="lead">La palestra dei fratelli Dell'Amico, al primo piano del Centro Commerciale La Zecca di Massa. Sala attrezzi, corsi per tutti, sauna.</p>
+    <div class="cta"><a class="btn red" href="#corsi">Prenota la lezione di prova</a><a class="btn ghost" href="#orari">Orari e contatti</a></div>
+  </div>
+  <div class="plate" aria-hidden="true">
+    <svg viewBox="-160 -160 320 320">
+      <defs>
+        <radialGradient id="ir" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#4A4D55"/><stop offset=".55" stop-color="#26282D"/><stop offset="1" stop-color="#141518"/></radialGradient>
+        <radialGradient id="rc" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#1C1D21"/><stop offset="1" stop-color="#2E3036"/></radialGradient>
+        <path id="lg" d="M0 -132 A132 132 0 1 1 -0.1 -132"/>
+      </defs>
+      <circle r="152" fill="url(#ir)"/>
+      <circle r="149" fill="none" stroke="#5A5E67" stroke-width="2"/>
+      <circle r="114" fill="url(#rc)"/>
+      <circle r="114" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+      <text font-family="GT,system-ui,sans-serif" font-weight="800" font-size="16.5" letter-spacing="5.2" fill="#C9CCD2"><textPath href="#lg">GYMNASIUM CLUB · MASSA · DAL 1986 · </textPath></text>
+      <path d="M-96 -58 A112 112 0 0 1 -40 -104" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="5" stroke-linecap="round"/>
+      <circle r="40" fill="#2A2C31" stroke="#5A5E67" stroke-width="2"/>
+      <circle r="24" fill="#EEF0EE"/>
+      <circle r="24" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="corsi" aria-labelledby="h-c">
+  <div class="w">
+    <h2 id="h-c">La settimana dei corsi.</h2>
+    <p class="sub">Scegliete il tipo di corso e il giorno, poi toccate una lezione: la richiesta per la lezione di prova si scrive da sola.</p>
+    <div class="flt" id="flt" role="group" aria-label="Tipo di corso"></div>
+    <div class="cal">
+      <div>
+        <div class="days" id="days" role="group" aria-label="Giorno"></div>
+        <div class="list" id="list" aria-live="polite"></div>
+        <div class="board" id="board"></div>
+        <p class="tiny">Calendario d'esempio con i tipi di corso della vostra pagina. La sala attrezzi resta aperta in tutto l'orario della palestra.</p>
+      </div>
+      <aside class="trial" id="prova" aria-live="polite">
+        <h3>Lezione di prova</h3>
+        <div class="pick" id="pick"></div>
+        <div class="fld"><label for="tn">Nome e cognome</label><input type="text" id="tn" autocomplete="name" maxlength="50"></div>
+        <div class="fld"><label for="tp">Telefono</label><input type="tel" id="tp" autocomplete="tel" inputmode="tel" maxlength="20"></div>
+        <a class="btn red" id="tsend" href="#">Apri l'email già scritta</a>
+        <p class="tiny">L'email parte dal vostro telefono, a palestragymnasiumclub@gmail.com. Oppure chiamate lo <a href="tel:+390585251312">0585 251312</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="abbonamenti" aria-labelledby="h-a" data-dark>
+  <div class="w">
+    <h2 id="h-a">Abbonamenti.</h2>
+    <p class="sub">Sala attrezzi da sola, oppure sala e tutti i corsi. Prezzi d'esempio, da sostituire con il vostro listino.</p>
+    <table class="pr">
+      <thead><tr><th scope="col">Durata</th><th scope="col">Sala attrezzi</th><th scope="col">Sala e corsi</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 mese</th><td>45 €</td><td>60 €</td></tr>
+        <tr><th scope="row">3 mesi</th><td>120 €<small>40 € al mese</small></td><td>165 €<small>55 € al mese</small></td></tr>
+        <tr><th scope="row">6 mesi</th><td>220 €<small>37 € al mese</small></td><td>300 €<small>50 € al mese</small></td></tr>
+        <tr><th scope="row">12 mesi</th><td>390 €<small>32,50 € al mese</small></td><td>520 €<small>43 € al mese</small></td></tr>
+        <tr><th scope="row">10 ingressi</th><td>70 €</td><td>90 €</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny" style="margin-top:16px">Sauna, solarium e personal trainer si aggiungono a parte: le voci le decidete voi.</p>
+  </div>
+</section>
+
+<section class="sec" id="regalo" aria-labelledby="h-g">
+  <div class="w">
+    <h2 id="h-g">Un abbonamento sotto l'albero.</h2>
+    <p class="sub">Scegliete la formula e scrivete il nome: la tessera regalo si paga e si ritira in palestra, pronta da mettere sotto l'albero.</p>
+    <div class="gift">
+      <div class="card" aria-live="polite">
+        <div class="ribbon" aria-hidden="true"></div>
+        <p class="cb">Gymnasium Club</p>
+        <div class="cf"><small>Tessera regalo per</small><b id="gTo"></b><span id="gWhat"></span></div>
+        <svg viewBox="-160 -160 320 320" aria-hidden="true"><circle r="152" fill="#2A2C31"/><circle r="114" fill="#1E1F23"/><circle r="40" fill="#34363C"/><circle r="24" fill="#16171A"/></svg>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div><p class="tiny" style="margin:0 0 8px" id="gl1">La formula</p><div class="opts" id="gF" role="group" aria-labelledby="gl1"></div></div>
+        <div class="g2">
+          <div class="fld" style="margin:0"><label for="gFor">Per</label><input type="text" id="gFor" maxlength="24" value="Laura"></div>
+          <div class="fld" style="margin:0"><label for="gBy">Da parte di</label><input type="text" id="gBy" maxlength="24" value="Marco"></div>
+        </div>
+        <div><a class="btn red" id="gSend" href="#">Chiedi la tessera regalo via email</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--mar2)" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Una palestra di famiglia.</h2>
+    <div class="story">
+      <div class="yr"><b>1982</b><p>I fratelli Dell'Amico cominciano ad allenare in provincia di Massa Carrara, alla palestra AcquaVerde.</p></div>
+      <div class="yr"><b>1986</b><p>Apre il Gymnasium Club, al primo piano del Centro Commerciale La Zecca. Pier Antonio è campione mondiale di bodybuilding, Enrico e Roberto vicecampioni italiani; oggi nello staff c'è anche il nipote, Michele Barani.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="orari" aria-labelledby="h-o">
+  <div class="w">
+    <h2 id="h-o">Orari e contatti.</h2>
+    <div class="info">
+      <table class="hrs" id="hrs"><caption class="tiny" style="caption-side:bottom;text-align:left">Orari della vostra pagina attuale: da confermare prima della messa online.</caption></table>
+      <div>
+        <div class="ct">
+          <a href="tel:+390585251312"><span>Telefono</span><b>0585 251312</b></a>
+          <a href="mailto:palestragymnasiumclub@gmail.com?subject=Informazioni"><span>Email</span><b>palestragymnasiumclub@gmail.com</b></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20Commerciale%20La%20Zecca%2C%20Via%20Antonio%20Meucci%2022%2C%2054100%20Massa%20MS" target="_blank" rel="noopener"><span>Dove</span><b>Via A. Meucci 22, Massa</b></a>
+        </div>
+        <p class="tiny">Primo piano del Centro Commerciale La Zecca, 54100 Massa (MS). Il link apre la mappa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="w">Gymnasium Club, via Antonio Meucci 22, 54100 Massa (MS). Partita IVA e privacy: da inserire.</div></footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del Gymnasium Club, con i corsi e le prove che arrivano già scritte.</h2>
+    <ul>
+      <li><b>Sito completo</b>Palestra, corsi, abbonamenti, storia e orari, sul vostro dominio palestragymnasiumclub.com.</li>
+      <li><b>Lezione di prova guidata</b>Si sceglie il corso nel calendario e la richiesta arriva per email con giorno, ora e telefono.</li>
+      <li><b>Calendario aggiornabile</b>Orari dei corsi, prezzi e avvisi li cambiate da soli, anche dal telefono.</li>
+      <li><b>Regali di Natale</b>La tessera regalo si chiede in un minuto, con il nome già scritto.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Gymnasium Club. Calendario, prezzi e formule d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var K={c:['Cardio','#C1323A'],t:['Tonificazione','#2C58A6'],m:['Mente e corpo','#2E7F52'],d:['Dolce e AFA','#E0B12F'],a:['Arti marziali','#FAFAF7']};
+  var DN=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],DS=['Lun','Mar','Mer','Gio','Ven','Sab'];
+  /* calendario d'esempio, con i tipi di corso della pagina della palestra */
+  var W=[
+    [['9:00','Ginnastica dolce','d',55],['13:15','Spinning','c',45],['18:00','Pilates','m',55],['19:00','Step','c',55],['20:00','Arti marziali','a',90]],
+    [['9:30','AFA','d',55],['13:15','Total body','t',45],['18:30','Yoga','m',60],['19:30','Spinning','c',45],['20:30','Tonificazione','t',55]],
+    [['9:00','Ginnastica dolce','d',55],['13:15','Spinning','c',45],['18:00','Pilates','m',55],['19:00','Aerobica','c',55],['20:00','Arti marziali','a',90]],
+    [['9:30','AFA','d',55],['13:15','Total body','t',45],['18:30','Yoga','m',60],['19:30','Spinning','c',45],['20:30','Tonificazione','t',55]],
+    [['9:00','Pilates','m',55],['13:15','Spinning','c',45],['18:00','Step','c',55],['19:00','Total body','t',55]],
+    [['9:30','Yoga','m',60],['10:30','Spinning','c',45],['11:30','Ginnastica dolce','d',55]]
+  ];
+  var on={c:1,t:1,m:1,d:1,a:1},td=new Date().getDay(),day=td===0?0:td-1,sel=null;
+  function flt(){$('flt').innerHTML=Object.keys(K).map(function(k){return '<button type="button" class="pl" data-k="'+k+'" style="--k:'+K[k][1]+'" aria-pressed="'+!!on[k]+'"><i></i>'+K[k][0]+'</button>'}).join('')}
+  function row(c,d,i){var s=sel&&sel[0]===d&&sel[1]===i;return '<button type="button" class="cl'+(on[c[2]]?'':' off')+'" data-d="'+d+'" data-i="'+i+'" style="--k:'+K[c[2]][1]+'" aria-pressed="'+s+'"><time>'+c[0]+'</time><span><b>'+c[1]+'</b><small><i></i><span>'+K[c[2]][0]+', </span>'+c[3]+' min</small></span><em>'+(s?'Scelta':'Prova')+'</em></button>'}
+  function draw(){
+    $('days').innerHTML=DS.map(function(d,i){return '<button type="button" aria-pressed="'+(i===day)+'" aria-label="'+DN[i]+'">'+d+'</button>'}).join('');
+    var L=W[day].map(function(c,i){return on[c[2]]?row(c,day,i):''}).join('');
+    $('list').innerHTML=L||'<p class="empty">Nessun corso di questo tipo il '+DN[day].toLowerCase()+': provate un altro giorno.</p>';
+    $('board').innerHTML=W.map(function(cs,d){return '<div><h3>'+DN[d]+'</h3>'+cs.map(function(c,i){return row(c,d,i)}).join('')+'</div>'}).join('');
+    mail();
+  }
+  function mail(){
+    var c=sel?W[sel[0]][sel[1]]:null,nm=$('tn').value.trim(),ph=$('tp').value.trim();
+    $('pick').innerHTML=c?'<b>'+c[1]+'</b>'+DN[sel[0]].toLowerCase()+' alle '+c[0]+', '+c[3]+' minuti':'<b>Sala attrezzi</b>quando volete, negli orari di apertura. Oppure toccate un corso nel calendario.';
+    var what=c?'una lezione di prova di '+c[1]+', '+DN[sel[0]].toLowerCase()+' alle '+c[0]:'una prova in sala attrezzi';
+    var subj='Lezione di prova'+(c?': '+c[1]+', '+DN[sel[0]].toLowerCase()+' '+c[0]:', sala attrezzi');
+    var body='Buongiorno,\r\nvorrei fare '+what+'.\r\nSe non è possibile, va bene anche un altro giorno.\r\n\r\nNome: '+(nm||'')+'\r\nTelefono: '+(ph||'')+'\r\n\r\nGrazie!';
+    $('tsend').href='mailto:palestragymnasiumclub@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  }
+  $('flt').addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var k=b.getAttribute('data-k');var all=Object.keys(on).every(function(x){return on[x]});
+    if(all){Object.keys(on).forEach(function(x){on[x]=x===k?1:0})}else{on[k]=on[k]?0:1;if(!Object.keys(on).some(function(x){return on[x]}))Object.keys(on).forEach(function(x){on[x]=1})}
+    flt();draw()});
+  $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;day=[].indexOf.call(this.children,b);draw()});
+  function pickCl(e){var b=e.target.closest('.cl');if(!b)return;sel=[+b.getAttribute('data-d'),+b.getAttribute('data-i')];draw();if(matchMedia('(max-width:999px)').matches)U.scrollTo($('prova'))}
+  $('list').addEventListener('click',pickCl);$('board').addEventListener('click',pickCl);
+  ['tn','tp'].forEach(function(id){$(id).addEventListener('input',mail)});
+  flt();draw();
+
+  /* aperti adesso? orari della pagina attuale, ora di Roma */
+  var H=[[8,0,12,45],[7,0,22,0],[7,0,22,0],[7,0,22,0],[7,0,22,0],[7,0,22,0],[7,0,20,0]],GG=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+  function hm(h,m){return h+':'+(m<10?'0':'')+m}
+  var now=new Date(),p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(now).forEach(function(x){p[x.type]=x.value})}catch(e){}
+  var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);if(wd<0)wd=now.getDay();
+  var mins=p.hour!==undefined?(+p.hour)*60+(+p.minute):now.getHours()*60+now.getMinutes(),h=H[wd],o=h[0]*60+h[1],c=h[2]*60+h[3];
+  if(mins>=o&&mins<c){$('openT').textContent='Aperti ora, fino alle '+hm(h[2],h[3])}
+  else{$('open').classList.add('closed');var nd=mins<o?wd:(wd+1)%7,n=H[nd];$('openT').textContent='Chiusi ora, si riapre '+(mins<o?'oggi':nd===(wd+1)%7?'domani':GG[nd].toLowerCase())+' alle '+hm(n[0],n[1])}
+  $('hrs').insertAdjacentHTML('beforeend','<tbody>'+[1,2,3,4,5,6,0].map(function(d){var x=H[d];return '<tr'+(d===wd?' class="today"':'')+'><th scope="row">'+GG[d]+(d===wd?' (oggi)':'')+'</th><td>'+hm(x[0],x[1])+'–'+hm(x[2],x[3])+'</td></tr>'}).join('')+'</tbody>');
+
+  /* tessera regalo */
+  var F=[['1 mese','sala e corsi'],['3 mesi','sala e corsi'],['10 ingressi','sala attrezzi']],fi=1;
+  function gift(){
+    $('gF').innerHTML=F.map(function(f,i){return '<button type="button" class="opt" aria-pressed="'+(i===fi)+'" data-i="'+i+'">'+f[0]+'<small>'+f[1]+'</small></button>'}).join('');
+    var to=$('gFor').value.trim(),by=$('gBy').value.trim();
+    $('gTo').textContent=to||'…';$('gWhat').textContent=F[fi][0]+', '+F[fi][1]+(by?', da '+by:'');
+    var body='Buongiorno,\r\nvorrei regalare un abbonamento di '+F[fi][0]+' ('+F[fi][1]+')'+(to?' a '+to:'')+(by?', da parte di '+by:'')+'.\r\nCome posso pagarlo e quando posso ritirare la tessera?\r\n\r\nGrazie!';
+    $('gSend').href='mailto:palestragymnasiumclub@gmail.com?subject='+encodeURIComponent('Abbonamento regalo di Natale')+'&body='+encodeURIComponent(body);
+  }
+  $('gF').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fi=+b.getAttribute('data-i');gift()});
+  ['gFor','gBy'].forEach(function(id){$(id).addEventListener('input',gift)});
+  gift();
+})();
+</script>
+</body>
+</html>
