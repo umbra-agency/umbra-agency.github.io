@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AC Solution &amp; Technology, Campobasso · anteprima: luce LED e fotovoltaico</title>
+<meta name="theme-color" content="#25262D">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Prompt;src:url(../lib/fonts/prompt-200-normal.woff2) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:Prompt;src:url(../lib/fonts/prompt-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Prompt;src:url(../lib/fonts/prompt-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Prompt;src:url(../lib/fonts/prompt-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:KoHo;src:url(../lib/fonts/koho-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:KoHo;src:url(../lib/fonts/koho-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  /* grafite della stanza la sera, ottone dei corpi lampada, cielo di piazza Venezia, la luce come unico colore vivo */
+  --gr:#25262D; --gr2:#1B1C21; --gr3:#33353E; --pa:#EDEEF0; --pa2:#E2E4E8; --wh:#FFFFFF;
+  --ot:#A8752A; --ot2:#D9B06A; --ink:#18191F; --mut:#4F5260; --line:rgba(24,25,31,.14);
+  --lc:#FFC98A; --h:Prompt,system-ui,sans-serif; --b:KoHo,system-ui,sans-serif; --pad:clamp(20px,5vw,64px);
+}
+html{scroll-padding-top:72px}
+body{font:400 17.5px/1.62 var(--b);color:var(--ink);background:var(--pa)}
+:focus-visible{outline:3px solid var(--ot);outline-offset:3px;border-radius:4px}
+.w{width:min(1240px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+button{cursor:pointer;background:none;border:0;padding:0}
+.wa-i{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* testata */
+.top{position:sticky;top:0;z-index:40;background:rgba(237,238,240,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{font:600 17px/1.05 var(--h);letter-spacing:-.01em}
+.logo b small{display:block;font:400 13.5px/1.2 var(--b);color:var(--mut);letter-spacing:0}
+.top nav{display:flex;gap:22px;align-items:center}
+.top nav a{text-decoration:none;font-size:16px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.wab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--gr);color:#fff;font:500 15px/1 var(--h);text-decoration:none!important;white-space:nowrap}
+.wab:hover{background:var(--gr3)}
+@media (max-width:820px){.top nav a:not(.wab){display:none}}
+@media (max-width:420px){.logo b small{display:none}}
+
+/* apertura */
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(28px,4vw,44px)}
+.intro h1{font-size:clamp(42px,6vw,84px);font-weight:300;letter-spacing:-.045em;line-height:1}
+.intro p{color:var(--mut);max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:26px;font:500 16px/1 var(--h);text-decoration:none;border:1.5px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.btn.d{background:var(--gr);color:#fff}
+.btn.d:hover{background:var(--gr3)}
+.btn.o{border-color:var(--ink);color:var(--ink)}
+.btn.o:hover{background:var(--wh)}
+.btn.l{background:var(--lc);color:var(--gr2)}
+.btn.l:hover{filter:brightness(1.05)}
+@media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}}
+
+/* la stanza */
+.stage{background:var(--gr2);color:#fff;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;position:relative}
+.room{display:block;width:100%;height:auto;aspect-ratio:600/330}
+.room stop.lc{stop-color:var(--lc)}
+.room .lcf{fill:var(--lc)}
+.room .lcs{stroke:var(--lc)}
+.L{transition:opacity .5s ease}
+.js .L{opacity:0}
+.js.is-in .on-p .Lp{opacity:var(--int,1);transition:opacity 1.4s ease .5s}
+.js.is-in .on-s .Ls{opacity:var(--int,1);transition:opacity 1s ease 1.4s}
+.js.is-in .on-l .Ll{opacity:var(--int,1);transition:opacity 1s ease 2s}
+.js.is-in .ready .L{transition-delay:0s!important;transition-duration:.35s!important}
+.bulb{transition:fill .4s}
+.ctl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:18px 32px;align-items:center;padding:22px clamp(18px,3vw,32px) 26px;background:var(--gr);border-top:1px solid #ffffff14}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:#C9CBD3;margin-bottom:4px}
+.ctl label b{font:500 16px/1.3 var(--h);color:#fff}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+.tg button{min-height:46px;padding:0 16px;border-radius:23px;border:1px solid #ffffff33;color:#fff;font:500 15px/1 var(--h);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.tg button i{width:10px;height:10px;border-radius:50%;border:1.5px solid #ffffff88}
+.tg button[aria-pressed=true]{background:#ffffff1a;border-color:var(--lc)}
+.tg button[aria-pressed=true] i{background:var(--lc);border-color:var(--lc);box-shadow:0 0 10px var(--lc)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--trk,#555)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--trk,#555)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--gr2);margin-top:-10px;box-shadow:0 0 0 2px #ffffff55}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--gr2)}
+#k{--trk:linear-gradient(90deg,#FFB46B,#FFD6AA 30%,#FFF1E0 50%,#F2F3FF 75%,#D4E2FF)}
+#dim{--trk:linear-gradient(90deg,#3B3C45,#fff)}
+.kn{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding-top:14px;border-top:1px solid #ffffff14}
+.kn b{font:200 clamp(34px,4vw,48px)/1 var(--h);letter-spacing:-.03em;color:var(--lc)}
+.kn span{color:#DADCE3;max-width:62ch}
+@media (max-width:960px){.ctl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.room{aspect-ratio:600/400}}
+
+/* sezioni */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.sh h2{font-size:clamp(36px,5vw,64px);font-weight:300;letter-spacing:-.04em}
+.sh p{color:var(--mut);max-width:46ch}
+@media (max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}
+
+/* consulenza */
+.ask{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:500 20px/1.2 var(--h);padding:0;margin-bottom:12px}
+.f+.f{margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:6px 18px;border-radius:23px;border:1px solid var(--line);background:var(--wh);font-size:16px;line-height:1.2;text-align:left;transition:background .2s,color .2s}
+.chips button small{display:block;font-size:13.5px;color:var(--mut)}
+.chips button[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+.chips button[aria-pressed=true] small{color:#C9CBD3}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.t{display:block;font-size:15px;color:var(--mut);margin-bottom:6px}
+input[type=text],input[type=number],textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--wh);padding:12px 14px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+@media (max-width:560px){.g2{grid-template-columns:1fr}}
+.out{position:sticky;top:84px;background:var(--gr);color:#fff;border-radius:24px;padding:26px clamp(18px,3vw,28px)}
+.out h3{font:500 22px/1.2 var(--h)}
+.out pre{margin:16px 0 0;white-space:pre-wrap;word-wrap:break-word;font:400 15.5px/1.55 var(--b);background:#ffffff0f;border:1px solid #ffffff1a;border-radius:14px;padding:16px;color:#ECEDF1}
+.out .btn{width:100%;margin-top:18px}
+.out p.m{font-size:14.5px;color:#BFC2CC;margin-top:10px;text-align:center}
+.err{color:#FFB4A0;font-weight:600}
+@media (max-width:900px){.ask{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+
+/* vetrina */
+.shop{background:var(--wh)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);font:500 15.5px/1 var(--h)}
+.tabs button[aria-selected=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.pc{border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px;background:var(--pa)}
+.pc .ic{height:104px;border-radius:14px;background:var(--gr);display:grid;place-items:center;margin-bottom:8px}
+.pc .ic svg{width:70px;height:70px}
+.pc h3{font:500 19px/1.25 var(--h);letter-spacing:-.01em}
+.pc p{color:var(--mut);font-size:15.5px;flex:1}
+.pc dl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.pc dl div{background:var(--wh);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:14px}
+.pc dt{display:inline;color:var(--mut)}
+.pc dd{display:inline;margin:0;font-weight:600}
+.pc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 15.5px/1 var(--h);color:var(--ink);text-underline-offset:4px;margin-top:6px}
+@media (max-width:1040px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}.pc{display:grid;grid-template-columns:88px 1fr;column-gap:16px;align-items:start}.pc .ic{grid-row:1/5;height:88px;margin:0}.pc .ic svg{width:56px;height:56px}.pc dl,.pc a{grid-column:2}}
+
+/* fotovoltaico */
+.sun{background:var(--gr2);color:#fff}
+.sun .sh p{color:#C9CBD3}
+.pv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.sun legend{color:#fff}
+.sun .chips button{background:transparent;color:#fff;border-color:#ffffff33}
+.sun .chips button[aria-pressed=true]{background:#fff;color:var(--gr2);border-color:#fff}
+.sun .chips button small{color:#BFC2CC}
+.sun .chips button[aria-pressed=true] small{color:var(--mut)}
+.sun label.t{color:#BFC2CC}
+.sun input[type=text]{background:#ffffff0d;border-color:#ffffff33;color:#fff}
+.sun input::placeholder{color:#9A9DAA}
+.kwh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+.kwh b{font:200 38px/1 var(--h);letter-spacing:-.03em}
+.kwh span{font-size:14.5px;color:#BFC2CC}
+#cons{--trk:linear-gradient(90deg,#4A4C57,#D9B06A)}
+.est{background:var(--gr);border-radius:24px;padding:26px clamp(18px,3vw,28px);position:sticky;top:84px}
+.est .roof{width:100%;height:auto;margin-bottom:14px}
+.est h3{font:500 22px/1.2 var(--h)}
+.est .big{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+.est .big div b{display:block;font:200 44px/1 var(--h);letter-spacing:-.03em;color:var(--ot2)}
+.est .big div span{font-size:14.5px;color:#BFC2CC}
+.est p.n{font-size:14.5px;color:#BFC2CC;margin-top:16px;border-top:1px solid #ffffff1a;padding-top:14px}
+.est .btn{width:100%;margin-top:18px}
+@media (max-width:900px){.pv{grid-template-columns:minmax(0,1fr)}.est{position:static}}
+
+/* dove */
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.where h3{font:500 22px/1.2 var(--h)}
+.where p{color:var(--mut);margin-top:8px}
+.where li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:16px}
+.where li b{color:var(--ink);font-weight:600}
+.where a{color:var(--ink);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:860px){.where{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion:reduce){.L,.js.is-in .on-p .Lp,.js.is-in .on-s .Ls,.js.is-in .on-l .Ll{transition:none!important}}
+</style>
+</head>
+<body data-umbra="per AC Solution &amp; Technology" data-note="Anteprima preparata da Umbra per AC Solution &amp; Technology. Indirizzo e contatti sono i vostri; prodotti, caratteristiche, orari e la stima del fotovoltaico sono d'esempio, senza promesse di risparmio né incentivi.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#" aria-label="AC Solution e Technology, inizio pagina">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#25262D"/><path d="M13 23a7 7 0 1 1 14 0c0 3-2 4-3 6h-8c-1-2-3-3-3-6z" fill="#FFC98A"/><path d="M16 32h8" stroke="#D9B06A" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <b>AC Solution &amp; Technology<small>piazza Venezia 3, Campobasso</small></b>
+    </a>
+    <nav aria-label="Sezioni"><a href="#luce">Luce</a><a href="#vetrina">Vetrina</a><a href="#sole">Fotovoltaico</a>
+      <a class="wab" href="https://wa.me/393471179300?text=Buongiorno%2C%20vorrei%20un%20consiglio%20sull%27illuminazione." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="w intro" aria-labelledby="h1">
+  <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Prima la luce,</span></span><span class="ln"><span class="li" style="--i:2">poi la lampada.</span></span></h1>
+  <div class="fx" style="--i:3">
+    <p>Nella nuova sede di piazza Venezia 3 a Campobasso: illuminazione LED per casa, negozi ed esterni, materiale elettrico e impianti fotovoltaici. Qui sotto provi come cambia una stanza, poi ci chiedi un consiglio su WhatsApp.</p>
+    <div class="acts"><a class="btn d" href="#luce">Prova la luce</a><a class="btn o" href="#sole">Preventivo fotovoltaico</a></div>
+  </div>
+</section>
+
+<section class="w" id="luce" aria-labelledby="h-lu">
+  <h2 id="h-lu" class="sr">Prova la luce in una stanza</h2>
+  <div class="stage fx" style="--i:2">
+    <svg class="room on-p on-s on-l" id="room" viewBox="0 0 600 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un soggiorno la sera: la luce cambia colore e intensità con i comandi qui sotto">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3A63"/><stop offset=".7" stop-color="#5A5577"/><stop offset="1" stop-color="#8A6A72"/></linearGradient>
+        <radialGradient id="glowP" cx="300" cy="120" r="300" gradientUnits="userSpaceOnUse"><stop class="lc" offset="0" stop-opacity=".62"/><stop class="lc" offset=".45" stop-opacity=".2"/><stop class="lc" offset="1" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pool" cx="300" cy="300" r="170" gradientUnits="userSpaceOnUse"><stop class="lc" offset="0" stop-opacity=".55"/><stop class="lc" offset="1" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop class="lc" offset="0" stop-opacity=".5"/><stop class="lc" offset="1" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop class="lc" offset="0" stop-opacity=".55"/><stop class="lc" offset="1" stop-opacity="0"/></linearGradient>
+        <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect width="600" height="330" fill="#2A2B32"/>
+      <rect y="262" width="600" height="68" fill="#1E1F25"/>
+      <path d="M0 262h600" stroke="#3A3C45" stroke-width="2"/>
+      <!-- finestra sulla piazza -->
+      <rect x="44" y="56" width="104" height="150" rx="4" fill="url(#sky)"/>
+      <g fill="#FFD9A0" opacity=".85"><circle cx="64" cy="172" r="1.6"/><circle cx="78" cy="178" r="1.3"/><circle cx="96" cy="170" r="1.6"/><circle cx="118" cy="176" r="1.3"/><circle cx="132" cy="168" r="1.5"/></g>
+      <path d="M44 186c20-8 40-10 56-8s32 4 48 2v26H44z" fill="#232430" opacity=".9"/>
+      <path d="M96 56v150M44 130h104" stroke="#3B3D48" stroke-width="4"/>
+      <rect x="44" y="56" width="104" height="150" rx="4" fill="none" stroke="#3B3D48" stroke-width="5"/>
+      <!-- mensola con striscia LED -->
+      <rect x="420" y="120" width="140" height="8" rx="2" fill="#4A4C57"/>
+      <g fill="#3E404A"><rect x="430" y="84" width="10" height="36"/><rect x="442" y="90" width="9" height="30"/><rect x="453" y="80" width="12" height="40"/><path d="M500 120c-2-14 2-26 10-28s12 14 10 28z"/><rect x="530" y="96" width="20" height="24" rx="3"/></g>
+      <!-- divano e tavolino -->
+      <path d="M200 262v-50c0-10 8-16 18-16h164c10 0 18 6 18 16v50z" fill="#3A3C46"/>
+      <path d="M186 262v-34c0-8 6-12 14-12s14 4 14 12v34zM386 262v-34c0-8 6-12 14-12s14 4 14 12v34z" fill="#43454F"/>
+      <path d="M214 236h172v26H214z" fill="#40424C"/>
+      <rect x="252" y="278" width="96" height="8" rx="3" fill="#4A4C57"/><path d="M262 286v20M338 286v20" stroke="#4A4C57" stroke-width="4"/>
+      <ellipse cx="300" cy="314" rx="190" ry="12" fill="#26272E"/>
+      <!-- luci -->
+      <g class="L Lp"><rect width="600" height="330" fill="url(#glowP)"/><rect y="262" width="600" height="68" fill="url(#pool)"/></g>
+      <g class="L Ls">
+        <path d="M148 0h12l42 262h-96z" fill="url(#cone)" opacity=".7"/>
+        <path d="M494 0h12l42 262h-96z" fill="url(#cone)" opacity=".7"/>
+      </g>
+      <g class="L Ll"><rect x="420" y="128" width="140" height="130" fill="url(#wash)"/><path d="M424 129h132" class="lcs" stroke-width="3" filter="url(#bl)"/><path d="M424 129h132" class="lcs" stroke-width="1.6"/></g>
+      <!-- faretti e sospensione -->
+      <g fill="#4A4C57"><rect x="146" y="0" width="16" height="6" rx="2"/><rect x="492" y="0" width="16" height="6" rx="2"/></g>
+      <circle class="L Ls lcf" cx="154" cy="6" r="4"/><circle class="L Ls lcf" cx="500" cy="6" r="4"/>
+      <path d="M300 0v84" stroke="#55575F" stroke-width="2"/>
+      <path d="M266 118c0-20 15-34 34-34s34 14 34 34z" fill="#A8752A"/>
+      <path d="M266 118c0-20 15-34 34-34" stroke="#D9B06A" stroke-width="2" fill="none" opacity=".7"/>
+      <ellipse cx="300" cy="118" rx="34" ry="5" fill="#7C5520"/>
+      <ellipse class="L Lp lcf" cx="300" cy="120" rx="16" ry="6"/>
+    </svg>
+    <div class="ctl" id="ctl">
+      <div><label for="k">Temperatura di colore <b id="kv">3000 K</b></label><input type="range" id="k" min="2700" max="6500" step="100" value="3000" aria-describedby="kd"></div>
+      <div><label for="dim">Intensità <b id="dv">80%</b></label><input type="range" id="dim" min="15" max="100" step="5" value="80"></div>
+      <div class="tg" role="group" aria-label="Luci accese">
+        <button type="button" aria-pressed="true" data-l="p"><i></i>Sospensione</button>
+        <button type="button" aria-pressed="true" data-l="s"><i></i>Faretti</button>
+        <button type="button" aria-pressed="true" data-l="l"><i></i>Striscia LED</button>
+      </div>
+      <p class="kn" id="kd" aria-live="polite"><b id="kb">3000 K</b><span id="kt"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="consulenza" aria-labelledby="h-co">
+  <div class="sh">
+    <h2 id="h-co">Ti consigliamo noi, con la luce che hai scelto.</h2>
+    <p>Dicci che stanza è e quanto è grande: il messaggio parte su WhatsApp con la temperatura e le luci che hai provato qui sopra. Rispondiamo con le soluzioni e i prezzi.</p>
+  </div>
+  <div class="ask">
+    <div>
+      <fieldset class="f"><legend>Che ambiente è</legend><div class="chips" id="amb" role="group" aria-label="Ambiente">
+        <button type="button" aria-pressed="true" data-v="soggiorno">Soggiorno</button><button type="button" aria-pressed="false" data-v="cucina">Cucina</button><button type="button" aria-pressed="false" data-v="bagno">Bagno</button><button type="button" aria-pressed="false" data-v="camera">Camera</button><button type="button" aria-pressed="false" data-v="negozio o ufficio">Negozio o ufficio</button><button type="button" aria-pressed="false" data-v="esterno">Esterno</button>
+      </div></fieldset>
+      <div class="f g2">
+        <div><label class="t" for="mq">Metri quadri, circa</label><input type="text" id="mq" inputmode="numeric" placeholder="Es. 25"></div>
+        <div><label class="t" for="hh">Altezza del soffitto</label><input type="text" id="hh" inputmode="decimal" placeholder="Es. 2,70 m"></div>
+      </div>
+      <fieldset class="f"><legend>Cosa ti serve</legend><div class="chips" id="cosa" role="group" aria-label="Tipo di intervento">
+        <button type="button" aria-pressed="true" data-v="rifare l'illuminazione">Rifare la luce<small>nuovi punti luce</small></button>
+        <button type="button" aria-pressed="false" data-v="sostituire con LED">Passare al LED<small>stessi punti, nuove lampade</small></button>
+        <button type="button" aria-pressed="false" data-v="solo i prodotti">Solo i prodotti<small>monto io o il mio elettricista</small></button>
+      </div></fieldset>
+      <div class="f g2">
+        <div><label class="t" for="nm">Nome</label><input type="text" id="nm" autocomplete="name" placeholder="Es. Lucia"></div>
+        <div><label class="t" for="cm">Comune</label><input type="text" id="cm" placeholder="Es. Campobasso"></div>
+      </div>
+      <div class="f"><label class="t" for="nt">Note</label><textarea id="nt" placeholder="Es. vorrei una luce più calda per la sera e una forte sul tavolo"></textarea></div>
+    </div>
+    <aside class="out" aria-labelledby="o-h">
+      <h3 id="o-h">Il tuo messaggio</h3>
+      <pre id="msg" aria-live="polite"></pre>
+      <a class="btn l" id="send" href="#" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi un consiglio su WhatsApp</a>
+      <p class="m" id="m">Si apre WhatsApp con il testo pronto per il 347 117 9300.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec shop" id="vetrina" aria-labelledby="h-ve">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-ve">La vetrina, stanza per stanza.</h2>
+      <p>Una selezione per ambiente con le caratteristiche che contano: watt, luce, colore, protezione dall'acqua. Per prezzi e disponibilità basta un tocco.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Ambienti">
+      <button role="tab" aria-selected="true" aria-controls="pg" data-t="casa">Casa</button>
+      <button role="tab" aria-selected="false" aria-controls="pg" data-t="bagno">Bagno e cucina</button>
+      <button role="tab" aria-selected="false" aria-controls="pg" data-t="fuori">Esterni</button>
+      <button role="tab" aria-selected="false" aria-controls="pg" data-t="negozio">Negozi e uffici</button>
+      <button role="tab" aria-selected="false" aria-controls="pg" data-t="el">Materiale elettrico</button>
+    </div>
+    <div class="pg" id="pg" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec sun" id="sole" data-dark aria-labelledby="h-so">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-so">Fotovoltaico: partiamo dalla tua bolletta.</h2>
+      <p>Quattro risposte e il consumo dell'anno, che trovi in bolletta. Ti diamo un ordine di grandezza dell'impianto per orientarti, poi il preventivo vero dopo il sopralluogo.</p>
+    </div>
+    <div class="pv">
+      <div>
+        <fieldset class="f"><legend>Dove va l'impianto</legend><div class="chips" id="ed" role="group" aria-label="Edificio">
+          <button type="button" aria-pressed="true" data-v="casa indipendente">Casa indipendente</button><button type="button" aria-pressed="false" data-v="villetta a schiera">Villetta a schiera</button><button type="button" aria-pressed="false" data-v="condominio">Condominio</button><button type="button" aria-pressed="false" data-v="attività o capannone">Attività</button>
+        </div></fieldset>
+        <fieldset class="f"><legend>Il tetto</legend><div class="chips" id="te" role="group" aria-label="Tetto">
+          <button type="button" aria-pressed="true" data-v="a falde">A falde</button><button type="button" aria-pressed="false" data-v="piano">Piano</button><button type="button" aria-pressed="false" data-v="non so">Non so</button>
+        </div></fieldset>
+        <fieldset class="f"><legend>Verso dove guarda</legend><div class="chips" id="es" role="group" aria-label="Esposizione">
+          <button type="button" aria-pressed="true" data-v="sud">Sud<small>la migliore</small></button><button type="button" aria-pressed="false" data-v="est-ovest">Est e ovest</button><button type="button" aria-pressed="false" data-v="non so">Non lo so</button>
+        </div></fieldset>
+        <fieldset class="f"><legend>Consumo dell'anno</legend>
+          <div class="kwh"><b id="cv">3.000 kWh</b><span>lo trovi in bolletta, alla voce «consumo annuo»</span></div>
+          <input type="range" id="cons" min="1000" max="10000" step="250" value="3000" aria-label="Consumo annuo in kWh">
+        </fieldset>
+        <fieldset class="f"><legend>Accumulo</legend><div class="chips" id="ac" role="group" aria-label="Batteria di accumulo">
+          <button type="button" aria-pressed="false" data-v="sì">Sì</button><button type="button" aria-pressed="false" data-v="no">No</button><button type="button" aria-pressed="true" data-v="vorrei capire se conviene">Vorrei capire</button>
+        </div></fieldset>
+        <div class="f g2">
+          <div><label class="t" for="pn">Nome</label><input type="text" id="pn" autocomplete="name" placeholder="Es. Antonio"></div>
+          <div><label class="t" for="pc">Comune</label><input type="text" id="pc" placeholder="Es. Ferrazzano"></div>
+        </div>
+      </div>
+      <aside class="est" aria-labelledby="e-h">
+        <svg class="roof" viewBox="0 0 320 120" aria-hidden="true">
+          <path d="M16 114h288" stroke="#4A4C57" stroke-width="2"/>
+          <rect x="58" y="72" width="204" height="42" fill="#33353E"/>
+          <path d="M40 74h240l-30-48H70z" fill="#3E404A"/>
+          <path d="M40 74h240" stroke="#55575F" stroke-width="3" stroke-linecap="round"/>
+          <rect x="96" y="86" width="22" height="16" rx="1" fill="#25262D"/><rect x="202" y="86" width="22" height="16" rx="1" fill="#25262D"/><rect x="150" y="88" width="20" height="26" fill="#25262D"/>
+          <g id="pan"></g>
+        </svg>
+        <h3 id="e-h">Ordine di grandezza</h3>
+        <div class="big" aria-live="polite"><div><b id="kwp">2,5</b><span>kWp indicativi</span></div><div><b id="np">6</b><span>pannelli da 430 W</span></div><div><b id="sq">12</b><span>m² di tetto circa</span></div></div>
+        <p class="n" id="en">Stima d'esempio: consumo diviso per circa 1.300 kWh prodotti da ogni kWp con tetto a sud. Nessuna promessa di risparmio: la misura giusta si decide dopo il sopralluogo, con ombre, inclinazione e contatore.</p>
+        <a class="btn l" id="psend" href="#" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg>Chiedi il sopralluogo su WhatsApp</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" aria-labelledby="h-do">
+  <h2 id="h-do" class="sr">Dove siamo</h2>
+  <div class="where">
+    <div><h3>La nuova sede</h3><p>Piazza Venezia 3<br>86100 Campobasso</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza+Venezia+3+Campobasso" target="_blank" rel="noopener">Apri la mappa</a></div>
+    <div><h3>Orari</h3><ul><li><span>Lunedì–venerdì</span><b>9–13 · 16–19:30</b></li><li><span>Sabato</span><b>9–13</b></li><li><span>Sopralluoghi</span><b>su appuntamento</b></li></ul></div>
+    <div><h3>Contatti</h3><p><a href="https://wa.me/393471179300" target="_blank" rel="noopener">347 117 9300</a> anche WhatsApp<br><a href="mailto:acnegonline@gmail.com?subject=Informazioni">acnegonline@gmail.com</a></p></div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il negozio nuovo, anche sul telefono di chi passa in piazza.</h2>
+    <ul>
+      <li><b>Sito del negozio</b>Vetrina per ambienti, consulenza illuminotecnica, fotovoltaico, orari e la mappa della nuova sede.</li>
+      <li><b>Richiesta guidata</b>Luce e fotovoltaico arrivano su WhatsApp con stanza, misure, consumi e tetto già scritti.</li>
+      <li><b>Contenuti aggiornabili</b>Prodotti, caratteristiche e novità li cambiate voi dal telefono, quando arriva la merce.</li>
+      <li><b>Logo, se serve</b>Un marchio AC Solution chiaro per insegna, vetrina, furgone e biglietti.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per AC Solution &amp; Technology. Prodotti, orari e stima d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var WA='393471179300',de=document.documentElement,room=$('#room');
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+
+  /* kelvin → colore della luce (approssimazione) */
+  function k2rgb(k){var t=k/100,r,g,b;
+    r=t<=66?255:329.7*Math.pow(t-60,-.1332);g=t<=66?99.47*Math.log(t)-161.12:288.12*Math.pow(t-60,-.0755);b=t>=66?255:t<=19?0:138.52*Math.log(t-10)-305.04;
+    function c(v){return Math.round(Math.max(0,Math.min(255,v)))}return 'rgb('+c(r)+','+c(g)+','+c(b)+')'}
+  var st={k:3000,i:.8,p:1,s:1,l:1};
+  function kname(k){return k<=2900?['calda','come la lampadina di una volta: soggiorno, camera, angolo lettura.']:k<=3400?['calda e accogliente','per la sala da pranzo, la cucina abitabile, i corridoi.']:k<=4500?['neutra','per cucina, bagno, studio e negozi: i colori si vedono come sono.']:['fredda','per garage, laboratori e magazzini, dove serve vedere bene i dettagli.']}
+  function light(){de.style.setProperty('--lc',k2rgb(st.k));room.style.setProperty('--int',st.i);
+    $('#kv').textContent=st.k+' K';$('#kb').textContent=st.k+' K';var n=kname(st.k);$('#kt').textContent='Luce '+n[0]+', '+n[1];$('#dv').textContent=Math.round(st.i*100)+'%';msg()}
+  $('#k').addEventListener('input',function(e){st.k=+e.target.value;room.classList.add('ready');light()});
+  $('#dim').addEventListener('input',function(e){st.i=+e.target.value/100;room.classList.add('ready');light()});
+  $$('.tg button').forEach(function(b){b.onclick=function(){var l=b.dataset.l;st[l]=st[l]?0:1;b.setAttribute('aria-pressed',!!st[l]);room.classList.add('ready');room.classList.toggle('on-'+l,!!st[l]);msg()}});
+
+  /* consulenza */
+  var q={amb:'soggiorno',cosa:"rifare l'illuminazione"};
+  function grp(id,key,cb){$$('#'+id+' button').forEach(function(b){b.onclick=function(){q[key]=b.dataset.v;$$('#'+id+' button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});(cb||msg)()}})}
+  grp('amb','amb');grp('cosa','cosa');
+  ['mq','hh','nm','cm','nt'].forEach(function(id){$('#'+id).addEventListener('input',msg)});
+  function lights(){var a=[];if(st.p)a.push('sospensione');if(st.s)a.push('faretti');if(st.l)a.push('striscia LED');return a.length?a.join(', '):'da decidere'}
+  function msg(){var mq=$('#mq').value.trim(),hh=$('#hh').value.trim(),nm=$('#nm').value.trim(),cm=$('#cm').value.trim(),nt=$('#nt').value.trim();
+    var t='Buongiorno, vorrei un consiglio per la luce.\n\nAmbiente: '+q.amb+(mq?', circa '+mq+' m²':'')+(hh?', soffitto '+hh:'')+'\nCosa mi serve: '+q.cosa+'\nLuce che mi piace: '+st.k+' K ('+kname(st.k)[0]+'), intensità '+Math.round(st.i*100)+'%\nTipo di luci: '+lights()+(cm?'\nComune: '+cm:'')+(nt?'\nNote: '+nt:'')+'\n\n'+(nm?nm+'. ':'')+'Grazie!';
+    $('#msg').textContent=t;$('#send').href=wa(t)}
+  $('#send').addEventListener('click',function(e){if(!$('#mq').value.trim()){e.preventDefault();$('#m').innerHTML='<span class="err">Scrivi i metri quadri, anche a occhio:</span> servono per scegliere quante luci.';$('#mq').focus()}});
+
+  /* vetrina */
+  var IC={
+    faretto:'<svg viewBox="0 0 70 70"><circle cx="35" cy="30" r="20" fill="none" stroke="#D9B06A" stroke-width="3"/><circle cx="35" cy="30" r="11" fill="var(--lc)"/><path d="M27 54h16" stroke="#D9B06A" stroke-width="3" stroke-linecap="round"/></svg>',
+    pannello:'<svg viewBox="0 0 70 70"><rect x="12" y="16" width="46" height="38" rx="3" fill="var(--lc)" opacity=".9"/><rect x="12" y="16" width="46" height="38" rx="3" fill="none" stroke="#D9B06A" stroke-width="3"/></svg>',
+    striscia:'<svg viewBox="0 0 70 70"><path d="M8 42c14-12 40-12 54 0" fill="none" stroke="#4A4C57" stroke-width="8" stroke-linecap="round"/><g fill="var(--lc)"><circle cx="16" cy="36" r="2.6"/><circle cx="26" cy="32" r="2.6"/><circle cx="35" cy="31" r="2.6"/><circle cx="44" cy="32" r="2.6"/><circle cx="54" cy="36" r="2.6"/></g></svg>',
+    plafo:'<svg viewBox="0 0 70 70"><path d="M14 30h42" stroke="#D9B06A" stroke-width="3" stroke-linecap="round"/><path d="M16 30c0 12 8 20 19 20s19-8 19-20z" fill="var(--lc)"/><g stroke="#8FB3D9" stroke-width="2.4" stroke-linecap="round"><path d="M58 44v6M62 40v4M54 50v4"/></g></svg>',
+    lampadina:'<svg viewBox="0 0 70 70"><path d="M24 32a11 11 0 1 1 22 0c0 6-5 9-6 15H30c-1-6-6-9-6-15z" fill="var(--lc)"/><path d="M30 26c2 6 2 12 0 18M40 26c-2 6-2 12 0 18" stroke="#A8752A" stroke-width="1.6" fill="none"/><path d="M30 51h10M31 55h8" stroke="#D9B06A" stroke-width="3" stroke-linecap="round"/></svg>',
+    proiettore:'<svg viewBox="0 0 70 70"><rect x="16" y="18" width="34" height="24" rx="4" fill="#4A4C57"/><rect x="20" y="22" width="26" height="16" rx="2" fill="var(--lc)"/><path d="M33 42v10M24 54h18" stroke="#D9B06A" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="22" r="4" fill="none" stroke="#8FB3D9" stroke-width="2"/></svg>',
+    applique:'<svg viewBox="0 0 70 70"><rect x="24" y="12" width="22" height="46" rx="4" fill="#4A4C57"/><path d="M28 22h14v20H28z" fill="var(--lc)"/><path d="M14 30c-2 6-2 10 0 14M56 30c2 6 2 10 0 14" stroke="var(--lc)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+    binario:'<svg viewBox="0 0 70 70"><path d="M8 16h54" stroke="#D9B06A" stroke-width="5" stroke-linecap="round"/><g fill="#4A4C57"><rect x="14" y="20" width="12" height="18" rx="3" transform="rotate(-12 20 20)"/><rect x="44" y="20" width="12" height="18" rx="3" transform="rotate(12 50 20)"/></g><path d="M18 40l-6 18h18zM52 40l-12 18h18z" fill="var(--lc)" opacity=".55"/></svg>',
+    quadro:'<svg viewBox="0 0 70 70"><rect x="14" y="12" width="42" height="46" rx="3" fill="none" stroke="#D9B06A" stroke-width="3"/><g fill="#4A4C57"><rect x="20" y="22" width="7" height="16" rx="1"/><rect x="29" y="22" width="7" height="16" rx="1"/><rect x="38" y="22" width="7" height="16" rx="1"/></g><g fill="var(--lc)"><rect x="21.5" y="25" width="4" height="5"/><rect x="30.5" y="25" width="4" height="5"/><rect x="39.5" y="31" width="4" height="5"/></g><path d="M20 46h30" stroke="#4A4C57" stroke-width="3"/></svg>',
+    cavo:'<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="20" fill="none" stroke="#4A4C57" stroke-width="7"/><circle cx="35" cy="35" r="9" fill="none" stroke="#D9B06A" stroke-width="3"/><path d="M55 35h8" stroke="var(--lc)" stroke-width="3" stroke-linecap="round"/></svg>',
+    sensore:'<svg viewBox="0 0 70 70"><path d="M22 24a13 13 0 0 1 26 0v8H22z" fill="#4A4C57"/><circle cx="35" cy="26" r="5" fill="var(--lc)"/><g fill="none" stroke="#8FB3D9" stroke-width="2.4" stroke-linecap="round"><path d="M22 44c8 6 18 6 26 0M16 52c12 8 26 8 38 0"/></g></svg>',
+    presa:'<svg viewBox="0 0 70 70"><rect x="16" y="16" width="38" height="38" rx="8" fill="none" stroke="#D9B06A" stroke-width="3"/><circle cx="35" cy="35" r="11" fill="#4A4C57"/><g fill="var(--lc)"><circle cx="30" cy="35" r="2.2"/><circle cx="40" cy="35" r="2.2"/></g></svg>'
+  };
+  var V={
+    casa:[['faretto','Faretto da incasso orientabile','Per controsoffitti in cartongesso, luce puntata dove serve.',[['W','6'],['lm','550'],['K','3000/4000']]],
+          ['lampadina','Lampadina a filamento E27','L\'aspetto della lampadina classica, consumi da LED.',[['W','7'],['lm','806'],['K','2700'],['','dimmerabile']]],
+          ['striscia','Striscia LED 24 V con profilo','Sotto le mensole, dietro la TV, lungo il cartongesso.',[['W/m','9,6'],['K','2700–6500'],['','a metro']]],
+          ['pannello','Plafoniera piatta 40 cm','Luce diffusa per camere e corridoi, montaggio in pochi minuti.',[['W','24'],['lm','2400'],['K','3000/4000']]]],
+    bagno:[['plafo','Plafoniera da bagno','Vetro opalino, protetta dagli spruzzi d\'acqua.',[['W','18'],['IP','44'],['K','4000']]],
+           ['faretto','Faretto per doccia','Da incasso, sigillato per stare sopra la doccia.',[['W','6'],['IP','65'],['K','4000']]],
+           ['striscia','Luce sottopensile','Per vedere bene sul piano della cucina, con interruttore a sfioramento.',[['W','8'],['cm','60'],['K','4000']]],
+           ['pannello','Pannello 60×60','Per cucine grandi e bagni ciechi, luce uniforme senza ombre.',[['W','36'],['lm','3600'],['K','4000']]]],
+    fuori:[['proiettore','Proiettore LED con sensore','Si accende quando passi davanti al cancello o in giardino.',[['W','30'],['IP','65'],['K','4000']]],
+           ['applique','Applique da esterno','Luce sopra e sotto per facciate e ingressi.',[['W','2×6'],['IP','54'],['K','3000']]],
+           ['sensore','Sensore di movimento','Da abbinare alle luci che hai già, per scale e cortili.',[['°','180'],['IP','44'],['m','12']]],
+           ['striscia','Striscia LED da esterno','Per gradini, pergolati e bordi della piscina.',[['W/m','14'],['IP','67'],['K','3000']]]],
+    negozio:[['binario','Binario con faretti','Per vetrine ed esposizioni: sposti le luci quando cambi la merce.',[['W','20'],['K','3000/4000'],['CRI','>90']]],
+             ['pannello','Pannello da controsoffitto','Per uffici e studi, misura standard 60×60.',[['W','36'],['lm','3600'],['UGR','<19']]],
+             ['faretto','Downlight da negozio','Luce forte e precisa per scaffali e banchi.',[['W','15'],['lm','1500'],['K','4000']]],
+             ['proiettore','Luce per insegna','Per illuminare l\'insegna dall\'alto, anche la sera.',[['W','20'],['IP','65'],['K','4000']]]],
+    el:[['quadro','Quadri e interruttori magnetotermici','Tutto quello che serve per il quadro di casa o del negozio.',[['','varie misure']]],
+        ['cavo','Cavi e tubi corrugati','A metro o in matassa, per impianti nuovi e rifacimenti.',[['','a metro']]],
+        ['presa','Placche, prese e frutti','Le serie più comuni, anche per sostituire solo la placca.',[['','vari colori']]],
+        ['sensore','Domotica e comandi smart','Luci e tapparelle dal telefono, senza rifare l\'impianto.',[['','Wi-Fi']]]]
+  };
+  var pg=$('#pg');
+  function tab(t){$$('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});pg.innerHTML='';
+    V[t].forEach(function(p){var c=document.createElement('article');c.className='pc';c.innerHTML='<div class="ic" aria-hidden="true">'+IC[p[0]]+'</div><h3></h3><p></p><dl></dl><a target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg>Prezzo e disponibilità</a>';
+      c.querySelector('h3').textContent=p[1];c.querySelector('p').textContent=p[2];
+      var dl=c.querySelector('dl');p[3].forEach(function(s){var d=document.createElement('div');if(s[0]){var dt=document.createElement('dt');dt.textContent=s[0]+' ';d.appendChild(dt)}var dd=document.createElement('dd');dd.textContent=s[1];d.appendChild(dd);dl.appendChild(d)});
+      var a=c.querySelector('a');a.href=wa('Buongiorno, vorrei sapere prezzo e disponibilità di: '+p[1]+'. Grazie!');a.setAttribute('aria-label','Chiedi prezzo e disponibilità su WhatsApp: '+p[1]);pg.appendChild(c)})}
+  $$('.tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)};b.onkeydown=function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=$$('.tabs button'),i=bs.indexOf(b)+(e.key==='ArrowRight'?1:-1);i=(i+bs.length)%bs.length;bs[i].focus();tab(bs[i].dataset.t)}});
+  tab('casa');
+
+  /* fotovoltaico: ordine di grandezza */
+  var pv={ed:'casa indipendente',te:'a falde',es:'sud',ac:'vorrei capire se conviene',c:3000};
+  ['ed','te','es','ac'].forEach(function(k){grp(k,k,pvu)});
+  /* grp scrive in q: qui lo rileggiamo */
+  function pick(id){var b=$('#'+id+' [aria-pressed=true]');return b?b.dataset.v:''}
+  $('#cons').addEventListener('input',function(e){pv.c=+e.target.value;pvu()});
+  ['pn','pc'].forEach(function(id){$('#'+id).addEventListener('input',pvu)});
+  function n(v,d){return v.toLocaleString('it-IT',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function pvu(){['ed','te','es','ac'].forEach(function(k){pv[k]=pick(k)});
+    var y=pv.es==='est-ovest'?1150:1300,kwp=Math.max(1.5,Math.round(pv.c/y*2)/2),np=Math.ceil(kwp*1000/430),sq=Math.round(np*2.1);
+    $('#cv').textContent=n(pv.c)+' kWh';$('#kwp').textContent=n(kwp,1);$('#np').textContent=np;$('#sq').textContent=sq;
+    $('#en').textContent=pv.es==='est-ovest'?'Stima d\'esempio: con il tetto a est e ovest ogni kWp produce un po\' meno, circa 1.150 kWh l\'anno, quindi servono più pannelli. Nessuna promessa di risparmio: la misura giusta si decide dopo il sopralluogo.':pv.es==='non so'?'Stima d\'esempio calcolata come se il tetto guardasse a sud. Al sopralluogo vediamo esposizione, ombre e inclinazione: la misura vera si decide lì, senza promesse di risparmio.':'Stima d\'esempio: consumo diviso per circa 1.300 kWh prodotti da ogni kWp con tetto a sud. Nessuna promessa di risparmio: la misura giusta si decide dopo il sopralluogo, con ombre, inclinazione e contatore.';
+    var g=$('#pan');g.innerHTML='';var tot=Math.min(np,14),r1=Math.min(tot,7),r0=tot-r1;
+    [[r1,52,14],[r0,32,14]].forEach(function(row,ri){var c=row[0];if(!c)return;var w=24,gap=3,sk=ri?9:5,x0=160-(c*(w+gap)-gap)/2+(ri?0:-2);
+      for(var i=0;i<c;i++){var x=x0+i*(w+gap),y=row[1],h=row[2],pth=document.createElementNS('http://www.w3.org/2000/svg','path');
+        pth.setAttribute('d','M'+x+' '+(y+h)+'h'+w+'l'+(-(x+w/2-160)*.12)+' '+(-h)+'h'+(-w)+'z');pth.setAttribute('fill','#2F4E86');pth.setAttribute('stroke','#8FB3D9');pth.setAttribute('stroke-width','1');g.appendChild(pth)}});
+    var nm=$('#pn').value.trim(),cm=$('#pc').value.trim();
+    var t='Buongiorno, vorrei un preventivo per un impianto fotovoltaico.\n\nEdificio: '+pv.ed+'\nTetto: '+pv.te+', esposto a '+pv.es+'\nConsumo annuo: circa '+n(pv.c)+' kWh\nAccumulo: '+pv.ac+(cm?'\nComune: '+cm:'')+'\n(Dalla stima del sito: circa '+n(kwp,1)+' kWp, '+np+' pannelli)\n\n'+(nm?nm+'. ':'')+'Quando potete fare un sopralluogo?';
+    $('#psend').href=wa(t)}
+  pvu();light();
+  setTimeout(function(){room.classList.add('ready')},4200);
+})();
+</script>
+</body>
+</html>
