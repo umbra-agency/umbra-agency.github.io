@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ecotec snc · impianti elettrici e idraulici, zona Aosta · Eddy Lanaro e Dimitri Angelini</title>
+<meta name="description" content="Ecotec snc di Lanaro e Angelini: impianti elettrici e idraulici, guasti e rifacimenti in case e condomini. Zona Aosta. Chiama Eddy o Dimitri.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Oxa;src:url(../lib/fonts/oxanium-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Yan;src:url(../lib/fonts/yantramanav-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Yan;src:url(../lib/fonts/yantramanav-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Yan;src:url(../lib/fonts/yantramanav-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* lo schema dell'impianto: carta, grafite, i colori dei cavi (marrone, blu, giallo-verde) e il rame dei tubi */
+  --pap:#F1F2EF; --pap2:#E4E7E3; --ink:#1D2327; --mut:#525D64;
+  --fase:#7A4A2C; --neu:#3F74B0; --gv1:#D8C21E; --gv2:#2E8A4E; --rame:#B8703F; --rame2:#97502A; --lose:#7D8386; --lamp:#F0C84A;
+  --d:Oxa,system-ui,sans-serif; --t:Yan,system-ui,sans-serif; --pad:clamp(20px,4.4vw,64px);
+}
+body{font:400 18px/1.55 var(--t);color:var(--ink);background:var(--pap)}
+:focus-visible{outline:3px solid var(--neu);outline-offset:3px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+a{text-underline-offset:3px}
+.wire3{height:6px;background:linear-gradient(var(--fase) 0 33%,var(--neu) 33% 66%,transparent 66%),repeating-linear-gradient(90deg,var(--gv1) 0 10px,var(--gv2) 10px 20px);background-size:100% 100%,100% 33%;background-position:0 0,0 100%;background-repeat:no-repeat}
+
+/* testata con le due chiamate */
+.top{position:sticky;top:0;z-index:40;background:#F1F2EFF2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1D232714}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:10px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font:700 22px/1 var(--d);letter-spacing:-.01em}
+.brand small{display:none;font:500 14px var(--t);color:var(--mut)}
+.calls{display:flex;gap:6px}
+.calls a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font:700 15px var(--t)}
+.calls a svg{width:16px;height:16px}
+
+/* apertura */
+.hero{padding-block:clamp(26px,5vw,64px) clamp(40px,6vw,80px)}
+.hg{display:grid;gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(44px,14vw,92px)}
+.lead{margin-top:18px;max-width:44ch;font-size:clamp(18px,1.5vw,20px);color:#323C42}
+.lead b{font-weight:700;color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;max-width:520px}
+.who{background:#fff;border:1px solid #1D232718;border-radius:12px;padding:14px 14px 12px}
+.who b{display:block;font:700 19px/1.1 var(--d)}
+.who small{display:block;font-size:15.5px;color:var(--mut);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.who div{display:flex;gap:6px}
+.who a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;text-decoration:none;font:700 15px var(--t)}
+.who a.c{background:var(--ink);color:#fff;flex:0 0 46px}
+.who a.m{border:1.5px solid var(--ink);color:var(--ink);font-size:14.5px;padding:0 6px}
+.who a svg{width:18px;height:18px}
+
+/* la casa */
+.house{position:relative;width:100%;max-width:560px;justify-self:center}
+.house svg{width:100%;height:auto;overflow:visible}
+.house .wr{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.house .pp{fill:none;stroke:var(--rame);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.js .house .wr,.js .house .pp{stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600)}
+.house.in .wr,.house.in .pp{animation:draw 1.6s cubic-bezier(.5,0,.2,1) forwards;animation-delay:calc(var(--i,0)*110ms + .2s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js .house .bulb{fill:#D9DCD6;transition:fill .5s}
+.house.in .bulb{fill:var(--lamp);transition-delay:1.9s}
+.hs{position:absolute;border:0;padding:6px;background:transparent;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-start;border-radius:4px;transition:background .25s}
+.hs span{display:inline-block;background:#fff;color:var(--ink);font:700 13.5px/1 var(--t);padding:6px 8px;border-radius:6px;box-shadow:0 1px 0 #1D232722,0 0 0 1px #1D232722;white-space:nowrap}
+.hs:hover{background:#3F74B014}
+.hs[aria-pressed=true]{background:#F0C84A40;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.hs[aria-pressed=true] span{background:var(--ink);color:#fff}
+.tap{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 16px var(--t);color:var(--mut)}
+.tap i{width:10px;height:10px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 4px #F0C84A55;flex:none}
+
+/* richiesta guidata */
+.req{background:var(--ink);color:#E8ECEC}
+.rq{display:grid;gap:clamp(26px,4vw,56px);align-items:start}
+.rq h2{font-size:clamp(36px,9.4vw,64px);color:#fff}
+.rq .intro p{color:#B9C3C7;margin-top:14px;max-width:44ch}
+.panel{background:var(--pap);color:var(--ink);border-radius:16px;padding:clamp(16px,3vw,28px);display:grid;gap:22px}
+.st{display:grid;grid-template-columns:34px 1fr;gap:4px 12px}
+.st>i{grid-row:1/4;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px/30px var(--d);text-align:center;font-style:normal}
+.st>p.l{font:700 17px var(--t);align-self:center}
+.st>div{grid-column:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid #1D232738;background:#fff;color:var(--ink);font:500 16px var(--t);cursor:pointer;text-align:left}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{color:var(--mut);font-size:16.5px}
+.tip{display:none;grid-column:2;background:#FFF5D1;border-left:4px solid var(--lamp);padding:10px 12px;border-radius:0 8px 8px 0;font-size:16px;color:#3D3412}
+.tip.on{display:block}
+.fld{display:grid;gap:10px}
+.fld label{display:block;font:500 15px var(--t);color:var(--mut);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;min-height:50px;border:1.5px solid #1D232738;border-radius:8px;background:#fff;padding:10px 12px;font:400 17px var(--t);color:var(--ink)}
+.fld textarea{min-height:76px;resize:vertical}
+.out{background:#fff;border:1px dashed #1D232755;border-radius:10px;padding:14px}
+.out p{font:700 14.5px var(--t);color:var(--mut);margin-bottom:6px}
+.out pre{margin:0;white-space:pre-wrap;word-break:break-word;font:400 16.5px/1.5 var(--t)}
+.urg{display:none;background:#7A2E1A;color:#fff;border-radius:10px;padding:12px 14px;font-size:16.5px}
+.urg.on{display:block}
+.urg div{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.urg a{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:8px;background:#fff;color:#7A2E1A;text-decoration:none;font:700 16px var(--t)}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.send a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:10px;text-decoration:none;font:700 16px var(--t);text-align:center;padding:0 10px}
+.send a svg{width:19px;height:19px;flex:none}
+.send a.w{background:#1E6B45;color:#fff}
+.send a.w:hover{background:#185a3a}
+.send a.e{grid-column:1/-1;border:1.5px solid var(--ink);color:var(--ink)}
+.hint{font:700 15.5px var(--t);color:#8A2E12;min-height:1.2em}
+
+/* servizi */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(36px,9.4vw,64px)}
+.sh p{color:var(--mut);max-width:52ch}
+.two{display:grid;gap:clamp(30px,4vw,56px)}
+.col h3{font-size:clamp(28px,3vw,36px);display:flex;align-items:center;gap:14px}
+.col h3 i{width:54px;flex:none}
+.col h3 i.pipe{height:8px;border-radius:4px;background:linear-gradient(var(--rame),var(--rame2))}
+.col ul{margin-top:18px;border-top:1.5px solid var(--ink)}
+.col li{padding:14px 0;border-bottom:1px solid #1D23271f;display:grid;gap:2px}
+.col li b{font:600 18px/1.3 var(--t);font-weight:700}
+.col li span{color:var(--mut);font-size:16px}
+.ex{background:var(--pap2)}
+.jobs{display:grid;gap:14px}
+.job{background:#fff;border-radius:14px;padding:18px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;border:1px solid #1D232712}
+.job svg{width:64px;height:64px}
+.job h3{font:700 19px/1.25 var(--t);font-family:var(--t)}
+.job p{color:var(--mut);font-size:16px;margin-top:4px}
+.job small{display:inline-block;margin-top:8px;font:700 13.5px var(--t);color:var(--mut);border:1px solid #1D232733;border-radius:4px;padding:2px 6px}
+
+/* contatti */
+.ct{display:grid;gap:clamp(26px,4vw,56px)}
+.card{background:#fff;border-radius:16px;padding:20px;border:1px solid #1D232714;display:grid;gap:12px}
+.card b{font:700 26px/1.05 var(--d)}
+.card .num{font:500 20px var(--t);font-variant-numeric:tabular-nums}
+.card div{display:flex;gap:8px;flex-wrap:wrap}
+.card a.bt{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:10px;text-decoration:none;font:700 16px var(--t)}
+.card a.bt svg{width:18px;height:18px}
+.card a.c{background:var(--ink);color:#fff}
+.card a.wa{background:#1E6B45;color:#fff}
+.rest{display:grid;gap:8px;font-size:17px;color:var(--mut)}
+.rest a{color:var(--ink);font-weight:700}
+.foot{border-top:1px solid #1D232722;padding-block:22px 90px;font-size:15px;color:var(--mut)}
+
+@media (min-width:600px){.brand small{display:block}}
+@media (min-width:760px){.jobs{grid-template-columns:repeat(3,minmax(0,1fr))}.job{grid-template-columns:1fr}}
+@media (min-width:980px){
+  .hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rq{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+  .rq .intro{position:sticky;top:100px}
+  .two{grid-template-columns:1fr 1fr}
+  .sh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:40px}
+  .ct{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.js .house .wr,.js .house .pp{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.js .house .bulb{fill:var(--lamp);transition:none}}
+</style>
+</head>
+<body data-umbra="per Ecotec snc" data-note="Anteprima preparata da Umbra: il vostro sito rifatto per il telefono. Nomi, cellulari, email e fax vengono dal sito di oggi; servizi, lavori, zona e consigli sono d'esempio, da scrivere con voi.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="Ecotec, torna su">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#1D2327"/><path d="M9 9h16M9 17h12M9 25h16" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M9 9h16" stroke="#B8703F" stroke-width="3.2" stroke-linecap="round"/><path d="M9 17h12" stroke="#5E93CF" stroke-width="3.2" stroke-linecap="round"/><path d="M9 25h16" stroke="#D8C21E" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M9 9v16" stroke="#F1F2EF" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <span><b>Ecotec</b><small>impianti elettrici e idraulici</small></span>
+    </a>
+    <div class="calls">
+      <a href="tel:+393472503803" aria-label="Chiama Eddy, 347 250 3803"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Eddy</a>
+      <a href="tel:+393283194643" aria-label="Chiama Dimitri, 328 319 4643"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Dimitri</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w hg">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Impianti</span></span><span class="ln"><span class="li" style="--i:2">elettrici e</span></span><span class="ln"><span class="li" style="--i:3">idraulici,</span></span><span class="ln"><span class="li" style="--i:4">zona Aosta.</span></span></h1>
+      <p class="lead fx" style="--i:5"><b>Eddy Lanaro e Dimitri Angelini.</b> Guasti, rifacimenti e impianti nuovi in case, negozi e condomini. Toccate la casa dove c'è il problema: la richiesta parte già scritta.</p>
+      <div class="duo fx" style="--i:6">
+        <div class="who"><b>Eddy</b><small>347 250 3803</small><div><a class="c" href="tel:+393472503803" aria-label="Chiama Eddy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="m" href="https://wa.me/393472503803" target="_blank" rel="noopener">WhatsApp</a></div></div>
+        <div class="who"><b>Dimitri</b><small>328 319 4643</small><div><a class="c" href="tel:+393283194643" aria-label="Chiama Dimitri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="m" href="https://wa.me/393283194643" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="house" id="house" data-in>
+        <svg viewBox="0 0 400 380" role="img" aria-label="Sezione di una casa con l'impianto elettrico e i tubi dell'acqua: tocca una stanza per dire dov'è il problema">
+          <defs><pattern id="ls" width="22" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5h22M11 0v12" stroke="#5E6467" stroke-width="1.2" fill="none"/></pattern></defs>
+          <path d="M0 340 H400" stroke="#1D2327" stroke-width="2"/>
+          <path d="M0 342 H400 V380 H0Z" fill="#DADDD8"/>
+          <!-- muri e piani -->
+          <rect x="30" y="140" width="270" height="200" fill="#fff" stroke="#1D2327" stroke-width="3"/>
+          <path d="M30 235 H300" stroke="#1D2327" stroke-width="5"/>
+          <path d="M120 140 V235 M105 235 V340 M205 235 V340" stroke="#1D2327" stroke-width="2"/>
+          <!-- tetto in lose -->
+          <path d="M8 146 L165 36 L322 146 L306 150 L165 54 L24 150Z" fill="#7D8386"/>
+          <path d="M8 146 L165 36 L322 146 L306 150 L165 54 L24 150Z" fill="url(#ls)" opacity=".55"/>
+          <rect x="226" y="62" width="22" height="40" fill="#6A7073"/>
+          <!-- finestre e porta -->
+          <g fill="#E4E7E3" stroke="#1D2327" stroke-width="1.6"><rect x="150" y="160" width="36" height="34"/><rect x="232" y="160" width="36" height="34"/><rect x="136" y="256" width="40" height="30"/></g>
+          <rect x="256" y="270" width="30" height="70" fill="#7A4A2C"/><circle cx="262" cy="306" r="2" fill="#F1F2EF"/>
+          <!-- arredi dell'impianto -->
+          <g stroke="#1D2327" stroke-width="1.6" fill="#fff">
+            <rect x="44" y="255" width="34" height="42" rx="3"/><path d="M61 268 q-6 9 0 14 q6-5 0-14" fill="#B8703F" stroke="none"/>
+            <rect x="122" y="300" width="44" height="12"/><path d="M144 300 v-8 h8" fill="none"/>
+            <rect x="80" y="204" width="28" height="10"/><path d="M94 204 v-7 h6" fill="none"/>
+            <path d="M42 222 h26 v-6 q0-6-6-6 h-14 q-6 0-6 6z"/>
+            <rect x="214" y="250" width="22" height="30" rx="2"/><path d="M219 258h4M219 265h4M227 258h4M227 265h4" fill="none"/>
+            <rect x="240" y="206" width="44" height="20" rx="2"/><path d="M248 206v20M256 206v20M264 206v20M272 206v20" fill="none"/>
+            <rect x="306" y="282" width="16" height="22" rx="2"/>
+          </g>
+          <!-- esterno: lampione e cancello -->
+          <path d="M366 340 V252 M366 252 h-12" stroke="#1D2327" stroke-width="2.4" fill="none"/>
+          <path d="M330 340 v-38 M348 340 v-38 M330 302 h18 M330 320 h18" stroke="#1D2327" stroke-width="2" fill="none"/>
+          <rect x="333" y="292" width="12" height="9" rx="1.5" fill="#fff" stroke="#1D2327" stroke-width="1.4"/>
+          <!-- cavi: fase e neutro -->
+          <g class="wr" stroke="#7A4A2C">
+            <path style="--i:0;--l:110" d="M314 290 H236"/>
+            <path style="--i:2;--l:140" d="M225 250 V238 H180 V226 H130"/>
+            <path style="--i:3;--l:160" d="M220 250 V150 H168"/>
+            <path style="--i:4;--l:170" d="M220 150 H250 M168 150 H74"/>
+            <path style="--i:5;--l:120" d="M214 270 H150 V246"/>
+            <path style="--i:6;--l:90" d="M322 286 H354 V256"/>
+          </g>
+          <g class="wr" stroke="#3F74B0" transform="translate(0 4)">
+            <path style="--i:1;--l:110" d="M314 290 H236"/>
+            <path style="--i:3;--l:160" d="M216 246 V150"/>
+            <path style="--i:5;--l:120" d="M214 270 H154 V246"/>
+          </g>
+          <!-- tubi in rame -->
+          <g>
+            <path class="pp" style="--i:1;--l:80" d="M61 380 V297"/>
+            <path class="pp" style="--i:3;--l:120" d="M78 290 H144 V300"/>
+            <path class="pp" style="--i:4;--l:150" d="M70 255 V230 H94 V214"/>
+            <path class="pp" style="--i:5;--l:120" d="M56 255 V222"/>
+            <path class="pp" style="--i:6;--l:240" d="M50 255 V240 H118 V230 H262 V226"/>
+          </g>
+          <!-- luci -->
+          <g><circle class="bulb" cx="74" cy="156" r="6"/><circle class="bulb" cx="168" cy="152" r="6"/><circle class="bulb" cx="250" cy="152" r="6"/><circle class="bulb" cx="150" cy="246" r="6"/><circle class="bulb" cx="354" cy="256" r="7"/></g>
+        </svg>
+        <button class="hs" type="button" data-r="bagno" style="left:7.5%;top:36.84%;width:22.5%;height:25%" aria-pressed="false"><span>Bagno</span></button>
+        <button class="hs" type="button" data-r="stanze" style="left:30%;top:36.84%;width:45%;height:25%" aria-pressed="false"><span>Stanze</span></button>
+        <button class="hs" type="button" data-r="caldaia" style="left:7.5%;top:61.84%;width:18.75%;height:27.63%" aria-pressed="false"><span>Caldaia</span></button>
+        <button class="hs" type="button" data-r="cucina" style="left:26.25%;top:61.84%;width:25%;height:27.63%" aria-pressed="false"><span>Cucina</span></button>
+        <button class="hs" type="button" data-r="quadro" style="left:51.25%;top:61.84%;width:23.75%;height:27.63%" aria-pressed="false"><span>Quadro</span></button>
+        <button class="hs" type="button" data-r="esterno" style="left:75.5%;top:52.63%;width:24.5%;height:36.84%" aria-pressed="false"><span>Esterno</span></button>
+      </div>
+      <p class="tap"><i></i>Toccate una stanza: si apre la richiesta d'intervento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec req" id="richiesta" data-dark aria-labelledby="h-r">
+  <div class="w rq">
+    <div class="intro">
+      <h2 id="h-r">Dov'è il guasto?</h2>
+      <p>Quattro tocchi e il messaggio è pronto: dove, cosa succede, quanto è urgente, chi siete. Lo mandate su WhatsApp a Eddy o a Dimitri, o per email.</p>
+    </div>
+    <form class="panel" id="panel" novalidate onsubmit="return false">
+      <div class="st"><i>1</i><p class="l" id="l1">Dove</p><div><div class="chips" id="rooms" role="group" aria-labelledby="l1"></div></div></div>
+      <div class="st"><i>2</i><p class="l" id="l2">Cosa succede</p><div><div class="chips" id="iss" role="group" aria-labelledby="l2"></div></div><p class="tip" id="tip" role="note"></p></div>
+      <div class="st"><i>3</i><p class="l" id="l3">Quanto è urgente</p><div><div class="chips" id="urg" role="group" aria-labelledby="l3"><button type="button" aria-pressed="false">È un guasto, adesso</button><button type="button" aria-pressed="true">Nei prossimi giorni</button><button type="button" aria-pressed="false">Chiedo un preventivo</button></div></div></div>
+      <div class="st"><i>4</i><p class="l">Chi siete</p><div class="fld">
+        <div><label for="cm">Comune e via</label><input id="cm" placeholder="Es. Aosta, via…" autocomplete="street-address"></div>
+        <div><label for="nm">Nome</label><input id="nm" placeholder="Nome e cognome" autocomplete="name"></div>
+        <div><label for="nt">Altro da sapere (facoltativo)</label><textarea id="nt" placeholder="Es. casa o condominio, piano, da quando succede"></textarea></div>
+      </div></div>
+      <div class="urg" id="urgbox" role="status"><b>Per un guasto in corso, meglio chiamare.</b><div><a href="tel:+393472503803">Chiama Eddy</a><a href="tel:+393283194643">Chiama Dimitri</a></div></div>
+      <div class="out" aria-live="polite"><p>Il messaggio che parte</p><pre id="msg"></pre></div>
+      <div class="send">
+        <a class="w" id="wa1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>A Eddy</a>
+        <a class="w" id="wa2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>A Dimitri</a>
+        <a class="e" id="em" href="#">Manda per email</a>
+      </div>
+      <p class="hint" id="hint" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="servizi" aria-labelledby="h-s">
+  <div class="w">
+    <div class="sh"><h2 id="h-s">Cosa facciamo</h2><p>Due mestieri, una sola ditta: chi rifà il bagno non deve cercare a parte l'elettricista, e viceversa.</p></div>
+    <div class="two">
+      <div class="col"><h3><i class="wire3" aria-hidden="true"></i>Elettrico</h3><ul>
+        <li><b>Impianti nuovi e rifacimenti</b><span>Case, appartamenti, negozi, parti comuni dei condomini</span></li>
+        <li><b>Quadri elettrici e salvavita</b><span>Sostituzione, adeguamento, nuove linee</span></li>
+        <li><b>Punti luce e prese</b><span>Spostamenti e aggiunte, anche senza rompere tutto</span></li>
+        <li><b>Illuminazione a LED</b><span>Dentro casa, in giardino, sulle scale</span></li>
+        <li><b>Citofoni e videocitofoni</b><span>Per la casa singola e per il condominio</span></li>
+        <li><b>Ricerca guasti</b><span>Corrente che salta, linee morte, prese bruciate</span></li>
+      </ul></div>
+      <div class="col"><h3><i class="pipe" aria-hidden="true"></i>Idraulico</h3><ul>
+        <li><b>Bagni nuovi e rifacimenti</b><span>Scarichi, tubazioni, sanitari e rubinetteria</span></li>
+        <li><b>Perdite e scarichi</b><span>Ricerca della perdita e riparazione</span></li>
+        <li><b>Riscaldamento</b><span>Termosifoni, valvole termostatiche, impianti nuovi</span></li>
+        <li><b>Scaldabagni</b><span>Sostituzione e collegamento</span></li>
+        <li><b>Cucine</b><span>Attacchi per lavello e lavastoviglie</span></li>
+        <li><b>Acqua esterna</b><span>Rubinetti in giardino e irrigazione</span></li>
+      </ul></div>
+    </div>
+    <p style="margin-top:24px;color:var(--mut);font-size:16px">Elenco d'esempio: lo scriviamo con voi, con i lavori che fate davvero.</p>
+  </div>
+</section>
+
+<section class="sec ex" aria-labelledby="h-l">
+  <div class="w">
+    <div class="sh"><h2 id="h-l">Lavori d'esempio</h2><p>Così si presentano i lavori finiti sul sito: cosa c'era, cosa avete fatto. Con le vostre foto diventano la parte più letta.</p></div>
+    <div class="jobs">
+      <article class="job"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="4" fill="#fff" stroke="#1D2327" stroke-width="2.5"/><path d="M18 20h10M18 28h10M18 36h10M36 20h10M36 28h10" stroke="#7A4A2C" stroke-width="3"/><path d="M18 46h28" stroke="#3F74B0" stroke-width="3"/></svg><div><h3>Appartamento anni Settanta, impianto rifatto</h3><p>Quadro nuovo con salvavita, linee separate per cucina e bagno, prese in ogni stanza.</p><small>Esempio</small></div></article>
+      <article class="job"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34h48v8a12 12 0 0 1-12 12H20A12 12 0 0 1 8 42z" fill="#fff" stroke="#1D2327" stroke-width="2.5"/><path d="M14 34V14a6 6 0 0 1 12 0" fill="none" stroke="#B8703F" stroke-width="3.5"/><path d="M26 18v4" stroke="#B8703F" stroke-width="3.5"/></svg><div><h3>Bagno di una casa di montagna</h3><p>Scarichi e tubazioni nuove, doccia al posto della vasca, sanitari sospesi.</p><small>Esempio</small></div></article>
+      <article class="job"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="30" rx="3" fill="#fff" stroke="#1D2327" stroke-width="2.5"/><path d="M18 16v30M28 16v30M38 16v30M48 16v30" stroke="#1D2327" stroke-width="2"/><path d="M8 52h48" stroke="#B8703F" stroke-width="3.5"/></svg><div><h3>Condominio, riscaldamento</h3><p>Valvole termostatiche su tutti i termosifoni e impianto bilanciato, alloggio per alloggio.</p><small>Esempio</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contatti" aria-labelledby="h-c">
+  <div class="w">
+    <div class="sh"><h2 id="h-c">Contatti</h2><p>Ecotec snc di Lanaro Eddy e Angelini Dimitri. Lavoriamo ad Aosta e nei comuni vicini.</p></div>
+    <div class="ct">
+      <div class="card"><b>Eddy Lanaro</b><span class="num">347 250 3803</span><div><a class="bt c" href="tel:+393472503803">Chiama</a><a class="bt wa" href="https://wa.me/393472503803" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      <div class="card"><b>Dimitri Angelini</b><span class="num">328 319 4643</span><div><a class="bt c" href="tel:+393283194643">Chiama</a><a class="bt wa" href="https://wa.me/393283194643" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      <div class="rest"><p>Email<br><a href="mailto:info@ecotec.ao.it">info@ecotec.ao.it</a></p><p>Fax<br><span style="color:var(--ink);font-weight:700">0165 182 0167</span></p><p>Orari d'esempio: dal lunedì al venerdì, 8–12 e 14–18.</p></div>
+    </div>
+  </div>
+  <div class="w"><p class="foot">Ecotec snc di Lanaro Eddy &amp; Angelini Dimitri · impianti elettrici e idraulici · zona Aosta</p></div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il vostro sito, rifatto per il telefono.</h2>
+    <ul>
+      <li><b>Una pagina sola, chiara</b>Chi siete, cosa fate, come chiamarvi: leggibile in dieci secondi dal telefono. Stesso indirizzo ecotec.ao.it, stessa email.</li>
+      <li><b>Richiesta d'intervento guidata</b>Chi scrive indica stanza, problema e urgenza: a voi arriva un messaggio che si capisce subito.</li>
+      <li><b>Lavori aggiornabili</b>Aggiungete un lavoro finito con due foto, dal telefono, quando volete.</li>
+      <li><b>Logo, se serve</b>Un marchio pulito per Ecotec, da usare anche su furgone e biglietti.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Ecotec snc. Servizi, lavori, zona e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},MAIL='info@ecotec.ao.it';
+  var R={
+    quadro:{n:'Quadro elettrico',i:['Salta il salvavita','Manca la corrente in una parte della casa','Quadro vecchio da rifare','Serve una linea nuova'],t:{0:'Intanto: staccate le spine degli elettrodomestici e provate a rialzare il salvavita una volta. Se scatta di nuovo, lasciatelo giù e chiamateci.'}},
+    stanze:{n:'Stanze, luci e prese',i:['Prese o luci che non funzionano','Nuovi punti luce o prese','Illuminazione a LED','Citofono o videocitofono']},
+    cucina:{n:'Cucina',i:['Perdita sotto il lavello','Scarico lento o intasato','Linea per piano a induzione o forno','Rifare l’impianto della cucina'],t:{0:'Intanto: chiudete il rubinetto sotto il lavello o quello generale dell’acqua, e asciugate.'}},
+    bagno:{n:'Bagno',i:['Perdita o macchia di umidità','WC o scarico','Rifare il bagno','Scaldabagno'],t:{0:'Intanto: chiudete il rubinetto generale dell’acqua se la perdita non si ferma.'}},
+    caldaia:{n:'Caldaia e termosifoni',i:['Termosifoni freddi','Termosifoni che perdono o fanno rumore','Valvole termostatiche','Impianto di riscaldamento nuovo']},
+    esterno:{n:'Esterno',i:['Luci del giardino o delle scale','Cancello o citofono','Rubinetto esterno o irrigazione','Impianto per box o cantina']}
+  };
+  var KEYS=['bagno','stanze','caldaia','cucina','quadro','esterno'],room=null,iss=-1;
+  $('rooms').innerHTML=KEYS.map(function(k){return '<button type="button" data-r="'+k+'" aria-pressed="false">'+R[k].n+'</button>'}).join('');
+  function pick(k,scroll){room=k;iss=-1;
+    [].forEach.call(document.querySelectorAll('[data-r]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-r')===k)});
+    $('iss').innerHTML=R[k].i.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+x+'</button>'}).join('');
+    tip();build();if(scroll)U.scrollTo($('richiesta'))}
+  function tip(){var t=room&&R[room].t&&R[room].t[iss];$('tip').textContent=t||'';$('tip').classList.toggle('on',!!t)}
+  function sel(id){var b=[].filter.call($(id).children,function(x){return x.getAttribute('aria-pressed')==='true'})[0];return b?b.textContent:''}
+  function build(){
+    var u=sel('urg'),cm=$('cm').value.trim(),nm=$('nm').value.trim(),nt=$('nt').value.trim();
+    if(!room)$('iss').innerHTML='<p class="empty">Prima scegliete dove, qui sopra o toccando la casa.</p>';
+    var p=room?R[room].n+(iss>-1?': '+R[room].i[iss].charAt(0).toLowerCase()+R[room].i[iss].slice(1):''):'(dove)';
+    var t='Buongiorno, sono '+(nm||'(nome)')+(cm?', a '+cm:'')+'.\nProblema: '+p+'.\nUrgenza: '+u.toLowerCase()+'.'+(nt?'\n'+nt:'')+'\nPotete passare a vedere? Grazie.';
+    $('msg').textContent=t;
+    $('wa1').href='https://wa.me/393472503803?text='+encodeURIComponent(t.replace('Buongiorno,','Buongiorno Eddy,'));
+    $('wa2').href='https://wa.me/393283194643?text='+encodeURIComponent(t.replace('Buongiorno,','Buongiorno Dimitri,'));
+    $('em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Richiesta d’intervento'+(room?': '+R[room].n.toLowerCase():'')+(cm?', '+cm:''))+'&body='+encodeURIComponent(t);
+    $('urgbox').classList.toggle('on',u==='È un guasto, adesso')}
+  document.querySelector('.house').addEventListener('click',function(e){var b=e.target.closest('.hs');if(b)pick(b.getAttribute('data-r'),true)});
+  $('rooms').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.getAttribute('data-r'))});
+  $('iss').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;iss=+b.getAttribute('data-i');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});tip();build();$('hint').textContent=''});
+  $('urg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});build()});
+  ['cm','nm','nt'].forEach(function(i){$(i).addEventListener('input',function(){build();$('hint').textContent=''})});
+  function guard(e){var m=!room?['Scegliete dove è il problema.',$('rooms').querySelector('button')]:iss<0?['Scegliete cosa succede.',$('iss').querySelector('button')]:!$('nm').value.trim()?['Scrivete il vostro nome.',$('nm')]:null;
+    if(m){e.preventDefault();$('hint').textContent=m[0];m[1].focus()}}
+  ['wa1','wa2','em'].forEach(function(i){$(i).addEventListener('click',guard)});
+  build();
+})();
+</script>
+</body>
+</html>
