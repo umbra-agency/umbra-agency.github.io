@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Real Fitness · palestra a Colli Albani, Roma: percorsi, orari, prova gratuita</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Prag;src:url(../lib/fonts/pragati-narrow-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Muk;src:url(../lib/fonts/mukta-vaani-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Muk;src:url(../lib/fonts/mukta-vaani-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Muk;src:url(../lib/fonts/mukta-vaani-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  /* magnesite sulle mani, il rosso del rombo, i colori dei dischi olimpici come codice dei corsi */
+  --chalk:#F3F4F2; --white:#FFFFFF; --ink:#1F2226; --mut:#5A636D; --line:#D7DBDE; --red:#C41E26; --red2:#9E141B;
+  --blu:#2F5DA8; --gia:#E0AC2B; --ver:#3C8A5A; --ros:#C41E26;
+  --h:Prag,"Arial Narrow",sans-serif; --b:Muk,system-ui,sans-serif; --pad:clamp(16px,4vw,48px);
+}
+html{scroll-padding-top:72px}
+body{font:400 18px/1.55 var(--b);color:var(--ink);background:var(--chalk)}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:.92;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:#F3F4F2ee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font:700 23px/1 var(--h);letter-spacing:.08em}
+.top nav{display:none;gap:24px}
+.top nav a{text-decoration:none;color:var(--ink);font:600 16px/1 var(--b);padding:12px 0}
+.top nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 16px/1 var(--b);text-decoration:none;letter-spacing:.01em}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* apertura: il disco che rotola dentro */
+.hero{overflow:hidden}
+.hg{display:grid;gap:8px;padding-block:clamp(26px,5vw,64px) clamp(40px,6vw,80px);align-items:center}
+.hero h1{font-size:clamp(62px,15vw,150px);color:var(--ink)}
+.hero h1 .r{color:var(--red)}
+.lead{margin-top:20px;max-width:46ch;font-size:clamp(18px,1.5vw,20px);color:#353a40}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.svc{display:flex;flex-wrap:wrap;gap:6px 6px;margin-top:26px;max-width:640px}
+.svc li{font:600 15px/1 var(--b);padding:9px 12px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:#30363c}
+.plate{position:relative;justify-self:center;width:min(66vw,480px);aspect-ratio:1;margin-top:10px}
+.plate svg{width:100%;height:100%;overflow:visible}
+.js .plate .roll{transform:translateX(70%) rotate(200deg);opacity:0;transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .35s,opacity .6s ease .35s;transform-origin:50% 50%;transform-box:fill-box}
+.js.is-in .plate .roll{transform:none;opacity:1}
+
+/* da dove parti */
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sh{display:grid;gap:12px;max-width:780px}
+.sh h2{font-size:clamp(46px,7vw,88px)}
+.sh p{color:var(--mut);max-width:58ch}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
+.goals button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:104px;padding:16px 14px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);text-align:left}
+.goals button b{font:700 25px/.95 var(--h);text-transform:uppercase;padding-right:18px}
+.goals button span{font-size:14.5px;line-height:1.35;color:var(--mut)}
+.goals button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.goals button[aria-pressed=true] span{color:#C7CCD1}
+.goals button i{position:absolute;right:12px;top:14px;width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--red)}
+.goals button[aria-pressed=true] i{background:var(--red)}
+.path{margin-top:14px;border-radius:12px;background:var(--white);border:1.5px solid var(--ink);padding:clamp(18px,3vw,30px);display:grid;gap:18px}
+.path h3{font-size:clamp(32px,4vw,48px)}
+.path p{color:#353a40;max-width:60ch}
+.steps{display:grid;gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:700 19px/1 var(--h)}
+.steps b{display:block;font-weight:800}
+.steps span{color:var(--mut);font-size:16px}
+.pl{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 6px #ffffffcc;vertical-align:-1px;margin-right:7px}
+.pathgo{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:15px;color:var(--mut)}
+
+/* orari */
+.dark{background:var(--ink);color:#fff}
+.dark .sh p{color:#C2C8CE}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.legend button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff38;background:transparent;color:#fff;font:600 15.5px/1 var(--b)}
+.legend button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.legend .pl{margin-right:0}
+.days{display:flex;gap:6px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:1 0 auto;min-width:52px;min-height:52px;border-radius:8px;border:1.5px solid #ffffff30;background:transparent;color:#fff;font:700 20px/1 var(--h);text-transform:uppercase;letter-spacing:.04em}
+.days button[aria-selected=true]{background:var(--red);border-color:var(--red)}
+.board{display:grid;gap:10px;margin-top:14px}
+.day{display:none}
+.day.on{display:grid;gap:8px;align-content:start}
+.day h3{display:none;font-size:26px;padding:8px 0 10px;border-bottom:2px solid #ffffff33}
+.ses{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:8px;background:#2A2E33;border-left:6px solid var(--c)}
+.ses time{font:700 28px/1 var(--h);letter-spacing:.02em}
+.ses b{display:block;font-weight:600;font-size:16.5px;line-height:1.25}
+.ses small{color:#AEB5BC;font-size:14.5px}
+.ses.off{display:none}
+.empty{padding:14px;border-radius:8px;border:1.5px dashed #ffffff30;color:#C2C8CE;font-size:16px}
+.open{margin-top:22px;display:grid;gap:4px;color:#C2C8CE;font-size:16px}
+.open b{color:#fff}
+
+/* abbonamenti */
+.plans{display:grid;gap:12px;margin-top:30px}
+.plan{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:20px 18px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.plan:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.plan h3{font-size:34px;margin-top:4px}
+.plan p{color:var(--mut);font-size:16px}
+.plan .price{color:var(--ink);display:flex;align-items:baseline;gap:6px;font:700 52px/1 var(--h);letter-spacing:.01em}
+.plan .price small{font:600 16px/1 var(--b);color:var(--mut)}
+.per{display:inline-flex;gap:4px;padding:3px;border-radius:8px;background:var(--chalk);border:1px solid var(--line);justify-self:start}
+.per button{min-height:40px;min-width:44px;padding:0 12px;border:0;border-radius:6px;background:transparent;font:600 15px/1 var(--b);color:var(--ink)}
+.per button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ex{font-size:14.5px;color:var(--mut)}
+
+/* regalo */
+.gift{display:grid;gap:clamp(20px,4vw,56px);margin-top:30px;align-items:start}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);text-align:left;font:600 16.5px/1.25 var(--b)}
+.opts button em{font:700 26px/1 var(--h);font-style:normal;white-space:nowrap}
+.opts button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.fl{display:grid;gap:12px;margin-top:14px}
+.fl label{display:grid;gap:6px;font:600 15.5px/1.2 var(--b);color:#353a40}
+.fl input,.fl select{height:50px;border-radius:8px;border:1.5px solid #C5CAD0;background:#fff;padding:0 14px;font-size:17px;color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{aspect-ratio:1.6/1;border-radius:14px;background:var(--red);color:#fff;padding:clamp(16px,3vw,28px);display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;box-shadow:0 24px 50px -30px #6d0d12aa}
+.card .dia{position:absolute;right:-16%;top:-30%;width:70%;aspect-ratio:1;border:22px solid #ffffff1f;transform:rotate(45deg)}
+.card .dia+.dia{right:-30%;top:-10%;width:54%;border-width:14px;border-color:#ffffff14}
+.card header{display:flex;justify-content:space-between;align-items:center;font:700 19px/1 var(--h);letter-spacing:.1em;position:relative}
+.card header span{font:600 13.5px/1 var(--b);letter-spacing:.04em;opacity:.9}
+.card .what{align-self:center;font:700 clamp(30px,4.6vw,50px)/.95 var(--h);text-transform:uppercase;position:relative;max-width:12ch}
+.card footer{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;position:relative}
+.card footer b{display:block;font:700 22px/1.05 var(--h);text-transform:uppercase;letter-spacing:.03em}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--white);border:1.5px dashed #BFC5CB;font-size:16px;white-space:pre-line;color:#30363c}
+.send{display:grid;gap:10px;margin-top:12px}
+.btn.wa{background:#1E7A45;border-color:#1E7A45;color:#fff}
+
+/* prova */
+.trial{display:grid;gap:clamp(20px,4vw,56px);align-items:start;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;min-width:52px;padding:0 14px;border-radius:999px;border:1.5px solid #C5CAD0;background:#fff;color:var(--ink);font:600 15.5px/1 var(--b)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lab{font:600 15.5px/1.2 var(--b);color:#353a40;margin-bottom:6px;display:block}
+
+/* dove */
+.where{display:grid;gap:18px;margin-top:26px}
+.where a{color:var(--ink)}
+.addr{font:700 clamp(34px,4.4vw,52px)/.95 var(--h);text-transform:uppercase}
+.where p{color:#353a40}
+
+@media (min-width:720px){
+  .goals{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .send{grid-template-columns:1fr 1fr}
+}
+@media (min-width:980px){
+  .top nav{display:flex}
+  .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(82vh,760px)}
+  .plate{margin-top:0;width:min(100%,480px)}
+  .path{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .days{display:none}
+  .board{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .day,.day.on{display:grid;gap:8px;align-content:start}
+  .day h3{display:block}
+  .ses{grid-template-columns:1fr;gap:4px;padding:12px}
+  .ses time{font-size:26px}
+  .plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gift,.trial{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .where{grid-template-columns:1.2fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.js .plate .roll{transform:none;opacity:1;transition:none}}
+</style>
+</head>
+<body data-umbra="per Real Fitness" data-note="Anteprima preparata da Umbra per Real Fitness. Servizi, indirizzo e contatti sono quelli della vostra pagina; percorsi, orari dei corsi, abbonamenti, prezzi, prova gratuita e buoni regalo sono d'esempio. Il marchio è ridisegnato in modo semplificato: nel sito vero va il vostro logo.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top" aria-label="Real Fitness, inizio pagina"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l18 18-18 18L2 20z" fill="#C41E26"/><path d="M20 10l10 10-10 10-10-10z" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M20 16v8M16 20h8" stroke="#fff" stroke-width="3.4"/></svg><b>REAL FITNESS</b></a>
+    <nav aria-label="Sezioni"><a href="#percorsi">Percorsi</a><a href="#orari">Orari</a><a href="#abbonamenti">Abbonamenti</a><a href="#regalo">Regali di Natale</a><a href="#dove">Dove siamo</a></nav>
+    <a class="btn red sm" href="#prova">Prova gratuita</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w hg">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:1">Si parte</span></span><span class="ln"><span class="li" style="--i:2">da come</span></span><span class="ln"><span class="li r" style="--i:3">stai.</span></span></h1>
+      <p class="lead fx" style="--i:4">Real Fitness, via Giuseppe De Leva 29–31, a Colli Albani. Allenamento personalizzato, postura, composizione corporea, nutrizionista e osteopata nella stessa palestra: prima si misura, poi ci si allena.</p>
+      <div class="ctas fx" style="--i:5"><a class="btn red" href="#percorsi">Trova il tuo percorso</a><a class="btn" href="#orari">Vedi gli orari</a></div>
+      <ul class="svc fx" style="--i:6" aria-label="I servizi">
+        <li>Allenamenti personalizzati</li><li>Composizione corporea</li><li>Preparazione atletica</li><li>Allenamento senior</li><li>Nutrizionista (BIA)</li><li>Osteopata</li><li>Ginnastica posturale</li><li>Rieducazione posturale</li><li>Mobilità e stretching</li><li>Massaggi</li>
+      </ul>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><path id="rim" d="M200 200m-150 0a150 150 0 1 1 300 0a150 150 0 1 1-300 0"/></defs>
+        <ellipse cx="206" cy="386" rx="150" ry="10" fill="#1F222622"/>
+        <g class="roll">
+          <circle cx="200" cy="200" r="188" fill="#C41E26"/>
+          <circle cx="200" cy="200" r="188" fill="none" stroke="#9E141B" stroke-width="6"/>
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <circle cx="200" cy="200" r="128" fill="#B51B22"/>
+          <circle cx="200" cy="200" r="128" fill="none" stroke="#ffffff1c" stroke-width="2"/>
+          <text font-family="Prag,Arial Narrow,sans-serif" font-weight="700" font-size="25" letter-spacing="5" fill="#fff"><textPath href="#rim" startOffset="0">REAL FITNESS · VIA G. DE LEVA 29–31 · COLLI ALBANI · ROMA ·</textPath></text>
+          <circle cx="200" cy="200" r="34" fill="#F3F4F2"/>
+          <circle cx="200" cy="200" r="34" fill="none" stroke="#9AA0A6" stroke-width="5"/>
+                    <g fill="#fff"><path d="M200 80l18 18-18 18-18-18z"/><path d="M200 284l18 18-18 18-18-18z"/></g>
+          <text x="200" y="262" text-anchor="middle" font-family="Prag,Arial Narrow,sans-serif" font-weight="700" font-size="34" fill="#fff" letter-spacing="2">25</text>
+          <text x="200" y="162" text-anchor="middle" font-family="Prag,Arial Narrow,sans-serif" font-weight="700" font-size="20" fill="#fff" letter-spacing="3">KG</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="percorsi" aria-labelledby="h-g">
+  <div class="sh">
+    <h2 id="h-g">Da dove parti?</h2>
+    <p>Scegli quello che ti somiglia di più: ti mostriamo come potrebbe essere il primo mese, quali corsi guardare negli orari e la prova arriva già con il tuo obiettivo.</p>
+  </div>
+  <div class="goals" id="goals" role="group" aria-label="Obiettivi"></div>
+  <div class="path" id="path" aria-live="polite"></div>
+</section>
+
+<section class="sec dark" id="orari" data-dark aria-labelledby="h-o">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-o">Gli orari della settimana</h2>
+      <p>I corsi in piccolo gruppo, colorati come i dischi del bilanciere. Sala attrezzi e personal training tutto il giorno, su appuntamento.</p>
+    </div>
+    <div class="legend" id="legend" role="group" aria-label="Filtra per corso"></div>
+    <div class="days" id="days" role="tablist" aria-label="Giorni"></div>
+    <div class="board" id="board"></div>
+    <div class="open"><p><b>Apertura d'esempio:</b> lunedì–venerdì 7:00–22:00, sabato 9:00–13:00.</p><p>Ogni lezione dura 50 minuti.</p></div>
+  </div>
+</section>
+
+<section class="sec w" id="abbonamenti" aria-labelledby="h-a">
+  <div class="sh">
+    <h2 id="h-a">Abbonamenti</h2>
+    <p>Quattro formule, scritte in chiaro. Le cifre qui sono d'esempio: nel sito vero mettete le vostre.</p>
+  </div>
+  <div class="plans" id="plans">
+    <article class="plan" style="--c:#8A929B"><h3>Sala</h3><p>Sala attrezzi negli orari di apertura, con scheda impostata dall'istruttore.</p>
+      <div class="per" role="group" aria-label="Durata"><button type="button" aria-pressed="true" data-p="49|al mese">1 mese</button><button type="button" aria-pressed="false" data-p="129|3 mesi">3 mesi</button><button type="button" aria-pressed="false" data-p="399|12 mesi">12 mesi</button></div>
+      <p class="price"><span id="sp">49 €</span><small id="spl">al mese</small></p></article>
+    <article class="plan" style="--c:#2F5DA8"><h3>Corsi</h3><p>Posturale, mobilità o senior, due volte a settimana in piccolo gruppo.</p><p class="price">55 €<small>al mese</small></p></article>
+    <article class="plan" style="--c:#C41E26"><h3>Personal</h3><p>Dieci sedute uno a uno, su appuntamento, con obiettivi scritti all'inizio.</p><p class="price">350 €<small>10 sedute</small></p></article>
+    <article class="plan" style="--c:#3C8A5A"><h3>Check-up</h3><p>Misurazione della composizione corporea con BIA e colloquio con la nutrizionista.</p><p class="price">40 €<small>una volta</small></p></article>
+  </div>
+  <p class="ex" style="margin-top:14px">Prezzi d'esempio, IVA inclusa. Quota associativa e certificato medico come da vostro regolamento.</p>
+</section>
+
+<section class="sec dark" id="regalo" data-dark aria-labelledby="h-r" style="background:#2A2E33">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-r">Un abbonamento sotto l'albero</h2>
+      <p>Scegli cosa regalare, scrivi i nomi: il buono si ritira in palestra prima di Natale o arriva per email da stampare.</p>
+    </div>
+    <div class="gift">
+      <div>
+        <div class="opts" id="gopts" role="group" aria-label="Cosa regalare">
+          <button type="button" aria-pressed="false" data-g="1 mese di sala" data-v="49 €"><span>1 mese di sala</span><em>49 €</em></button>
+          <button type="button" aria-pressed="true" data-g="3 mesi di sala" data-v="129 €"><span>3 mesi di sala</span><em>129 €</em></button>
+          <button type="button" aria-pressed="false" data-g="5 sedute di personal" data-v="185 €"><span>5 sedute di personal</span><em>185 €</em></button>
+          <button type="button" aria-pressed="false" data-g="Check-up composizione corporea" data-v="40 €"><span>Check-up composizione corporea</span><em>40 €</em></button>
+        </div>
+        <div class="fl two">
+          <label>Per<input type="text" id="gto" value="Giulia" maxlength="24" autocomplete="off"></label>
+          <label>Da parte di<input type="text" id="gfrom" value="Marco" maxlength="24" autocomplete="off"></label>
+        </div>
+      </div>
+      <div>
+        <div class="card" aria-live="polite"><i class="dia"></i><i class="dia"></i>
+          <header>REAL FITNESS<span>Buono regalo · Natale</span></header>
+          <div class="what" id="gw">3 mesi di sala</div>
+          <footer><div><span>Per</span><b id="gt">Giulia</b></div><div style="text-align:right"><span>Da</span><b id="gf">Marco</b></div></footer>
+        </div>
+        <p class="msg" id="gmsg" style="background:#1F2226;border-color:#ffffff38;color:#E6E9EC"></p>
+        <div class="send">
+          <a class="btn red" id="gmail" href="#">Chiedi il buono per email</a>
+          <a class="btn wa" id="gwa" href="#" target="_blank" rel="noopener">Chiedilo su WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="prova" aria-labelledby="h-p">
+  <div class="sh">
+    <h2 id="h-p">Prova gratuita</h2>
+    <p>Una lezione di prova con un istruttore e due parole sul tuo obiettivo. Scegli quando ti fa comodo: la richiesta parte già scritta, ti rispondiamo noi per confermare.</p>
+  </div>
+  <div class="trial">
+    <div class="fl" style="margin-top:0">
+      <label>Obiettivo<select id="tgoal"></select></label>
+      <div><span class="lab" id="tdl">Giorni che preferisci</span><div class="chips" id="tdays" role="group" aria-labelledby="tdl"></div></div>
+      <div><span class="lab" id="tfl">Fascia oraria</span><div class="chips" id="tslot" role="group" aria-labelledby="tfl"><button type="button" aria-pressed="false">Mattina</button><button type="button" aria-pressed="false">Pausa pranzo</button><button type="button" aria-pressed="true">Sera</button></div></div>
+      <div class="two"><label>Nome<input type="text" id="tname" autocomplete="name" maxlength="40"></label><label>Telefono<input type="tel" id="ttel" autocomplete="tel" maxlength="20" inputmode="tel"></label></div>
+    </div>
+    <div>
+      <p class="msg" id="tmsg" style="margin-top:0"></p>
+      <div class="send">
+        <a class="btn red" id="tmail" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M3 5.5l7 5.5 7-5.5"/></svg>Manda per email</a>
+        <a class="btn wa" id="twa" href="#" target="_blank" rel="noopener">Oppure su WhatsApp</a>
+      </div>
+      <p class="small" style="margin-top:12px">Si apre la tua app di posta o WhatsApp con il messaggio pronto: nessun dato passa da questa pagina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="dove" aria-labelledby="h-d" style="padding-top:0">
+  <div class="sh"><h2 id="h-d">Dove siamo</h2></div>
+  <div class="where">
+    <div><p class="addr">Via Giuseppe De Leva 29–31</p><p>00179 Roma, Colli Albani</p><p style="margin-top:12px"><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Giuseppe%20De%20Leva%2029%2C%2000179%20Roma" target="_blank" rel="noopener">Apri la mappa</a></p></div>
+    <div><p class="small">Telefono</p><p><a href="tel:+393513399571" style="font:700 30px/1.1 var(--h);text-decoration:none">351 33 99 571</a></p></div>
+    <div><p class="small">Email</p><p><a href="mailto:info@realfitness.it" style="font:700 30px/1.1 var(--h);text-decoration:none">info@realfitness.it</a></p></div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di Real Fitness: chi entra capisce da dove partire e prenota la prova.</h2>
+    <ul>
+      <li><b>Sito completo</b>Servizi, percorsi, chi vi segue e dove trovarvi, pensato prima di tutto per il telefono.</li>
+      <li><b>Prova gratuita guidata</b>Obiettivo, giorni e fascia oraria: la richiesta vi arriva per email o WhatsApp già scritta.</li>
+      <li><b>Orari e prezzi aggiornabili</b>Cambiate corsi, orari e abbonamenti da soli, senza chiamare nessuno.</li>
+      <li><b>Buoni regalo</b>Per Natale e per tutto l'anno, con il buono pronto da stampare o da mandare.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Real Fitness. Percorsi, orari, abbonamenti e prezzi d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},d=document;
+  var MAIL='info@realfitness.it',WA='393513399571';
+  var C={posturale:{n:'Ginnastica posturale',c:'#2F5DA8',s:'Postura'},mobilita:{n:'Mobilità e stretching',c:'#E0AC2B',s:'Mobilità'},senior:{n:'Allenamento senior',c:'#3C8A5A',s:'Senior'},atletica:{n:'Preparazione atletica',c:'#C41E26',s:'Atletica'}};
+  var G=[
+    {id:'forma',t:'Rimettermi in forma',s:'Dopo un periodo fermo, con calma ma con costanza.',c:['atletica','mobilita'],p:[['Misurazione della composizione corporea','Si parte dai numeri veri: massa magra, grassa, acqua, con la BIA.'],['Allenamento personalizzato','Una scheda su misura, rivista ogni mese con l\'istruttore.'],['Nutrizionista','Se vuoi, un piano alimentare che va d\'accordo con gli allenamenti.']]},
+    {id:'schiena',t:'Mal di schiena e postura',s:'Rigidità, ore alla scrivania, fastidi che tornano.',c:['posturale','mobilita'],p:[['Valutazione della postura','Come stai in piedi, come ti muovi, cosa compensa cosa.'],['Ginnastica o rieducazione posturale','In piccolo gruppo o uno a uno, secondo quello che emerge.'],['Osteopata','Quando serve, nella stessa struttura, senza girare per studi.']]},
+    {id:'sport',t:'Prepararmi per uno sport',s:'Calcio, padel, corsa, sci: arrivare pronti alla stagione.',c:['atletica','mobilita'],p:[['Test di partenza','Forza, resistenza e mobilità, per sapere da dove si comincia.'],['Preparazione atletica','Lavoro specifico per il tuo sport, in piccolo gruppo o personal.'],['Massaggi e stretching','Per recuperare tra un allenamento e l\'altro.']]},
+    {id:'senior',t:'Muovermi dopo i 60',s:'Equilibrio, forza nelle gambe, autonomia.',c:['senior','posturale'],p:[['Colloquio iniziale','Le tue abitudini, eventuali indicazioni del medico, cosa vuoi tornare a fare.'],['Allenamento senior','Gruppi piccoli, ritmo giusto, esercizi spiegati uno per uno.'],['Ginnastica posturale','Per la schiena e le articolazioni, una o due volte a settimana.']]},
+    {id:'mobilita',t:'Muovermi meglio',s:'Meno rigido, più sciolto, senza fare chili di pesi.',c:['mobilita','posturale'],p:[['Valutazione della mobilità','Spalle, anche, schiena: dove sei bloccato.'],['Mobilità e stretching','Lezioni in gruppo, da ripetere anche a casa.'],['Massaggi','Per sciogliere le tensioni più ostinate.']]},
+    {id:'stop',t:'Ripartire dopo uno stop',s:'Dopo un infortunio o un intervento, con l\'ok del tuo medico.',c:['posturale','mobilita'],p:[['Colloquio e valutazione','Cosa è successo, cosa ti ha detto il medico, cosa puoi fare oggi.'],['Rieducazione posturale','Uno a uno, con progressioni misurate.'],['Osteopata e personal','Si torna ad allenarsi davvero, un passo alla volta.']]}
+  ];
+  var DY=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],DS=['Lun','Mar','Mer','Gio','Ven','Sab'];
+  var S=[[0,'09:30','senior'],[0,'13:15','mobilita'],[0,'18:30','posturale'],[0,'19:30','atletica'],
+         [1,'08:00','posturale'],[1,'10:00','senior'],[1,'18:00','mobilita'],[1,'20:00','atletica'],
+         [2,'09:30','senior'],[2,'13:15','posturale'],[2,'18:30','atletica'],[2,'19:30','mobilita'],
+         [3,'08:00','mobilita'],[3,'10:00','senior'],[3,'18:00','posturale'],[3,'20:00','atletica'],
+         [4,'09:30','senior'],[4,'13:15','mobilita'],[4,'18:30','posturale'],
+         [5,'10:00','posturale'],[5,'11:00','atletica']];
+  var goal=null,filt=null,day=Math.min(5,Math.max(0,(new Date().getDay()+6)%7));
+
+  /* obiettivi */
+  $('goals').innerHTML=G.map(function(g){return '<button type="button" aria-pressed="false" data-id="'+g.id+'"><i></i><b>'+g.t+'</b><span>'+g.s+'</span></button>'}).join('');
+  function path(){
+    var el=$('path');
+    if(!goal){el.innerHTML='<div><h3>Il tuo primo mese</h3><p>Tocca un obiettivo qui sopra: compaiono i tre passi con cui di solito si parte, i corsi da guardare negli orari e la prova con l\'obiettivo già scritto.</p></div><div class="small">Percorsi d\'esempio: li scrivete voi, con le vostre parole.</div>';return}
+    el.innerHTML='<div><h3>'+goal.t+'</h3><p>Ecco come potrebbe essere il primo mese. Lo decidete insieme all\'istruttore dopo la prova.</p><p style="margin-top:14px">'+goal.c.map(function(k){return '<span style="display:inline-flex;align-items:center;margin:0 14px 6px 0;font-weight:600"><i class="pl" style="--c:'+C[k].c+'"></i>'+C[k].n+'</span>'}).join('')+'</p></div>'+
+      '<div><ol class="steps">'+goal.p.map(function(x){return '<li><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div></li>'}).join('')+'</ol>'+
+      '<div class="pathgo" style="margin-top:16px"><a class="btn red" href="#prova">Prenota la prova con questo obiettivo</a><a class="btn" href="#orari">Vedi i corsi negli orari</a></div></div>';
+  }
+  $('goals').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    goal=G.filter(function(g){return g.id===b.getAttribute('data-id')})[0];
+    [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});
+    filt=goal.c.slice();path();board();legend();$('tgoal').value=goal.t;tmsg();
+  });
+
+  /* orari */
+  function legend(){
+    var keys=Object.keys(C);
+    $('legend').innerHTML='<button type="button" aria-pressed="'+(!filt)+'" data-k="">Tutti i corsi</button>'+keys.map(function(k){var on=!!filt&&filt.indexOf(k)>-1;return '<button type="button" aria-pressed="'+on+'" data-k="'+k+'"><i class="pl" style="--c:'+C[k].c+'"></i>'+C[k].s+'</button>'}).join('');
+  }
+  function board(){
+    $('days').innerHTML=DS.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===day)+'" aria-controls="day'+i+'" id="tab'+i+'" data-d="'+i+'">'+x+'</button>'}).join('');
+    $('board').innerHTML=DY.map(function(n,i){var list=S.filter(function(s){return s[0]===i}),vis=list.filter(function(s){return !filt||filt.indexOf(s[2])>-1});
+      return '<div class="day'+(i===day?' on':'')+'" id="day'+i+'" role="tabpanel" aria-labelledby="tab'+i+'"><h3>'+n+'</h3>'+
+        (vis.length?list.map(function(s){var on=!filt||filt.indexOf(s[2])>-1;return '<div class="ses'+(on?'':' off')+'" style="--c:'+C[s[2]].c+'"><time>'+s[1]+'</time><div><b>'+C[s[2]].n+'</b><small>50 min · piccolo gruppo</small></div></div>'}).join(''):'<p class="empty">Nessuno di questi corsi oggi: guarda gli altri giorni.</p>')+'</div>'}).join('');
+  }
+  $('legend').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');filt=k?[k]:null;legend();board()});
+  $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;day=+b.getAttribute('data-d');board();$('tab'+day).focus()});
+  $('days').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;day=(day+(e.key==='ArrowRight'?1:5))%6;board();$('tab'+day).focus()});
+
+  /* abbonamento sala */
+  d.querySelector('.per').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});var p=b.getAttribute('data-p').split('|');$('sp').textContent=p[0]+' €';$('spl').textContent=p[1]});
+
+  /* regalo */
+  function gift(){
+    var b=d.querySelector('#gopts [aria-pressed=true]'),w=b.getAttribute('data-g'),to=$('gto').value.trim(),fr=$('gfrom').value.trim();
+    $('gw').textContent=w;$('gt').textContent=to||'…';$('gf').textContent=fr||'…';
+    var m='Ciao Real Fitness, vorrei regalare '+w.charAt(0).toLowerCase()+w.slice(1)+(to?' a '+to:'')+(fr?', da parte di '+fr:'')+'.\nPosso passare a ritirare il buono in palestra prima di Natale, o me lo mandate per email da stampare?\nGrazie!';
+    $('gmsg').textContent=m;$('gmail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Buono regalo di Natale')+'&body='+encodeURIComponent(m);$('gwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  }
+  $('gopts').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});gift()});
+  ['gto','gfrom'].forEach(function(id){$(id).addEventListener('input',gift)});
+
+  /* prova */
+  $('tgoal').innerHTML='<option>Non lo so ancora</option>'+G.map(function(g){return '<option>'+g.t+'</option>'}).join('');
+  $('tdays').innerHTML=DY.map(function(n,i){return '<button type="button" aria-pressed="'+(i===1||i===3)+'" data-n="'+n.toLowerCase()+'">'+DS[i]+'</button>'}).join('');
+  function multi(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');tmsg()})}
+  multi('tdays');
+  $('tslot').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});tmsg()});
+  function tmsg(){
+    var days=[].filter.call($('tdays').children,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.getAttribute('data-n')});
+    var sl=d.querySelector('#tslot [aria-pressed=true]'),n=$('tname').value.trim(),t=$('ttel').value.trim(),g=$('tgoal').value;
+    var m='Ciao Real Fitness, vorrei prenotare la prova gratuita.\nObiettivo: '+g.toLowerCase()+'\nGiorni: '+(days.length?days.join(', '):'quando c\'è posto')+'\nFascia: '+(sl?sl.textContent.toLowerCase():'indifferente')+(n?'\nNome: '+n:'')+(t?'\nTelefono: '+t:'')+'\nGrazie!';
+    $('tmsg').textContent=m;$('tmail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Prova gratuita'+(g!=='Non lo so ancora'?': '+g.toLowerCase():''))+'&body='+encodeURIComponent(m);$('twa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  }
+  ['tgoal','tname','ttel'].forEach(function(id){$(id).addEventListener('input',tmsg);$(id).addEventListener('change',tmsg)});
+
+  path();legend();board();gift();tmsg();
+})();
+</script>
+</body>
+</html>
