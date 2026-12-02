@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panificio F.lli Carta, Sedilo · carasau, guttiau e dolci sardi spediti in tutta Italia</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Qua;src:url(../lib/fonts/quando-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gen;src:url(../lib/fonts/gentium-plus-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gen;src:url(../lib/fonts/gentium-plus-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Gen;src:url(../lib/fonts/gentium-plus-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* la bocca del forno di notte, la brace, la semola di grano duro, la crosta tostata, il lago Omodeo a due passi da Sedilo */
+  --forno:#2A211C; --forno2:#3A2D25; --brace:#E0752D; --grano:#E9B84F; --crosta:#8F4E1E;
+  --omodeo:#1F5A5C; --omodeo2:#174647; --farina:#FFFFFF; --panel:#F3EEE6; --ink:#231C17; --mut:#5E544C; --rule:#231C1722;
+  --h:Qua,Georgia,serif; --b:Gen,Georgia,serif; --pad:clamp(18px,4.4vw,56px);
+}
+body{font:400 19px/1.55 var(--b);color:var(--ink);background:var(--farina)}
+:focus-visible{outline:3px solid var(--grano);outline-offset:3px}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;font-synthesis:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+
+/* testata fissa */
+.bar{position:sticky;top:0;z-index:50;background:var(--forno);color:#F6EBDD;border-bottom:1px solid #ffffff14}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:400 19px/1.05 var(--h)}
+.mark small{display:block;font:italic 400 15px/1.2 var(--b);color:#CDBBA6;margin-top:2px}
+.bag{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:999px;background:var(--grano);color:var(--forno);font:700 16px var(--b)}
+.bag b{background:var(--forno);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.bag.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.08)}}
+
+/* forno */
+.hero{background:var(--forno);color:#F6EBDD;padding-top:clamp(30px,4.6vw,56px);overflow:hidden;text-align:center}
+.hero h1{font-size:clamp(40px,5.2vw,74px);color:#fff;max-width:16ch;margin-inline:auto}
+.hero .sub{font:italic 400 clamp(20px,2vw,26px)/1.3 var(--b);color:var(--grano);margin-top:16px}
+.hero .lead{max-width:46ch;margin:18px auto 0;color:#D8C9B8}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px/1 var(--b);text-decoration:none;cursor:pointer;border:1.5px solid transparent}
+.btn.g{background:var(--grano);color:var(--forno)}
+.btn.g:hover{background:#F2C767}
+.btn.l{border-color:#ffffff59;color:#fff}
+.btn.l:hover{border-color:#fff}
+.btn.t{background:var(--omodeo);color:#fff}
+.btn.t:hover{background:var(--omodeo2)}
+.btn.o{border-color:var(--ink);color:var(--ink)}
+.oven{max-width:780px;margin:clamp(26px,4vw,44px) auto 0}
+.oven svg{width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;margin:0 auto;padding:22px var(--pad) clamp(44px,6vw,72px);counter-reset:s;text-align:left}
+.steps li{counter-increment:s;border-top:2px solid #ffffff26;padding-top:12px;color:#CDBBA6;font-size:16.5px;line-height:1.4}
+.steps li:before{content:counter(s);display:block;font:400 22px/1 var(--h);color:#8C7764;margin-bottom:6px}
+.steps li b{display:block;color:#fff;font-weight:400;font-family:var(--h);font-size:17px;margin-bottom:2px}
+
+/* la sequenza del carasau: si gonfia, si apre in due fogli, finisce sulla pila */
+.dome,.sheetB{transform-box:fill-box}
+.dome{transform-origin:50% 100%;transform:translate(0,0) scale(1,.06)}
+.sheetB{transform-origin:50% 50%}
+.glow{opacity:.55}
+.js.is-in .dome{animation:puff 4.2s cubic-bezier(.45,.05,.3,1) .5s both}
+.js.is-in .sheetB{animation:slide 4.2s cubic-bezier(.45,.05,.3,1) .5s both}
+.js.is-in .glow{animation:glow 4.2s ease .5s both}
+@keyframes puff{0%{transform:translate(0,0) scale(1,.06)}26%{transform:translate(0,0) scale(1,1.07)}33%{transform:translate(0,0) scale(1,1)}50%{transform:translate(0,0) scale(1,1)}63%{transform:translate(0,-52px) scale(1,.06)}72%{transform:translate(0,-52px) scale(1,.06)}100%{transform:translate(290px,-31px) scale(.57,.06)}}
+@keyframes slide{0%,72%{transform:none}100%{transform:translate(290px,-25px) scale(.57)}}
+@keyframes glow{0%{opacity:.55}30%{opacity:1}70%{opacity:.85}100%{opacity:.6}}
+.js .steps li{transition:color .5s,border-color .5s}
+.js.is-in .steps li{animation:stp 4.2s both}
+.js.is-in .steps li:nth-child(1){animation-delay:0s}
+.js.is-in .steps li:nth-child(2){animation-delay:.9s}
+.js.is-in .steps li:nth-child(3){animation-delay:2.7s}
+.js.is-in .steps li:nth-child(4){animation-delay:3.6s}
+@keyframes stp{0%{border-color:#ffffff26}8%,100%{border-color:var(--grano)}}
+
+/* listino */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:26px}
+.sh h2{font-size:clamp(36px,4.8vw,62px)}
+.sh p{color:var(--mut);max-width:46ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--rule);font-size:17px}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.tile{display:flex;flex-direction:column;border-radius:20px;background:var(--panel);padding:14px 14px 16px}
+.tile[hidden]{display:none}
+.tile .pic{aspect-ratio:4/3;display:grid;place-items:center;border-radius:14px;background:#fff}
+.tile .pic svg{width:86%;height:auto}
+.tile h3{font-size:21px;margin-top:14px}
+.tile .d{color:var(--mut);font-size:16px;line-height:1.4;margin-top:6px}
+.tile .x{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.tile .pr{font:400 20px var(--h)}
+.tile.gift{background:#F4E7C8}
+.step{display:flex;align-items:center;background:#fff;border-radius:999px;padding:2px}
+.step button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.step button:hover{background:var(--panel)}
+.step button:disabled{opacity:.3;cursor:default;background:none}
+.step output{min-width:28px;text-align:center;font-weight:700}
+.note{color:var(--mut);font-size:16px;margin-top:20px;max-width:70ch}
+
+/* come arriva */
+.how{background:var(--panel)}
+.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);counter-reset:h}
+.how li{counter-increment:h;border-top:2px solid var(--ink);padding-top:16px}
+.how li:before{content:counter(h);font:400 40px/1 var(--h);color:var(--crosta);display:block;margin-bottom:10px}
+.how li b{display:block;font:400 23px/1.2 var(--h);margin-bottom:8px}
+.how li p{color:var(--mut);font-size:17.5px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(34px,5vw,56px)}
+.facts div{background:#fff;border-radius:16px;padding:18px 18px 20px}
+.facts b{display:block;font:400 26px/1.1 var(--h);color:var(--omodeo)}
+.facts span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
+
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.home h2{font-size:clamp(34px,4.4vw,56px)}
+.home p{color:var(--mut);margin-top:14px;max-width:46ch}
+.home .btn{margin-top:22px}
+.map svg{width:100%;height:auto;max-width:300px;max-height:440px;margin-inline:auto}
+
+/* il pacco */
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:999px;background:var(--omodeo);color:#fff;font:700 16.5px var(--b);box-shadow:0 14px 30px -12px #231C1799;transition:transform .35s,opacity .35s}
+.fab b{background:var(--grano);color:var(--forno);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.fab.off{transform:translateY(90px);opacity:0;pointer-events:none}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(500px,100%);max-width:100%;height:100%;max-height:100%;background:var(--farina);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a1410a6}
+dialog[open]{animation:inR .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{transform:translateX(40px);opacity:0}}
+.dl{padding:22px clamp(18px,4vw,30px) 30px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--farina);padding:14px 0 12px;margin-top:-14px;z-index:2;border-bottom:1px solid var(--rule)}
+.dh h2{font-size:30px}
+.cl{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule)}
+.items{margin-top:10px}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.items li span{color:var(--mut);font-size:16px}
+.items .step{grid-column:1;justify-self:start;background:var(--panel)}
+.items .sum{grid-column:2;grid-row:1/3;align-self:center;font-weight:700}
+.empty{color:var(--mut);padding:16px 0}
+.free{margin-top:16px;background:var(--panel);border-radius:14px;padding:14px 16px;font-size:16.5px}
+.free i{display:block;height:8px;border-radius:4px;background:#fff;margin-top:10px;overflow:hidden}
+.free i span{display:block;height:100%;background:var(--omodeo);width:0;transition:width .5s}
+.tot{margin-top:14px}
+.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot div:last-child{font:400 24px var(--h);border-top:1.5px solid var(--ink);margin-top:6px;padding-top:10px}
+.form{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form h3{grid-column:1/-1;font-size:22px;margin-top:6px}
+.form label{display:grid;gap:6px;font-size:16px;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.form input,.form textarea{width:100%;min-height:50px;border:1.5px solid var(--rule);border-radius:12px;padding:10px 14px;font:400 18px var(--b);color:var(--ink);background:#fff}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--omodeo)}
+.form input[aria-invalid=true]{border-color:#B3261E}
+.err{grid-column:1/-1;color:#B3261E;font-size:16px;min-height:0}
+.form .btn{grid-column:1/-1;width:100%;margin-top:4px}
+.fine{grid-column:1/-1;color:var(--mut);font-size:15.5px;line-height:1.45}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr 1fr;row-gap:20px}
+  .how ol,.facts,.home{grid-template-columns:minmax(0,1fr)}
+  .mark{font-size:17px}
+  .bag span{display:none}
+  .tile{padding:10px 10px 12px;border-radius:16px}
+  .tile h3{font-size:19px}
+  .tile .d{font-size:15px}
+  .tile .x{flex-direction:column;align-items:stretch}
+  .tile .step{justify-content:space-between}
+  dialog{width:100%}
+  dialog[open]{animation-name:inB}
+}
+@keyframes inB{from{transform:translateY(40px);opacity:0}}
+@media (max-width:420px){.form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .dome{animation:none!important;transform:translate(290px,-31px) scale(.57,.06)}
+  .sheetB{animation:none!important;transform:translate(290px,-25px) scale(.57)}
+  .js.is-in .steps li,.js.is-in .glow{animation:none}
+  .fab,.free i span{transition:none}
+  dialog[open],.bag.bump{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per il Panificio Fratelli Carta" data-note="Anteprima preparata da Umbra per il Panificio F.lli Carta. Titolo, sottotitolo ed email sono quelli della vostra pagina; prodotti, prezzi, spese di spedizione e date sono d'esempio. L'ordine non passa da nessun server: si apre un'email già scritta.">
+
+<div class="bar">
+  <div class="w">
+    <a class="mark" href="#"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#3A2D25"/><ellipse cx="32" cy="42" rx="20" ry="4" fill="#E9B84F"/><ellipse cx="32" cy="37" rx="20" ry="4" fill="#D8A440"/><ellipse cx="32" cy="32" rx="20" ry="4" fill="#E9B84F"/><path d="M14 27c4-12 32-12 36 0" fill="none" stroke="#E0752D" stroke-width="2.4" stroke-linecap="round"/></svg><span>Panificio F.lli Carta<small>Sedilo, Sardegna</small></span></a>
+    <button class="bag" id="bag" type="button" aria-haspopup="dialog" aria-label="Apri il pacco"><span>Il pacco</span><b id="bagn">0</b></button>
+  </div>
+</div>
+
+<header class="hero" data-dark>
+  <div class="w">
+    <h1><span class="ln"><span class="li" style="--i:1">Il sapore autentico</span></span><span class="ln"><span class="li" style="--i:2">della Sardegna</span></span></h1>
+    <p class="sub fx" style="--i:3">dal grano alla tavola</p>
+    <p class="lead fx" style="--i:4">Pane carasau, guttiau e i dolci delle feste del Panificio Fratelli Carta, a Sedilo. Si ordinano da qui e arrivano a casa, in tutta Italia: anche come regalo di Natale.</p>
+    <div class="cta fx" style="--i:5"><a class="btn g" href="#listino">Scegli cosa spedire</a><a class="btn l" href="#regali">I regali di Natale</a></div>
+  </div>
+  <div class="oven fx" style="--i:3">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Animazione: nel forno il disco di pasta si gonfia, si apre in due fogli e i fogli finiscono sulla pila del carasau">
+      <defs>
+        <radialGradient id="fire" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#F2A043"/><stop offset=".45" stop-color="#B4521E"/><stop offset="1" stop-color="#3A2D25"/></radialGradient>
+        <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C26A"/><stop offset="1" stop-color="#C98A35"/></linearGradient>
+      </defs>
+      <path d="M40 262V160C40 70 120 22 240 22S440 70 440 160V262Z" fill="#4A3A2F"/>
+      <path d="M70 262V168C70 96 140 56 240 56S410 96 410 168V262Z" fill="#1E1713"/>
+      <path class="glow" d="M70 262V168C70 96 140 56 240 56S410 96 410 168V262Z" fill="url(#fire)"/>
+      <g fill="#5A4738"><rect x="40" y="128" width="30" height="16" rx="2"/><rect x="410" y="128" width="30" height="16" rx="2"/><rect x="52" y="86" width="28" height="16" rx="2" transform="rotate(-28 66 94)"/><rect x="400" y="86" width="28" height="16" rx="2" transform="rotate(28 414 94)"/><rect x="226" y="22" width="28" height="18" rx="2"/></g>
+      <rect x="20" y="232" width="600" height="10" rx="3" fill="#6B5444"/><rect x="0" y="242" width="640" height="58" fill="#2A211C"/>
+      <g>
+        <ellipse cx="530" cy="228" rx="80" ry="5.5" fill="#C98A35"/><ellipse cx="530" cy="222" rx="80" ry="5.5" fill="#E2AE55"/><ellipse cx="530" cy="216" rx="80" ry="5.5" fill="#D29A42"/><ellipse cx="530" cy="210" rx="80" ry="5.5" fill="#E9B84F"/>
+        <g fill="#8F4E1E" opacity=".7"><circle cx="500" cy="210" r="1.6"/><circle cx="548" cy="209" r="1.3"/><circle cx="566" cy="211" r="1.7"/><circle cx="520" cy="212" r="1.1"/></g>
+      </g>
+      <ellipse class="sheetB" cx="240" cy="228" rx="140" ry="9" fill="#E2AE55"/>
+      <g class="dome">
+        <path d="M100 228C108 112 372 112 380 228Z" fill="url(#crust)"/>
+        <g fill="#8F4E1E" opacity=".75"><circle cx="170" cy="190" r="3"/><circle cx="238" cy="160" r="2.6"/><circle cx="300" cy="178" r="3.2"/><circle cx="330" cy="204" r="2.4"/><circle cx="205" cy="212" r="2.2"/><circle cx="270" cy="200" r="2"/></g>
+        <path d="M150 170C190 142 250 136 292 146" fill="none" stroke="#FFE3A3" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <ol class="steps">
+    <li><b>Si stende</b>un disco sottile di semola di grano duro</li>
+    <li><b>Si gonfia</b>nel forno caldo, come un pallone</li>
+    <li><b>Si apre</b>in due fogli, tagliati a mano lungo il bordo</li>
+    <li><b>Si tosta</b>di nuovo, e diventa carasau</li>
+  </ol>
+</header>
+
+<main>
+<section class="sec" id="listino" aria-labelledby="h-l">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-l">Il listino da spedire</h2>
+      <p>Scegliete pane, dolci o una cassetta regalo: tutto finisce nel pacco, e l'ordine parte con un'email già scritta. Prodotti e prezzi d'esempio.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filtra il listino">
+      <button type="button" aria-pressed="true" data-f="">Tutto</button><button type="button" aria-pressed="false" data-f="pane">Pane</button><button type="button" aria-pressed="false" data-f="dolci">Dolci</button><button type="button" aria-pressed="false" data-f="regali">Regali di Natale</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="regali">Le cassette regalo si possono spedire direttamente a chi le riceve, con un biglietto scritto da voi: lo indicate nel pacco, alla voce «È un regalo».</p>
+  </div>
+</section>
+
+<section class="sec how" aria-labelledby="h-h">
+  <div class="w">
+    <div class="sh"><h2 id="h-h">Come arriva a casa</h2><p>Tre passaggi, sempre gli stessi. Tempi e costi sono d'esempio: li decidete voi e si cambiano in un minuto.</p></div>
+    <ol>
+      <li><b>Mandate l'ordine</b><p>Dal pacco si apre un'email con prodotti, indirizzo e totale già scritti. La controllate e la inviate.</p></li>
+      <li><b>Vi rispondiamo</b><p>Confermiamo disponibilità e totale, con le istruzioni per il pagamento con bonifico o link.</p></li>
+      <li><b>Parte il pacco</b><p>Il carasau viaggia bene: imballato a strati, arriva intero con il corriere in pochi giorni lavorativi.</p></li>
+    </ol>
+    <div class="facts">
+      <div><b>8,90 €</b><span>spedizione in tutta Italia, gratuita sopra i 49 €</span></div>
+      <div><b>15 dicembre</b><span>ultimo giorno per ordinare e ricevere prima di Natale</span></div>
+      <div><b>Regalo</b><span>spedizione diretta a chi lo riceve, con il vostro biglietto</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-s">
+  <div class="w home">
+    <div>
+      <h2 id="h-s">Panificio Fratelli Carta, Sedilo</h2>
+      <p>Nel cuore della Sardegna, nella provincia di Oristano. Per ordini grandi, per i negozi e per tutte le domande, si scrive qui.</p>
+      <a class="btn t" href="mailto:info@panificiocarta.com?subject=Informazioni%20dal%20sito">Scrivi a info@panificiocarta.com</a>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="30 10 240 390"><path d="M61.5 65.5 L84.5 85.0 L120.1 73.0 L138.5 59.5 L175.2 25.0 L197.1 34.0 L213.2 38.5 L228.1 61.0 L213.2 73.0 L237.3 86.5 L245.3 125.5 L236.1 154.0 L225.8 169.0 L235.0 221.5 L229.2 256.0 L225.8 316.0 L213.2 346.0 L166.0 331.0 L151.1 364.0 L135.0 379.0 L113.2 380.5 L101.7 368.5 L82.2 358.0 L82.2 329.5 L86.8 293.5 L90.2 247.0 L101.7 229.0 L89.1 232.0 L82.2 205.0 L93.7 166.0 L74.1 127.0 L56.9 125.5 L61.5 98.5Z" fill="#F3EEE6" stroke="#231C17" stroke-width="2" stroke-linejoin="round"/><path d="M140 196c4-5 10-4 13 0s2 9-3 9-11-4-10-9z" fill="#1F5A5C" opacity=".6"/><circle cx="144" cy="185" r="6" fill="#1F5A5C"/><circle cx="144" cy="185" r="14" fill="none" stroke="#1F5A5C" stroke-width="2" opacity=".45"/><text x="162" y="182" font-family="Qua,Georgia,serif" font-size="17" fill="#231C17">Sedilo</text><text x="160" y="214" font-family="Gen,Georgia,serif" font-style="italic" font-size="13.5" fill="#5E544C">lago Omodeo</text></svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<button class="fab off" id="fab" type="button" aria-haspopup="dialog"><span id="fabt">Il pacco</span><b id="fabn">0</b></button>
+
+<dialog id="dlg" aria-labelledby="h-p">
+  <div class="dl">
+    <div class="dh"><h2 id="h-p">Il pacco</h2><button class="cl" type="button" id="close" aria-label="Chiudi il pacco"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <ul class="items" id="items" aria-live="polite"></ul>
+    <div class="free" id="free"><span id="freet"></span><i><span id="freeb"></span></i></div>
+    <div class="tot" id="tot"></div>
+    <form class="form" id="form" novalidate>
+      <h3>Dove lo spediamo</h3>
+      <label class="full">Nome e cognome<input id="f-n" autocomplete="name" required></label>
+      <label class="full">Via e numero civico<input id="f-a" autocomplete="street-address" required></label>
+      <label>CAP<input id="f-c" autocomplete="postal-code" inputmode="numeric" maxlength="5" required></label>
+      <label>Città e provincia<input id="f-t" autocomplete="address-level2" required></label>
+      <label class="full">Telefono per il corriere<input id="f-p" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label class="full" style="grid-template-columns:auto 1fr;align-items:center;gap:12px;color:var(--ink)"><input id="f-g" type="checkbox" style="width:24px;min-height:24px;height:24px;accent-color:#1F5A5C">È un regalo: spedite direttamente a chi lo riceve</label>
+      <label class="full" id="f-bw" hidden>Il biglietto da mettere nel pacco<textarea id="f-b" maxlength="240" placeholder="Buon Natale da tutti noi!"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn t" type="submit">Invia l'ordine per email</button>
+      <p class="fine">Si apre la vostra app di posta con l'ordine già scritto per info@panificiocarta.com: lo controllate e lo inviate voi. Il pagamento si concorda nella risposta.</p>
+    </form>
+  </div>
+</dialog>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del panificio, con un piccolo negozio che spedisce in tutta Italia.</h2>
+    <ul>
+      <li><b>Sito e negozio</b>Pane, dolci e cassette regalo con prezzi, pesi e spese di spedizione chiare, comodo da usare dal telefono.</li>
+      <li><b>Ordine guidato</b>Il pacco raccoglie prodotti e indirizzo e vi arriva come email ordinata; quando vorrete, anche il pagamento online.</li>
+      <li><b>Contenuti aggiornabili</b>Prezzi, prodotti finiti, date di Natale e spese di spedizione li cambiate voi in un minuto.</li>
+      <li><b>Logo, se serve</b>Se volete un marchio pensato anche per sacchetti ed etichette, lo disegniamo insieme.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Panificio F.lli Carta. Prodotti, prezzi, spedizioni e date d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var MAIL='info@panificiocarta.com',SHIP=8.9,FREE=49;
+  function eur(n){return n.toLocaleString('it-IT',{style:'currency',currency:'EUR'})}
+  var K='#231C17';
+  /* disegni dei prodotti */
+  function sheets(n,tint,extra){var s='';for(var i=0;i<n;i++){var y=70-i*7,c=i%2?tint[0]:tint[1];s+='<path d="M14 '+y+'c10-5 30-6 46-5s34 0 46 5c-10 5-30 6-46 5s-36 0-46-5z" fill="'+c+'" stroke="'+K+'" stroke-width="1.2"/>'}return s+(extra||'')}
+  var ART={
+    carasau:sheets(5,['#E2AE55','#EDC06A'],'<g fill="#8F4E1E" opacity=".75"><circle cx="40" cy="41" r="1.6"/><circle cx="70" cy="40" r="1.3"/><circle cx="86" cy="43" r="1.7"/></g>'),
+    carasau2:sheets(8,['#E2AE55','#EDC06A'],'<g fill="#8F4E1E" opacity=".75"><circle cx="44" cy="20" r="1.6"/><circle cx="72" cy="19" r="1.3"/></g>'),
+    guttiau:sheets(5,['#D7A94C','#E5BB5E'],'<g fill="#fff"><circle cx="36" cy="41" r="1.8"/><circle cx="52" cy="39" r="1.4"/><circle cx="66" cy="42" r="1.9"/><circle cx="80" cy="40" r="1.4"/><circle cx="92" cy="43" r="1.6"/></g><path d="M30 44c20-4 44-4 64 0" stroke="#B9A21E" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+    papassini:(function(){var s='';[[36,56,-10],[64,48,8],[88,60,-4]].forEach(function(p){s+='<g transform="translate('+p[0]+' '+p[1]+') rotate('+p[2]+')"><path d="M0-20 18 0 0 20-18 0z" fill="#C98A35" stroke="'+K+'" stroke-width="1.2"/><path d="M0-16 14 0 0 16-14 0z" fill="#FBF6EA"/><circle cx="-4" cy="-4" r="1.5" fill="#C0392B"/><circle cx="5" cy="2" r="1.5" fill="#1F5A5C"/><circle cx="-2" cy="7" r="1.4" fill="#E9B84F"/><circle cx="3" cy="-9" r="1.3" fill="#2E7D4F"/></g>'});return s})(),
+    amaretti:(function(){var s='';[[34,58],[60,52],[86,58],[48,40],[74,38]].forEach(function(p){s+='<g transform="translate('+p[0]+' '+p[1]+')"><path d="M-14 6c0-12 6-18 14-18s14 6 14 18z" fill="#E3B676" stroke="'+K+'" stroke-width="1.2"/><path d="M-6-4l4 4 4-6" stroke="#9A6427" stroke-width="1.3" fill="none"/><circle cx="-6" cy="2" r="1" fill="#fff"/><circle cx="5" cy="3" r="1" fill="#fff"/></g>'});return s})(),
+    saba:'<path d="M18 66c0-24 18-40 42-40s42 16 42 40c0 6-6 9-14 9H32c-8 0-14-3-14-9z" fill="#5B2E1A" stroke="'+K+'" stroke-width="1.2"/><g fill="#E9D3A6"><ellipse cx="44" cy="40" rx="4" ry="2.4" transform="rotate(-20 44 40)"/><ellipse cx="62" cy="34" rx="4" ry="2.4"/><ellipse cx="78" cy="42" rx="4" ry="2.4" transform="rotate(25 78 42)"/><ellipse cx="54" cy="50" rx="3.6" ry="2.2" transform="rotate(10 54 50)"/><ellipse cx="72" cy="54" rx="3.6" ry="2.2" transform="rotate(-15 72 54)"/></g><path d="M30 52c6-10 14-16 24-18" stroke="#8A4D2E" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    gueffus:(function(){var s='',cs=['#1F5A5C','#E9B84F','#C25B6E','#3E7A4E'];[[32,52],[60,44],[88,52],[46,66],[74,66]].forEach(function(p,i){var c=cs[i%4];s+='<g transform="translate('+p[0]+' '+p[1]+')"><path d="M-17-4l-6-6v20l6-6zM17-4l6-6v20l-6-6z" fill="'+c+'" stroke="'+K+'" stroke-width="1"/><circle r="10" fill="'+c+'" stroke="'+K+'" stroke-width="1.2"/><path d="M-5-4c3-2 6-2 8 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/></g>'});return s})(),
+    cassetta:'<path d="M16 46h88l-6 30H22z" fill="#C79A61" stroke="'+K+'" stroke-width="1.3"/><path d="M16 46l8-10h72l8 10" fill="#B4864F" stroke="'+K+'" stroke-width="1.3"/>'+'<g transform="translate(14 -14) scale(.5)">'+sheets(4,['#E2AE55','#EDC06A'])+'</g><g transform="translate(58 6) scale(.42)"><path d="M18 66c0-24 18-40 42-40s42 16 42 40c0 6-6 9-14 9H32c-8 0-14-3-14-9z" fill="#5B2E1A" stroke="'+K+'" stroke-width="2"/></g><path d="M22 58h76M24 68h72" stroke="#9C6E37" stroke-width="1.6"/><path d="M60 46c-8-10-20-12-22-4s14 6 22 4c8 2 24 4 22-4s-14-6-22 4z" fill="#C25B6E" stroke="'+K+'" stroke-width="1.2"/>',
+    cassetta2:'<path d="M16 46h88l-6 30H22z" fill="#1F5A5C" stroke="'+K+'" stroke-width="1.3"/><path d="M16 46l8-10h72l8 10" fill="#174647" stroke="'+K+'" stroke-width="1.3"/><g transform="translate(26 18) scale(.5)"><path d="M0-20 18 0 0 20-18 0z" fill="#C98A35" stroke="'+K+'" stroke-width="2"/><path d="M0-16 14 0 0 16-14 0z" fill="#FBF6EA"/></g><g transform="translate(50 26)"><circle r="7" fill="#E9B84F" stroke="'+K+'" stroke-width="1"/></g><g transform="translate(66 22)"><circle r="7" fill="#C25B6E" stroke="'+K+'" stroke-width="1"/></g><g transform="translate(86 28)"><path d="M-10 4c0-8 4-12 10-12s10 4 10 12z" fill="#E3B676" stroke="'+K+'" stroke-width="1"/></g><path d="M22 58h76M24 68h72" stroke="#0F3A3B" stroke-width="1.6"/><path d="M60 46c-8-10-20-12-22-4s14 6 22 4c8 2 24 4 22-4s-14-6-22 4z" fill="#E9B84F" stroke="'+K+'" stroke-width="1.2"/>'
+  };
+  var P=[
+    {id:'car',c:'pane',n:'Pane carasau',d:'500 g di sfoglie sottili, croccanti a lungo',p:4.8,a:'carasau'},
+    {id:'car1',c:'pane',n:'Carasau per la famiglia',d:'1 kg, il sacchetto grande',p:8.9,a:'carasau2'},
+    {id:'gut',c:'pane',n:'Pane guttiau',d:'400 g, carasau con olio extravergine e sale',p:5.5,a:'guttiau'},
+    {id:'pap',c:'dolci',n:'Papassini',d:'500 g, uva passa e frutta secca, glassa e codette',p:12,a:'papassini'},
+    {id:'ama',c:'dolci',n:'Amaretti sardi',d:'400 g, mandorle e zucchero',p:10.5,a:'amaretti'},
+    {id:'sab',c:'dolci',n:"Pan'e saba",d:'500 g, il pane dolce delle feste con la sapa',p:9.5,a:'saba'},
+    {id:'gue',c:'dolci',n:'Gueffus',d:'300 g di palline di mandorla nella carta colorata',p:9,a:'gueffus'},
+    {id:'cas1',c:'regali',n:'Cassetta «Dal grano alla tavola»',d:"Carasau, guttiau, papassini e un pan'e saba, con il fiocco",p:34,a:'cassetta',g:1},
+    {id:'cas2',c:'regali',n:'Cassetta dei dolci di Natale',d:"Papassini, amaretti, gueffus e pan'e saba",p:39,a:'cassetta2',g:1}
+  ];
+  var q={};P.forEach(function(p){q[p.id]=0});
+  var minus='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',plus='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function stepper(p,pre){return '<div class="step"><button type="button" data-id="'+p.id+'" data-d="-1" aria-label="Togli '+p.n+'"'+(q[p.id]?'':' disabled')+'>'+minus+'</button><output id="'+pre+p.id+'">'+q[p.id]+'</output><button type="button" data-id="'+p.id+'" data-d="1" aria-label="Aggiungi '+p.n+'">'+plus+'</button></div>'}
+  $('grid').innerHTML=P.map(function(p){return '<article class="tile'+(p.g?' gift':'')+'" data-c="'+p.c+'"><div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true">'+ART[p.a]+'</svg></div><h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="x"><span class="pr">'+eur(p.p)+'</span>'+stepper(p,'o-')+'</div></article>'}).join('');
+
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.getAttribute('data-f');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});[].forEach.call($('grid').children,function(t){t.hidden=!!f&&t.getAttribute('data-c')!==f})});
+  document.querySelector('a[href="#regali"]').addEventListener('click',function(){var b=$('tabs').querySelector('[data-f="regali"]');b.click()});
+
+  function change(e){var b=e.target.closest('button[data-id]');if(!b)return;var id=b.getAttribute('data-id');q[id]=Math.max(0,Math.min(20,q[id]+(+b.getAttribute('data-d'))));sync();if(+b.getAttribute('data-d')>0){var g=$('bag');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}}
+  $('grid').addEventListener('click',change);
+  $('items').addEventListener('click',function(e){change(e);var b=e.target.closest('button[data-id]');if(b){var id=b.getAttribute('data-id'),nb=$('items').querySelector('button[data-id="'+id+'"][data-d="'+b.getAttribute('data-d')+'"]');(nb&&!nb.disabled?nb:$('close')).focus()}});
+
+  function sub(){return P.reduce(function(s,p){return s+q[p.id]*p.p},0)}
+  function count(){return P.reduce(function(s,p){return s+q[p.id]},0)}
+  function sync(){
+    var n=count(),s=sub(),sh=n?(s>=FREE?0:SHIP):0;
+    P.forEach(function(p){var o=$('o-'+p.id);o.textContent=q[p.id];o.previousElementSibling.disabled=!q[p.id]});
+    $('bagn').textContent=n;$('fabn').textContent=n;$('fabt').textContent=n?'Il pacco, '+eur(s+sh):'Il pacco';
+    $('fab').classList.toggle('off',!n);
+    var L=P.filter(function(p){return q[p.id]});
+    $('items').innerHTML=L.length?L.map(function(p){return '<li><div>'+p.n+'<br><span>'+eur(p.p)+' l\'uno</span></div><span class="sum">'+eur(p.p*q[p.id])+'</span>'+stepper(p,'d-')+'</li>'}).join(''):'<li class="empty">Il pacco è vuoto: scegliete qualcosa dal listino.</li>';
+    $('free').hidden=!n;
+    $('freet').textContent=s>=FREE?'La spedizione è gratuita.':'Mancano '+eur(FREE-s)+' per la spedizione gratuita.';
+    $('freeb').style.width=Math.min(100,s/FREE*100)+'%';
+    $('tot').innerHTML=n?'<div><span>Prodotti</span><span>'+eur(s)+'</span></div><div><span>Spedizione in Italia</span><span>'+(sh?eur(sh):'gratuita')+'</span></div><div><span>Totale</span><span>'+eur(s+sh)+'</span></div>':'';
+  }
+
+  /* il pacco si apre come pannello */
+  var dlg=$('dlg');
+  function open(){if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');}
+  $('bag').addEventListener('click',open);$('fab').addEventListener('click',open);
+  $('close').addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  $('f-g').addEventListener('change',function(){$('f-bw').hidden=!this.checked});
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();var err=$('err');err.textContent='';
+    ['f-n','f-a','f-c','f-t'].forEach(function(id){$(id).removeAttribute('aria-invalid')});
+    if(!count()){err.textContent='Il pacco è vuoto: aggiungete almeno un prodotto dal listino.';return}
+    var miss=[['f-n','il nome'],['f-a',"l'indirizzo"],['f-c','il CAP'],['f-t','la città']].filter(function(f){return !$(f[0]).value.trim()});
+    if(miss.length){miss.forEach(function(f){$(f[0]).setAttribute('aria-invalid','true')});err.textContent='Manca '+miss.map(function(f){return f[1]}).join(', ')+': servono al corriere.';$(miss[0][0]).focus();return}
+    if(!/^\d{5}$/.test($('f-c').value.trim())){$('f-c').setAttribute('aria-invalid','true');err.textContent='Il CAP ha cinque cifre.';$('f-c').focus();return}
+    var s=sub(),sh=s>=FREE?0:SHIP,gift=$('f-g').checked;
+    var body='Buongiorno, vorrei ordinare:\r\n'+P.filter(function(p){return q[p.id]}).map(function(p){return '- '+q[p.id]+' × '+p.n+' ('+eur(p.p*q[p.id])+')'}).join('\r\n')+
+      '\r\n\r\nProdotti: '+eur(s)+'\r\nSpedizione: '+(sh?eur(sh):'gratuita')+'\r\nTotale: '+eur(s+sh)+
+      '\r\n\r\nSpedire a:\r\n'+$('f-n').value.trim()+'\r\n'+$('f-a').value.trim()+'\r\n'+$('f-c').value.trim()+' '+$('f-t').value.trim()+($('f-p').value.trim()?'\r\nTelefono: '+$('f-p').value.trim():'')+
+      (gift?'\r\n\r\nÈ un regalo: niente prezzi nel pacco.'+($('f-b').value.trim()?'\r\nBiglietto: «'+$('f-b').value.trim()+'»':''):'')+
+      '\r\n\r\nAttendo la conferma con le istruzioni per il pagamento. Grazie!';
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Ordine dal sito: '+count()+(count()>1?' prodotti, ':' prodotto, ')+eur(s+sh))+'&body='+encodeURIComponent(body);
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
