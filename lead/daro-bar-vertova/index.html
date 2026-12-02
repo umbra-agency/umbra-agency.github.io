@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Da.Ro. Bar tavola fredda · via San Rocco 44, Vertova</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Pay;src:url(../lib/fonts/paytone-one-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cha;src:url(../lib/fonts/changa-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  /* le pozze della Val Vertova, la brioche del mattino, il latte della schiuma, il caffè */
+  --ver:#0B6E5F; --ver2:#095A4E; --acq:#A6E3D5; --acq2:#E3F4EF; --bri:#F5B83D; --bri2:#FCE6B4; --lat:#FFFDF8; --caf:#2A1C15; --mut:#5B4E46; --rule:#2A1C151f;
+  --h:Pay,system-ui,sans-serif; --b:Cha,system-ui,sans-serif; --pad:clamp(20px,4.6vw,64px);
+}
+body{font:400 17.5px/1.55 var(--b);color:var(--caf);background:var(--lat)}
+:focus-visible{outline:3px solid var(--bri);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:16px;border:0;font:600 17px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.v{background:var(--ver);color:#fff}
+.btn.v:hover{filter:brightness(1.08)}
+.btn.y{background:var(--bri);color:var(--caf)}
+.btn.o{background:transparent;color:var(--caf);box-shadow:inset 0 0 0 2px var(--caf)}
+.btn.wa{background:#1E8F4F;color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* testata */
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+.top .nm{font:400 26px/1 var(--h);color:var(--ver);text-decoration:none}
+.top .nm span{color:var(--bri)}
+.top nav{display:flex;gap:6px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:600;text-decoration:none}
+.top nav a.ig{background:var(--acq2)}
+
+/* apertura: due punti che cadono al loro posto */
+.hero{padding-block:clamp(12px,3vw,40px) clamp(56px,8vw,110px);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0 clamp(24px,5vw,80px);align-items:end}
+.hero h1{grid-column:1/-1}
+.word{display:block;font:400 clamp(100px,27.5vw,300px)/.86 var(--h);color:var(--ver);letter-spacing:-.035em;white-space:nowrap}
+.word .dt{display:inline-block;color:var(--bri);font-size:1.12em;line-height:0}
+.word .dt.b{color:#58BFA8}
+.js .word .dt{transform:translateY(-1.6em);opacity:0}
+.js.is-in .word .dt{animation:drop 1.15s cubic-bezier(.3,0,.2,1) forwards;animation-delay:calc(.55s + var(--k)*.32s)}
+@keyframes drop{0%{transform:translateY(-1.6em);opacity:0}12%{opacity:1}55%{transform:translateY(0)}68%{transform:translateY(-.22em)}80%{transform:translateY(0)}88%{transform:translateY(-.06em)}100%{transform:translateY(0);opacity:1}}
+.word .ln{padding-bottom:.08em;margin-bottom:-.08em}
+.tag{margin-top:clamp(18px,2.4vw,30px);font:400 clamp(24px,2.7vw,38px)/1.12 var(--h);color:var(--caf);max-width:20ch}
+.hero .lead{margin-top:16px;max-width:44ch;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.now{background:var(--acq2);border-radius:28px;padding:clamp(20px,2.6vw,30px);display:grid;gap:12px;align-self:center}
+.now .st{display:flex;align-items:center;gap:10px;font-weight:700}
+.now .st i{width:11px;height:11px;border-radius:50%;background:#8C807A;flex:none}
+.now.on .st i{background:#1E8F4F;box-shadow:0 0 0 5px #1E8F4F26}
+.now h2{font-size:clamp(28px,2.6vw,36px);color:var(--ver)}
+.now p{color:var(--mut);font-size:16.5px}
+.now svg{width:88px;height:auto}
+
+/* la giornata */
+.day{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.mo{border-radius:30px;padding:clamp(22px,2.8vw,34px);display:flex;flex-direction:column;gap:12px;min-height:360px}
+.mo svg{width:92px;height:92px;margin-bottom:auto}
+.mo h3{font-size:clamp(32px,3vw,44px);margin-top:28px}
+.mo .hr{font-weight:700}
+.mo p{font-size:16.5px}
+.m1{background:var(--bri2)}
+.m2{background:var(--acq)}
+.m3{background:var(--ver);color:#F1FBF8}
+.m3 .hr{color:var(--bri)}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.sh h2{font-size:clamp(40px,5.2vw,74px);color:var(--ver);max-width:14ch}
+.sh p{max-width:44ch;color:var(--mut)}
+
+/* il giro del pranzo */
+.giro{background:var(--ver);color:#F1FBF8}
+.giro .sh h2{color:#fff}
+.giro .sh p{color:#CBEDE4}
+.gg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pane{background:var(--lat);color:var(--caf);border-radius:30px;padding:clamp(18px,2.8vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.pane h3{font:700 16px/1.2 var(--b);color:var(--mut);margin-bottom:10px}
+.ppl{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.05fr) 44px;gap:8px;align-items:center}
+.row .n{width:34px;height:34px;border-radius:50%;background:var(--bri);display:grid;place-items:center;font:400 16px/1 var(--h)}
+.row input,.row select,.pane select,.pane input[type=text]{width:100%;min-height:50px;border-radius:14px;border:2px solid #2A1C1522;background:#fff;padding:0 12px;font:500 16.5px var(--b);color:var(--caf)}
+.row select,.pane select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%232A1C15' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px}
+.row input:focus,.row select:focus,.pane select:focus,.pane input:focus{border-color:var(--ver);outline:none}
+.row button{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.row button:hover{background:#2A1C150f}
+.add{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;border:2px dashed #0B6E5F66;background:transparent;color:var(--ver);font:700 16px var(--b);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:0 16px;border-radius:14px;border:2px solid #2A1C1522;background:#fff;font:600 16px var(--b);color:var(--caf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--caf);border-color:var(--caf);color:#fff}
+label.f{display:grid;gap:8px;font:700 16px/1.2 var(--b);color:var(--mut)}
+.out{background:var(--ver2);border-radius:30px;padding:clamp(18px,2.8vw,30px);display:grid;gap:16px;position:sticky;top:20px}
+.tot{display:flex;flex-wrap:wrap;gap:8px}
+.tot span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#ffffff14;font-weight:600}
+.tot b{font:400 20px/1 var(--h);color:var(--bri)}
+.out .msg{background:#fff;color:var(--caf);border-radius:20px 20px 20px 6px;padding:16px 18px;white-space:pre-line;font-size:16px}
+.out .fine{font-size:14.5px;color:#CBEDE4}
+.out .btn{width:100%}
+
+/* storia */
+.story .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.story h2{font-size:clamp(40px,5.2vw,74px);color:var(--ver)}
+.story p{margin-top:16px;max-width:46ch}
+.story p+p{color:var(--mut)}
+.pc{transform:rotate(-2.2deg);filter:drop-shadow(0 24px 30px #2A1C1526)}
+.pc svg{width:100%;height:auto}
+
+/* proposta */
+.kit{background:var(--acq2)}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--bri);color:var(--caf);font:700 14px/1 var(--b)}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.card{background:#fff;border-radius:30px;padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card header b{font:400 24px/1.1 var(--h);color:var(--ver)}
+.card p{color:var(--mut);font-size:16.5px}
+.lg{background:var(--lat);border-radius:22px;display:grid;place-items:center;padding:clamp(24px,4vw,44px) 12px}
+.lg svg{width:min(100%,400px);height:auto}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.minis>div{border-radius:22px;display:grid;place-items:center;min-height:200px;padding:12px}
+.minis svg{width:100%;height:auto;max-height:190px}
+.wide{grid-column:1/-1}
+.ins{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.ins h3{font-size:clamp(28px,3vw,42px);color:var(--ver)}
+.ins p{margin-top:12px}
+.ins .seg{margin-top:18px}
+.fac{border-radius:22px;overflow:hidden}
+.fac svg{width:100%;height:auto;display:block}
+.fac .aw,.fac .awt{transition:fill .5s}
+.fac .str{transition:opacity .5s;opacity:0}
+.fac[data-v=verde]{--aw:#0B6E5F;--awt:#FFFDF8;--aw2:#095A4E}
+.fac[data-v=brioche]{--aw:#F5B83D;--awt:#2A1C15;--aw2:#D99A22}
+.fac[data-v=righe]{--aw:#FFFDF8;--awt:#0B6E5F;--aw2:#0B6E5F}
+.fac[data-v=righe] .str{opacity:1}
+
+/* orari */
+.ora .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ora h2{font-size:clamp(40px,5.2vw,74px);color:var(--ver)}
+.ora .lead{margin-top:16px;max-width:40ch}
+.ora .cta{margin-top:24px}
+.hrs div{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:17.5px}
+.hrs div:first-child{border-top:2px solid var(--caf)}
+.hrs b{font-weight:700}
+.hrs .today{color:var(--ver);font-weight:700}
+.hrs .today b:after{content:" · oggi";font-weight:500}
+.nb{margin-top:14px;color:var(--mut);font-size:15px}
+
+@media (max-width:900px){
+  .hero .w,.gg,.story .w,.ins,.ora .w{grid-template-columns:minmax(0,1fr)}
+  .day,.kg{grid-template-columns:minmax(0,1fr)}
+  .mo{min-height:0}
+  .mo svg{width:76px;height:76px}
+  .mo h3{margin-top:14px}
+  .out{position:relative;top:0}
+  .now{margin-top:30px;grid-template-columns:64px minmax(0,1fr);column-gap:16px}
+  .now svg{width:64px;grid-row:1/4}
+  .now .st,.now h2,.now p{grid-column:2}
+  .pc{max-width:560px}
+}
+@media (max-width:520px){
+  .row{grid-template-columns:28px minmax(0,1fr) 44px;grid-template-areas:"n i x" ". s s";row-gap:6px}
+  .row .n{grid-area:n;width:28px;height:28px;font-size:14px}
+  .row input{grid-area:i}
+  .row select{grid-area:s}
+  .row button{grid-area:x}
+  .row{padding-bottom:10px;border-bottom:1px solid var(--rule)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .top nav a.ig{display:none}
+  .minis>div{min-height:160px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .word .dt{transform:none;opacity:1}
+  .js.is-in .word .dt{animation:none}
+  .fac .aw,.fac .awt,.fac .str{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il Da.Ro. Bar di Vertova" data-note="Anteprima preparata da Umbra per il Da.Ro. Bar. Indirizzo, orari, telefono e cosa servite vengono dall'articolo di Valseriana News; il giro del pranzo, gli orari di ritiro e i testi sono d'esempio. Logo e insegna sono una proposta.">
+
+<header class="top">
+  <div class="w">
+    <a class="nm" href="#" aria-label="Da.Ro. Bar, torna su">Da<span>.</span>Ro<span>.</span></a>
+    <nav aria-label="Contatti rapidi">
+      <a class="ig" href="https://www.instagram.com/da.robarvertova/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn v" href="#pranzo" style="min-height:44px;padding:0 16px;font-size:16px">Ordina il pranzo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <h1 id="h1"><span class="vh">Da.Ro. Bar, tavola fredda a Vertova</span><span class="word" aria-hidden="true"><span class="ln" style="display:inline-block"><span class="li" style="--i:1">Da</span></span><span class="dt" style="--k:0">.</span><span class="ln" style="display:inline-block"><span class="li" style="--i:2">Ro</span></span><span class="dt b" style="--k:1">.</span></span></h1>
+    <div>
+      <p class="tag fx" style="--i:3">Bar tavola fredda, aperto tutti i giorni in via San Rocco a Vertova.</p>
+      <p class="lead fx" style="--i:4">Colazioni dalle 6:45, pranzi con pinse, piadine e piatti caldi, aperitivi con la birra alla spina. Il bar storico di via San Rocco 44, riaperto e rinnovato da Daniela, Roberta e Simone.</p>
+      <div class="cta fx" style="--i:5">
+        <a class="btn v" href="#pranzo">Ordina il pranzo</a>
+        <a class="btn o" href="tel:+393246896872">Chiama 324 689 6872</a>
+      </div>
+    </div>
+    <aside class="now fx" style="--i:6" id="now" aria-live="polite">
+      <svg viewBox="0 0 96 96" aria-hidden="true" id="nic"></svg>
+      <p class="st"><i></i><span id="nst">Aperti tutti i giorni</span></p>
+      <h2 id="nh">Adesso al Da.Ro.</h2>
+      <p id="np">Dal lunedì al sabato dalle 6:45 alle 22, la domenica dalle 7:45 alle 21.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="w" aria-labelledby="h-g" style="padding-bottom:clamp(64px,9vw,120px)">
+  <div class="sh"><h2 id="h-g">Dalla prima tazzina alla birra della sera.</h2><p>Tre momenti, un solo bancone. Nessun giorno di chiusura: il bar c'è anche la domenica.</p></div>
+  <div class="day">
+    <article class="mo m1">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 46h46v8a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z" fill="#FFFDF8" stroke="#2A1C15" stroke-width="3"/><path d="M62 50h6a8 8 0 0 1 0 16h-8" fill="none" stroke="#2A1C15" stroke-width="3"/><ellipse cx="39" cy="46" rx="23" ry="5" fill="#8A5A3A" stroke="#2A1C15" stroke-width="3"/><path d="M8 82h64" stroke="#2A1C15" stroke-width="3" stroke-linecap="round"/><path d="M30 34c-4-6 4-8 0-14M44 34c-4-6 4-8 0-14" fill="none" stroke="#2A1C15" stroke-width="2.5" stroke-linecap="round"/><path d="M66 34c6-10 22-10 26 0-4 6-22 6-26 0z" fill="#F5B83D" stroke="#2A1C15" stroke-width="3"/></svg>
+      <h3>Colazione</h3>
+      <p class="hr">Dalle 6:45, la domenica dalle 7:45</p>
+      <p>Caffetteria e colazioni: il momento in cui Vertova vi ha già scoperti.</p>
+    </article>
+    <article class="mo m2">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><ellipse cx="48" cy="50" rx="40" ry="26" fill="#F2D29A" stroke="#2A1C15" stroke-width="3"/><ellipse cx="48" cy="50" rx="32" ry="19" fill="#E9714B"/><g fill="#FFFDF8"><circle cx="34" cy="46" r="6"/><circle cx="56" cy="56" r="7"/><circle cx="62" cy="42" r="5"/></g><g fill="#3E8A4E"><path d="M42 56c4-4 10-2 8 2z"/><path d="M60 50c4-4 8 0 6 2z"/></g><path d="M10 84h76" stroke="#2A1C15" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Pranzo</h3>
+      <p class="hr">Tavola fredda e piatti caldi</p>
+      <p>Hamburger, hot dog, panini, piadine, pinse, tramezzini e toast. Da mangiare lì o da portare in ufficio.</p>
+    </article>
+    <article class="mo m3">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M28 24h36l-4 58H32z" fill="#F5B83D" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"/><path d="M26 24c0-8 8-10 12-6 4-6 14-6 16 0 6-4 14 0 12 6z" fill="#FFFDF8"/><path d="M64 36h6a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7h-7" fill="none" stroke="#FFFDF8" stroke-width="3"/><g fill="#FFFDF8" opacity=".7"><circle cx="40" cy="52" r="2"/><circle cx="50" cy="64" r="2"/><circle cx="44" cy="72" r="1.6"/></g><path d="M12 86h72" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Aperitivo</h3>
+      <p class="hr">Pomeriggio e sera</p>
+      <p>Birra alla spina e qualcosa da stuzzicare, per ritrovarsi in compagnia prima di cena.</p>
+    </article>
+  </div>
+</section>
+
+<section class="giro sec" id="pranzo" aria-labelledby="h-p" data-dark>
+  <div class="w">
+    <div class="sh"><h2 id="h-p">Il pranzo di tutto l'ufficio, in un messaggio.</h2><p>Ognuno sceglie il suo, voi mandate un solo WhatsApp con i nomi e l'ora di ritiro. Al bancone si prepara tutto insieme.</p></div>
+    <div class="gg">
+      <div class="pane">
+        <div><h3 id="h-chi">Chi mangia e cosa</h3><div class="ppl" id="ppl" role="group" aria-labelledby="h-chi"></div></div>
+        <button type="button" class="add" id="add"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Aggiungi una persona</button>
+        <div class="two">
+          <div><h3>Quando</h3><div class="seg" id="qd" role="group" aria-label="Quando"><button type="button" aria-pressed="true" data-v="0">Oggi</button><button type="button" aria-pressed="false" data-v="1">Domani</button></div></div>
+          <label class="f">A che ora<select id="ora"></select></label>
+        </div>
+        <div><h3>Come</h3><div class="seg" id="cm" role="group" aria-label="Ritiro o al tavolo"><button type="button" aria-pressed="true" data-v="r">Passiamo a ritirare</button><button type="button" aria-pressed="false" data-v="t">Mangiamo lì</button></div></div>
+        <div class="two">
+          <label class="f">A nome di<input type="text" id="nm" placeholder="Nome o ditta" maxlength="40"></label>
+          <label class="f">Note<input type="text" id="nt" placeholder="Bibite, senza cipolla…" maxlength="80"></label>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="tot" id="tot"></div>
+        <p class="msg" id="msg"></p>
+        <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Manda l'ordine su WhatsApp</a>
+        <p class="fine">Il bar risponde con la conferma. Piatti come nell'articolo di apertura; orari di ritiro d'esempio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story sec" aria-labelledby="h-s">
+  <div class="w">
+    <div>
+      <h2 id="h-s">Da Genova a Vertova.</h2>
+      <p>Il bar di via San Rocco era chiuso da tredici mesi. Le sorelle Daniela e Roberta Stasi, con Simone, l'hanno riaperto il 21 agosto 2026 e rinnovato quasi tutto: pavimenti, bancone e ambienti.</p>
+      <p>Il 21 novembre la festa d'inaugurazione, con buffet e brindisi per il paese. L'idea è semplice: diventare il bar di riferimento di Vertova, dalla colazione all'aperitivo.</p>
+    </div>
+    <figure class="pc">
+      <svg viewBox="0 0 640 420" role="img" aria-label="Cartolina illustrata: il mare di Genova con la Lanterna che diventa la valle di Vertova, con francobollo e timbro del 21 novembre">
+        <defs><clipPath id="pic"><rect x="24" y="24" width="592" height="372" rx="6"/></clipPath>
+          <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE8F0"/><stop offset="1" stop-color="#FCE6B4"/></linearGradient></defs>
+        <rect width="640" height="420" rx="14" fill="#FFFDF8"/>
+        <g clip-path="url(#pic)">
+          <rect x="0" y="0" width="640" height="420" fill="url(#sk)"/>
+          <path d="M290 420 L330 230 L380 180 L420 210 L470 140 L520 190 L560 160 L640 200 V420z" fill="#7DBFA8"/>
+          <path d="M250 420 L360 260 L420 290 L480 230 L560 280 L640 250 V420z" fill="#3F8F72"/>
+          <path d="M0 300 C80 292 180 312 300 300 L300 420 L0 420z" fill="#2F7FA0"/>
+          <path d="M0 316c40-6 80 6 120 0s80-6 120 0" fill="none" stroke="#BFE8F0" stroke-width="3" opacity=".7"/>
+          <path d="M20 352c40-6 80 6 120 0s80-6 120 0" fill="none" stroke="#BFE8F0" stroke-width="3" opacity=".5"/>
+          <g transform="translate(150 36)"><path d="M86 300l14-30h40l10 30z" fill="#8C7A6A"/>
+          <rect x="104" y="148" width="22" height="122" fill="#F4EFE6" stroke="#2A1C15" stroke-width="2"/>
+          <rect x="100" y="196" width="30" height="8" fill="#2A1C15"/>
+          <rect x="106" y="112" width="18" height="36" fill="#F4EFE6" stroke="#2A1C15" stroke-width="2"/>
+          <rect x="103" y="140" width="24" height="7" fill="#2A1C15"/>
+          <rect x="108" y="96" width="14" height="16" fill="#F5B83D" stroke="#2A1C15" stroke-width="2"/>
+          <path d="M106 96l9-10 9 10z" fill="#2A1C15"/></g>
+          <g fill="#F4EFE6" stroke="#2A1C15" stroke-width="2"><rect x="452" y="300" width="56" height="50"/><path d="M448 302l32-22 32 22z" fill="#C86B4B"/><rect x="520" y="270" width="20" height="80"/><path d="M516 272l14-18 14 18z" fill="#C86B4B"/></g>
+          <g fill="#2A1C15"><rect x="472" y="320" width="14" height="18"/><rect x="526" y="286" width="8" height="10"/></g>
+          <path d="M150 386h340" stroke="#FFFDF8" stroke-width="40" opacity=".0"/>
+        </g>
+        <text x="48" y="78" font-family="Pay" font-size="44" fill="#0B6E5F">Saluti da</text>
+        <text x="48" y="78" dy="48" font-family="Pay" font-size="44" fill="#F5B83D" stroke="#0B6E5F" stroke-width="1.5" paint-order="stroke">Vertova</text>
+        <g transform="translate(520 40)"><rect width="76" height="92" fill="#FFFDF8" stroke="#2A1C15" stroke-width="2" stroke-dasharray="4 3"/><rect x="8" y="8" width="60" height="62" fill="#0B6E5F"/><path d="M12 66l18-26 12 12 10-16 12 30z" fill="#A6E3D5"/><text x="38" y="84" text-anchor="middle" font-family="Cha" font-weight="700" font-size="11" fill="#2A1C15">ITALIA</text></g>
+        <g transform="translate(470 120) rotate(-12)" fill="none" stroke="#2A1C15" stroke-opacity=".55" stroke-width="2"><circle r="38"/><circle r="30"/><text y="-8" text-anchor="middle" font-family="Cha" font-weight="700" font-size="11" fill="#2A1C15" stroke="none" opacity=".7">VERTOVA</text><text y="10" text-anchor="middle" font-family="Cha" font-weight="700" font-size="12" fill="#2A1C15" stroke="none" opacity=".7">21.11.2026</text><path d="M44 -12c14-6 26 6 40 0M44 0c14-6 26 6 40 0M44 12c14-6 26 6 40 0"/></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="kit sec" aria-labelledby="h-k">
+  <div class="w">
+    <div class="sh"><div><span class="pill">Proposta</span><h2 id="h-k" style="margin-top:16px">Un marchio con due punti fermi.</h2></div><p>Due sillabe, due punti, come le due sorelle dietro il bancone. Il marchio nasce dal nome che avete già: si legge da lontano e sta bene ovunque, dalla tenda alla bustina dello zucchero.</p></div>
+    <div class="kg">
+      <article class="card">
+        <header><b>Il marchio</b><span class="pill">Proposta</span></header>
+        <div class="lg">
+          <svg viewBox="0 0 420 200" role="img" aria-label="Logo proposto: Da.Ro. con un punto giallo e uno verde acqua, e sotto bar tavola fredda Vertova">
+            <text x="210" y="122" text-anchor="middle" font-family="Pay" font-size="128" letter-spacing="-4" fill="#0B6E5F">Da<tspan fill="#F5B83D" font-size="150">.</tspan>Ro<tspan fill="#58BFA8" font-size="150">.</tspan></text>
+            <text x="210" y="172" text-anchor="middle" font-family="Cha" font-weight="700" font-size="22" letter-spacing="2" fill="#2A1C15">bar tavola fredda<tspan dx="22" fill="#0B6E5F">Vertova</tspan></text>
+          </svg>
+        </div>
+        <p>Il verde delle pozze della Val Vertova, il giallo della brioche. Funziona anche a un colore, per i timbri e le stampe economiche.</p>
+      </article>
+      <article class="card">
+        <header><b>Sul bancone</b><span class="pill">Proposta</span></header>
+        <div class="minis">
+          <div style="background:var(--bri2)"><svg viewBox="0 0 160 200" role="img" aria-label="Bustina di zucchero con il marchio">
+            <path d="M34 20l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6v160l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6z" fill="#FFFDF8" stroke="#2A1C15" stroke-width="2"/>
+            <rect x="34" y="36" width="92" height="40" fill="#0B6E5F"/>
+            <text x="80" y="64" text-anchor="middle" font-family="Pay" font-size="22" fill="#FFFDF8">Da<tspan fill="#F5B83D">.</tspan>Ro<tspan fill="#A6E3D5">.</tspan></text>
+            <text x="80" y="112" text-anchor="middle" font-family="Cha" font-weight="600" font-size="13" fill="#2A1C15">zucchero</text>
+            <text x="80" y="128" text-anchor="middle" font-family="Cha" font-weight="500" font-size="10.5" fill="#5B4E46">via San Rocco 44</text>
+            <g fill="#F5B83D"><circle cx="66" cy="152" r="5"/></g><g fill="#58BFA8"><circle cx="94" cy="152" r="5"/></g>
+          </svg></div>
+          <div style="background:var(--acq)"><svg viewBox="0 0 180 200" role="img" aria-label="Tazzina da caffè con il marchio">
+            <ellipse cx="90" cy="160" rx="70" ry="16" fill="#FFFDF8" stroke="#2A1C15" stroke-width="2.5"/>
+            <path d="M40 76h96l-8 56a28 28 0 0 1-28 24H76a28 28 0 0 1-28-24z" fill="#FFFDF8" stroke="#2A1C15" stroke-width="2.5"/>
+            <path d="M134 88h8a14 14 0 0 1 0 28h-12" fill="none" stroke="#2A1C15" stroke-width="2.5"/>
+            <ellipse cx="88" cy="76" rx="48" ry="9" fill="#8A5A3A" stroke="#2A1C15" stroke-width="2.5"/>
+            <text x="88" y="122" text-anchor="middle" font-family="Pay" font-size="25" fill="#0B6E5F">Da<tspan fill="#F5B83D">.</tspan>Ro<tspan fill="#58BFA8">.</tspan></text>
+            <path d="M74 58c-6-8 6-10 0-20M100 58c-6-8 6-10 0-20" fill="none" stroke="#2A1C15" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+          </svg></div>
+        </div>
+        <p>La bustina dello zucchero e la tazzina: le prime cose che un cliente tiene in mano, ogni mattina.</p>
+      </article>
+      <article class="card wide">
+        <div class="ins">
+          <div class="fac" id="fac" data-v="verde">
+            <svg viewBox="0 0 800 480" role="img" aria-label="La facciata del bar in via San Rocco con la tenda e l'insegna proposte">
+              <defs>
+                <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3EE"/><stop offset="1" stop-color="#F3F6EE"/></linearGradient>
+                <pattern id="rg" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#0B6E5F"/><rect x="22" width="22" height="10" fill="#FFFDF8"/></pattern>
+                <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4A47"/><stop offset="1" stop-color="#5D6B66"/></linearGradient>
+              </defs>
+              <rect width="800" height="480" fill="url(#sky2)"/>
+              <path d="M0 150 L90 70 L170 120 L260 40 L350 110 L420 70 L520 130 L610 50 L700 110 L800 80 V260 H0z" fill="#9CC3B6"/>
+              <path d="M0 200 L120 120 L230 180 L330 130 L460 190 L560 140 L680 190 L800 150 V280 H0z" fill="#6FA494"/>
+              <rect x="40" y="96" width="720" height="324" fill="#E7C48C"/>
+              <path d="M30 96h740l-20-26H50z" fill="#8E5A44"/>
+              <g><rect x="110" y="122" width="70" height="92" fill="#3E4A46"/><rect x="92" y="118" width="18" height="100" fill="#3F6B4E"/><rect x="180" y="118" width="18" height="100" fill="#3F6B4E"/><rect x="100" y="214" width="90" height="6" fill="#C9A26E"/></g>
+              <g><rect x="365" y="122" width="70" height="92" fill="#3E4A46"/><rect x="347" y="118" width="18" height="100" fill="#3F6B4E"/><rect x="435" y="118" width="18" height="100" fill="#3F6B4E"/><rect x="355" y="214" width="90" height="6" fill="#C9A26E"/></g>
+              <g><rect x="620" y="122" width="70" height="92" fill="#3E4A46"/><rect x="602" y="118" width="18" height="100" fill="#3F6B4E"/><rect x="690" y="118" width="18" height="100" fill="#3F6B4E"/><rect x="610" y="214" width="90" height="6" fill="#C9A26E"/></g>
+              <rect x="40" y="250" width="720" height="170" fill="#D9B47D"/>
+              <g fill="#B7A895" stroke="#9C8D7A" stroke-width="2"><rect x="40" y="380" width="90" height="40"/><rect x="130" y="380" width="70" height="40"/><rect x="670" y="380" width="90" height="40"/><rect x="600" y="380" width="70" height="40"/></g>
+              <rect x="88" y="282" width="300" height="138" rx="4" fill="url(#gl)" stroke="#5A3A2A" stroke-width="6"/>
+              <g fill="#F5B83D" opacity=".55"><circle cx="150" cy="312" r="6"/><circle cx="250" cy="312" r="6"/><circle cx="330" cy="312" r="6"/></g>
+              <rect x="112" y="356" width="252" height="10" fill="#8A5A3A"/>
+              <rect x="430" y="270" width="140" height="150" rx="4" fill="url(#gl)" stroke="#5A3A2A" stroke-width="6"/>
+              <rect x="497" y="276" width="6" height="144" fill="#5A3A2A"/>
+              <rect x="482" y="340" width="5" height="26" rx="2" fill="#F5B83D"/><rect x="513" y="340" width="5" height="26" rx="2" fill="#F5B83D"/>
+              <rect x="610" y="282" width="120" height="98" rx="4" fill="url(#gl)" stroke="#5A3A2A" stroke-width="6"/>
+              <path class="aw" d="M70 250h520l36 64H34z" fill="var(--aw)"/>
+              <path class="str" d="M70 250h520l36 64H34z" fill="url(#rg)"/>
+              <path class="aw" d="M34 314h592v26c-12 10-24-10-37 0s-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0-24-10-37 0z" fill="var(--aw)" stroke="var(--aw2)" stroke-width="2"/>
+              <text class="awt" x="330" y="334" text-anchor="middle" font-family="Pay" font-size="22" fill="var(--awt)">Da.Ro.<tspan dx="26" font-family="Cha" font-weight="700" font-size="19">bar tavola fredda</tspan></text>
+              <g transform="translate(652 226)"><rect x="30" y="-8" width="8" height="10" fill="#3A2A22"/><rect x="20" y="-10" width="70" height="5" fill="#3A2A22"/><circle cx="34" cy="34" r="36" fill="#FFFDF8" stroke="#0B6E5F" stroke-width="5"/><text x="34" y="41" text-anchor="middle" font-family="Pay" font-size="19" fill="#0B6E5F">Da<tspan fill="#F5B83D">.</tspan>Ro<tspan fill="#58BFA8">.</tspan></text></g>
+              <rect x="0" y="420" width="800" height="60" fill="#B9B3A8"/>
+              <path d="M0 420h800" stroke="#8F887C" stroke-width="3"/>
+              <g fill="#3A2A22"><rect x="160" y="404" width="60" height="6" rx="3"/><rect x="186" y="410" width="8" height="40"/><rect x="170" y="446" width="40" height="5" rx="2"/><rect x="250" y="404" width="60" height="6" rx="3"/><rect x="276" y="410" width="8" height="40"/><rect x="260" y="446" width="40" height="5" rx="2"/></g>
+              <g fill="none" stroke="#3A2A22" stroke-width="4"><path d="M140 452v-34h16M238 452v-34h-16M232 452v-34h16M330 452v-34h-16"/></g>
+              <g><rect x="180" y="394" width="14" height="10" rx="2" fill="#FFFDF8" stroke="#3A2A22" stroke-width="2"/><rect x="268" y="390" width="10" height="14" rx="2" fill="#F5B83D" stroke="#3A2A22" stroke-width="2"/></g>
+              <g><path d="M582 420l6-30h36l6 30z" fill="#8E5A44"/><circle cx="606" cy="374" r="22" fill="#4F8F5B"/></g>
+            </svg>
+          </div>
+          <div>
+            <span class="pill">Proposta</span>
+            <h3 style="margin-top:14px">La tenda, scelta sulla vostra facciata.</h3>
+            <p style="color:var(--mut)">Una tenda con il nome sulla mantovana e una piccola insegna a bandiera, visibile da chi arriva lungo la via. Provate i tre colori: misure e permessi si verificano con il tendaggista.</p>
+            <div class="seg" id="tv" role="group" aria-label="Colore della tenda">
+              <button type="button" aria-pressed="true" data-v="verde">Verde</button>
+              <button type="button" aria-pressed="false" data-v="brioche">Brioche</button>
+              <button type="button" aria-pressed="false" data-v="righe">A righe</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ora sec" aria-labelledby="h-o">
+  <div class="w">
+    <div>
+      <h2 id="h-o">Via San Rocco 44, Vertova.</h2>
+      <p class="lead">Aperti sette giorni su sette, senza giorno di chiusura. Per il pranzo di gruppo o un tavolo per l'aperitivo, scrivete su WhatsApp.</p>
+      <div class="cta">
+        <a class="btn v" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20San%20Rocco%2044%2C%20Vertova%20BG" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <a class="btn o" id="wa2" href="https://wa.me/393246896872" target="_blank" rel="noopener">Scrivi su WhatsApp</a>
+        <a class="btn o" href="https://www.instagram.com/da.robarvertova/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <div class="hrs" id="hrs">
+        <div data-d="1"><b>Lunedì</b><span>6:45 – 22:00</span></div>
+        <div data-d="2"><b>Martedì</b><span>6:45 – 22:00</span></div>
+        <div data-d="3"><b>Mercoledì</b><span>6:45 – 22:00</span></div>
+        <div data-d="4"><b>Giovedì</b><span>6:45 – 22:00</span></div>
+        <div data-d="5"><b>Venerdì</b><span>6:45 – 22:00</span></div>
+        <div data-d="6"><b>Sabato</b><span>6:45 – 22:00</span></div>
+        <div data-d="0"><b>Domenica</b><span>7:45 – 21:00</span></div>
+      </div>
+      <p class="nb">Orari dall'articolo di Valseriana News: nel sito vero li cambiate voi, anche per le feste.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il kit d'apertura del Da.Ro.: sito, pranzi e marchio.</h2>
+    <ul>
+      <li><b>Sito per il telefono</b>Colazioni, pranzi e aperitivi, orari sempre giusti, indirizzo e contatti a un tocco.</li>
+      <li><b>Il giro del pranzo</b>Uffici e officine ordinano per tutti in un messaggio solo, con i nomi e l'ora di ritiro.</li>
+      <li><b>Contenuti che aggiornate voi</b>Piatto caldo del giorno, pinse e orari delle feste si cambiano dal telefono.</li>
+      <li><b>Marchio e insegna, se servono</b>Il logo definitivo e i file per tenda, insegna, bustine e tazzine.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Da.Ro. Bar di Vertova. Orari di ritiro e testi d'esempio; logo, tenda e insegna sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393246896872';
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  function rome(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
+    var d=new Date(p.year,p.month-1,p.day,12);return{d:d,dow:d.getDay(),m:(p.hour%24)*60+p.minute}}
+  var R=rome();
+
+  /* adesso al Da.Ro. */
+  var IC={c:'<circle cx="48" cy="48" r="44" fill="#FCE6B4"/><path d="M24 46h38v6a16 16 0 0 1-16 16h-6a16 16 0 0 1-16-16z" fill="#FFFDF8" stroke="#2A1C15" stroke-width="3"/><path d="M62 50h5a7 7 0 0 1 0 14h-6" fill="none" stroke="#2A1C15" stroke-width="3"/><ellipse cx="43" cy="46" rx="19" ry="4" fill="#8A5A3A" stroke="#2A1C15" stroke-width="3"/>',
+    p:'<circle cx="48" cy="48" r="44" fill="#A6E3D5"/><ellipse cx="48" cy="50" rx="30" ry="20" fill="#F2D29A" stroke="#2A1C15" stroke-width="3"/><ellipse cx="48" cy="50" rx="23" ry="14" fill="#E9714B"/><circle cx="40" cy="47" r="5" fill="#FFFDF8"/><circle cx="56" cy="54" r="5" fill="#FFFDF8"/>',
+    a:'<circle cx="48" cy="48" r="44" fill="#0B6E5F"/><path d="M34 30h26l-3 40H37z" fill="#F5B83D" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"/><path d="M32 30c0-6 6-8 9-5 3-5 11-5 12 0 5-3 10 0 9 5z" fill="#FFFDF8"/>',
+    z:'<circle cx="48" cy="48" r="44" fill="#E3F4EF"/><path d="M58 26a24 24 0 1 0 12 38 20 20 0 0 1-12-38z" fill="#0B6E5F"/>'};
+  (function(){var w=R.dow,m=R.m,o=w===0?465:405,c=w===0?1260:1320,k,t,h,p,on=false;
+    var tom=(w+1)%7,to=tom===0?'7:45':'6:45';
+    if(m<o){k='z';t='Apriamo alle '+(w===0?'7:45':'6:45');h='Tra poco, la prima tazzina.';p='Il caffè è quasi pronto: oggi apriamo alle '+(w===0?'7:45':'6:45')+'.'}
+    else if(m>=c){k='z';t='Chiuso adesso: domani dalle '+to;h='A domattina.';p='Per stasera abbiamo chiuso. Domani si riparte dalle '+to+'.'}
+    else{on=true;t='Aperti adesso, fino alle '+(w===0?'21':'22');
+      if(m<690){k='c';h='È l\'ora della colazione.';p='Caffetteria e colazioni al bancone. Il pranzo si può già ordinare qui sotto.'}
+      else if(m<900){k='p';h='È l\'ora del pranzo.';p='Tavola fredda, pinse, piadine e piatti caldi. Ordinate per l\'ufficio in un messaggio.'}
+      else{k='a';h='È l\'ora dell\'aperitivo.';p='Birra alla spina e qualcosa da stuzzicare, fino a chiusura.'}}
+    if(tom===0&&m>=c)p='Per stasera abbiamo chiuso. Domani è domenica: apriamo alle 7:45.';
+    $('nic').innerHTML=IC[k];$('nst').textContent=t;$('nh').textContent=h;$('np').textContent=p;$('now').classList.toggle('on',on);
+    var td=document.querySelector('#hrs [data-d="'+w+'"]');if(td)td.classList.add('today');
+  })();
+
+  /* il giro del pranzo */
+  var D=[['Piatto caldo del giorno','piatti caldi del giorno','piatto caldo del giorno'],['Pinsa','pinse','pinsa'],['Piadina','piadine','piadina'],['Panino','panini','panino'],['Hamburger','hamburger','hamburger'],['Hot dog','hot dog','hot dog'],['Tramezzino','tramezzini','tramezzino'],['Toast','toast','toast']];
+  var P=[{n:'',d:1},{n:'',d:2},{n:'',d:0}];
+  var xs='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function rows(){$('ppl').innerHTML=P.map(function(p,i){return '<div class="row" data-i="'+i+'"><span class="n" aria-hidden="true">'+(i+1)+'</span><input type="text" value="'+p.n.replace(/"/g,'&quot;')+'" placeholder="Nome '+(i+1)+'" aria-label="Nome della persona '+(i+1)+'" maxlength="24" data-f="n"><select aria-label="Cosa prende la persona '+(i+1)+'" data-f="d">'+D.map(function(x,k){return '<option value="'+k+'"'+(k===p.d?' selected':'')+'>'+x[0]+'</option>'}).join('')+'</select><button type="button" aria-label="Togli la persona '+(i+1)+'"'+(P.length<2?' disabled style="opacity:.3"':'')+'>'+xs+'</button></div>'}).join('');msg()}
+  $('ppl').addEventListener('input',function(e){var r=e.target.closest('.row');if(!r)return;var p=P[+r.getAttribute('data-i')];if(e.target.getAttribute('data-f')==='n')p.n=e.target.value;else p.d=+e.target.value;msg()});
+  $('ppl').addEventListener('change',function(e){var r=e.target.closest('.row');if(!r||e.target.tagName!=='SELECT')return;P[+r.getAttribute('data-i')].d=+e.target.value;msg()});
+  $('ppl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||P.length<2)return;P.splice(+b.closest('.row').getAttribute('data-i'),1);rows()});
+  $('add').onclick=function(){if(P.length>=15)return;P.push({n:'',d:1});rows();var ins=$('ppl').querySelectorAll('input');ins[ins.length-1].focus()};
+
+  var qd=0,cm='r';
+  function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+  function times(){var s=$('ora'),old=s.value,o='';for(var m=11*60+45;m<=14*60;m+=15){if(qd===0&&m<R.m+20)continue;o+='<option'+(hm(m)===old?' selected':'')+'>'+hm(m)+'</option>'}
+    if(!o){qd=1;[].forEach.call($('qd').children,function(z){z.setAttribute('aria-pressed',z.getAttribute('data-v')==='1')});return times()}
+    s.innerHTML=o;if(!old&&s.querySelector('option:nth-child(4)'))s.value=s.options[Math.min(3,s.options.length-1)].value;msg()}
+  function seg(id,cb){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(z){z.setAttribute('aria-pressed',z===b)});cb(b.getAttribute('data-v'))})}
+  seg('qd',function(v){qd=+v;times()});seg('cm',function(v){cm=v;msg()});
+  $('ora').addEventListener('change',msg);$('nm').addEventListener('input',msg);$('nt').addEventListener('input',msg);
+
+  function msg(){if(!$('ora').value)return;var x=new Date(R.d.getTime()+qd*864e5),n=P.length,c={};
+    P.forEach(function(p){c[p.d]=(c[p.d]||0)+1});
+    var sum=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).map(function(k){return c[k]+' '+(c[k]>1?D[k][1]:D[k][2])});
+    $('tot').innerHTML='<span><b>'+n+'</b>'+(n>1?'pranzi':'pranzo')+'</span>'+Object.keys(c).map(function(k){return '<span><b>'+c[k]+'</b>'+(c[k]>1?D[k][1]:D[k][2])+'</span>'}).join('');
+    var nm=$('nm').value.trim(),nt=$('nt').value.trim();
+    var t='Ciao Da.Ro.! Pranzo per '+(qd?'domani, ':'oggi, ')+GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+': '+(cm==='r'?'passiamo a ritirare alle '+$('ora').value:'veniamo a mangiare lì alle '+$('ora').value+', siamo in '+n)+'.\n'+
+      P.map(function(p,i){return '• '+(p.n.trim()||'Persona '+(i+1))+': '+D[p.d][2]}).join('\n')+
+      '\nIn tutto: '+sum.join(', ')+'.\nA nome di: '+(nm||'…')+(nt?'\nNote: '+nt:'')+'\nGrazie!';
+    $('msg').textContent=t;$('wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+  rows();times();
+  $('wa2').href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Ciao Da.Ro.! Vorrei un\'informazione: ');
+
+  /* tenda */
+  seg('tv',function(v){$('fac').setAttribute('data-v',v)});
+})();
+</script>
+</body>
+</html>
