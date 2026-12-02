@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tomate – La Pizza di Matteo · pizzeria tonda e in pala a Beverare (RO)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='37' rx='26' ry='24' fill='%23C8261C'/%3E%3Cpath d='M32 15c-6-3-14-3-20 2 6 0 11 1 15 3-4 2-8 6-9 11 5-3 9-5 14-6 5 1 9 3 14 6-1-5-5-9-9-11 4-2 9-3 15-3-6-5-14-5-20-2z' fill='%2322703A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Bagel;src:url(../lib/fonts/bagel-fat-one-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cab;src:url(../lib/fonts/cabin-normal.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Cab;src:url(../lib/fonts/cabin-italic.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap}
+:root{
+  /* pizzeria di paese: rosso pomodoro, fiordilatte, basilico, cornicione dorato, cartone da asporto */
+  --pom:#C8261C; --pom2:#A51D14; --bas:#22703A; --bas2:#185A2D; --cro:#FFD27A; --fdl:#fff; --rosa:#FCEAE5; --ink:#2B0E0A; --mut:#6E4A43; --kraft:#C99D6B;
+  --d:Bagel,"Arial Rounded MT Bold",system-ui,sans-serif; --b:Cab,system-ui,sans-serif;
+  --pad:clamp(20px,4.6vw,64px);
+}
+html{scroll-padding-top:12px}
+body{font:400 17px/1.55 var(--b);color:var(--ink);background:var(--fdl)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[data-dark] :focus-visible,.feste :focus-visible{outline-color:#fff}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h2,h3{font-weight:400;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px/1.1 var(--b);text-decoration:none;cursor:pointer;border:0;background:transparent;color:inherit;transition:transform .15s ease,background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--w{background:#fff;color:var(--pom)}
+.btn--line{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn--r{background:var(--pom);color:#fff}
+.btn--r:hover{background:var(--pom2)}
+.btn--g{background:var(--bas);color:#fff}
+.btn--g:hover{background:var(--bas2)}
+.btn--ink{background:var(--ink);color:#fff}
+
+/* il logo: la o di tomate diventa un pomodoro */
+.lg{display:inline-flex;font:400 1em/1 var(--d);color:var(--pom);letter-spacing:-.005em;white-space:nowrap}
+.lg__o{position:relative;display:inline-block}
+.lg__o::before{content:"";position:absolute;left:.07em;top:.455em;width:.42em;height:.42em;border-radius:50%;background:currentColor}
+.lg__o::after{content:"";position:absolute;left:.14em;top:.5em;width:.11em;height:.07em;border-radius:50%;background:#fff;opacity:.55;transform:rotate(-30deg)}
+.lg__c{position:absolute;left:.075em;top:.245em;width:.41em;height:.25em;overflow:visible;fill:var(--bas)}
+.lg--rev{color:#fff}
+.lg--rev .lg__o::before,.lg--rev .lg__o::after,.ana .lg__o::before,.ana .lg__o::after{display:none}
+.lg--rev .lg__c,.ana .lg__c{stroke:#fff;stroke-width:6;paint-order:stroke}
+
+/* la pizza disegnata */
+.crust{fill:#E2A24C}.crust2{fill:#EDB55E}.spot{fill:#6B3414;opacity:.5}.sauce{fill:#B7211A}.sauce2{fill:#9E1B14;opacity:.45}
+.moz{fill:#FFF9EE}.moz2{fill:#fff;opacity:.9}.bas{fill:#2F7A3B}.vein{fill:none;stroke:#1E5A2A;stroke-width:1.6;stroke-linecap:round}.oil{fill:#F4C04F;opacity:.8}
+
+/* la facciata, di giorno e di sera */
+.fac{--s1:#9FD3EE;--s2:#E6F4FA;--wall:#F0D3A2;--band:#E2BE85;--roof:#B5532F;--shut:#3E7A50;--lou:#2F6140;--frame:#3D2B24;--glass:#BCD9E6;--in:#8FA9B5;--face:#CF281D;--ret:#8E1A12;--walk:#D8D2C6;--road:#80838A;--tree:#7FA36B;--up:#5D7380;--lit:#5D7380;--pot:#9A5A36;--bush:#3E7A50;--pole:#4A4E55;--night:0;--day:1}
+.is-night .fac{--s1:#0E1431;--s2:#2B2F5C;--wall:#5E504D;--band:#54453F;--roof:#3A231E;--shut:#22402D;--lou:#183022;--frame:#1C1412;--glass:#FFD58C;--in:#C9873A;--face:#FF3A28;--ret:#741109;--walk:#3A3842;--road:#22232B;--tree:#1A2628;--up:#2C3140;--lit:#F4C25F;--pot:#4E2E1E;--bush:#1F3A27;--pole:#2A2D34;--night:1;--day:0}
+.fac .s1{stop-color:var(--s1)}.fac .s2{stop-color:var(--s2)}
+.f-night{fill:#fff;opacity:var(--night)}.f-moon{opacity:var(--night)}
+.f-tree{fill:var(--tree)}.f-wall{fill:var(--wall)}.f-roof{fill:var(--roof)}
+.f-up rect{fill:var(--up)}.f-up .f-lit{fill:var(--lit)}.f-shut rect{fill:var(--shut)}.f-lou{stroke:var(--lou)}.f-band rect{fill:var(--band)}
+.f-glow{opacity:var(--night)}.f-halo{fill:#FF3A28;opacity:calc(var(--night)*.85)}
+.f-ret{fill:var(--ret)}.f-face{fill:var(--face)}.f-txt{fill:#fff}.f-txt2{fill:#FFD27A}
+.f-cx{fill:#22703A;stroke:#fff;stroke-width:6;paint-order:stroke}
+.f-frame{fill:var(--frame)}.f-glass{fill:var(--glass)}.f-in{fill:var(--in)}.f-lamps{fill:var(--in);stroke:var(--in);opacity:var(--night)}.f-ref{opacity:calc(var(--day)*.35)}
+.f-pot{fill:var(--pot)}.f-bush{fill:var(--bush)}.f-walk{fill:var(--walk)}.f-road{fill:var(--road)}
+.f-spill{opacity:var(--night)}.f-lampglow{opacity:var(--night)}.f-pole{fill:var(--pole);stroke:var(--pole)}.f-pole path:first-of-type{fill:none}.f-bulb{fill:#FFE9B5;opacity:calc(.35 + var(--night)*.65)}
+.fac *{transition:fill .9s ease,opacity .9s ease,stop-color .9s ease,stroke .9s ease}
+
+/* ingresso */
+.hero{background:var(--pom);color:#fff;position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-size:28px;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;text-decoration:none}
+.pill svg{width:18px;height:18px}
+.hero__g{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.hero__t{position:relative;z-index:2;padding-top:clamp(10px,4vw,40px);container-type:inline-size}
+.ana{margin:0;font-weight:400}
+.ana__box{position:relative;display:inline-block;font:400 var(--fs)/1 var(--d);--fs:clamp(80px,calc(100cqw / 3.5),230px);letter-spacing:-.005em}
+.ana__w,.ana__gh{display:inline-flex;white-space:nowrap}
+.ana__gh{position:absolute;left:0;top:0;visibility:hidden}
+.ana__w .ch{display:inline-block;position:relative;will-change:transform}
+.ana__w .lg__c{transform:scale(0);transform-origin:50% 85%;transition:transform .7s cubic-bezier(.3,1.7,.45,1)}
+.ana.is-done .lg__c{transform:none}
+.js .ana__w{opacity:0}
+.js .ana.is-ready .ana__w{opacity:1}
+.claim{font:400 clamp(30px,4.2vw,50px)/1.02 var(--d);color:var(--cro);margin-top:6px}
+.lead{max-width:34ch;margin-top:18px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#FFF1EE}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fact{margin-top:22px;max-width:40ch;font-size:16px;color:#FFE0DA}
+.fact b{font-weight:700;color:#fff}
+.js .hero .fx{transition-delay:calc(var(--i,0)*110ms + 1.5s)}
+.hero__art{position:relative;height:clamp(230px,64vw,330px);margin-top:28px;pointer-events:none}
+.hero__art .board{position:absolute;left:50%;top:0;width:min(560px,126vw);max-width:none;transform:translateX(-47%)}
+@media (min-width:960px){
+  .hero__g{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start;min-height:660px}
+  .hero__t{padding-bottom:80px}
+  .hero__art{height:100%;margin:0}
+  .hero__art .board{left:-2%;top:0;width:min(780px,53vw);transform:none}
+}
+
+/* menu */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sec-h{display:grid;gap:12px;max-width:760px}
+.sec-h h2{font:400 clamp(44px,6.4vw,84px)/.95 var(--d);color:var(--pom)}
+.sec-h p{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:52ch}
+.tabs{display:flex;gap:8px;margin-top:30px;overflow-x:auto;scrollbar-width:none;padding:4px;margin-inline:-4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 14px;border-radius:999px;border:2px solid #EBD2CC;background:#fff;color:var(--ink);font:700 16.5px var(--b);cursor:pointer}
+.tab svg{width:30px;height:22px;flex:none}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{margin-top:26px}
+.panel[hidden]{display:none}
+.grp+.grp{margin-top:40px}
+.grp h3{font:400 clamp(26px,3vw,34px)/1.05 var(--d);color:var(--ink)}
+.grp .gn{font-size:15px;color:var(--mut);margin-top:4px}
+.items{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px}
+@media (min-width:860px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:16px 0;border-bottom:1.5px dashed #EBD2CC}
+.it__t b{display:block;font-weight:700;font-size:18.5px;line-height:1.25}
+.it__t span{display:block;color:var(--mut);font-size:16px;line-height:1.4;margin-top:2px}
+.it__r{display:flex;align-items:center;gap:12px}
+.it__p{font:700 18px/1 var(--b);font-variant-numeric:tabular-nums;color:var(--pom);white-space:nowrap}
+.qty{display:flex;align-items:center;background:var(--rosa);border-radius:999px;height:46px}
+.qty button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:var(--pom);cursor:pointer;display:grid;place-items:center;padding:0}
+.qty button svg{width:18px;height:18px}
+.qty output{min-width:18px;text-align:center;font:700 17px var(--b);font-variant-numeric:tabular-nums}
+.qty:not(.on){background:transparent}
+.qty:not(.on) output,.qty:not(.on) .q-{display:none}
+.qty:not(.on) .q\+{background:var(--pom);color:#fff}
+.it.on{background:linear-gradient(90deg,var(--rosa),rgba(252,234,229,0) 85%);margin-inline:-12px;padding-inline:12px;border-radius:14px}
+
+/* ordine */
+.ord{background:var(--rosa)}
+.ord__g{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
+@media (min-width:960px){.ord__g{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}}
+.card{background:#fff;border-radius:26px;padding:clamp(20px,3vw,32px)}
+.sum{display:grid;gap:2px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px dashed #EBD2CC}
+.sum li b{font-weight:700}
+.sum .tot{border:0;font-weight:700;font-size:19px;padding-top:14px}
+.sum li.empty{display:block;color:var(--mut);border:0}
+.empty a{color:var(--pom);font-weight:700}
+fieldset{border:0;padding:0;margin:24px 0 0}
+legend,.lab{display:block;font:700 16px var(--b);margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #EBD2CC;background:#fff;color:var(--ink);font:700 15.5px var(--b);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--pom);border-color:var(--pom);color:#fff}
+.chip:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.slots{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.slots .chip{padding:0}
+.inp{width:100%;min-height:52px;border:2px solid #EBD2CC;border-radius:14px;padding:12px 14px;font:400 17px var(--b);background:#fff;color:var(--ink)}
+.inp:focus{border-color:var(--ink);outline:none}
+textarea.inp{min-height:84px;resize:vertical}
+.wa{background:#E9F1E4;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.wa__h{display:flex;align-items:center;gap:12px;font-weight:700}
+.wa__h i{width:42px;height:42px;border-radius:50%;background:var(--pom);display:grid;place-items:center;flex:none;font-size:30px}
+.wa__h small{display:block;font-weight:400;color:#4F6150;font-size:14px}
+.bub{background:#fff;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:16px;white-space:pre-line;align-self:flex-start;max-width:100%;box-shadow:0 1px 0 rgba(43,14,10,.08)}
+.bub.me{background:#D7F5C9;border-radius:18px 18px 6px 18px;align-self:flex-end;overflow-wrap:anywhere}
+.wa .btn{width:100%}
+.note{font-size:15px;color:var(--mut)}
+.wa .note{color:#4F6150}
+
+/* barra dell'ordine */
+.cart{visibility:hidden;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 14px 40px -12px rgba(43,14,10,.6);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1),visibility 0s .45s}
+.cart.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
+.cart b{display:block;font-weight:700}
+.cart span{font-size:14.5px;color:#F5D6CF}
+.cart .btn{min-height:48px;padding:0 20px}
+html.cart-on .u-tag{bottom:88px;transition:bottom .4s}
+
+/* feste */
+.feste{background:var(--bas);color:#fff;position:relative;overflow:hidden}
+.feste__g{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media (min-width:960px){.feste__g{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.feste h2{font:400 clamp(40px,4.6vw,64px)/.98 var(--d)}
+.feste p{margin-top:18px;max-width:44ch;font-size:clamp(17px,1.5vw,19px);color:#E8F3EA}
+.feste .note{color:#CFE6D4}
+.feste .cta .btn--w{color:var(--bas)}
+.peel{width:150%;max-width:none;margin-left:-10%;transform:rotate(-7deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
+@media (min-width:960px){.peel{width:135%;margin-left:0}.wa{position:sticky;top:24px}}
+
+/* orari e dove */
+.dove__g{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:34px}
+@media (min-width:900px){.dove__g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.addr{font-size:clamp(20px,2vw,24px);line-height:1.4}
+.addr b{font-weight:700}
+.dove p.note{margin-top:8px;font-size:16px}
+.town{display:inline-grid;justify-items:center;margin-top:28px;padding:14px 26px 12px;background:#fff;border:3px solid #fff;outline:4px solid #1E1E1E;outline-offset:-10px;border-radius:6px;box-shadow:0 12px 28px -14px rgba(43,14,10,.5);transform:rotate(-2deg);color:#1E1E1E}
+.town b{font:700 34px/1 var(--b);font-stretch:78%;letter-spacing:.02em;padding:6px 8px 0}
+.town span{font:600 13px/1.2 var(--b);font-stretch:85%;padding:2px 8px 6px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:18px}
+.hours dt{font-weight:700}
+.hours dd{margin:0;font-variant-numeric:tabular-nums}
+.dove .cta .btn--line{color:var(--ink);box-shadow:inset 0 0 0 2px #E2C3BC}
+
+/* la proposta grafica */
+.kit{background:var(--rosa)}
+.tag{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:var(--ink);color:#fff;font:700 13.5px var(--b)}
+.kit__g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:34px}
+@media (min-width:860px){.kit__g{grid-template-columns:repeat(6,minmax(0,1fr))}.k-big{grid-column:span 6}.k-3{grid-column:span 2}}
+.kc{background:#fff;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kc p{font-size:16px;color:var(--mut)}
+.kc h3{font:700 19px/1.3 var(--b)}
+.stage{display:grid;place-items:center;border-radius:18px;min-height:200px;padding:24px;overflow:hidden}
+.st-w{background:#fff;border:1.5px dashed #EBD2CC}
+.st-r{background:var(--pom)}
+.k-big .stage{min-height:clamp(220px,34vw,380px)}
+.logo-xl{font-size:clamp(60px,18.5vw,190px)}
+.logo-l{font-size:clamp(54px,16vw,76px)}
+.lockup{display:grid;justify-items:center;gap:6px}
+.lockup small{font:700 clamp(15px,1.6vw,20px)/1 var(--b);font-stretch:80%;color:var(--ink);letter-spacing:.01em}
+.st-r .lockup small{color:var(--cro)}
+.box{width:min(100%,300px);aspect-ratio:1}
+.sizes{display:flex;align-items:flex-end;justify-content:center;gap:22px;flex-wrap:wrap}
+.sizes figure{display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.tabmock{display:flex;align-items:center;gap:8px;background:#F3E6E2;border-radius:12px 12px 0 0;padding:10px 14px;font-size:14px;max-width:100%;min-width:0}
+.tabmock span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fac-wrap{border-radius:18px;overflow:hidden;background:#0F1533}
+.fac{width:100%;height:auto}
+.fac-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.seg{display:inline-flex;background:var(--rosa);border-radius:999px;padding:4px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;font:700 15.5px var(--b);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.a4-g{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media (min-width:860px){.a4-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.a4wrap{position:relative;width:100%;max-width:560px;justify-self:center}
+.a4{position:absolute;left:0;top:0;width:794px;height:1123px;transform-origin:0 0;background:#fff;box-shadow:0 30px 60px -30px rgba(43,14,10,.45);overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+
+/* il foglio A4 */
+.a4__h{background:var(--pom);color:#fff;padding:46px 60px 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.a4__h .lg{font-size:92px}
+.a4__h p{font:700 19px/1.3 var(--b);font-stretch:80%;text-align:right;color:var(--cro)}
+.a4__b{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 46px;padding:34px 60px 10px;align-items:start}
+.a4__s{break-inside:avoid;margin-bottom:24px}
+.a4__s h4{font:400 30px/1 var(--d);color:var(--pom);margin:0 0 8px}
+.a4__s .gn{font-size:12.5px;color:var(--mut);margin:-4px 0 8px}
+.a4__i{padding:6px 0 7px;border-bottom:1px dotted #DDBDB6}
+.a4__i div{display:flex;justify-content:space-between;gap:10px;font:700 15px/1.25 var(--b)}
+.a4__i div span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.a4__i p{font-size:12.5px;line-height:1.35;color:var(--mut);margin-top:1px}
+.a4__fe{margin-top:6px;padding:16px 18px;border:2px solid var(--bas);border-radius:14px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.a4__fe b{display:block;font:400 21px/1.1 var(--d);color:var(--bas);margin-bottom:4px}
+.a4__f{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 60px 40px;border-top:3px solid var(--pom);margin:0 60px;padding-inline:0}
+.a4__f div{font-size:14px;line-height:1.45}
+.a4__f b{font:400 30px/1.1 var(--d);color:var(--pom);display:block}
+.a4__f svg{width:118px;height:118px;flex:none}
+#pr{display:none}
+
+@media print{
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important}
+  body>*{display:none!important}
+  body>#pr{display:block!important}
+  #pr .a4{position:relative;transform:none!important;box-shadow:none;width:210mm;height:296mm}
+}
+@media (prefers-reduced-motion:reduce){
+  .cart{transition:none}
+  .ana__w .lg__c{transition:none}
+  .fac *{transition:none!important}
+}
+</style>
+</head>
+<body data-umbra="per Matteo Crivellari" data-note="Anteprima preparata da Umbra per Tomate. Pizze, prezzi, orari e date delle feste sono d'esempio: con il vostro listino (oggi il PDF su Drive) diventa il sito vero. Logo, insegna e menu da stampare sono una proposta.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cx" viewBox="-50 -28 100 60"><path d="M-3 -6C-4 -14 -2 -22 3 -27C5 -25 6 -23 5 -21C2 -17 2 -12 3 -6Z"/><path d="M0 -6C-14 -14 -34 -12 -48 0C-31 -2 -16 2 0 6ZM0 -6C14 -14 34 -12 48 0C31 -2 16 2 0 6ZM-2 0C-13 3 -24 12 -29 24C-16 19 -7 11 2 4ZM2 0C13 3 24 12 29 24C16 19 7 11 -2 4ZM-6 2C-5 12 -2 21 0 28C2 21 5 12 6 2Z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+</svg>
+
+<header class="hero" id="top" data-dark>
+  <div class="w bar">
+    <a class="brand" href="#top" aria-label="Tomate, torna all'inizio"><span class="lg lg--rev"><span>t</span><span class="lg__o">o<svg class="lg__c" aria-hidden="true"><use href="#cx"/></svg></span><span>mate</span></span></a>
+    <a class="pill" href="tel:+393791051912"><svg aria-hidden="true"><use href="#ph"/></svg>Chiama</a>
+  </div>
+  <div class="w hero__g">
+    <div class="hero__t">
+      <h1 class="ana" id="ana"><span class="sr">Tomate, la pizza di Matteo</span>
+        <span class="ana__box" aria-hidden="true">
+          <span class="ana__w"><span class="ch">t</span><span class="ch lg__o">o<svg class="lg__c"><use href="#cx"/></svg></span><span class="ch">m</span><span class="ch">a</span><span class="ch">t</span><span class="ch">e</span></span>
+          <span class="ana__gh"><span>m</span><span>a</span><span>t</span><span>t</span><span>e</span><span>o</span></span>
+        </span>
+      </h1>
+      <p class="claim fx" style="--i:0" aria-hidden="true">la pizza di Matteo</p>
+      <p class="lead fx" style="--i:1">Tonda e in pala, a Beverare di San Martino di Venezze. Da mangiare qui, ai tavoli, o da portare a casa.</p>
+      <div class="cta fx" style="--i:2">
+        <a class="btn btn--w" href="#menu">Ordina da asporto</a>
+        <a class="btn btn--line" href="https://wa.me/393791051912?text=Ciao%20Matteo!%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+      </div>
+      <p class="fact fx" style="--i:3"><b>Tomate</b> è l'anagramma di Matteo, e in spagnolo vuol dire pomodoro. Aperta dal 10 novembre 2026.</p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <svg class="board" viewBox="0 0 640 560">
+        <ellipse cx="292" cy="300" rx="262" ry="250" fill="#8E1A12" opacity=".35"/>
+        <rect x="470" y="246" width="170" height="44" rx="22" fill="#B27740"/>
+        <circle cx="616" cy="268" r="9" fill="#8E1A12"/>
+        <circle cx="270" cy="270" r="250" fill="#C98C50"/>
+        <circle cx="270" cy="270" r="238" fill="#D8A066"/>
+        <g fill="none" stroke="#C98C50" stroke-width="2" opacity=".55"><circle cx="270" cy="270" r="214"/><circle cx="270" cy="270" r="226"/></g>
+        <g transform="translate(70 70)"><path class="crust" d="M387.5 200.0C388.2 217.7 387.5 236.6 382.7 253.6C377.9 270.7 368.4 286.9 358.8 302.1C349.2 317.2 338.3 332.4 325.1 344.3C311.8 356.3 295.9 367.3 279.4 373.9C263.0 380.5 244.1 382.4 226.5 384.0C208.8 385.6 191.4 384.9 173.6 383.5C155.8 382.1 135.8 382.7 119.7 375.7C103.6 368.8 90.0 354.3 77.1 341.9C64.2 329.5 52.9 315.9 42.3 301.4C31.6 286.9 18.5 271.7 13.2 254.9C7.8 238.0 10.0 218.2 10.3 200.0C10.5 181.8 9.6 162.7 14.6 145.6C19.6 128.5 30.3 112.4 40.4 97.4C50.4 82.4 61.0 66.6 74.7 55.4C88.4 44.2 106.1 37.6 122.4 30.2C138.8 22.7 155.3 14.3 172.8 10.7C190.3 7.0 209.8 5.8 227.5 8.5C245.2 11.2 262.6 19.3 279.0 27.0C295.4 34.7 312.2 43.1 325.9 54.7C339.6 66.2 352.5 80.9 361.2 96.4C369.9 111.9 373.9 130.4 378.3 147.6C382.7 164.9 386.8 182.3 387.5 200.0Z"/><path class="crust2" d="M371.2 200.0C370.4 216.2 367.3 232.3 363.0 247.9C358.7 263.4 354.0 280.0 345.5 293.5C336.9 307.0 324.1 318.7 311.6 328.8C299.1 338.9 284.9 347.1 270.4 354.2C255.9 361.2 240.6 367.5 224.6 371.2C208.7 374.9 191.0 378.2 174.6 376.5C158.2 374.9 141.5 368.3 126.4 361.1C111.4 354.0 96.0 345.0 84.2 333.6C72.5 322.2 64.7 306.6 56.1 292.5C47.5 278.4 37.3 264.5 32.7 249.1C28.1 233.7 27.7 216.2 28.3 200.0C28.9 183.8 31.5 167.2 36.3 151.9C41.1 136.6 48.5 121.7 57.1 108.2C65.7 94.6 76.5 82.5 88.0 70.8C99.5 59.0 111.4 45.4 125.9 37.7C140.3 29.9 158.2 26.5 174.7 24.4C191.3 22.2 208.7 22.2 225.2 24.6C241.7 27.0 259.1 31.2 273.6 38.9C288.0 46.6 300.0 59.6 311.8 70.9C323.7 82.3 335.3 93.7 344.7 107.0C354.1 120.3 363.8 135.1 368.2 150.6C372.6 166.1 372.1 183.8 371.2 200.0Z"/><path class="spot" d="M216.3 372.6C216.2 373.8 216.5 375.3 215.8 376.0C215.1 376.7 213.2 377.1 212.1 376.8C211.1 376.5 209.9 375.2 209.5 374.3C209.2 373.3 209.7 372.2 210.1 371.1C210.5 370.1 211.0 368.4 212.0 368.0C213.0 367.6 215.3 368.1 216.0 368.9C216.7 369.6 216.3 371.4 216.3 372.6Z"/><path class="spot" d="M64.5 93.7C64.4 94.3 63.0 95.0 62.3 95.4C61.7 95.7 61.3 95.6 60.5 95.6C59.8 95.6 58.0 95.7 57.8 95.2C57.5 94.7 58.5 93.3 59.0 92.7C59.4 92.1 59.9 91.8 60.5 91.6C61.2 91.4 62.2 91.0 62.9 91.3C63.5 91.7 64.6 93.0 64.5 93.7Z"/><path class="spot" d="M383.9 214.9C384.0 215.9 383.2 217.7 382.3 218.4C381.4 219.1 379.4 219.5 378.5 219.1C377.6 218.8 377.5 217.0 377.1 216.0C376.7 215.1 375.8 214.0 376.1 213.3C376.4 212.5 377.8 211.8 378.7 211.6C379.7 211.4 380.9 211.5 381.7 212.1C382.6 212.6 383.8 213.8 383.9 214.9Z"/><path class="spot" d="M223.0 383.0C223.2 384.1 222.3 386.6 221.4 387.1C220.4 387.7 218.7 386.7 217.3 386.5C215.9 386.2 213.4 386.3 212.9 385.5C212.5 384.6 214.2 382.6 214.9 381.5C215.5 380.3 216.1 378.5 217.0 378.3C217.9 378.1 219.1 379.6 220.1 380.4C221.1 381.2 222.8 381.9 223.0 383.0Z"/><path class="spot" d="M293.3 53.2C293.6 54.6 293.6 57.2 292.6 58.2C291.6 59.2 288.5 59.7 287.3 59.2C286.0 58.7 285.5 56.5 284.8 55.1C284.1 53.6 282.6 51.8 283.0 50.6C283.5 49.4 286.1 47.9 287.4 47.9C288.7 47.9 289.9 49.5 290.9 50.4C291.9 51.3 293.0 51.9 293.3 53.2Z"/><path class="spot" d="M309.3 342.2C309.1 343.7 306.8 345.2 305.5 346.0C304.2 346.8 302.8 347.1 301.4 347.0C299.9 346.8 297.2 346.0 296.7 344.9C296.3 343.8 297.8 341.9 298.5 340.3C299.2 338.7 299.5 336.0 300.9 335.4C302.3 334.8 305.4 335.6 306.8 336.8C308.2 337.9 309.5 340.6 309.3 342.2Z"/><path class="spot" d="M29.7 174.2C29.9 175.6 28.9 177.7 27.7 178.7C26.5 179.8 23.9 181.1 22.6 180.6C21.4 180.2 20.6 177.4 20.3 176.0C19.9 174.7 20.2 173.8 20.6 172.5C21.0 171.2 21.7 168.5 22.7 168.2C23.8 167.8 25.8 169.5 27.0 170.5C28.2 171.6 29.6 172.8 29.7 174.2Z"/><path class="spot" d="M367.7 269.8C367.6 270.9 367.1 271.9 366.3 272.7C365.5 273.6 363.8 275.0 362.8 274.8C361.8 274.6 360.8 272.6 360.4 271.5C360.1 270.4 360.1 269.2 360.6 268.1C361.0 267.1 361.9 265.5 362.9 265.1C364.0 264.8 366.1 265.4 366.9 266.2C367.7 266.9 367.8 268.7 367.7 269.8Z"/><path class="spot" d="M155.2 352.5C155.2 353.9 153.8 355.5 152.5 356.7C151.2 357.9 148.9 359.8 147.5 359.5C146.2 359.2 145.1 356.3 144.4 354.7C143.8 353.1 143.1 351.1 143.7 349.9C144.3 348.6 146.4 347.5 147.9 347.2C149.4 346.9 151.4 347.2 152.6 348.1C153.9 348.9 155.3 351.0 155.2 352.5Z"/><path class="spot" d="M31.5 230.2C31.5 231.6 29.8 233.6 28.6 234.3C27.4 235.0 25.9 234.6 24.4 234.4C22.8 234.2 20.0 234.1 19.4 233.1C18.8 232.0 20.1 229.4 20.9 228.0C21.7 226.7 22.9 225.6 24.2 225.2C25.5 224.8 27.6 225.0 28.9 225.8C30.1 226.6 31.5 228.8 31.5 230.2Z"/><path class="spot" d="M162.2 22.5C162.2 23.4 161.9 24.3 161.3 24.9C160.6 25.6 159.5 26.3 158.5 26.2C157.4 26.1 155.6 25.3 155.2 24.5C154.9 23.6 155.9 21.9 156.4 21.1C157.0 20.3 157.8 19.7 158.6 19.4C159.4 19.2 160.8 19.3 161.4 19.8C162.0 20.3 162.2 21.6 162.2 22.5Z"/><path class="spot" d="M258.3 38.0C258.4 39.3 257.9 41.1 256.9 42.0C255.9 42.9 254.1 43.5 252.4 43.4C250.7 43.2 247.4 42.7 246.7 41.3C246.0 40.0 247.2 37.0 248.1 35.3C249.0 33.6 250.7 31.3 252.1 31.1C253.5 30.9 255.6 33.1 256.6 34.3C257.7 35.4 258.3 36.7 258.3 38.0Z"/><path class="spot" d="M320.7 88.0C320.7 89.0 320.3 90.0 319.6 90.6C318.9 91.2 317.5 91.8 316.7 91.6C316.0 91.3 315.5 90.0 315.2 89.2C314.8 88.3 314.3 87.4 314.6 86.6C314.8 85.8 315.8 84.6 316.7 84.4C317.6 84.1 319.2 84.5 319.9 85.1C320.6 85.7 320.8 87.1 320.7 88.0Z"/><path class="spot" d="M242.0 379.2C241.9 380.5 241.4 381.9 240.5 382.7C239.6 383.6 237.8 384.4 236.6 384.2C235.3 384.0 233.6 382.7 233.0 381.5C232.4 380.3 232.4 378.0 233.0 377.0C233.7 376.0 235.5 375.8 236.9 375.4C238.2 375.1 240.2 374.4 241.1 375.0C241.9 375.7 242.1 378.0 242.0 379.2Z"/><path class="spot" d="M87.6 80.5C87.7 81.8 87.2 83.8 86.2 84.6C85.3 85.5 83.2 85.9 81.8 85.6C80.5 85.3 78.4 84.1 78.0 82.9C77.6 81.8 78.8 80.2 79.4 78.8C80.0 77.5 80.6 75.2 81.7 74.9C82.8 74.6 84.9 75.9 85.9 76.9C86.9 77.8 87.6 79.2 87.6 80.5Z"/><path class="spot" d="M77.4 310.7C77.7 311.9 77.9 314.6 77.0 315.6C76.0 316.6 73.2 317.1 71.7 316.7C70.1 316.3 68.2 314.7 67.6 313.3C67.0 311.9 67.3 309.6 67.9 308.2C68.6 306.8 70.5 304.9 71.7 304.9C72.9 304.9 74.2 307.1 75.2 308.0C76.1 309.0 77.1 309.4 77.4 310.7Z"/><path class="spot" d="M49.0 108.2C48.8 109.5 46.8 110.4 45.6 111.3C44.5 112.2 43.3 113.8 41.9 113.7C40.6 113.6 38.2 112.3 37.5 111.0C36.8 109.6 36.8 106.8 37.5 105.5C38.3 104.2 40.5 103.4 42.0 103.1C43.5 102.8 45.5 103.0 46.7 103.8C47.8 104.7 49.1 107.0 49.0 108.2Z"/><path class="spot" d="M369.9 122.0C369.8 123.7 368.2 125.7 366.7 126.9C365.3 128.1 362.6 129.7 361.2 129.2C359.9 128.7 359.4 125.8 358.5 124.1C357.7 122.4 355.8 120.2 356.3 118.9C356.8 117.6 359.7 116.6 361.5 116.2C363.3 115.8 365.8 115.7 367.1 116.7C368.5 117.6 369.9 120.3 369.9 122.0Z"/><path class="spot" d="M127.1 55.7C127.1 57.1 126.6 59.3 125.6 60.1C124.6 60.8 122.5 60.8 121.1 60.5C119.7 60.1 117.9 59.4 117.2 58.2C116.4 56.9 116.0 54.5 116.6 53.1C117.2 51.6 119.3 49.6 120.7 49.4C122.2 49.2 124.3 50.7 125.3 51.8C126.4 52.8 127.0 54.4 127.1 55.7Z"/><path class="spot" d="M381.9 160.0C382.1 161.2 381.8 164.0 380.9 164.5C380.0 165.1 377.7 163.8 376.5 163.3C375.2 162.8 374.3 162.8 373.5 161.8C372.7 160.8 371.3 158.5 371.7 157.3C372.2 156.2 374.8 154.9 376.1 154.8C377.4 154.8 378.6 156.2 379.6 157.1C380.5 157.9 381.7 158.7 381.9 160.0Z"/><path class="spot" d="M168.2 39.2C168.1 40.6 166.9 42.2 165.8 43.0C164.8 43.8 163.4 43.8 161.8 43.7C160.2 43.6 157.0 43.5 156.2 42.3C155.5 41.1 156.4 38.1 157.3 36.5C158.2 35.0 159.8 33.2 161.4 32.9C162.9 32.5 165.4 33.4 166.5 34.5C167.7 35.5 168.3 37.8 168.2 39.2Z"/><path class="spot" d="M53.6 125.6C53.5 126.3 52.5 126.8 51.9 127.2C51.3 127.6 50.7 128.0 50.1 128.0C49.6 127.9 49.0 127.2 48.6 126.6C48.2 126.0 47.6 124.9 47.8 124.3C48.1 123.6 49.1 122.9 50.0 122.7C50.8 122.4 52.2 122.5 52.8 123.0C53.4 123.5 53.8 124.9 53.6 125.6Z"/><path class="spot" d="M313.7 54.1C313.8 54.8 314.1 56.2 313.6 56.6C313.2 56.9 311.9 56.5 311.2 56.2C310.4 56.0 309.5 55.9 309.1 55.3C308.8 54.7 308.5 53.4 308.8 52.7C309.1 51.9 310.2 50.9 310.9 50.8C311.7 50.7 312.9 51.3 313.4 51.9C313.9 52.4 313.7 53.3 313.7 54.1Z"/><path class="spot" d="M256.0 38.7C256.1 39.4 255.7 40.5 255.1 41.1C254.4 41.8 253.0 42.6 252.3 42.3C251.5 42.1 251.1 40.5 250.8 39.7C250.6 38.9 250.5 38.1 250.8 37.5C251.0 37.0 252.0 36.6 252.6 36.5C253.2 36.4 254.0 36.4 254.6 36.8C255.2 37.2 255.9 37.9 256.0 38.7Z"/><path class="spot" d="M156.6 371.7C156.7 373.2 156.1 375.6 155.1 376.4C154.1 377.1 151.8 376.5 150.4 376.1C149.0 375.7 147.0 375.1 146.5 374.1C146.0 373.0 146.7 370.9 147.4 369.8C148.1 368.7 149.3 367.9 150.5 367.6C151.7 367.2 153.6 366.9 154.7 367.6C155.7 368.3 156.5 370.3 156.6 371.7Z"/><path class="spot" d="M371.4 247.9C371.3 248.6 370.3 249.4 369.6 249.9C369.0 250.3 368.2 250.7 367.4 250.7C366.7 250.6 365.4 249.9 365.1 249.3C364.9 248.7 365.6 247.6 366.0 246.9C366.4 246.3 366.8 245.5 367.5 245.3C368.1 245.1 369.2 245.3 369.8 245.7C370.5 246.1 371.4 247.2 371.4 247.9Z"/><path class="spot" d="M172.4 35.3C172.6 36.7 171.6 38.9 170.5 39.9C169.4 40.8 167.0 41.4 165.6 41.1C164.2 40.7 162.7 39.1 162.0 37.7C161.3 36.3 160.8 34.0 161.4 32.7C162.1 31.4 164.3 30.0 165.7 29.9C167.0 29.7 168.5 31.0 169.6 31.9C170.8 32.9 172.3 34.0 172.4 35.3Z"/><path class="spot" d="M377.5 179.1C377.3 180.7 375.4 181.9 374.0 183.1C372.6 184.3 370.6 186.5 369.2 186.2C367.8 186.0 366.7 183.4 365.7 181.6C364.7 179.8 362.8 176.8 363.5 175.6C364.1 174.3 367.7 174.3 369.7 173.9C371.7 173.6 374.2 172.4 375.5 173.2C376.9 174.1 377.8 177.5 377.5 179.1Z"/><path class="spot" d="M144.4 350.6C144.5 351.7 144.4 353.6 143.6 354.2C142.9 354.8 141.2 354.5 139.9 354.3C138.6 354.1 136.3 354.0 135.7 353.1C135.0 352.1 135.6 349.5 136.3 348.5C137.0 347.5 138.8 347.2 139.9 347.1C141.0 347.0 142.2 347.2 143.0 347.8C143.7 348.4 144.2 349.5 144.4 350.6Z"/><path class="spot" d="M365.7 232.3C365.7 233.1 364.6 234.3 363.8 235.0C362.9 235.8 361.4 236.8 360.6 236.6C359.7 236.4 358.8 234.8 358.4 233.8C358.0 232.8 357.6 231.6 357.9 230.5C358.2 229.4 359.4 227.2 360.4 227.1C361.3 227.0 362.6 229.0 363.5 229.8C364.4 230.7 365.6 231.4 365.7 232.3Z"/><path class="spot" d="M76.4 95.3C76.3 96.0 76.3 97.0 75.8 97.3C75.3 97.7 74.4 97.4 73.7 97.3C72.9 97.2 71.5 97.1 71.3 96.6C71.0 96.1 71.7 95.0 72.1 94.3C72.5 93.6 72.8 92.8 73.5 92.6C74.2 92.3 75.7 92.2 76.2 92.6C76.7 93.1 76.5 94.5 76.4 95.3Z"/><path class="spot" d="M321.1 76.3C320.8 77.9 317.5 78.7 315.9 79.9C314.2 81.1 312.8 83.4 311.4 83.3C309.9 83.1 308.3 80.8 307.3 79.0C306.4 77.3 305.0 74.2 305.7 72.8C306.5 71.4 309.6 70.9 311.6 70.5C313.7 70.0 316.3 69.1 317.9 70.1C319.5 71.1 321.5 74.6 321.1 76.3Z"/><path class="spot" d="M339.3 97.8C339.4 99.1 338.9 101.3 338.0 102.0C337.1 102.7 335.0 102.2 333.7 101.9C332.4 101.6 330.9 101.0 330.3 99.9C329.6 98.8 329.2 96.5 329.7 95.4C330.3 94.3 332.3 93.7 333.7 93.5C335.0 93.2 336.8 93.2 337.7 93.9C338.7 94.6 339.3 96.4 339.3 97.8Z"/><path class="spot" d="M32.0 177.9C31.9 179.0 29.5 180.1 28.3 180.9C27.1 181.7 25.9 183.0 24.8 182.9C23.7 182.7 22.3 181.3 21.6 180.0C20.8 178.8 19.8 176.3 20.3 175.2C20.9 174.1 23.5 173.7 24.9 173.5C26.4 173.3 27.7 173.5 28.9 174.2C30.1 175.0 32.1 176.8 32.0 177.9Z"/><path class="sauce" d="M355.9 200.0C357.2 217.5 354.0 237.0 348.2 253.9C342.5 270.9 332.8 287.7 321.5 301.9C310.2 316.1 296.1 330.4 280.4 339.3C264.7 348.2 245.4 352.2 227.4 355.3C209.3 358.4 188.9 362.8 172.1 358.1C155.3 353.4 141.6 337.0 126.6 327.1C111.7 317.2 95.4 310.7 82.4 298.6C69.5 286.6 55.3 271.4 48.9 255.0C42.4 238.6 43.6 218.3 43.7 200.0C43.8 181.7 42.3 161.1 49.5 145.2C56.6 129.4 74.3 117.9 86.6 104.8C98.9 91.8 108.7 75.8 123.2 67.0C137.8 58.3 156.7 55.4 173.9 52.2C191.2 49.0 209.6 45.4 226.9 47.7C244.1 49.9 263.3 56.0 277.6 65.6C291.8 75.3 301.7 92.0 312.2 105.8C322.7 119.7 333.3 133.1 340.6 148.8C347.9 164.5 354.6 182.5 355.9 200.0Z"/><path class="sauce2" d="M301.3 194.0C301.3 213.0 299.6 234.6 290.9 251.1C282.2 267.6 265.7 285.8 249.2 293.1C232.7 300.3 209.6 297.1 192.0 294.6C174.4 292.1 158.9 285.9 143.5 278.1C128.1 270.2 108.8 261.4 99.6 247.3C90.4 233.3 89.6 212.7 88.0 194.0C86.3 175.3 81.9 151.5 89.6 134.9C97.4 118.3 117.4 103.3 134.5 94.4C151.5 85.4 173.1 80.8 192.0 81.3C210.9 81.8 231.3 88.1 247.8 97.4C264.3 106.7 282.0 120.8 291.0 136.9C299.9 153.0 301.3 175.0 301.3 194.0Z"/><path class="moz" d="M160.8 175.2C160.8 180.6 158.9 186.8 155.6 191.3C152.3 195.7 146.1 201.3 141.1 201.7C136.2 202.1 130.5 196.6 125.8 193.6C121.1 190.7 115.3 188.5 112.8 183.8C110.2 179.1 108.8 171.2 110.4 165.7C112.1 160.3 117.6 152.8 122.5 151.0C127.4 149.3 134.5 153.8 140.0 155.1C145.5 156.5 152.3 155.6 155.8 159.0C159.2 162.3 160.8 169.8 160.8 175.2Z"/><path class="moz2" d="M140.0 168.1C140.0 170.7 138.8 174.5 136.9 176.0C135.0 177.5 131.1 177.8 128.5 177.2C125.9 176.6 122.7 174.8 121.4 172.5C120.1 170.2 119.6 165.9 120.7 163.4C121.8 160.8 125.4 157.6 128.1 157.1C130.7 156.7 134.5 158.8 136.5 160.6C138.5 162.4 139.9 165.5 140.0 168.1Z"/><path class="moz" d="M278.1 179.7C278.5 185.1 276.0 192.0 272.5 196.9C269.0 201.8 263.1 207.5 257.1 209.0C251.1 210.5 242.3 209.2 236.7 206.0C231.1 202.8 224.8 195.8 223.5 190.0C222.3 184.2 226.9 177.5 229.1 171.3C231.2 165.2 231.9 155.6 236.4 152.8C241.0 150.1 250.7 153.1 256.3 155.0C261.9 157.0 266.4 160.4 270.1 164.5C273.7 168.6 277.7 174.3 278.1 179.7Z"/><path class="moz2" d="M256.9 171.9C257.3 174.9 256.1 180.9 253.8 182.4C251.6 183.9 246.4 182.1 243.4 181.1C240.4 180.2 237.6 179.1 235.9 176.5C234.2 174.0 231.9 168.7 233.0 165.9C234.2 163.1 239.6 160.1 242.7 159.8C245.8 159.5 249.3 162.1 251.6 164.2C254.0 166.2 256.6 168.9 256.9 171.9Z"/><path class="moz" d="M153.5 233.2C153.5 239.1 152.7 246.4 149.3 251.0C145.8 255.5 138.8 259.2 132.9 260.4C126.9 261.6 117.9 261.5 113.6 258.3C109.3 255.0 109.1 246.8 106.8 240.9C104.5 235.0 98.4 227.9 99.8 222.9C101.2 217.9 109.7 213.8 115.2 211.0C120.7 208.2 127.2 205.2 132.9 206.0C138.5 206.7 145.8 210.8 149.3 215.4C152.7 219.9 153.5 227.3 153.5 233.2Z"/><path class="moz2" d="M132.5 225.7C132.4 228.5 130.2 232.0 128.1 233.5C125.9 235.1 122.7 235.6 119.7 235.2C116.7 234.8 111.4 233.8 110.0 231.4C108.7 229.0 109.9 223.6 111.4 220.7C112.9 217.8 116.2 214.6 119.1 214.0C122.1 213.3 126.7 214.8 129.0 216.8C131.2 218.7 132.7 222.9 132.5 225.7Z"/><path class="moz" d="M224.5 233.0C225.4 238.4 227.4 246.8 224.6 251.5C221.7 256.1 213.5 260.1 207.5 261.0C201.5 262.0 193.6 260.4 188.6 257.3C183.5 254.1 179.5 247.8 177.5 242.2C175.5 236.5 174.0 227.8 176.7 223.6C179.3 219.4 188.3 219.6 193.3 217.0C198.4 214.5 202.7 208.0 206.9 208.4C211.1 208.8 215.8 215.4 218.7 219.5C221.6 223.6 223.5 227.7 224.5 233.0Z"/><path class="moz2" d="M207.9 225.9C207.5 228.6 204.3 231.1 202.0 232.7C199.8 234.2 196.8 235.8 194.5 235.4C192.2 234.9 189.5 232.4 188.1 230.0C186.7 227.6 185.1 223.4 186.1 220.9C187.1 218.3 191.1 215.6 194.1 214.8C197.1 214.0 202.0 214.4 204.3 216.3C206.6 218.1 208.3 223.2 207.9 225.9Z"/><path class="moz" d="M204.6 121.8C204.0 126.5 197.2 130.4 193.6 134.6C190.0 138.8 187.6 145.1 182.8 147.0C177.9 148.9 169.4 148.6 164.3 146.0C159.2 143.4 153.6 136.8 152.1 131.3C150.6 125.9 153.1 118.7 155.3 113.4C157.5 108.1 160.9 101.8 165.4 99.5C169.9 97.1 177.0 98.1 182.3 99.2C187.6 100.3 193.5 102.2 197.2 105.9C200.9 109.7 205.2 117.0 204.6 121.8Z"/><path class="moz2" d="M181.2 114.5C181.3 117.4 181.4 122.2 179.6 123.7C177.8 125.2 173.0 124.4 170.1 123.6C167.3 122.9 163.9 121.5 162.5 119.1C161.1 116.8 160.5 112.2 161.7 109.4C162.8 106.6 166.6 103.1 169.5 102.5C172.4 102.0 177.0 104.1 178.9 106.1C180.9 108.1 181.0 111.5 181.2 114.5Z"/><path class="moz" d="M256.2 113.6C256.3 118.2 252.3 123.6 249.0 127.7C245.7 131.8 240.9 137.8 236.5 138.1C232.2 138.4 227.6 132.1 223.1 129.4C218.5 126.8 210.9 125.9 209.1 122.0C207.3 118.1 210.2 111.1 212.1 106.3C214.0 101.4 216.4 95.0 220.4 93.0C224.3 91.1 230.9 93.4 235.6 94.5C240.2 95.7 244.9 96.8 248.4 100.0C251.8 103.2 256.1 109.0 256.2 113.6Z"/><path class="moz2" d="M236.4 106.8C236.5 109.3 235.1 113.0 233.0 114.9C230.9 116.8 226.4 118.9 224.0 118.2C221.5 117.4 219.5 113.2 218.6 110.6C217.6 108.1 217.4 104.8 218.4 102.8C219.4 100.9 222.5 99.2 224.7 98.7C227.0 98.3 230.0 98.7 231.9 100.0C233.9 101.4 236.2 104.3 236.4 106.8Z"/><path class="moz" d="M319.4 203.0C319.7 206.5 319.0 211.5 316.8 214.0C314.7 216.6 310.0 217.8 306.4 218.4C302.8 219.1 298.5 219.4 295.1 217.9C291.8 216.4 287.9 213.0 286.3 209.4C284.7 205.8 284.1 199.9 285.7 196.5C287.2 193.1 292.2 190.8 295.7 189.1C299.2 187.4 303.3 185.7 306.6 186.4C310.0 187.1 313.4 190.3 315.6 193.1C317.7 195.9 319.2 199.5 319.4 203.0Z"/><path class="moz2" d="M306.6 197.6C306.6 199.6 305.7 202.8 304.2 203.9C302.8 205.0 299.7 204.7 297.7 204.2C295.7 203.7 293.1 202.5 292.4 200.9C291.6 199.3 292.2 196.3 293.1 194.7C294.0 193.1 296.0 191.7 297.8 191.3C299.5 190.8 302.4 190.8 303.8 191.8C305.3 192.9 306.5 195.6 306.6 197.6Z"/><path class="moz" d="M301.6 125.7C301.6 131.4 302.8 139.8 299.6 142.8C296.3 145.8 287.4 143.4 282.3 143.6C277.2 143.7 273.6 145.0 268.8 143.6C263.9 142.2 255.4 139.5 253.3 135.1C251.1 130.7 253.4 121.6 256.1 117.3C258.8 113.0 265.1 111.2 269.6 109.1C274.0 107.0 277.8 104.7 282.8 104.6C287.8 104.5 296.5 105.0 299.6 108.5C302.7 112.0 301.6 120.0 301.6 125.7Z"/><path class="moz2" d="M285.3 118.8C285.2 121.5 281.9 124.8 279.6 126.5C277.2 128.3 273.8 129.6 271.0 129.2C268.2 128.8 263.8 126.3 262.8 123.9C261.8 121.5 263.8 117.4 265.1 114.8C266.5 112.3 268.6 109.4 271.1 108.7C273.6 108.0 277.7 108.8 280.0 110.5C282.4 112.2 285.4 116.1 285.3 118.8Z"/><path class="moz" d="M214.7 294.8C214.2 298.4 212.3 302.0 210.0 304.4C207.8 306.8 204.6 307.8 201.1 309.1C197.5 310.4 191.6 313.6 188.4 312.2C185.3 310.8 183.2 304.8 182.0 300.8C180.7 296.8 179.9 292.0 181.2 288.5C182.5 284.9 186.4 281.3 189.8 279.7C193.2 278.1 197.5 278.3 201.3 278.8C205.2 279.3 210.7 280.0 212.9 282.7C215.1 285.4 215.2 291.1 214.7 294.8Z"/><path class="moz2" d="M201.5 289.7C201.6 291.4 200.4 294.3 198.9 295.5C197.4 296.7 194.4 297.4 192.6 297.0C190.7 296.5 188.7 294.6 187.8 292.8C186.9 291.0 186.5 288.0 187.3 286.3C188.1 284.6 190.8 282.8 192.6 282.5C194.4 282.2 196.7 283.6 198.2 284.8C199.6 286.0 201.4 287.9 201.5 289.7Z"/><path class="moz" d="M283.6 262.5C283.1 266.0 277.9 269.2 275.2 271.9C272.4 274.6 270.1 278.1 266.9 278.9C263.7 279.6 259.6 278.1 255.9 276.5C252.2 275.0 246.6 272.9 244.9 269.5C243.1 266.0 243.9 260.0 245.3 255.7C246.7 251.4 249.6 245.1 253.2 243.8C256.7 242.4 262.5 246.4 266.6 247.7C270.7 248.9 274.8 248.6 277.6 251.1C280.4 253.5 284.0 259.0 283.6 262.5Z"/><path class="moz2" d="M267.8 257.0C267.6 259.1 265.5 261.1 263.8 262.5C262.0 264.0 259.3 266.1 257.4 265.8C255.5 265.4 253.6 262.5 252.5 260.3C251.4 258.1 249.7 254.5 250.6 252.8C251.5 251.0 255.3 250.4 257.8 249.9C260.2 249.4 263.4 248.6 265.1 249.8C266.8 251.0 268.1 254.9 267.8 257.0Z"/><g transform="translate(204 177) rotate(36) scale(0.83)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(226 176) rotate(303) scale(0.81)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(266 263) rotate(301) scale(1.04)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(266 180) rotate(13) scale(1.08)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(207 137) rotate(38) scale(1.05)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><circle class="oil" cx="199" cy="78" r="2.1"/><circle class="oil" cx="165" cy="269" r="3.7"/><circle class="oil" cx="202" cy="232" r="2.5"/><circle class="oil" cx="125" cy="133" r="2.8"/><circle class="oil" cx="161" cy="243" r="2.7"/><circle class="oil" cx="183" cy="210" r="3.0"/><circle class="oil" cx="259" cy="190" r="3.5"/><circle class="oil" cx="249" cy="279" r="3.5"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="menu" aria-labelledby="h-menu">
+  <div class="w">
+    <div class="sec-h">
+      <h2 id="h-menu">Il menu</h2>
+      <p>Scegli le pizze con il più: l'ordine si compone da solo e arriva a Matteo su WhatsApp, già scritto. Pizze e prezzi d'esempio.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sezioni del menu">
+      <button class="tab" role="tab" id="t-tonde" aria-controls="p-tonde" aria-selected="true"><svg viewBox="0 0 30 22" aria-hidden="true"><circle cx="15" cy="11" r="10" fill="#F1B54A"/><circle cx="15" cy="11" r="7" fill="#C8261C"/><circle cx="12" cy="9" r="2" fill="#fff"/><circle cx="18" cy="13" r="2" fill="#fff"/></svg>Le tonde</button>
+      <button class="tab" role="tab" id="t-pala" aria-controls="p-pala" aria-selected="false" tabindex="-1"><svg viewBox="0 0 30 22" aria-hidden="true"><rect x="1" y="5" width="28" height="12" rx="5" fill="#F1B54A"/><rect x="4" y="8" width="22" height="6" rx="3" fill="#C8261C"/><circle cx="10" cy="11" r="1.8" fill="#fff"/><circle cx="19" cy="11" r="1.8" fill="#fff"/></svg>In pala</button>
+      <button class="tab" role="tab" id="t-bere" aria-controls="p-bere" aria-selected="false" tabindex="-1"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M11 2h8l-1 4c2 1 3 3 3 5v9H9v-9c0-2 1-4 3-5z" fill="#22703A"/><rect x="11" y="11" width="8" height="5" fill="#FFD27A"/></svg>Da bere e dolci</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-tonde" aria-labelledby="t-tonde"></div>
+    <div class="panel" role="tabpanel" id="p-pala" aria-labelledby="t-pala" hidden></div>
+    <div class="panel" role="tabpanel" id="p-bere" aria-labelledby="t-bere" hidden></div>
+  </div>
+</section>
+
+<section class="sec ord" id="ordine" aria-labelledby="h-ord">
+  <div class="w">
+    <div class="sec-h">
+      <h2 id="h-ord">Il tuo ordine</h2>
+      <p>Scegli quando passi a ritirarlo e a che nome. Il messaggio parte dal tuo WhatsApp: Matteo ti risponde con la conferma.</p>
+    </div>
+    <div class="ord__g">
+      <div class="card">
+        <ul class="sum" id="sum"></ul>
+        <fieldset><legend>Per quando</legend><div class="chips" id="day"></div></fieldset>
+        <fieldset><legend>Ritiro alle</legend><div class="slots" id="slots"></div></fieldset>
+        <div style="margin-top:24px"><label class="lab" for="nome">A nome di</label><input class="inp" id="nome" autocomplete="given-name" placeholder="Il tuo nome" maxlength="40"></div>
+        <div style="margin-top:18px"><label class="lab" for="note">Note per la cucina <span style="font-weight:400;color:var(--mut)">(facoltative)</span></label><textarea class="inp" id="note" maxlength="200" placeholder="Per esempio: una margherita ben cotta"></textarea></div>
+      </div>
+      <div class="wa" aria-live="polite">
+        <div class="wa__h"><i aria-hidden="true"><span class="lg lg--rev" style="font-size:30px"><span class="lg__o" style="width:.56em">o<svg class="lg__c"><use href="#cx"/></svg></span></span></i><div>Tomate<small>WhatsApp, 379 105 1912</small></div></div>
+        <div class="bub">Ciao! Dimmi cosa ti preparo e quando passi a prenderlo 🍕</div>
+        <div class="bub me" id="msg"></div>
+        <a class="btn btn--g" id="send" href="https://wa.me/393791051912" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Manda l'ordine su WhatsApp</a>
+        <p class="note">Il totale è indicativo: fa fede la conferma di Matteo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec feste" id="feste" aria-labelledby="h-fe" data-dark>
+  <div class="w feste__g">
+    <div>
+      <h2 id="h-fe">Per le feste, le pale le prepara Matteo.</h2>
+      <p>Alla Vigilia e a San Silvestro ordina le pizze in pala per la tavolata di casa: scegli il giorno e l'orario di ritiro, ti conferma lui su WhatsApp.</p>
+      <div class="cta">
+        <button class="btn btn--w" type="button" data-fest="24">Ordina per la Vigilia</button>
+        <button class="btn btn--line" type="button" data-fest="31">Ordina per San Silvestro</button>
+      </div>
+      <p class="note" style="margin-top:16px">Date, orari e prezzi d'esempio, da decidere con Matteo.</p>
+    </div>
+    <svg class="peel" viewBox="0 0 980 270" aria-hidden="true">
+      <rect x="600" y="114" width="380" height="40" rx="20" fill="#B27740"/>
+      <rect x="20" y="16" width="600" height="236" rx="60" fill="#D9A866"/>
+      <g fill="none" stroke="#C38E4E" stroke-width="2" opacity=".7"><path d="M60 40c160 10 360 4 520 12M50 232c180-8 360-2 540-12M640 128c110 2 220 0 320 2"/></g>
+      <g transform="translate(40 24)"><path class="crust" d="M80.7 41.5C88.0 41.5 99.0 42.5 107.8 42.7C116.6 42.8 125.5 43.0 133.4 42.5C141.3 42.1 146.3 40.1 155.2 39.8C164.0 39.5 177.1 41.2 186.7 40.9C196.2 40.5 204.2 38.1 212.4 37.7C220.6 37.3 227.5 38.0 235.8 38.5C244.1 38.9 254.1 40.5 262.3 40.4C270.5 40.4 276.7 38.0 285.1 38.3C293.5 38.6 303.3 42.6 312.7 42.5C322.1 42.4 332.4 38.7 341.6 38.0C350.8 37.2 359.3 37.9 367.8 37.8C376.3 37.8 384.8 37.0 392.7 37.8C400.6 38.5 406.8 42.1 415.0 42.2C423.3 42.3 432.6 38.3 442.3 38.3C451.9 38.3 464.1 41.5 472.9 42.2C481.6 43.0 484.3 42.5 494.7 42.8C505.2 43.1 526.9 42.2 535.5 44.1C544.2 46.0 542.8 50.5 546.5 54.4C550.3 58.3 555.5 63.4 558.1 67.5C560.7 71.6 562.2 72.7 562.4 78.8C562.5 84.9 559.9 95.6 559.2 104.0C558.4 112.4 557.9 120.3 557.9 129.4C557.8 138.5 559.5 149.1 558.8 158.6C558.2 168.1 555.9 180.0 554.0 186.4C552.1 192.8 550.1 193.7 547.3 197.1C544.5 200.6 542.0 204.7 537.2 206.8C532.5 209.0 525.9 209.8 518.9 209.9C511.9 210.0 503.2 207.8 495.2 207.3C487.2 206.9 479.5 206.3 470.9 207.1C462.2 207.9 453.1 211.3 443.5 212.1C433.9 212.8 422.2 212.0 413.1 211.7C404.1 211.5 397.9 211.2 389.2 210.5C380.5 209.7 369.9 206.9 361.1 207.3C352.2 207.7 344.6 212.0 336.1 212.7C327.6 213.4 318.1 211.5 310.2 211.5C302.3 211.5 297.1 213.1 288.6 212.7C280.1 212.3 268.1 209.3 259.1 209.1C250.0 209.0 243.1 211.3 234.1 211.7C225.2 212.0 214.0 211.4 205.6 211.5C197.3 211.6 192.5 212.0 183.8 212.2C175.0 212.4 162.6 213.2 153.2 212.7C143.8 212.2 135.6 209.1 127.5 209.0C119.5 209.0 115.3 212.4 104.7 212.5C94.0 212.6 72.5 212.1 63.7 209.5C55.0 206.9 55.6 201.5 52.0 197.2C48.4 192.8 44.4 188.2 41.9 183.4C39.5 178.5 37.6 174.0 37.5 167.9C37.3 161.8 41.1 155.7 41.1 147.0C41.2 138.2 37.7 124.4 38.0 115.3C38.3 106.2 42.2 100.9 42.9 92.2C43.7 83.5 40.9 69.5 42.5 63.1C44.0 56.7 48.6 57.1 52.3 53.7C55.9 50.2 59.7 44.6 64.4 42.6C69.2 40.5 73.5 41.4 80.7 41.5Z"/><path class="crust2" d="M83.8 51.9C90.4 51.3 100.0 48.7 107.9 48.6C115.8 48.4 122.4 50.5 131.0 51.0C139.7 51.5 150.8 51.5 159.8 51.6C168.9 51.7 176.8 51.6 185.2 51.6C193.7 51.7 201.6 52.2 210.6 51.8C219.7 51.5 230.4 49.6 239.4 49.5C248.3 49.4 256.1 51.0 264.2 51.1C272.4 51.2 279.2 50.7 288.2 50.3C297.1 49.9 308.6 48.5 317.8 48.6C327.1 48.7 335.1 51.0 343.8 51.1C352.5 51.2 362.1 48.9 370.1 49.0C378.0 49.1 382.9 51.7 391.6 51.8C400.2 51.9 413.2 50.3 421.8 49.7C430.5 49.1 435.1 48.3 443.6 48.2C452.1 48.0 463.3 48.4 472.8 48.7C482.3 49.1 491.4 49.8 500.7 50.5C510.0 51.3 521.9 51.5 528.5 53.4C535.0 55.3 536.2 59.2 539.8 62.0C543.4 64.7 548.2 66.3 550.0 69.8C551.9 73.4 550.6 76.4 550.9 83.2C551.2 90.0 552.4 102.5 551.8 110.9C551.2 119.2 547.4 125.2 547.2 133.2C547.0 141.2 550.5 151.4 550.6 158.8C550.8 166.3 549.4 172.5 548.1 177.8C546.8 183.1 546.3 187.3 542.9 190.8C539.5 194.2 532.3 197.3 527.9 198.5C523.6 199.8 522.9 198.3 516.9 198.2C510.9 198.1 500.7 197.2 491.9 197.8C483.1 198.5 472.7 202.3 464.3 202.2C455.8 202.1 449.3 197.9 441.2 197.1C433.1 196.2 424.7 196.2 415.7 197.1C406.6 198.0 395.8 202.1 387.0 202.4C378.2 202.7 371.3 199.4 362.7 198.8C354.1 198.3 344.4 198.6 335.3 199.3C326.1 200.0 316.8 203.0 307.8 203.0C298.8 203.0 289.4 200.1 281.3 199.5C273.3 198.9 267.2 199.6 259.5 199.4C251.7 199.2 243.3 198.0 234.9 198.5C226.5 199.0 217.9 201.7 208.9 202.4C199.9 203.0 190.2 202.4 181.0 202.3C171.8 202.3 162.2 202.4 153.7 202.0C145.1 201.6 138.4 200.2 129.8 200.1C121.1 200.0 111.9 202.1 101.8 201.2C91.7 200.4 76.0 197.1 69.2 195.1C62.4 193.1 63.7 191.4 60.9 189.2C58.0 187.0 54.5 186.0 52.4 182.0C50.2 177.9 48.8 171.7 48.0 165.1C47.3 158.6 47.6 151.0 47.7 142.5C47.9 134.1 48.8 122.9 49.2 114.5C49.5 106.2 49.4 100.1 49.7 92.6C50.0 85.0 49.0 74.6 51.0 69.2C53.0 63.8 58.7 62.9 61.6 60.0C64.5 57.2 64.7 53.6 68.4 52.3C72.0 50.9 77.2 52.6 83.8 51.9Z"/><path class="spot" d="M59.1 156.4C59.0 157.7 57.8 159.2 56.7 159.9C55.7 160.6 54.1 161.0 53.0 160.7C51.8 160.5 50.6 159.6 49.8 158.4C49.0 157.3 47.8 154.8 48.3 153.7C48.8 152.6 51.5 152.1 52.9 151.9C54.4 151.7 56.1 151.7 57.1 152.5C58.1 153.2 59.1 155.2 59.1 156.4Z"/><path class="spot" d="M555.7 92.4C555.6 93.5 555.7 94.7 554.9 95.5C554.2 96.3 552.5 97.3 551.4 97.1C550.2 96.9 548.8 95.5 548.2 94.4C547.7 93.3 547.6 91.3 548.2 90.3C548.7 89.3 550.3 88.8 551.5 88.5C552.8 88.2 554.8 87.9 555.5 88.6C556.2 89.2 555.8 91.2 555.7 92.4Z"/><path class="spot" d="M325.1 51.7C325.1 52.6 323.9 53.4 323.0 54.2C322.1 55.1 321.0 56.7 319.9 56.6C318.8 56.6 317.0 55.0 316.6 53.9C316.2 52.8 317.0 51.1 317.5 50.1C318.1 49.0 319.1 47.7 320.0 47.5C321.0 47.4 322.2 48.5 323.0 49.2C323.9 49.9 325.1 50.9 325.1 51.7Z"/><path class="spot" d="M478.7 49.9C478.7 50.7 478.9 52.0 478.4 52.4C477.9 52.8 476.7 52.4 475.8 52.2C475.0 52.1 473.7 52.0 473.3 51.4C473.0 50.7 473.1 49.2 473.5 48.5C473.9 47.8 475.0 47.4 475.8 47.2C476.6 47.0 477.9 46.9 478.4 47.4C478.9 47.8 478.7 49.1 478.7 49.9Z"/><path class="spot" d="M52.7 76.5C52.7 77.9 50.5 79.5 49.2 80.4C47.8 81.4 46.1 82.4 44.7 82.2C43.3 82.0 41.1 80.3 40.7 79.0C40.2 77.8 41.4 75.7 42.1 74.6C42.9 73.5 43.9 73.1 45.2 72.7C46.4 72.3 48.2 71.5 49.5 72.1C50.7 72.8 52.8 75.1 52.7 76.5Z"/><path class="spot" d="M53.3 81.6C53.3 82.9 52.1 84.9 51.0 85.8C49.9 86.6 47.7 86.9 46.6 86.4C45.4 86.0 44.8 84.3 44.4 83.2C44.0 82.1 43.7 80.9 44.1 79.9C44.5 78.8 45.4 77.1 46.6 76.7C47.7 76.3 49.8 76.7 50.9 77.5C52.0 78.3 53.2 80.2 53.3 81.6Z"/><path class="spot" d="M551.4 86.6C551.4 87.5 550.0 88.5 549.1 89.1C548.2 89.8 547.2 90.8 546.2 90.7C545.2 90.6 543.4 89.5 543.0 88.6C542.7 87.7 543.7 86.3 544.3 85.3C544.8 84.3 545.4 82.8 546.2 82.6C547.0 82.4 548.2 83.5 549.1 84.1C550.0 84.8 551.4 85.8 551.4 86.6Z"/><path class="spot" d="M145.7 203.3C145.7 205.0 145.0 207.9 143.8 208.5C142.7 209.2 140.5 207.4 138.8 207.1C137.1 206.7 134.4 207.4 133.5 206.3C132.7 205.2 133.0 201.7 133.9 200.6C134.8 199.4 137.2 199.9 138.8 199.5C140.4 199.1 142.5 197.7 143.6 198.4C144.8 199.0 145.7 201.7 145.7 203.3Z"/><path class="spot" d="M557.9 137.5C558.0 138.8 557.9 140.8 556.8 141.9C555.8 143.0 553.3 144.5 551.8 144.2C550.3 143.9 548.6 141.5 548.0 140.0C547.5 138.5 547.9 136.4 548.6 135.2C549.3 134.0 551.0 133.0 552.3 132.8C553.5 132.7 555.0 133.4 556.0 134.2C556.9 135.0 557.7 136.2 557.9 137.5Z"/><path class="spot" d="M214.2 50.8C214.4 51.7 214.7 53.3 214.1 54.0C213.5 54.6 211.5 55.2 210.7 54.9C209.8 54.6 209.0 53.1 208.7 52.2C208.4 51.3 208.6 50.2 208.9 49.5C209.3 48.9 210.3 48.2 211.0 48.1C211.7 48.0 212.6 48.4 213.2 48.8C213.7 49.3 214.1 50.0 214.2 50.8Z"/><path class="spot" d="M553.2 183.4C553.2 184.4 552.9 185.7 552.3 186.3C551.6 186.9 549.9 187.5 549.1 187.2C548.3 186.9 547.8 185.6 547.4 184.6C546.9 183.7 546.3 182.7 546.5 181.8C546.8 180.8 547.9 178.9 548.9 178.7C549.9 178.5 551.7 179.5 552.4 180.3C553.1 181.1 553.3 182.4 553.2 183.4Z"/><path class="spot" d="M50.1 61.2C50.1 61.9 48.9 62.7 48.2 63.3C47.4 63.9 46.3 64.7 45.7 64.6C45.0 64.4 44.5 63.0 44.2 62.3C43.9 61.5 43.6 60.5 43.9 59.9C44.1 59.3 45.2 58.9 45.9 58.7C46.7 58.5 47.6 58.4 48.3 58.8C49.0 59.3 50.2 60.4 50.1 61.2Z"/><path class="spot" d="M459.6 198.9C459.6 200.0 457.3 201.2 456.0 202.2C454.8 203.3 453.1 205.5 451.9 205.3C450.7 205.1 449.2 202.6 448.7 201.1C448.2 199.7 448.4 198.0 448.9 196.8C449.5 195.5 450.9 193.6 452.1 193.4C453.3 193.2 454.7 194.7 456.0 195.6C457.2 196.5 459.6 197.8 459.6 198.9Z"/><path class="spot" d="M423.2 54.0C423.3 55.0 422.8 56.7 422.0 57.4C421.2 58.1 419.4 58.4 418.3 58.2C417.1 57.9 415.8 57.0 415.2 55.9C414.6 54.9 414.2 52.9 414.7 51.8C415.2 50.7 417.1 49.5 418.2 49.5C419.3 49.4 420.4 50.7 421.2 51.5C422.1 52.2 423.1 53.0 423.2 54.0Z"/><path class="spot" d="M53.8 87.1C53.8 88.3 54.5 89.9 53.9 90.6C53.3 91.3 51.1 91.6 50.2 91.2C49.3 90.8 49.2 89.2 48.8 88.2C48.4 87.3 47.4 86.1 47.7 85.5C48.0 84.8 49.4 84.4 50.4 84.1C51.5 83.8 53.4 83.1 54.0 83.6C54.5 84.1 53.8 85.9 53.8 87.1Z"/><path class="spot" d="M53.6 130.9C53.3 132.3 52.6 133.1 51.6 134.0C50.7 135.0 48.9 136.7 47.8 136.5C46.7 136.3 45.7 134.2 45.1 132.8C44.4 131.5 43.5 129.4 44.0 128.4C44.5 127.4 46.6 127.3 48.2 126.8C49.8 126.3 52.5 124.9 53.4 125.5C54.3 126.2 53.9 129.5 53.6 130.9Z"/><path class="spot" d="M52.5 153.7C52.4 154.5 51.2 155.2 50.5 155.5C49.9 155.9 49.2 156.0 48.6 155.8C48.1 155.7 47.6 155.3 47.2 154.7C46.8 154.1 46.0 153.1 46.2 152.4C46.4 151.7 47.5 150.7 48.3 150.5C49.2 150.2 50.6 150.4 51.3 150.9C52.0 151.5 52.7 153.0 52.5 153.7Z"/><path class="spot" d="M553.0 180.1C553.1 181.5 551.5 183.5 550.2 184.5C548.9 185.5 546.4 186.5 545.2 186.0C544.1 185.6 543.8 183.1 543.2 181.7C542.5 180.3 541.0 178.8 541.3 177.5C541.7 176.2 543.8 174.3 545.2 174.1C546.7 173.8 548.6 174.9 549.9 175.9C551.2 176.9 553.0 178.6 553.0 180.1Z"/><path class="spot" d="M266.9 46.6C266.8 47.8 266.0 49.1 265.1 49.9C264.2 50.7 262.4 51.7 261.3 51.4C260.3 51.2 259.2 49.6 258.6 48.4C258.1 47.2 257.4 45.4 257.9 44.4C258.4 43.4 260.2 42.9 261.5 42.6C262.8 42.2 264.9 41.7 265.8 42.3C266.7 43.0 267.0 45.3 266.9 46.6Z"/><path class="spot" d="M164.7 55.8C164.5 57.1 162.8 58.2 161.8 58.8C160.7 59.4 159.6 59.5 158.6 59.3C157.5 59.1 156.2 58.7 155.5 57.7C154.8 56.7 154.0 54.4 154.5 53.4C155.0 52.5 157.0 52.1 158.5 51.8C159.9 51.4 162.0 50.6 163.0 51.3C164.0 52.0 164.9 54.6 164.7 55.8Z"/><path class="spot" d="M556.9 73.9C556.9 74.7 555.2 75.4 554.3 76.1C553.4 76.8 552.4 78.0 551.6 77.9C550.7 77.8 549.8 76.4 549.3 75.4C548.7 74.4 548.0 72.7 548.4 71.9C548.8 71.0 550.7 70.4 551.7 70.3C552.7 70.2 553.7 70.6 554.6 71.2C555.5 71.8 557.0 73.0 556.9 73.9Z"/><path class="spot" d="M545.6 194.2C545.6 195.4 543.9 196.8 542.6 198.0C541.4 199.2 539.5 201.7 538.0 201.5C536.6 201.3 534.6 198.6 534.0 197.0C533.3 195.3 533.4 193.2 534.1 191.6C534.8 189.9 536.6 187.1 538.0 187.0C539.4 186.9 541.2 189.6 542.4 190.8C543.7 192.0 545.5 193.0 545.6 194.2Z"/><path class="spot" d="M50.9 101.3C50.9 102.2 51.1 103.2 50.6 103.7C50.2 104.1 49.0 104.1 48.1 103.9C47.3 103.8 45.8 103.5 45.5 102.9C45.1 102.2 45.5 100.7 46.0 100.0C46.4 99.2 47.2 98.7 48.1 98.4C48.9 98.2 50.5 98.0 51.0 98.4C51.5 98.9 51.0 100.4 50.9 101.3Z"/><path class="spot" d="M547.8 129.1C547.8 130.0 547.3 131.3 546.7 131.7C546.1 132.2 545.0 132.0 544.0 131.8C543.1 131.7 541.5 131.5 541.1 130.8C540.6 130.1 541.0 128.5 541.4 127.6C541.9 126.7 543.0 125.7 543.8 125.6C544.7 125.5 545.9 126.2 546.5 126.7C547.2 127.3 547.8 128.3 547.8 129.1Z"/><path class="spot" d="M311.1 51.5C311.0 52.7 310.6 53.8 309.7 54.6C308.9 55.4 307.2 56.5 306.2 56.3C305.2 56.1 304.5 54.5 303.7 53.2C302.9 51.9 301.0 49.6 301.4 48.7C301.9 47.7 304.9 48.0 306.4 47.8C308.0 47.6 309.9 46.7 310.6 47.3C311.4 47.9 311.3 50.3 311.1 51.5Z"/><path class="spot" d="M552.1 150.3C552.2 151.3 550.3 153.3 549.3 153.9C548.2 154.5 546.9 154.0 545.6 153.8C544.3 153.6 541.8 153.7 541.3 152.8C540.8 151.9 541.9 149.7 542.6 148.5C543.3 147.2 544.3 145.3 545.2 145.2C546.2 145.1 547.3 146.9 548.4 147.8C549.5 148.6 552.0 149.3 552.1 150.3Z"/><path class="spot" d="M551.4 168.6C551.3 170.0 548.7 171.3 547.2 172.4C545.8 173.5 543.9 175.6 542.6 175.3C541.4 175.1 540.3 172.4 539.5 170.8C538.8 169.2 537.6 166.9 538.2 165.7C538.7 164.4 541.4 163.7 543.0 163.4C544.7 163.1 546.7 162.8 548.1 163.7C549.5 164.6 551.6 167.1 551.4 168.6Z"/><path class="spot" d="M149.6 199.3C149.6 200.1 148.9 201.7 148.1 202.2C147.4 202.8 146.0 202.9 145.0 202.7C144.0 202.5 142.6 201.8 142.2 201.0C141.8 200.1 142.1 198.6 142.5 197.7C143.0 196.8 144.1 195.9 145.0 195.8C145.8 195.6 146.8 196.4 147.6 197.0C148.3 197.6 149.5 198.4 149.6 199.3Z"/><path class="spot" d="M201.3 197.3C201.4 198.2 201.7 199.8 201.1 200.4C200.5 201.0 198.6 201.3 197.8 201.0C196.9 200.7 196.4 199.3 196.1 198.5C195.8 197.7 196.0 197.1 196.2 196.1C196.5 195.1 196.8 192.9 197.6 192.7C198.4 192.4 200.2 193.8 200.8 194.5C201.5 195.3 201.3 196.3 201.3 197.3Z"/><path class="spot" d="M61.3 155.9C61.2 157.3 58.6 158.7 57.2 159.6C55.8 160.5 54.2 161.7 53.0 161.4C51.9 161.1 50.8 159.0 50.4 157.8C50.0 156.6 50.2 155.2 50.7 154.2C51.2 153.2 52.1 152.1 53.3 151.6C54.5 151.1 56.7 150.5 58.0 151.2C59.4 151.9 61.4 154.5 61.3 155.9Z"/><path class="spot" d="M58.9 186.9C59.0 187.8 58.6 189.4 57.9 189.8C57.2 190.3 55.9 189.8 55.0 189.6C54.0 189.4 52.5 189.3 52.0 188.6C51.5 187.9 51.6 186.1 52.0 185.2C52.5 184.2 53.7 183.1 54.7 182.9C55.6 182.8 57.0 183.5 57.7 184.2C58.4 184.9 58.9 186.0 58.9 186.9Z"/><path class="spot" d="M473.0 203.2C473.0 203.9 472.2 204.7 471.5 205.3C470.9 205.9 469.9 206.8 469.1 206.7C468.2 206.6 466.9 205.6 466.6 204.8C466.2 204.0 466.3 202.4 466.8 201.7C467.3 201.1 468.6 201.2 469.4 201.1C470.1 201.0 470.9 200.8 471.5 201.2C472.1 201.5 473.0 202.5 473.0 203.2Z"/><path class="spot" d="M554.3 135.5C554.4 136.9 554.3 139.5 553.4 140.1C552.5 140.7 550.2 139.6 549.0 139.2C547.7 138.8 546.4 138.4 545.8 137.4C545.3 136.5 545.1 134.8 545.6 133.5C546.0 132.1 547.2 129.7 548.4 129.5C549.6 129.2 551.7 130.9 552.6 131.9C553.6 133.0 554.1 134.2 554.3 135.5Z"/><path class="spot" d="M141.7 50.4C141.5 51.9 140.9 53.2 139.8 54.2C138.8 55.3 136.9 56.8 135.4 56.6C133.9 56.5 131.5 54.5 131.1 53.2C130.6 51.8 132.0 49.9 132.7 48.4C133.4 47.0 134.1 44.9 135.4 44.3C136.8 43.8 139.9 44.3 140.9 45.3C142.0 46.3 141.9 48.9 141.7 50.4Z"/><path class="spot" d="M407.5 55.9C407.5 56.6 407.1 57.4 406.5 57.9C406.0 58.5 404.9 59.0 404.2 58.9C403.4 58.8 402.2 57.9 402.0 57.2C401.7 56.6 402.3 55.5 402.7 54.8C403.0 54.1 403.6 53.4 404.2 53.2C404.9 53.0 406.1 53.2 406.7 53.6C407.2 54.1 407.6 55.1 407.5 55.9Z"/><path class="spot" d="M216.2 47.8C216.3 48.6 215.2 49.5 214.3 50.3C213.5 51.2 212.3 52.9 211.2 52.8C210.1 52.7 208.4 51.1 207.9 50.0C207.4 48.8 207.7 47.0 208.2 45.8C208.8 44.7 210.3 43.2 211.3 43.2C212.2 43.1 213.3 44.8 214.1 45.6C214.9 46.4 216.2 47.0 216.2 47.8Z"/><path class="spot" d="M380.8 202.0C380.8 202.6 380.2 203.6 379.7 204.1C379.1 204.5 378.1 204.7 377.4 204.5C376.8 204.3 376.1 203.7 375.8 203.0C375.4 202.4 375.0 201.2 375.3 200.7C375.6 200.2 376.9 200.1 377.6 200.1C378.3 200.0 378.8 199.9 379.4 200.3C379.9 200.6 380.7 201.3 380.8 202.0Z"/><path class="spot" d="M199.8 202.8C199.8 204.5 198.7 206.6 197.4 207.5C196.2 208.4 194.1 208.6 192.4 208.3C190.8 208.1 188.2 207.1 187.6 205.8C186.9 204.5 187.8 201.7 188.6 200.4C189.5 199.2 191.2 198.8 192.7 198.4C194.2 197.9 196.5 197.1 197.7 197.9C198.9 198.6 199.9 201.2 199.8 202.8Z"/><path class="spot" d="M553.2 99.2C553.0 100.8 553.3 102.3 552.3 103.5C551.3 104.7 548.5 106.9 547.2 106.6C545.9 106.2 545.0 102.9 544.5 101.3C543.9 99.7 543.6 98.4 544.1 96.9C544.6 95.4 545.8 92.9 547.3 92.4C548.9 91.8 552.4 92.4 553.4 93.5C554.4 94.6 553.4 97.5 553.2 99.2Z"/><path class="spot" d="M551.0 114.5C551.0 115.4 550.8 116.9 550.1 117.6C549.3 118.4 547.5 119.3 546.5 119.0C545.6 118.7 545.1 117.1 544.5 116.0C543.9 114.8 542.7 113.1 543.0 112.3C543.4 111.5 545.7 111.1 546.8 111.1C547.9 111.0 548.9 111.4 549.6 111.9C550.3 112.5 550.9 113.5 551.0 114.5Z"/><path class="sauce" d="M84.6 61.2C89.4 60.0 101.6 60.3 109.2 60.6C116.8 60.9 123.7 62.3 130.3 62.9C136.8 63.5 141.8 64.0 148.5 64.1C155.1 64.2 163.0 64.0 170.3 63.5C177.6 62.9 184.7 60.2 192.6 60.7C200.4 61.2 210.0 66.4 217.4 66.6C224.8 66.8 229.4 61.6 237.0 61.8C244.6 61.9 255.1 67.4 263.0 67.6C271.0 67.8 276.8 64.4 284.6 63.2C292.4 62.0 302.1 60.5 309.8 60.4C317.5 60.2 324.6 62.2 330.9 62.3C337.1 62.4 340.6 60.2 347.2 60.9C353.8 61.6 363.1 65.9 370.5 66.5C377.8 67.1 383.7 65.2 391.4 64.7C399.2 64.1 409.3 63.7 417.1 63.0C424.9 62.3 431.8 60.7 438.4 60.5C444.9 60.3 449.0 61.2 456.5 61.6C464.0 62.1 475.8 62.9 483.4 63.4C491.1 63.9 496.1 64.6 502.5 64.7C508.9 64.8 517.1 62.8 522.0 64.1C526.9 65.3 530.2 69.7 531.9 72.0C533.6 74.4 531.6 75.3 532.3 78.2C533.0 81.0 535.3 84.3 536.2 89.0C537.1 93.7 537.2 100.0 537.8 106.3C538.4 112.6 540.3 119.0 539.8 126.9C539.4 134.9 536.7 146.5 535.3 154.1C534.0 161.6 533.1 167.9 531.5 172.3C530.0 176.8 527.0 178.8 525.9 180.9C524.7 183.0 526.0 184.3 524.5 184.9C523.1 185.5 522.2 184.2 517.0 184.5C511.8 184.8 501.3 186.6 493.6 186.8C485.8 186.9 477.8 185.2 470.6 185.6C463.5 186.1 458.2 189.3 450.7 189.6C443.2 189.8 434.2 187.6 425.8 187.3C417.4 187.0 407.6 187.2 400.5 187.6C393.4 188.1 389.5 190.5 383.2 189.9C376.9 189.4 370.3 184.7 362.6 184.3C354.9 183.8 345.5 187.1 337.1 187.3C328.7 187.6 319.8 186.4 312.2 185.7C304.6 185.0 298.6 182.5 291.3 182.9C284.1 183.3 275.9 188.0 268.5 188.1C261.1 188.3 253.9 183.8 247.0 184.0C240.1 184.1 234.5 188.7 227.1 189.0C219.7 189.2 209.8 185.6 202.6 185.6C195.5 185.6 190.7 188.5 184.4 189.1C178.0 189.6 172.2 189.5 164.6 188.9C156.9 188.3 146.2 185.3 138.2 185.3C130.3 185.3 123.3 189.4 116.9 189.1C110.4 188.7 106.6 184.4 99.7 183.2C92.7 182.1 80.2 182.8 75.0 182.2C69.8 181.6 69.7 181.4 68.3 179.4C66.9 177.5 67.8 173.2 66.4 170.5C65.0 167.8 60.6 168.0 60.0 163.4C59.5 158.7 61.7 149.5 63.0 142.5C64.2 135.6 67.4 128.8 67.6 121.5C67.8 114.3 64.2 106.9 64.1 98.9C64.0 91.0 65.5 78.4 67.1 74.0C68.7 69.6 71.4 73.7 73.6 72.7C75.9 71.7 78.8 70.0 80.6 68.1C82.4 66.1 79.8 62.5 84.6 61.2Z"/><path class="moz" d="M177.2 116.3C177.1 120.5 173.6 126.0 170.5 128.6C167.4 131.2 162.7 131.4 158.6 132.1C154.6 132.8 150.4 134.2 146.3 132.9C142.2 131.6 135.3 128.2 133.8 124.3C132.3 120.4 135.3 113.9 137.2 109.5C139.1 105.1 141.6 99.7 145.2 97.9C148.8 96.2 154.6 98.2 158.9 99.1C163.2 100.1 168.0 100.7 171.1 103.6C174.1 106.4 177.3 112.1 177.2 116.3Z"/><path class="moz2" d="M159.2 110.2C159.0 112.7 157.7 115.0 155.9 116.7C154.1 118.4 150.7 120.7 148.4 120.3C146.1 119.9 143.3 116.7 142.2 114.3C141.0 111.9 140.4 107.9 141.5 105.7C142.6 103.6 146.0 102.0 148.7 101.3C151.4 100.7 155.7 100.2 157.5 101.7C159.2 103.2 159.5 107.7 159.2 110.2Z"/><path class="moz" d="M306.9 102.7C307.4 106.5 307.6 112.5 305.4 115.3C303.1 118.2 297.3 119.4 293.4 119.7C289.4 120.1 284.7 119.4 281.9 117.5C279.0 115.5 277.5 111.5 276.0 108.0C274.5 104.5 271.8 99.5 272.9 96.4C274.0 93.3 279.1 91.7 282.6 89.4C286.1 87.0 290.7 81.6 294.0 82.2C297.2 82.7 300.0 89.4 302.1 92.9C304.3 96.3 306.4 99.0 306.9 102.7Z"/><path class="moz2" d="M293.8 97.5C293.6 99.7 292.4 102.0 290.7 103.5C289.1 104.9 286.2 106.5 284.1 106.1C282.0 105.8 279.2 103.4 278.2 101.3C277.2 99.3 277.2 95.6 278.2 93.8C279.2 91.9 282.1 90.8 284.4 90.3C286.6 89.7 290.2 89.1 291.8 90.3C293.3 91.6 294.0 95.4 293.8 97.5Z"/><path class="moz" d="M453.6 137.0C453.4 140.5 449.7 144.5 447.0 147.1C444.4 149.7 441.0 152.1 437.7 152.6C434.4 153.1 429.8 152.1 427.2 150.3C424.7 148.4 423.0 144.5 422.3 141.5C421.7 138.6 422.4 135.6 423.3 132.7C424.2 129.8 425.1 126.0 427.5 124.1C429.9 122.3 434.2 121.4 437.6 121.6C441.1 121.9 445.6 123.2 448.3 125.8C450.9 128.3 453.8 133.4 453.6 137.0Z"/><path class="moz2" d="M438.9 132.3C438.8 133.9 436.3 135.7 434.7 136.9C433.1 138.1 431.0 139.8 429.4 139.5C427.8 139.2 425.8 136.9 425.0 135.2C424.2 133.5 423.9 130.8 424.6 129.2C425.4 127.6 427.8 126.1 429.5 125.7C431.3 125.4 433.7 126.0 435.2 127.0C436.8 128.1 439.0 130.7 438.9 132.3Z"/><path class="moz" d="M243.9 152.9C244.6 157.9 249.0 166.6 246.7 169.7C244.4 172.7 235.5 170.3 229.9 171.3C224.4 172.3 218.1 177.3 213.5 175.7C208.9 174.1 203.2 166.6 202.3 161.7C201.5 156.8 206.2 150.9 208.5 146.2C210.7 141.6 212.1 136.3 215.8 134.0C219.4 131.7 225.8 131.6 230.3 132.5C234.8 133.4 240.4 136.1 242.6 139.5C244.9 142.9 243.2 147.8 243.9 152.9Z"/><path class="moz2" d="M230.0 146.4C230.0 148.8 228.8 151.7 227.0 153.5C225.1 155.3 221.5 157.3 218.9 156.9C216.2 156.6 212.4 153.9 211.1 151.3C209.7 148.7 209.5 143.8 210.8 141.3C212.1 138.8 216.1 136.4 218.9 136.0C221.7 135.6 225.4 137.1 227.3 138.8C229.1 140.5 230.1 143.9 230.0 146.4Z"/><path class="moz" d="M513.6 124.5C513.8 127.7 513.7 131.4 512.0 134.4C510.3 137.5 506.7 142.1 503.4 142.7C500.1 143.3 495.1 140.3 492.4 138.0C489.7 135.8 488.4 132.6 487.0 129.3C485.6 126.1 483.1 121.6 484.1 118.6C485.1 115.7 489.7 113.6 492.9 111.9C496.1 110.1 500.1 107.6 503.1 108.2C506.1 108.8 509.2 112.8 511.0 115.5C512.7 118.2 513.4 121.3 513.6 124.5Z"/><path class="moz2" d="M502.2 119.7C502.2 121.5 501.7 124.2 500.5 125.1C499.3 126.1 496.6 125.8 494.9 125.3C493.3 124.9 491.7 123.8 490.8 122.3C489.9 120.9 488.8 118.0 489.5 116.5C490.1 115.0 492.9 113.5 494.7 113.2C496.6 112.8 499.3 113.3 500.5 114.3C501.8 115.4 502.2 117.9 502.2 119.7Z"/><path class="moz" d="M211.5 89.5C211.5 93.6 212.2 98.5 210.1 101.8C208.0 105.0 202.7 108.5 198.9 108.9C195.0 109.2 190.1 106.4 187.0 104.1C184.0 101.7 182.3 98.5 180.5 94.9C178.6 91.3 174.9 86.0 175.8 82.3C176.7 78.6 181.9 73.9 185.7 72.5C189.4 71.0 194.2 72.9 198.2 73.6C202.3 74.4 207.9 74.5 210.1 77.1C212.4 79.8 211.5 85.3 211.5 89.5Z"/><path class="moz2" d="M197.6 83.9C197.7 86.3 198.5 90.2 197.0 91.6C195.5 93.1 191.2 93.4 188.8 92.8C186.3 92.2 183.3 90.2 182.2 88.0C181.1 85.8 181.1 81.8 182.2 79.7C183.3 77.6 186.5 75.8 188.8 75.3C191.2 74.8 194.9 75.4 196.4 76.9C197.8 78.3 197.5 81.4 197.6 83.9Z"/><path class="moz" d="M115.0 136.8C114.8 140.4 114.1 144.7 112.0 146.9C109.9 149.1 105.8 149.2 102.3 150.0C98.9 150.9 93.8 153.3 91.3 151.8C88.8 150.4 88.5 144.9 87.3 141.5C86.1 138.0 83.1 133.9 84.0 131.0C84.9 128.1 89.5 125.9 92.6 124.1C95.8 122.4 99.4 120.1 102.9 120.4C106.3 120.7 111.3 122.9 113.3 125.6C115.4 128.4 115.2 133.3 115.0 136.8Z"/><path class="moz2" d="M102.9 132.2C102.9 133.8 101.7 136.4 100.3 137.5C98.9 138.6 96.3 139.1 94.6 138.7C93.0 138.3 91.0 136.5 90.3 135.0C89.7 133.5 90.0 131.0 90.8 129.6C91.5 128.2 93.3 127.0 94.8 126.6C96.3 126.3 98.5 126.6 99.8 127.5C101.2 128.5 102.8 130.5 102.9 132.2Z"/><path class="moz" d="M313.2 150.4C313.2 153.6 309.6 157.1 307.3 160.0C304.9 162.9 302.2 167.1 298.9 167.9C295.7 168.7 290.6 166.7 287.6 164.7C284.6 162.7 281.7 159.0 281.0 155.9C280.4 152.7 282.6 149.2 283.8 146.0C284.9 142.9 285.6 139.1 288.1 137.0C290.6 134.9 295.7 132.8 298.8 133.5C302.0 134.2 304.4 138.5 306.7 141.3C309.1 144.1 313.1 147.3 313.2 150.4Z"/><path class="moz2" d="M299.6 145.6C299.4 147.4 297.2 149.0 295.6 150.4C294.0 151.7 291.7 153.9 289.9 153.6C288.2 153.4 285.8 150.6 285.0 148.8C284.3 146.9 284.7 144.4 285.5 142.5C286.3 140.7 288.1 138.2 290.0 137.7C291.8 137.2 295.1 138.1 296.7 139.4C298.3 140.7 299.8 143.7 299.6 145.6Z"/><path class="moz" d="M408.8 109.1C408.9 113.8 412.0 120.5 409.9 123.3C407.8 126.1 400.5 125.4 396.0 126.0C391.4 126.6 385.7 128.9 382.7 127.1C379.6 125.2 378.6 118.8 377.6 114.8C376.5 110.8 375.5 107.1 376.3 103.1C377.1 99.1 379.0 93.3 382.4 90.8C385.8 88.3 392.3 87.1 396.8 87.9C401.3 88.6 407.4 91.9 409.4 95.4C411.4 98.9 408.7 104.5 408.8 109.1Z"/><path class="moz2" d="M397.6 103.7C397.7 105.7 395.3 108.4 393.4 109.9C391.6 111.5 388.2 113.6 386.3 113.1C384.3 112.6 382.7 109.0 381.8 106.9C380.9 104.7 380.0 101.8 380.8 100.0C381.6 98.2 384.6 96.2 386.7 95.9C388.7 95.5 391.2 96.6 393.1 97.9C394.9 99.2 397.6 101.6 397.6 103.7Z"/><path class="moz" d="M362.0 142.1C361.8 145.2 360.2 148.5 358.3 151.0C356.3 153.5 353.9 155.7 350.4 157.2C346.9 158.7 340.2 161.7 337.3 160.1C334.5 158.5 334.6 151.5 333.2 147.4C331.9 143.3 328.6 139.2 329.4 135.5C330.2 131.7 334.3 126.8 337.8 125.0C341.4 123.2 347.2 123.5 350.8 124.7C354.4 125.9 357.5 129.4 359.4 132.3C361.2 135.2 362.2 139.0 362.0 142.1Z"/><path class="moz2" d="M352.3 136.8C352.1 139.1 350.1 142.0 348.3 143.1C346.6 144.3 344.0 143.9 341.8 143.5C339.5 143.1 335.9 142.5 334.9 140.8C333.9 139.1 334.6 135.1 335.7 133.2C336.8 131.2 339.3 129.9 341.6 129.3C343.8 128.6 347.4 128.2 349.2 129.4C350.9 130.7 352.4 134.5 352.3 136.8Z"/><path class="moz" d="M138.4 90.7C138.2 94.8 133.8 99.4 130.7 102.6C127.6 105.7 123.8 108.7 119.9 109.5C115.9 110.3 110.9 109.3 106.9 107.5C102.9 105.6 98.0 102.5 95.8 98.3C93.5 94.1 91.6 86.7 93.3 82.3C95.0 77.9 101.2 74.6 105.8 72.1C110.4 69.5 116.5 66.1 120.8 67.1C125.0 68.1 128.6 74.2 131.6 78.2C134.5 82.1 138.5 86.7 138.4 90.7Z"/><path class="moz2" d="M119.5 84.4C119.7 87.1 120.0 92.0 118.3 93.2C116.7 94.5 112.0 92.7 109.5 91.9C107.0 91.1 104.6 90.3 103.2 88.2C101.8 86.1 100.0 81.7 100.9 79.4C101.9 77.1 106.3 74.8 109.0 74.4C111.7 74.0 115.4 75.3 117.1 77.0C118.9 78.6 119.3 81.6 119.5 84.4Z"/><g transform="translate(465 134) rotate(302) scale(0.95)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(91 139) rotate(121) scale(0.78)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(244 146) rotate(159) scale(0.89)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(226 147) rotate(322) scale(0.80)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(321 131) rotate(313) scale(0.97)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g><g transform="translate(243 150) rotate(117) scale(0.80)"><path class="bas" d="M0 -26C15 -18 17 6 0 26C-17 6 -15 -18 0 -26Z"/><path class="vein" d="M0 -20V20M0 -6l7 -6M0 4l8 -6M0 -6l-7 -6M0 4l-8 -6"/></g></g>
+    </svg>
+  </div>
+</section>
+
+<section class="sec dove" id="dove" aria-labelledby="h-dove">
+  <div class="w">
+    <div class="sec-h"><h2 id="h-dove">Orari e dove</h2></div>
+    <div class="dove__g">
+      <div>
+        <p class="addr"><b>Via Europa 533, Beverare</b><br>San Martino di Venezze (RO)</p>
+        <p class="note">A Palazzo Corni, tra Beverare e Pettorazza Grimani. Si mangia ai tavoli o si porta a casa.</p>
+        <div class="town" aria-hidden="true"><b>BEVERARE</b><span>Comune di San Martino di Venezze</span></div>
+      </div>
+      <div>
+        <dl class="hours">
+          <dt>Lunedì</dt><dd>chiuso</dd>
+          <dt>Da martedì a domenica</dt><dd>18:30 – 22:30</dd>
+        </dl>
+        <p class="note" style="margin-top:10px">Orari d'esempio.</p>
+        <div class="cta">
+          <a class="btn btn--r" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Europa%20533%20San%20Martino%20di%20Venezze%20RO" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Indicazioni</a>
+          <a class="btn btn--line" href="tel:+393791051912"><svg aria-hidden="true"><use href="#ph"/></svg>379 105 1912</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec kit" id="grafica" aria-labelledby="h-kit">
+  <div class="w">
+    <div class="sec-h">
+      <h2 id="h-kit">La proposta grafica</h2>
+      <p>Logo, insegna e menu da stampare, pensati insieme al sito: lo stesso pomodoro sul cartone della pizza, sopra la vetrina e nella scheda del telefono.</p>
+    </div>
+    <div class="kit__g">
+      <article class="kc k-big">
+        <div class="fac-bar"><h3>Il logo</h3><span class="tag">Proposta</span></div>
+        <div class="stage st-w"><div class="lockup"><span class="lg logo-xl"><span>t</span><span class="lg__o">o<svg class="lg__c" aria-hidden="true"><use href="#cx"/></svg></span><span>mate</span></span><small>la pizza di Matteo</small></div></div>
+        <p>La o di «tomate» diventa un pomodoro, con le foglioline verdi sopra. Il carattere è tondo e pieno, come un cornicione ben cresciuto: si legge da lontano e resta simpatico anche in piccolo.</p>
+      </article>
+      <article class="kc k-3">
+        <h3>In negativo</h3>
+        <div class="stage st-r"><div class="lockup"><span class="lg lg--rev logo-l"><span>t</span><span class="lg__o">o<svg class="lg__c" aria-hidden="true"><use href="#cx"/></svg></span><span>mate</span></span><small>la pizza di Matteo</small></div></div>
+        <p>Bianco sul rosso, per l'insegna, le magliette e le buste.</p>
+      </article>
+      <article class="kc k-3">
+        <h3>Il timbro sul cartone</h3>
+        <div class="stage" style="background:#F3E6E2"><svg class="box" viewBox="0 0 300 300" role="img" aria-label="Cartone della pizza visto dall'alto con il timbro rotondo di Tomate">
+          <defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25"/><feComposite in="SourceGraphic" operator="in"/></filter>
+            <path id="ring" d="M150 66a84 84 0 1 1 0 168a84 84 0 1 1 0-168"/></defs>
+          <rect x="6" y="6" width="288" height="288" rx="8" fill="#C99D6B"/>
+          <rect x="6" y="6" width="288" height="288" rx="8" fill="none" stroke="#B88A57" stroke-width="3"/>
+          <path d="M22 22h256v256H22z" fill="none" stroke="#B88A57" stroke-width="1.5" stroke-dasharray="6 6" opacity=".7"/>
+          <g filter="url(#ink)" fill="#6E140D" transform="rotate(-8 150 150)">
+            <circle cx="150" cy="150" r="110" fill="none" stroke="#6E140D" stroke-width="5"/>
+            <circle cx="150" cy="150" r="100" fill="none" stroke="#6E140D" stroke-width="1.6"/>
+            <text font-family="Cab,sans-serif" font-weight="700" font-size="14.5" style="font-stretch:80%"><textPath href="#ring" textLength="516" lengthAdjust="spacing">LA PIZZA DI MATTEO ✦ BEVERARE ✦ TONDA E IN PALA ✦</textPath></text>
+            <text x="150" y="164" text-anchor="middle" font-family="Bagel,sans-serif" font-size="38">tomate</text>
+            <circle cx="114.8" cy="153.9" r="7.6"/>
+            <use href="#cx" x="107" y="140.5" width="15.6" height="9.5" style="fill:#6E140D;stroke:#C99D6B;stroke-width:8;paint-order:stroke"/>
+          </g>
+        </svg></div>
+        <p>A un colore, da timbrare sui cartoni dell'asporto o da stampare sui sacchetti.</p>
+      </article>
+      <article class="kc k-3">
+        <h3>Anche in piccolo</h3>
+        <div class="stage st-w" style="gap:18px;align-content:center">
+          <div class="sizes">
+            <figure><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#C8261C"/><ellipse cx="32" cy="37" rx="19" ry="17.5" fill="#fff"/><use href="#cx" x="17" y="11" width="30" height="18" fill="#22703A" stroke="#C8261C" stroke-width="7" style="paint-order:stroke"/></svg>64 px</figure>
+            <figure><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="37" rx="26" ry="24" fill="#C8261C"/><use href="#cx" x="12" y="6" width="40" height="24" fill="#22703A"/></svg>32 px</figure>
+            <figure><svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="37" rx="26" ry="24" fill="#C8261C"/><use href="#cx" x="12" y="6" width="40" height="24" fill="#22703A"/></svg>16 px</figure>
+          </div>
+          <div class="tabmock"><svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="37" rx="26" ry="24" fill="#C8261C"/><use href="#cx" x="12" y="6" width="40" height="24" fill="#22703A"/></svg><span>Tomate – La pizza di Matteo</span></div>
+        </div>
+        <p>Il pomodoro da solo fa da icona: nella scheda del browser, sul profilo WhatsApp, sugli adesivi.</p>
+      </article>
+      <article class="kc k-big">
+        <div class="fac-bar"><h3>Come starebbe l'insegna</h3><div class="seg" role="group" aria-label="Vedi l'insegna"><button type="button" aria-pressed="false" data-m="day">Di giorno</button><button type="button" aria-pressed="true" data-m="night">Di sera</button></div></div>
+        <div class="fac-wrap is-night" id="facw">
+          <svg class="fac" viewBox="0 0 900 600" role="img" aria-label="Facciata della pizzeria in via Europa con il cassonetto luminoso rosso Tomate sopra la vetrina">
+            <defs>
+              <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
+              <radialGradient id="fglow"><stop offset="0" stop-color="#FF4B32" stop-opacity=".55"/><stop offset="1" stop-color="#FF4B32" stop-opacity="0"/></radialGradient>
+              <radialGradient id="flamp"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".75"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
+              <linearGradient id="fspill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></linearGradient>
+              <filter id="fblur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+              <clipPath id="fwin"><rect x="164" y="424" width="240" height="116"/><rect x="496" y="424" width="240" height="116"/><rect x="420" y="424" width="60" height="116"/></clipPath>
+            </defs>
+            <rect width="900" height="600" fill="url(#fsky)"/>
+            <g class="f-night"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="34" r="1.2"/><circle cx="330" cy="70" r="1.4"/><circle cx="560" cy="40" r="1.3"/><circle cx="660" cy="80" r="1.6"/><circle cx="860" cy="120" r="1.2"/><circle cx="40" cy="150" r="1.2"/><circle cx="470" cy="22" r="1.5"/></g>
+            <mask id="moonm"><rect x="740" y="36" width="70" height="70" fill="#fff"/><circle cx="783" cy="61" r="18" fill="#000"/></mask>
+            <circle class="f-moon" cx="772" cy="68" r="20" fill="#F2EBD9" mask="url(#moonm)"/>
+            <g class="f-tree"><ellipse cx="38" cy="420" rx="22" ry="120"/><ellipse cx="78" cy="440" rx="18" ry="100"/><ellipse cx="826" cy="430" rx="20" ry="110"/><ellipse cx="868" cy="410" rx="24" ry="130"/></g>
+            <rect class="f-wall" x="120" y="140" width="660" height="400"/>
+            <path class="f-roof" d="M98 144H802L772 104H128Z"/>
+            <rect x="120" y="144" width="660" height="10" fill="#000" opacity=".12"/>
+            <g class="f-up">
+              <rect x="198" y="176" width="64" height="110"/><rect x="418" y="176" width="64" height="110" class="f-lit"/><rect x="638" y="176" width="64" height="110"/>
+            </g>
+            <g class="f-shut">
+              <rect x="163" y="176" width="34" height="110"/><rect x="263" y="176" width="34" height="110"/><rect x="383" y="176" width="34" height="110"/><rect x="483" y="176" width="34" height="110"/><rect x="603" y="176" width="34" height="110"/><rect x="703" y="176" width="34" height="110"/>
+            </g>
+            <g class="f-lou" fill="none" stroke-width="2"><path d="M168 192h24M168 206h24M168 220h24M168 234h24M168 248h24M168 262h24M168 276h24M268 192h24M268 206h24M268 220h24M268 234h24M268 248h24M268 262h24M268 276h24M388 192h24M388 206h24M388 220h24M388 234h24M388 248h24M388 262h24M388 276h24M488 192h24M488 206h24M488 220h24M488 234h24M488 248h24M488 262h24M488 276h24M608 192h24M608 206h24M608 220h24M608 234h24M608 248h24M608 262h24M608 276h24M708 192h24M708 206h24M708 220h24M708 234h24M708 248h24M708 262h24M708 276h24"/></g>
+            <g class="f-band"><rect x="190" y="286" width="80" height="7"/><rect x="410" y="286" width="80" height="7"/><rect x="630" y="286" width="80" height="7"/><rect x="120" y="306" width="660" height="10"/></g>
+            <ellipse class="f-glow" cx="450" cy="362" rx="330" ry="120" fill="url(#fglow)"/>
+            <rect class="f-halo" x="230" y="326" width="440" height="66" rx="10" filter="url(#fblur)"/>
+            <rect class="f-ret" x="225" y="330" width="450" height="74" rx="8"/>
+            <rect class="f-face" x="225" y="322" width="450" height="74" rx="8"/>
+            <rect x="231" y="328" width="438" height="62" rx="5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+            <text class="f-txt" x="252" y="378" font-family="Bagel,sans-serif" font-size="60">tomate</text>
+            <use href="#cx" x="286" y="340" width="25" height="15" class="f-cx"/>
+            <path d="M478 340v40" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+            <text class="f-txt2" x="496" y="356" font-family="Cab,sans-serif" font-weight="700" font-size="21" style="font-stretch:80%">la pizza</text>
+            <text class="f-txt2" x="496" y="380" font-family="Cab,sans-serif" font-weight="700" font-size="21" style="font-stretch:80%">di Matteo</text>
+            <rect class="f-frame" x="150" y="412" width="600" height="128"/>
+            <g clip-path="url(#fwin)">
+              <rect class="f-glass" x="150" y="420" width="600" height="120"/>
+              <g class="f-in">
+                <rect x="170" y="452" width="230" height="8"/><rect x="500" y="452" width="230" height="8"/>
+                <rect x="190" y="492" width="70" height="6"/><rect x="222" y="498" width="6" height="42"/><rect x="300" y="492" width="70" height="6"/><rect x="332" y="498" width="6" height="42"/>
+                <rect x="530" y="492" width="70" height="6"/><rect x="562" y="498" width="6" height="42"/><rect x="640" y="492" width="70" height="6"/><rect x="672" y="498" width="6" height="42"/>
+                <path d="M180 506h14v34h-4v-24h-10zM276 506h14v10h-10v24h-4zM516 506h14v34h-4v-24h-10zM612 506h14v10h-10v24h-4zM698 506h14v34h-4v-24h-10z"/>
+              </g>
+              <g class="f-lamps"><path d="M225 424v18M345 424v18M555 424v18M675 424v18" stroke-width="2"/><path d="M215 452a10 10 0 0 1 20 0zM335 452a10 10 0 0 1 20 0zM545 452a10 10 0 0 1 20 0zM665 452a10 10 0 0 1 20 0z"/></g>
+              <g class="f-ref" fill="#fff"><path d="M180 540l70-116h26l-70 116zM300 540l70-116h12l-70 116zM520 540l70-116h26l-70 116zM640 540l70-116h12l-70 116z"/></g>
+            </g>
+            <rect x="447" y="424" width="6" height="116" class="f-frame"/>
+            <rect x="436" y="472" width="4" height="22" rx="2" fill="#C9CED3"/>
+            <text x="284" y="476" text-anchor="middle" font-family="Cab,sans-serif" font-weight="700" font-size="14" fill="#fff" style="font-stretch:85%">pizza tonda e in pala</text>
+            <text x="616" y="476" text-anchor="middle" font-family="Cab,sans-serif" font-weight="700" font-size="14" fill="#fff" style="font-stretch:85%">asporto 379 105 1912</text>
+            <rect x="754" y="430" width="22" height="15" rx="2" fill="#1F4E8C"/><text x="765" y="441" text-anchor="middle" font-family="Cab,sans-serif" font-weight="700" font-size="9" fill="#fff">533</text>
+            <g class="f-pot"><rect x="168" y="522" width="64" height="18" rx="3"/><rect x="668" y="522" width="64" height="18" rx="3"/></g>
+            <g class="f-bush"><circle cx="182" cy="518" r="12"/><circle cx="200" cy="512" r="14"/><circle cx="220" cy="518" r="12"/><circle cx="682" cy="518" r="12"/><circle cx="700" cy="512" r="14"/><circle cx="720" cy="518" r="12"/></g>
+            <rect class="f-walk" x="0" y="540" width="900" height="24"/>
+            <rect class="f-road" x="0" y="564" width="900" height="36"/>
+            <path d="M20 584h60M140 584h60M260 584h60M380 584h60M500 584h60M620 584h60M740 584h60M860 584h40" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+            <path class="f-spill" d="M164 540h240l40 24H124zM496 540h240l40 24H456z" fill="url(#fspill)"/>
+            <circle class="f-lampglow" cx="820" cy="318" r="120" fill="url(#flamp)"/>
+            <g class="f-pole"><rect x="846" y="300" width="7" height="264"/><path d="M849 302c-6-14-20-18-32-12" fill="none" stroke-width="6"/><path d="M804 300h28l-5 10h-18z"/></g>
+            <circle class="f-bulb" cx="818" cy="312" r="5"/>
+          </svg>
+        </div>
+        <p>Un cassonetto luminoso rosso sopra la vetrina, con il logo bianco e «la pizza di Matteo» accanto: da via Europa si vede anche col buio e con la nebbia. Misure e materiali da definire con l'insegnista.</p>
+      </article>
+      <article class="kc k-big">
+        <div class="fac-bar"><h3>Il menu da stampare</h3><span class="tag">A4, proposta</span></div>
+        <div class="a4-g">
+          <div class="a4wrap" id="a4wrap">
+            <article class="a4" id="a4" aria-label="Anteprima del menu da stampare in formato A4">
+              <header class="a4__h"><span class="lg lg--rev"><span>t</span><span class="lg__o">o<svg class="lg__c" aria-hidden="true"><use href="#cx"/></svg></span><span>mate</span></span><p>la pizza di Matteo<br>tonda e in pala</p></header>
+              <div class="a4__b" id="a4b"></div>
+              <footer class="a4__f"><div><b>Ordina su WhatsApp</b>379 105 1912, oppure inquadra il codice<br>Via Europa 533, Beverare, San Martino di Venezze (RO)<br>Da martedì a domenica, 18:30 – 22:30</div><svg id="qr" viewBox="0 0 10 10" aria-hidden="true"></svg></footer>
+            </article>
+          </div>
+          <div style="display:grid;gap:14px;align-content:start">
+            <p style="font-size:17px;color:var(--ink)">Lo stesso menu del sito, impaginato per il bancone e per i tavoli: si aggiorna con il sito, e il codice QR porta dritto all'ordine su WhatsApp.</p>
+            <p>Al posto del PDF su Google Drive: un file pulito da stampare in pizzeria o dal tipografo.</p>
+            <div class="cta" style="margin-top:6px"><button class="btn btn--r" type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-4v5H7v-5H3v-6a2 2 0 0 1 2-2zm4 8v3h6v-3z"/></svg>Stampa il menu</button></div>
+            <p class="note">Dalla finestra di stampa si può anche salvare in PDF.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="cart" id="cart" role="region" aria-label="Riepilogo dell'ordine"><div><b id="c-n">0 pizze</b><span id="c-t">0,00 €</span></div><a class="btn btn--r" href="#ordine">Vai all'ordine</a></div>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il kit apertura di Tomate: il sito con il menu, e la grafica che lo accompagna.</h2>
+    <ul>
+      <li><b>Sito con menu digitale</b>Il menu sempre aggiornato al posto del PDF su Drive, gli orari, la mappa e l'ordine d'asporto che arriva su WhatsApp già scritto.</li>
+      <li><b>Menu da stampare</b>Lo stesso menu in A4 per il bancone e i tavoli, con il codice QR che porta all'ordine.</li>
+      <li><b>Logo</b>Il marchio definitivo in tutte le versioni: a colori, in negativo, a un colore per il timbro dei cartoni, icona per il sito.</li>
+      <li><b>File per l'insegnista</b>I file vettoriali del cassonetto luminoso, con colori e misure da passare a chi lo realizza.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra, Rovigo, per Matteo Crivellari. Pizze, prezzi, orari e date delle feste d'esempio; logo, insegna e menu sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<div id="pr" aria-hidden="true"></div>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script>
+(function(){
+  var d=document,de=d.documentElement,$=function(s,r){return (r||d).querySelector(s)},$$=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA='393791051912';
+  var eur=function(v){return v.toFixed(2).replace('.',',')+' €'};
+  function whenIn(f){if(de.classList.contains('is-in'))return f();var o=new MutationObserver(function(){if(de.classList.contains('is-in')){o.disconnect();f()}});o.observe(de,{attributes:true,attributeFilter:['class']})}
+
+  /* l'anagramma: matteo diventa tomate */
+  var ana=$('#ana');
+  function anagram(){
+    var chs=$$('.ana__w .ch'),gh=$$('.ana__gh span'),map=[2,5,0,1,3,4];
+    var w0=$('.ana__w').getBoundingClientRect().left,g0=$('.ana__gh').getBoundingClientRect().left;
+    var dx=chs.map(function(c,i){return (gh[map[i]].getBoundingClientRect().left-g0)-(c.getBoundingClientRect().left-w0)});
+    if(reduce||!chs[0].animate){ana.classList.add('is-ready','is-done');return}
+    chs.forEach(function(c,i){c.style.transform='translateX('+dx[i]+'px)'});
+    ana.classList.add('is-ready');
+    setTimeout(function(){
+      var fs=parseFloat(getComputedStyle($('.ana__box')).fontSize),n=0;
+      chs.forEach(function(c,i){
+        var lift=[-.36,-.2,.24,.1,-.12,.16][i]*fs;
+        var a=c.animate([{transform:'translate('+dx[i]+'px,0)'},{transform:'translate('+dx[i]*.5+'px,'+lift+'px)',offset:.5},{transform:'translate(0,0)'}],{duration:820,delay:i*70,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'});
+        a.onfinish=function(){c.style.transform='';if(++n===chs.length)ana.classList.add('is-done')};
+      });
+    },520);
+  }
+  whenIn(function(){(d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){setTimeout(anagram,160)})});
+
+  /* il menu, d'esempio */
+  var M={
+    tonde:[{g:'Le classiche',items:[
+      ['marinara','Marinara','pomodoro, aglio bianco del Polesine, origano, olio',5],
+      ['margherita','Margherita','pomodoro, fiordilatte, basilico',6],
+      ['diavola','Diavola','pomodoro, fiordilatte, salame piccante',7],
+      ['cotto-funghi','Prosciutto e funghi','pomodoro, fiordilatte, prosciutto cotto, funghi',7.5],
+      ['capricciosa','Capricciosa','pomodoro, fiordilatte, cotto, funghi, carciofi, olive',8.5],
+      ['tonno','Tonno e cipolla','pomodoro, fiordilatte, tonno, cipolla rossa',7.5],
+      ['4formaggi','Quattro formaggi','fiordilatte, gorgonzola, fontina, grana',8],
+      ['ortolana','Ortolana','pomodoro, fiordilatte, verdure grigliate',8]]},
+     {g:'Le speciali di Tomate',items:[
+      ['tomate','Tomate','pomodorini confit, burrata intera, basilico, olio a crudo',10.5],
+      ['beverare','Beverare','fiordilatte, radicchio, salsiccia, scamorza affumicata',9.5],
+      ['adige','Adige','crema di zucca, fiordilatte, speck, noci',9.5],
+      ['mortadella','Mortadella e pistacchio','fiordilatte, mortadella, stracciatella, granella di pistacchio',10.5]]}],
+    pala:[{g:'In pala, da dividere',gn:'Lunga circa 80 centimetri, per due o tre persone.',items:[
+      ['p-margherita','Margherita in pala','pomodoro, fiordilatte, basilico',16],
+      ['p-diavola','Diavola in pala','pomodoro, fiordilatte, salame piccante',18],
+      ['p-tomate','Tomate in pala','pomodorini confit, burrata, basilico',24],
+      ['p-mezza','Mezza e mezza','due gusti a scelta: scrivili nelle note',19]]}],
+    bere:[{g:'Da bere',items:[
+      ['acqua','Acqua','naturale o frizzante, 50 cl',1.5],
+      ['bibite','Bibite in lattina','cola, aranciata, tè freddo',2.5],
+      ['birra','Birra chiara','bottiglia da 66 cl',4.5]]},
+     {g:'Dolci',items:[['tiramisu','Tiramisù','fatto in casa, in vaschetta',4]]}]
+  };
+  var Q={},ITEM={},ORDER=[];
+  Object.keys(M).forEach(function(k){M[k].forEach(function(g){g.items.forEach(function(it){ITEM[it[0]]={n:it[1],p:it[3],pala:k==='pala',bere:k==='bere'};ORDER.push(it[0]);Q[it[0]]=0})})});
+  function rowHTML(it){return '<li class="it" data-id="'+it[0]+'"><div class="it__t"><b>'+it[1]+'</b><span>'+it[2]+'</span></div><div class="it__r"><span class="it__p">'+eur(it[3])+'</span><div class="qty"><button type="button" class="q-" aria-label="Togli una '+it[1]+'"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><output aria-live="polite">0</output><button type="button" class="q+" aria-label="Aggiungi una '+it[1]+'"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></div></li>'}
+  Object.keys(M).forEach(function(k){$('#p-'+k).innerHTML=M[k].map(function(g){return '<div class="grp"><h3>'+g.g+'</h3>'+(g.gn?'<p class="gn">'+g.gn+'</p>':'')+'<ul class="items">'+g.items.map(rowHTML).join('')+'</ul></div>'}).join('')});
+  function a4s(x){var g=M[x[0]][x[1]];return '<section class="a4__s"><h4>'+g.g.replace('Le speciali di Tomate','Le speciali')+'</h4>'+(g.gn?'<p class="gn">'+g.gn+'</p>':'')+g.items.map(function(it){return '<div class="a4__i"><div><b>'+it[1]+'</b><span>'+eur(it[3])+'</span></div><p>'+it[2]+'</p></div>'}).join('')+'</section>'}
+  $('#a4b').innerHTML='<div>'+[['tonde',0],['pala',0]].map(a4s).join('')+'</div><div>'+[['tonde',1],['bere',0],['bere',1]].map(a4s).join('')+'<div class="a4__fe"><b>Vigilia e San Silvestro</b>Le pizze in pala per la tavolata di casa, su ordinazione: scrivi a Matteo su WhatsApp entro il giorno prima.</div></div>';
+
+  /* tab del menu */
+  var tabs=$$('.tab');
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(j===null)return;e.preventDefault();sel(tabs[(j+tabs.length)%tabs.length],true)})});
+
+  /* quantità */
+  $('#menu').addEventListener('click',function(e){var b=e.target.closest('.qty button');if(!b)return;var li=b.closest('.it'),id=li.getAttribute('data-id');Q[id]=Math.max(0,Math.min(30,Q[id]+(b.classList.contains('q-')?-1:1)));paint(id);update()});
+  function paint(id){var li=$('.it[data-id="'+id+'"]'),q=Q[id];li.querySelector('output').textContent=q;li.classList.toggle('on',q>0);li.querySelector('.qty').classList.toggle('on',q>0)}
+
+  /* giorno e orario di ritiro */
+  var DAYS=[['oggi','Stasera'],['domani','Domani'],['24','Vigilia, 24 dic'],['31','San Silvestro, 31 dic']],day='oggi',slot='';
+  var SL=[];for(var m=18*60+30;m<=22*60;m+=15)SL.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2));
+  $('#day').innerHTML=DAYS.map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-d="'+x[0]+'">'+x[1]+'</button>'}).join('');
+  $('#slots').innerHTML=SL.map(function(s){return '<button type="button" class="chip" aria-pressed="false" data-s="'+s+'">'+s+'</button>'}).join('');
+  function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes()}
+  function paintDay(){
+    $$('#day .chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-d')===day)});
+    var lim=day==='oggi'?nowMin()+20:0;
+    $$('#slots .chip').forEach(function(c){var s=c.getAttribute('data-s'),mm=+s.slice(0,2)*60+ +s.slice(3);c.disabled=mm<lim;if(c.disabled&&slot===s)slot=''});
+    if(!slot){var f=$$('#slots .chip').filter(function(c){return !c.disabled})[day==='oggi'?0:4];if(f)slot=f.getAttribute('data-s')}
+    $$('#slots .chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-s')===slot)});
+  }
+  if($$('#slots .chip').length&&nowMin()+20>22*60)day='domani';
+  $('#day').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;day=b.getAttribute('data-d');paintDay();update()});
+  $('#slots').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;slot=b.getAttribute('data-s');paintDay();update()});
+  ['nome','note'].forEach(function(i){$('#'+i).addEventListener('input',update)});
+
+  /* il messaggio */
+  var cart=$('#cart'),ordIn=false;
+  function update(){
+    var lines=[],n=0,tot=0;
+    ORDER.forEach(function(id){var q=Q[id];if(!q)return;var it=ITEM[id];if(!it.bere)n+=q;tot+=q*it.p;lines.push([q,it.n,q*it.p])});
+    $('#sum').innerHTML=lines.length?lines.map(function(l){return '<li><span><b>'+l[0]+' ×</b> '+l[1]+'</span><span>'+eur(l[2])+'</span></li>'}).join('')+'<li class="tot"><span>Totale indicativo</span><span>'+eur(tot)+'</span></li>':'<li class="empty" style="border:0">Ancora niente: aggiungi le pizze dal <a href="#menu">menu</a> e le ritrovi qui.</li>';
+    var when={oggi:'stasera',domani:'domani',24:'giovedì 24 dicembre (Vigilia)',31:'giovedì 31 dicembre (San Silvestro)'}[day];
+    var nome=$('#nome').value.trim(),note=$('#note').value.trim();
+    var t='Ciao Matteo! Vorrei ordinare da asporto:\n'+(lines.length?lines.map(function(l){return '• '+l[0]+' × '+l[1]}).join('\n'):'• (scegli le pizze dal menu)')+'\n\nRitiro: '+when+(slot?' alle '+slot:'')+(nome?'\nA nome di: '+nome:'')+(note?'\nNote: '+note:'')+(lines.length?'\nTotale indicativo: '+eur(tot):'');
+    $('#msg').textContent=t;$('#send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);$('#send').setAttribute('aria-disabled',!lines.length);
+    $('#c-n').textContent=n===1?'1 pizza':n+' pizze';$('#c-t').textContent=eur(tot);
+    var show=tot>0&&!ordIn;cart.classList.toggle('on',show);de.classList.toggle('cart-on',show);cart.setAttribute('aria-hidden',!show);$$('a',cart).forEach(function(a){a.tabIndex=show?0:-1});
+  }
+  $('#send').addEventListener('click',function(e){if(this.getAttribute('aria-disabled')==='true'){e.preventDefault();U.scrollTo($('#menu'))}});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){ordIn=es[0].isIntersecting;update()},{threshold:.15}).observe($('#ordine'));
+
+  /* feste: porta al menu in pala con il giorno scelto */
+  $$('[data-fest]').forEach(function(b){b.addEventListener('click',function(){day=b.getAttribute('data-fest');slot='';paintDay();update();sel($('#t-pala'));U.scrollTo($('#menu'))})});
+
+  /* insegna: giorno e sera; sul telefono la facciata si avvicina */
+  var fsv=$('.fac');function crop(){fsv.setAttribute('viewBox',$('#facw').clientWidth<560?'95 85 720 515':'0 0 900 600')}addEventListener('resize',crop);crop();
+  $$('.seg button').forEach(function(b){b.addEventListener('click',function(){$$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#facw').classList.toggle('is-night',b.getAttribute('data-m')==='night')})});
+
+  /* A4 in scala e stampa */
+  var a4=$('#a4'),wrap=$('#a4wrap');
+  function fit(){var s=wrap.clientWidth/794;a4.style.transform='scale('+s+')';wrap.style.height=1123*s+'px'}
+  addEventListener('resize',fit);fit();
+  if(window.qrcode){var q=qrcode(0,'M');q.addData('https://wa.me/'+WA+'?text='+encodeURIComponent('Ciao Matteo! Vorrei ordinare da asporto:'));q.make();var c=q.getModuleCount(),p='';for(var r=0;r<c;r++)for(var k=0;k<c;k++)if(q.isDark(r,k))p+='M'+k+' '+r+'h1v1h-1z';var qr=$('#qr');qr.setAttribute('viewBox','-2 -2 '+(c+4)+' '+(c+4));qr.innerHTML='<rect x="-2" y="-2" width="'+(c+4)+'" height="'+(c+4)+'" fill="#fff"/><path d="'+p+'" fill="#2B0E0A"/>'}
+  function fillPr(){var pr=$('#pr');pr.innerHTML='';var cl=a4.cloneNode(true);cl.removeAttribute('id');cl.style.transform='none';pr.appendChild(cl)}
+  addEventListener('beforeprint',fillPr);
+  $('#print').addEventListener('click',function(){fillPr();print()});
+
+  paintDay();update();
+})();
+</script>
+</body>
+</html>
