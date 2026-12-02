@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BOOTHSAFE® No Drinks · anteprima del lancio: un header per sito e shop, quattro lingue</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Sync;src:url(../lib/fonts/syncopate-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Glory;src:url(../lib/fonts/glory-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  /* il nero dell'header che hai già, la lamiera inox del segnale, il blu dell'anello dei jog */
+  --k:#000; --g1:#15171A; --g2:#24272B; --g3:#3A3E44; --steel:#9AA1A9; --steel2:#C9CED3;
+  --sheet:#E9ECEF; --paper:#F7F8F9; --ink:#121417; --mut:#555D66; --rule:#12141722; --rule-d:#ffffff1f;
+  --cue:#63C7FF; --cue-d:#0B6597;
+  --w:Sync,"Arial Black",sans-serif; --b:Glory,"Arial Narrow",system-ui,sans-serif; --pad:clamp(16px,4vw,48px);
+}
+html{scroll-padding-top:76px}
+body{font:400 18px/1.55 var(--b);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--cue);outline-offset:3px}
+.light :focus-visible{outline-color:var(--cue-d)}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--b);font-weight:800;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+button,select,input{font:inherit}
+button{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== header unico: lo stesso componente su sito e shop (e nel banco prova qui sotto) ===== */
+.hw{container-type:inline-size;position:sticky;top:0;z-index:40;background:var(--k)}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;padding-inline:clamp(10px,3cqi,40px);color:#fff;border-bottom:1px solid var(--rule-d)}
+.hdr .l,.hdr .r{display:flex;align-items:center;gap:4px;min-width:0}
+.hdr .r{justify-content:flex-end}
+.logo{grid-column:2;display:block;text-align:center;text-decoration:none;color:#fff;line-height:1}
+.logo b{display:block;font:700 19px/1 var(--w);letter-spacing:.02em}
+.logo small{display:block;margin-top:5px;font:500 12.5px/1 var(--b);letter-spacing:.12em;color:var(--steel)}
+.nav{display:flex;gap:clamp(14px,2.2cqi,30px)}
+.nav a{color:#fff;text-decoration:none;font:600 15px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;padding:14px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-color:var(--cue)}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:#fff;text-decoration:none;position:relative}
+.ib:hover{background:#ffffff14}
+.ib svg{width:22px;height:22px}
+.ib .n{position:absolute;top:6px;right:4px;min-width:17px;height:17px;border-radius:9px;background:var(--cue);color:#00131f;font:700 11px/17px var(--b);text-align:center}
+.lang{position:relative}
+.lang select{appearance:none;-webkit-appearance:none;height:44px;padding:0 26px 0 12px;border:1px solid #ffffff33;border-radius:10px;background:transparent;color:#fff;font:600 15px/1 var(--b);letter-spacing:.06em}
+.lang select option{color:#000}
+.lang:after{content:"";position:absolute;right:11px;top:19px;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);pointer-events:none}
+.burger{display:none}
+@container (max-width:899px){
+  .nav{display:none}
+  .burger{display:inline-grid}
+  .logo b{font-size:17px}
+  .logo small{font-size:11.5px}
+}
+@container (max-width:430px){
+  .hdr{padding-inline:8px}
+  .hdr .r{gap:0}
+  .logo b{font-size:15px}
+  .logo small{font-size:10.5px;letter-spacing:.1em}
+  .lang select{width:46px;padding:0;text-align:center;text-align-last:center;border-color:#ffffff2a}
+  .lang:after{display:none}
+}
+@container (max-width:360px){.logo b{font-size:13.5px}}
+.drawer{display:none;background:var(--k);border-bottom:1px solid var(--rule-d)}
+.drawer.on{display:block}
+.drawer a{display:block;padding:15px var(--pad);color:#fff;text-decoration:none;font:600 17px/1.2 var(--b);letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--rule-d)}
+
+/* ===== apertura: il segnale sulla console ===== */
+.hero{background:var(--k);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.beams{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;transition:opacity 1.1s ease}
+.beams i{position:absolute;top:-10%;width:34%;height:120%;background:linear-gradient(180deg,#9fdcff33,#9fdcff00 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);filter:blur(2px);transform-origin:50% 0}
+.beams i:nth-child(1){left:-6%;transform:rotate(-16deg)}
+.beams i:nth-child(2){left:33%;transform:rotate(4deg);background:linear-gradient(180deg,#ffffff2e,#ffffff00 70%)}
+.beams i:nth-child(3){right:-8%;transform:rotate(18deg)}
+.hero[data-mode=safe] .beams{opacity:1}
+.hg{display:grid;gap:28px;padding-block:clamp(28px,6vw,72px) clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(44px,8.6vw,104px);font-weight:800;letter-spacing:-.015em;line-height:.94;max-width:11ch}
+.hero .sub{margin-top:18px;max-width:42ch;color:#C9CED3;font-size:clamp(18px,1.5vw,20px)}
+.modes{display:inline-flex;margin-top:24px;padding:4px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff22}
+.modes button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#C9CED3;font:600 16px/1 var(--b);letter-spacing:.03em}
+.modes button[aria-pressed=true]{background:#fff;color:#000}
+.cap{margin-top:12px;min-height:3.1em;color:var(--steel);font-size:16px;max-width:40ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:1.5px solid currentColor;font:700 16px/1 var(--b);letter-spacing:.04em;text-decoration:none;text-transform:uppercase;cursor:pointer;background:none;color:inherit}
+.btn.pri{background:#fff;border-color:#fff;color:#000}
+.light .btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+
+.stage{position:relative;aspect-ratio:5/4;max-width:640px;width:100%;justify-self:center;perspective:1300px}
+.desk{position:absolute;left:0;right:0;bottom:0;height:38%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);background:linear-gradient(180deg,#1b1d21 0,#0c0d0f 100%);border-top:1px solid #ffffff2a}
+.desk:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#9fdcff88,transparent)}
+.fad{position:absolute;bottom:12%;height:9%;width:22%;display:flex;gap:8%;align-items:flex-end;opacity:.55}
+.fad.a{left:12%}.fad.b{right:12%}
+.fad i{flex:1;height:100%;background:#2b2f34;border-radius:3px;position:relative}
+.fad i:after{content:"";position:absolute;left:-30%;right:-30%;height:28%;top:var(--y,40%);background:#5c636b;border-radius:2px}
+.shadow{position:absolute;left:12%;right:12%;bottom:31%;height:9%;background:radial-gradient(closest-side,#000c,#0000);filter:blur(4px)}
+.flip{position:absolute;left:8%;right:8%;bottom:33%;aspect-ratio:320/150;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.js .flip{transform:rotateX(-86deg);transform-origin:50% 100%}
+.js.is-in .flip{transform:rotateX(0);transition-delay:.55s}
+.hero.done .flip{transition-delay:0s}
+.hero[data-mode=safe] .flip{transform:rotateY(180deg)!important;transition-delay:0s!important}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.safe{transform:rotateY(180deg)}
+.face svg{width:100%;height:100%;overflow:visible}
+.glow{transition:opacity .8s ease .5s;opacity:0}
+.hero[data-mode=safe] .glow,.gal .glow{opacity:1}
+
+/* ===== sezioni chiare: banco prova + scheda ===== */
+.light{background:var(--paper);color:var(--ink)}
+.sec{padding-block:clamp(60px,8vw,112px)}
+.sh{display:grid;gap:14px;max-width:760px}
+.sh h2{font-size:clamp(36px,5.4vw,68px)}
+.sh p{color:var(--mut);max-width:58ch}
+
+/* banco prova dell'header */
+.lab{margin-top:34px;background:var(--sheet);border-radius:18px;padding:clamp(12px,2.4vw,24px)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:#fff;border:1px solid var(--rule)}
+.seg button{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 15.5px/1 var(--b)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.win{margin-top:14px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--rule);box-shadow:0 18px 40px -28px #12141766}
+.bar{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#DADFE4;border-bottom:1px solid var(--rule)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#B7BEC5;flex:none}
+.url{flex:1;min-width:0;height:26px;border-radius:7px;background:#fff;display:flex;align-items:center;padding:0 10px;font:500 14px/1 var(--b);color:#3d444b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{position:relative;overflow:hidden;background:#f2f4f6}
+.vw{transform-origin:0 0;position:absolute;left:0;top:0}
+.vw .hw{position:relative;top:auto}
+.page{background:#fff;padding:22px clamp(14px,3cqi,40px)}
+.page i{display:block;height:12px;border-radius:6px;background:#E5E8EB;margin-bottom:10px}
+.page i:nth-child(1){width:46%;height:22px;background:#D8DCE0}
+.page i:nth-child(2){width:72%}.page i:nth-child(3){width:58%}
+.ruler{display:grid;gap:8px;margin-top:16px}
+.ruler label{display:flex;justify-content:space-between;gap:12px;font:600 15.5px/1.2 var(--b)}
+.ruler output{font-variant-numeric:tabular-nums;color:var(--cue-d)}
+input[type=range]{width:100%;height:44px;background:transparent;accent-color:var(--cue-d)}
+.ok{display:flex;align-items:center;gap:8px;margin-top:6px;color:#155C3A;font:600 15.5px/1.3 var(--b)}
+.ok svg{width:18px;height:18px;flex:none}
+.links{margin-top:26px;border-top:1px solid var(--rule)}
+.links h3{font-size:20px;letter-spacing:0;line-height:1.2;padding:16px 0 10px}
+.links .lr{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
+.links b{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15.5px}
+.links code{font:500 15.5px/1.35 var(--b);color:var(--cue-d);word-break:break-all}
+.tip{margin-top:14px;color:var(--mut);font-size:16px;max-width:66ch}
+
+/* scheda prodotto */
+.pdp{border-top:1px solid var(--rule)}
+.pg{display:grid;gap:clamp(24px,4vw,64px);align-items:start}
+.gal{display:grid;gap:10px}
+.big{background:var(--sheet);border-radius:18px;aspect-ratio:1/1;display:grid;place-items:center;padding:8%}
+.big svg{width:100%;height:auto;overflow:visible}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thumbs button{border:1.5px solid transparent;border-radius:12px;background:var(--sheet);padding:10px 8px 8px;display:grid;gap:6px;justify-items:center;color:var(--ink);font:600 14.5px/1.2 var(--b);min-height:44px}
+.thumbs button svg{width:100%;height:auto}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.ll{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--mut);font:600 15.5px/1 var(--b)}
+.ll .seg button{min-width:52px}
+.pdp h2{font-size:clamp(40px,5vw,64px);margin-top:18px}
+.psub{margin-top:8px;font-size:19px;color:#2C3238}
+.stat{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:999px;background:#DFF1FB;color:#08486B;font:600 15.5px/1.25 var(--b)}
+.stat i{width:8px;height:8px;border-radius:50%;background:#0B6597;flex:none}
+.desc{margin-top:18px;max-width:52ch}
+.spec{margin:24px 0 0;display:grid;border-top:1px solid var(--rule)}
+.spec div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.spec dt{color:var(--mut)}
+.spec dd{margin:0;font-weight:600}
+.buy{display:grid;gap:10px;margin-top:24px}
+.buy .btn{width:100%}
+.fine{margin-top:12px;font-size:15.5px;color:var(--mut)}
+.ship{margin-top:22px;display:grid;gap:10px;font-size:16px}
+.ship p{padding-left:30px;position:relative}
+.ship p svg{position:absolute;left:0;top:3px;width:20px;height:20px}
+
+/* ===== DJ e locali ===== */
+.dark{background:var(--k);color:#fff}
+.dark .sh p{color:#B9C0C7}
+.two{display:grid;gap:clamp(20px,3vw,40px);margin-top:36px}
+.card{border:1px solid var(--rule-d);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--g1)}
+.card h3{font-size:clamp(26px,3vw,36px)}
+.card>p{margin-top:10px;color:#B9C0C7}
+.pts{margin-top:18px;display:grid;gap:0;border-top:1px solid var(--rule-d)}
+.pts li{padding:14px 0 14px 34px;border-bottom:1px solid var(--rule-d);position:relative;color:#E6E9EC}
+.pts li:before{content:"";position:absolute;left:2px;top:19px;width:16px;height:16px;border-radius:50%;border:2px solid var(--cue);box-shadow:inset 0 0 0 3px var(--g1),inset 0 0 0 9px var(--cue)}
+.f{display:grid;gap:14px;margin-top:20px}
+.f label{display:grid;gap:7px;font:600 15.5px/1.2 var(--b);color:#C9CED3}
+.f select,.f input[type=text]{height:50px;border-radius:12px;border:1px solid #ffffff38;background:#0b0c0e;color:#fff;padding:0 14px;font-size:17px;width:100%}
+.f select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.f select option{color:#000}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:12px;border:1px solid #ffffff38;background:#0b0c0e;color:#fff;font:700 22px/1 var(--b)}
+.step output{min-width:64px;text-align:center;font:800 30px/1 var(--b);font-variant-numeric:tabular-nums}
+.msg{margin-top:16px;padding:16px;border-radius:14px;background:#0b0c0e;border:1px dashed #ffffff33;color:#E6E9EC;font-size:16.5px;white-space:pre-line}
+.sendr{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.btn.wa{background:#25D366;border-color:#25D366;color:#03140a}
+.dark .btn.ghost{color:#fff}
+
+/* faq */
+.faq{margin-top:30px;border-top:1px solid var(--rule-d)}
+.faq details{border-bottom:1px solid var(--rule-d)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 0;font:700 19px/1.3 var(--b);cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--cue);border-bottom:2px solid var(--cue);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(-135deg)}
+.faq p{padding:0 0 18px;color:#C9CED3;max-width:64ch}
+
+/* piede unico */
+.foot{background:var(--k);color:#C9CED3;border-top:1px solid var(--rule-d);padding-block:44px 40px;font-size:16px}
+.foot .w{display:grid;gap:22px}
+.foot .logo{text-align:left;grid-column:auto;justify-self:start}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.foot a{color:#fff}
+.foot small{display:block;color:#9AA1A9;font-size:15px}
+
+@media (min-width:760px){
+  .two{grid-template-columns:1fr 1fr}
+  .sendr{grid-template-columns:1fr 1fr}
+  .buy{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(84vh,780px)}
+  .pg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .gal{position:sticky;top:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flip,.beams,.glow,.faq summary:after{transition:none!important}
+  .js .flip{transform:none}
+}
+</style>
+</head>
+<body data-umbra="per BOOTHSAFE®" data-note="Anteprima preparata da Umbra per BOOTHSAFE®: un header solo per sito e shop, la scheda prodotto in quattro lingue e le richieste dei locali. I contenuti vengono dal tuo sito; traduzioni, percorsi DE e FR e illustrazioni sono d'esempio. Nessun prezzo inventato: lo shop resta in pre-lancio.">
+
+<div class="hw" id="hw">
+  <header class="hdr" id="hdr">
+    <div class="l">
+      <button class="ib burger" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-label="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" data-i18n-label="navL" aria-label="Menu principale">
+        <a href="#top" data-k="home" aria-current="page">Home</a>
+        <a href="#shop" data-k="shop">Shop</a>
+        <a href="#dj" data-k="about">Chi siamo</a>
+        <a href="#contatti" data-k="contacts">Contatti</a>
+      </nav>
+    </div>
+    <a class="logo" href="#top" aria-label="BOOTHSAFE, home"><b>BOOTHSAFE</b><small>protect your gear</small></a>
+    <div class="r">
+      <span class="lang"><select aria-label="Lingua" data-i18n-label="langL" data-lang-select>
+        <option value="it">IT</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option>
+      </select></span>
+      <a class="ib" href="#shop" data-i18n-label="cart" aria-label="Carrello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n">0</span></a>
+    </div>
+  </header>
+  <div class="drawer" id="drawer">
+    <a href="#top" data-k="home">Home</a><a href="#shop" data-k="shop">Shop</a><a href="#dj" data-k="about">Chi siamo</a><a href="#contatti" data-k="contacts">Contatti</a>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero" data-dark data-mode="pre" id="hero" aria-labelledby="h1">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="w hg">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1" data-i18n="h1a">Basta un drink</span></span><span class="ln"><span class="li" style="--i:2" data-i18n="h1b">nel posto sbagliato.</span></span></h1>
+      <p class="sub fx" style="--i:3" data-i18n="sub">BOOTHSAFE® è il segnale No Drinks per console DJ e aree tecniche: visibile per chi si avvicina, discreto per il resto del pubblico.</p>
+      <div class="fx" style="--i:4">
+        <div class="modes" role="group" data-i18n-label="modes" aria-label="Lato del segnale">
+          <button type="button" aria-pressed="true" data-mode="pre">Pre-party mode</button>
+          <button type="button" aria-pressed="false" data-mode="safe">Safe mode</button>
+        </div>
+        <p class="cap" id="cap" aria-live="polite"></p>
+        <div class="ctas"><a class="btn pri" href="#shop" data-i18n="ctaShop">Vai al prodotto</a><a class="btn" href="#dj" data-i18n="ctaDj">Per DJ e locali</a></div>
+      </div>
+    </div>
+    <div class="stage fx" style="--i:2" aria-hidden="true">
+      <div class="desk"><div class="fad a"><i style="--y:20%"></i><i style="--y:55%"></i><i style="--y:35%"></i><i style="--y:62%"></i></div><div class="fad b"><i style="--y:48%"></i><i style="--y:25%"></i><i style="--y:58%"></i><i style="--y:30%"></i></div></div>
+      <div class="shadow"></div>
+      <div class="flip" id="flip"><div class="face pre" data-sign="pre"></div><div class="face safe" data-sign="safe"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="light">
+<section class="sec w" id="header" aria-labelledby="h-lab">
+  <div class="sh">
+    <h2 id="h-lab" data-i18n="labH">Un header solo, per sito e shop.</h2>
+    <p data-i18n="labP">Stesso logo, stesso menu, stesse misure su boothsafe.it e su shop.boothsafe.it. Trascina il cursore: il logo resta al centro a ogni larghezza e sotto i 900 pixel il menu si raccoglie.</p>
+  </div>
+  <div class="lab">
+    <div class="seg" role="group" aria-label="Sito o shop" data-i18n-label="whereL" id="where">
+      <button type="button" aria-pressed="true" data-w="site">boothsafe.it</button>
+      <button type="button" aria-pressed="false" data-w="shop">shop.boothsafe.it</button>
+    </div>
+    <div class="win">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url" id="url"></span></div>
+      <div class="view" id="view"><div class="vw" id="vw" inert></div></div>
+    </div>
+    <div class="ruler">
+      <label for="rw"><span data-i18n="labW">Larghezza della finestra</span><output id="rwo" for="rw">1280 px</output></label>
+      <input type="range" id="rw" min="320" max="1440" step="10" value="1280">
+      <p class="ok"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span id="okt"></span></p>
+    </div>
+  </div>
+  <div class="links" aria-live="polite">
+    <h3 data-i18n="linksH">Dove portano i link del menu</h3>
+    <div id="lk"></div>
+  </div>
+  <p class="tip" data-i18n="tip">Ogni lingua porta alle sue pagine: in Shopify le voci del menu si scelgono dalla lista (pagina, prodotto) invece di incollare l'indirizzo, così le versioni inglese, tedesca e francese restano collegate.</p>
+</section>
+
+<section class="sec pdp" id="shop" aria-labelledby="h-p">
+  <div class="w pg">
+    <div class="gal">
+      <div class="big" id="big"></div>
+      <div class="thumbs" role="group" aria-label="Viste del prodotto" data-i18n-label="viewsL" id="thumbs">
+        <button type="button" aria-pressed="true" data-v="pre"><span data-sign-thumb="pre"></span><span>Pre-party</span></button>
+        <button type="button" aria-pressed="false" data-v="safe"><span data-sign-thumb="safe"></span><span>Safe</span></button>
+        <button type="button" aria-pressed="false" data-v="side"><span data-sign-thumb="side"></span><span data-i18n="side">Di profilo</span></button>
+      </div>
+    </div>
+    <div>
+      <div class="ll"><span data-i18n="llLab">Lingua della scheda</span>
+        <div class="seg" role="group" aria-label="Lingua della scheda" data-i18n-label="llLab" id="ll">
+          <button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button><button type="button" data-l="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+      <h2 id="h-p">BOOTHSAFE® No Drinks</h2>
+      <p class="psub" data-i18n="psub">Segnale premium per console DJ e aree tecniche</p>
+      <p class="stat"><i></i><span data-i18n="stat">Vendite in apertura: la produzione è in corso.</span></p>
+      <p class="desc" data-i18n="desc">Due facce, due momenti della serata. A inizio serata giri il lato scuro e discreto; quando la pista si riempie passi al lato ad alto contrasto. Si appoggia davanti alla zona da proteggere e lavora in silenzio: basta indicarlo con la mano, senza togliere le cuffie.</p>
+      <dl class="spec">
+        <div><dt data-i18n="sMat">Materiali</dt><dd data-i18n="vMat">ASA e acciaio inox</dd></div>
+        <div><dt data-i18n="sWei">Peso</dt><dd data-i18n="vWei">circa 380 g</dd></div>
+        <div><dt data-i18n="sBas">Base</dt><dd data-i18n="vBas">piedini in silicone antiscivolo</dd></div>
+        <div><dt data-i18n="sPow">Alimentazione</dt><dd data-i18n="vPow">nessuna: niente cavi, batterie o magneti</dd></div>
+        <div><dt data-i18n="sFac">Facce</dt><dd data-i18n="vFac">Pre-party mode e Safe mode</dd></div>
+      </dl>
+      <div class="buy">
+        <a class="btn pri" id="notify" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a5 5 0 0 1 10 0v4l1.5 2.5h-13L5 12z"/><path d="M8.5 17a1.6 1.6 0 0 0 3 0"/></svg><span data-i18n="notify">Avvisami al lancio</span></a>
+        <a class="btn" id="ask" href="#" target="_blank" rel="noopener"><span data-i18n="ask">Una domanda su WhatsApp</span></a>
+      </div>
+      <p class="fine" data-i18n="fine">Il giorno del lancio questo pulsante diventa «Aggiungi al carrello» e porta al checkout di Shopify nella lingua scelta.</p>
+      <div class="ship">
+        <p><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h10v9H2zM12 8h3.5L18 11v3h-6z"/><circle cx="5.5" cy="15" r="1.6"/><circle cx="14.5" cy="15" r="1.6"/></svg><span data-i18n="ship">Spedizione: parte in 1–2 giorni lavorativi. Italia 3–5 giorni, resto dell'UE 3–7, con tracciamento.</span></p>
+        <p><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="M7 4L4 7l3 3"/></svg><span data-i18n="ret">Resi: 14 giorni di recesso e fino a 30 giorni dalla consegna per chiedere il reso.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="dark" data-dark>
+<section class="sec w" id="dj" aria-labelledby="h-dj">
+  <div class="sh">
+    <h2 id="h-dj" data-i18n="djH">Per i DJ e per i locali.</h2>
+    <p data-i18n="djP">Lo stesso segnale, due modi di comprarlo: uno per la tua console, o uno per ogni postazione del locale.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3 data-i18n="d1H">Per chi suona</h3>
+      <ul class="pts">
+        <li data-i18n="d1a">Meno richiami: lo indichi con la mano e il set continua.</li>
+        <li data-i18n="d1b">Si integra con il setup: forme e finiture da attrezzatura audio.</li>
+        <li data-i18n="d1c">Pre-party mode a inizio serata, Safe mode quando la pista si riempie.</li>
+        <li data-i18n="d1d">Un regalo utile per chi fa il DJ, dal club ai matrimoni.</li>
+      </ul>
+    </div>
+    <div class="card" id="locali">
+      <h3 data-i18n="d2H">Per club, service e location</h3>
+      <p data-i18n="d2P">Più postazioni, un'unica richiesta: scegli quante te ne servono e il messaggio parte già scritto.</p>
+      <div class="f">
+        <label><span data-i18n="fType">Che attività hai</span><select id="ft"></select></label>
+        <div><span style="display:block;font:600 15.5px/1.2 var(--b);color:#C9CED3;margin-bottom:7px" id="fqL" data-i18n="fQty">Postazioni</span>
+          <div class="step" role="group" aria-labelledby="fqL"><button type="button" id="qm" data-i18n-label="qmL" aria-label="Meno postazioni">−</button><output id="fq" aria-live="polite">4</output><button type="button" id="qp" data-i18n-label="qpL" aria-label="Più postazioni">+</button></div></div>
+        <label><span data-i18n="fCity">Città</span><input type="text" id="fc" autocomplete="address-level2" maxlength="40"></label>
+        <label><span data-i18n="fName">Nome e locale</span><input type="text" id="fn" autocomplete="organization" maxlength="60"></label>
+      </div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <div class="sendr">
+        <a class="btn wa" id="sw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i18n="sendWa">Manda su WhatsApp</span></a>
+        <a class="btn ghost" id="se" href="#"><span data-i18n="sendMail">Manda per email</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" style="padding-top:0" aria-labelledby="h-faq">
+  <div class="sh"><h2 id="h-faq" data-i18n="faqH">Domande frequenti</h2></div>
+  <div class="faq" id="faq"></div>
+</section>
+</div>
+</main>
+
+<footer class="foot" id="contatti">
+  <div class="w">
+    <a class="logo" href="#top"><b>BOOTHSAFE</b><small>protect your gear</small></a>
+    <p data-i18n="fLine">Segnale premium per console DJ e aree tecniche. Progettato per gli eventi dal vivo.</p>
+    <div class="row"><a href="https://wa.me/393475787017" target="_blank" rel="noopener">WhatsApp 347 578 7017</a><a href="mailto:info@boothsafe.it">info@boothsafe.it</a><span>Designed in Italy</span></div>
+    <small><span data-i18n="tm">BOOTHSAFE® è un marchio registrato.</span> © 2026 BOOTHSAFE · P.IVA 04643030242</small>
+  </div>
+</footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il lancio fatto bene: un header solo e quattro lingue che portano dove devono.</h2>
+    <ul>
+      <li><b>Sito e shop allineati</b>Lo stesso header su Hostinger e su Shopify, con il logo che resta al centro dal telefono al monitor grande.</li>
+      <li><b>Menu giusti in ogni lingua</b>Voci collegate per italiano, inglese, tedesco e francese, provate una per una prima del lancio.</li>
+      <li><b>Richieste dei locali</b>Club, service e location chiedono un'offerta per più postazioni con un messaggio già scritto.</li>
+      <li><b>Lavoro sulla copia del tema</b>Il negozio vero non si tocca finché non approvi: accessi tuoi e istruzioni per aggiornare testi e traduzioni da solo.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per BOOTHSAFE®. Traduzioni, percorsi e illustrazioni d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},d=document,de=d.documentElement;
+  var PH='393475787017',MAIL='info@boothsafe.it';
+  var T={
+  it:{navL:"Menu principale",langL:"Lingua",whereL:"Sito o shop",viewsL:"Viste del prodotto",qmL:"Meno postazioni",qpL:"Più postazioni",menu:"Menu",cart:"Carrello",modes:"Lato del segnale",h1a:"Basta un drink",h1b:"nel posto sbagliato.",sub:"BOOTHSAFE® è il segnale No Drinks per console DJ e aree tecniche: visibile per chi si avvicina, discreto per il resto del pubblico.",
+    capPre:"Grafica scura e discreta: per l'inizio della serata.",capSafe:"Grafica ad alto contrasto: per quando la pista si riempie.",ctaShop:"Vai al prodotto",ctaDj:"Per DJ e locali",
+    labH:"Un header solo, per sito e shop.",labP:"Stesso logo, stesso menu, stesse misure su boothsafe.it e su shop.boothsafe.it. Trascina il cursore: il logo resta al centro a ogni larghezza e sotto i 900 pixel il menu si raccoglie.",
+    labW:"Larghezza della finestra",ok:"Logo al centro a {w} px",okM:"Logo al centro, menu raccolto a {w} px",linksH:"Dove portano i link del menu",
+    tip:"Ogni lingua porta alle sue pagine: in Shopify le voci del menu si scelgono dalla lista (pagina, prodotto) invece di incollare l'indirizzo, così le versioni inglese, tedesca e francese restano collegate.",
+    side:"Di profilo",llLab:"Lingua della scheda",psub:"Segnale premium per console DJ e aree tecniche",stat:"Vendite in apertura: la produzione è in corso.",
+    desc:"Due facce, due momenti della serata. A inizio serata giri il lato scuro e discreto; quando la pista si riempie passi al lato ad alto contrasto. Si appoggia davanti alla zona da proteggere e lavora in silenzio: basta indicarlo con la mano, senza togliere le cuffie.",
+    sMat:"Materiali",vMat:"ASA e acciaio inox",sWei:"Peso",vWei:"circa 380 g",sBas:"Base",vBas:"piedini in silicone antiscivolo",sPow:"Alimentazione",vPow:"nessuna: niente cavi, batterie o magneti",sFac:"Facce",vFac:"Pre-party mode e Safe mode",
+    notify:"Avvisami al lancio",ask:"Una domanda su WhatsApp",fine:"Il giorno del lancio questo pulsante diventa «Aggiungi al carrello» e porta al checkout di Shopify nella lingua scelta.",
+    ship:"Spedizione: parte in 1–2 giorni lavorativi. Italia 3–5 giorni, resto dell'UE 3–7, con tracciamento.",ret:"Resi: 14 giorni di recesso e fino a 30 giorni dalla consegna per chiedere il reso.",
+    djH:"Per i DJ e per i locali.",djP:"Lo stesso segnale, due modi di comprarlo: uno per la tua console, o uno per ogni postazione del locale.",
+    d1H:"Per chi suona",d1a:"Meno richiami: lo indichi con la mano e il set continua.",d1b:"Si integra con il setup: forme e finiture da attrezzatura audio.",d1c:"Pre-party mode a inizio serata, Safe mode quando la pista si riempie.",d1d:"Un regalo utile per chi fa il DJ, dal club ai matrimoni.",
+    d2H:"Per club, service e location",d2P:"Più postazioni, un'unica richiesta: scegli quante te ne servono e il messaggio parte già scritto.",
+    fType:"Che attività hai",fQty:"Postazioni",fCity:"Città",fName:"Nome e locale",sendWa:"Manda su WhatsApp",sendMail:"Manda per email",
+    types:["Club o discoteca","Locale con DJ set","Service audio e luci","Matrimoni ed eventi"],
+    msg:function(o){return "Ciao BOOTHSAFE, "+(o.n?"sono "+o.n:"vi scrivo")+" ("+o.t.toLowerCase()+(o.c?", "+o.c:"")+").\nCi servirebbero "+(o.q===1?"1 segnale No Drinks per 1 postazione":o.q+" segnali No Drinks per "+o.q+" postazioni")+".\nPossiamo avere un'offerta per la quantità e i tempi di consegna? Grazie!"},
+    subj:"Richiesta per più postazioni",notifyS:"Avvisami al lancio di BOOTHSAFE",notifyB:"Ciao, vorrei sapere quando apre lo shop BOOTHSAFE.\nNome:\nPaese:",askT:"Ciao! Ho una domanda su BOOTHSAFE: ",
+    faqH:"Domande frequenti",faq:[["Perché due facce con colori diversi?","Per adattare la visibilità al momento della serata: Pre-party mode con grafica scura e discreta, Safe mode ad alto contrasto quando c'è più gente davanti alla console."],["Si può mettere sopra un subwoofer?","Sì: circa 380 g, forma compatta e piedini in silicone aiutano la stabilità. Conviene sempre una prova prima dell'evento, perché ogni superficie vibra in modo diverso."],["Protegge l'attrezzatura dai liquidi?","Non è una protezione impermeabile: è un deterrente visivo. Rende chiaro dove finisce lo spazio del pubblico e dove inizia la zona tecnica."],["Quando si può ordinare?","La produzione è in corso e lo shop apre a breve: lascia la tua email con «Avvisami al lancio» e ti scriviamo noi."]],
+    fLine:"Segnale premium per console DJ e aree tecniche. Progettato per gli eventi dal vivo.",tm:"BOOTHSAFE® è un marchio registrato.",
+    nav:{home:"Home",shop:"Shop",about:"Chi siamo",contacts:"Contatti"},path:{home:"boothsafe.it",shop:"shop.boothsafe.it/products/boothsafe-segnale-premium-no-drinks-dj",about:"boothsafe.it/chi-siamo",contacts:"boothsafe.it/contatti"}},
+  en:{navL:"Main menu",langL:"Language",whereL:"Site or shop",viewsL:"Product views",qmL:"Fewer booths",qpL:"More booths",menu:"Menu",cart:"Cart",modes:"Sign side",h1a:"Just one drink",h1b:"in the wrong place.",sub:"BOOTHSAFE® is the No Drinks sign for DJ booths and technical areas: visible to those who get close, discreet to everyone else.",
+    capPre:"Dark, discreet graphics: for the start of the night.",capSafe:"High-contrast graphics: for when the floor fills up.",ctaShop:"See the product",ctaDj:"For DJs and venues",
+    labH:"One header, for site and shop.",labP:"Same logo, same menu, same measurements on boothsafe.it and shop.boothsafe.it. Drag the slider: the logo stays centred at every width, and below 900 pixels the menu folds away.",
+    labW:"Window width",ok:"Logo centred at {w} px",okM:"Logo centred, menu folded at {w} px",linksH:"Where the menu links go",
+    tip:"Each language leads to its own pages: in Shopify, menu items are picked from the list (page, product) instead of pasting a URL, so the English, German and French versions stay linked.",
+    side:"Side view",llLab:"Product page language",psub:"Premium sign for DJ booths and technical areas",stat:"Sales opening soon: production is underway.",
+    desc:"Two faces, two moments of the night. Early on, show the dark, discreet side; when the floor fills up, turn it to the high-contrast side. Place it in front of the area you want to keep clear and it works in silence: just point at it, without taking your headphones off.",
+    sMat:"Materials",vMat:"ASA and stainless steel",sWei:"Weight",vWei:"about 380 g",sBas:"Base",vBas:"non-slip silicone feet",sPow:"Power",vPow:"none: no cables, batteries or magnets",sFac:"Faces",vFac:"Pre-party mode and Safe mode",
+    notify:"Notify me at launch",ask:"Ask on WhatsApp",fine:"On launch day this button becomes “Add to cart” and leads to Shopify checkout in the chosen language.",
+    ship:"Shipping: dispatched within 1–2 working days. Italy 3–5 days, rest of the EU 3–7, with tracking.",ret:"Returns: 14-day right of withdrawal, and up to 30 days from delivery to request a return.",
+    djH:"For DJs and for venues.",djP:"The same sign, two ways to buy it: one for your booth, or one for every booth in the venue.",
+    d1H:"For those who play",d1a:"Fewer reminders: point at it and the set goes on.",d1b:"Fits your setup: shapes and finishes taken from audio gear.",d1c:"Pre-party mode early on, Safe mode when the floor fills up.",d1d:"A useful gift for any DJ, from clubs to weddings.",
+    d2H:"For clubs, AV services and venues",d2P:"Several booths, one request: choose how many you need and the message is ready to send.",
+    fType:"Your business",fQty:"Booths",fCity:"City",fName:"Name and venue",sendWa:"Send on WhatsApp",sendMail:"Send by email",
+    types:["Club","Bar with DJ sets","AV and lighting service","Weddings and events"],
+    msg:function(o){return "Hi BOOTHSAFE, "+(o.n?"this is "+o.n:"writing to you")+" ("+o.t.toLowerCase()+(o.c?", "+o.c:"")+").\nWe'd need "+(o.q===1?"1 No Drinks sign for 1 booth":o.q+" No Drinks signs for "+o.q+" booths")+".\nCould we get a quantity offer and the delivery times? Thanks!"},
+    subj:"Request for several booths",notifyS:"Notify me when BOOTHSAFE launches",notifyB:"Hi, I'd like to know when the BOOTHSAFE shop opens.\nName:\nCountry:",askT:"Hi! I have a question about BOOTHSAFE: ",
+    faqH:"FAQ",faq:[["Why two faces in different colours?","To match visibility to the moment: Pre-party mode with dark, discreet graphics; Safe mode with high contrast when more people gather at the booth."],["Can it sit on a subwoofer?","Yes: about 380 g, a compact shape and silicone feet help it stay put. Test it before the event, as every surface vibrates differently."],["Does it protect gear from liquids?","It is not a waterproof cover: it's a visual deterrent. It makes clear where the crowd's space ends and the technical area begins."],["When can I order?","Production is underway and the shop opens soon: use “Notify me at launch” and we'll write to you."]],
+    fLine:"Premium sign for DJ booths and technical areas. Built for live events.",tm:"BOOTHSAFE® is a registered trademark.",
+    nav:{home:"Home",shop:"Shop",about:"About us",contacts:"Contacts"},path:{home:"boothsafe.it/en",shop:"shop.boothsafe.it/en/products/boothsafe-segnale-premium-no-drinks-dj",about:"boothsafe.it/en/about-us",contacts:"boothsafe.it/en/contacts"}},
+  de:{navL:"Hauptmenü",langL:"Sprache",whereL:"Website oder Shop",viewsL:"Produktansichten",qmL:"Weniger Pulte",qpL:"Mehr Pulte",menu:"Menü",cart:"Warenkorb",modes:"Seite des Schilds",h1a:"Ein Drink",h1b:"am falschen Platz genügt.",sub:"BOOTHSAFE® ist das No-Drinks-Schild für DJ-Pulte und Technikbereiche: sichtbar für alle, die nah herankommen, dezent für das übrige Publikum.",
+    capPre:"Dunkle, dezente Grafik: für den Beginn des Abends.",capSafe:"Kontrastreiche Grafik: wenn sich die Tanzfläche füllt.",ctaShop:"Zum Produkt",ctaDj:"Für DJs und Clubs",
+    labH:"Ein Header für Website und Shop.",labP:"Gleiches Logo, gleiches Menü, gleiche Maße auf boothsafe.it und shop.boothsafe.it. Zieh den Regler: Das Logo bleibt bei jeder Breite mittig, unter 900 Pixeln klappt das Menü ein.",
+    labW:"Fensterbreite",ok:"Logo mittig bei {w} px",okM:"Logo mittig, Menü eingeklappt bei {w} px",linksH:"Wohin die Menülinks führen",
+    tip:"Jede Sprache führt zu ihren eigenen Seiten: In Shopify werden Menüpunkte aus der Liste gewählt (Seite, Produkt), statt eine URL einzufügen. So bleiben Englisch, Deutsch und Französisch verknüpft.",
+    side:"Seitenansicht",llLab:"Sprache der Produktseite",psub:"Premium-Schild für DJ-Pulte und Technikbereiche",stat:"Verkaufsstart in Kürze: Die Produktion läuft.",
+    desc:"Zwei Seiten, zwei Momente des Abends. Zu Beginn zeigt die dunkle, dezente Seite nach vorne; füllt sich die Tanzfläche, drehst du auf die kontrastreiche Seite. Vor den Bereich stellen, der frei bleiben soll, und es arbeitet leise: einfach mit der Hand darauf zeigen, ohne die Kopfhörer abzunehmen.",
+    sMat:"Materialien",vMat:"ASA und Edelstahl",sWei:"Gewicht",vWei:"ca. 380 g",sBas:"Unterseite",vBas:"rutschfeste Silikonfüße",sPow:"Stromversorgung",vPow:"keine: ohne Kabel, Batterien oder Magnete",sFac:"Seiten",vFac:"Pre-party mode und Safe mode",
+    notify:"Beim Start benachrichtigen",ask:"Frage per WhatsApp",fine:"Am Starttag wird daraus „In den Warenkorb“ und führt zum Shopify-Checkout in der gewählten Sprache.",
+    ship:"Versand: innerhalb von 1–2 Werktagen. Italien 3–5 Tage, übrige EU 3–7, mit Sendungsverfolgung.",ret:"Rückgabe: 14 Tage Widerrufsrecht und bis zu 30 Tage nach Lieferung für eine Rücksendung.",
+    djH:"Für DJs und für Clubs.",djP:"Dasselbe Schild, zwei Arten es zu kaufen: eins für dein Pult oder eins für jedes Pult im Club.",
+    d1H:"Für alle, die auflegen",d1a:"Weniger Ermahnungen: kurz darauf zeigen, und das Set läuft weiter.",d1b:"Passt zum Setup: Formen und Oberflächen wie bei Audio-Equipment.",d1c:"Pre-party mode am Anfang, Safe mode, wenn sich die Tanzfläche füllt.",d1d:"Ein nützliches Geschenk für DJs, vom Club bis zur Hochzeit.",
+    d2H:"Für Clubs, Veranstaltungstechnik und Locations",d2P:"Mehrere Pulte, eine Anfrage: Wähle die Anzahl, die Nachricht ist schon geschrieben.",
+    fType:"Dein Betrieb",fQty:"Pulte",fCity:"Stadt",fName:"Name und Location",sendWa:"Per WhatsApp senden",sendMail:"Per E-Mail senden",
+    types:["Club oder Diskothek","Bar mit DJ-Sets","Ton- und Lichttechnik","Hochzeiten und Events"],
+    msg:function(o){return "Hallo BOOTHSAFE, "+(o.n?"hier ist "+o.n:"wir schreiben euch")+" ("+o.t+(o.c?", "+o.c:"")+").\nWir bräuchten "+(o.q===1?"1 No-Drinks-Schild für 1 Pult":o.q+" No-Drinks-Schilder für "+o.q+" Pulte")+".\nKönnen wir ein Mengenangebot und die Lieferzeiten bekommen? Danke!"},
+    subj:"Anfrage für mehrere Pulte",notifyS:"Benachrichtigung zum Start von BOOTHSAFE",notifyB:"Hallo, ich möchte wissen, wann der BOOTHSAFE-Shop öffnet.\nName:\nLand:",askT:"Hallo! Ich habe eine Frage zu BOOTHSAFE: ",
+    faqH:"Häufige Fragen",faq:[["Warum zwei Seiten in verschiedenen Farben?","Damit die Sichtbarkeit zum Moment passt: Pre-party mode mit dunkler, dezenter Grafik, Safe mode mit hohem Kontrast, wenn mehr Leute am Pult stehen."],["Kann es auf einem Subwoofer stehen?","Ja: rund 380 g, kompakte Form und Silikonfüße sorgen für Halt. Vor dem Event am besten testen, denn jede Fläche vibriert anders."],["Schützt es das Equipment vor Flüssigkeiten?","Es ist kein wasserdichter Schutz, sondern ein visuelles Signal. Es zeigt klar, wo der Bereich des Publikums endet und die Technik beginnt."],["Ab wann kann ich bestellen?","Die Produktion läuft, der Shop öffnet bald: Über „Beim Start benachrichtigen“ schreiben wir dir."]],
+    fLine:"Premium-Schild für DJ-Pulte und Technikbereiche. Gemacht für Live-Events.",tm:"BOOTHSAFE® ist eine eingetragene Marke.",
+    nav:{home:"Start",shop:"Shop",about:"Über uns",contacts:"Kontakt"},path:{home:"boothsafe.it/de",shop:"shop.boothsafe.it/de/products/boothsafe-segnale-premium-no-drinks-dj",about:"boothsafe.it/de/uber-uns",contacts:"boothsafe.it/de/kontakt"}},
+  fr:{navL:"Menu principal",langL:"Langue",whereL:"Site ou boutique",viewsL:"Vues du produit",qmL:"Moins de cabines",qpL:"Plus de cabines",menu:"Menu",cart:"Panier",modes:"Face du panneau",h1a:"Il suffit d'un verre",h1b:"au mauvais endroit.",sub:"BOOTHSAFE® est le panneau No Drinks pour cabines DJ et zones techniques : visible pour qui s'approche, discret pour le reste du public.",
+    capPre:"Graphisme sombre et discret : pour le début de soirée.",capSafe:"Graphisme à fort contraste : quand la piste se remplit.",ctaShop:"Voir le produit",ctaDj:"Pour DJ et établissements",
+    labH:"Un seul en-tête, pour le site et la boutique.",labP:"Même logo, même menu, mêmes dimensions sur boothsafe.it et shop.boothsafe.it. Faites glisser le curseur : le logo reste centré à toutes les largeurs et, sous 900 pixels, le menu se replie.",
+    labW:"Largeur de la fenêtre",ok:"Logo centré à {w} px",okM:"Logo centré, menu replié à {w} px",linksH:"Où mènent les liens du menu",
+    tip:"Chaque langue mène à ses propres pages : dans Shopify, les éléments du menu se choisissent dans la liste (page, produit) au lieu de coller une adresse, et les versions anglaise, allemande et française restent liées.",
+    side:"De profil",llLab:"Langue de la fiche",psub:"Panneau premium pour cabines DJ et zones techniques",stat:"Ouverture des ventes prochainement : la production est en cours.",
+    desc:"Deux faces, deux moments de la soirée. En début de soirée, la face sombre et discrète ; quand la piste se remplit, on passe à la face à fort contraste. Il se pose devant la zone à protéger et travaille en silence : il suffit de le montrer de la main, sans retirer le casque.",
+    sMat:"Matériaux",vMat:"ASA et acier inoxydable",sWei:"Poids",vWei:"environ 380 g",sBas:"Base",vBas:"pieds en silicone antidérapants",sPow:"Alimentation",vPow:"aucune : ni câbles, ni piles, ni aimants",sFac:"Faces",vFac:"Pre-party mode et Safe mode",
+    notify:"M'avertir au lancement",ask:"Une question sur WhatsApp",fine:"Le jour du lancement, ce bouton devient « Ajouter au panier » et mène au paiement Shopify dans la langue choisie.",
+    ship:"Expédition : sous 1 à 2 jours ouvrés. Italie 3 à 5 jours, reste de l'UE 3 à 7, avec suivi.",ret:"Retours : 14 jours de rétractation et jusqu'à 30 jours après la livraison pour demander un retour.",
+    djH:"Pour les DJ et pour les établissements.",djP:"Le même panneau, deux façons de l'acheter : un pour votre cabine, ou un pour chaque cabine de l'établissement.",
+    d1H:"Pour ceux qui mixent",d1a:"Moins de rappels : on le montre de la main et le set continue.",d1b:"S'intègre au setup : formes et finitions d'équipement audio.",d1c:"Pre-party mode en début de soirée, Safe mode quand la piste se remplit.",d1d:"Un cadeau utile pour un DJ, du club aux mariages.",
+    d2H:"Pour clubs, prestataires et lieux",d2P:"Plusieurs cabines, une seule demande : choisissez le nombre, le message est déjà rédigé.",
+    fType:"Votre activité",fQty:"Cabines",fCity:"Ville",fName:"Nom et établissement",sendWa:"Envoyer sur WhatsApp",sendMail:"Envoyer par e-mail",
+    types:["Club ou discothèque","Bar avec DJ sets","Prestataire son et lumière","Mariages et événements"],
+    msg:function(o){return "Bonjour BOOTHSAFE, "+(o.n?"ici "+o.n:"je vous écris")+" ("+o.t.toLowerCase()+(o.c?", "+o.c:"")+").\nIl nous faudrait "+(o.q===1?"1 panneau No Drinks pour 1 cabine":o.q+" panneaux No Drinks pour "+o.q+" cabines")+".\nPouvons-nous avoir une offre pour cette quantité et les délais de livraison ? Merci !"},
+    subj:"Demande pour plusieurs cabines",notifyS:"M'avertir du lancement de BOOTHSAFE",notifyB:"Bonjour, j'aimerais savoir quand la boutique BOOTHSAFE ouvre.\nNom :\nPays :",askT:"Bonjour ! J'ai une question sur BOOTHSAFE : ",
+    faqH:"Questions fréquentes",faq:[["Pourquoi deux faces de couleurs différentes ?","Pour adapter la visibilité au moment : Pre-party mode au graphisme sombre et discret, Safe mode à fort contraste quand il y a plus de monde devant la cabine."],["Peut-on le poser sur un caisson de basses ?","Oui : environ 380 g, une forme compacte et des pieds en silicone aident la stabilité. Faites un essai avant l'événement : chaque surface vibre différemment."],["Protège-t-il le matériel des liquides ?","Ce n'est pas une protection étanche : c'est un signal visuel dissuasif. Il montre clairement où s'arrête l'espace du public et où commence la zone technique."],["Quand peut-on commander ?","La production est en cours et la boutique ouvre bientôt : utilisez « M'avertir au lancement » et nous vous écrirons."]],
+    fLine:"Panneau premium pour cabines DJ et zones techniques. Conçu pour le live.",tm:"BOOTHSAFE® est une marque déposée.",
+    nav:{home:"Accueil",shop:"Boutique",about:"À propos",contacts:"Contact"},path:{home:"boothsafe.it/fr",shop:"shop.boothsafe.it/fr/products/boothsafe-segnale-premium-no-drinks-dj",about:"boothsafe.it/fr/a-propos",contacts:"boothsafe.it/fr/contact"}}
+  };
+
+  /* il segnale: lo stesso disegno per apertura, galleria e miniature */
+  function sign(mode,uid){
+    var safe=mode==='safe',face=safe?'#0C0D0F':'#1C1E22',g=safe?'#F4F6F8':'#4A4F57',body='#2B2E33';
+    return '<svg viewBox="0 0 320 150" role="img" aria-label="BOOTHSAFE No Drinks, '+(safe?'Safe mode':'Pre-party mode')+'">'+
+      (safe?'<defs><radialGradient id="gl'+uid+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fdcff" stop-opacity=".2"/><stop offset="1" stop-color="#9fdcff" stop-opacity="0"/></radialGradient></defs><ellipse class="glow" cx="160" cy="80" rx="190" ry="96" fill="url(#gl'+uid+')"/>':'')+
+      '<path d="M34 6h252c9 0 15 5 17 12l9 28H8l9-28C19 11 25 6 34 6z" fill="'+body+'"/>'+
+      '<path d="M40 9h240" stroke="#ffffff30" stroke-width="2" stroke-linecap="round"/>'+
+      '<rect x="6" y="40" width="308" height="98" rx="16" fill="'+face+'" stroke="#00000080"/>'+
+      '<rect x="6" y="40" width="308" height="98" rx="16" fill="none" stroke="#ffffff14" stroke-width="2"/>'+
+      '<g transform="translate(70 89)" fill="none" stroke="'+g+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle r="32"/><path d="M-12-10h24l-3.5 27h-17z"/><path d="M4-10l7-16h8"/><path d="M-11 4h22" stroke-width="2.6"/><path d="M-22.6-22.6l45.2 45.2"/></g>'+
+      '<text x="116" y="96" font-family="Glory,Arial Narrow,sans-serif" font-weight="800" font-size="40" fill="'+g+'" textLength="178" lengthAdjust="spacingAndGlyphs">NO DRINKS</text>'+
+      '<path d="M117 106h177" stroke="'+g+'" stroke-width="1.6"/>'+
+      '<text x="205.5" y="124" text-anchor="middle" font-family="Sync,Arial Black,sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.4" fill="'+g+'">BOOTHSAFE</text>'+
+      '<rect x="30" y="137" width="34" height="8" rx="4" fill="#0a0a0a"/><rect x="256" y="137" width="34" height="8" rx="4" fill="#0a0a0a"/></svg>';
+  }
+  function side(){
+    return '<svg viewBox="0 0 320 150" role="img" aria-label="BOOTHSAFE di profilo: due facce inclinate e piedini in silicone">'+
+      '<path d="M128 20h64l40 112H88z" fill="#2B2E33"/><path d="M128 20h64" stroke="#ffffff30" stroke-width="2"/><path d="M128 20L88 132" stroke="#4A4F57" stroke-width="3"/><path d="M192 20l40 112" stroke="#F4F6F8" stroke-width="3"/>'+
+      '<rect x="92" y="132" width="26" height="8" rx="4" fill="#0a0a0a"/><rect x="202" y="132" width="26" height="8" rx="4" fill="#0a0a0a"/>'+
+      '<path d="M40 142h240" stroke="#9AA1A9" stroke-width="1.5"/>'+
+      '<text x="62" y="78" font-family="Glory,sans-serif" font-weight="700" font-size="13" fill="#555D66" text-anchor="middle">Pre-party</text><text x="258" y="78" font-family="Glory,sans-serif" font-weight="700" font-size="13" fill="#121417" text-anchor="middle">Safe</text>'+
+      '<path d="M82 84l10 6M238 84l-10 6" stroke="#9AA1A9" stroke-width="1.5"/></svg>';
+  }
+  d.querySelectorAll('[data-sign]').forEach(function(el,i){el.innerHTML=sign(el.getAttribute('data-sign'),'h'+i)});
+  d.querySelectorAll('[data-sign-thumb]').forEach(function(el,i){var m=el.getAttribute('data-sign-thumb');el.innerHTML=m==='side'?side():sign(m,'t'+i);var s=el.querySelector('svg');s.setAttribute('aria-hidden','true');s.removeAttribute('role')});
+
+  /* lingua */
+  var lang='it',mode='pre',where='site',view='pre';
+  function t(k){return T[lang][k]}
+  function apply(){
+    var L=T[lang];de.lang=lang;
+    d.querySelectorAll('[data-i18n]').forEach(function(el){var v=L[el.getAttribute('data-i18n')];if(typeof v==='string')el.textContent=v});
+    d.querySelectorAll('[data-i18n-label]').forEach(function(el){el.setAttribute('aria-label',L[el.getAttribute('data-i18n-label')])});
+    d.querySelectorAll('[data-k]').forEach(function(el){el.textContent=L.nav[el.getAttribute('data-k')]});
+    d.querySelectorAll('[data-lang-select]').forEach(function(s){s.value=lang});
+    [].forEach.call($('ll').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang)});
+    $('cap').textContent=mode==='safe'?L.capSafe:L.capPre;
+    var ft=$('ft'),si=Math.max(0,ft.selectedIndex);ft.innerHTML=L.types.map(function(x){return '<option>'+x+'</option>'}).join('');ft.selectedIndex=si;
+    $('faq').innerHTML=L.faq.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('');
+    $('notify').href='mailto:'+MAIL+'?subject='+encodeURIComponent(L.notifyS)+'&body='+encodeURIComponent(L.notifyB);
+    $('ask').href='https://wa.me/'+PH+'?text='+encodeURIComponent(L.askT);
+    links();mock();msg();
+    if(!location.hash||/^#(it|en|de|fr)$/.test(location.hash))history.replaceState(null,'',lang==='it'?location.pathname+location.search:'#'+lang);
+  }
+  function setLang(l){if(!T[l]||l===lang&&arguments.length<2)return;lang=l;apply()}
+  d.querySelectorAll('[data-lang-select]').forEach(function(s){s.addEventListener('change',function(){setLang(this.value)})});
+  $('ll').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setLang(b.getAttribute('data-l'))});
+
+  /* menu del telefono */
+  var bg=d.querySelector('#hdr .burger'),dr=$('drawer');
+  bg.addEventListener('click',function(){var o=!dr.classList.contains('on');dr.classList.toggle('on',o);bg.setAttribute('aria-expanded',o)});
+  dr.addEventListener('click',function(e){if(e.target.closest('a')){dr.classList.remove('on');bg.setAttribute('aria-expanded','false')}});
+
+  /* le due facce */
+  var hero=$('hero');
+  d.querySelector('.modes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-mode');
+    [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});hero.setAttribute('data-mode',mode);$('cap').textContent=mode==='safe'?t('capSafe'):t('capPre')});
+
+  /* banco prova: lo stesso header, clonato e messo in una finestra larga quanto vuoi */
+  var vw=$('vw'),view_=$('view'),rw=$('rw');
+  function mock(){
+    var c=$('hw').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});
+    c.querySelector('.drawer').remove();c.querySelectorAll('a').forEach(function(a){a.setAttribute('tabindex','-1')});
+    var pg=d.createElement('div');pg.className='page';pg.innerHTML='<i></i><i></i><i></i>';
+    c.querySelector('select').value=lang;vw.innerHTML='';vw.appendChild(c);vw.appendChild(pg);size();
+    var L=T[lang];$('url').textContent='https://'+(where==='shop'?L.path.shop:L.path.home);
+  }
+  function size(){
+    var W=+rw.value,box=view_.clientWidth||300,s=Math.min(1,box/W);
+    vw.style.width=W+'px';vw.style.transform='scale('+s+')';view_.style.height=Math.ceil(vw.offsetHeight*s)+'px';
+    $('rwo').textContent=W+' px';$('okt').textContent=(W<900?t('okM'):t('ok')).replace('{w}',W);
+  }
+  var auto=null;
+  rw.addEventListener('input',function(){if(auto){cancelAnimationFrame(auto);auto=null}size()});
+  addEventListener('resize',size);
+  $('where').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;where=b.getAttribute('data-w');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});mock()});
+  function links(){var L=T[lang];$('lk').innerHTML=['home','shop','about','contacts'].map(function(k){return '<div class="lr"><b>'+L.nav[k]+'</b><code>'+L.path[k]+'</code></div>'}).join('')}
+  /* una sola dimostrazione: quando il banco entra in vista il cursore scende da solo fino al telefono */
+  if(!U.reduce&&'IntersectionObserver' in window){var done=false,io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!done){done=true;io.disconnect();var t0=performance.now(),a=1280,z=390;
+    (function f(now){var p=Math.min(1,(now-t0)/2400),e=U.ease(p);rw.value=Math.round((a+(z-a)*e)/10)*10;size();if(p<1)auto=requestAnimationFrame(f);else auto=null})(t0)}})},{threshold:.6});io.observe($('view'))}
+
+  /* galleria */
+  function big(){var b=$('big');b.innerHTML=view==='side'?side():sign(view,'b');}
+  setTimeout(function(){hero.classList.add('done')},(U.reduce?0:1150)+2000);
+  $('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;view=b.getAttribute('data-v');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});big()});
+
+  /* richiesta dei locali */
+  var q=4;
+  function msg(){var L=T[lang],o={n:$('fn').value.trim(),c:$('fc').value.trim(),t:$('ft').value||L.types[0],q:q};var m=L.msg(o);
+    $('fq').textContent=q;$('msg').textContent=m;$('sw').href='https://wa.me/'+PH+'?text='+encodeURIComponent(m);$('se').href='mailto:'+MAIL+'?subject='+encodeURIComponent(L.subj)+'&body='+encodeURIComponent(m)}
+  $('qm').addEventListener('click',function(){q=Math.max(1,q-1);msg()});$('qp').addEventListener('click',function(){q=Math.min(50,q+1);msg()});
+  ['fn','fc','ft'].forEach(function(id){$(id).addEventListener('input',msg);$(id).addEventListener('change',msg)});
+
+  var h=(location.hash||'').slice(1);if(T[h])lang=h;
+  big();apply();
+})();
+</script>
+</body>
+</html>
