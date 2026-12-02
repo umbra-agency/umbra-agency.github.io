@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>’O Dado · giochi da tavolo, carte collezionabili e tornei a Napoli (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Tek;src:url(../lib/fonts/tektur-normal.woff2) format("woff2");font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Hub;src:url(../lib/fonts/hubballi-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pix;src:url(../lib/fonts/silkscreen-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* la scatola di un gioco da tavolo: giallo tufo napoletano, inchiostro, rosso dado, verde panno, carta */
+  --tufo:#F2C230; --tufo2:#F7D66E; --ink:#1D1A3A; --ink2:#2B2752; --rosso:#C8243A; --verde:#0E7A5F; --carta:#FFFDF5; --mut:#57536F;
+  --h:Tek,system-ui,sans-serif; --b:Hub,system-ui,sans-serif; --px:Pix,ui-monospace,monospace; --pad:clamp(18px,4.5vw,64px);
+}
+body{font:400 18px/1.55 var(--b);color:var(--ink);background:var(--carta)}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-stretch:75%;font-weight:800;line-height:.92;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,92px)}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:44ch;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:0;font:700 17px/1 var(--h);font-stretch:90%;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.r{background:var(--rosso);color:#fff}
+.btn.k{background:var(--ink);color:var(--tufo);box-shadow:0 4px 0 #0008}
+.btn.o{background:var(--carta);color:var(--ink);border:2px solid var(--ink)}
+.btn svg{flex:none}
+.tag{display:inline-block;font:400 11px/1 var(--px);padding:6px 8px 5px;border-radius:5px;background:var(--ink);color:var(--tufo);vertical-align:middle}
+
+/* ---------- hero: il tavolo ---------- */
+.hero{background:var(--tufo);position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,#1D1A3A1c 1.2px,transparent 1.6px) 0 0/22px 22px;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.mk{display:flex;align-items:center;gap:10px;font:900 24px/1 var(--h);font-stretch:75%;text-decoration:none}
+.mk svg{width:38px;height:38px}
+.top .btn{min-height:44px;padding:0 14px;font-size:15px}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(10px,4vw,60px);align-items:center;padding-block:clamp(14px,3vw,40px) clamp(56px,7vw,100px)}
+.hero h1{font-size:clamp(88px,9.4vw,150px);font-weight:900;line-height:.8;letter-spacing:-.02em}
+.hero h1>.ln:first-child{white-space:nowrap}
+.hero h1 small{display:block;font:700 clamp(20px,2.2vw,30px)/1.1 var(--h);font-stretch:85%;letter-spacing:0;margin-top:14px;max-width:18ch}
+.hero .lead{color:#3B3656;margin-top:20px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.soon{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font:700 15px/1 var(--h);font-stretch:90%}
+.soon i{width:10px;height:10px;border-radius:50%;background:var(--rosso);box-shadow:0 0 0 4px #C8243A33}
+
+.table{position:relative;height:clamp(330px,44vw,560px);perspective:1100px}
+.felt{position:absolute;inset:6% 0 0;border-radius:28px;background:var(--verde);border:3px solid var(--ink);box-shadow:inset 0 0 0 10px #0B6A52,8px 10px 0 var(--ink);transform:rotateX(18deg);transform-origin:50% 100%}
+.felt::after{content:"";position:absolute;inset:22px;border:2px dashed #ffffff33;border-radius:18px}
+.fan{position:absolute;left:50%;top:46%;width:0;height:0}
+.card{position:absolute;left:0;top:0;width:clamp(104px,12.5vw,168px);aspect-ratio:63/88;margin:calc(clamp(104px,12.5vw,168px)*-.7) 0 0 calc(clamp(104px,12.5vw,168px)*-.5);transform-origin:50% 120%;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1.1s cubic-bezier(.2,1.1,.3,1);transition-delay:calc(var(--k)*110ms + .2s)}
+.js:not(.is-in) .card{transform:translate(170%,-30%) rotate(30deg)}
+.cin{position:relative;width:100%;height:100%;border-radius:10px;border:3px solid var(--ink);background:var(--c,#fff);padding:6%;display:flex;flex-direction:column;gap:5%;overflow:hidden;box-shadow:4px 6px 0 #1D1A3A;
+  transform:rotateX(calc(var(--my,0)*-14deg)) rotateY(calc(var(--mx,0)*16deg));transition:transform .25s}
+.cin b{font:800 clamp(11px,1.15vw,15px)/1 var(--h);font-stretch:80%;display:flex;justify-content:space-between;align-items:center}
+.cin b em{font:400 9px/1 var(--px);font-style:normal;background:var(--ink);color:#fff;padding:3px 4px 2px;border-radius:3px}
+.cin .art{flex:1;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.cin .art svg{width:100%;height:100%}
+.cin .tx{display:grid;gap:4px}
+.cin .tx i{display:block;height:4px;border-radius:2px;background:#1D1A3A33}
+.cin .tx i:nth-child(2){width:70%}
+.holo .cin::after{content:"";position:absolute;inset:0;border-radius:7px;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+  background:linear-gradient(115deg,transparent 20%,#ff7ab6 34%,#ffe16b 42%,#6bffb8 50%,#6bc5ff 58%,#c18bff 66%,transparent 80%) calc(50% + var(--mx,0)*60%) 50%/250% 250%}
+.die{position:absolute;width:clamp(48px,5.6vw,70px);aspect-ratio:1;transition:transform 1.25s cubic-bezier(.2,1.2,.35,1),opacity .4s;transition-delay:calc(var(--k)*140ms + .75s)}
+.js:not(.is-in) .die{transform:translate(-260%,120%) rotate(-540deg);opacity:0}
+.die svg{width:100%;height:100%;filter:drop-shadow(3px 4px 0 #1D1A3A)}
+
+/* ---------- catalogo ---------- */
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:18px 40px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.sh p{color:var(--mut);max-width:46ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--carta);font:700 16px/1 var(--h);font-stretch:85%;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--tufo)}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,3vw,40px);align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.it{display:grid;grid-template-rows:auto 1fr auto;border:2px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden}
+.it .pic{aspect-ratio:16/10;background:var(--bg,#F7D66E);border-bottom:2px solid var(--ink);display:grid;place-items:center}
+.it .pic svg{width:72%;height:84%}
+.it .bd{padding:14px 16px 6px}
+.it h3{font-size:22px;font-stretch:80%;line-height:1.02}
+.it p{font-size:16px;color:var(--mut);margin-top:6px;line-height:1.35}
+.it .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 12px 16px}
+.it .pr{font:800 21px/1 var(--h);font-stretch:85%}
+.hold{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--carta);font:700 15px/1 var(--h);font-stretch:85%;cursor:pointer;color:var(--ink)}
+.hold[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.it[hidden]{display:none}
+.bag{position:sticky;top:18px;border:3px solid var(--ink);border-radius:18px;background:var(--tufo);padding:20px;box-shadow:6px 8px 0 var(--ink)}
+.bag h3{font-size:30px}
+.bag ul{margin:14px 0;display:grid;gap:6px;font-size:16px;min-height:28px}
+.bag li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #1D1A3A55;padding-bottom:6px}
+.bag .empty{color:#3B3656}
+.bag label{display:block;font:700 15px/1.2 var(--h);font-stretch:90%;margin:12px 0 6px}
+.bag input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;background:#fff;font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;font:700 15px/1 var(--h);font-stretch:85%;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--tufo)}
+.bag .btn{width:100%;margin-top:16px}
+.small{font-size:15px;color:var(--mut);margin-top:10px}
+
+.flt{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--rosso);color:#fff;font:700 15px/1 var(--h);font-stretch:90%;text-decoration:none;box-shadow:0 4px 0 var(--ink);transform:translateY(90px);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.flt.on{transform:none}
+.flt b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--rosso);font-size:14px}
+/* ---------- tornei ---------- */
+.tor{background:var(--ink);color:#F4F1FF}
+.tor h2{color:var(--tufo)}
+.tor .sh p{color:#C9C5E6}
+.tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.board{position:relative;border:3px solid var(--tufo);border-radius:20px;padding:clamp(10px,2vw,20px);background:var(--ink2)}
+.mon{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font:800 26px/1 var(--h);font-stretch:80%;color:var(--tufo)}
+.dows,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.8vw,8px)}
+.dows span{text-align:center;font:400 10px/1 var(--px);color:#B7B2DA;padding-bottom:6px}
+.day{position:relative;aspect-ratio:1;min-height:44px;border-radius:9px;border:0;background:#ffffff10;color:#CFCBEA;font:700 clamp(15px,1.5vw,19px)/1 var(--h);font-stretch:85%;display:grid;place-items:center;padding:0}
+.day.ev{background:var(--c);color:#fff;cursor:pointer;box-shadow:0 3px 0 #0006}
+.day.ev.y{color:var(--ink)}
+.day.ev::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.day[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.day.pad{background:none}
+.pawn{position:absolute;left:0;top:0;width:24px;height:32px;pointer-events:none;transition:transform .55s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.pawn svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 #0007)}
+.pawn.hop svg{animation:hop .55s ease}
+@keyframes hop{40%{transform:translateY(-22px) scale(1.05)}}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:15px;color:#C9C5E6}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.evc{border-radius:20px;background:var(--carta);color:var(--ink);padding:clamp(18px,2.4vw,28px);border:3px solid var(--tufo)}
+.evc .when{font:400 12px/1.2 var(--px);color:var(--rosso)}
+.evc h3{font-size:clamp(34px,3.6vw,48px);margin:10px 0 10px}
+.evc p{color:var(--mut)}
+.evc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0;font-size:16px}
+.evc dt{font:700 15px/1.5 var(--h);font-stretch:90%}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:10px;border:2px solid var(--ink);background:#fff;font:800 22px/1 var(--h);cursor:pointer;color:var(--ink)}
+.step output{min-width:44px;text-align:center;font:800 24px/1 var(--h)}
+.evc input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:17px;background:#fff}
+.evc label{display:block;font:700 15px/1.2 var(--h);font-stretch:90%;margin:14px 0 6px}
+.evc .btn{width:100%;margin-top:18px}
+
+/* ---------- kit ---------- */
+.kit{background:var(--tufo);border-block:3px solid var(--ink)}
+.kit .sh p{color:#3B3656}
+.kg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.pan{border:3px solid var(--ink);border-radius:20px;background:var(--carta);overflow:hidden;display:flex;flex-direction:column}
+.pan header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid var(--ink);font:800 21px/1 var(--h);font-stretch:85%}
+.pan .tag{background:var(--rosso);color:#fff}
+.pan p{padding:14px 18px 18px;font-size:16px;color:var(--mut)}
+.lg{grid-column:span 5}
+.fac{grid-column:span 7}
+.pr3{grid-column:span 12}
+.logos{display:grid;grid-template-columns:1.3fr 1fr;gap:0;flex:1}
+.logos figure{margin:0;display:grid;place-items:center;padding:22px;min-height:170px}
+.logos figure:first-child{grid-row:span 2;background:var(--carta)}
+.logos figure:nth-child(2){background:var(--ink)}
+.logos figure:nth-child(3){background:var(--rosso)}
+.logos svg{width:100%;max-width:300px;height:auto}
+.fac svg{width:100%;height:auto;background:#BFD7E6}
+.prints{display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:24px;align-items:center;padding:26px 22px 8px;background:#EFE9D8}
+.fly{background:var(--carta);border:2px solid var(--ink);border-radius:6px;aspect-ratio:148/210;padding:16px;transform:rotate(-2.5deg);box-shadow:6px 8px 0 #1D1A3A33;display:flex;flex-direction:column;gap:8px;max-width:300px;justify-self:center;width:100%}
+.fly b{font:900 34px/.9 var(--h);font-stretch:75%}
+.fly ol{display:grid;gap:6px;font-size:14px;line-height:1.25;margin-top:6px}
+.fly li{display:grid;grid-template-columns:38px 1fr;gap:8px;border-top:1.5px solid var(--ink);padding-top:6px}
+.fly li span{font:800 14px/1.1 var(--h);font-stretch:80%;color:var(--rosso)}
+.fly small{margin-top:auto;font-size:12.5px;color:var(--mut)}
+.tess{aspect-ratio:85/54;border-radius:12px;background:var(--ink);color:var(--tufo);padding:14px;display:grid;grid-template-rows:auto 1fr;gap:8px;transform:rotate(3deg);box-shadow:6px 8px 0 #1D1A3A33;max-width:330px;width:100%;justify-self:center}
+.tess b{font:900 22px/1 var(--h);font-stretch:75%;display:flex;justify-content:space-between;align-items:center}
+.tess b small{font:400 9px/1 var(--px);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:center}
+.slots i{aspect-ratio:1;border:1.5px dashed #F2C23088;border-radius:6px;display:grid;place-items:center}
+.slots i.on{background:var(--tufo);border:0}
+.slots i.on::after{content:"";width:28%;aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.stk{width:min(100%,170px);aspect-ratio:1;border-radius:50%;background:var(--rosso);border:3px solid var(--ink);display:grid;place-items:center;justify-self:center;transform:rotate(-8deg);box-shadow:5px 6px 0 #1D1A3A33}
+.stk svg{width:70%}
+.capt{display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:24px;padding:12px 22px 22px;background:#EFE9D8;font-size:15px;color:var(--mut);text-align:center}
+
+/* ---------- dove ---------- */
+.dove{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.hours{border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid var(--ink);font-size:17px}
+.hours div:last-child{border:0}
+.hours b{font:800 18px/1.2 var(--h);font-stretch:85%}
+.hours .x{background:#EFE9D8;color:var(--mut)}
+.dove .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+@media (max-width:980px){
+  .cat,.tg,.dove{grid-template-columns:1fr}
+  .bag{position:relative;top:0}
+  .lg,.fac{grid-column:span 12}
+  .prints,.capt{grid-template-columns:1fr 1fr}
+  .stk{display:none}.capt span:last-child{display:none}
+}
+@media (max-width:760px){
+  .hg{grid-template-columns:1fr}
+  .hero h1{font-size:min(23.5vw,120px)}
+  .table{height:clamp(300px,82vw,380px);margin-top:6px}
+  .card{width:min(29vw,124px);margin:calc(min(29vw,124px)*-.7) 0 0 calc(min(29vw,124px)*-.5)}
+  .sh{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .it{grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto}
+  .it .pic{grid-row:span 2;aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--ink)}
+  .it .pic svg{width:80%}
+  .it .bd{padding:12px 12px 2px}
+  .it h3{font-size:20px}
+  .it p{font-size:15px}
+  .it .ft{padding:8px 12px 12px}
+  .prints,.capt{grid-template-columns:1fr}
+  .capt{display:none}
+  .fly{max-width:260px}
+  .logos{grid-template-columns:1fr 1fr}
+  .logos figure:first-child{grid-column:span 2;grid-row:auto}
+  .top .btn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.die,.pawn,.cin{transition:none!important}
+  .js:not(.is-in) .card,.js:not(.is-in) .die{transform:none;opacity:1}
+  .pawn.hop svg{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per Luigi e il negozio nuovo di Napoli" data-note="Anteprima preparata da Umbra per il negozio di giochi che sta aprendo a Napoli. Il nome «’O Dado» è provvisorio: con il vostro nome si rifà in poco. Prodotti, prezzi, orari e tornei sono d'esempio; logo, insegna e stampati sono una proposta. Il WhatsApp è quello di Luigi.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <rect x="6" y="6" width="88" height="88" rx="22" fill="var(--m1,#1D1A3A)"/>
+      <path d="M27 21c6 0 9 4 9 9 0 7-5 12-11 14l-2-4c3-1 5-3 5-5-4 0-6-2-6-6s2-8 5-8z" fill="var(--m2,#F2C230)"/>
+      <circle cx="73" cy="27" r="7" fill="var(--m2,#F2C230)"/>
+      <circle cx="27" cy="73" r="7" fill="var(--m2,#F2C230)"/>
+      <circle cx="73" cy="73" r="7" fill="var(--m2,#F2C230)"/>
+      <circle cx="50" cy="50" r="12" fill="none" stroke="var(--m3,#C8243A)" stroke-width="7"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="top">
+  <div class="w top">
+    <a class="mk" href="#top" aria-label="’O Dado, torna su"><svg aria-hidden="true"><use href="#mark"/></svg>’O Dado</a>
+    <a class="btn k" id="waTop" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg><span>Scrivi a Luigi</span></a>
+  </div>
+  <div class="w hg">
+    <div>
+      <p class="soon fx" style="--i:0"><i></i>Sta per aprire a Napoli</p>
+      <h1><span class="ln"><span class="li" style="--i:1">’O Dado</span></span><small class="ln"><span class="li" style="--i:2">Giochi da tavolo, carte collezionabili e action figure.</span></small></h1>
+      <p class="lead fx" style="--i:3">Un negozio piccolo con un tavolo grande: le scatole si aprono, i giochi si provano e il venerdì si gioca a torneo. Quello che ti serve te lo teniamo da parte, basta un messaggio.</p>
+      <div class="btns fx" style="--i:4"><a class="btn r" href="#catalogo">Guarda gli scaffali</a><a class="btn o" href="#tornei">Calendario tornei</a></div>
+    </div>
+    <div class="table" id="table" aria-hidden="true">
+      <div class="felt"></div>
+      <div class="fan" id="fan"></div>
+      <div class="die" style="--k:0;left:10%;bottom:9%"><svg viewBox="0 0 60 60"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFDF5" stroke="#1D1A3A" stroke-width="3"/><circle cx="18" cy="18" r="5" fill="#1D1A3A"/><circle cx="42" cy="42" r="5" fill="#1D1A3A"/><circle cx="30" cy="30" r="5" fill="#C8243A"/></svg></div>
+      <div class="die" style="--k:1;left:24%;bottom:4%"><svg viewBox="0 0 60 60"><rect x="3" y="3" width="54" height="54" rx="12" fill="#C8243A" stroke="#1D1A3A" stroke-width="3"/><circle cx="18" cy="18" r="5" fill="#fff"/><circle cx="42" cy="18" r="5" fill="#fff"/><circle cx="18" cy="42" r="5" fill="#fff"/><circle cx="42" cy="42" r="5" fill="#fff"/><circle cx="18" cy="30" r="5" fill="#fff"/><circle cx="42" cy="30" r="5" fill="#fff"/></svg></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec w" id="catalogo" aria-labelledby="h-cat">
+  <div class="sh">
+    <h2 id="h-cat">Sugli scaffali.</h2>
+    <p>Scegli un reparto, tocca «Tienimelo» e a Luigi arriva un messaggio solo: cosa vuoi e quando passi. Si paga al ritiro. <span class="tag">esempio</span></p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Reparti">
+    <button class="chip" type="button" aria-pressed="true" data-f="*">Tutto</button>
+    <button class="chip" type="button" aria-pressed="false" data-f="tav">Giochi da tavolo</button>
+    <button class="chip" type="button" aria-pressed="false" data-f="car">Carte collezionabili</button>
+    <button class="chip" type="button" aria-pressed="false" data-f="fig">Action figure</button>
+    <button class="chip" type="button" aria-pressed="false" data-f="acc">Accessori</button>
+  </div>
+  <div class="cat">
+    <div class="grid" id="grid"></div>
+    <aside class="bag" id="bag" aria-labelledby="h-bag">
+      <h3 id="h-bag">Da tenere da parte</h3>
+      <ul id="bagList" aria-live="polite"></ul>
+      <label for="nm">Il tuo nome</label>
+      <input id="nm" autocomplete="given-name" placeholder="Per esempio Marco" maxlength="30">
+      <label id="l-when">Quando passi</label>
+      <div class="seg" id="when" role="group" aria-labelledby="l-when">
+        <button type="button" aria-pressed="false">Oggi</button><button type="button" aria-pressed="true">Domani</button><button type="button" aria-pressed="false">Sabato</button><button type="button" aria-pressed="false">Ti scrivo io</button>
+      </div>
+      <a class="btn r" id="waBag" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Manda la lista a Luigi</a>
+      <p class="small">Nessun pagamento online: il messaggio parte già scritto su WhatsApp.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec tor" id="tornei" aria-labelledby="h-tor" data-dark>
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-tor">Si gioca anche qui.</h2>
+      <p>Tornei di carte, pomeriggi a tavoli aperti e serate per chi comincia. Tocca una casella colorata e iscriviti in due tocchi. <span class="tag" style="background:var(--tufo);color:var(--ink)">esempio</span></p>
+    </div>
+    <div class="tg">
+      <div class="board">
+        <div class="mon"><span>Dicembre 2026</span></div>
+        <div class="dows" aria-hidden="true"><span>LUN</span><span>MAR</span><span>MER</span><span>GIO</span><span>VEN</span><span>SAB</span><span>DOM</span></div>
+        <div class="days" id="days" role="group" aria-label="Giorni con un evento"></div>
+        <div class="pawn" id="pawn" aria-hidden="true"><svg viewBox="0 0 30 40"><circle cx="15" cy="9" r="7" fill="#F2C230" stroke="#1D1A3A" stroke-width="2.5"/><path d="M8 18h14l4 18H4z" fill="#F2C230" stroke="#1D1A3A" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+        <div class="leg" id="leg"></div>
+      </div>
+      <article class="evc" id="evc" aria-live="polite">
+        <p class="when" id="evWhen"></p>
+        <h3 id="evTitle"></h3>
+        <p id="evText"></p>
+        <dl><dt>Orario</dt><dd id="evTime"></dd><dt>Quota</dt><dd id="evFee"></dd></dl>
+        <label id="l-pl">Quanti siete</label>
+        <div class="step" role="group" aria-labelledby="l-pl"><button type="button" id="mi" aria-label="Uno in meno">−</button><output id="pl" aria-live="polite">1</output><button type="button" id="pi" aria-label="Uno in più">+</button></div>
+        <label for="nm2">Nome per l'iscrizione</label>
+        <input id="nm2" autocomplete="given-name" placeholder="Per esempio Sara" maxlength="30">
+        <a class="btn r" id="waEv" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Iscrivimi su WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec kit" id="kit" aria-labelledby="h-kit">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-kit">Il negozio, prima ancora di aprire.</h2>
+      <p>Una proposta di marchio, l'insegna vista sulla facciata e le tre cose da stampare che servono davvero a un negozio di giochi. Il nome è provvisorio: con quello vero si rifà tutto in poco.</p>
+    </div>
+    <div class="kg">
+      <div class="pan lg">
+        <header>Il marchio <span class="tag">proposta</span></header>
+        <div class="logos">
+          <figure><svg viewBox="0 0 380 130" role="img" aria-label="Proposta di logo: un dado con un apostrofo e una O al centro, e la scritta ’O Dado">
+            <use href="#mark" x="0" y="10" width="110" height="110"/>
+            <text x="124" y="84" font-family="Tek" font-weight="900" font-size="66" font-stretch="75%" fill="#1D1A3A" letter-spacing="-1">’O Dado</text>
+            <text x="126" y="112" font-family="Tek" font-weight="700" font-size="15" font-stretch="85%" fill="#57536F">giochi · carte · tornei</text>
+          </svg></figure>
+          <figure><svg viewBox="0 0 100 100" role="img" aria-label="Il marchio su fondo scuro" style="--m1:#F2C230;--m2:#1D1A3A;--m3:#C8243A;max-width:110px"><use href="#mark"/></svg></figure>
+          <figure><svg viewBox="0 0 100 100" role="img" aria-label="Il marchio su fondo rosso" style="--m1:#FFFDF5;--m2:#1D1A3A;--m3:#C8243A;max-width:110px"><use href="#mark"/></svg></figure>
+        </div>
+        <p>Una faccia di dado con l'apostrofo napoletano al posto di un punto e la O al centro. Funziona da solo su scontrini, bustine e profilo WhatsApp.</p>
+      </div>
+      <div class="pan fac">
+        <header>L'insegna sulla facciata <span class="tag">proposta</span></header>
+        <svg viewBox="0 0 700 440" role="img" aria-label="Facciata napoletana in tufo giallo con portale in piperno, vetrina con gli scaffali e l'insegna ’O Dado sopra l'ingresso">
+          <rect width="700" height="440" fill="#BFD7E6"/>
+          <rect x="40" y="0" width="620" height="400" fill="#E6B83E"/>
+          <g fill="#D9A92F" opacity=".7"><rect x="40" y="96" width="620" height="3"/><rect x="40" y="190" width="620" height="3"/></g>
+          <!-- primo piano: balcone -->
+          <rect x="100" y="14" width="96" height="70" fill="#2E6B4F" stroke="#1D1A3A" stroke-width="3"/><path d="M148 14v70M100 37h96M100 61h96" stroke="#1D1A3A" stroke-width="2"/>
+          <rect x="504" y="14" width="96" height="70" fill="#2E6B4F" stroke="#1D1A3A" stroke-width="3"/><path d="M552 14v70M504 37h96M504 61h96" stroke="#1D1A3A" stroke-width="2"/>
+          <rect x="290" y="0" width="120" height="96" fill="#24304A" stroke="#1D1A3A" stroke-width="3"/>
+          <path d="M270 96h160v10H270z" fill="#6B6A70"/><g stroke="#1D1A3A" stroke-width="3"><path d="M276 106v44M424 106v44M272 150h156"/><path d="M296 110v40M316 110v40M336 110v40M356 110v40M376 110v40M396 110v40M416 110v40" stroke-width="2"/></g>
+          <!-- portale in piperno -->
+          <path d="M150 400V246q0-60 60-60h280q60 0 60 60v154h-36V252q0-30-30-30H216q-30 0-30 30v148z" fill="#5E5D63" stroke="#1D1A3A" stroke-width="3"/>
+          <g stroke="#4A494F" stroke-width="2"><path d="M150 300h36M150 350h36M514 300h36M514 350h36"/></g>
+          <rect x="186" y="246" width="328" height="154" fill="#22304D"/>
+          <!-- saracinesca arrotolata -->
+          <rect x="186" y="246" width="328" height="20" fill="#9CA0A8"/><path d="M186 252h328M186 258h328" stroke="#7C808A" stroke-width="2"/>
+          <!-- scaffali in vetrina -->
+          <g transform="translate(196 274)">
+            <rect width="200" height="122" fill="#2F3D5E"/>
+            <path d="M0 40h200M0 80h200" stroke="#1D1A3A" stroke-width="3"/>
+            <rect x="8" y="12" width="40" height="28" fill="#C8243A"/><rect x="52" y="6" width="34" height="34" fill="#F2C230"/><rect x="90" y="16" width="52" height="24" fill="#0E7A5F"/><rect x="146" y="10" width="44" height="30" fill="#FFFDF5"/>
+            <rect x="8" y="50" width="30" height="30" fill="#6BC5FF"/><rect x="42" y="56" width="58" height="24" fill="#F2C230"/><rect x="104" y="48" width="36" height="32" fill="#C8243A"/><rect x="144" y="54" width="46" height="26" fill="#C18BFF"/>
+            <rect x="8" y="92" width="62" height="28" fill="#0E7A5F"/><rect x="74" y="88" width="40" height="32" fill="#FFFDF5"/><rect x="118" y="94" width="72" height="26" fill="#C8243A"/>
+            <path d="M0 0l200 122" stroke="#ffffff14" stroke-width="40"/>
+          </g>
+          <rect x="406" y="274" width="98" height="126" fill="#1D1A3A" stroke="#5E5D63" stroke-width="3"/><circle cx="420" cy="340" r="4" fill="#F2C230"/>
+          <rect x="416" y="284" width="78" height="56" fill="#2F3D5E"/>
+          <!-- l'insegna -->
+          <g>
+            <rect x="196" y="140" width="308" height="62" rx="8" fill="#1D1A3A" stroke="#0E0C24" stroke-width="3"/>
+            <use href="#mark" x="208" y="149" width="44" height="44" style="--m1:#F2C230;--m2:#1D1A3A;--m3:#C8243A"/>
+            <text x="264" y="186" font-family="Tek" font-weight="900" font-size="38" font-stretch="75%" fill="#F2C230">’O Dado</text>
+            <text x="404" y="182" font-family="Tek" font-weight="700" font-size="13" font-stretch="85%" fill="#FFFDF5">giochi · carte</text>
+          </g>
+          <!-- strada in basoli -->
+          <rect x="0" y="400" width="700" height="40" fill="#3E3E44"/>
+          <g stroke="#2C2C31" stroke-width="2"><path d="M0 414h700M0 428h700M40 400v14M110 400v14M180 400v14M250 400v14M320 400v14M390 400v14M460 400v14M530 400v14M600 400v14M670 400v14M75 414v14M145 414v14M215 414v14M285 414v14M355 414v14M425 414v14M495 414v14M565 414v14M635 414v14"/></g>
+        </svg>
+        <p>Pannello scuro sopra il portale in piperno, lettere gialle che si leggono dal fondo del vicolo e il marchio a sinistra. Misure e permessi si verificano sul posto.</p>
+      </div>
+      <div class="pan pr3">
+        <header>Da stampare <span class="tag">proposta</span></header>
+        <div class="prints">
+          <div class="fly" aria-label="Volantino A5 con i tornei del mese">
+            <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+            <b>Tornei di dicembre</b>
+            <ol>
+              <li><span>VEN 11</span>Torneo di carte, formato costruito</li>
+              <li><span>SAB 12</span>Pomeriggio a tavoli aperti</li>
+              <li><span>DOM 13</span>Torneo ragazzi fino a 14 anni</li>
+              <li><span>SAB 26</span>Torneo di Santo Stefano</li>
+            </ol>
+            <small>Iscrizioni su WhatsApp · ’O Dado, Napoli</small>
+          </div>
+          <div class="tess" aria-label="Tessera tornei con dieci caselle da timbrare">
+            <b>’O Dado <small>TESSERA TORNEI</small></b>
+            <div class="slots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="stk" aria-label="Adesivo tondo con il marchio, per le bustine"><svg viewBox="0 0 100 100" aria-hidden="true" style="--m1:#FFFDF5;--m2:#1D1A3A;--m3:#C8243A"><use href="#mark"/></svg></div>
+        </div>
+        <div class="capt"><span>Volantino A5 dei tornei, da lasciare sul banco</span><span>Tessera tornei: un timbro a partita</span><span>Adesivo per bustine e scatole</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="dove" aria-labelledby="h-dove">
+  <div class="dove">
+    <div>
+      <h2 id="h-dove">Napoli, a breve.</h2>
+      <p class="lead" style="margin-top:18px">L'indirizzo e il giorno d'apertura arrivano qui appena sono decisi. Intanto, per una scatola da tenere da parte o un torneo, si scrive a Luigi.</p>
+      <div class="btns"><a class="btn r" id="waDove" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Scrivi a Luigi</a></div>
+    </div>
+    <div class="hours" aria-label="Orari d'esempio">
+      <div><b>Martedì – sabato</b><span>10:00–13:30 · 16:30–20:30</span></div>
+      <div><b>Venerdì sera</b><span>tornei dalle 20:30</span></div>
+      <div><b>Domenica</b><span>solo eventi in calendario</span></div>
+      <div class="x"><b>Lunedì</b><span>chiuso</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<a class="flt" id="flt" href="#bag" aria-hidden="true" tabindex="-1">Da parte <b id="fltN">0</b></a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il kit d'apertura: scaffali, tornei e insegna in un posto solo.</h2>
+    <ul>
+      <li><b>Sito con catalogo</b>Reparti, prodotti e prezzi, con «tienimelo da parte» che arriva su WhatsApp già scritto.</li>
+      <li><b>Calendario tornei</b>Eventi del mese e iscrizioni con nome, data e quanti giocatori, senza fogli da ricopiare.</li>
+      <li><b>Aggiornabile da te</b>Nuove uscite, prezzi e tornei li cambi dal telefono in un minuto; dominio a tuo nome.</li>
+      <li><b>Logo e insegna, se servono</b>Il marchio definitivo e i file pronti per insegna, volantini, tessera e adesivi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Luigi. Nome «’O Dado» provvisorio; prodotti, prezzi, orari e tornei d'esempio; logo, insegna e stampati sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='393663850512';
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  function pressed(g){var b=[].filter.call($(g).children,function(x){return x.getAttribute('aria-pressed')==='true'})[0];return b?b.textContent:''}
+  function seg(g,cb){$(g).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});cb&&cb()})}
+  $('waTop').href=$('waDove').href=wa('Ciao Luigi, ho visto che state aprendo il negozio di giochi a Napoli. Volevo chiederti una cosa:');
+
+  /* le carte sul tavolo */
+  var art={
+    vul:'<rect width="60" height="60" fill="#FFE7B3"/><path d="M0 60l18-26 6 5 8-12 8 12 6-5 14 26z" fill="#57536F"/><path d="M26 27c2-8 6-8 8 0" fill="none" stroke="#C8243A" stroke-width="3"/><circle cx="30" cy="14" r="6" fill="#C8243A" opacity=".55"/><circle cx="36" cy="8" r="4" fill="#C8243A" opacity=".35"/>',
+    onda:'<rect width="60" height="60" fill="#CDEBFF"/><circle cx="44" cy="16" r="8" fill="#F2C230"/><path d="M0 40q8-8 15 0t15 0 15 0 15 0v20H0z" fill="#2B6CB0"/><path d="M0 48q8-8 15 0t15 0 15 0 15 0v12H0z" fill="#1D1A3A"/>',
+    cast:'<rect width="60" height="60" fill="#E4F4EA"/><path d="M10 52V30h6v-6h6v6h16v-6h6v6h6v22z" fill="#57536F"/><ellipse cx="30" cy="40" rx="6" ry="8" fill="#FFFDF5" stroke="#1D1A3A" stroke-width="2"/><path d="M0 52h60v8H0z" fill="#2B6CB0"/>',
+    lamp:'<rect width="60" height="60" fill="#2B2752"/><path d="M30 10l8 10H22z" fill="#1D1A3A" stroke="#F2C230" stroke-width="2"/><rect x="24" y="20" width="12" height="12" fill="#F2C230"/><path d="M30 32v24" stroke="#F2C230" stroke-width="3"/><circle cx="30" cy="26" r="16" fill="#F2C230" opacity=".18"/>',
+    corno:'<rect width="60" height="60" fill="#FFE1E6"/><path d="M20 50c18-2 26-18 24-38-6 14-14 24-28 30z" fill="#C8243A" stroke="#1D1A3A" stroke-width="2"/><circle cx="18" cy="47" r="5" fill="#F2C230" stroke="#1D1A3A" stroke-width="2"/>'
+  };
+  var C=[{n:'Vesuvio',a:'vul',c:'#FFF4D6',s:'R'},{n:'Golfo',a:'onda',c:'#EAF6FF',s:'C'},{n:'Castello',a:'cast',c:'#F0FBF4',s:'NC',h:1},{n:'Lampione',a:'lamp',c:'#F1EFFF',s:'C'},{n:'Cornetto',a:'corno',c:'#FFF0F2',s:'RR',h:1}];
+  var narrow=matchMedia('(max-width:760px)').matches,sp=narrow?24:31;
+  $('fan').innerHTML=C.map(function(c,k){var r=(k-2)*12,x=(k-2)*sp*(narrow?1.6:2.1),y=Math.abs(k-2)*(narrow?8:12);
+    return '<div class="card'+(c.h?' holo':'')+'" style="--k:'+k+';--r:'+r+'deg;--x:'+x+'px;--y:'+y+'px"><div class="cin" style="--c:'+c.c+'"><b>'+c.n+'<em>'+c.s+'</em></b><div class="art"><svg viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice">'+art[c.a]+'</svg></div><div class="tx"><i></i><i></i></div></div></div>'}).join('');
+  if(U.fine&&!U.reduce){var tb=$('table');tb.addEventListener('pointermove',function(e){var r=tb.getBoundingClientRect();tb.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(3));tb.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(3))});
+    tb.addEventListener('pointerleave',function(){tb.style.setProperty('--mx',0);tb.style.setProperty('--my',0)})}
+
+  /* catalogo */
+  var box=function(a,b,ic){return '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 22l40-14 40 14v46L60 84 20 68z" fill="'+a+'" stroke="#1D1A3A" stroke-width="3" stroke-linejoin="round"/><path d="M20 22l40 14 40-14M60 36v48" fill="none" stroke="#1D1A3A" stroke-width="3" stroke-linejoin="round"/><path d="M60 36l40-14v46L60 84z" fill="'+b+'" stroke="#1D1A3A" stroke-width="3" stroke-linejoin="round"/>'+(ic||'')+'</svg>'};
+  var pack='<svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-8 60 45)"><rect x="34" y="8" width="52" height="76" rx="4" fill="#C18BFF" stroke="#1D1A3A" stroke-width="3"/><path d="M34 18h52M34 74h52" stroke="#1D1A3A" stroke-width="2" stroke-dasharray="4 3"/><circle cx="60" cy="46" r="13" fill="#F2C230" stroke="#1D1A3A" stroke-width="3"/></g></svg>';
+  var crate='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="18" width="92" height="62" rx="6" fill="#2B2752" stroke="#1D1A3A" stroke-width="3"/><g fill="#C18BFF" stroke="#1D1A3A" stroke-width="2">'+[0,1,2,3,4,5].map(function(i){return '<rect x="'+(20+i*14)+'" y="'+(10+(i%2)*4)+'" width="12" height="40" rx="2"/>'}).join('')+'</g></svg>';
+  var single='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="40" y="6" width="44" height="62" rx="5" fill="#FFF4D6" stroke="#1D1A3A" stroke-width="3" transform="rotate(10 62 37)"/><rect x="30" y="12" width="44" height="62" rx="5" fill="#EAF6FF" stroke="#1D1A3A" stroke-width="3"/><rect x="36" y="20" width="32" height="26" fill="#2B6CB0"/><circle cx="58" cy="26" r="4" fill="#F2C230"/></svg>';
+  var fig='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="4" width="60" height="82" rx="6" fill="#FFFDF5" stroke="#1D1A3A" stroke-width="3"/><rect x="38" y="12" width="44" height="58" rx="22" fill="#CDEBFF" stroke="#1D1A3A" stroke-width="2"/><circle cx="60" cy="26" r="6" fill="#0E7A5F"/><path d="M52 34h16l2 18h-6l-1 12h-6l-1-12h-6z" fill="#0E7A5F"/><rect x="40" y="74" width="40" height="6" fill="#C8243A"/></svg>';
+  var statue='<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="78" rx="30" ry="7" fill="#1D1A3A"/><path d="M48 76l4-30-10-14 14 6 4-14 4 14 14-6-10 14 4 30z" fill="#F2C230" stroke="#1D1A3A" stroke-width="3" stroke-linejoin="round"/></svg>';
+  var sleeves='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="22" width="76" height="56" rx="6" fill="#C8243A" stroke="#1D1A3A" stroke-width="3"/><rect x="30" y="10" width="60" height="16" rx="3" fill="#FFFDF5" stroke="#1D1A3A" stroke-width="3"/><path d="M36 10v16M44 10v16M52 10v16M60 10v16M68 10v16M76 10v16M84 10v16" stroke="#1D1A3A" stroke-width="1.5"/></svg>';
+  var binder='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="8" width="76" height="76" rx="6" fill="#0E7A5F" stroke="#1D1A3A" stroke-width="3"/><g fill="#FFFDF5" stroke="#1D1A3A" stroke-width="1.5">'+[0,1,2].map(function(r){return [0,1,2].map(function(c){return '<rect x="'+(32+c*20)+'" y="'+(16+r*22)+'" width="16" height="18" rx="2"/>'}).join('')}).join('')+'</g></svg>';
+  var dice='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="18" y="30" width="38" height="38" rx="9" fill="#FFFDF5" stroke="#1D1A3A" stroke-width="3" transform="rotate(-12 37 49)"/><circle cx="37" cy="49" r="4" fill="#C8243A"/><path d="M76 16l26 15v30L76 76 50 61V31z" fill="#C18BFF" stroke="#1D1A3A" stroke-width="3" stroke-linejoin="round"/><path d="M76 16v30L50 61M76 46l26 15" fill="none" stroke="#1D1A3A" stroke-width="2"/></svg>';
+  var mat='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="22" width="104" height="52" rx="10" fill="#2B6CB0" stroke="#1D1A3A" stroke-width="3"/><g fill="none" stroke="#FFFDF5" stroke-width="2" opacity=".8"><rect x="18" y="32" width="18" height="26" rx="2"/><rect x="42" y="32" width="18" height="26" rx="2"/><rect x="66" y="32" width="18" height="26" rx="2"/></g><circle cx="98" cy="46" r="8" fill="#F2C230"/></svg>';
+  var P=[
+    {f:'tav',n:'Gioco di strategia',d:'2–4 giocatori · 60–90 minuti · dai 12 anni',p:'44,90 €',pic:box('#F2C230','#C8243A','<path d="M42 44l18 6 18-6" stroke="#1D1A3A" stroke-width="3" fill="none"/>'),bg:'#FFE7B3'},
+    {f:'tav',n:'Party game di parole',d:'4–10 giocatori · 20 minuti · si spiega in un minuto',p:'19,90 €',pic:box('#6BC5FF','#0E7A5F'),bg:'#E4F4EA'},
+    {f:'tav',n:'Cooperativo per famiglie',d:'2–5 giocatori · 40 minuti · si vince o si perde tutti insieme',p:'34,90 €',pic:box('#C18BFF','#F2C230'),bg:'#F1EFFF'},
+    {f:'car',n:'Bustina di carte',d:'Per i giochi di carte collezionabili più giocati: chiedi quali ci sono',p:'5,50 €',pic:pack,bg:'#FFE1E6'},
+    {f:'car',n:'Box di bustine, nuova uscita',d:'Prenotazione dell\'espansione del mese, ritiro il giorno d\'uscita',p:'da 120 €',pic:crate,bg:'#F1EFFF'},
+    {f:'car',n:'Carte singole',d:'Quella che ti manca per il mazzo: scrivi il nome e ti diciamo se c\'è',p:'a carta',pic:single,bg:'#EAF6FF'},
+    {f:'fig',n:'Action figure articolata',d:'18 cm, in scatola con finestra',p:'29,90 €',pic:fig,bg:'#E4F4EA'},
+    {f:'fig',n:'Statuina da collezione',d:'Su base, in edizione numerata',p:'39,90 €',pic:statue,bg:'#FFF4D6'},
+    {f:'acc',n:'Bustine protettive',d:'100 pezzi, misura standard',p:'8,90 €',pic:sleeves,bg:'#FFE1E6'},
+    {f:'acc',n:'Raccoglitore a 9 tasche',d:'Per la collezione e per gli scambi',p:'24,90 €',pic:binder,bg:'#E4F4EA'},
+    {f:'acc',n:'Set di dadi',d:'Dadi da gioco di ruolo, sette facce diverse',p:'9,90 €',pic:dice,bg:'#F1EFFF'},
+    {f:'acc',n:'Tappetino da gioco',d:'In gomma, 60 × 35 cm',p:'22,00 €',pic:mat,bg:'#EAF6FF'}
+  ];
+  $('grid').innerHTML=P.map(function(p,i){return '<article class="it" data-f="'+p.f+'"><div class="pic" style="--bg:'+p.bg+'">'+p.pic+'</div><div class="bd"><h3>'+p.n+'</h3><p>'+p.d+'</p></div><div class="ft"><span class="pr">'+p.p+'</span><button class="hold" type="button" aria-pressed="false" data-i="'+i+'">Tienimelo</button></div></article>'}).join('');
+  var held=[];
+  $('grid').addEventListener('click',function(e){var b=e.target.closest('.hold');if(!b)return;var i=+b.getAttribute('data-i'),k=held.indexOf(i);
+    if(k<0){held.push(i);b.setAttribute('aria-pressed','true');b.textContent='Da parte ✓'}else{held.splice(k,1);b.setAttribute('aria-pressed','false');b.textContent='Tienimelo'}bag()});
+  $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});var f=b.getAttribute('data-f');
+    [].forEach.call($('grid').children,function(a){a.hidden=f!=='*'&&a.getAttribute('data-f')!==f})});
+  function bag(){
+    $('bagList').innerHTML=held.length?held.map(function(i){return '<li><span>'+P[i].n+'</span><b>'+P[i].p+'</b></li>'}).join(''):'<li class="empty">Tocca «Tienimelo» su quello che ti interessa.</li>';
+    var n=$('nm').value.trim(),w=pressed('when');
+    var t='Ciao Luigi'+(n?', sono '+n:'')+'.\nMi tieni da parte:\n'+(held.length?held.map(function(i){return '• '+P[i].n+' ('+P[i].p+')'}).join('\n'):'• (scrivo io cosa)')+'\nPasso a ritirare: '+w.toLowerCase()+'.';
+    $('waBag').href=wa(t);flt();
+  }
+  var bagVis=false;function flt(){var on=held.length>0&&!bagVis;$('flt').classList.toggle('on',on);$('fltN').textContent=held.length}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){bagVis=es[0].isIntersecting;flt()}).observe($('bag'));
+  seg('when',bag);$('nm').addEventListener('input',bag);bag();
+
+  /* calendario tornei */
+  var T={
+    car:{n:'Torneo di carte',c:'#C8243A',t:'20:30',q:'5 € (esempio)',x:'Formato costruito, porta il tuo mazzo. Bustine in palio per i primi.'},
+    tav:{n:'Pomeriggio a tavoli aperti',c:'#0E7A5F',t:'16:00–20:00',q:'gratis',x:'Scegli un gioco dallo scaffale delle prove e trovi qualcuno con cui giocarlo. Le regole te le spieghiamo noi.'},
+    gdr:{n:'Gioco di ruolo per chi inizia',c:'#6B4FD1',t:'19:00',q:'gratis',x:'Una sessione breve con personaggi già pronti: si impara giocando, servono solo i dadi (li prestiamo noi).'},
+    kid:{n:'Torneo ragazzi',c:'#F2C230',y:1,t:'10:30',q:'3 € (esempio)',x:'Fino a 14 anni, con un adulto in negozio. Mazzi da prestare per chi non ce l\'ha.'},
+    sca:{n:'Pomeriggio di scambi',c:'#2B6CB0',t:'16:00',q:'gratis',x:'Porta il raccoglitore: si scambia al tavolo, con qualcuno del negozio che dà una mano sui valori.'}
+  };
+  var E={4:'car',5:'tav',9:'gdr',11:'car',12:'tav',13:'kid',16:'gdr',18:'car',19:'tav',20:'sca',23:'gdr',26:'car',27:'tav',30:'gdr'};
+  var dn=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+  var first=(new Date(2026,11,1).getDay()+6)%7,h='';
+  for(var i=0;i<first;i++)h+='<span class="day pad" aria-hidden="true"></span>';
+  for(var d=1;d<=31;d++){var e=E[d];h+=e?'<button type="button" class="day ev'+(T[e].y?' y':'')+'" style="--c:'+T[e].c+'" data-d="'+d+'" aria-pressed="false" aria-label="'+d+' dicembre: '+T[e].n+'">'+d+'</button>':'<span class="day" aria-hidden="true">'+d+'</span>'}
+  $('days').innerHTML=h;
+  $('leg').innerHTML=Object.keys(T).map(function(k){return '<span><i style="--c:'+T[k].c+'"></i>'+T[k].n+'</span>'}).join('');
+  var cur=11,pl=1;
+  function sel(d,hop){cur=d;var e=T[E[d]],wd=dn[new Date(2026,11,d).getDay()];
+    [].forEach.call($('days').querySelectorAll('.ev'),function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-d')===d)});
+    $('evWhen').textContent=(wd+' '+d+' dicembre').toUpperCase();$('evTitle').textContent=e.n;$('evText').textContent=e.x;$('evTime').textContent=e.t;$('evFee').textContent=e.q;
+    pawn(hop);ev()}
+  function pawn(hop){var b=$('days').querySelector('[data-d="'+cur+'"]'),bd=b.offsetParent===$('days')?b:b,br=$('days').parentNode.getBoundingClientRect(),r=b.getBoundingClientRect(),p=$('pawn');
+    p.style.transform='translate('+(r.left-br.left-7)+'px,'+(r.top-br.top-16)+'px)';if(hop&&!U.reduce){p.classList.remove('hop');void p.offsetWidth;p.classList.add('hop')}}
+  function ev(){var e=T[E[cur]],n=$('nm2').value.trim(),wd=dn[new Date(2026,11,cur).getDay()];
+    $('waEv').href=wa('Ciao Luigi'+(n?', sono '+n:'')+'.\nVorrei iscrivermi a: '+e.n+', '+wd+' '+cur+' dicembre, ore '+e.t.split('–')[0]+'.\nSiamo in '+pl+'.')}
+  $('days').addEventListener('click',function(e){var b=e.target.closest('.ev');if(b)sel(+b.getAttribute('data-d'),true)});
+  $('mi').onclick=function(){pl=Math.max(1,pl-1);$('pl').textContent=pl;ev()};$('pi').onclick=function(){pl=Math.min(8,pl+1);$('pl').textContent=pl;ev()};
+  $('nm2').addEventListener('input',ev);
+  addEventListener('resize',function(){pawn(false)});addEventListener('load',function(){pawn(false)});
+  sel(11,false);
+})();
+</script>
+</body>
+</html>
