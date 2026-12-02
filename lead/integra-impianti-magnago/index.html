@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Integra Srl · impianti, caldaie e ristrutturazioni a Magnago</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Arvo;src:url(../lib/fonts/arvo-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Arvo;src:url(../lib/fonts/arvo-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:WS;src:url(../lib/fonts/work-sans-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  /* carta da disegno, inchiostro, rame dei tubi; rosso e azzurro solo per mandata e ritorno */
+  --paper:#F5F7F6; --white:#FFFFFF; --ink:#18222D; --ink2:#243140; --mut:#55616B; --line:#CBD2D7;
+  --cu:#A4532A; --cu2:#C97A45; --cu3:#E3A06C; --hot:#D23F2A; --cold:#2C72C2; --blue:#1B4F9C;
+  --h:Arvo,Rockwell,"Roboto Slab",Georgia,serif; --b:WS,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,4vw,48px); --max:1240px;
+}
+html{scroll-padding-top:16px}
+body{font:400 17px/1.62 var(--b);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.w{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:6px;border:2px solid var(--cu);background:var(--cu);color:#fff;font:600 16px/1.2 var(--b);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:#8E4522;border-color:#8E4522}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{flex:none}
+
+/* testata */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blue)}
+.brand svg{width:34px;height:34px}
+.brand b{font:700 23px/1 var(--h);letter-spacing:.06em;font-variant-caps:small-caps}
+.brand span{display:block;font:500 13.5px/1.2 var(--b);color:var(--mut);letter-spacing:0;margin-top:3px}
+.nav{display:none;gap:26px;font-size:15.5px}
+.nav a{text-decoration:none;color:var(--ink2)}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--cu)}
+.call{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:0 14px;border-radius:24px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.call span{display:none}
+.call:hover{background:var(--ink);color:#fff}
+
+/* apertura */
+.hero{padding-block:clamp(18px,4vw,40px) clamp(40px,6vw,80px)}
+.hero__g{display:grid;gap:28px;margin-top:20px}
+.hero h1{font-size:clamp(36px,5.3vw,68px);line-height:1.04}
+.hero .sub{font-size:clamp(17px,1.35vw,19px);color:var(--ink2);max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .where{margin-top:18px;font-size:16px;color:var(--mut)}
+.draw{position:relative}
+.sec{position:relative;margin-inline:calc(var(--pad)*-1)}
+.sec svg{width:100%;height:auto}
+.sec .s-ink{fill:var(--ink)}
+.sec .s-ln{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sec .s-th{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55}
+.sec .s-w{fill:var(--white);stroke:var(--ink);stroke-width:1.4}
+.sec .pipe{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sec .hot{stroke:var(--hot)} .sec .cold{stroke:var(--cold)} .sec .cu{stroke:var(--cu2)}
+.sec .dot.hot{fill:var(--hot);stroke:none} .sec .dot.cold{fill:var(--cold);stroke:none}
+.sec .air{fill:none;stroke:var(--cold);stroke-width:1.3;stroke-linecap:round;opacity:.65}
+.sec .hl{fill:var(--cu3);opacity:0;transition:opacity .35s}
+.sec g.on .hl{opacity:.32}
+.js .sec .pipe{stroke-dasharray:1;stroke-dashoffset:1}
+.js .sec .dot,.js .sec .air,.js .pin{opacity:0}
+.is-in .sec .pipe{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.55,.1,.3,1) var(--d,0s)}
+.is-in .sec .dot{opacity:1;transition:opacity .3s calc(1.05s + var(--n)*28ms)}
+.is-in .sec .air{opacity:.65;transition:opacity .8s 1.9s}
+.is-in .pin{opacity:1;transition:opacity .45s calc(2.1s + var(--n)*90ms),transform .2s}
+.pin{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px 0 0 -24px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;color:#fff;z-index:2}
+.pin i{width:24px;height:24px;border-radius:50%;background:var(--cu);display:grid;place-items:center;box-shadow:0 0 0 5px rgba(164,83,42,.22);transition:transform .2s,background .2s}
+.pin i svg{width:12px;height:12px}
+.pin span{position:absolute;left:46px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font:600 14px/1 var(--b);padding:8px 10px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+.pin:hover i,.pin[aria-pressed=true] i{transform:scale(1.12);background:var(--ink)}
+.pin:hover span,.pin:focus-visible span{opacity:1}
+.pin.l span{left:auto;right:46px}
+.cap{margin-top:12px;font-size:14.5px;color:var(--mut)}
+.cap b{display:block;font-weight:600;font-size:15.5px;color:var(--ink);text-wrap:balance}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.key{display:inline-flex;align-items:center;gap:7px}
+.key i{width:22px;height:3px;border-radius:2px;background:var(--hot)}
+.key.c i{background:var(--cold)} .key.f i{background:var(--cu2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--white);font:500 15px/1.2 var(--b);cursor:pointer}
+.chips button:hover{border-color:var(--cu)}
+
+/* richiesta */
+.req{background:var(--ink);color:#E9EDF0;padding-block:clamp(56px,8vw,110px)}
+.req h2{font-size:clamp(32px,4vw,54px);line-height:1.06;color:#fff;max-width:18ch}
+.req__h p{margin-top:16px;color:#BAC4CC;max-width:52ch}
+.req__g{display:grid;gap:34px}
+.steps{display:grid;gap:26px;counter-reset:s}
+.st h3{display:flex;align-items:center;gap:12px;font-size:21px;color:#fff;margin-bottom:12px}
+.st h3 b{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--cu3);color:var(--cu3);display:grid;place-items:center;font:700 15px/1 var(--h)}
+.st.done h3 b{background:var(--cu3);color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:46px;padding:10px 16px;border-radius:6px;border:1.5px solid #4A5866;background:transparent;color:#E9EDF0;font:500 16px/1.25 var(--b);cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.opts button:hover{border-color:var(--cu3)}
+.opts button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+.opts .hint{color:#93A0AB;font-size:16px;padding:10px 0}
+.fld{display:grid;gap:6px;font-size:15px;color:#BAC4CC;margin-bottom:12px}
+.fld input{min-height:50px;width:100%;max-width:420px;padding:10px 14px;border-radius:6px;border:1.5px solid #4A5866;background:#1F2B38;color:#fff;font:500 17px var(--b)}
+.fld input::placeholder{color:#8794A0}
+.fld input:focus{border-color:var(--cu3);outline:none;box-shadow:0 0 0 3px rgba(227,160,108,.35)}
+.msg{background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(18px,2.4vw,26px);align-self:start}
+.msg h3{font-size:20px}
+.msg .to{font-size:14.5px;color:var(--mut);margin-top:2px}
+.msg__t{margin:16px 0 18px;padding:14px 16px;border-left:3px solid var(--cu);background:var(--white);white-space:pre-line;font-size:16px;line-height:1.55;min-height:150px}
+.msg .btn{width:100%;margin-top:8px}
+.msg .btn.ghost{border-color:var(--line)}
+.msg .note{margin-top:14px;font-size:14.5px;color:var(--mut)}
+.msg .note a{color:var(--cu);font-weight:600}
+
+/* servizi */
+.svc{padding-block:clamp(60px,8vw,110px)}
+.svc__h{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,44px)}
+.svc h2{font-size:clamp(32px,4vw,54px);line-height:1.06}
+.svc__h p{color:var(--mut);max-width:52ch}
+.cols{display:grid;gap:36px}
+.cols h3{font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.lg li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.lg svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lg svg .c{stroke:var(--cu)} .lg svg .r{stroke:var(--hot)} .lg svg .b{stroke:var(--cold)}
+.lg b{display:block;font-weight:600;font-size:17px}
+.lg p{color:var(--mut);font-size:16px;margin-top:2px}
+
+/* manutenzione */
+.man{background:var(--white);border-block:1px solid var(--line);padding-block:clamp(60px,8vw,110px)}
+.man__g{display:grid;gap:34px}
+.man h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;max-width:16ch}
+.man p.l{margin-top:16px;color:var(--ink2);max-width:46ch}
+.man .btn{margin-top:24px}
+.line{position:relative;display:grid;gap:0;counter-reset:m}
+.line:before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:6px;border-radius:3px;background:linear-gradient(var(--cu2),var(--cu))}
+.line li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:12px 0;counter-increment:m}
+.line li:before{content:counter(m);position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--white);border:2px solid var(--cu);display:grid;place-items:center;font:700 17px/1 var(--h);color:var(--cu)}
+.line b{display:block;font-family:var(--h);font-size:19px;line-height:1.25;padding-top:9px}
+.line p{color:var(--mut);font-size:16px;margin-top:4px}
+
+/* chi siamo */
+.about{padding-block:clamp(60px,8vw,110px)}
+.about__g{display:grid;gap:34px}
+.about h2{font-size:clamp(32px,4vw,54px);line-height:1.04}
+.about .tx p{margin-top:16px;max-width:54ch;color:var(--ink2)}
+.facts{display:grid;align-content:start;border-top:2px solid var(--ink)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:700 19px/1.3 var(--h)}
+.facts dd{margin:4px 0 0;color:var(--mut);font-size:16px}
+
+/* contatti */
+.ct{background:var(--ink2);color:#E9EDF0;padding-block:clamp(56px,7vw,96px)}
+.ct__g{display:grid;gap:30px}
+.ct h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;color:#fff}
+.ct dl{display:grid;gap:0;margin-top:8px}
+.ct dl div{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid #3B4958}
+.ct dt{font-size:14.5px;color:#AEB9C2}
+.ct dd{margin:0;font-size:18px;color:#fff}
+.ct dd a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--cu3)}
+.ct .acts{display:grid;gap:10px;align-content:start}
+.ct .btn.ghost{color:#fff;border-color:#6B7885}
+.ct .btn.ghost:hover{background:#fff;color:var(--ink)}
+.foot{background:var(--ink2);color:#93A0AB;font-size:14px;padding:18px 0 90px;border-top:1px solid #3B4958}
+.foot .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.foot a{color:#C9D1D8}
+
+@media (min-width:640px){
+  .call span{display:inline}
+  .line li{gap:20px}
+}
+@media (min-width:900px){
+  .nav{display:flex}
+  .hero h1 .ln{white-space:nowrap}
+  .hero__g{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start;gap:clamp(24px,4vw,56px);margin-top:28px}
+  .hero__t{padding-top:clamp(0px,2vw,24px)}
+  .pin i{width:28px;height:28px}
+  .pin span{opacity:1;background:rgba(24,34,45,.92)}
+  .sec{margin-inline:0}
+  .chips{display:none}
+  .req__g{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:clamp(30px,5vw,72px)}
+  .req__h{grid-column:1/-1}
+  .msg{position:sticky;top:24px}
+  .svc__h{grid-template-columns:1fr 1fr;align-items:end}
+  .cols{grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px)}
+  .man__g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+  .line{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .line:before{left:22px;right:calc((100% - 72px)/5 - 22px);top:19px;bottom:auto;width:auto;height:6px;background:linear-gradient(90deg,var(--cu2),var(--cu))}
+  .line li{grid-template-columns:1fr;gap:14px;padding:0;align-content:start}
+  .line b{padding-top:0}
+  .about__g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px)}
+  .ct__g{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);align-items:start;gap:clamp(24px,4vw,56px)}
+}
+@media (max-width:899px){
+  .pin span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .sec .pipe{stroke-dasharray:none;stroke-dashoffset:0}
+  .js .sec .dot,.js .sec .air,.js .pin{opacity:1}
+  .sec .hl,.btn,.opts button{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Integra Srl" data-note="Anteprima preparata da Umbra per Integra Srl. Servizi, indirizzo, orari e contatti vengono dal vostro sito; disegni e testi sono d'esempio. I pulsanti aprono davvero WhatsApp e la mail verso i vostri recapiti, con il messaggio già scritto.">
+
+<header class="w top">
+  <a class="brand" href="#" aria-label="Integra Srl, torna su">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#8FA8CC" stroke-width="1.2"><circle cx="17" cy="11" r="7"/><circle cx="11.8" cy="20" r="7"/><circle cx="22.2" cy="20" r="7"/></g><circle cx="17" cy="17" r="2.2" fill="#1B4F9C"/></svg>
+    <div><b>Integra</b><span>Impianti e ristrutturazioni</span></div>
+  </a>
+  <nav class="nav" aria-label="Sezioni"><a href="#richiesta">Richiesta d'intervento</a><a href="#servizi">Cosa facciamo</a><a href="#manutenzione">Manutenzione caldaie</a><a href="#contatti">Contatti</a></nav>
+  <a class="call" href="tel:+393395064117" aria-label="Chiama Integra al 339 506 4117"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>339 506 4117</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <h1><span class="ln"><span class="li" style="--i:1">Dalla caldaia al bagno nuovo,</span></span><span class="ln"><span class="li" style="--i:2">un'unica impresa.</span></span></h1>
+    <div class="hero__g">
+    <div class="hero__t">
+      <p class="sub fx" style="--i:3">Integra è nata come impresa idraulica. Oggi segue caldaie di tutte le marche, climatizzazione e pannelli radianti, e ristruttura bagni e case chiavi in mano.</p>
+      <div class="cta fx" style="--i:4"><a class="btn" href="#richiesta">Chiedi un intervento</a><a class="btn ghost" href="tel:+393395064117">Chiama 339 506 4117</a></div>
+      <p class="where fx" style="--i:5">Ufficio a Magnago, in Piazza d'Armi 24: dal lunedì al venerdì, dalle 8 alle 12.</p>
+    </div>
+    <div class="draw">
+      <div class="sec">
+        <svg viewBox="40 40 720 440" role="img" aria-labelledby="sec-t">
+          <title id="sec-t">Sezione di una casa: caldaia con le tubazioni di mandata e ritorno, bagno con scaldasalviette, climatizzatore, pavimento radiante e tetto</title>
+          <defs>
+            <pattern id="earth" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#AEB7BE" stroke-width="1"/></pattern>
+            <pattern id="ins" width="12" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q3 0 6 7 T12 7" fill="none" stroke="#B9C1C7" stroke-width="1"/></pattern>
+          </defs>
+          <!-- terreno e albero -->
+          <rect x="40" y="444" width="720" height="36" fill="url(#earth)"/>
+          <line x1="40" y1="444" x2="760" y2="444" stroke="#18222D" stroke-width="1.5"/>
+          <g class="s-ln"><path d="M74 444V398"/><circle cx="74" cy="376" r="25"/><path d="M74 410l-12-12M74 404l10-10"/></g>
+          <!-- tetto -->
+          <g data-k="tetto"><path class="hl" d="M126 176 L370 76 L614 176Z"/>
+            <path class="s-ink" d="M86 182 L370 64 L654 182 L642 190 L370 78 L98 190Z"/>
+            <path class="s-th" d="M80 176 L370 56 L660 176"/>
+            <path class="s-th" d="M118 165l6 8M150 152l6 8M182 139l6 8M214 126l6 8M246 113l6 8M278 100l6 8M310 87l6 8M342 74l6 8M392 78l6-8M424 91l6-8M456 104l6-8M488 117l6-8M520 130l6-8M552 143l6-8M584 156l6-8M616 169l6-8"/>
+            <rect x="166" y="168" width="408" height="14" fill="url(#ins)"/>
+          </g>
+          <!-- muri e solai in sezione -->
+          <rect class="s-ink" x="110" y="182" width="12" height="262"/>
+          <rect class="s-ink" x="618" y="182" width="12" height="262"/>
+          <rect class="s-ink" x="110" y="182" width="520" height="8"/>
+          <rect class="s-ink" x="110" y="296" width="520" height="12"/>
+          <rect class="s-ink" x="110" y="432" width="520" height="12"/>
+          <rect class="s-ink" x="326" y="190" width="8" height="24"/>
+          <rect class="s-ink" x="296" y="308" width="8" height="24"/>
+          <line x1="122" y1="420" x2="618" y2="420" stroke="#18222D" stroke-width="1"/>
+          <!-- arredi -->
+          <g class="s-ln"><path d="M214 420V386H290V420M226 386V378H244"/>
+            <path d="M438 420V396Q438 388 446 388H552Q560 388 560 396V420M438 404H560"/>
+            <path d="M592 420V354M580 354H604L598 340H586Z"/>
+            <path d="M420 296V272H588V296M588 272V244M430 272V262H470V272"/></g>
+          <!-- bagno -->
+          <g data-k="bagno"><rect class="hl" x="126" y="196" width="196" height="96" rx="6"/>
+            <g class="s-ln"><path d="M136 206H156V216"/><ellipse cx="156" cy="219" rx="10" ry="3.5"/><path d="M148 230v8M156 232v8M164 230v8M152 246v8M160 246v8"/><path d="M188 226V296" stroke="#2C72C2" stroke-width="1.5" opacity=".7"/>
+            <path d="M268 206V266M294 206V266M268 214H294M268 222H294M268 230H294M268 238H294M268 246H294M268 254H294"/></g></g>
+          <!-- caldaia -->
+          <g data-k="caldaia"><rect class="hl" x="124" y="312" width="66" height="80" rx="8"/>
+            <path d="M134 328H96" stroke="#18222D" stroke-width="4" stroke-linecap="round"/>
+            <rect class="s-w" x="134" y="320" width="44" height="62" rx="4"/><rect x="142" y="330" width="28" height="9" rx="2" fill="#18222D"/><circle cx="156" cy="361" r="6" fill="none" stroke="#18222D" stroke-width="1.2"/><path d="M156 361l3-3" stroke="#D23F2A" stroke-width="1.4" stroke-linecap="round"/></g>
+          <!-- tubazioni: mandata e ritorno -->
+          <path class="pipe hot" pathLength="1" style="--d:.15s" d="M178 338H198V276H268V266"/>
+          <path class="pipe cold" pathLength="1" style="--d:.45s" d="M178 350H206V284H294V266"/>
+          <path class="pipe hot" pathLength="1" style="--d:.1s" d="M148 382V426"/>
+          <path class="pipe cold" pathLength="1" style="--d:.3s" d="M164 382V426"/>
+          <!-- pavimento radiante -->
+          <g data-k="radiante"><rect class="hl" x="176" y="414" width="440" height="24" rx="6"/><g id="dots"></g></g>
+          <!-- clima -->
+          <g data-k="clima"><rect class="hl" x="460" y="192" width="252" height="108" rx="8"/>
+            <rect class="s-w" x="470" y="200" width="92" height="24" rx="6"/><path class="s-ln" d="M478 216H554"/>
+            <path class="air" d="M486 232q6 10 0 20M516 232q6 10 0 20M546 232q6 10 0 20"/>
+            <path class="pipe cu" pathLength="1" style="--d:1.2s" d="M562 206H668V250"/>
+            <path class="pipe cu" pathLength="1" style="--d:1.3s" d="M562 214H678V250"/>
+            <rect class="s-w" x="646" y="250" width="56" height="42" rx="3"/><circle class="s-ln" cx="666" cy="271" r="13"/><path class="s-ln" d="M659 271h14M666 264v14M688 260v22M694 260v22"/><path class="s-ln" d="M646 292L630 300M646 280L630 300"/></g>
+        </svg>
+        <button class="pin" type="button" data-k="tetto" style="--x:45.8%;--y:20%;--n:0" aria-pressed="false"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#fff" stroke-width="2"/></svg></i><span>Tetto</span></button>
+        <button class="pin l" type="button" data-k="bagno" style="--x:25.8%;--y:51.8%;--n:1" aria-pressed="false"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#fff" stroke-width="2"/></svg></i><span>Bagno</span></button>
+        <button class="pin l" type="button" data-k="clima" style="--x:57.2%;--y:39.5%;--n:2" aria-pressed="false"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#fff" stroke-width="2"/></svg></i><span>Clima</span></button>
+        <button class="pin" type="button" data-k="caldaia" style="--x:20.3%;--y:63.2%;--n:3" aria-pressed="false"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#fff" stroke-width="2"/></svg></i><span>Caldaia</span></button>
+        <button class="pin" type="button" data-k="radiante" style="--x:59.7%;--y:87.7%;--n:4" aria-pressed="false"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="#fff" stroke-width="2"/></svg></i><span>Pannelli radianti</span></button>
+      </div>
+      <div class="cap"><b>Toccate il punto della casa dove serve l'intervento.</b><span class="keys"><span class="key"><i></i>mandata</span><span class="key c"><i></i>ritorno</span><span class="key f"><i></i>linee del clima</span></span></div>
+      <div class="chips" role="group" aria-label="Scegliete l'impianto"><button type="button" data-k="caldaia">Caldaia</button><button type="button" data-k="clima">Clima</button><button type="button" data-k="radiante">Pannelli radianti</button><button type="button" data-k="bagno">Bagno</button><button type="button" data-k="tetto">Tetto</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="req" id="richiesta" aria-labelledby="req-t">
+  <div class="w req__g">
+    <div class="req__h">
+      <h2 id="req-t">La richiesta d'intervento, in quattro tocchi.</h2>
+      <p>Scegliete cosa vi serve, cosa succede, quanto è urgente e dove. Il messaggio si scrive da solo e parte su WhatsApp o per email: in ufficio sanno già di cosa si tratta prima di richiamarvi.</p>
+    </div>
+    <ol class="steps">
+      <li class="st" id="st1"><h3><b>1</b>Cosa vi serve</h3><div class="opts" id="o1" role="group" aria-label="Cosa vi serve"></div></li>
+      <li class="st" id="st2"><h3><b>2</b>Cosa succede</h3><div class="opts" id="o2" role="group" aria-label="Cosa succede"></div></li>
+      <li class="st" id="st3"><h3><b>3</b>Quanto è urgente</h3><div class="opts" id="o3" role="group" aria-label="Quanto è urgente"></div></li>
+      <li class="st" id="st4"><h3><b>4</b>Dove</h3>
+        <label class="fld" for="cm">Comune<input id="cm" list="comuni" placeholder="Per esempio Magnago" autocomplete="address-level2"></label>
+        <datalist id="comuni"><option value="Magnago"><option value="Bienate"><option value="Vanzaghello"><option value="Busto Garolfo"><option value="Castano Primo"><option value="Buscate"><option value="Dairago"><option value="Arconate"><option value="Legnano"><option value="Busto Arsizio"></datalist>
+        <div class="opts" id="o4" role="group" aria-label="Tipo di immobile"></div>
+        <label class="fld" for="nm" style="margin-top:14px">Il vostro nome<input id="nm" placeholder="Nome e cognome" autocomplete="name"></label>
+      </li>
+    </ol>
+    <aside class="msg" aria-labelledby="msg-t">
+      <h3 id="msg-t">Il messaggio per Integra</h3>
+      <p class="to">Si aggiorna mentre scegliete.</p>
+      <div class="msg__t" id="mt" aria-live="polite"></div>
+      <a class="btn" id="swa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>Invia su WhatsApp</a>
+      <a class="btn ghost" id="sem" href="#">Invia per email</a>
+      <p class="note">L'ufficio risponde dal lunedì al venerdì, dalle 8 alle 12. Per un guasto potete anche chiamare il <a href="tel:+393395064117">339 506 4117</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="svc" id="servizi" aria-labelledby="svc-t">
+  <div class="w">
+    <div class="svc__h">
+      <h2 id="svc-t">Cosa facciamo</h2>
+      <p>Gli impianti da cui siamo partiti e le ristrutturazioni che seguiamo oggi, con artigiani specializzati e studi di termotecnica e di architettura.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Impianti</h3>
+        <ul class="lg">
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="6" width="20" height="28" rx="3"/><rect x="16" y="11" width="12" height="4" rx="1"/><circle cx="22" cy="24" r="3"/><path class="r" d="M17 34v6"/><path class="b" d="M27 34v6"/></svg><div><b>Assistenza caldaie</b><p>Su caldaie di tutte le marche, con interventi in tempi brevi.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15"/><path d="M12 28a12 12 0 0 1 20 0"/><path class="c" d="M22 22l7-6"/><circle cx="22" cy="22" r="2"/></svg><div><b>Manutenzione caldaie</b><p>Pulizia, verifica del funzionamento, analisi di combustione, targatura e libretto d'impianto.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6v32M8 14l28 16M8 30l28-16"/><circle class="c" cx="22" cy="22" r="5"/></svg><div><b>Climatizzazione estiva e invernale</b><p>Diagnosi energetica, caldaie a condensazione, sistemi ibridi con pompa di calore e valvole termostatiche, con sopralluogo gratuito.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="10" width="32" height="10" rx="3"/><path d="M10 16h24"/><path class="b" d="M13 25q3 5 0 10M22 25q3 5 0 10M31 25q3 5 0 10"/></svg><div><b>Raffrescamento e riscaldamento ad aria</b><p>Climatizzatori e impianti ad aria, per l'estate e per l'inverno.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36h32"/><path class="r" d="M8 30V12h6v18h6V12h6v18h6V12h4"/></svg><div><b>Pannelli radianti</b><p>Per riscaldare d'inverno e raffrescare d'estate, senza termosifoni in vista.</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ristrutturazioni</h3>
+        <ul class="lg">
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 8h10v4"/><path d="M14 13h12l-2 4H16z"/><path class="b" d="M17 22v4M21 23v5M25 22v4M19 30v4M23 30v4"/><path d="M8 40h28"/></svg><div><b>Bagni</b><p>Progettati con voi e ristrutturati chiavi in mano, anche negli ambienti di lavoro.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30"/><path d="M7 17h30M7 27h30M17 7v10M27 17v10M17 27v10"/></svg><div><b>Pavimenti e rivestimenti</b><p>Gres, parquet e laminati, rivestimenti per bagni e cucine.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="6" width="28" height="32"/><path d="M22 6v32"/><circle cx="12" cy="12" r=".8"/><circle cx="12" cy="32" r=".8"/><circle cx="32" cy="12" r=".8"/><circle cx="32" cy="32" r=".8"/></svg><div><b>Cartongesso</b><p>Pareti, contropareti e controsoffitti.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="8" width="24" height="10" rx="2"/><path d="M32 13h4v9H22v6"/><rect x="19" y="28" width="6" height="10" rx="1"/></svg><div><b>Imbiancatura</b><p>Interni di case, uffici e negozi.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 24L22 9l18 15"/><path d="M9 20v16h26V20"/><path class="c" d="M12 16l4 4M18 11l4 4M26 11l-4 4M32 16l-4 4"/></svg><div><b>Tetti</b><p>Manutenzione e rifacimento delle coperture.</p></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36h32M6 28h32M6 20h32M14 20v8M26 20v8M20 28v8M32 28v8M10 36v-8"/><path class="c" d="M28 6l8 8-4 4-8-8z"/></svg><div><b>Lavori edili</b><p>Ristrutturazioni complete, coordinando i professionisti dei vari settori.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="man" id="manutenzione" aria-labelledby="man-t">
+  <div class="w man__g">
+    <div>
+      <h2 id="man-t">La manutenzione della caldaia, passo per passo.</h2>
+      <p class="l">Cosa facciamo in ogni visita, così sapete cosa aspettarvi e cosa resta scritto sul libretto. Vale per caldaie di ogni marca.</p>
+      <button class="btn" type="button" id="pre-man">Prenota la manutenzione</button>
+    </div>
+    <ol class="line">
+      <li><div><b>Pulizia</b><p>Pulizia della caldaia, dentro e fuori.</p></div></li>
+      <li><div><b>Verifica</b><p>Controllo del buon funzionamento.</p></div></li>
+      <li><div><b>Analisi di combustione</b><p>La prova dei fumi con lo strumento: rendimento ed emissioni.</p></div></li>
+      <li><div><b>Targatura</b><p>La targa che identifica l'impianto nel catasto regionale.</p></div></li>
+      <li><div><b>Libretto d'impianto</b><p>Compilato e lasciato a voi, con l'esito della visita.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="about" id="chi-siamo" aria-labelledby="ab-t">
+  <div class="w about__g">
+    <div class="tx">
+      <h2 id="ab-t">Nati come idraulici, cresciuti cantiere dopo cantiere.</h2>
+      <p>Integra nasce come impresa idraulica. Dopo un'esperienza ventennale negli impianti, da qualche anno segue anche le ristrutturazioni: lavora con artigiani specializzati e con studi di termotecnica e di architettura, che progettano e coordinano i lavori insieme a noi.</p>
+      <p>Se serve, vi aiutiamo a scegliere il tecnico più adatto per costi, tempi e gestione del lavoro. E a fine lavori le carte sono in ordine: le dichiarazioni di conformità le rilasciamo noi.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Caldaie di tutte le marche</dt><dd>Assistenza e manutenzione, con personale formato e aggiornato.</dd></div>
+      <div><dt>Sopralluogo gratuito</dt><dd>Per valutare climatizzazione e interventi di risparmio energetico.</dd></div>
+      <div><dt>Dichiarazioni di conformità</dt><dd>Rilasciate direttamente da noi per i lavori eseguiti.</dd></div>
+      <div><dt>Chiavi in mano</dt><dd>Un solo riferimento dal progetto alla consegna.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ct" id="contatti" aria-labelledby="ct-t">
+  <div class="w ct__g">
+    <h2 id="ct-t">Ufficio a Magnago, interventi in zona.</h2>
+    <dl>
+      <div><dt>Sede amministrativa</dt><dd>Piazza d'Armi 24, Magnago (MI)</dd></div>
+      <div><dt>Orari dell'ufficio</dt><dd>Dal lunedì al venerdì, dalle 8 alle 12</dd></div>
+      <div><dt>Telefono</dt><dd><a href="tel:+393395064117">339 506 4117</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@integraimpianti.it">info@integraimpianti.it</a></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="btn" href="tel:+393395064117">Chiama</a>
+      <a class="btn ghost" href="https://wa.me/393395064117" target="_blank" rel="noopener">Scrivi su WhatsApp</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Piazza%20d%27Armi%2024%20Magnago" target="_blank" rel="noopener">Indicazioni</a>
+    </div>
+  </div>
+</section>
+<div class="foot"><div class="w"><span>Integra Srl, Piazza d'Armi 24, Magnago (MI)</span><a href="https://www.integraimpianti.it/privacy/">Privacy</a></div></div>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di Integra, con le richieste che arrivano già complete.</h2>
+    <ul>
+      <li><b>Sito su misura, pensato per il telefono</b>Home, cosa facciamo, manutenzione caldaie, chi siamo e contatti, con i vostri testi.</li>
+      <li><b>Richiesta d'intervento guidata</b>Impianto, problema, urgenza e comune: vi arriva un messaggio completo su WhatsApp o per email.</li>
+      <li><b>Le foto dei vostri lavori</b>Bagni, tetti, cartongesso e caldaie dalle vostre gallerie, ordinati per tipo di lavoro.</li>
+      <li><b>Logo ridisegnato, se vi serve</b>Il simbolo e il nome di Integra puliti, pronti per sito, furgone e carta intestata.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Integra Srl. Disegni e testi d'esempio, servizi e contatti dal vostro sito.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var TEL='393395064117',MAIL='info@integraimpianti.it';
+  var T=[
+    {k:'caldaia',n:'Caldaia',m:'caldaia',s:['Non parte o va in blocco','Niente acqua calda','Perde acqua o cala la pressione','Manutenzione e analisi dei fumi','Sostituirla con una a condensazione o un ibrido']},
+    {k:'clima',n:'Clima e pompa di calore',m:'climatizzazione',s:['Non raffresca o non scalda','Pulizia e manutenzione','Nuovo climatizzatore o pompa di calore','Capire quanto si può risparmiare']},
+    {k:'radiante',n:'Pannelli radianti',m:'pannelli radianti',s:['Una stanza resta fredda','Nuovo impianto','Controllo e regolazione']},
+    {k:'bagno',n:'Bagno',m:'bagno',s:['Rifarlo da zero','Dalla vasca alla doccia','Perdita o infiltrazione']},
+    {k:'tetto',n:'Tetto',m:'tetto',s:['Infiltrazioni','Manutenzione','Rifacimento']},
+    {k:'casa',n:'Ristrutturazione',m:'ristrutturazione',s:['Casa o appartamento intero','Pavimenti e rivestimenti','Cartongesso e controsoffitti','Imbiancatura']}
+  ];
+  var UR=['Non funziona, serve presto','Nelle prossime settimane','Sto programmando'],IM=['Casa','Condominio','Ufficio o negozio'];
+  var st={t:null,s:null,u:null,i:null};
+
+  /* puntini del pavimento radiante */
+  var g=$('dots'),h='';for(var x=186,n=0;x<=608;x+=13,n++)h+='<circle class="dot '+(n%2?'cold':'hot')+'" cx="'+x+'" cy="426" r="3.4" style="--n:'+n+'"/>';g.innerHTML=h;
+
+  function btns(el,arr,cur,key){el.innerHTML=arr.map(function(a,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(cur===i)+'">'+a+'</button>'}).join('')}
+  function draw(){
+    var ti=st.t===null?null:T.map(function(t){return t.k}).indexOf(st.t);
+    btns($('o1'),T.map(function(t){return t.n}),ti);
+    if(ti===null)$('o2').innerHTML='<p class="hint">Prima scegliete cosa vi serve.</p>';else btns($('o2'),T[ti].s,st.s);
+    btns($('o3'),UR,st.u);btns($('o4'),IM,st.i);
+    $('st1').classList.toggle('done',ti!==null);$('st2').classList.toggle('done',st.s!==null);$('st3').classList.toggle('done',st.u!==null);$('st4').classList.toggle('done',!!$('cm').value.trim());
+    qa('.sec g[data-k]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-k')===st.t)});
+    qa('.pin').forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-k')===st.t)});
+    msg();
+  }
+  function msg(){
+    var ti=st.t===null?-1:T.map(function(t){return t.k}).indexOf(st.t),t=T[ti];
+    var c=$('cm').value.trim(),nm=$('nm').value.trim(),L=['Buongiorno, vi scrivo dal sito di Integra.'];
+    if(t){var p=st.s!==null?t.s[st.s].toLowerCase():'';L.push('Mi serve un intervento: '+t.m+(p?', '+p:'')+'.')}else L.push('Mi serve un intervento.');
+    if(st.u!==null)L.push('Urgenza: '+UR[st.u].toLowerCase()+'.');
+    if(c||st.i!==null)L.push('Dove: '+(c||'comune da indicare')+(st.i!==null?', '+IM[st.i].toLowerCase():'')+'.');
+    if(nm)L.push(nm);
+    var txt=L.join('\n');$('mt').textContent=txt;
+    $('swa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(txt);
+    var sub='Richiesta d\'intervento'+(t?': '+t.m:'')+(c?', '+c:'');
+    $('sem').href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt+'\nTelefono per richiamarmi: ');
+  }
+  function pick(k,scroll){if(st.t!==k){st.t=k;st.s=null}draw();if(scroll)U.scrollTo($('richiesta'))}
+  $('o1').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick(T[+b.getAttribute('data-i')].k)});
+  $('o2').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.s=+b.getAttribute('data-i');draw()});
+  $('o3').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.u=+b.getAttribute('data-i');draw()});
+  $('o4').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.i=+b.getAttribute('data-i');draw()});
+  $('cm').addEventListener('input',function(){$('st4').classList.toggle('done',!!this.value.trim());msg()});
+  $('nm').addEventListener('input',msg);
+  qa('.pin,.chips button').forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-k'),true)})});
+  $('pre-man').addEventListener('click',function(){st.t='caldaia';st.s=3;st.u=2;draw();U.scrollTo($('richiesta'))});
+  draw();
+})();
+</script>
+</body>
+</html>
