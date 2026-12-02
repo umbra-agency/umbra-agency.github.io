@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il Portico · barberia in centro a Bologna: componi il taglio e prenota (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Orb;src:url(../lib/fonts/orbitron-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Hub;src:url(../lib/fonts/hubballi-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* la bottega sotto i portici: schiuma da barba, acciaio delle forbici, il blu del disinfettante, petrolio, mattone bolognese */
+  --sch:#F3F5F2; --acc:#DCE2E2; --acc2:#B9C3C4; --pet:#102A33; --pet2:#1B3D49; --blu:#08708F; --blu2:#7FD3E6; --mat:#A8402A; --mut:#4C5F66;
+  --h:Orb,system-ui,sans-serif; --b:Hub,system-ui,sans-serif; --pad:clamp(18px,4.5vw,64px);
+}
+body{font:400 19px/1.6 var(--b);color:var(--pet);background:var(--sch)}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px)}
+.lead{font-size:clamp(19px,1.5vw,22px);color:var(--mut);max-width:42ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:4px;border:2px solid transparent;font:700 15px/1 var(--h);letter-spacing:.02em;text-decoration:none;cursor:pointer}
+.btn.b{background:var(--blu);color:#fff}
+.btn.b:hover{background:#065D77}
+.btn.o{border-color:var(--pet);color:var(--pet)}
+.btn.o:hover{background:var(--pet);color:var(--sch)}
+.btn.m{background:var(--mat);color:#fff}
+.note{font-size:15px;color:var(--mut)}
+
+/* ---------- hero: il portico ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px/1 var(--h);text-decoration:none;letter-spacing:.01em}
+.brand svg{width:34px;height:34px}
+.top nav{display:flex;gap:6px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:17px;text-decoration:none;color:var(--pet)}
+.top nav a:hover{color:var(--blu)}
+.hg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(16px,4vw,64px);align-items:center;padding-block:clamp(8px,2vw,24px) clamp(56px,7vw,100px)}
+.hero h1{font-size:clamp(52px,7vw,104px);font-weight:900;line-height:.95;letter-spacing:-.02em}
+.hero .sub{font:600 clamp(16px,1.3vw,19px)/1.3 var(--h);color:var(--mat);margin-top:16px;letter-spacing:.01em}
+.hero .lead{margin-top:18px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.por{width:100%;height:auto;overflow:visible}
+.por .ar{fill:none;stroke:var(--mat);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--k)*150ms + .2s)}
+.por .fl{stroke:var(--acc2);stroke-width:1.5;opacity:0;transition:opacity 1s;transition-delay:1s}
+.por .front{opacity:0;transform:scale(1.06);transform-origin:300px 350px;transition:opacity .9s,transform 1.3s cubic-bezier(.16,1,.3,1)}
+.por .sign{transform-origin:300px 96px;transform:rotate(-14deg);opacity:0;transition:transform 1.6s cubic-bezier(.3,1.6,.4,1),opacity .4s;transition-delay:1.25s}
+.is-in .por .ar{stroke-dashoffset:0}
+.is-in .por .fl{opacity:1}
+.is-in .por .front{opacity:1;transform:none}
+.is-in .por .sign{transform:none;opacity:1}
+
+/* ---------- componi il taglio ---------- */
+.sec{padding-block:clamp(64px,9vw,128px)}
+.cfg{background:var(--acc)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,50px)}
+.sh p{color:var(--mut);max-width:46ch}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stage{position:sticky;top:16px;background:var(--sch);border-radius:6px;padding:clamp(12px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.stage svg{width:100%;max-width:420px;height:auto}
+.stage .cap{justify-self:stretch;display:flex;justify-content:space-between;gap:12px;border-top:1.5px solid var(--acc2);padding-top:12px;margin-top:6px;font:700 13px/1.3 var(--h);color:var(--mut)}
+.stage .cap b{color:var(--pet)}
+#beard,#must{transition:opacity .45s}
+.ctl{display:grid;gap:26px}
+.ctl fieldset{border:0;margin:0;padding:0}
+.ctl legend{font:700 15px/1.3 var(--h);margin-bottom:10px;padding:0}
+.ctl legend small{font:400 16px var(--b);color:var(--mut);margin-left:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:48px;padding:0 16px;border-radius:4px;border:2px solid var(--pet);background:var(--sch);font:400 17px/1 var(--b);color:var(--pet);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--pet);color:#fff}
+.opts button:disabled{opacity:.35;cursor:not-allowed}
+.opts.num button{min-width:64px;font:800 20px/1 var(--h);padding:0 10px}
+.sum{background:var(--pet);color:#E9F2F3;border-radius:6px;padding:clamp(18px,2.4vw,28px);display:grid;gap:14px}
+.sum h3{font-size:22px;color:#fff}
+.sum ul{display:grid;gap:4px;font-size:17px}
+.sum .fig{display:flex;gap:28px;flex-wrap:wrap}
+.sum .fig div{font:400 14px/1.2 var(--b);color:#A9C1C7}
+.sum .fig b{display:block;font:800 26px/1.1 var(--h);color:#fff;margin-top:4px}
+.sum label,.sum .lab{display:block;font:700 13px/1.2 var(--h);color:#fff;margin-bottom:8px}
+.sum .opts button{background:transparent;color:#E9F2F3;border-color:#5E8390}
+.sum .opts button[aria-pressed=true]{background:var(--blu2);border-color:var(--blu2);color:var(--pet)}
+.sum input{width:100%;min-height:50px;border-radius:4px;border:2px solid #5E8390;background:transparent;color:#fff;padding:0 14px;font-size:17px}
+.sum input::placeholder{color:#8FAAB1}
+.sum .btns{display:flex;flex-wrap:wrap;gap:10px}
+.sum .btns .btn{flex:1 1 200px}
+.sum .btn.o{border-color:#5E8390;color:#fff}
+.sum small{font-size:14px;color:#A9C1C7}
+
+/* ---------- listino ---------- */
+.lis{background:var(--pet);color:#E9F2F3}
+.lis h2{color:#fff}
+.lis .sh p{color:#A9C1C7}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 18px;padding:18px 0;border-bottom:1.5px solid #2C5160}
+.pr b{font-weight:400;font-size:clamp(19px,1.6vw,22px);color:#fff;line-height:1.25}
+.pr span{font:800 clamp(24px,2.4vw,32px)/1 var(--h);color:var(--blu2);white-space:nowrap}
+.pr small{grid-column:1/-1;font-size:15px;color:#A9C1C7}
+
+/* ---------- kit ---------- */
+.kg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.pn{background:#fff;border-radius:6px;border:1.5px solid var(--acc2);overflow:hidden;display:flex;flex-direction:column}
+.pn header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;font:800 16px/1.2 var(--h)}
+.pn header span{font:400 14px/1 var(--b);border:1.5px solid var(--mat);color:var(--mat);border-radius:3px;padding:5px 8px}
+.pn > p{padding:14px 20px 20px;font-size:16px;color:var(--mut)}
+.k1{grid-column:span 5}.k2{grid-column:span 7}.k3{grid-column:span 12}
+.lgs{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.lgs figure{margin:0;display:grid;place-items:center;padding:20px;min-height:150px}
+.lgs figure:first-child{grid-column:span 2;background:var(--sch);min-height:200px}
+.lgs figure:nth-child(2){background:var(--pet)}
+.lgs figure:nth-child(3){background:var(--mat)}
+.lgs svg{max-width:100%;height:auto}
+.k2 svg{display:block;width:100%;height:auto}
+.prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:22px 20px 8px;background:var(--acc)}
+.prs figure{margin:0;display:grid;gap:10px;align-content:start}
+.prs figcaption{font-size:15px;color:var(--mut)}
+.bc{aspect-ratio:85/55;border-radius:4px;background:var(--pet);color:#fff;padding:14px 16px;display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 14px 24px -16px #102A3399}
+.bc b{font:800 15px/1 var(--h);display:flex;align-items:center;gap:8px}
+.bc b svg{width:24px;height:24px}
+.bc p{align-self:end;font:700 11px/1.5 var(--h);color:#A9C1C7}
+.bc .ln2{display:flex;gap:8px;font-size:13px;color:#A9C1C7;margin-top:6px;align-items:flex-end}
+.bc .ln2 i{flex:1;border-bottom:1px solid #5E8390;height:1px;margin-bottom:4px}
+.door{aspect-ratio:85/55;border-radius:4px;background:linear-gradient(135deg,#21424D,#122E37);color:#F3F5F2;padding:14px 18px;display:grid;align-content:center;gap:2px;font:700 12px/1.6 var(--h);box-shadow:0 14px 24px -16px #102A3399;position:relative;overflow:hidden}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff14 50%,transparent 60%)}
+.door b{font:800 16px/1 var(--h);margin-bottom:6px}
+.door div{display:flex;justify-content:space-between;gap:10px}
+.gift{aspect-ratio:85/55;border-radius:4px;background:var(--mat);color:#fff;padding:14px 16px;display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 14px 24px -16px #102A3399}
+.gift b{font:800 15px/1 var(--h)}
+.gift em{font:800 22px/1.15 var(--h);font-style:normal;align-self:center}
+.gift small{font-size:13px;color:#FFE3DA}
+
+/* ---------- dove ---------- */
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.hrs div{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1.5px solid var(--acc2);font-size:18px}
+.hrs div:first-child{border-top:2px solid var(--pet)}
+.hrs b{font:700 15px/1.6 var(--h)}
+.dv .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+@media (max-width:920px){
+  .hg,.cg,.dv,.sh,.board{grid-template-columns:1fr}
+  .k1,.k2{grid-column:span 12}
+  .prs{grid-template-columns:1fr 1fr}
+  .top nav a.hm{display:none}
+}
+@media (max-width:620px){
+  .hero h1{font-size:min(13.4vw,64px)}
+  .stage{top:0;z-index:5;margin-inline:calc(var(--pad)*-1);border-radius:0;padding:8px 12px 10px;box-shadow:0 10px 20px -16px #102A3388}
+  .stage svg{max-width:none;height:min(34vh,250px);width:auto}
+  .stage .cap{font-size:12px}
+  .prs{grid-template-columns:1fr}
+  .prs figure{max-width:320px}
+}
+@media (prefers-reduced-motion:reduce){
+  .por .ar,.por .fl,.por .front,.por .sign{transition:none}
+  .por .ar{stroke-dashoffset:0}.por .fl,.por .front,.por .sign{opacity:1;transform:none}
+  #beard,#must{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per la barberia nuova in centro a Bologna" data-note="Anteprima preparata da Umbra per il barber shop che sta aprendo in centro a Bologna. Il nome «Il Portico» è provvisorio: con il vostro nome si rifà in poco. Servizi, prezzi, durate e orari sono d'esempio; logo, insegna e stampati sono una proposta. Il numero è quello del vostro annuncio.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mk" viewBox="0 0 100 100">
+      <path d="M14 92V50a36 36 0 0 1 72 0v42H70V52a20 20 0 0 0-40 0v40z" fill="var(--a,#A8402A)"/>
+      <g stroke="var(--a,#A8402A)" stroke-width="3.2" stroke-linecap="round">
+        <path d="M30 56v9M70 56v9M31.5 46l1.5 8.6M68.5 46l-1.5 8.6M35 38.5l3.5 7.8M65 38.5l-3.5 7.8M41 33.5l2.6 8.3M59 33.5l-2.6 8.3M50 32v8.6"/>
+      </g>
+      <rect x="10" y="88" width="80" height="6" rx="2" fill="var(--c,#102A33)"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="top">
+  <div class="w top">
+    <a class="brand" href="#top" aria-label="Il Portico, torna su"><svg aria-hidden="true"><use href="#mk"/></svg>Il Portico</a>
+    <nav aria-label="Sezioni"><a class="hm" href="#listino">Listino</a><a href="#taglio">Prenota</a></nav>
+  </div>
+  <div class="w hg">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:1">Il Portico</span></span></h1>
+      <p class="sub fx" style="--i:2">Barberia in centro a Bologna</p>
+      <p class="lead fx" style="--i:3">Taglio, sfumatura e barba sotto i portici. Prima ci dici come lo vuoi, poi ti siedi e non serve spiegarlo due volte.</p>
+      <div class="btns fx" style="--i:4"><a class="btn b" href="#taglio">Componi il taglio</a><a class="btn o" href="tel:+393276271927"><svg width="18" height="18" aria-hidden="true"><use href="#tel"/></svg>Chiama</a></div>
+    </div>
+    <svg class="por" id="por" viewBox="0 0 600 540" role="img" aria-label="Un portico bolognese visto da dentro, con gli archi che si allontanano e l'insegna della barberia appesa al primo arco"></svg>
+  </div>
+</header>
+
+<main>
+<section class="sec cfg" id="taglio" aria-labelledby="h-t">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-t">Com'è il tuo taglio?</h2>
+      <p>Scegli altezza della sfumatura, numero ai lati, lunghezza sopra e barba: la sagoma cambia mentre tocchi. Il messaggio arriva in bottega già scritto, con i termini che usiamo noi.</p>
+    </div>
+    <div class="cg">
+      <div class="stage">
+        <svg viewBox="0 0 300 330" role="img" aria-labelledby="headDesc" id="head">
+          <title id="headDesc">Sagoma di profilo che mostra il taglio scelto</title>
+          <defs>
+            <clipPath id="hc"><path id="hp" d="M98 330C98 300 96 274 88 252C70 214 64 150 86 108C108 66 160 50 196 70C220 84 230 104 230 126C230 138 232 146 236 156L246 176C248 182 244 186 238 186L236 194C240 198 238 204 234 206C236 214 234 222 226 228C214 238 196 242 182 244L176 330Z"/></clipPath>
+            <linearGradient id="fadeG" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="300">
+              <stop offset="0" stop-color="#2B2622" stop-opacity=".42"/><stop offset=".35" stop-color="#2B2622" stop-opacity=".42"/><stop offset=".6" stop-color="#2B2622" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="300" height="330" fill="none"/>
+          <circle cx="150" cy="170" r="150" fill="#DCE2E2" opacity=".5"/>
+          <use href="#hp" fill="#E6CDB8"/>
+          <g clip-path="url(#hc)">
+            <path id="side" d="M222 92C204 97 160 97 80 95L60 120 60 320 172 320 166 250C158 234 150 214 150 198L178 174 194 146 206 118Z" fill="url(#fadeG)"/>
+            <path id="beard" d="M150 186C158 176 166 168 170 160C184 180 204 190 226 195L262 192 262 240 232 236C216 248 198 254 182 254C168 248 156 230 150 210Z" fill="#2B2622" opacity="0"/>
+            <path id="must" d="M220 190C228 185 238 184 248 188L248 195 220 197Z" fill="#2B2622" opacity="0"/>
+          </g>
+          <ellipse cx="140" cy="170" rx="11" ry="17" fill="#D9B89F"/><path d="M136 160c6-2 9 4 6 10s-1 9 2 10" stroke="#C49E84" stroke-width="2" fill="none"/>
+          <g id="topH"><path d="" fill="#2B2622"/></g>
+          <path d="M98 330C98 300 96 274 88 252C70 214 64 150 86 108C108 66 160 50 196 70C220 84 230 104 230 126C230 138 232 146 236 156L246 176C248 182 244 186 238 186L236 194C240 198 238 204 234 206C236 214 234 222 226 228C214 238 196 242 182 244L176 330" fill="none" stroke="#102A33" stroke-opacity=".25" stroke-width="1.5"/>
+        </svg>
+        <p class="cap"><span>Sfumatura <b id="cF"></b></span><span>Lati <b id="cL"></b></span><span>Barba <b id="cB"></b></span></p>
+      </div>
+      <div class="ctl">
+        <fieldset><legend>Sfumatura <small>dove la macchinetta arriva a zero</small></legend><div class="opts" id="fade"><button type="button" aria-pressed="false" data-v="bassa">Bassa</button><button type="button" aria-pressed="true" data-v="media">Media</button><button type="button" aria-pressed="false" data-v="alta">Alta</button><button type="button" aria-pressed="false" data-v="no">Classico a forbice</button></div></fieldset>
+        <fieldset><legend>Numero ai lati <small>sopra la sfumatura</small></legend><div class="opts num" id="guard"><button type="button" aria-pressed="false" data-v="0">0</button><button type="button" aria-pressed="false" data-v="0,5">0,5</button><button type="button" aria-pressed="true" data-v="1">1</button><button type="button" aria-pressed="false" data-v="2">2</button><button type="button" aria-pressed="false" data-v="3">3</button></div></fieldset>
+        <fieldset><legend>Sopra</legend><div class="opts" id="topL"><button type="button" aria-pressed="false" data-v="corto">Corto</button><button type="button" aria-pressed="true" data-v="medio">Medio, pettinato</button><button type="button" aria-pressed="false" data-v="lungo">Lungo, con volume</button></div></fieldset>
+        <fieldset><legend>Barba</legend><div class="opts" id="brd"><button type="button" aria-pressed="false" data-v="no">Niente</button><button type="button" aria-pressed="true" data-v="corta">Corta</button><button type="button" aria-pressed="false" data-v="curata">Curata, con contorni</button><button type="button" aria-pressed="false" data-v="piena">Piena</button></div></fieldset>
+        <div class="sum" aria-live="polite">
+          <h3>Il tuo taglio</h3>
+          <ul id="sumL"></ul>
+          <div class="fig"><div>Durata<b id="sDur"></b></div><div>Prezzo d'esempio<b id="sPr"></b></div></div>
+          <div><span class="lab" id="l-d">Che giorno</span><div class="opts" id="day" role="group" aria-labelledby="l-d"><button type="button" aria-pressed="false">Mar</button><button type="button" aria-pressed="false">Mer</button><button type="button" aria-pressed="false">Gio</button><button type="button" aria-pressed="true">Ven</button><button type="button" aria-pressed="false">Sab</button></div></div>
+          <div><span class="lab" id="l-o">Quando</span><div class="opts" id="ora" role="group" aria-labelledby="l-o"><button type="button" aria-pressed="false">Mattina</button><button type="button" aria-pressed="true">Pausa pranzo</button><button type="button" aria-pressed="false">Pomeriggio</button><button type="button" aria-pressed="false">Dopo le 18</button></div></div>
+          <div><label for="nm">Nome</label><input id="nm" autocomplete="given-name" placeholder="Per esempio Marco" maxlength="30"></div>
+          <div class="btns"><a class="btn b" id="waT" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Prenota su WhatsApp</a><a class="btn o" href="tel:+393276271927"><svg width="18" height="18" aria-hidden="true"><use href="#tel"/></svg>Chiama</a></div>
+          <small>Ti rispondiamo con l'orario libero più vicino a quello che hai scelto.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec lis" id="listino" aria-labelledby="h-l" data-dark>
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-l">Listino</h2>
+      <p>Prezzi e tempi d'esempio, da cambiare con quelli veri: si aggiornano dal telefono, anche il giorno stesso.</p>
+    </div>
+    <div class="board">
+      <div>
+        <div class="pr"><b>Taglio classico a forbice</b><span>20 €</span><small>30 minuti</small></div>
+        <div class="pr"><b>Sfumatura bassa, media o alta</b><span>23 €</span><small>40 minuti</small></div>
+        <div class="pr"><b>Sfumatura a zero</b><span>25 €</span><small>45 minuti, rifinita a rasoio</small></div>
+        <div class="pr"><b>Taglio e barba</b><span>30 €</span><small>50 minuti</small></div>
+      </div>
+      <div>
+        <div class="pr"><b>Barba</b><span>12 €</span><small>20 minuti, con contorni a rasoio</small></div>
+        <div class="pr"><b>Rasatura con panno caldo</b><span>18 €</span><small>30 minuti</small></div>
+        <div class="pr"><b>Taglio bambino, fino a 12 anni</b><span>15 €</span><small>25 minuti</small></div>
+        <div class="pr"><b>Contorni e collo, tra un taglio e l'altro</b><span>8 €</span><small>10 minuti</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kit" aria-labelledby="h-k">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-k">La bottega, prima dell'apertura.</h2>
+      <p>Una proposta di marchio, la vetrina sotto il portico con l'insegna e tre stampati da avere sul bancone dal primo giorno. Il nome è provvisorio: con quello vero si rifà in poco.</p>
+    </div>
+    <div class="kg">
+      <div class="pn k1">
+        <header>Il marchio <span>proposta</span></header>
+        <div class="lgs">
+          <figure><svg viewBox="0 0 340 110" width="320" role="img" aria-label="Proposta di logo: un arco di portico con i denti di un pettine all'interno, e la scritta Il Portico barberia">
+            <use href="#mk" x="0" y="5" width="100" height="100"/>
+            <text x="112" y="62" font-family="Orb" font-weight="900" font-size="34" fill="#102A33">Il Portico</text>
+            <text x="114" y="88" font-family="Orb" font-weight="600" font-size="13" fill="#A8402A" letter-spacing="1">barberia · Bologna</text>
+          </svg></figure>
+          <figure><svg viewBox="0 0 100 100" width="90" role="img" aria-label="Il marchio su petrolio" style="--a:#F3F5F2;--c:#7FD3E6"><use href="#mk"/></svg></figure>
+          <figure><svg viewBox="0 0 100 100" width="90" role="img" aria-label="Il marchio su mattone" style="--a:#F3F5F2;--c:#102A33"><use href="#mk"/></svg></figure>
+        </div>
+        <p>Un arco di portico con dentro i denti di un pettine: si legge a colpo d'occhio sulla vetrina, sulle mantelline e sul profilo WhatsApp.</p>
+      </div>
+      <div class="pn k2">
+        <header>La vetrina sotto il portico <span>proposta</span></header>
+        <svg viewBox="0 0 700 430" role="img" aria-label="La vetrina della barberia vista da sotto il portico: fascia in petrolio con la scritta Il Portico, vetro con il marchio, porta, colonne e volta del portico">
+          <rect width="700" height="430" fill="#C98F4B"/>
+          <rect y="0" width="700" height="430" fill="#D9A15B"/>
+          <path d="M0 0h700v70Q350 -10 0 70z" fill="#B87A3B"/>
+          <path d="M0 70Q350 -10 700 70" fill="none" stroke="#9E6630" stroke-width="3"/>
+          <!-- fascia -->
+          <rect x="120" y="98" width="460" height="64" fill="#102A33"/>
+          <use href="#mk" x="140" y="106" width="48" height="48" style="--a:#F3F5F2;--c:#7FD3E6"/>
+          <text x="200" y="142" font-family="Orb" font-weight="900" font-size="30" fill="#F3F5F2">Il Portico</text>
+          <text x="420" y="140" font-family="Orb" font-weight="600" font-size="14" fill="#7FD3E6" letter-spacing="1">barberia</text>
+          <!-- vetrina e porta -->
+          <rect x="120" y="162" width="460" height="238" fill="#102A33"/>
+          <rect x="132" y="174" width="290" height="214" fill="#1F4855"/>
+          <rect x="434" y="174" width="134" height="226" fill="#173842"/>
+          <rect x="444" y="186" width="114" height="120" fill="#2A5967"/>
+          <circle cx="548" cy="324" r="4" fill="#C98F4B"/>
+          <!-- dentro: specchio e poltrona -->
+          <rect x="186" y="200" width="90" height="120" rx="4" fill="#3F7484"/>
+          <rect x="194" y="208" width="74" height="104" rx="2" fill="#5D97A6" opacity=".7"/>
+          <path d="M206 338h50v18h-50zM200 326h62v14h-62zM228 356v30M212 386h34" stroke="#0B1F26" stroke-width="0" fill="#0B1F26"/>
+          <rect x="226" y="356" width="6" height="30" fill="#0B1F26"/><rect x="210" y="384" width="38" height="6" fill="#0B1F26"/>
+          <rect x="300" y="250" width="100" height="6" fill="#7FD3E6" opacity=".6"/>
+          <g fill="#7FD3E6" opacity=".75"><rect x="306" y="230" width="10" height="20" rx="2"/><rect x="322" y="236" width="10" height="14" rx="2"/><rect x="338" y="226" width="12" height="24" rx="2"/><rect x="380" y="232" width="10" height="18" rx="2"/></g>
+          <!-- marchio sul vetro -->
+          <use href="#mk" x="300" y="290" width="70" height="70" style="--a:#F3F5F2;--c:#F3F5F2" opacity=".9"/>
+          <path d="M132 174l150 214" stroke="#ffffff12" stroke-width="44"/>
+          <!-- colonne del portico -->
+          <rect x="0" y="40" width="70" height="390" fill="#B87A3B"/><rect x="630" y="40" width="70" height="390" fill="#B87A3B"/>
+          <rect x="0" y="40" width="80" height="24" fill="#A36A30"/><rect x="620" y="40" width="80" height="24" fill="#A36A30"/>
+          <!-- pavimento -->
+          <rect x="0" y="400" width="700" height="30" fill="#8E7F74"/>
+          <path d="M0 412h700" stroke="#7C6E64" stroke-width="2"/>
+        </svg>
+        <p>Fascia in petrolio con le lettere chiare, il marchio sul vetro all'altezza degli occhi e la poltrona visibile da chi passa sotto il portico. Misure e permessi si verificano sul posto.</p>
+      </div>
+      <div class="pn k3">
+        <header>Da stampare <span>proposta</span></header>
+        <div class="prs">
+          <figure>
+            <div class="bc"><b><svg viewBox="0 0 100 100" aria-hidden="true" style="--a:#F3F5F2;--c:#7FD3E6"><use href="#mk"/></svg>Il Portico</b><span></span><div><p>il prossimo taglio</p><div class="ln2">giorno <i></i> ora <i></i></div></div></div>
+            <figcaption>Biglietto con il prossimo appuntamento, da dare in cassa.</figcaption>
+          </figure>
+          <figure>
+            <div class="door"><b>Il Portico</b><div><span>mar – sab</span><span>9:00 – 19:30</span></div><div><span>lun, dom</span><span>chiuso</span></div><div><span>prenota</span><span>327 627 1927</span></div></div>
+            <figcaption>Adesivo orari per la porta, bianco su vetro.</figcaption>
+          </figure>
+          <figure>
+            <div class="gift"><b>Il Portico</b><em>Un taglio<br>e barba</em><small>buono regalo · Natale 2026</small></div>
+            <figcaption>Buono regalo per Natale, da vendere al bancone.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="dove" aria-labelledby="h-d" style="padding-top:0">
+  <div class="dv">
+    <div>
+      <h2 id="h-d">In centro, sotto i portici.</h2>
+      <p class="lead" style="margin-top:18px">L'indirizzo esatto e il giorno d'apertura compaiono qui appena sono decisi. Per prenotare, intanto, un messaggio o una telefonata.</p>
+      <div class="btns"><a class="btn b" id="waD" href="#" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Scrivi su WhatsApp</a><a class="btn o" href="tel:+393276271927"><svg width="18" height="18" aria-hidden="true"><use href="#tel"/></svg>327 627 1927</a></div>
+    </div>
+    <div class="hrs" aria-label="Orari d'esempio">
+      <div><b>Martedì – venerdì</b><span>9:00 – 19:30</span></div>
+      <div><b>Sabato</b><span>8:30 – 18:30</span></div>
+      <div><b>Pausa pranzo</b><span>si lavora, su prenotazione</span></div>
+      <div><b>Lunedì e domenica</b><span>chiuso</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il kit d'apertura della barberia: sito, prenotazioni e marchio.</h2>
+    <ul>
+      <li><b>Sito con listino</b>Servizi, prezzi e tempi chiari, con telefono e WhatsApp sempre a un tocco.</li>
+      <li><b>Prenotazione guidata</b>Il cliente compone il taglio e manda un messaggio completo: sfumatura, numero, barba, giorno e fascia.</li>
+      <li><b>Aggiornabile da te</b>Prezzi, orari e chiusure li cambi dal telefono; dominio e accessi a tuo nome.</li>
+      <li><b>Logo e insegna, se servono</b>Il marchio definitivo e i file pronti per fascia, vetrina, biglietti, buoni regalo e adesivo orari.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per la barberia nuova in centro a Bologna. Nome «Il Portico» provvisorio; servizi, prezzi, durate e orari d'esempio; logo, insegna e stampati sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='393276271927',NS='http://www.w3.org/2000/svg';
+  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  $('waD').href=wa('Ciao, ho visto che state per aprire la barberia in centro a Bologna. Vorrei chiedere:');
+
+  /* il portico: archi che si allontanano */
+  var vx=300,vy=350,S=[1,.7,.49,.343,.24,.168],h='';
+  function arch(s){var cx=vx+(300-vx)*s,fy=vy+(520-vy)*s,w=400*s,sh=250*s,r=w/2,x0=cx-r,x1=cx+r,y=fy-sh;
+    return 'M'+x0.toFixed(1)+' '+fy.toFixed(1)+'V'+y.toFixed(1)+'A'+r.toFixed(1)+' '+r.toFixed(1)+' 0 0 1 '+x1.toFixed(1)+' '+y.toFixed(1)+'V'+fy.toFixed(1)}
+  var fl='<g class="fl"><path d="M100 520L300 350M500 520L300 350M100 270L300 350M500 270L300 350M300 70L300 350" fill="none"/>';
+  S.forEach(function(s,i){if(i){var fy=vy+(520-vy)*s,r=200*s;fl+='<path d="M'+(300-r).toFixed(1)+' '+fy.toFixed(1)+'H'+(300+r).toFixed(1)+'" fill="none"/>'}});
+  fl+='</g>';
+  h+='<rect x="'+(300-200*S[5])+'" y="'+(vy+(520-vy)*S[5]-250*S[5]-200*S[5])+'" width="'+(400*S[5])+'" height="'+(450*S[5])+'" fill="#BFE6F0" opacity=".55"/>';
+  h+=fl;
+  S.slice(1).reverse().forEach(function(s,k){var i=S.length-1-k;h+='<path class="ar" pathLength="1" style="--k:'+(S.length-1-i)+';opacity:'+(1-i*.13).toFixed(2)+'" d="'+arch(s)+'"/>'});
+  h+='<path class="front" fill="#A8402A" fill-rule="evenodd" d="M40 540V10H560V540ZM'+arch(1).slice(1).replace(/V520\.0$/,'V540')+'H100Z"/>';
+  h+='<path class="front" d="M40 540V10H560V540" fill="none" stroke="#8C3421" stroke-width="2"/>';
+  h+='<rect class="front" x="40" y="520" width="520" height="20" fill="#8C3421"/><g class="front" fill="#8C3421"><rect x="84" y="262" width="32" height="10"/><rect x="484" y="262" width="32" height="10"/><rect x="88" y="272" width="24" height="5"/><rect x="488" y="272" width="24" height="5"/><path d="M290 62h20l-3 16h-14z"/></g><path class="front" d="M60 10v510M540 10v510" stroke="#B9533B" stroke-width="2"/>';
+  h+='<g class="sign"><path d="M262 70v40M338 70v40" stroke="#102A33" stroke-width="2.5"/><rect x="222" y="108" width="156" height="66" rx="4" fill="#102A33"/><use href="#mk" x="232" y="117" width="44" height="44" style="--a:#F3F5F2;--c:#7FD3E6"/><text x="284" y="142" font-family="Orb" font-weight="900" font-size="15.5" fill="#F3F5F2">Il Portico</text><text x="284" y="160" font-family="Orb" font-weight="600" font-size="10" fill="#7FD3E6" letter-spacing="1">barberia</text></g>';
+  $('por').innerHTML=h;
+
+  /* componi il taglio */
+  var st={fade:'media',guard:'1',topL:'medio',brd:'corta'};
+  var FADE={bassa:[.55,.8],media:[.35,.6],alta:[.18,.42],no:[.68,.78]};
+  var G={'0':.1,'0,5':.24,'1':.38,'2':.56,'3':.72};
+  var TOP={corto:'M218 98C214 68 186 52 150 52C116 52 92 68 82 104C100 98 130 100 160 104C186 107 204 104 218 98Z',
+    medio:'M224 100C228 60 192 34 148 36C108 38 82 60 76 106C98 96 132 100 162 104C190 108 210 106 224 100Z',
+    lungo:'M228 104C252 74 236 22 182 16C132 10 88 32 74 104C96 92 134 98 164 102C194 106 214 110 228 104Z'};
+  var BR={no:[0,0],corta:[.3,.22],curata:[.82,.75],piena:[.92,.92]};
+  var BC='M150 186C158 176 166 168 170 160C184 180 204 190 226 195L262 192 262 240 232 236C216 248 198 254 182 254C168 248 156 230 150 210Z',BF='M148 182C156 170 164 158 168 146C186 170 208 180 230 186L262 182 262 244 232 240C216 254 198 262 180 262C164 254 152 232 148 210Z';
+  var L={fade:{bassa:'sfumatura bassa',media:'sfumatura media',alta:'sfumatura alta',no:'classico a forbice'},topL:{corto:'sopra corto',medio:'sopra medio, pettinato',lungo:'sopra lungo, con volume'},brd:{no:'senza barba',corta:'barba corta',curata:'barba curata, con contorni',piena:'barba piena'}};
+  var tp=document.querySelector('#topH path');
+  function pressed(g){var b=[].filter.call($(g).children,function(x){return x.getAttribute('aria-pressed')==='true'})[0];return b?b.textContent:''}
+  function draw(){
+    var f=FADE[st.fade],g=st.fade==='no'?.86:G[st.guard],sp=$('fadeG').children;
+    sp[0].setAttribute('stop-opacity',g);sp[1].setAttribute('stop-opacity',g);sp[1].setAttribute('offset',f[0]);sp[2].setAttribute('offset',f[1]);
+    tp.setAttribute('d',TOP[st.topL]);
+    $('beard').setAttribute('opacity',BR[st.brd][0]);$('beard').setAttribute('d',st.brd==='piena'?BF:BC);$('must').setAttribute('opacity',BR[st.brd][1]);
+    [].forEach.call($('guard').children,function(b){b.disabled=st.fade==='no'});
+    $('cF').textContent=st.fade==='no'?'forbice':st.fade;$('cL').textContent=st.fade==='no'?'forbice':st.guard;$('cB').textContent=st.brd==='no'?'no':st.brd;
+    var items=[L.fade[st.fade]+(st.fade==='no'?'':', lati al '+st.guard),L.topL[st.topL],L.brd[st.brd]];
+    $('sumL').innerHTML=items.map(function(t){return '<li>'+t.charAt(0).toUpperCase()+t.slice(1)+'</li>'}).join('');
+    var base=st.fade==='no'?20:(st.guard==='0'?25:23),min=st.fade==='no'?30:(st.guard==='0'?45:40),br=st.brd!=='no';
+    var pr=br?(st.fade==='no'?30:base+10):base;min+=br?(st.brd==='corta'?10:20):0;
+    $('sDur').textContent=min+' min';$('sPr').textContent=pr+' €';
+    var n=$('nm').value.trim(),day={Mar:'martedì',Mer:'mercoledì',Gio:'giovedì',Ven:'venerdì',Sab:'sabato'}[pressed('day')];
+    var t='Ciao, '+(n?'sono '+n+'. ':'')+'Vorrei prenotare un taglio:\n• '+items.join('\n• ')+'\nMi andrebbe bene '+day+', '+pressed('ora').toLowerCase()+'.';
+    $('waT').href=wa(t);
+  }
+  ['fade','guard','topL','brd'].forEach(function(k){$(k).addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.getAttribute('data-v');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});draw()})});
+  ['day','ora'].forEach(function(k){$(k).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});draw()})});
+  $('nm').addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
