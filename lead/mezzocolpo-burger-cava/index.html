@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFC81E">
+<title>Mezzocolpo Burger, Cava de' Tirreni: menu e ordini su WhatsApp (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Lucky;src:url(../lib/fonts/luckiest-guy-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Zkg;src:url(../lib/fonts/zen-kaku-gothic-new-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Zkg;src:url(../lib/fonts/zen-kaku-gothic-new-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Zkg;src:url(../lib/fonts/zen-kaku-gothic-new-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* senape della salsa, blu notte delle consegne, ketchup solo come colpo d'accento, mollica del panino */
+  --sen:#FFC81E; --sen2:#FFE08A; --blu:#1B2A6B; --blu2:#24398C; --ket:#E8401C; --ket2:#B52A10; --pan:#FFF2D9; --bun:#F0A64C; --car:#5B2B12; --cet:#3F7D2C;
+  --h:Lucky,Impact,"Arial Black",sans-serif; --b:Zkg,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(18px,4.4vw,64px);
+}
+html{scroll-padding-top:76px}
+body{font:400 17px/1.6 var(--b);color:var(--blu);background:var(--sen)}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px;border-radius:6px}
+[data-dark] :focus-visible{outline-color:var(--sen)}
+.w{width:min(1240px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:.98;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:clamp(38px,7.2vw,76px)}
+.lead{font-size:clamp(17px,1.5vw,19px);max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:3px solid var(--blu);background:var(--blu);color:var(--sen);font:400 19px/1 var(--h);letter-spacing:.03em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--ket);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ket)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ket)}
+.btn.lt{background:transparent;color:var(--blu);box-shadow:none}
+.btn.lt:hover{background:var(--blu);color:var(--sen)}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* testata */
+.top{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,box-shadow .3s}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--h);letter-spacing:.02em;padding-top:4px}
+.brand svg{width:40px;height:40px;margin-top:-4px}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px;box-shadow:none}
+.scrolled .top{background:var(--sen);box-shadow:0 3px 0 var(--blu)}
+
+/* apertura */
+.hero{padding:96px 0 56px;overflow:hidden}
+.hero .w{display:grid;gap:18px;align-items:center}
+.hero h1{font-size:clamp(46px,11.6vw,124px);line-height:.92}
+.hero .lead{margin-top:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px 12px;margin-top:28px}
+.plate{position:relative;width:min(100%,560px);justify-self:center}
+.plate svg{width:100%;height:auto;overflow:visible}
+.plate figcaption{font-size:14px;text-align:center;margin-top:4px;opacity:.82}
+.lay{transform-box:fill-box}
+.js .lay{opacity:0;transform:translateY(-260px)}
+.js.is-in .lay{animation:drop .62s cubic-bezier(.34,1.5,.6,1) calc(var(--d)*1s + .2s) both}
+@keyframes drop{from{opacity:0;transform:translateY(-260px)}35%{opacity:1}to{opacity:1;transform:none}}
+.js .bite circle{transform:scale(0);transform-box:fill-box;transform-origin:center}
+.js.is-in .bite circle{animation:bite .2s cubic-bezier(.2,.9,.3,1.2) calc(1.75s + var(--b)*.07s) both}
+@keyframes bite{to{transform:scale(1)}}
+.js .burst{opacity:0;transform:scale(.2) rotate(-14deg);transform-box:fill-box;transform-origin:center}
+.js.is-in .burst{animation:burst .5s cubic-bezier(.3,1.6,.5,1) 1.95s both}
+@keyframes burst{to{opacity:1;transform:none}}
+.js .crumb{opacity:0}
+.js.is-in .crumb{animation:crumb 1s ease-in calc(1.85s + var(--c)*.08s) both}
+@keyframes crumb{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),120px) rotate(160deg)}}
+.js.is-in .shake{animation:shake .32s ease 1.78s}
+@keyframes shake{30%{transform:translate(-4px,3px) rotate(-1.2deg)}65%{transform:translate(3px,-2px) rotate(.8deg)}}
+
+/* fascia apertura */
+.open{background:var(--ket2);color:var(--pan)}
+.open .w{display:grid;gap:10px 40px;padding-block:34px;align-items:center}
+.open p.big{font:400 clamp(28px,5vw,48px)/1 var(--h);letter-spacing:.01em}
+.open p{max-width:60ch}
+.open small{display:block;margin-top:6px;font-size:14px;opacity:.86}
+
+/* menu */
+.menu{background:var(--blu);color:var(--pan);padding:clamp(64px,9vw,120px) 0}
+.menu h2{color:var(--sen)}
+.menu .lead{margin-top:16px;color:#E8E6F2}
+.mz{display:inline-block;background:var(--sen);color:var(--blu);border-radius:8px;padding:0 8px;font-weight:700}
+.tabs{display:flex;gap:8px;margin:34px 0 26px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #FFF2D966;background:transparent;color:var(--pan);font:400 17px/1 var(--h);letter-spacing:.03em;cursor:pointer;padding-top:3px}
+.tabs button[aria-pressed=true]{background:var(--sen);border-color:var(--sen);color:var(--blu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.it{background:var(--pan);color:var(--blu);border-radius:22px;padding:18px 18px 18px;display:grid;grid-template-columns:96px 1fr;gap:4px 16px;align-items:start}
+.it svg{grid-row:span 2;width:96px;height:80px}
+.it h3{font-size:23px;line-height:1;padding-top:6px}
+.it p{font-size:16px;line-height:1.45;color:#2E3A73}
+.it .add{grid-column:1/-1;display:flex;gap:8px;margin-top:12px}
+.it .add button{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--blu);background:transparent;color:var(--blu);font:700 16px/1.15 var(--b);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px;transition:background .15s,color .15s}
+.it .add button small{font-weight:500;font-size:13.5px;opacity:.85}
+.it .add button:hover{background:var(--blu);color:var(--sen)}
+.it .add button.ok{background:var(--cet);border-color:var(--cet);color:#fff}
+.menu .fine{margin-top:22px;font-size:15px;color:#D3D6EA}
+
+/* ordine */
+.ord{padding:clamp(64px,9vw,120px) 0}
+.ord .w{display:grid;gap:36px}
+.ord .lead{margin-top:16px}
+.lines{margin-top:26px;border-top:3px solid var(--blu)}
+.ln2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:2px solid #1B2A6B33}
+.ln2 b{display:block;font-weight:700}
+.ln2 small{font-size:14.5px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--blu);background:transparent;color:var(--blu);font:700 22px/1 var(--b);cursor:pointer}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+.empty{padding:16px 0;border-bottom:2px solid #1B2A6B33}
+.tot{display:flex;justify-content:space-between;padding:14px 0;font:400 24px/1 var(--h);letter-spacing:.02em}
+.f{display:grid;gap:16px;margin-top:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#1B2A6B14;border-radius:16px;padding:5px}
+.seg button{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--blu);font:700 16px/1.1 var(--b);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blu);color:var(--sen)}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--blu);background:var(--pan);padding:10px 14px;font-size:17px;color:var(--blu)}
+.f textarea{min-height:84px;resize:vertical}
+.two{display:grid;gap:16px}
+.bal{position:relative;background:#fff;border:3px solid var(--blu);border-radius:26px;padding:22px 22px 24px;box-shadow:8px 8px 0 var(--blu)}
+.bal::after{content:"";position:absolute;left:46px;bottom:-26px;width:34px;height:26px;background:#fff;border:3px solid var(--blu);border-top:0;border-right:0;clip-path:polygon(0 0,100% 0,0 100%);transform:skewX(-8deg)}
+.bal .who{font:400 18px/1 var(--h);letter-spacing:.03em;color:var(--ket2);margin-bottom:10px}
+.bal pre{margin:0;white-space:pre-wrap;font:500 16px/1.55 var(--b);color:var(--blu);overflow-wrap:anywhere}
+.send{margin-top:44px;width:100%}
+.ord .note{font-size:14.5px;margin-top:14px}
+
+/* barra ordine */
+.bar{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 8px 0 16px;border-radius:999px;background:var(--blu);color:var(--sen);text-decoration:none;box-shadow:0 5px 0 var(--ket);transform:translateY(130%);transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.bar.on{transform:none}
+.bar b{font:400 19px/1 var(--h);letter-spacing:.02em;padding-top:3px}
+.bar span{display:grid;place-items:center;min-width:34px;height:34px;border-radius:17px;background:var(--sen);color:var(--blu);font-weight:700;font-size:15px;padding:0 8px}
+.bar em{font-style:normal;font-weight:700;font-size:15px;background:var(--ket);color:#fff;border-radius:999px;padding:9px 14px}
+.bar.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.07)}}
+
+/* kit */
+.kit{background:var(--pan);padding:clamp(64px,9vw,120px) 0}
+.kit .lead{margin-top:16px}
+.kg{display:grid;gap:18px;margin-top:40px}
+.card{border-radius:26px;overflow:hidden;background:#fff;border:3px solid var(--blu)}
+.card .cap{padding:16px 20px 18px;border-top:3px solid var(--blu)}
+.card .cap b{display:block;font:400 21px/1.05 var(--h);letter-spacing:.02em;padding-top:2px}
+.card .cap p{font-size:16px;margin-top:4px}
+.pro{display:inline-block;background:var(--ket2);color:#fff;font-weight:700;font-size:13.5px;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle;letter-spacing:0;font-family:var(--b)}
+.logos{display:grid;grid-template-columns:1fr 1fr}
+.logos>div{display:grid;place-items:center;padding:28px 12px;min-height:210px}
+.logos svg{width:100%;max-width:250px;height:auto}
+.fac{background:#1D2552;position:relative}
+.fac svg{width:100%;height:auto}
+.fac .sw{position:absolute;z-index:2;right:12px;top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--sen);color:var(--blu);font:700 15px/1 var(--b);cursor:pointer}
+.sign-on{transition:opacity .5s}
+.fac.off .sign-on{opacity:0}
+.fac.off .glow{opacity:0}
+.glow{transition:opacity .5s}
+.prints{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:16px;padding:26px 18px;background:#E9E2D3}
+.fly{background:var(--sen);color:var(--blu);border-radius:6px;padding:16px 14px;box-shadow:0 10px 24px #1B2A6B33;transform:rotate(-2deg);font-size:12px;line-height:1.35}
+.fly .fh{display:flex;align-items:center;gap:6px;font:400 17px/1 var(--h)}
+.fly .fh svg{width:28px;height:28px}
+.fly ul{margin-top:10px;display:grid;gap:4px}
+.fly li{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed #1B2A6B55;padding-bottom:3px}
+.fly .wa{margin-top:10px;background:var(--blu);color:var(--sen);border-radius:4px;padding:6px 8px;font-weight:700;text-align:center}
+.stk svg{width:100%;height:auto;transform:rotate(8deg)}
+
+/* dove */
+.dove{background:var(--blu);color:var(--pan);padding:clamp(64px,9vw,110px) 0}
+.dove h2{color:var(--sen)}
+.dg{display:grid;gap:30px}
+.dl{display:grid;gap:0;border-top:2px solid #FFF2D944;margin-top:22px}
+.dl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:2px solid #FFF2D944}
+.dl dt{font:400 18px/1.2 var(--h);letter-spacing:.02em;color:var(--sen);padding-top:2px}
+.dl dd{color:#ECEAF4}
+.dove .btn{background:var(--sen);color:var(--blu);border-color:var(--sen);margin-top:28px}
+.dove .btn.lt{background:transparent;color:var(--sen)}
+
+@media (min-width:760px){
+  .two{grid-template-columns:1fr 1fr}
+  .open .w{grid-template-columns:auto 1fr}
+  .kg{grid-template-columns:1fr 1fr}
+  .kg .card.wide{grid-column:1/-1}
+  .dg{grid-template-columns:1.1fr .9fr;align-items:end}
+}
+@media (min-width:1000px){
+  .hero{padding-top:110px;min-height:min(100vh,900px);display:flex;align-items:center}
+  .hero .w{grid-template-columns:1.1fr .9fr;gap:40px}
+  .hero h1{font-size:clamp(64px,6.1vw,92px)}
+  .ord .w{grid-template-columns:1.1fr .9fr;align-items:start;gap:64px}
+  .ord .sticky{position:sticky;top:96px}
+  .kg{grid-template-columns:1fr 1fr 1fr}
+  .kg .card.wide{grid-column:span 2;grid-row:span 2}
+  .kg .card.wide{display:flex;flex-direction:column}
+  .kg .card.wide .fac{flex:1;min-height:440px}
+  .kg .card.wide .fac svg{position:absolute;inset:0;width:100%;height:100%}
+}
+@media (max-width:380px){.it{grid-template-columns:78px 1fr}.it svg{width:78px;height:66px}}
+@media (prefers-reduced-motion:reduce){
+  .js .lay,.js .bite circle,.js .burst{opacity:1;transform:none;animation:none!important}
+  .js .crumb{display:none}
+  .js.is-in .shake,.bar,.bar.pop{animation:none;transition:none}
+  .btn,.sign-on,.glow{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Mezzocolpo Burger" data-note="Anteprima preparata da Umbra per Mezzocolpo Burger, Cava de' Tirreni. Menu, prezzi, orari, zona di consegna e promo d'apertura sono d'esempio; logo, insegna e stampati sono una proposta. Gli ordini partono su WhatsApp al 348 882 1322.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="mk-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="83" cy="21" r="15" fill="#000"/><circle cx="94" cy="37" r="12" fill="#000"/><circle cx="70" cy="9" r="12" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 100 100"><g mask="url(#mk-bite)"><path d="M10 46C10 23 29 10 50 10s40 13 40 36z" fill="var(--m1,#F0A64C)"/><rect x="6" y="51" width="88" height="15" rx="7.5" fill="var(--m2,#5B2B12)"/><path d="M10 71h80v5a13 13 0 0 1-13 13H23a13 13 0 0 1-13-13z" fill="var(--m1,#F0A64C)"/></g><g fill="var(--m3,#FFF2D9)"><ellipse cx="34" cy="27" rx="3.2" ry="1.8" transform="rotate(-25 34 27)"/><ellipse cx="50" cy="20" rx="3.2" ry="1.8"/><ellipse cx="44" cy="33" rx="3.2" ry="1.8" transform="rotate(20 44 33)"/><ellipse cx="25" cy="38" rx="3.2" ry="1.8" transform="rotate(-10 25 38)"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top" aria-label="Mezzocolpo Burger, torna su"><svg style="--m1:#1B2A6B;--m2:#1B2A6B;--m3:#FFC81E" aria-hidden="true"><use href="#mark"/></svg>Mezzocolpo</a>
+    <a class="btn" href="#menu">Ordina</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Un morso</span></span><span class="ln"><span class="li" style="--i:2">e ti prende</span></span><span class="ln"><span class="li" style="--i:3">un mezzo</span></span><span class="ln"><span class="li" style="--i:4">colpo.</span></span></h1>
+      <p class="lead fx" style="--i:5">Burger, fritti e frittatine a Cava de' Tirreni, tutte le sere. Scegli dal menu, decidi se te lo portiamo a casa o passi a prenderlo: l'ordine parte su WhatsApp già scritto.</p>
+      <div class="cta fx" style="--i:6"><a class="btn" href="#menu">Scegli dal menu</a><a class="btn lt" href="https://wa.me/393488821322?text=Ciao%20Mezzocolpo!%20" target="_blank" rel="noopener">Scrivici su WhatsApp</a></div>
+    </div>
+    <figure class="plate">
+      <svg viewBox="0 0 440 420" role="img" aria-label="Un burger che si compone strato per strato e riceve un morso">
+        <defs><clipPath id="disc"><circle cx="220" cy="214" r="196"/></clipPath>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2" fill="#2A3F96"/></pattern></defs>
+        <circle cx="220" cy="214" r="196" fill="#1B2A6B"/>
+        <circle cx="220" cy="214" r="196" fill="url(#dots)" opacity=".9"/>
+                <g class="shake">
+          <ellipse cx="220" cy="356" rx="150" ry="14" fill="#0F1A4A" class="lay" style="--d:0"/>
+          <g class="lay" style="--d:0"><path d="M74 300h292a20 20 0 0 1 20 20v4a32 32 0 0 1-32 32H86a32 32 0 0 1-32-32v-4a20 20 0 0 1 20-20z" fill="#E39A45"/><path d="M60 330h320a32 32 0 0 1-26 26H86a32 32 0 0 1-26-26z" fill="#C97F2F"/></g>
+          <g class="lay" style="--d:.12"><rect x="62" y="254" width="316" height="54" rx="26" fill="#5B2B12"/><g fill="#7A3B1A"><circle cx="110" cy="272" r="3"/><circle cx="160" cy="288" r="3"/><circle cx="214" cy="270" r="3"/><circle cx="268" cy="290" r="3"/><circle cx="320" cy="274" r="3"/><circle cx="350" cy="292" r="2.5"/><circle cx="88" cy="292" r="2.5"/></g></g>
+          <path class="lay" style="--d:.24" d="M58 246h324l-8 16h-26l-7 34a8 8 0 0 1-16 0l-5-34h-78l-9 46a9 9 0 0 1-18 0l-7-46h-62l-6 26a7 7 0 0 1-14 0l-5-26H66z" fill="#FFB300"/>
+          <g class="lay" style="--d:.36"><rect x="84" y="228" width="130" height="24" rx="11" fill="#E8401C"/><rect x="224" y="228" width="134" height="24" rx="11" fill="#E8401C"/><rect x="96" y="240" width="100" height="6" rx="3" fill="#FF7A55"/><rect x="236" y="240" width="104" height="6" rx="3" fill="#FF7A55"/></g>
+          <path class="lay" style="--d:.48" d="M48 210H392V228q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0q-8.6 20-17.2 0z" fill="#5DAA3A"/>
+          <g class="lay" style="--d:.62"><path d="M62 214C62 120 140 72 220 72s158 48 158 142a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z" fill="#F0A64C"/><path d="M96 168c10-46 58-74 108-78-38 14-76 44-88 84a10 10 0 0 1-20-6z" fill="#F7BF6E"/>
+            <g fill="#FFF2D9"><ellipse cx="160" cy="120" rx="9" ry="5" transform="rotate(-25 160 120)"/><ellipse cx="220" cy="100" rx="9" ry="5"/><ellipse cx="200" cy="146" rx="9" ry="5" transform="rotate(18 200 146)"/><ellipse cx="270" cy="130" rx="9" ry="5" transform="rotate(30 270 130)"/><ellipse cx="130" cy="168" rx="9" ry="5" transform="rotate(-12 130 168)"/><ellipse cx="250" cy="176" rx="9" ry="5" transform="rotate(8 250 176)"/><ellipse cx="310" cy="168" rx="9" ry="5" transform="rotate(40 310 168)"/></g></g>
+        </g>
+        <g class="bite" clip-path="url(#disc)"><g fill="#1B2A6B"><circle cx="368" cy="128" r="46" style="--b:0"/><circle cx="392" cy="182" r="40" style="--b:1"/><circle cx="330" cy="86" r="38" style="--b:2"/></g><g fill="url(#dots)" opacity=".9"><circle cx="368" cy="128" r="46" style="--b:0"/><circle cx="392" cy="182" r="40" style="--b:1"/><circle cx="330" cy="86" r="38" style="--b:2"/></g></g>
+        <g fill="#F0A64C"><ellipse class="crumb" cx="322" cy="150" rx="6" ry="4" style="--c:0;--x:-30px"/><ellipse class="crumb" cx="340" cy="172" rx="5" ry="3" style="--c:1;--x:10px"/><ellipse class="crumb" cx="356" cy="200" rx="4" ry="3" style="--c:2;--x:-8px"/></g>
+        <g class="burst"><path d="M352 14l14 26 28-14-6 30 30 6-24 18 18 24-30-2-4 30-20-22-22 18-2-30-30 4 16-26-26-14 30-8-8-30 28 12z" fill="#E8401C" stroke="#1B2A6B" stroke-width="4" stroke-linejoin="round"/><text x="364" y="82" text-anchor="middle" font-family="Lucky,Impact,sans-serif" font-size="27" fill="#FFF2D9" transform="rotate(-10 364 82)">GNAM!</text></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="open" aria-label="Apertura">
+  <div class="w">
+    <p class="big">Apriamo a dicembre.</p>
+    <p>Nella settimana d'apertura, patatine in regalo con ogni burger ordinato su WhatsApp.<small>Promo d'esempio: data, regalo e durata li decidete voi.</small></p>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-m" data-dark>
+  <div class="w">
+    <h2 id="h-m">Il menu</h2>
+    <p class="lead">Ogni burger in due misure: <span class="mz">mezzo colpo</span> con una carne, <span class="mz">colpo pieno</span> con due. Tocca la misura e finisce nell'ordine.</p>
+    <div class="tabs" role="group" aria-label="Sezioni del menu" id="tabs"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="fine">Piatti, ingredienti e prezzi sono d'esempio: il menu vero lo aggiornate voi, anche dal telefono.</p>
+  </div>
+</section>
+
+<section class="ord" id="ordine" aria-labelledby="h-o">
+  <div class="w">
+    <div>
+      <h2 id="h-o">Il tuo ordine</h2>
+      <p class="lead">Controlla, scegli consegna o ritiro e l'orario. Il messaggio a destra si scrive da solo: tu lo mandi.</p>
+      <div class="lines" id="lines"></div>
+      <div class="tot"><span>Totale</span><span id="tot">0,00 €</span></div>
+      <div class="f">
+        <div class="seg" role="group" aria-label="Consegna o ritiro" id="mode"><button type="button" aria-pressed="true" data-v="c">Portatelo a casa</button><button type="button" aria-pressed="false" data-v="r">Passo a ritirarlo</button></div>
+        <div id="addrBox"><label for="addr">Indirizzo e citofono</label><input id="addr" autocomplete="street-address" placeholder="Via, numero, frazione"></div>
+        <div class="two">
+          <div><label for="ora">Orario</label><select id="ora"></select></div>
+          <div><label for="nome">Nome</label><input id="nome" autocomplete="given-name" placeholder="Come ti chiami"></div>
+        </div>
+        <div><label for="nota">Note per la cucina (facoltative)</label><textarea id="nota" placeholder="Senza cipolla, salsa a parte…"></textarea></div>
+      </div>
+    </div>
+    <div class="sticky">
+      <div class="bal" aria-live="polite"><div class="who">A Mezzocolpo, su WhatsApp</div><pre id="msg"></pre></div>
+      <a class="btn send" id="send" href="#menu">Prima scegli dal menu</a>
+      <p class="note">Il totale è indicativo: la conferma, con l'ora esatta, arriva su WhatsApp. Zona di consegna d'esempio: Cava centro e frazioni vicine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="kit" id="kit" aria-labelledby="h-k">
+  <div class="w">
+    <h2 id="h-k">Il kit per aprire</h2>
+    <p class="lead">Lo stesso segno sul telefono, sull'insegna e sulla busta che arriva a casa: il panino con il morso, cioè il mezzo colpo. È una proposta da cui partire, i colori e le forme li sistemiamo insieme.</p>
+    <div class="kg">
+      <div class="card wide">
+        <div class="fac" id="fac">
+          <button class="sw" type="button" id="sw" aria-pressed="true">Spegni l'insegna</button>
+          <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Proposta di insegna: facciata sotto i portici, di sera, con l'insegna Mezzocolpo accesa e lo scooter delle consegne">
+            <defs><filter id="gl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+              <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#F3A945"/></linearGradient></defs>
+            <rect width="800" height="560" fill="#121A45"/>
+            <rect x="0" y="0" width="800" height="470" fill="#2A3366"/>
+            <g fill="#1D2552"><path d="M0 0h70v470H0z"/><path d="M730 0h70v470h-70z"/><path d="M70 0h660v70H70z"/><path d="M70 70h660v40C640 110 560 90 400 90S160 110 70 110z"/></g>
+            <rect x="140" y="138" width="520" height="96" rx="14" fill="#0E1640"/>
+            <rect class="glow" x="150" y="140" width="500" height="92" rx="14" fill="#FFC81E" opacity=".35" filter="url(#gl)"/>
+            <g class="sign-on"><rect x="140" y="138" width="520" height="96" rx="14" fill="#1B2A6B" stroke="#FFC81E" stroke-width="4"/></g>
+            <svg x="160" y="146" width="80" height="80" style="--m1:#FFC81E;--m2:#E8401C;--m3:#1B2A6B"><use href="#mark"/></svg>
+            <text x="256" y="208" font-family="Lucky,Impact,sans-serif" font-size="60" fill="#6B5C2C">MEZZOCOLPO</text>
+            <text x="256" y="208" font-family="Lucky,Impact,sans-serif" font-size="60" fill="#FFC81E" class="sign-on">MEZZOCOLPO</text>
+            <rect x="170" y="262" width="300" height="208" fill="url(#win)"/>
+            <g class="sign-on" opacity=".25"><rect x="170" y="262" width="300" height="208" fill="#FFF2D9"/></g>
+            <path d="M170 262h300v208H170z" fill="none" stroke="#0E1640" stroke-width="10"/>
+            <path d="M320 262v208" stroke="#0E1640" stroke-width="6"/>
+            <g fill="#B76C22" opacity=".55"><rect x="190" y="400" width="110" height="10"/><rect x="340" y="400" width="110" height="10"/><rect x="200" y="330" width="40" height="40" rx="20"/><rect x="360" y="340" width="70" height="30" rx="8"/></g>
+            <rect x="500" y="262" width="130" height="208" fill="#0E1640"/>
+            <rect x="510" y="272" width="110" height="198" fill="#E39A45" opacity=".85"/>
+            <circle cx="602" cy="372" r="5" fill="#1B2A6B"/>
+            <svg x="528" y="292" width="74" height="74" style="--m1:#1B2A6B;--m2:#1B2A6B;--m3:#E39A45"><use href="#mark"/></svg>
+            <text x="565" y="410" text-anchor="middle" font-family="Zkg,system-ui,sans-serif" font-weight="700" font-size="14" fill="#1B2A6B">19:00-00:30</text>
+            <rect x="0" y="470" width="800" height="90" fill="#151C47"/>
+            <g fill="none" stroke="#212A5C" stroke-width="3"><path d="M0 500h800M0 532h800"/></g>
+            <g transform="translate(590 404)">
+              <rect x="40" y="0" width="74" height="58" rx="8" fill="#FFC81E"/>
+              <svg x="56" y="6" width="42" height="42" style="--m1:#1B2A6B;--m2:#1B2A6B;--m3:#FFC81E"><use href="#mark"/></svg>
+              <path d="M20 60h110l-10 34H34z" fill="#E8401C"/><path d="M0 50l30 8" stroke="#E8401C" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="34" cy="100" r="22" fill="#0B1030"/><circle cx="34" cy="100" r="9" fill="#5A6390"/><circle cx="128" cy="100" r="22" fill="#0B1030"/><circle cx="128" cy="100" r="9" fill="#5A6390"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cap"><b>Insegna sotto i portici <span class="pro">proposta</span></b><p>Cassonetto blu con lettere senape, il segno del morso a sinistra; sulla porta gli orari, sullo scooter delle consegne lo stesso panino.</p></div>
+      </div>
+      <div class="card">
+        <div class="logos">
+          <div style="background:#FFC81E"><svg viewBox="0 0 240 200" role="img" aria-label="Proposta di logo su fondo senape"><svg x="78" y="6" width="84" height="84" style="--m1:#1B2A6B;--m2:#E8401C;--m3:#FFC81E"><use href="#mark"/></svg><text x="120" y="140" text-anchor="middle" font-family="Lucky,Impact,sans-serif" font-size="44" fill="#1B2A6B">MEZZO</text><text x="120" y="184" text-anchor="middle" font-family="Lucky,Impact,sans-serif" font-size="44" fill="#1B2A6B">COLPO</text></svg></div>
+          <div style="background:#1B2A6B"><svg viewBox="0 0 240 200" role="img" aria-label="Proposta di logo su fondo blu"><svg x="78" y="6" width="84" height="84" style="--m1:#FFC81E;--m2:#E8401C;--m3:#1B2A6B"><use href="#mark"/></svg><text x="120" y="140" text-anchor="middle" font-family="Lucky,Impact,sans-serif" font-size="44" fill="#FFC81E">MEZZO</text><text x="120" y="184" text-anchor="middle" font-family="Lucky,Impact,sans-serif" font-size="44" fill="#FFC81E">COLPO</text></svg></div>
+        </div>
+        <div class="cap"><b>Logo <span class="pro">proposta</span></b><p>Il panino a cui manca un morso: si legge anche piccolissimo, sull'icona di WhatsApp o su un timbro.</p></div>
+      </div>
+      <div class="card">
+        <div class="prints">
+          <div class="fly" aria-label="Volantino del menu da mettere nella busta">
+            <div class="fh"><svg style="--m1:#1B2A6B;--m2:#E8401C;--m3:#FFC81E" aria-hidden="true"><use href="#mark"/></svg>MEZZOCOLPO</div>
+            <ul><li><span>Il Mezzocolpo</span><span>7,50</span></li><li><span>Scacciaventi</span><span>8,50</span></li><li><span>'O Spavento</span><span>8,50</span></li><li><span>Costiera</span><span>8,00</span></li><li><span>Crocchè</span><span>3,50</span></li></ul>
+            <div class="wa">Ordina su WhatsApp<br><span style="white-space:nowrap">348 882 1322</span></div>
+          </div>
+          <div class="stk"><svg viewBox="0 0 200 200" role="img" aria-label="Adesivo rotondo per chiudere la busta: attenzione, può causare un mezzo colpo"><defs><path id="ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="96" fill="#E8401C"/><circle cx="100" cy="100" r="60" fill="#FFC81E"/><text font-family="Lucky,Impact,sans-serif" font-size="19" fill="#FFF2D9" letter-spacing="1.5"><textPath href="#ring">ATTENZIONE ★ PUÒ CAUSARE UN MEZZO COLPO ★</textPath></text><svg x="62" y="62" width="76" height="76" style="--m1:#1B2A6B;--m2:#1B2A6B;--m3:#FFC81E"><use href="#mark"/></svg></svg></div>
+        </div>
+        <div class="cap"><b>Volantino e adesivo <span class="pro">proposta</span></b><p>Il menu da infilare nella busta, con il numero WhatsApp grande, e l'adesivo che la chiude.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dove" id="dove" aria-labelledby="h-d" data-dark>
+  <div class="w dg">
+    <div>
+      <h2 id="h-d">Tutte le sere a Cava</h2>
+      <dl class="dl">
+        <div><dt>Orari</dt><dd>Dalle 19:00 a mezzanotte e mezza, un giorno di riposo da decidere (orari d'esempio)</dd></div>
+        <div><dt>Dove</dt><dd>Cava de' Tirreni (SA): l'indirizzo lo aggiungiamo appena ce lo date</dd></div>
+        <div><dt>Consegne</dt><dd>Con i nostri rider, in centro e nelle frazioni vicine (zona d'esempio)</dd></div>
+      </dl>
+    </div>
+    <div><a class="btn" href="https://wa.me/393488821322?text=Ciao%20Mezzocolpo!%20" target="_blank" rel="noopener">WhatsApp 348 882 1322</a></div>
+  </div>
+</section>
+</main>
+
+<a class="bar" id="bar" href="#ordine" aria-label="Vai al tuo ordine"><span id="bq">0</span><b id="bt">0,00 €</b><em>Ordina</em></a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il menu, gli ordini su WhatsApp e la grafica per aprire.</h2>
+    <ul>
+      <li><b>Sito con il menu</b>Burger, fritti, orari e zona di consegna su una pagina veloce da telefono, con il vostro indirizzo.</li>
+      <li><b>Ordini guidati</b>Il cliente sceglie, indica consegna o ritiro e l'orario: vi arriva un WhatsApp già completo, senza app e senza commissioni.</li>
+      <li><b>Contenuti aggiornabili</b>Prezzi, piatti esauriti e novità li cambiate voi in un minuto, anche durante il servizio.</li>
+      <li><b>Logo, insegna e stampati</b>La proposta di marchio rifinita insieme, con i file pronti per l'insegnista e per la tipografia.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Mezzocolpo Burger. Menu, prezzi, orari e promo sono d'esempio; logo e insegna sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var WA='393488821322';
+  var C={bunT:'#F0A64C',bunB:'#E39A45',patty:'#5B2B12',cheese:'#FFB300',bacon:'#B5371B',onion:'#9A5A22',sauce:'#E8401C',provola:'#F3E2B3',friar:'#2F6B2A',jalap:'#5DAA3A',lettuce:'#5DAA3A',tomato:'#E8401C',mayo:'#FFF2D9',chicken:'#D98A2B',veg:'#C9A04A'};
+  var H={bunT:22,bunB:12,patty:12,cheese:5,bacon:5,onion:6,sauce:3,provola:6,friar:6,jalap:4,lettuce:6,tomato:5,mayo:3,chicken:13,veg:12};
+  function burger(L){var y=88,s='';L.forEach(function(k){var h=H[k];y-=h;
+      if(k==='bunT')s+='<path d="M16 '+(y+h)+'C16 '+(y-2)+' 34 '+(y-6)+' 60 '+(y-6)+'S104 '+(y-2)+' 104 '+(y+h)+'z" fill="'+C[k]+'"/><g fill="#FFF2D9"><ellipse cx="46" cy="'+(y+5)+'" rx="2.6" ry="1.5"/><ellipse cx="62" cy="'+(y+1)+'" rx="2.6" ry="1.5"/><ellipse cx="76" cy="'+(y+7)+'" rx="2.6" ry="1.5"/></g>';
+      else if(k==='bunB')s+='<rect x="16" y="'+y+'" width="88" height="'+h+'" rx="6" fill="'+C[k]+'"/>';
+      else if(k==='lettuce'||k==='friar')s+='<path d="M12 '+(y+h)+'q6-'+h+' 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0z" fill="'+C[k]+'"/>';
+      else if(k==='cheese')s+='<path d="M12 '+y+'h96l-6 '+h+'h-14l-3 7a3 3 0 0 1-6 0l-2-7H44l-3 9a3 3 0 0 1-6 0l-2-9H18z" fill="'+C[k]+'"/>';
+      else if(k==='jalap')s+='<g fill="none" stroke="'+C[k]+'" stroke-width="2.5"><circle cx="40" cy="'+(y+2)+'" r="4"/><circle cx="62" cy="'+(y+2)+'" r="4"/><circle cx="82" cy="'+(y+2)+'" r="4"/></g>';
+      else s+='<rect x="'+(k==='sauce'||k==='mayo'?20:13)+'" y="'+y+'" width="'+(k==='sauce'||k==='mayo'?80:94)+'" height="'+h+'" rx="'+(h/2)+'" fill="'+C[k]+'"/>';
+    });return '<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="92" rx="46" ry="5" fill="#1B2A6B22"/>'+s+'</svg>'}
+  var I={
+    fries:'<path d="M34 40l4 52h44l4-52z" fill="#E8401C"/><g fill="#FFC81E"><rect x="38" y="14" width="8" height="34" rx="2" transform="rotate(-8 42 30)"/><rect x="50" y="8" width="8" height="40" rx="2"/><rect x="62" y="12" width="8" height="36" rx="2" transform="rotate(6 66 30)"/><rect x="74" y="18" width="8" height="30" rx="2" transform="rotate(12 78 33)"/></g><path d="M34 40h52l-2 14H36z" fill="#B52A10"/>',
+    fries2:'<path d="M34 40l4 52h44l4-52z" fill="#E8401C"/><g fill="#FFC81E"><rect x="40" y="16" width="8" height="32" rx="2" transform="rotate(-8 44 30)"/><rect x="52" y="10" width="8" height="38" rx="2"/><rect x="64" y="14" width="8" height="34" rx="2" transform="rotate(8 68 30)"/></g><path d="M36 36c8-6 14 4 22-2s14 4 26-2v8H36z" fill="#FFB300"/><g fill="#B5371B"><rect x="44" y="30" width="7" height="4" rx="2"/><rect x="66" y="28" width="7" height="4" rx="2"/></g>',
+    crocche:'<g fill="#D98A2B"><rect x="18" y="56" width="50" height="22" rx="11" transform="rotate(-10 43 67)"/><rect x="52" y="58" width="50" height="22" rx="11" transform="rotate(8 77 69)"/><rect x="34" y="36" width="50" height="22" rx="11"/></g><g fill="#B76C22"><circle cx="48" cy="44" r="1.6"/><circle cx="66" cy="50" r="1.6"/><circle cx="34" cy="66" r="1.6"/><circle cx="84" cy="70" r="1.6"/></g>',
+    frit:'<circle cx="60" cy="54" r="34" fill="#D98A2B"/><path d="M60 54L94 54A34 34 0 0 1 60 88z" fill="#FFE08A"/><g stroke="#F3C15A" stroke-width="2.5" fill="none"><path d="M66 62q10 2 20-2M66 70q8 2 16-1M64 78q6 1 10-1"/></g><circle cx="74" cy="64" r="2" fill="#2F6B2A"/>',
+    rings:'<g fill="none" stroke="#D98A2B" stroke-width="10"><circle cx="46" cy="58" r="20"/><circle cx="76" cy="50" r="20"/></g>',
+    nug:'<g fill="#D98A2B"><path d="M24 60c0-12 14-16 22-10s6 22-6 22-16-2-16-12z"/><path d="M52 44c4-10 22-8 24 2s-10 18-18 14-8-10-6-16z"/><path d="M60 70c2-10 20-12 26-2s-6 18-16 16-12-6-10-14z"/><path d="M80 46c6-8 20-2 18 8s-14 10-18 6-4-8 0-14z"/></g>',
+    water:'<rect x="48" y="20" width="24" height="70" rx="10" fill="#9CC9F0"/><rect x="52" y="10" width="16" height="12" rx="3" fill="#1B2A6B"/><rect x="48" y="46" width="24" height="16" fill="#1B2A6B"/>',
+    can:'<rect x="42" y="18" width="36" height="72" rx="8" fill="#E8401C"/><rect x="42" y="40" width="36" height="22" fill="#FFF2D9"/><rect x="46" y="14" width="28" height="8" rx="3" fill="#9AA3C7"/>',
+    beer:'<path d="M52 10h16v20l6 10v50H46V40l6-10z" fill="#7A3B1A"/><rect x="46" y="52" width="28" height="20" fill="#FFC81E"/><rect x="52" y="6" width="16" height="6" fill="#1B2A6B"/>',
+    jar:'<rect x="34" y="26" width="52" height="62" rx="10" fill="#E9E2D3"/><rect x="38" y="66" width="44" height="18" rx="4" fill="#7A3B1A"/><rect x="38" y="50" width="44" height="14" fill="#FFF2D9"/><rect x="38" y="40" width="44" height="10" fill="#9A5A22"/><rect x="30" y="18" width="60" height="10" rx="3" fill="#1B2A6B"/>',
+    lemon:'<path d="M24 80c0-30 16-50 36-50s36 20 36 50z" fill="#FFE08A"/><path d="M24 80h72v6H24z" fill="#F0A64C"/><path d="M56 30c-6-10 0-18 10-18-2 8-4 14-10 18z" fill="#3F7D2C"/><path d="M36 64c8 4 40 4 48 0" stroke="#FFF2D9" stroke-width="4" fill="none"/>'
+  };
+  function icon(k){return '<svg viewBox="0 0 120 100" aria-hidden="true">'+I[k]+'</svg>'}
+  var M=[
+    {c:'Burger',id:'mc',n:'Il Mezzocolpo',d:'Manzo, cheddar, cipolla caramellata e la salsa della casa.',p:[7.5,10],l:['bunB','patty','cheese','onion','sauce','bunT']},
+    {c:'Burger',id:'sc',n:'Scacciaventi',d:'Manzo, provola affumicata e friarielli ripassati in padella.',p:[8.5,11],l:['bunB','patty','provola','friar','bunT']},
+    {c:'Burger',id:'sp',n:"'O Spavento",d:'Manzo, doppio cheddar, bacon croccante, jalapeño e salsa piccante.',p:[8.5,11],l:['bunB','patty','cheese','bacon','jalap','bunT']},
+    {c:'Burger',id:'co',n:'Costiera',d:'Pollo croccante, lattuga e maionese al limone.',p:[8,10.5],l:['bunB','chicken','lettuce','mayo','bunT']},
+    {c:'Burger',id:'or',n:"L'Orto",d:'Burger di ceci e verdure, pomodoro, lattuga e salsa allo yogurt.',p:[7.5,10],l:['bunB','veg','tomato','lettuce','mayo','bunT']},
+    {c:'Fritti',id:'pa',n:'Patatine',d:'Tagliate grosse, con la buccia.',p:[3],i:'fries'},
+    {c:'Fritti',id:'pc',n:'Patatine cheddar e bacon',d:'Per chi ha fame davvero.',p:[5],i:'fries2'},
+    {c:'Fritti',id:'cr',n:'Crocchè',d:'Tre crocchè di patate, morbide dentro.',p:[3.5],i:'crocche'},
+    {c:'Fritti',id:'fr',n:'Frittatina di pasta',d:'Bucatini, besciamella e piselli, fritta al momento.',p:[3],i:'frit'},
+    {c:'Fritti',id:'an',n:'Anelli di cipolla',d:'Otto anelli in pastella.',p:[4],i:'rings'},
+    {c:'Fritti',id:'nu',n:'Bocconcini di pollo',d:'Sei pezzi, con una salsa a scelta.',p:[4.5],i:'nug'},
+    {c:'Da bere',id:'ac',n:'Acqua',d:'Naturale o frizzante, 50 cl.',p:[1.5],i:'water'},
+    {c:'Da bere',id:'bi',n:'Bibita in lattina',d:'Cola, aranciata o tè freddo.',p:[2.5],i:'can'},
+    {c:'Da bere',id:'be',n:'Birra in bottiglia',d:'Bionda, 33 cl.',p:[3.5],i:'beer'},
+    {c:'Dolci',id:'ti',n:'Tiramisù nel barattolo',d:'Savoiardi, caffè e crema al mascarpone.',p:[4],i:'jar'},
+    {c:'Dolci',id:'de',n:'Delizia al limone',d:'Pan di Spagna e crema al limone, come in Costiera.',p:[4.5],i:'lemon'}
+  ];
+  var cats=['Burger','Fritti','Da bere','Dolci'],cur='Burger',cart={},order=[];
+  var eur=function(n){return n.toFixed(2).replace('.',',')+' €'};
+  function tabs(){$('tabs').innerHTML=cats.map(function(c){return '<button type="button" aria-pressed="'+(c===cur)+'">'+c+'</button>'}).join('')}
+  function grid(){$('grid').innerHTML=M.filter(function(m){return m.c===cur}).map(function(m){
+    var b=m.p.length>1?'<button type="button" data-k="'+m.id+'|m">Mezzo colpo<small>una carne, '+eur(m.p[0])+'</small></button><button type="button" data-k="'+m.id+'|p">Colpo pieno<small>doppia carne, '+eur(m.p[1])+'</small></button>':'<button type="button" data-k="'+m.id+'|u">Aggiungi<small>'+eur(m.p[0])+'</small></button>';
+    return '<article class="it">'+(m.l?burger(m.l):icon(m.i))+'<h3>'+m.n+'</h3><p>'+m.d+'</p><div class="add">'+b+'</div></article>'}).join('')}
+  $('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;cur=b.textContent;tabs();grid()};
+  function find(id){for(var i=0;i<M.length;i++)if(M[i].id===id)return M[i]}
+  function price(k){var a=k.split('|'),m=find(a[0]);return a[1]==='p'?m.p[1]:m.p[0]}
+  function label(k){var a=k.split('|'),m=find(a[0]);return m.n+(a[1]==='m'?' (mezzo colpo)':a[1]==='p'?' (colpo pieno)':'')}
+  function add(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0){delete cart[k];order=order.filter(function(x){return x!==k})}else if(order.indexOf(k)<0)order.push(k);draw()}
+  $('grid').onclick=function(e){var b=e.target.closest('button[data-k]');if(!b)return;add(b.getAttribute('data-k'),1);
+    var s=b.querySelector('small').textContent;b.classList.add('ok');b.firstChild.textContent='Aggiunto';setTimeout(function(){b.classList.remove('ok');grid()},900);
+    var bar=$('bar');bar.classList.remove('pop');void bar.offsetWidth;bar.classList.add('pop')};
+  $('lines').onclick=function(e){var b=e.target.closest('button[data-k]');if(!b)return;add(b.getAttribute('data-k'),+b.getAttribute('data-d'))};
+  var mode='c';
+  $('mode').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-v');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});$('addrBox').hidden=mode!=='c';msg()};
+  var o=['Prima possibile'];for(var h=19;h<=24;h++){o.push((h%24<10?'0':'')+(h%24)+':00');if(h<24)o.push(h+':30')}o.push('00:30');
+  $('ora').innerHTML=o.map(function(x){return '<option>'+x+'</option>'}).join('');
+  ['addr','ora','nome','nota'].forEach(function(id){$(id).addEventListener('input',msg)});
+  function total(){var t=0,q=0;order.forEach(function(k){t+=price(k)*cart[k];q+=cart[k]});return [t,q]}
+  function draw(){
+    $('lines').innerHTML=order.length?order.map(function(k){return '<div class="ln2"><div><b>'+label(k)+'</b><small>'+eur(price(k))+' cad.</small></div><div class="qty"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Togli uno: '+label(k)+'">−</button><output>'+cart[k]+'</output><button type="button" data-k="'+k+'" data-d="1" aria-label="Aggiungi uno: '+label(k)+'">+</button></div></div>'}).join(''):'<p class="empty">Ancora niente: scegli dal menu qui sopra.</p>';
+    var t=total();$('tot').textContent=eur(t[0]);$('bq').textContent=t[1];$('bt').textContent=eur(t[0]);$('bar').classList.toggle('on',t[1]>0&&!near);msg()}
+  function msg(){
+    var t=total(),ls=order.map(function(k){return '• '+cart[k]+' × '+label(k)});
+    var s='Ciao Mezzocolpo! Vorrei ordinare:\n'+(ls.length?ls.join('\n'):'• (scegli dal menu)')+'\nTotale indicativo: '+eur(t[0])+'\n';
+    s+=mode==='c'?'Consegna a: '+($('addr').value.trim()||'(indirizzo)')+', Cava de\' Tirreni\n':'Passo a ritirarlo\n';
+    s+='Orario: '+$('ora').value.toLowerCase()+'\nNome: '+($('nome').value.trim()||'(nome)');
+    var n=$('nota').value.trim();if(n)s+='\nNote: '+n;
+    $('msg').textContent=s;var sd=$('send');
+    if(t[1]){sd.href='https://wa.me/'+WA+'?text='+encodeURIComponent(s);sd.target='_blank';sd.rel='noopener';sd.textContent='Manda l\'ordine su WhatsApp'}
+    else{sd.href='#menu';sd.removeAttribute('target');sd.textContent='Prima scegli dal menu'}}
+  var near=false,ordSec=$('ordine');
+  U.onScroll(function(){var r=ordSec.getBoundingClientRect(),n=r.top<innerHeight*.75&&r.bottom>0;if(n!==near){near=n;$('bar').classList.toggle('on',total()[1]>0&&!near)}});
+  $('sw').onclick=function(){var f=$('fac'),off=!f.classList.contains('off');f.classList.toggle('off',off);this.textContent=off?'Accendi l\'insegna':'Spegni l\'insegna';this.setAttribute('aria-pressed',!off)};
+  tabs();grid();draw();
+})();
+</script>
+</body>
+</html>
