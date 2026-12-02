@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Osteria Barberini · la casa del tartufo a piazza Barberini, Roma</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Batang;src:url(../lib/fonts/gowun-batang-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Batang;src:url(../lib/fonts/gowun-batang-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(../lib/fonts/tajawal-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(../lib/fonts/tajawal-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Tajawal;src:url(../lib/fonts/tajawal-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* facciate romane e tartufo: giallo romano, intonaco, rosso pompeiano, bruno del tartufo nero, marmo */
+  --ocra:#DCA54A; --ocra2:#C98F33; --into:#F0DFB8; --pomp:#8F321C; --pomp2:#73260F; --tart:#2D221B; --tart2:#3E3027; --marmo:#FAF7F1; --ink:#2D221B; --mut:#5C4A3B; --rule:#2D221B2b;
+  --h:Batang,Georgia,serif; --u:Tajawal,system-ui,sans-serif; --pad:clamp(18px,4.4vw,60px);
+}
+html{scroll-padding-top:74px}
+body{font:400 18px/1.62 var(--h);color:var(--ink);background:var(--into);font-synthesis:none}
+:focus-visible{outline:3px solid var(--pomp);outline-offset:3px;border-radius:4px}
+[data-dark] :focus-visible{outline-color:var(--ocra)}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:4px;border:0;font:700 17px/1 var(--u);text-decoration:none;cursor:pointer;letter-spacing:.01em}
+.btn.p{background:var(--pomp);color:#fff}
+.btn.p:hover{background:var(--pomp2)}
+.btn.l{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);background:transparent}
+.fine{font:500 15px/1.5 var(--u);color:var(--mut)}
+
+/* testata */
+.top{position:sticky;top:0;z-index:40;background:var(--ocra);transition:background .3s,box-shadow .3s}
+.scrolled .top{box-shadow:0 1px 0 var(--rule)}
+.on-dark .top{background:var(--tart);color:var(--into)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
+.brand{text-decoration:none;font:700 22px/1 var(--h);letter-spacing:.005em}
+.brand small{display:block;font:500 13px/1.2 var(--u);margin-top:4px;opacity:.85}
+.lang{display:flex;border-radius:4px;box-shadow:inset 0 0 0 2px currentColor}
+.lang button{min-width:48px;min-height:44px;border:0;background:transparent;font:700 15px/1 var(--u);color:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:currentColor}
+.lang button[aria-pressed=true] span{color:var(--ocra)}
+.on-dark .lang button[aria-pressed=true] span{color:var(--tart)}
+
+/* apertura: il tartufo affettato sul piatto */
+.hero{background:var(--ocra);overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(10px,4vw,60px);align-items:center;padding-block:clamp(20px,4vw,60px) clamp(40px,6vw,90px)}
+.hero h1{font-size:clamp(44px,5.8vw,84px);line-height:1.02}
+.hero .lead{margin-top:22px;max-width:42ch;font-size:clamp(18px,1.4vw,20px);color:#3B2C21}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.plate{position:relative}
+.plate svg{width:min(100%,560px);height:auto;margin-inline:auto;overflow:visible}
+.js .sl{opacity:0;transform:translate(var(--x,0px),-260px) rotate(-70deg);transform-box:fill-box;transform-origin:center}
+.js.is-in .sl{opacity:1;transform:none;transition:transform 1.05s cubic-bezier(.2,.9,.3,1.12),opacity .25s;transition-delay:calc(var(--d)*150ms + .5s)}
+.js .nest{opacity:0;transform:scale(.92);transform-box:fill-box;transform-origin:center}
+.js.is-in .nest{opacity:1;transform:none;transition:opacity .9s ease .15s,transform 1.2s cubic-bezier(.16,1,.3,1) .15s}
+
+/* menu */
+.menu{background:var(--tart);color:var(--into);padding-block:clamp(64px,9vw,124px)}
+.menu h2,.sec h2{font-size:clamp(36px,4.8vw,64px);line-height:1.04}
+.menu .sub{margin-top:14px;max-width:52ch;color:#D9C6A2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px;border-bottom:1px solid #F0DFB833}
+.tabs button{min-height:48px;padding:0 6px;margin-right:18px;border:0;border-bottom:3px solid transparent;background:transparent;color:#D9C6A2;font:700 18px/1 var(--u);cursor:pointer}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--ocra)}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,80px);margin-top:10px}
+.dish{padding:20px 0;border-bottom:1px solid #F0DFB824}
+.dish b{display:block;font:700 clamp(21px,1.9vw,25px)/1.2 var(--h);color:#fff}
+.dish i{display:block;font:400 italic 16px/1.4 var(--u);color:#CDB894;margin-top:4px}
+.dish i:empty{display:none}
+.menu .fine{color:#CDB894;margin-top:24px}
+
+/* calendario */
+.sec{padding-block:clamp(64px,9vw,124px)}
+.cal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cal .sub{margin-top:16px;max-width:44ch;color:#4A3A2D}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font:700 13px/1 var(--u);text-align:center;color:var(--mut)}
+.months span{padding:8px 0;border-radius:3px}
+.months span.now{background:var(--ink);color:var(--into)}
+.trow{margin-top:18px}
+.trow p{font:700 16px/1.3 var(--u);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.trow p i{width:16px;height:16px;border-radius:50%;flex:none}
+.bar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:26px}
+.bar span{background:#2D221B0a;box-shadow:inset 0 0 0 1px #2D221B1f;border-radius:3px}
+.bar span.on{box-shadow:none}
+.bar span.on{background:var(--c)}
+.bar span.on.now{box-shadow:inset 0 0 0 3px var(--ink)}
+
+/* prenota */
+.book{background:var(--ocra)}
+.bk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:start}
+.bk .sub{margin-top:14px;max-width:46ch;color:#3B2C21}
+.f{margin-top:24px}
+.f>label,.f>p.lb{display:block;font:700 15px/1.3 var(--u);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:46px;min-width:46px;padding:0 13px;border-radius:4px;border:0;background:#FFF6E2;box-shadow:inset 0 0 0 1.5px #2D221B33;font:500 16px/1.1 var(--u);color:var(--ink);cursor:pointer}
+.chips button b{display:block;font:700 17px/1.1 var(--u)}
+.chips.days button{padding:6px 10px;text-align:center}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:48px;height:48px;border-radius:4px;border:0;background:var(--ink);color:#fff;font:700 22px/1 var(--u);cursor:pointer}
+.stp output{min-width:60px;text-align:center;font:700 26px/1 var(--h)}
+.in{width:100%;min-height:50px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1.5px #2D221B44;background:#FFF6E2;padding:12px 14px;font:500 17px/1.3 var(--u);color:var(--ink)}
+.in:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 3px #8F321C44}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ticket{position:sticky;top:90px;background:var(--marmo);border-radius:2px;padding:26px 24px 24px;box-shadow:0 30px 50px -30px #2D221B88;--cut:radial-gradient(circle at 50% 0,#0000 7px,var(--marmo) 7.5px)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 8px 0,#0000 7px,var(--marmo) 7.5px) 0 0/16px 8px repeat-x}
+.ticket h3{font-size:28px;line-height:1.1}
+.ticket dl{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font:500 16px/1.35 var(--u)}
+.ticket dt{color:var(--mut)}
+.ticket dd{font-weight:700;overflow-wrap:anywhere}
+.ticket .act{display:grid;gap:8px;margin-top:20px}
+.err{color:#A11A1A;font:700 15px/1.4 var(--u);min-height:1.4em;margin-top:12px}
+
+/* dove */
+.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.where .sub{margin-top:14px;max-width:44ch;color:#4A3A2D}
+.where dl{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;font:500 17px/1.45 var(--u)}
+.where dt{color:var(--mut)}
+.where a{color:var(--pomp);font-weight:700;text-underline-offset:4px}
+.map{background:var(--marmo);border-radius:4px;padding:10px}
+.map svg{width:100%;height:auto}
+.map text{font-family:var(--u)}
+
+@media (max-width:900px){
+  .hg,.cal,.bk,.where{grid-template-columns:1fr}
+  .plate svg{width:min(92%,430px)}
+  .dishes{grid-template-columns:1fr}
+  .ticket{position:relative;top:0}
+}
+@media (max-width:520px){
+  .brand{font-size:19px}
+  .btns .btn{flex:1 1 auto}
+  .months{font-size:11.5px;gap:2px}.bar{gap:2px}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.js .sl,.js .nest{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body data-umbra="per l'Osteria Barberini" data-note="Anteprima preparata da Umbra per l'Osteria Barberini. I piatti vengono dal vostro menu online; traduzioni, orari, fasce di prenotazione e calendario del tartufo sono d'esempio: con i vostri diventa il sito vero.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#">Osteria Barberini<small data-en="Rome, Piazza Barberini">Roma, piazza Barberini</small></a>
+    <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true"><span>IT</span></button><button type="button" data-l="en" aria-pressed="false"><span>EN</span></button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w hg">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1" data-en="The home">La casa</span></span><span class="ln"><span class="li" style="--i:2" data-en="of truffle,">del tartufo,</span></span><span class="ln"><span class="li" style="--i:3" data-en="steps from">a due passi da</span></span><span class="ln"><span class="li" style="--i:4" data-en="Piazza Barberini.">piazza Barberini.</span></span></h1>
+      <p class="lead fx" style="--i:5" data-en="Truffle dishes and Roman classics, in three dining rooms and at the tables outside, up the slope of Via della Purificazione. Book from your phone: the request reaches the osteria already written.">Piatti al tartufo e classici romani, in tre sale e ai tavoli fuori, sulla salita di via della Purificazione. Prenoti dal telefono: la richiesta arriva all'osteria già scritta.</p>
+      <div class="btns fx" style="--i:6"><a class="btn p" href="#prenota" data-en="Book a table">Prenota un tavolo</a><a class="btn l" href="#menu" data-en="See the menu">Guarda il menu</a></div>
+    </div>
+    <div class="plate">
+      <svg viewBox="0 0 520 540" role="img" aria-label="Un piatto di tagliolini visto dall'alto, con le lamelle di tartufo che cadono dall'affettatartufi">
+        <ellipse cx="270" cy="318" rx="226" ry="222" fill="#C08A2E" opacity=".55"/>
+        <circle cx="256" cy="304" r="222" fill="#FAF7F1"/>
+        <circle cx="256" cy="304" r="196" fill="none" stroke="#E7DFD0" stroke-width="2"/>
+        <circle cx="256" cy="304" r="150" fill="#F4EEE3"/>
+        <g class="nest" id="nest"></g>
+        <g id="sls"></g>
+        <g transform="translate(330 18) rotate(18)">
+          <rect x="0" y="0" width="64" height="150" rx="10" fill="#B9B4AA"/>
+          <rect x="8" y="12" width="48" height="96" rx="6" fill="#D9D5CC"/>
+          <path d="M10 70 L54 64" stroke="#7F7A70" stroke-width="3"/>
+          <rect x="22" y="146" width="20" height="74" rx="8" fill="#5A3B26"/>
+          <circle cx="32" cy="196" r="3" fill="#D9C39A"/>
+        </g>
+        <g transform="translate(408 36)">
+          <path d="M8 34 C-6 14 16 -4 36 4 C56 -6 74 14 66 32 C78 50 60 72 40 66 C22 78 -2 62 8 34Z" fill="#CDB487" stroke="#8E7350" stroke-width="2"/>
+          <path d="M20 16 C30 10 44 12 50 18" stroke="#E6D3AE" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M18 34 c6 -6 14 -4 18 2 M42 26 c6 -2 12 2 12 8 M28 54 c6 -4 14 -2 16 4" stroke="#9C8159" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="56" cy="46" r="2.4" fill="#9C8159"/><circle cx="14" cy="46" r="2" fill="#9C8159"/><circle cx="36" cy="40" r="1.8" fill="#9C8159"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-m" data-dark>
+  <div class="w">
+    <h2 id="h-m" data-en="The menu, starting with truffle.">Il menu, a partire dal tartufo.</h2>
+    <p class="sub" data-en="The dishes come from the osteria's current menu. In English for those visiting Rome, with the Italian name to order at the table.">I piatti sono quelli del menu dell'osteria. In inglese per chi visita Roma, con il nome italiano da dire al tavolo.</p>
+    <div class="tabs" role="tablist" aria-label="Sezioni del menu"><button type="button" role="tab" id="t0" aria-selected="true" aria-controls="dishes" data-en="With truffle">Al tartufo</button><button type="button" role="tab" id="t1" aria-selected="false" aria-controls="dishes" data-en="From the kitchen">Dalla cucina</button></div>
+    <div class="dishes" id="dishes" role="tabpanel" aria-labelledby="t0"></div>
+    <p class="fine" data-en="Translations are a sample. Prices and the full menu, as in the dining room, go on the real site.">Traduzioni d'esempio. Prezzi e menu completo, come in sala, nel sito vero.</p>
+  </div>
+</section>
+
+<section class="sec w cal" aria-labelledby="h-c">
+  <div>
+    <h2 id="h-c" data-en="Which truffle, in which month.">Quale tartufo, in quale mese.</h2>
+    <p class="sub" id="calp"></p>
+    <p class="fine" style="margin-top:14px" data-en="Approximate calendar: it changes with the season and the harvest.">Calendario indicativo: cambia con l'annata e la raccolta.</p>
+  </div>
+  <div id="cal" aria-hidden="false"></div>
+</section>
+
+<section class="book sec" id="prenota" aria-labelledby="h-b">
+  <div class="w bk">
+    <div>
+      <h2 id="h-b" data-en="Book a table.">Prenota un tavolo.</h2>
+      <p class="sub" data-en="Choose day, time and how many you are. Your email app opens with the request already written; the table is confirmed when the osteria replies.">Scegli giorno, ora e quanti siete. Si apre la tua app di posta con la richiesta già scritta; il tavolo è confermato quando l'osteria risponde.</p>
+      <div class="f"><p class="lb" data-en="Day">Giorno</p><div class="chips days" id="days" role="group" aria-label="Giorno"></div></div>
+      <div class="f"><p class="lb" data-en="Lunch or dinner">Pranzo o cena</p><div class="chips" id="svc" role="group" aria-label="Servizio"><button type="button" data-v="p" aria-pressed="false" data-en="Lunch">Pranzo</button><button type="button" data-v="c" aria-pressed="true" data-en="Dinner">Cena</button></div></div>
+      <div class="f"><p class="lb" data-en="Time">Ora</p><div class="chips" id="hrs" role="group" aria-label="Ora"></div></div>
+      <div class="f"><p class="lb" data-en="How many">Quanti siete</p><div class="stp"><button type="button" id="pm" aria-label="Una persona in meno">−</button><output id="pp" aria-live="polite">2</output><button type="button" id="pl" aria-label="Una persona in più">+</button></div></div>
+      <div class="f"><p class="lb" data-en="Where">Dove</p><div class="chips" id="whr" role="group" aria-label="Dove"><button type="button" data-v="s" aria-pressed="false" data-en="Inside">In sala</button><button type="button" data-v="f" aria-pressed="false" data-en="Outside, weather permitting">Fuori, se il tempo lo permette</button><button type="button" data-v="x" aria-pressed="true" data-en="No preference">Indifferente</button></div></div>
+      <div class="f two"><div><label for="nm" style="display:block;font:700 15px/1.3 var(--u);margin-bottom:8px" data-en="Name">Nome</label><input class="in" id="nm" autocomplete="name"></div><div><label for="tl" style="display:block;font:700 15px/1.3 var(--u);margin-bottom:8px" data-en="Phone (optional)">Telefono (facoltativo)</label><input class="in" id="tl" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+      <div class="f"><label for="nt" data-en="Notes (optional)">Note (facoltative)</label><input class="in" id="nt" maxlength="160"></div>
+    </div>
+    <div class="ticket" aria-live="polite">
+      <h3 data-en="Your booking request">La tua richiesta</h3>
+      <dl id="tk"></dl>
+      <p class="err" id="err" role="alert"></p>
+      <div class="act"><a class="btn p" id="send" href="#" data-en="Send the request by email">Manda la richiesta per email</a><a class="btn l" href="tel:+39064743325" data-en="Or call 06 474 3325">Oppure chiama 06 474 3325</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w where" aria-labelledby="h-w">
+  <div>
+    <h2 id="h-w" data-en="Three dining rooms and the tables outside.">Tre sale e i tavoli fuori.</h2>
+    <p class="sub" data-en="From the Barberini stop of Metro A you walk up Via della Purificazione: the osteria is at number 21, a few steps from the square.">Dalla fermata Barberini della metro A si sale per via della Purificazione: l'osteria è al numero 21, a pochi passi dalla piazza.</p>
+    <dl>
+      <dt data-en="Address">Indirizzo</dt><dd>Via della Purificazione 21, 00187 Roma</dd>
+      <dt data-en="Phone">Telefono</dt><dd><a href="tel:+39064743325">06 474 3325</a></dd>
+      <dt>Email</dt><dd><a href="mailto:osteriabarberini1@gmail.com?subject=Informazioni">osteriabarberini1@gmail.com</a></dd>
+      <dt data-en="Hours">Orari</dt><dd data-en="Every day, 12–3 pm and 7–11 pm (sample)">Tutti i giorni, 12–15 e 19–23 (esempio)</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/osteria_barberini/" target="_blank" rel="noopener">@osteria_barberini</a></dd>
+    </dl>
+    <p style="margin-top:22px"><a class="btn l" href="https://www.google.com/maps/search/?api=1&amp;query=Osteria%20Barberini%20Via%20della%20Purificazione%2021%20Roma" target="_blank" rel="noopener" data-en="Open in Google Maps">Apri in Google Maps</a></p>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 520 380" role="img" aria-label="Schema: dalla fermata Barberini della metro A si sale per via della Purificazione fino al numero 21">
+      <rect width="520" height="380" fill="#FAF7F1"/>
+      <path d="M0 330 L520 300 M300 380 L340 0 M0 120 L250 240" stroke="#EDE5D6" stroke-width="26"/>
+      <circle cx="330" cy="300" r="70" fill="#EFE6D4"/>
+      <path d="M318 288 C220 250 150 190 70 120" stroke="#DCA54A" stroke-width="30" stroke-linecap="round" fill="none"/>
+      <path d="M318 288 C220 250 150 190 70 120" stroke="#8F321C" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+      <circle cx="330" cy="300" r="14" fill="#B8D3D6" stroke="#7A9DA1" stroke-width="2"/>
+      <text x="350" y="274" font-size="15" font-weight="700" fill="#2D221B">Piazza Barberini</text>
+      <rect x="380" y="318" width="28" height="28" rx="4" fill="#A11A1A"/><text x="394" y="338" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">M</text>
+      <text x="416" y="337" font-size="14" fill="#2D221B">Barberini, linea A</text>
+      <text x="112" y="205" font-size="14" fill="#5C4A3B" transform="rotate(33 112 205)">via della Purificazione, in salita</text>
+      <g transform="translate(150 168)"><path d="M0 0 C-14 -16 -22 -26 -22 -36 a22 22 0 0 1 44 0 c0 10 -8 20 -22 36Z" fill="#8F321C"/><circle cx="0" cy="-36" r="8" fill="#FAF7F1"/></g>
+      <text x="176" y="128" font-size="16" font-weight="700" fill="#2D221B">Osteria Barberini, n. 21</text>
+      <text x="16" y="364" font-size="12.5" fill="#5C4A3B">Schema indicativo, non in scala</text>
+    </svg>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito dell'osteria in italiano e in inglese, con le prenotazioni che arrivano già scritte.</h2>
+    <ul>
+      <li><b>Sito completo</b>Il tartufo, il menu, le sale, come arrivare: veloce dal telefono, anche per chi cerca in inglese dall'albergo.</li>
+      <li><b>Prenotazione guidata</b>Giorno, ora, persone, sala o fuori: vi arriva un'email ordinata, con la copia in inglese per l'ospite straniero.</li>
+      <li><b>Contenuti aggiornabili</b>Piatti, prezzi e orari li cambiate voi; il menu del giorno o il tartufo bianco quando arriva, in un minuto.</li>
+      <li><b>Pulizia del vecchio</b>Togliamo le pagine rimaste online, come quella «sito in costruzione», così chi cerca l'osteria trova solo quella giusta.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per l'Osteria Barberini. Piatti dal vostro menu online; traduzioni, orari, fasce di prenotazione e calendario del tartufo d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},d=document,L='it';
+  /* piatto: nido di tagliolini e lamelle di tartufo */
+  var ns='http://www.w3.org/2000/svg',seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  var nest='';for(var i=0;i<34;i++){var a=r()*180,rx=60+r()*62,ry=30+r()*48,cx=256+(r()-.5)*40,cy=304+(r()-.5)*36;
+    nest+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" transform="rotate('+a.toFixed(0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')" fill="none" stroke="'+(i%3?'#E7C266':'#D9AE4C')+'" stroke-width="'+(5+r()*2).toFixed(1)+'" stroke-linecap="round"/>'}
+  $('nest').innerHTML=nest;
+  var P=[[230,250,30],[296,268,26],[206,318,28],[268,320,32],[318,336,24],[238,372,26],[178,282,22],[300,214,22],[330,290,20]],sl='';
+  P.forEach(function(p,k){var R=p[2],pts=[];for(var j=0;j<14;j++){var t=j/14*Math.PI*2,q=R*(.86+r()*.22);pts.push((p[0]+Math.cos(t)*q).toFixed(1)+','+(p[1]+Math.sin(t)*q*.92).toFixed(1))}
+    var v='M'+(p[0]-R*.6)+' '+(p[1]-R*.1)+' q'+(R*.4)+' '+(R*.3)+' '+(R*.9)+' '+(R*.05)+' M'+(p[0]-R*.3)+' '+(p[1]+R*.4)+' q'+(R*.3)+' '+(-R*.3)+' '+(R*.75)+' '+(-R*.15)+' M'+(p[0]+R*.1)+' '+(p[1]-R*.6)+' q'+(-R*.1)+' '+(R*.5)+' '+(R*.3)+' '+(R*.8);
+    sl+='<g class="sl" style="--d:'+k+';--x:'+(140-p[0]*.4).toFixed(0)+'px"><polygon points="'+pts.join(' ')+'" fill="#EADCBD" stroke="#9C8159" stroke-width="1.6"/><path d="'+v+'" stroke="#B0956A" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>'});
+  $('sls').innerHTML=sl;
+
+  /* menu */
+  var M=[[['Lasagna al tartufo','Lasagna with truffle'],['Fettuccine ai funghi porcini e tartufo nero','Fettuccine with porcini mushrooms and black truffle'],['Risotto Carnaroli allo zafferano','Carnaroli risotto with saffron'],['Uovo al tartufo','Egg with truffle'],['Tagliolini al tartufo bianco','Tagliolini with white truffle'],['Ravioli ricotta e tartufo','Ricotta ravioli with truffle'],['Filetto di manzo al tartufo','Beef fillet with truffle'],['Spaghetti vongole e porcini','Spaghetti with clams and porcini']],
+    [['Tartare di fassona con uovo','Fassona beef tartare with egg'],['Focaccia con mozzarella e tartufo','Focaccia with mozzarella and truffle'],['Tagliolini con astice','Tagliolini with lobster'],['Carpaccio di branzino','Sea bass carpaccio'],['Filetto al pepe verde','Fillet steak with green peppercorns'],['Gnocchi con tonno rosso','Gnocchi with bluefin tuna'],['Spaghettoni alla carbonara','Spaghettoni carbonara'],['Spaghetti all\'amatriciana','Spaghetti amatriciana'],['Tartare di tonno','Tuna tartare'],['Tortino di melanzane alla parmigiana','Aubergine parmigiana']]],tab=0;
+  function dishes(){$('dishes').innerHTML=M[tab].map(function(x){return '<div class="dish"><b>'+(L==='en'?x[1]:x[0])+'</b><i lang="it">'+(L==='en'?x[0]:'')+'</i></div>'}).join('');$('dishes').setAttribute('aria-labelledby','t'+tab)}
+  d.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tab=b.id==='t1'?1:0;[].forEach.call(this.children,function(x){x.setAttribute('aria-selected',x===b)});dishes()});
+
+  /* calendario */
+  var mo={it:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']},now=new Date().getMonth();
+  var T=[{it:'Tartufo bianco',en:'White truffle',c:'#BE9F66',m:[9,10,11]},{it:'Tartufo nero pregiato',en:'Black winter truffle',c:'#3E3027',m:[11,0,1,2]},{it:'Scorzone, il nero estivo',en:'Summer black truffle',c:'#8A6A4A',m:[4,5,6,7]}];
+  function cal(){var h='<div class="months">'+mo[L].map(function(m,i){return '<span'+(i===now?' class="now"':'')+'>'+m+'</span>'}).join('')+'</div>';
+    T.forEach(function(t){h+='<div class="trow"><p><i style="background:'+t.c+'"></i>'+t[L]+'</p><div class="bar" style="--c:'+t.c+'">';for(var i=0;i<12;i++)h+='<span class="'+(t.m.indexOf(i)>-1?'on':'')+(i===now?' now':'')+'"></span>';h+='</div></div>'});
+    $('cal').innerHTML=h;
+    var on=T.filter(function(t){return t.m.indexOf(now)>-1}).map(function(t){return t[L].toLowerCase()});
+    var mn=L==='en'?['January','February','March','April','May','June','July','August','September','October','November','December'][now]:['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][now];
+    $('calp').textContent=L==='en'?'In '+mn+' the season is right for: '+(on.join(' and ')||'no fresh truffle')+'. Ask at the table which one is on the plate today.':'A '+mn+' è stagione di: '+(on.join(' e ')||'nessun tartufo fresco')+'. Al tavolo chiedi quale c\'è oggi nel piatto.'}
+
+  /* prenotazione */
+  var dn={it:['dom','lun','mar','mer','gio','ven','sab'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']},dl={it:['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
+      ml={it:['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+  var H={p:['12:30','13:00','13:30','14:00'],c:['19:30','20:00','20:30','21:00','21:30']},S={day:1,svc:'c',hr:'20:30',pp:2,whr:'x'};
+  var base=new Date();base.setHours(12,0,0,0);
+  function dt(k){var x=new Date(base);x.setDate(base.getDate()+k);return x}
+  function dayLong(k,l){var x=dt(k);return l==='en'?dl.en[x.getDay()]+' '+x.getDate()+' '+ml.en[x.getMonth()]:dl.it[x.getDay()]+' '+x.getDate()+' '+ml.it[x.getMonth()]}
+  function days(){var h='';for(var k=0;k<12;k++){var x=dt(k),lab=k===0?(L==='en'?'Today':'Oggi'):k===1?(L==='en'?'Tomorrow':'Domani'):dn[L][x.getDay()];
+      h+='<button type="button" data-k="'+k+'" aria-pressed="'+(k===S.day)+'" aria-label="'+dayLong(k,L)+'">'+lab+'<b>'+x.getDate()+'</b></button>'}$('days').innerHTML=h}
+  function hrs(){if(H[S.svc].indexOf(S.hr)<0)S.hr=S.svc==='p'?'13:00':'20:30';$('hrs').innerHTML=H[S.svc].map(function(h){return '<button type="button" aria-pressed="'+(h===S.hr)+'">'+h+'</button>'}).join('')}
+  var W={it:{s:'in sala',f:'fuori, se il tempo lo permette',x:'indifferente'},en:{s:'inside',f:'outside, weather permitting',x:'no preference'}};
+  function tk(){var n=$('nm').value.trim(),t=$('tl').value.trim(),no=$('nt').value.trim(),E=L==='en';
+    var rows=[[E?'Day':'Giorno',dayLong(S.day,L)],[E?'Time':'Ora',S.hr+(E?(S.svc==='p'?', lunch':', dinner'):(S.svc==='p'?', pranzo':', cena'))],[E?'Guests':'Persone',S.pp],[E?'Where':'Dove',W[L][S.whr]],[E?'Name':'Nome',n||'—']];
+    if(t)rows.push([E?'Phone':'Telefono',t]);if(no)rows.push(['Note',no]);
+    $('tk').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+String(r[1]).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</dd>'}).join('');
+    var it=['Buongiorno Osteria Barberini,','vorrei prenotare un tavolo:','• Giorno: '+dayLong(S.day,'it'),'• Ora: '+S.hr+(S.svc==='p'?' (pranzo)':' (cena)'),'• Persone: '+S.pp,'• Dove: '+W.it[S.whr]];
+    if(no)it.push('• Note: '+no);it.push('Nome: '+(n||'(nome)'));if(t)it.push('Telefono: '+t);it.push('','Aspetto la vostra conferma. Grazie!');
+    if(E){it.push('','Lingua del cliente: inglese','—','Hello, I would like to book a table for '+S.pp+' on '+dayLong(S.day,'en')+' at '+S.hr+' ('+W.en[S.whr]+').'+(no?' Notes: '+no+'.':''),'I look forward to your confirmation. Thank you!','— '+(n||'(name)'))}
+    var sub='Richiesta di prenotazione: '+dayLong(S.day,'it')+', '+S.hr+', '+S.pp+(S.pp===1?' persona':' persone');
+    $('send').href='mailto:osteriabarberini1@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(it.join('\n'));$('err').textContent=''}
+  function grp(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});fn(b);tk()})}
+  grp('days',function(b){S.day=+b.getAttribute('data-k')});
+  grp('svc',function(b){S.svc=b.getAttribute('data-v');hrs()});
+  grp('hrs',function(b){S.hr=b.textContent});
+  grp('whr',function(b){S.whr=b.getAttribute('data-v')});
+  $('pm').onclick=function(){S.pp=Math.max(1,S.pp-1);$('pp').textContent=S.pp;tk()};
+  $('pl').onclick=function(){S.pp=Math.min(30,S.pp+1);$('pp').textContent=S.pp;tk()};
+  ['nm','tl','nt'].forEach(function(i){$(i).addEventListener('input',tk)});
+  $('send').addEventListener('click',function(e){if(!$('nm').value.trim()){e.preventDefault();$('err').textContent=L==='en'?'Write your name: the osteria needs it to hold the table.':'Scrivi il tuo nome: serve all\'osteria per tenere il tavolo.';$('nm').focus()}});
+
+  /* lingua */
+  var tr=[].slice.call(d.querySelectorAll('[data-en]'));
+  var ph={it:{nt:'Allergie, un compleanno, un seggiolone…',tl:'+39 …'},en:{nt:'Allergies, a birthday, a high chair…',tl:'+44 …'}};
+  function lang(l){L=l;d.documentElement.lang=l;tr.forEach(function(e){if(e.dataset.it===undefined)e.dataset.it=e.innerHTML;e.innerHTML=l==='en'?e.getAttribute('data-en'):e.dataset.it});
+    $('nt').placeholder=ph[l].nt;$('tl').placeholder=ph[l].tl;
+    [].forEach.call(d.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l)});
+    dishes();cal();days();hrs();tk()}
+  d.querySelector('.lang').addEventListener('click',function(e){var b=e.target.closest('button');if(b)lang(b.getAttribute('data-l'))});
+  lang(/[?&]lang=en/.test(location.search)?'en':'it');
+})();
+</script>
+</body>
+</html>
