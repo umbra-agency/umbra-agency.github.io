@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF9FD">
+<title>Studio dentistico Dott. Vico Cariolato, Cornedo Vicentino · cure e richiesta di appuntamento</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:KD;src:url(../lib/fonts/kaisei-decol-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:KD;src:url(../lib/fonts/kaisei-decol-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:AH;src:url(../lib/fonts/atkinson-hyperlegible-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:AH;src:url(../lib/fonts/atkinson-hyperlegible-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:AH;src:url(../lib/fonts/atkinson-hyperlegible-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  /* la luce lilla del negatoscopio, l'indaco della pellicola, un solo punto d'ambra per il dente che fa male */
+  --bg:#FAF9FD; --lil:#EEEBF8; --lil2:#DCD5F1; --ind:#2A2360; --ind2:#4B4196; --film:#16123A; --glow:#F1EEFF; --amb:#F2B648; --mut:#575270; --line:rgba(42,35,96,.15);
+  --h:KD,Georgia,serif; --b:AH,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(20px,5vw,64px);
+}
+html{scroll-padding-top:84px}
+body{font:400 18px/1.6 var(--b);color:var(--ind);background:var(--bg)}
+:focus-visible{outline:3px solid var(--ind2);outline-offset:3px}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.num{font-family:var(--h);font-weight:700;letter-spacing:.01em;white-space:nowrap}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(250,249,253,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+.logo{text-decoration:none;line-height:1.15}
+.logo b{display:block;font:700 19px/1.1 var(--h)}
+.logo span{font-size:14.5px;color:var(--mut)}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;color:var(--mut);padding:10px 0}
+.nav a:hover{color:var(--ind)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:12px;border:2px solid var(--ind);background:var(--ind);color:#fff;font:700 17px/1.2 var(--b);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#3A3280}
+.btn.ghost{background:transparent;color:var(--ind)}
+.btn.ghost:hover{background:var(--lil)}
+.btn.sm{min-height:46px;padding:0 16px;font-size:16px;border-radius:10px}
+
+/* apertura */
+.hero{padding-block:clamp(36px,6vw,84px) clamp(56px,8vw,110px)}
+.hero .w{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,80px);line-height:1.04}
+.hero h1 span{display:block;font-weight:400;font-size:.5em;color:var(--mut);margin-bottom:.35em;letter-spacing:0}
+.hero .lead{margin-top:24px;max-width:40ch;font-size:clamp(18px,1.6vw,21px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.box{position:relative;padding:clamp(14px,2.2vw,24px);border-radius:20px;background:linear-gradient(180deg,#FFFFFF,#ECE8FB);box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(75,65,150,.55),0 0 90px -10px rgba(201,192,245,.9)}
+.box::before,.box::after{content:"";position:absolute;top:-8px;width:44px;height:16px;border-radius:5px;background:#CFC8EA;box-shadow:inset 0 -3px 0 rgba(42,35,96,.15)}
+.box::before{left:22%}.box::after{right:22%}
+.box svg{width:100%;height:auto;border-radius:12px}
+.cap{margin-top:16px;font-size:16px;color:var(--mut)}
+.cap a{color:var(--ind2);font-weight:700;text-underline-offset:3px}
+
+/* l'apertura: la pellicola si legge come in una panoramica, da un lato all'altro */
+.js .hero .txt{opacity:0;transform:translateY(10px)}
+.js.is-in .hero .txt{opacity:1;transform:none;transition:opacity .9s ease .1s,transform .9s ease .1s}
+.js .scan{transform:translateX(0)}
+.js.is-in .scan{transform:translateX(680px);transition:transform 2.6s cubic-bezier(.45,0,.25,1) .35s}
+
+/* sezioni */
+.sec{padding-block:clamp(72px,10vw,140px)}
+.sec h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08}
+.sub{margin-top:14px;max-width:56ch;color:var(--mut)}
+.alt{background:var(--lil)}
+
+/* le cure, spiegate */
+.cure{display:grid;margin-top:clamp(30px,4vw,50px);border-top:2px solid var(--ind)}
+.cure div{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.cure dt{font:700 24px/1.2 var(--h)}
+.cure dd{margin:0;color:#3B355F;max-width:52ch}
+.fine{margin-top:20px;font-size:15.5px;color:var(--mut)}
+
+/* richiesta */
+.req{display:grid;gap:clamp(30px,5vw,60px);margin-top:clamp(30px,4vw,50px)}
+.steps{display:grid;gap:36px;counter-reset:s}
+.step{counter-increment:s}
+.step[hidden]{display:none}
+.step>h3{display:flex;align-items:flex-start;gap:12px;font:700 21px/1.25 var(--h);margin-bottom:14px}
+.step>h3 span{padding-top:3px}
+.step>h3::before{content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ind);color:#fff;font:700 17px/1 var(--b)}
+.step>h3 small{font:400 16px var(--b);color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:10px 16px;border-radius:10px;border:2px solid var(--lil2);background:#fff;color:var(--ind);font:400 17px/1.25 var(--b);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--ind2)}
+.chip[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}
+.mouth{position:relative;margin-top:4px}
+.mouth .frame{position:relative;border-radius:16px;overflow:hidden;background:var(--film)}
+.mouth svg{display:block;width:100%;height:auto}
+.zoom{transition:transform .75s cubic-bezier(.65,0,.35,1)}
+.mouth .tooth{cursor:pointer;transition:opacity .4s,fill .3s}
+.mouth .dim .tooth{opacity:.28}
+.mouth .tooth.on{fill:var(--amb);opacity:1}
+.qb{position:absolute;width:50%;height:50%;border:0;background:transparent;color:var(--glow);font:700 15px/1.2 var(--b);cursor:pointer;padding:12px;display:flex}
+.qb:hover{background:rgba(241,238,255,.07)}
+.qb span{background:rgba(22,18,58,.72);padding:4px 9px;border-radius:7px}
+.qb[data-q="2"]{left:0;top:0;align-items:flex-start;justify-content:flex-start}
+.qb[data-q="1"]{right:0;top:0;align-items:flex-start;justify-content:flex-end}
+.qb[data-q="3"]{left:0;bottom:0;align-items:flex-end;justify-content:flex-start}
+.qb[data-q="4"]{right:0;bottom:0;align-items:flex-end;justify-content:flex-end}
+.zoomed .qb{display:none}
+.sides{display:flex;justify-content:space-between;font-size:15px;color:var(--mut);margin-top:8px}
+.teeth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.teeth[hidden]{display:none}
+.tb{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;padding:8px 4px;border:2px solid var(--lil2);border-radius:10px;background:#fff;color:var(--ind);cursor:pointer;font:400 13.5px/1.2 var(--b);text-align:center}
+.tb b{font:700 19px/1 var(--h)}
+.tb svg{width:24px;height:42px;margin-bottom:4px}
+.tb svg path{fill:var(--lil2);stroke:var(--ind2);stroke-width:2}
+.tb[aria-pressed=true]{border-color:var(--ind);background:var(--ind);color:#fff}
+.tb[aria-pressed=true] svg path{fill:var(--amb);stroke:#fff}
+.where{margin-top:14px;padding:12px 16px;border-radius:10px;background:#fff;border:1px dashed var(--ind2);font-size:17px}
+.where:empty{display:none}
+.back{margin-top:12px}
+.sl{margin:18px 0 8px;font-size:16px;color:var(--mut)}
+.urg{margin-top:14px;padding:14px 16px;border-radius:10px;background:#FFF4DC;color:#5A3D00;font-size:16.5px}
+.urg a{color:#5A3D00;font-weight:700}
+.f2{display:grid;gap:14px}
+.fld{display:grid;gap:6px}
+.fld label{font-size:16px;color:var(--mut)}
+input[type=text],input[type=tel]{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--lil2);border-radius:10px;background:#fff;font:400 18px var(--b);color:var(--ind)}
+input:focus{border-color:var(--ind2)}
+.mail{align-self:start;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 24px 50px -36px rgba(42,35,96,.6);overflow:hidden}
+.mail header{padding:16px 20px;background:var(--ind);color:#fff;display:grid;gap:2px}
+.mail header small{font-size:14.5px;opacity:.8}
+.mail header b{font:700 17px/1.3 var(--b);word-break:break-word}
+.mail pre{margin:0;padding:20px;white-space:pre-wrap;font:400 17px/1.6 var(--b);color:#2F2960;min-height:12em}
+.mail .act{display:grid;gap:10px;padding:0 20px 20px}
+.mail .act .btn{width:100%}
+.mail .act p{font-size:15.5px;color:var(--mut)}
+.mail .act p a{color:var(--ind);font-weight:700}
+
+/* studio, orari, come arrivare */
+.info{display:grid;gap:clamp(30px,5vw,60px);margin-top:clamp(30px,4vw,50px)}
+.info h3{font-size:24px;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse}
+.hours th,.hours td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.hours td{text-align:right;font-family:var(--h);font-weight:700;white-space:nowrap}
+.hours td span{display:block}
+.hours th{color:var(--mut)}
+.ct{display:grid;gap:10px}
+.ct a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border-radius:12px;background:#fff;border:2px solid var(--lil2);text-decoration:none;color:var(--ind)}
+.ct a:hover{border-color:var(--ind2)}
+.ct a span{color:var(--mut);font-size:16px}
+.ct a b{font-size:clamp(17px,4.6vw,21px)}
+.legal{padding-block:34px 46px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mut)}
+.legal .w{display:grid;gap:8px}
+
+@media (min-width:760px){
+  .nav{display:flex}
+  .cure{grid-template-columns:1fr 1fr;column-gap:56px}
+  .teeth{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .info{grid-template-columns:1fr 1fr}
+  .f2{grid-template-columns:1fr 1fr}
+}
+@media (min-width:980px){
+  .hero .w{grid-template-columns:1fr 1.05fr}
+  .req{grid-template-columns:1.15fr .85fr}
+  .mail{position:sticky;top:100px}
+}
+@media (max-width:400px){
+  .logo span{display:none}
+  .btn{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .hero .txt{opacity:1;transform:none}
+  .js .scan{display:none}
+  .zoom,.mouth .tooth{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per lo studio Cariolato" data-note="Anteprima preparata da Umbra per lo studio dentistico Cariolato. Indirizzo, telefono ed email sono quelli della vostra pagina; elenco e testi delle cure, orari e modo di ricevere sono d'esempio, da scrivere con voi nel rispetto delle regole sull'informazione sanitaria.">
+
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#top"><b>Studio dentistico Cariolato</b><span>Cornedo Vicentino</span></a>
+    <nav class="nav" aria-label="Sezioni"><a href="#cure">Le cure</a><a href="#richiesta">Appuntamento</a><a href="#studio">Orari e contatti</a></nav>
+    <a class="btn sm" href="tel:+390445951081" aria-label="Chiama lo studio, 0445 951081"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div class="txt">
+      <h1 id="h1"><span>Studio dentistico</span>Dott. Vico Cariolato</h1>
+      <p class="lead">Viale Tassoni 19, Cornedo Vicentino. Si riceve su appuntamento: chiamate lo <span class="num">0445 951081</span> oppure scriveteci, vi richiamiamo noi per fissare giorno e ora.</p>
+      <div class="cta"><a class="btn" href="#richiesta">Chiedi un appuntamento</a><a class="btn ghost" href="tel:+390445951081">Chiama lo studio</a></div>
+    </div>
+    <figure>
+      <div class="box"><svg id="hfilm" viewBox="0 0 640 300" role="img" aria-label="Illustrazione di una radiografia panoramica dei denti"></svg></div>
+      <figcaption class="cap">Vi fa male un dente? Nella <a href="#richiesta">richiesta di appuntamento</a> lo potete indicare con un tocco.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec alt" id="cure" aria-labelledby="h-c">
+  <div class="w">
+    <h2 id="h-c">Le cure, con parole semplici.</h2>
+    <p class="sub">Endodonzia, conservativa, parodontologia: ecco cosa vogliono dire, prima ancora di sedersi sulla poltrona.</p>
+    <dl class="cure">
+      <div><dt>Visita e controllo</dt><dd>Si guarda la bocca, se serve si fa una radiografia, e si decide insieme cosa fare e in che ordine.</dd></div>
+      <div><dt>Igiene professionale</dt><dd>La pulizia dei denti in studio: toglie placca e tartaro dove lo spazzolino non arriva.</dd></div>
+      <div><dt>Conservativa</dt><dd>La cura della carie: si toglie la parte rovinata del dente e la si chiude con un'otturazione.</dd></div>
+      <div><dt>Endodonzia</dt><dd>La devitalizzazione: si cura l'interno del dente quando il nervo è infiammato.</dd></div>
+      <div><dt>Parodontologia</dt><dd>La cura delle gengive e dell'osso che tengono fermi i denti.</dd></div>
+      <div><dt>Protesi</dt><dd>Corone, ponti e protesi mobili, per sostituire denti rovinati o mancanti.</dd></div>
+      <div><dt>Implantologia</dt><dd>Una radice artificiale inserita nell'osso, che sostiene un dente nuovo.</dd></div>
+      <div><dt>Bambini</dt><dd>Visite e cure per i più piccoli, a partire dal primo controllo.</dd></div>
+    </dl>
+    <p class="fine">Elenco e testi d'esempio: le cure e le parole le scegliamo con voi.</p>
+  </div>
+</section>
+
+<section class="sec" id="richiesta" aria-labelledby="h-r">
+  <div class="w">
+    <h2 id="h-r">Chiedere un appuntamento.</h2>
+    <p class="sub">Tre domande e la richiesta è pronta: si apre un'email già scritta, la rileggete e la inviate voi. Lo studio vi richiama per fissare giorno e ora.</p>
+    <div class="req">
+      <div class="steps">
+        <div class="step"><h3><span>Per cosa venite?</span></h3><div class="chips" id="why" role="group" aria-label="Motivo"></div><p class="urg" id="urg" hidden>Se il dolore è forte non aspettate l'email: chiamate lo studio allo <a class="num" href="tel:+390445951081">0445 951081</a>.</p></div>
+        <div class="step" id="stepWhere" hidden><h3><span>Dove? <small>(se lo sapete)</small></span></h3>
+          <div class="mouth" id="mouth">
+            <div class="frame"><svg id="mfilm" viewBox="0 0 640 300" aria-hidden="true" focusable="false"></svg>
+              <button type="button" class="qb" data-q="2"><span>In alto a sinistra</span></button>
+              <button type="button" class="qb" data-q="1"><span>In alto a destra</span></button>
+              <button type="button" class="qb" data-q="3"><span>In basso a sinistra</span></button>
+              <button type="button" class="qb" data-q="4"><span>In basso a destra</span></button>
+            </div>
+            <div class="sides" aria-hidden="true"><span>la vostra sinistra</span><span>la vostra destra</span></div>
+          </div>
+          <div class="teeth" id="teeth" role="group" aria-label="Dente" hidden></div>
+          <p class="where" id="where" aria-live="polite"></p>
+          <p class="sl" id="slb">Da quando?</p><div class="chips" id="since" role="group" aria-labelledby="slb"></div>
+          <button type="button" class="btn ghost sm back" id="all" hidden>Torna a tutta la bocca</button>
+        </div>
+        <div class="step"><h3><span>Quando vi è comodo? <small>(anche più giorni)</small></span></h3><div class="chips" id="days" role="group" aria-label="Giorni"></div><div class="chips" id="part" role="group" aria-label="Momento della giornata" style="margin-top:8px"></div></div>
+        <div class="step"><h3><span>Chi siete</span></h3>
+          <div class="f2">
+            <div class="fld"><label for="nm">Nome e cognome</label><input type="text" id="nm" autocomplete="name" maxlength="60"></div>
+            <div class="fld"><label for="ph">Telefono, per essere richiamati</label><input type="tel" id="ph" autocomplete="tel" maxlength="20" inputmode="tel"></div>
+          </div>
+          <div class="chips" id="old" role="group" aria-label="Siete già pazienti?" style="margin-top:14px"></div>
+        </div>
+      </div>
+      <aside class="mail" aria-live="polite">
+        <header><small>A: info@studiocariolato.it</small><b id="subj"></b></header>
+        <pre id="body"></pre>
+        <div class="act"><a class="btn" id="send" href="#">Apri l'email già scritta</a><p>Preferite telefonare? <a class="num" href="tel:+390445951081">0445 951081</a></p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="studio" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Orari e contatti</h2>
+    <div class="info">
+      <div>
+        <h3>Quando siamo in studio</h3>
+        <table class="hours"><caption class="fine" style="caption-side:bottom;text-align:left">Orari d'esempio, da sostituire con i vostri.</caption>
+          <tr><th scope="row">Lunedì e mercoledì</th><td><span>9:00–12:30</span><span>14:30–19:00</span></td></tr>
+          <tr><th scope="row">Martedì e giovedì</th><td>14:30–19:00</td></tr>
+          <tr><th scope="row">Venerdì</th><td>9:00–12:30</td></tr>
+          <tr><th scope="row">Sabato e domenica</th><td>chiuso</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Dove e come scriverci</h3>
+        <div class="ct">
+          <a href="tel:+390445951081"><span>Telefono</span><b class="num">0445 951081</b></a>
+          <a href="mailto:info@studiocariolato.it?subject=Informazioni"><span>Email</span><b>info@studiocariolato.it</b></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Viale%20Tassoni%2019%2C%2036073%20Cornedo%20Vicentino%20VI" target="_blank" rel="noopener"><span>Indirizzo</span><b>Viale Tassoni 19</b></a>
+        </div>
+        <p class="fine">36073 Cornedo Vicentino (VI). Il link apre la mappa con le indicazioni.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="legal"><div class="w"><span>Studio dentistico Dott. Vico Cariolato, Viale Tassoni 19, 36073 Cornedo Vicentino (VI).</span><span>Iscrizione all'Albo degli Odontoiatri, autorizzazione sanitaria e partita IVA: da inserire.</span></div></footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito dello studio, con la richiesta di appuntamento già scritta.</h2>
+    <ul>
+      <li><b>Sito completo</b>Lo studio, le cure spiegate semplici, orari e come arrivare, sul vostro dominio studiocariolato.it.</li>
+      <li><b>Richiesta guidata</b>Motivo, dente, giorni comodi e telefono: l'email arriva allo studio già ordinata.</li>
+      <li><b>In regola</b>Testi informativi, senza promesse né prezzi promozionali, e i dati dell'Albo nel piè di pagina.</li>
+      <li><b>Aggiornabile da voi</b>Orari, ferie e avvisi li cambiate da soli, anche dal telefono.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per lo studio Cariolato. Testi delle cure e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var NS='http://www.w3.org/2000/svg';
+  /* forma dei denti: larghezza, corona, radice; dal centro verso il fondo */
+  var UP=[[30,30,44],[24,27,40],[26,32,56],[25,26,42],[24,25,42],[36,25,36],[34,24,34],[30,22,30]];
+  var LO=[[21,27,40],[22,27,40],[25,31,50],[25,27,44],[25,26,44],[38,24,38],[36,23,36],[33,22,32]];
+  var NAME=['incisivo centrale','incisivo laterale','canino','primo premolare','secondo premolare','primo molare','secondo molare','dente del giudizio'];
+  var QN={1:'in alto a destra',2:'in alto a sinistra',3:'in basso a sinistra',4:'in basso a destra'};
+  function shape(w,ch,rl,two){var a=w/2,f=function(v){return v.toFixed(1)};
+    var d='M'+f(-a+3)+' 0 Q0 4 '+f(a-3)+' 0 Q'+f(a+1)+' '+f(-ch/2)+' '+f(a-1)+' '+f(-ch);
+    if(two)d+=' Q'+f(a-2)+' '+f(-ch-rl*.5)+' '+f(w*.3)+' '+f(-ch-rl)+' Q'+f(w*.22)+' '+f(-ch-rl-2)+' '+f(w*.14)+' '+f(-ch-rl*.9)+' Q'+f(w*.06)+' '+f(-ch-rl*.55)+' 0 '+f(-ch-rl*.45)+' Q'+f(-w*.06)+' '+f(-ch-rl*.55)+' '+f(-w*.14)+' '+f(-ch-rl*.9)+' Q'+f(-w*.22)+' '+f(-ch-rl-2)+' '+f(-w*.3)+' '+f(-ch-rl)+' Q'+f(-a+2)+' '+f(-ch-rl*.5)+' '+f(-a+1)+' '+f(-ch);
+    else d+=' Q'+f(w/3)+' '+f(-ch-rl*.6)+' '+f(w*.1)+' '+f(-ch-rl)+' Q0 '+f(-ch-rl-3)+' '+f(-w*.1)+' '+f(-ch-rl)+' Q'+f(-w/3)+' '+f(-ch-rl*.6)+' '+f(-a+1)+' '+f(-ch);
+    return d+' Q'+f(-a-1)+' '+f(-ch/2)+' '+f(-a+3)+' 0Z'}
+  function film(svg,scan){
+    var h='<defs><linearGradient id="gU'+(scan?'h':'m')+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C93D6" stop-opacity=".55"/><stop offset=".55" stop-color="#D9D3F7"/><stop offset="1" stop-color="#F7F5FF"/></linearGradient><linearGradient id="gL'+(scan?'h':'m')+'" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9C93D6" stop-opacity=".55"/><stop offset=".55" stop-color="#D9D3F7"/><stop offset="1" stop-color="#F7F5FF"/></linearGradient><radialGradient id="bn'+(scan?'h':'m')+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8C82D0" stop-opacity=".34"/><stop offset="1" stop-color="#8C82D0" stop-opacity="0"/></radialGradient>'+(scan?'<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1EEFF" stop-opacity="0"/><stop offset=".7" stop-color="#F1EEFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>':'')+'</defs>';
+    var k=scan?'h':'m';
+    h+='<rect width="640" height="300" fill="#16123A"/><g class="zoom" id="z'+k+'"><ellipse cx="320" cy="152" rx="300" ry="128" fill="url(#bn'+k+')"/>';
+    h+='<path d="M48 108 C52 250 190 292 320 292 C450 292 588 250 592 108" fill="none" stroke="#C9C1F2" stroke-opacity=".16" stroke-width="12"/><path d="M84 66 C190 30 450 30 556 66" fill="none" stroke="#C9C1F2" stroke-opacity=".1" stroke-width="8"/>';
+    var g={up:'',lo:''};
+    [1,2,3,4].forEach(function(q){var upper=q<3,side=(q===1||q===4)?1:-1,T=upper?UP:LO,x=4;
+      T.forEach(function(t,i){var cx=x+t[0]/2;x+=t[0]+2;var dx=side*cx,y=(upper?148:157)-22*Math.pow(dx/250,2),ang=Math.atan(-2*22*dx/62500)*180/Math.PI;
+        var tr='translate('+(320+dx).toFixed(1)+' '+y.toFixed(1)+') rotate('+ang.toFixed(2)+')'+(upper?'':' scale(1 -1)');
+        g[upper?'up':'lo']+='<path class="tooth" data-fdi="'+q+(i+1)+'" transform="'+tr+'" d="'+shape(t[0],t[1],t[2],i>4)+'" fill="url(#g'+(upper?'U':'L')+k+')"/>'})});
+    h+='<g class="up">'+g.up+'</g><g class="low">'+g.lo+'</g></g>';
+    if(scan)h+='<g class="scan"><rect x="-6" y="0" width="700" height="300" fill="#16123A"/><rect x="-26" y="0" width="22" height="300" fill="url(#bar)"/></g>';
+    svg.innerHTML=h}
+  film($('hfilm'),true);film($('mfilm'),false);
+
+  /* stato della richiesta */
+  var W=[['Controllo e pulizia','un controllo e la pulizia dei denti'],['Dolore o fastidio','dolore o fastidio a un dente'],['Dente rotto o otturazione caduta','un dente rotto o un\'otturazione caduta'],['Protesi o apparecchio','un problema alla protesi o all\'apparecchio'],['Prima visita','una prima visita'],['Altro','altro (vi spiego al telefono)']];
+  var DAYS=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'],PART=['Mattina','Pomeriggio','Indifferente'],SINCE=['Da oggi','Da qualche giorno','Da settimane'];
+  var st={why:0,q:0,t:0,since:-1,days:[],part:2,old:-1};
+  function chips(id,items,on,pick,multi){var el=$(id);el.innerHTML=items.map(function(t,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+on(i)+'">'+t+'</button>'}).join('');el.onclick=function(e){var b=e.target.closest('button');if(!b)return;pick(+b.getAttribute('data-i'));draw()}}
+  var mf=$('mfilm'),zm=$('zm'),mouth=$('mouth');
+  function setZoom(){
+    var s=1.75,cx=320+((st.q===1||st.q===4)?125:-125),cy=st.q&&st.q<3?110:196;
+    zm.style.transform=st.q?'translate('+(320-s*cx).toFixed(1)+'px,'+(150-s*cy).toFixed(1)+'px) scale('+s+')':'none';
+    mouth.classList.toggle('zoomed',!!st.q);
+    mf.querySelectorAll('.tooth').forEach(function(p){var f=+p.getAttribute('data-fdi');p.classList.toggle('on',f===st.q*10+st.t&&!!st.t);p.style.opacity=st.q&&Math.floor(f/10)!==st.q?'.25':''});
+  }
+  function teeth(){
+    var el=$('teeth');if(!st.q){el.hidden=true;return}el.hidden=false;
+    var right=st.q===1||st.q===4,upper=st.q<3,ord=right?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1],T=upper?UP:LO;
+    el.innerHTML=ord.map(function(i){var t=T[i-1];return '<button type="button" class="tb" data-t="'+i+'" aria-pressed="'+(st.t===i)+'"><svg viewBox="'+(-t[0]/2-3)+' '+(upper?-(t[1]+t[2]+6):-6)+' '+(t[0]+6)+' '+(t[1]+t[2]+12)+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path transform="'+(upper?'':'scale(1 -1)')+'" d="'+shape(t[0],t[1],t[2],i>5)+'"/></svg><b>'+st.q+i+'</b>'+NAME[i-1]+'</button>'}).join('');
+  }
+  function whereTxt(){if(!st.q)return '';return st.t?'Dente '+st.q+st.t+': '+NAME[st.t-1]+', '+QN[st.q]+'.':'Zona: '+QN[st.q]+'. Toccate il dente, se lo riconoscete.'}
+  function draw(){
+    chips('why',W.map(function(w){return w[0]}),function(i){return i===st.why},function(i){st.why=i;if(i!==1&&i!==2){st.q=0;st.t=0}});
+    var pain=st.why===1||st.why===2;$('stepWhere').hidden=!pain;$('urg').hidden=st.why!==1;
+    chips('since',SINCE,function(i){return i===st.since},function(i){st.since=st.since===i?-1:i});
+    chips('days',DAYS,function(i){return st.days.indexOf(i)>-1},function(i){var k=st.days.indexOf(i);if(k>-1)st.days.splice(k,1);else{st.days.push(i);st.days.sort()}});
+    chips('part',PART,function(i){return i===st.part},function(i){st.part=i});
+    chips('old',['Sono già paziente','È la prima volta'],function(i){return i===st.old},function(i){st.old=st.old===i?-1:i});
+    $('all').hidden=!st.q;teeth();setZoom();$('where').textContent=pain?whereTxt():'';
+    mail();
+  }
+  function mail(){
+    var nm=$('nm').value.trim(),ph=$('ph').value.trim(),pain=st.why===1||st.why===2,L=[];
+    L.push('Buongiorno,');
+    L.push('vorrei un appuntamento per '+W[st.why][1]+'.');
+    if(pain&&(st.q||st.since>-1)){var w=st.q?(st.t?'dente '+st.q+st.t+' ('+NAME[st.t-1]+', '+QN[st.q]+')':QN[st.q]):'';L.push('Dove: '+(w||'non so dirlo')+(st.since>-1?'. '+SINCE[st.since]+'.':'.'))}
+    var dd=st.days.map(function(i){return DAYS[i].toLowerCase()});
+    L.push('Mi è comodo: '+(dd.length?(dd.length>1?dd.slice(0,-1).join(', ')+' o '+dd[dd.length-1]:dd[0]):'qualsiasi giorno')+(st.part<2?', di '+PART[st.part].toLowerCase():'')+'.');
+    if(st.old===0)L.push('Sono già paziente dello studio.');if(st.old===1)L.push('È la prima volta che vengo da voi.');
+    L.push('');L.push('Nome: '+(nm||'…'));L.push('Telefono: '+(ph||'…'));L.push('');L.push('Grazie, attendo una vostra chiamata per fissare giorno e ora.');
+    var subj='Richiesta di appuntamento'+(nm?', '+nm:''),body=L.join('\n');
+    $('subj').textContent=subj;$('body').textContent=body;
+    $('send').href='mailto:info@studiocariolato.it?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
+  }
+  mouth.addEventListener('click',function(e){var b=e.target.closest('.qb');if(b){st.q=+b.getAttribute('data-q');st.t=0;draw();return}
+    var p=e.target.closest('.tooth');if(p&&st.q){var f=+p.getAttribute('data-fdi');if(Math.floor(f/10)===st.q){st.t=f%10;draw()}}});
+  $('teeth').addEventListener('click',function(e){var b=e.target.closest('.tb');if(!b)return;st.t=+b.getAttribute('data-t');draw()});
+  $('all').addEventListener('click',function(){st.q=0;st.t=0;draw()});
+  ['nm','ph'].forEach(function(id){$(id).addEventListener('input',mail)});
+  draw();
+})();
+</script>
+</body>
+</html>
