@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apulia Medical Center, poliambulatorio a Barletta: prenota una visita</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Lex;src:url(../lib/fonts/lexend-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* la segnaletica di un ambulatorio: blu Adriatico, giallo dei cartelli, la pietra chiara di Barletta */
+  --navy:#0E3550; --navy2:#0A2A40; --navy3:#174766; --sun:#F5C342; --stone:#EEF1EE; --sky:#DCE8EE; --ink:#0B1E2B; --mut:#4F6170; --pale:#B8C9D6;
+  --line:#0B1E2B26; --lineD:#ffffff26;
+  --f:Lex,system-ui,sans-serif; --pad:clamp(18px,4.5vw,64px);
+}
+html{scroll-padding-top:80px}
+[hidden]{display:none!important}
+body{font:360 17px/1.6 var(--f);color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.dk :focus-visible{outline-color:var(--sun)}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--f);font-weight:600;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px)}
+b,strong{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:4px;border:2px solid var(--sun);background:var(--sun);color:var(--navy);font:600 16.5px/1.2 var(--f);text-decoration:none;cursor:pointer;text-align:center}
+.btn.ol{background:transparent;color:#fff;border-color:#ffffff73}
+.btn.ol:hover{border-color:#fff}
+.btn.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.nl{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn svg{flex:none}
+.num{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:4px;background:var(--sun);color:var(--navy);font:700 20px/1 var(--f)}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bottom:1px solid var(--lineD)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand svg{flex:none}
+.brand b{font-size:19px;letter-spacing:-.02em;font-weight:600;line-height:1.1}
+.brand small{display:block;font-size:13.5px;color:var(--pale);font-weight:360;letter-spacing:0}
+.tops{display:flex;gap:8px}
+.tops a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:4px;border:2px solid #ffffff4d;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.tops a.y{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+
+/* apertura con il tabellone */
+.hero{background:var(--navy);color:#fff;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,100px)}
+.hg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:start}
+.hero h1{font-size:clamp(42px,5.6vw,80px);color:#fff;letter-spacing:-.04em}
+.hero .sub{margin-top:24px;max-width:44ch;font-size:clamp(17px,1.4vw,19.5px);color:#D3DEE6}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.addr{display:flex;gap:12px;align-items:flex-start;margin-top:40px;padding-top:22px;border-top:1px solid var(--lineD);color:#D3DEE6;font-size:16px;max-width:44ch}
+.addr svg{flex:none;margin-top:2px}
+
+.brd{background:var(--navy2);border:2px solid #ffffff1f;border-radius:6px;overflow:hidden}
+.brd header{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:2px solid var(--sun)}
+.brd header h2{font-size:21px;letter-spacing:-.01em;color:#fff}
+.brd header p{font-size:14.5px;color:var(--pale);margin-left:auto;text-align:right}
+.brd ul{margin:0}
+.brd button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:8px 18px;border:0;border-bottom:1px solid #ffffff17;background:transparent;color:#fff;font:400 17.5px/1.25 var(--f);text-align:left;cursor:pointer;position:relative}
+.brd button span{flex:1}
+.brd button svg{flex:none;color:var(--sun);transition:transform .25s}
+.brd button:hover{background:#ffffff0d}
+.brd button:hover svg{transform:translateX(4px)}
+.brd button[aria-pressed=true]{background:var(--sun);color:var(--navy);font-weight:600}
+.brd button[aria-pressed=true] svg{color:var(--navy)}
+.brd button:focus-visible{outline-offset:-4px}
+.brd li:last-child button{border-bottom:0}
+.brd .other span{color:var(--pale)}
+.brd .other[aria-pressed=true] span{color:var(--navy)}
+.brd footer{padding:12px 18px;font-size:14px;color:var(--pale);border-top:1px solid #ffffff17}
+/* il tabellone si accende riga per riga, una volta */
+.js .brd li{opacity:.16;transition:opacity .5s ease;transition-delay:calc(var(--i)*75ms + .35s)}
+.js .brd li button:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sun);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*75ms + .35s)}
+.js.is-in .brd li{opacity:1}
+.js.is-in .brd li button:before{transform:scaleY(1)}
+
+/* passi 2 e 3 */
+.book{background:var(--stone);padding:clamp(64px,8vw,110px) 0}
+.track{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 16px;border:2px solid var(--navy);border-radius:6px;background:#fff;font-size:16px}
+.track .num{width:32px;height:32px;font-size:17px}
+.track b{font-weight:600}
+.track a{margin-left:auto;color:var(--navy);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(36px,5vw,56px)}
+.st{display:flex;align-items:center;gap:14px}
+.st h2{font-size:clamp(28px,3.2vw,40px)}
+.qq{margin-top:30px;border:0;padding:0;min-width:0}
+.qq legend{font-weight:600;font-size:18px;padding:0;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.ch{position:relative}
+.ch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.ch span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border:2px solid var(--line);border-radius:4px;background:#fff;font-size:16px;cursor:pointer;text-align:center;line-height:1.2}
+.ch input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
+.ch input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.ch input:disabled+span{background:transparent;border-style:dashed;color:#6B7B88;cursor:not-allowed}
+.ch span:hover{border-color:var(--navy)}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cal .ch span{flex-direction:column;gap:2px;min-height:76px;padding:8px 2px}
+.cal small{font-size:13px;line-height:1.1}
+.cal b{font-size:24px;line-height:1;font-weight:600}
+.cal .ch input:checked+span small{color:#D3DEE6}
+.wk{grid-column:1/-1;font-size:14.5px;color:var(--mut);margin:8px 0 2px}
+.wk:first-child{margin-top:0}
+.note{font-size:14.5px;color:var(--mut);margin-top:12px}
+
+.tk{position:sticky;top:90px;background:#fff;border-radius:6px;border:2px solid var(--navy);overflow:hidden}
+.tk .hd{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--navy);color:#fff}
+.tk .hd .num{width:32px;height:32px;font-size:17px}
+.tk .hd h2{font-size:22px;letter-spacing:-.01em;color:#fff}
+.tk .bd{padding:18px}
+.fl{display:grid;grid-template-columns:1fr;gap:12px}
+.fl label{font-size:15px;color:var(--mut);display:block}
+.fl input{display:block;width:100%;margin-top:6px;min-height:50px;padding:0 14px;border:2px solid var(--line);border-radius:4px;font-size:17px;background:#fff;font-weight:360}
+.fl input:focus{outline:none;border-color:var(--navy)}
+.msg{margin-top:16px;padding:14px 16px;background:var(--sky);border-left:6px solid var(--sun);border-radius:2px;white-space:pre-line;font-size:16px;line-height:1.55}
+.go{display:grid;gap:8px;margin-top:16px}
+.go .btn{width:100%}
+.go .wa{background:#1F7A4D;border-color:#1F7A4D;color:#fff}
+.tk .fine{font-size:14px;color:var(--mut);margin-top:12px}
+
+/* cosa portare */
+.bring{padding:clamp(72px,9vw,120px) 0}
+.bring .lead{margin-top:16px;color:var(--mut);max-width:52ch;font-size:clamp(17px,1.35vw,19px)}
+.items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(32px,4.5vw,52px)}
+.items li{border-top:4px solid var(--navy);padding-top:18px}
+.items .pg{width:64px;height:64px;border-radius:6px;background:var(--navy);display:grid;place-items:center;color:#fff}
+.items h3{font-size:19px;letter-spacing:-.015em;margin-top:16px;line-height:1.25}
+.items p{font-size:15.5px;color:var(--mut);margin-top:6px}
+
+/* dove siamo */
+.where{background:var(--navy);color:#fff;padding:clamp(72px,9vw,120px) 0}
+.wg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:end}
+.sign{display:flex;align-items:stretch;border:2px solid #ffffff33;border-radius:6px;overflow:hidden;margin-top:28px}
+.sign .ar{flex:none;width:clamp(64px,9vw,110px);background:var(--sun);color:var(--navy);display:grid;place-items:center}
+.sign div{padding:clamp(16px,2.4vw,28px)}
+.sign b{display:block;font-size:clamp(28px,4vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.sign span{display:block;margin-top:8px;color:#D3DEE6;font-size:clamp(17px,1.5vw,20px)}
+.cts{display:grid;gap:8px}
+.cts a{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 16px;border:2px solid #ffffff33;border-radius:4px;text-decoration:none;font-weight:500;font-size:17px}
+.cts a:hover{border-color:#fff}
+.cts a small{display:block;font-weight:360;color:var(--pale);font-size:14px}
+.cts a svg{flex:none;color:var(--sun)}
+.cts a.y{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.cts a.y svg{color:var(--navy)}
+.cts a.y small{color:var(--navy3)}
+
+@media (max-width:980px){
+  .hg,.bg,.wg{grid-template-columns:1fr}
+  .tk{position:relative;top:0}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tops .lg{display:none}
+}
+@media (max-width:560px){
+  .brand small{display:none}
+  .brand b{font-size:17px}
+  .tops a{padding:0 12px}
+  .items{grid-template-columns:1fr}
+  .items li{display:grid;grid-template-columns:64px 1fr;gap:0 16px;align-items:start}
+  .items h3{margin-top:0}
+  .items li>div{grid-column:2}
+  .cal{gap:5px}
+  .cal b{font-size:21px}
+  .track a{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .brd li,.js .brd li button:before{transition:none;opacity:1;transform:none}
+  .brd button svg{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Apulia Medical Center" data-note="Anteprima preparata da Umbra per Apulia Medical Center. Indirizzo e contatti sono i vostri; l'elenco delle specialità e i testi sono d'esempio e li sostituiamo con i vostri.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="Apulia Medical Center, torna all'inizio"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#F5C342" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M10.4 3h9.2l6.4 6.4v9.2l-6.4 6.4h-9.2L4 18.6V9.4z"/><circle cx="15" cy="14" r="3.2" fill="#F5C342" stroke="none"/></svg><span><b>Apulia Medical Center</b><small>Poliambulatorio a Barletta</small></span></a>
+    <div class="tops">
+      <a class="lg" href="https://wa.me/393929152266" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="y" href="tel:+390883010203"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Chiama</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero dk" data-dark aria-labelledby="h1">
+  <div class="w hg">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Visite</span></span><span class="ln"><span class="li" style="--i:2">specialistiche</span></span><span class="ln"><span class="li" style="--i:3">a Barletta.</span></span></h1>
+      <p class="sub fx" style="--i:4">Prenoti in tre passi: scegli la specialità, poi i giorni che ti sono comodi, e il messaggio per la segreteria è già scritto. Lo mandi su WhatsApp o per email: ti rispondiamo per confermare giorno e ora.</p>
+      <div class="cta fx" style="--i:5"><a class="btn" href="#spec">Inizia dalla specialità</a><a class="btn ol" href="tel:+390883010203">Chiama 0883 010203</a></div>
+      <p class="addr fx" style="--i:6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5C342" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Via Luigi Romanelli 21, Barletta. Un solo indirizzo per visite ed esami.</span></p>
+    </div>
+    <div class="brd" id="spec">
+      <header><span class="num">1</span><h2>Scegli la specialità</h2></header>
+      <ul id="board"></ul>
+      <footer>Elenco d'esempio: lo completiamo con le vostre specialità e i vostri medici.</footer>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="prenota" aria-labelledby="h2b">
+  <div class="w">
+    <p class="track" aria-live="polite"><span class="num">1</span><span id="trk">Nessuna specialità scelta.</span><a href="#spec">Cambia specialità</a></p>
+    <div class="bg">
+      <div>
+        <div class="st"><span class="num">2</span><h2 id="h2b">Quando ti è comodo?</h2></div>
+        <fieldset class="qq">
+          <legend>È la prima volta da noi?</legend>
+          <div class="seg" id="tipo">
+            <label class="ch"><input type="radio" name="tipo" value="prima" checked><span>Sì, prima visita</span></label>
+            <label class="ch"><input type="radio" name="tipo" value="controllo"><span>No, è un controllo</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qq">
+          <legend>Giorni che preferisci, anche più di uno</legend>
+          <div class="cal" id="cal"></div>
+          <p class="note">È una preferenza, non ancora un appuntamento: la segreteria ti propone l'orario libero più vicino.</p>
+        </fieldset>
+        <fieldset class="qq">
+          <legend>Fascia oraria</legend>
+          <div class="seg" id="fa">
+            <label class="ch"><input type="radio" name="fa" value="di mattina"><span>Mattina</span></label>
+            <label class="ch"><input type="radio" name="fa" value="di pomeriggio"><span>Pomeriggio</span></label>
+            <label class="ch"><input type="radio" name="fa" value="" checked><span>Indifferente</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="tk" aria-labelledby="h3b">
+        <div class="hd"><span class="num">3</span><h2 id="h3b">Il messaggio è pronto</h2></div>
+        <div class="bd">
+          <div class="fl">
+            <label>Nome e cognome<input id="nome" autocomplete="name" placeholder="Facoltativo"></label>
+          </div>
+          <fieldset class="qq" style="margin-top:14px">
+            <legend style="font-size:15px;font-weight:360;color:var(--mut);margin-bottom:8px">La visita è per</legend>
+            <div class="seg" id="chi">
+              <label class="ch"><input type="radio" name="chi" value="me" checked><span>Me</span></label>
+              <label class="ch"><input type="radio" name="chi" value="fam"><span>Un familiare</span></label>
+            </div>
+          </fieldset>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="go">
+            <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Invia su WhatsApp</a>
+            <a class="btn nl" id="em" href="#">Invia per email</a>
+            <a class="btn nl" href="tel:+390883010203">Oppure chiama 0883 010203</a>
+          </div>
+          <p class="fine">WhatsApp al 392 915 2266, email a info@apuliamedicalcenter.it. Il messaggio parte dal tuo telefono: questa pagina non conserva nessun dato.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="bring" aria-labelledby="hbr">
+  <div class="w">
+    <h2 id="hbr">Il giorno della visita, porta con te</h2>
+    <p class="lead">Poche cose, ma fanno risparmiare tempo a te e al medico.</p>
+    <ul class="items">
+      <li><span class="pg"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="30" height="21" rx="2.5"/><circle cx="12" cy="17" r="3.4"/><path d="M6.8 25c1-3 3-4.4 5.2-4.4s4.2 1.4 5.2 4.4M21 15h8M21 20h6"/></svg></span><div><h3>Documento d'identità</h3><p>Carta d'identità o patente, valida.</p></div></li>
+      <li><span class="pg"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="30" height="21" rx="2.5"/><path d="M3 14h30"/><rect x="7" y="19" width="7" height="5" rx="1"/><path d="M18 21h10"/></svg></span><div><h3>Tessera sanitaria</h3><p>Serve anche per la detrazione delle spese mediche.</p></div></li>
+      <li><span class="pg"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h13l7 7v23H9z"/><path d="M22 3v7h7M13 17h12M13 22h12M13 27h7"/></svg></span><div><h3>Richiesta del medico</h3><p>Se il tuo medico te l'ha fatta.</p></div></li>
+      <li><span class="pg"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10a2 2 0 0 1 2-2h8l3 3h15a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 16h30"/></svg></span><div><h3>Esami e referti</h3><p>Quelli precedenti che riguardano il motivo della visita.</p></div></li>
+      <li><span class="pg"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="26" height="11" rx="5.5" transform="rotate(-35 18 18.5)"/><path d="M14 11.8l6.3 9"/></svg></span><div><h3>Farmaci che prendi</h3><p>Un elenco con nomi e dosi, anche scritto sul telefono.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="where dk" data-dark aria-labelledby="hw">
+  <div class="w wg">
+    <div>
+      <h2 id="hw">Dove siamo</h2>
+      <div class="sign">
+        <span class="ar"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <div><b>Via Luigi Romanelli 21</b><span>76121 Barletta (BT)</span></div>
+      </div>
+    </div>
+    <div class="cts">
+      <a class="y" href="https://maps.app.goo.gl/AvN7xiVCaghs956U7" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Apri in Google Maps<small>indicazioni stradali</small></span></a>
+      <a href="tel:+390883010203"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0883 010203<small>telefono fisso</small></span></a>
+      <a href="https://wa.me/393929152266" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>392 915 2266<small>cellulare e WhatsApp</small></span></a>
+      <a href="mailto:info@apuliamedicalcenter.it?subject=Informazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@apuliamedicalcenter.it<small>email</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del poliambulatorio, con la prenotazione guidata.</h2>
+    <ul>
+      <li><b>Il sito del centro</b>Specialità, medici, esami, dove siamo e contatti, con i vostri testi e il vostro logo.</li>
+      <li><b>Prenotazione in tre passi</b>Specialità, giorni e fascia oraria: alla segreteria arriva un messaggio WhatsApp o un'email già scritti.</li>
+      <li><b>Una pagina per ogni specialità</b>Cosa si fa in visita e chi la fa, in parole semplici e nel rispetto delle regole sulla pubblicità sanitaria.</li>
+      <li><b>Aggiornabile da voi</b>Aggiungete una specialità o un medico in pochi minuti; dominio e accessi restano a vostro nome.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Apulia Medical Center. Specialità e testi d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  /* elenco d'esempio, in ordine alfabetico come su un tabellone */
+  var S=[['Cardiologia','una visita cardiologica'],['Dermatologia','una visita dermatologica'],['Ecografie','un\'ecografia'],['Endocrinologia','una visita endocrinologica'],['Gastroenterologia','una visita gastroenterologica'],['Ginecologia','una visita ginecologica'],['Neurologia','una visita neurologica'],['Oculistica','una visita oculistica'],['Ortopedia','una visita ortopedica'],['Otorinolaringoiatria','una visita otorinolaringoiatrica'],['Urologia','una visita urologica'],['Non so quale specialista','un consiglio su quale specialista vedere']];
+  var arr='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  $('board').innerHTML=S.map(function(s,i){return '<li style="--i:'+i+'"><button type="button" aria-pressed="false" data-i="'+i+'"'+(i===S.length-1?' class="other"':'')+'><span>'+s[0]+'</span>'+arr+'</button></li>'}).join('');
+  var cur=-1;
+  $('board').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-i');
+    $('board').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd();
+    setTimeout(function(){U.scrollTo($('prenota'))},220)});
+
+  /* i prossimi dodici giorni feriali, festività nazionali escluse */
+  var GG=['dom','lun','mar','mer','gio','ven','sab'],GF=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],MF=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var FEST=['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'];
+  var d=new Date();d.setHours(12,0,0,0);var days=[];
+  while(days.length<12){d=new Date(d.getTime()+864e5);if(d.getDay()!==0)days.push(new Date(d))}
+  var html='',lastWk=-1;
+  days.forEach(function(x,i){
+    var monday=new Date(x.getTime()-((x.getDay()+6)%7)*864e5),wk=monday.getTime();
+    if(wk!==lastWk){html+='<p class="wk">'+(lastWk<0?'Settimana dal ':'Settimana dal ')+monday.getDate()+' '+MF[monday.getMonth()]+'</p>';lastWk=wk;
+      for(var p=1;p<((x.getDay()+6)%7)+1;p++)html+='<span aria-hidden="true"></span>'}
+    var fe=FEST.indexOf((x.getMonth()+1)+'-'+x.getDate())>-1;
+    html+='<label class="ch"><input type="checkbox" value="'+i+'"'+(fe?' disabled':'')+'><span><small>'+GG[x.getDay()]+'</small><b>'+x.getDate()+'</b><small>'+(fe?'festivo':MM[x.getMonth()])+'</small></span></label>';
+  });
+  $('cal').innerHTML=html;
+
+  function val(n){var x=document.querySelector('input[name='+n+']:checked');return x?x.value:''}
+  function upd(){
+    var s=cur>-1?S[cur]:null,fam=val('chi')==='fam',nome=$('nome').value.trim();
+    $('trk').innerHTML=s?'Specialità scelta: <b>'+s[0]+'</b>':'Nessuna specialità scelta: <b>toccane una sul tabellone</b>';
+    var sel=[].filter.call($('cal').querySelectorAll('input'),function(x){return x.checked}).map(function(x){return days[+x.value]});
+    var one=sel.every(function(x){return x.getMonth()===(sel[0]||x).getMonth()});
+    var dd=sel.map(function(x,i){return GF[x.getDay()]+' '+x.getDate()+(!one||i===sel.length-1?' '+MF[x.getMonth()]:'')});
+    var when=dd.length?(dd.length<2?dd[0]:dd.slice(0,-1).join(', ')+' o '+dd[dd.length-1]):'il primo giorno disponibile';
+    var fa=val('fa');
+    var t='Buongiorno, vorrei prenotare '+(s?s[1]:'una visita specialistica')+(fam?' per un mio familiare':'')+'.\n'+
+      (val('tipo')==='prima'?'È la prima volta da voi.':'Si tratta di una visita di controllo.')+'\n'+
+      'Mi andrebbe bene '+when+(fa?', '+fa:'')+'.'+
+      (nome?'\nMi chiamo '+nome+'.':'')+'\nGrazie!';
+    $('msg').textContent=t;
+    $('wa').href='https://wa.me/393929152266?text='+encodeURIComponent(t);
+    $('em').href='mailto:info@apuliamedicalcenter.it?subject='+encodeURIComponent('Richiesta visita: '+(s?s[0].toLowerCase():'specialistica'))+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+  }
+  document.querySelector('.book').addEventListener('change',upd);
+  $('nome').addEventListener('input',upd);
+  upd();
+})();
+</script>
+</body>
+</html>
