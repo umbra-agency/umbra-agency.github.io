@@ -126,6 +126,8 @@ button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;paddin
 .mail .mh dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .mail .mb{padding:14px;font-size:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .send{width:100%;margin-top:14px;min-height:58px}
+.send.cp{margin-top:8px;min-height:52px;font-size:16px;background:var(--pap)}
+#nt:empty{display:none}
 .alt{margin-top:10px;font-size:16px;color:var(--mut);text-align:center}
 .alt a{color:var(--wal);font-weight:600;display:inline-block;padding:10px 4px}
 .blk[hidden],.inp[hidden],.cntr[hidden],.opts[hidden]{display:none}
@@ -237,6 +239,8 @@ button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;paddin
         </div>
         <div class="mail" aria-live="polite"><dl class="mh"><dt>A</dt><dd>info@falegnameriarocco.it</dd><dt>Oggetto</dt><dd id="sb"></dd></dl><div class="mb" id="mb"></div></div>
         <a class="btn d send" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Apri l’email e allega le foto</a>
+        <button type="button" class="btn l send cp" id="cp">Copia il testo dell’email</button>
+        <p class="alt" id="nt" role="status"></p>
         <p class="alt">Preferisci parlarne a voce? <a href="tel:+390444610035">0444 610035</a></p>
       </div>
     </div>
@@ -361,7 +365,7 @@ button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;paddin
     upd()}
   function hl(K){[].forEach.call(document.querySelectorAll('#fig .dm'),function(g){g.classList.toggle('on',g.getAttribute('data-k')===K)});[].forEach.call(document.querySelectorAll('.inp'),function(r){r.classList.toggle('on',r.getAttribute('data-k')===K)})}
   function compose(){var t=T[S.t],c=$('cm').value.trim(),n=$('nm').value.trim(),tel=$('tl').value.trim(),L=['Buongiorno,','vorrei un preventivo per '+t.m+(t.q?' ('+S.q+' '+(S.q===1?'porta':'porte')+')':'')+'.',''];
-    if(t.d){L.push('Misure indicative:');t.d.forEach(function(d,i){var K=d[0],v=S.v[K];if(K==='B'&&S.t==='cuc'&&S.fo===0)return;L.push(K+'. '+d[1]+': '+(v?v+' cm':'da misurare'))});if(t.fo)L.push('Forma: '+t.fo[S.fo].toLowerCase());L.push('')}
+    if(t.d){L.push('Misure indicative:');t.d.forEach(function(d,i){var K=d[0],v=S.v[K];if(K==='B'&&S.t==='cuc'&&S.fo===0)return;L.push(K+'. '+d[1].replace(', se ad angolo','')+': '+(v?v+' cm':'da misurare'))});if(t.fo)L.push('Forma: '+t.fo[S.fo].toLowerCase());L.push('')}
     else{L.push('Il lavoro: '+(S.tx||'da raccontare al telefono'),'')}
     L.push('Legno e finitura: '+WD[S.wd][1]);L.push('Tempi: '+QD[S.qd][1]);if(c)L.push('Dove: '+c);
     var ph=t.ph.filter(function(p,i){return S.ph.indexOf(i)>-1});L.push('',ph.length?'Allego le foto: '+ph.map(function(p){return p.charAt(0).toLowerCase()+p.slice(1)}).join('; ')+'.':'Allego qualche foto dello spazio.');
@@ -388,6 +392,9 @@ button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;paddin
   ['cm','nm','tl'].forEach(function(id){$(id).addEventListener('input',upd)});
   $('tx').addEventListener('input',function(){S.tx=this.value.trim();upd()});
   $('wk').addEventListener('click',function(e){var a=e.target.closest('[data-pick]');if(a)setType(a.getAttribute('data-pick'))});
+  $('cp').addEventListener('click',function(){var c=compose(),t='A: info@falegnameriarocco.it\nOggetto: '+c.sub+'\n\n'+c.body,nt=$('nt');
+    function no(){nt.textContent='Seleziona il testo qui sopra e copialo a mano.'}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){nt.textContent='Testo copiato: incollalo in una nuova email e allega le foto.'},no);else no()});
   setType('cuc');
 })();
 </script>
