@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MP Dental, studio dentistico a Cernusco sul Naviglio dal 1953</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Pet;src:url(../lib/fonts/petrona-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Pet;src:url(../lib/fonts/petrona-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Pub;src:url(../lib/fonts/public-sans-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* il verde scuro della Martesana, il bianco smalto, la menta delle pareti dello studio, il rosa delle gengive solo dove si indica */
+  --g:#173F35; --g2:#24574A; --g3:#2E6B5B; --mint:#E4F0EB; --paper:#FAFCFB; --ink:#10211C; --mut:#4D635B;
+  --gum:#E8A09C; --gum2:#B9605B; --line:#10211C24; --lineD:#ffffff2e;
+  --h:Pet,Georgia,serif; --b:Pub,system-ui,sans-serif; --pad:clamp(18px,4.5vw,64px);
+}
+html{scroll-padding-top:84px}
+[hidden]{display:none!important}
+body{font:400 17px/1.62 var(--b);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--gum2);outline-offset:3px;border-radius:6px}
+.dk :focus-visible{outline-color:var(--gum)}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:-.012em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,64px);color:var(--g)}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--mut);max-width:54ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;border:1.5px solid var(--g);background:var(--g);color:#fff;font:600 16px/1.2 var(--b);text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--g)}
+.btn svg{flex:none}
+.btn:hover{background:var(--g2);border-color:var(--g2)}
+.btn.ghost:hover{background:#173F350d;border-color:var(--g)}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:#FAFCFBe8;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:background .35s,border-color .35s,color .35s}
+.scrolled .top{border-bottom-color:var(--line)}
+.on-dark .top{background:#173F35eb;color:#fff;border-bottom-color:var(--lineD)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:18px;height:68px}
+.mark{display:flex;align-items:baseline;gap:10px;padding:12px 0;text-decoration:none;white-space:nowrap}
+.mark b{font:500 25px/1 var(--h);letter-spacing:-.01em}
+.mark span{font-size:14px;color:var(--mut)}
+.on-dark .mark span{color:#C9DDD5}
+.nav{display:flex;gap:26px;font-size:15.5px}
+.nav a{text-decoration:none;padding:10px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap}
+.call .s{display:none}
+
+/* apertura: l'arcata si disegna dente per dente */
+.hero{padding:clamp(24px,4vw,40px) 0 clamp(48px,6vw,72px);overflow:hidden}
+.stage{position:relative;width:min(980px,100%);margin-inline:auto}
+.arch svg{width:100%;height:auto;overflow:visible}
+.arch .o{fill:none;stroke:var(--g3);stroke-width:var(--sw,.12);stroke-linejoin:round}
+.arch .f{fill:none;stroke:var(--g3);stroke-width:calc(var(--sw,.12)*.8);stroke-linecap:round;opacity:.55}
+.js .arch .o{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.25s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--d)*110ms + .15s)}
+.js .arch .f{opacity:0;transition:opacity 1s ease;transition-delay:calc(var(--d)*110ms + 1s)}
+.js.is-in .arch .o{stroke-dashoffset:0}
+.js.is-in .arch .f{opacity:.55}
+.hero-in{text-align:center}
+.hero h1{font-size:clamp(40px,5.3vw,74px);color:var(--g)}
+.hero .sub{max-width:44ch;margin:22px auto 0;font-size:clamp(17px,1.35vw,19px);color:var(--mut)}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+@media (min-width:1100px){
+  .stage{width:min(1180px,100%);aspect-ratio:var(--ar,1.9)}
+  .arch{position:absolute;inset:0}
+  .hero-in{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:57%}
+  .hero h1{font-size:clamp(44px,3.6vw,54px)}
+  .hero .sub{max-width:42ch;margin-top:18px}
+  .hero .cta{margin-top:26px}
+}
+@media (max-width:1099px){
+  .stage{width:min(620px,100%)}
+  .hero-in{margin-top:clamp(18px,3vw,30px)}
+}
+
+/* prima visita */
+.visit{background:var(--g);color:#EAF2EE;padding:clamp(64px,8vw,112px) 0}
+.visit h2{color:#fff}
+.visit .lead{color:#C9DDD5}
+.vg{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:start}
+.q{border:0;margin:40px 0 0;padding:0;min-width:0}
+.q legend{font:500 clamp(23px,2.2vw,28px)/1.2 var(--h);color:#fff;padding:0;margin-bottom:6px}
+.q .hint{color:#A9C7BB;font-size:15.5px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:12px;min-height:56px;height:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--lineD);background:#ffffff08;font-size:16px;line-height:1.3;cursor:pointer;transition:background .2s,border-color .2s}
+.opt span:before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #ffffff80;box-shadow:inset 0 0 0 4px var(--g);transition:background .2s,border-color .2s}
+.opt input[type=checkbox]+span:before{border-radius:5px}
+.opt input:checked+span{background:#ffffff14;border-color:var(--gum)}
+.opt input:checked+span:before{background:var(--gum);border-color:var(--gum)}
+.opt input:focus-visible+span{outline:3px solid var(--gum);outline-offset:2px}
+.opt span:hover{border-color:#ffffff66}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row .opt span{min-height:48px;padding:10px 14px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.days .opt span{justify-content:center;flex-direction:column;gap:6px;min-height:64px;padding:10px 4px;text-align:center}
+.days .opt span:before{width:14px;height:14px;box-shadow:inset 0 0 0 3px var(--g)}
+.tog{margin-top:18px}
+.tog .opt span{min-height:52px}
+.urg{margin-top:14px;padding:14px 16px;border-radius:12px;background:#E8A09C1f;border:1.5px solid #E8A09C66;color:#fff;font-size:16px}
+.urg a{color:#fff;font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fields label{display:block;font-size:15px;color:#C9DDD5}
+.fields input{display:block;width:100%;margin-top:6px;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--lineD);background:#ffffff0d;color:#fff;font-size:17px}
+.fields input::placeholder{color:#ffffff8c}
+.fields input:focus{outline:none;border-color:var(--gum)}
+.fields .age{grid-column:1/-1}
+
+/* la bocca */
+.mouth{position:relative;max-width:380px;margin:6px auto 0}
+.mouth svg{width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.mouth .o{fill:#ffffff10;stroke:#DCEBE4;stroke-width:1.3;vector-effect:non-scaling-stroke;transition:fill .25s,stroke .25s}
+.mouth .f{fill:none;stroke:#DCEBE4;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.5;stroke-linecap:round}
+.mouth .band{fill:none;stroke:var(--gum);stroke-opacity:0;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke;transition:stroke-opacity .25s}
+.mouth .band:hover{stroke-opacity:.16}
+.mouth .band.on{stroke-opacity:.92}
+.mouth .t{pointer-events:none}
+.mouth .t.on .o{fill:#FAFCFB;stroke:#9E4E4A}
+.mouth .t.on .f{stroke:#9E4E4A;opacity:.7}
+.mouth text{font:600 13px var(--b);fill:#A9C7BB}
+.mouth text.k{font:500 14px var(--h);font-style:italic;fill:#C9DDD5}
+.zones{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:16px}
+.zones>b{font-weight:400;font-size:15px;color:#A9C7BB}
+.zones .opt span{min-height:50px;padding:8px 6px;font-size:15.5px;justify-content:center;text-align:center}
+.zones .opt span:before{display:none}
+.zones .all{grid-column:1/-1}
+.zones .all span{justify-content:flex-start;padding:8px 14px}
+.zones .all span:before{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* il promemoria */
+.card{position:sticky;top:96px;background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(20px,2.6vw,32px);box-shadow:0 30px 60px -36px #000a}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--g)}
+.card .hd b{font:500 22px/1 var(--h);color:var(--g)}
+.card .hd span{font-size:14px;color:var(--mut)}
+.card h3{font:400 clamp(26px,2.4vw,32px)/1.1 var(--h);color:var(--g);margin-top:18px}
+.card dl{margin:14px 0 0;display:grid;gap:0}
+.card dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.card dt{color:var(--mut);font-size:15px}
+.card dd{margin:0;font-weight:600;font-size:16px}
+.card dd.no{font-weight:400;color:var(--mut)}
+.card .go{display:grid;gap:8px;margin-top:20px}
+.card .go .tw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card .go .btn{width:100%;padding:0 12px}
+.card .go .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.card details{margin-top:16px;font-size:15px;color:var(--mut)}
+.card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--g);font-weight:600}
+.card pre{white-space:pre-wrap;font:400 15px/1.55 var(--b);color:var(--ink);background:var(--mint);border-radius:10px;padding:12px 14px;margin:4px 0 0}
+.card .fine{margin-top:14px;font-size:14px;color:var(--mut)}
+
+/* cure */
+.cure{padding:clamp(72px,9vw,128px) 0}
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(24px,3.4vw,48px);margin-top:clamp(36px,5vw,60px)}
+.fam h3{font-size:clamp(25px,2.2vw,30px);color:var(--g);padding-bottom:12px;border-bottom:1.5px solid var(--g)}
+.fam details{border-bottom:1px solid var(--line)}
+.fam summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:6px 0;cursor:pointer;font-weight:600;font-size:17px}
+.fam summary::-webkit-details-marker{display:none}
+.fam summary i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--g3);position:relative}
+.fam summary i:before,.fam summary i:after{content:"";position:absolute;left:5px;right:5px;top:9.25px;height:1.5px;background:var(--g3);transition:transform .25s}
+.fam summary i:after{transform:rotate(90deg)}
+.fam details[open] summary i:after{transform:rotate(0)}
+.fam details p{padding:0 0 18px;color:var(--mut);font-size:16.5px;max-width:42ch}
+
+/* storia */
+.story{background:var(--mint);padding:clamp(72px,9vw,128px) 0}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:clamp(40px,5vw,64px);position:relative}
+.tl li{position:relative;padding-top:30px;border-top:1.5px solid var(--g)}
+.tl li:before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--mint);border:1.5px solid var(--g)}
+.tl b{display:block;font:400 clamp(44px,5vw,68px)/1 var(--h);color:var(--g);letter-spacing:-.02em}
+.tl h3{font:600 17px/1.35 var(--b);margin-top:14px;color:var(--ink)}
+.tl p{margin-top:8px;color:var(--mut);font-size:16.5px;max-width:38ch}
+.chairs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;color:var(--g3)}
+.chairs{gap:7px}
+.chairs svg{width:46px;height:38px}
+.chairs small{flex-basis:100%;font-size:14.5px;color:var(--mut)}
+
+/* persone */
+.team{padding:clamp(72px,9vw,128px) 0}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(36px,5vw,56px)}
+.tg h3{font:500 22px/1.2 var(--h);color:var(--g);padding-bottom:10px;border-bottom:1.5px solid var(--g)}
+.tg li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.tg li small{display:block;color:var(--mut);font-size:14.5px}
+.src{margin-top:26px;font-size:14.5px;color:var(--mut)}
+
+/* come arrivare */
+.where{background:var(--g);color:#EAF2EE;padding:clamp(72px,9vw,128px) 0}
+.where h2{color:#fff}
+.wg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.addr{font:400 clamp(24px,2.4vw,32px)/1.25 var(--h);color:#fff;margin-top:22px}
+.where .lead{color:#C9DDD5}
+.cts{display:grid;gap:8px;margin-top:28px;max-width:440px}
+.cts .btn{justify-content:flex-start;background:#ffffff0f;border-color:var(--lineD);color:#fff}
+.cts .btn:hover{background:#ffffff1f;border-color:#ffffff66}
+.cts .btn.pr{background:var(--paper);color:var(--g);border-color:var(--paper)}
+.cts .btn small{margin-left:auto;font-weight:400;color:#C9DDD5;font-size:14.5px}
+.cts .btn.pr small{color:var(--mut)}
+.line{background:#0f2c25;border:1px solid var(--lineD);border-radius:18px;padding:clamp(14px,2.4vw,28px)}
+.line svg{width:100%;height:auto}
+.line p{margin-top:10px;font-size:14.5px;color:#A9C7BB}
+
+@media (max-width:1020px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:879px){
+  .nav{display:none}
+  .vg,.wg{grid-template-columns:1fr}
+  .card{position:relative;top:0}
+  .tl{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .mark span{display:none}
+  .call .l{display:none}.call .s{display:inline}
+  .opts{grid-template-columns:1fr}
+  .fam,.tg{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .days .opt span{font-size:14.5px}
+  .card dl div{grid-template-columns:96px minmax(0,1fr)}
+  .card .go .tw{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .arch .o{stroke-dashoffset:0;transition:none}
+  .js .arch .f{opacity:.55;transition:none}
+  .top,.mouth .o,.mouth .band,.opt span{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per lo studio MP Dental" data-note="Anteprima preparata da Umbra per MP Dental. Storia, cure, équipe e contatti vengono dalla vostra pagina attuale; le descrizioni delle cure sono testi d'esempio, da rivedere con voi.">
+
+<header class="top">
+  <div class="w">
+    <a class="mark" href="#" aria-label="MP Dental, torna all'inizio"><b>MP Dental</b><span>Cernusco sul Naviglio</span></a>
+    <nav class="nav" aria-label="Sezioni"><a href="#visita">Prima visita</a><a href="#cure">Cure</a><a href="#studio">Lo studio</a><a href="#arrivare">Come arrivare</a></nav>
+    <a class="call" href="tel:+39029248889"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="l">02 9248889</span><span class="s">Chiama</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div class="stage" id="stage">
+      <div class="arch" aria-hidden="true"><svg id="heroArch"></svg></div>
+      <div class="hero-in">
+        <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Dentisti dal 1953,</span></span><span class="ln"><span class="li" style="--i:2">sempre al passo coi tempi</span></span><span class="ln"><span class="li" style="--i:3">per il tuo sorriso.</span></span></h1>
+        <p class="sub fx" style="--i:4">Lo studio dentistico di Cernusco sul Naviglio: sei riuniti attivi e professionisti per ogni branca dell'odontoiatria, a poche centinaia di metri dalla MM2.</p>
+        <div class="cta fx" style="--i:5"><a class="btn" href="#visita">Chiedi la prima visita</a><a class="btn ghost" href="tel:+39029248889">Chiama lo studio</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit dk" id="visita" data-dark aria-labelledby="hv">
+  <div class="w vg">
+    <div>
+      <h2 id="hv">Chiedi la prima visita</h2>
+      <p class="lead">Poche domande e il messaggio per la segreteria è pronto. Lo mandi tu, per email o al telefono: lo studio ti richiama per fissare giorno e ora.</p>
+
+      <fieldset class="q">
+        <legend>Per cosa vuoi venire?</legend>
+        <div class="opts" id="mot">
+          <label class="opt"><input type="radio" name="mot" value="igiene" checked><span>Controllo e pulizia dei denti</span></label>
+          <label class="opt"><input type="radio" name="mot" value="dolore"><span>Un dente mi fa male</span></label>
+          <label class="opt"><input type="radio" name="mot" value="rotto"><span>Dente rotto o otturazione caduta</span></label>
+          <label class="opt"><input type="radio" name="mot" value="manca"><span>Mi manca un dente</span></label>
+          <label class="opt"><input type="radio" name="mot" value="orto"><span>Apparecchio per i denti</span></label>
+          <label class="opt"><input type="radio" name="mot" value="bimbo"><span>Visita per un bambino</span></label>
+          <label class="opt"><input type="radio" name="mot" value="estetica"><span>Denti più bianchi o più regolari</span></label>
+          <label class="opt"><input type="radio" name="mot" value="altro"><span>Altro, lo spiego io</span></label>
+        </div>
+        <div class="tog"><label class="opt"><input type="checkbox" id="ansia"><span>Dal dentista mi agito: vorrei sapere del protossido d'azoto</span></label></div>
+      </fieldset>
+
+      <fieldset class="q" id="qZona" hidden>
+        <legend>Dove? Tocca la zona</legend>
+        <p class="hint">Come ti vedi allo specchio: la tua destra è a destra. Puoi sceglierne più di una.</p>
+        <div class="mouth"><svg id="mouth" role="img" aria-label="Schema dei denti, arcata superiore e inferiore"></svg></div>
+        <div class="zones" id="zones"></div>
+      </fieldset>
+
+      <fieldset class="q" id="qDa" hidden>
+        <legend>Da quanto?</legend>
+        <div class="row" id="da">
+          <label class="opt"><input type="radio" name="da" value="da oggi"><span>Da oggi</span></label>
+          <label class="opt"><input type="radio" name="da" value="da qualche giorno" checked><span>Da qualche giorno</span></label>
+          <label class="opt"><input type="radio" name="da" value="da più di una settimana"><span>Da più di una settimana</span></label>
+        </div>
+        <p class="urg" id="urg" hidden>Se il dolore è forte non aspettare l'email: chiama subito la segreteria al <a href="tel:+39029248889">02 9248889</a>.</p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Quando ti è più comodo?</legend>
+        <div class="days" id="days">
+          <label class="opt"><input type="checkbox" value="lunedì"><span>Lun</span></label>
+          <label class="opt"><input type="checkbox" value="martedì"><span>Mar</span></label>
+          <label class="opt"><input type="checkbox" value="mercoledì"><span>Mer</span></label>
+          <label class="opt"><input type="checkbox" value="giovedì"><span>Gio</span></label>
+          <label class="opt"><input type="checkbox" value="venerdì"><span>Ven</span></label>
+        </div>
+        <div class="row" id="fascia">
+          <label class="opt"><input type="radio" name="fa" value="di mattina"><span>Mattina</span></label>
+          <label class="opt"><input type="radio" name="fa" value="di pomeriggio"><span>Pomeriggio</span></label>
+          <label class="opt"><input type="radio" name="fa" value="" checked><span>Indifferente</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Chi ti richiamiamo?</legend>
+        <div class="fields">
+          <label>Nome e cognome<input id="nome" autocomplete="name" placeholder="Facoltativo"></label>
+          <label>Telefono<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Facoltativo"></label>
+          <label class="age" id="ageW" hidden>Quanti anni ha il bambino?<input id="age" inputmode="numeric" maxlength="2" placeholder="Per esempio 7"></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="card" aria-live="polite" aria-labelledby="hc">
+      <div class="hd"><b>MP Dental</b><span>Segreteria</span></div>
+      <h3 id="hc">Richiesta di prima visita</h3>
+      <dl id="sum"></dl>
+      <div class="go">
+        <a class="btn" id="mail" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Invia l'email alla segreteria</a>
+        <div class="tw"><a class="btn ghost" href="tel:+39029248889">Chiama 02 9248889</a><a class="btn ghost" href="tel:+39029238808">Chiama 02 9238808</a></div>
+      </div>
+      <details><summary>Leggi il messaggio completo</summary><pre id="txt"></pre></details>
+      <p class="fine">L'email parte dal tuo telefono o computer, verso segreteria@mpdentalsrl.it: questa pagina non conserva nessun dato.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="cure" id="cure" aria-labelledby="hcu">
+  <div class="w">
+    <h2 id="hcu">Le cure</h2>
+    <p class="lead">Quattordici cure, dalla pulizia dei denti all'implantologia, tutte nello stesso studio. Tocca una voce per leggere in breve di cosa si tratta.</p>
+    <div class="fam">
+      <div><h3>Prevenzione</h3>
+        <details><summary>Igiene orale<i></i></summary><p>Pulizia professionale e consigli pratici per curare denti e gengive a casa, tra un controllo e l'altro.</p></details>
+        <details><summary>Radiologia<i></i></summary><p>Le radiografie che servono al dentista per vedere quello che a occhio non si vede, solo quando sono utili alla diagnosi.</p></details>
+      </div>
+      <div><h3>Curare il dente</h3>
+        <details><summary>Odontoiatria conservativa<i></i></summary><p>Otturazioni e ricostruzioni per curare carie e piccole fratture, conservando il dente.</p></details>
+        <details><summary>Endodonzia<i></i></summary><p>La devitalizzazione: si cura l'interno del dente quando la polpa è infiammata o infetta.</p></details>
+        <details><summary>Parodontologia<i></i></summary><p>La cura delle gengive e dei tessuti che sostengono il dente.</p></details>
+        <details><summary>Chirurgia orale<i></i></summary><p>Estrazioni, compresi i denti del giudizio, e piccoli interventi in studio.</p></details>
+      </div>
+      <div><h3>Sostituire un dente</h3>
+        <details><summary>Implantologia<i></i></summary><p>Una radice artificiale al posto di quella mancante, su cui si fissa il nuovo dente.</p></details>
+        <details><summary>Protesi<i></i></summary><p>Corone, ponti e protesi, fisse o mobili, per tornare a masticare e sorridere con sicurezza.</p></details>
+      </div>
+      <div><h3>Allineamento e masticazione</h3>
+        <details><summary>Ortodonzia<i></i></summary><p>Apparecchi fissi o mobili per correggere la posizione dei denti e il modo in cui chiudono.</p></details>
+        <details><summary>Gnatologia<i></i></summary><p>Disturbi dell'articolazione della mandibola, bruxismo e dolori legati alla masticazione.</p></details>
+      </div>
+      <div><h3>Estetica del sorriso</h3>
+        <details><summary>Faccette estetiche<i></i></summary><p>Sottili lamine applicate sui denti davanti per correggerne forma o colore.</p></details>
+        <details><summary>Sbiancamento dentale<i></i></summary><p>Schiarire il colore dei denti, dopo una visita che valuta se è indicato per te.</p></details>
+      </div>
+      <div><h3>Bambini e comfort</h3>
+        <details><summary>Pedodonzia<i></i></summary><p>Le cure per i più piccoli, con tempi e modi pensati per loro.</p></details>
+        <details><summary>Protossido d'azoto<i></i></summary><p>Una sedazione leggera, da svegli, per affrontare le cure con più tranquillità.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="studio" aria-labelledby="hs">
+  <div class="w">
+    <h2 id="hs">Una storia lunga un milione di sorrisi</h2>
+    <p class="lead">Lo studio è cresciuto soprattutto con il passaparola: pazienti che portano altri pazienti, famiglie che tornano da una generazione all'altra.</p>
+    <ol class="tl">
+      <li><b>1953</b><h3>In piazza Padre Giuliani</h3><p>Lo studio nasce nel centro storico di Cernusco sul Naviglio, con due riuniti.</p><div class="chairs" data-n="2"></div></li>
+      <li><b>2011</b><h3>Al Parco dei Germani</h3><p>Il trasferimento nel complesso residenziale di via Cavour: ampio parcheggio e la MM2 a poche centinaia di metri.</p></li>
+      <li><b>Oggi</b><h3>Sei riuniti, ogni branca</h3><p>Figure professionali che coprono ogni branca dell'odontoiatria e si aggiornano con corsi di formazione.</p><div class="chairs" data-n="6"></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="team" aria-labelledby="ht">
+  <div class="w">
+    <h2 id="ht">Chi trovi in studio</h2>
+    <p class="lead">Ventitré persone tra odontoiatri, igienisti, segreteria e assistenti alla poltrona.</p>
+    <div class="tg">
+      <div><h3>Odontoiatri e medici</h3><ul>
+        <li>Dott. Luca Manzini<small>medico chirurgo</small></li><li>Dott. Giuliano Pastori<small>odontoiatra</small></li><li>Dott. Sauro Pastori<small>odontoiatra</small></li><li>Dott. Marco Negro<small>medico chirurgo</small></li><li>Dott.ssa Laura Ghidotti<small>odontoiatra</small></li><li>Dott. Simone Manzini<small>odontoiatra</small></li><li>Dott.ssa Stefania Ambrogio<small>odontoiatra</small></li>
+      </ul></div>
+      <div><h3>Igiene dentale</h3><ul>
+        <li>Dott.ssa Chiara Severin</li><li>Dott.ssa Luciana Maida</li><li>Dott.ssa Ilaria Calabretta</li><li>Dott.ssa Lucrezia Ferrante</li><li>Dott. Marco Strada</li><li>Dott. Samuele Quercia</li>
+      </ul></div>
+      <div><h3>Segreteria</h3><ul>
+        <li>Paola Fioretti</li><li>Simona Brambilla</li><li>Martina Vitali</li><li>Sarah Russo</li>
+      </ul></div>
+      <div><h3>Assistenti alla poltrona</h3><ul>
+        <li>Rita Serati</li><li>Desirè Zenaro</li><li>Vincenza Farina</li><li>Simona Seregni</li><li>Simona Tresoldi</li><li>Nadia Salomoni</li>
+      </ul></div>
+    </div>
+    <p class="src">Nomi e ruoli come compaiono oggi sulla pagina dello studio.</p>
+  </div>
+</section>
+
+<section class="where dk" id="arrivare" data-dark aria-labelledby="hw">
+  <div class="w wg">
+    <div>
+      <h2 id="hw">Come arrivare</h2>
+      <p class="addr">Via Camillo Benso Conte di Cavour 75, scala F<br>20063 Cernusco sul Naviglio (MI)</p>
+      <p class="lead">Nel complesso residenziale Parco dei Germani, con ampio parcheggio. In metropolitana: linea verde, fermate Cernusco sul Naviglio e Villa Fiorita.</p>
+      <div class="cts">
+        <a class="btn pr" href="https://www.google.com/maps/search/?api=1&amp;query=MP%20Dental%20Via%20Cavour%2075%20Cernusco%20sul%20Naviglio" target="_blank" rel="noopener">Apri in Google Maps<small>navigatore</small></a>
+        <a class="btn" href="tel:+39029248889">02 9248889<small>telefono</small></a>
+        <a class="btn" href="tel:+39029238808">02 9238808<small>telefono</small></a>
+        <a class="btn" href="mailto:segreteria@mpdentalsrl.it?subject=Informazioni">segreteria@mpdentalsrl.it</a>
+      </div>
+    </div>
+    <div class="line">
+      <svg viewBox="0 0 600 300" role="img" aria-label="Schema: lo studio si trova a poche centinaia di metri dalle fermate Cernusco sul Naviglio e Villa Fiorita della linea verde, con parcheggio">
+        <g font-family="Pub,system-ui,sans-serif">
+          <text x="18" y="136" font-size="22" fill="#A9C7BB">verso Milano</text>
+          <text x="582" y="136" font-size="22" fill="#A9C7BB" text-anchor="end">verso Gessate</text>
+          <path d="M18 96H582" stroke="#3FA66B" stroke-width="12" stroke-linecap="round"/>
+          <path d="M160 108C170 170 236 206 288 214M440 108C430 170 364 206 312 214" fill="none" stroke="#E8A09C" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <circle cx="160" cy="96" r="14" fill="#fff" stroke="#3FA66B" stroke-width="6"/>
+          <circle cx="440" cy="96" r="14" fill="#fff" stroke="#3FA66B" stroke-width="6"/>
+          <text x="160" y="56" font-size="24" font-weight="600" fill="#fff" text-anchor="middle">Cernusco sul Naviglio</text>
+          <text x="440" y="56" font-size="24" font-weight="600" fill="#fff" text-anchor="middle">Villa Fiorita</text>
+          <rect x="270" y="196" width="60" height="60" rx="14" fill="#FAFCFB"/>
+          <path d="M288 216c4-6 9-6 12-2 3-4 8-4 12 2 3 6-1 12-3 18-1 5-4 7-5 1l-2-7c-1-3-3-3-4 0l-2 7c-1 6-4 4-5-1-2-6-6-12-3-18z" fill="none" stroke="#173F35" stroke-width="2.4" stroke-linejoin="round"/>
+          <text x="344" y="224" font-size="26" font-weight="600" fill="#fff">MP Dental</text>
+          <text x="344" y="252" font-size="22" fill="#C9DDD5">scala F</text>
+          <rect x="190" y="206" width="40" height="40" rx="8" fill="#2D63B7"/>
+          <text x="210" y="235" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">P</text>
+        </g>
+      </svg>
+      <p>Schema indicativo, non in scala: dalle due fermate lo studio è a poche centinaia di metri a piedi.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito dello studio, con la prima visita già impostata.</h2>
+    <ul>
+      <li><b>Il sito dello studio</b>Cure, storia, équipe e come arrivare, con i vostri testi e le vostre foto dello studio.</li>
+      <li><b>Richiesta di prima visita guidata</b>Il paziente indica motivo, zona e giorni comodi: alla segreteria arriva un'email chiara, già scritta.</li>
+      <li><b>Una pagina per ogni cura</b>Testi semplici, rivisti con i medici, nel rispetto delle regole sulla pubblicità sanitaria.</li>
+      <li><b>Dominio e accessi dello studio</b>Tutto resta a nome vostro, e vi mostriamo come aggiornare testi e orari.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per MP Dental. Storia, cure ed équipe dalla vostra pagina attuale; descrizioni delle cure come testi d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+
+  /* ---------- arcate dentarie: denti posti lungo una curva, in proporzione alle misure reali ---------- */
+  var UP={w:[8.5,6.5,7.5,7,6.5,10,9,8.5],d:[7,6.2,8,9,9,11,11,10.2],P:[[0,0],[12.5,0],[25,9.5],[28,48]]};
+  var LO={w:[5.2,5.8,7,7,7,11,10.5,10],d:[6,6.2,7.6,7.6,8,10.6,10.2,9.6],P:[[0,0],[10,0],[22,9],[25,44]]};
+  var TY=['i','i','c','p','p','m','m','m'];
+  function bz(P,t){var u=1-t;return[u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0],u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1]]}
+  function half(A,flat){
+    var N=500,pts=[],len=[0],i;
+    for(i=0;i<=N;i++){var p=bz(A.P,i/N);p[1]*=flat;pts.push(p);if(i)len.push(len[i-1]+Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]))}
+    var gap=.55,tot=A.w.reduce(function(a,b){return a+b},0)+gap*A.w.length,k=len[N]/tot,s=gap*k/2,out=[];
+    function at(c){var j=1;while(j<N&&len[j]<c)j++;var f=(c-len[j-1])/((len[j]-len[j-1])||1);return{x:pts[j-1][0]+(pts[j][0]-pts[j-1][0])*f,y:pts[j-1][1]+(pts[j][1]-pts[j-1][1])*f,a:Math.atan2(pts[j][1]-pts[j-1][1],pts[j][0]-pts[j-1][0])}}
+    A.w.forEach(function(w,j){var c=s+w*k/2,q=at(c);q.w=w*k*.97;q.d=A.d[j]*k;q.t=TY[j];q.j=j;q.s0=s;q.s1=s+w*k;out.push(q);s+=w*k+gap*k});
+    return{teeth:out,at:at,k:k};
+  }
+  function f(n){return Math.round(n*100)/100}
+  function rr(w,d,r){var a=w/2,b=d/2;r=Math.min(r,a,b);return 'M'+f(-a+r)+' '+f(-b)+'H'+f(a-r)+'A'+f(r)+' '+f(r)+' 0 0 1 '+f(a)+' '+f(-b+r)+'V'+f(b-r)+'A'+f(r)+' '+f(r)+' 0 0 1 '+f(a-r)+' '+f(b)+'H'+f(-a+r)+'A'+f(r)+' '+f(r)+' 0 0 1 '+f(-a)+' '+f(b-r)+'V'+f(-b+r)+'A'+f(r)+' '+f(r)+' 0 0 1 '+f(-a+r)+' '+f(-b)+'Z'}
+  function shape(t){
+    var w=t.w,d=t.d,a=w/2,b=d/2;
+    if(t.t==='i')return{o:'M'+f(-a)+' '+f(-b*.25)+'Q'+f(-a)+' '+f(-b)+' 0 '+f(-b)+'Q'+f(a)+' '+f(-b)+' '+f(a)+' '+f(-b*.25)+'Q'+f(a*.72)+' '+f(b)+' 0 '+f(b)+'Q'+f(-a*.72)+' '+f(b)+' '+f(-a)+' '+f(-b*.25)+'Z',f:'M'+f(-a*.62)+' '+f(-b*.42)+'Q0 '+f(-b*.6)+' '+f(a*.62)+' '+f(-b*.42)};
+    if(t.t==='c')return{o:'M0 '+f(-b)+'Q'+f(a)+' '+f(-b)+' '+f(a)+' 0Q'+f(a)+' '+f(b)+' 0 '+f(b)+'Q'+f(-a)+' '+f(b)+' '+f(-a)+' 0Q'+f(-a)+' '+f(-b)+' 0 '+f(-b)+'Z',f:'M'+f(-a*.4)+' '+f(b*.05)+'Q0 '+f(-b*.5)+' '+f(a*.4)+' '+f(b*.05)};
+    if(t.t==='p')return{o:rr(w,d,Math.min(w,d)*.46),f:'M'+f(-a*.42)+' 0Q0 '+f(b*.16)+' '+f(a*.42)+' 0'};
+    return{o:rr(w,d,Math.min(w,d)*.34),f:'M'+f(-a*.52)+' '+f(b*.02)+'Q'+f(-a*.2)+' '+f(-b*.16)+' 0 0Q'+f(a*.2)+' '+f(b*.16)+' '+f(a*.52)+' '+f(-b*.02)+'M'+f(-a*.04)+' 0L'+f(-a*.14)+' '+f(-b*.5)};
+  }
+  /* un'arcata intera: metà destra calcolata, metà sinistra specchiata; dir=1 incisivi in alto, -1 in basso */
+  function teethSVG(H,cx,cy,dir,zoneOf,cls){
+    var s='';
+    [1,-1].forEach(function(side){
+      H.teeth.forEach(function(t){
+        var sh=shape(t),x=cx+side*t.x,y=cy+dir*t.y,deg=t.a*180/Math.PI;
+        var tr='translate('+f(x)+' '+f(y)+') scale('+side+' '+dir+') rotate('+f(deg)+')';
+        s+='<g class="t'+(cls||'')+'" data-z="'+(zoneOf?zoneOf(side,t):'')+'" style="--d:'+t.j+'"><path class="o" pathLength="1" d="'+sh.o+'" transform="'+tr+'"/><path class="f" d="'+sh.f+'" transform="'+tr+'"/></g>';
+      });
+    });
+    return s;
+  }
+
+  /* apertura: solo l'arcata superiore, grande */
+  (function(){
+    var H=half(UP,.74),m=2,maxX=0,maxY=0;
+    H.teeth.forEach(function(t){maxX=Math.max(maxX,t.x+t.d/2+.5);maxY=Math.max(maxY,t.y+t.d/2+.5)});
+    var W=2*maxX+2*m,Ht=maxY+m+5,cx=W/2,cy=m+4;
+    var svg=$('heroArch');svg.setAttribute('viewBox','0 0 '+f(W)+' '+f(Ht));
+    svg.innerHTML=teethSVG(H,cx,cy,1);
+    document.getElementById('stage').style.setProperty('--ar',(W/Ht).toFixed(3));
+    function sw(){var px=svg.getBoundingClientRect().width||W;svg.style.setProperty('--sw',(1.45*W/px).toFixed(4))}
+    sw();addEventListener('resize',sw);
+  })();
+
+  /* la bocca da toccare: due arcate e sei zone */
+  var Z={ur:'in alto a destra',ua:'in alto davanti',ul:'in alto a sinistra',lr:'in basso a destra',la:'in basso davanti',ll:'in basso a sinistra'};
+  var ZO=['ul','ua','ur','ll','la','lr'];
+  (function(){
+    var Hu=half(UP,.8),Hl=half(LO,.8),m=8,cx=40,cyU=m,gapMid=7;
+    var maxYU=0,maxYL=0;Hu.teeth.forEach(function(t){maxYU=Math.max(maxYU,t.y+t.d/2)});Hl.teeth.forEach(function(t){maxYL=Math.max(maxYL,t.y+t.d/2)});
+    var cyL=cyU+maxYU+gapMid+maxYL,W=80,Ht=cyL+m;
+    function zU(side,t){return t.j<3?'ua':(side>0?'ur':'ul')}
+    function zL(side,t){return t.j<3?'la':(side>0?'lr':'ll')}
+    /* fasce delle gengive: seguono la curva sotto i denti di ogni zona */
+    function band(H,dir,z,from,to,both){
+      var pts=[],n=18,i,s0=H.teeth[from].s0-.4,s1=H.teeth[to].s1+.4,p;
+      for(i=0;i<=n;i++){p=H.at(s0+(s1-s0)*i/n);pts.push([p.x,p.y])}
+      var seq=[];
+      if(both){for(i=pts.length-1;i>=0;i--)seq.push([cx-pts[i][0],pts[i][1]]);for(i=0;i<pts.length;i++)seq.push([cx+pts[i][0],pts[i][1]])}
+      return seq;
+    }
+    function bandPath(seq,cy,dir){return 'M'+seq.map(function(p){return f(p[0])+' '+f(cy+dir*p[1])}).join('L')}
+    function sideBand(H,from,to,side,cy,dir){var n=16,s0=H.teeth[from].s0-.3,s1=H.teeth[to].s1+.3,a=[];for(var i=0;i<=n;i++){var p=H.at(s0+(s1-s0)*i/n);a.push(f(cx+side*p.x)+' '+f(cy+dir*p.y))}return 'M'+a.join('L')}
+    var bw=Math.max(12,Hu.teeth[5].d+3.5);
+    var bands='';
+    bands+='<path class="band" data-z="ua" stroke-width="'+f(Hu.teeth[2].d+5)+'" d="'+bandPath(band(Hu,1,'ua',0,2,true),cyU,1)+'"/>';
+    bands+='<path class="band" data-z="ur" stroke-width="'+f(bw)+'" d="'+sideBand(Hu,3,7,1,cyU,1)+'"/>';
+    bands+='<path class="band" data-z="ul" stroke-width="'+f(bw)+'" d="'+sideBand(Hu,3,7,-1,cyU,1)+'"/>';
+    bands+='<path class="band" data-z="la" stroke-width="'+f(Hl.teeth[2].d+5)+'" d="'+bandPath(band(Hl,-1,'la',0,2,true),cyL,-1)+'"/>';
+    bands+='<path class="band" data-z="lr" stroke-width="'+f(bw)+'" d="'+sideBand(Hl,3,7,1,cyL,-1)+'"/>';
+    bands+='<path class="band" data-z="ll" stroke-width="'+f(bw)+'" d="'+sideBand(Hl,3,7,-1,cyL,-1)+'"/>';
+    var mid=(cyU+maxYU+cyL-maxYL)/2;
+    var lab='<text x="'+f(cx)+'" y="'+f(cyU+18)+'" text-anchor="middle" class="k" font-size="3.4">denti di sopra</text><text x="'+f(cx)+'" y="'+f(cyL-15.5)+'" text-anchor="middle" class="k" font-size="3.4">denti di sotto</text>'+
+      '<text x="'+f(cx+5)+'" y="'+f(mid+1)+'" font-size="3">tua destra</text><text x="'+f(cx-5)+'" y="'+f(mid+1)+'" text-anchor="end" font-size="3">tua sinistra</text><path d="M'+f(cx)+' '+f(mid-2.6)+'V'+f(mid+2.6)+'" stroke="#A9C7BB" stroke-width=".3" stroke-dasharray=".6 .8"/>';
+    var svg=$('mouth');svg.setAttribute('viewBox','0 0 '+W+' '+f(Ht));
+    svg.innerHTML='<g>'+bands+'</g>'+teethSVG(Hu,cx,cyU,1,zU)+teethSVG(Hl,cx,cyL,-1,zL)+lab;
+    svg.querySelectorAll('text').forEach(function(t){t.style.fontSize=t.getAttribute('font-size')+'px'});
+  })();
+
+  /* pulsanti delle zone, collegati al disegno */
+  var SH={l:'Sinistra',a:'Davanti',r:'Destra'};
+  $('zones').innerHTML=['u','l'].map(function(r){return '<b aria-hidden="true">'+(r==='u'?'Sopra':'Sotto')+'</b>'+['l','a','r'].map(function(c){var z=r+c;return '<label class="opt"><input type="checkbox" value="'+z+'"><span><i class="sr">'+(r==='u'?'In alto, ':'In basso, ')+'</i>'+SH[c]+'</span></label>'}).join('')}).join('')+'<label class="opt all"><input type="checkbox" value="all"><span>Non so dire, oppure tutta la bocca</span></label>';
+  function zoneSel(){return [].filter.call($('zones').querySelectorAll('input'),function(x){return x.checked}).map(function(x){return x.value})}
+  function paint(){var s=zoneSel();$('mouth').querySelectorAll('[data-z]').forEach(function(el){var z=el.getAttribute('data-z');el.classList.toggle('on',s.indexOf(z)>-1||(s.indexOf('all')>-1&&!!z))})}
+  $('zones').addEventListener('change',function(e){var v=e.target.value;if(v==='all'&&e.target.checked)$('zones').querySelectorAll('input').forEach(function(x){if(x.value!=='all')x.checked=false});else if(v!=='all')$('zones').querySelector('input[value=all]').checked=false;paint();upd()});
+  $('mouth').addEventListener('click',function(e){var b=e.target.closest('.band');if(!b)return;var i=$('zones').querySelector('input[value='+b.getAttribute('data-z')+']');i.checked=!i.checked;$('zones').querySelector('input[value=all]').checked=false;paint();upd()});
+
+  /* sedie nella storia */
+  var ch='<svg viewBox="0 0 54 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor" stroke="none"/><path d="M11 14l7 13h17l11 7"/><path d="M26 27v10M17 39h19"/><path d="M27 11c6-6 14-6 19 0" stroke-width="2.2"/><path d="M42 13h8" stroke-width="2.8"/></svg>';
+  document.querySelectorAll('.chairs').forEach(function(el){var n=+el.getAttribute('data-n');el.innerHTML=new Array(n+1).join(ch)+'<small>'+(n===2?'due riuniti':'sei riuniti attivi')+'</small>'});
+
+  /* ---------- il messaggio per la segreteria ---------- */
+  var MOT={igiene:['Controllo e pulizia','un controllo con pulizia dei denti'],dolore:['Un dente fa male','un dente che mi fa male'],rotto:['Dente rotto o otturazione caduta','un dente rotto o un\'otturazione caduta'],manca:['Dente mancante','sostituire un dente mancante'],orto:['Apparecchio','una visita per l\'apparecchio (ortodonzia)'],bimbo:['Visita per un bambino','una visita per mio figlio o mia figlia'],estetica:['Estetica del sorriso','denti più bianchi o più regolari'],altro:['Altro','un motivo che spiego al telefono']};
+  var ZN=['dolore','rotto','manca'];
+  function val(name){var x=document.querySelector('input[name='+name+']:checked');return x?x.value:''}
+  function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' o '+a[a.length-1]}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function upd(){
+    var m=val('mot'),zon=ZN.indexOf(m)>-1;
+    $('qZona').hidden=!zon;$('qDa').hidden=m!=='dolore';$('ageW').hidden=m!=='bimbo';
+    $('urg').hidden=!(m==='dolore'&&val('da')==='da oggi');
+    var zs=zoneSel(),zt=zs.indexOf('all')>-1?'non so dire con precisione':zs.map(function(z){return Z[z]}).join(' e ');
+    var days=[].filter.call($('days').querySelectorAll('input'),function(x){return x.checked}).map(function(x){return x.value});
+    var fa=val('fa'),when=(days.length?list(days):'qualsiasi giorno')+(fa?', '+fa:'');
+    var nome=$('nome').value.trim(),tel=$('tel').value.trim(),age=$('age').value.trim(),ans=$('ansia').checked;
+    var rows=[['Motivo',MOT[m][0]]];
+    if(zon)rows.push(['Zona',zt?cap(zt):'',!zt]);
+    if(m==='dolore')rows.push(['Da quanto',cap(val('da'))]);
+    if(m==='bimbo')rows.push(['Età',age?age+' anni':'',!age]);
+    rows.push(['Quando',cap(when)]);
+    if(ans)rows.push(['Inoltre','Informazioni sul protossido d\'azoto']);
+    rows.push(['Nome',nome||'',!nome]);rows.push(['Telefono',tel||'',!tel]);
+    $('sum').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="no"':'')+'>'+(r[2]?(r[0]==='Zona'?'tocca una zona sullo schema':'facoltativo'):esc(r[1]))+'</dd></div>'}).join('');
+    var t='Buongiorno,\nvorrei prenotare una prima visita per '+MOT[m][1]+(m==='bimbo'&&age?' ('+age+' anni)':'')+'.';
+    if(zon&&zt)t+='\nZona: '+zt+'.';
+    if(m==='dolore')t+='\nIl fastidio c\'è '+val('da')+'.';
+    if(ans)t+='\nDal dentista tendo ad agitarmi: vorrei qualche informazione sul protossido d\'azoto.';
+    t+='\nMi è più comodo: '+when+'.';
+    if(nome||tel)t+='\n'+(nome?nome:'')+(nome&&tel?', ':'')+(tel?'potete richiamarmi al '+tel:'')+'.';
+    t+='\nGrazie, a presto.';
+    $('txt').textContent=t;
+    var sub='Richiesta prima visita: '+MOT[m][0].toLowerCase();
+    $('mail').href='mailto:segreteria@mpdentalsrl.it?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.querySelector('.visit').addEventListener('change',upd);
+  document.querySelector('.visit').addEventListener('input',function(e){if(e.target.tagName==='INPUT'&&(e.target.type==='text'||e.target.type==='tel'||!e.target.type||e.target.inputMode))upd()});
+  upd();
+})();
+</script>
+</body>
+</html>
