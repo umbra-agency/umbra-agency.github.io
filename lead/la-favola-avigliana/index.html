@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Favola Disco Club · Avigliana · serate e tavoli</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Mon;src:url(../lib/fonts/monoton-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:RMO;src:url(../lib/fonts/rubik-mono-one-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cha;src:url(../lib/fonts/changa-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  /* notte da libro di fiabe: indaco profondo, neon rosa, oro delle illustrazioni, lilla della luna */
+  --not:#1A1347; --ink:#100C30; --not2:#251C5E; --ros:#FF4FA8; --ros2:#FF8CC6; --oro:#FFCB57; --lil:#D9D2FF; --lil2:#A99FE0; --wh:#FFF6FB;
+  --rule:#D9D2FF26;
+  --m:Mon,system-ui,sans-serif; --d:RMO,system-ui,sans-serif; --b:Cha,system-ui,sans-serif; --pad:clamp(20px,4.6vw,64px);
+}
+body{font:400 17.5px/1.55 var(--b);color:var(--lil);background:var(--not)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h2,h3{font-family:var(--d);font-weight:400;line-height:1.08;letter-spacing:-.01em;color:var(--wh);text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:0;font:700 17px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--ros);color:var(--ink);box-shadow:0 0 0 0 #FF4FA800}
+.btn.p:hover{box-shadow:0 0 24px #FF4FA899}
+.btn.o{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 2px #D9D2FF66}
+.btn.wa{background:#1E8F4F;color:#fff}
+
+/* testata */
+.top{position:absolute;inset:0 0 auto;z-index:20}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+.top .nm{font:400 15px/1 var(--d);color:var(--wh);text-decoration:none;letter-spacing:.02em}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+
+/* apertura: l'insegna al neon si accende */
+.hero{position:relative;overflow:hidden;padding:110px 0 clamp(64px,8vw,110px);background:radial-gradient(120% 80% at 70% 0%,#3A2A86 0%,#1A1347 55%,#120D36 100%)}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .w{position:relative}
+.moon{position:absolute;right:var(--pad);top:-30px;width:clamp(110px,16vw,220px)}
+.neon{font:400 clamp(64px,13.4vw,196px)/1.02 var(--m);color:var(--wh);letter-spacing:.02em}
+.neon span{display:block}
+.neon i{font-style:normal;text-shadow:0 0 4px #fff,0 0 12px var(--ros),0 0 28px var(--ros),0 0 60px #FF4FA88c}
+.js .neon i{opacity:.12;text-shadow:none}
+.js.is-in .neon i{animation:lit 1.1s steps(1,end) forwards;animation-delay:calc(.35s + var(--k)*.14s)}
+@keyframes lit{0%{opacity:.12;text-shadow:none}18%{opacity:1;text-shadow:0 0 4px #fff,0 0 12px var(--ros),0 0 28px var(--ros),0 0 60px #FF4FA88c}26%{opacity:.25;text-shadow:none}40%{opacity:1;text-shadow:0 0 4px #fff,0 0 12px var(--ros),0 0 28px var(--ros),0 0 60px #FF4FA88c}48%{opacity:.4;text-shadow:none}62%,100%{opacity:1;text-shadow:0 0 4px #fff,0 0 12px var(--ros),0 0 28px var(--ros),0 0 60px #FF4FA88c}}
+.sub{margin-top:clamp(16px,2vw,26px);font:400 clamp(15px,1.5vw,20px)/1.2 var(--d);color:var(--oro);letter-spacing:.04em}
+.hero .lead{margin-top:18px;max-width:46ch;font-size:clamp(17.5px,1.4vw,20px);color:var(--lil)}
+.hero .lead b{color:var(--wh);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+/* indice delle serate */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.sh h2{font-size:clamp(28px,4vw,54px);max-width:16ch}
+.sh p{max-width:44ch}
+.toc{border-top:1px solid var(--rule)}
+.ch{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:18px 4px;border-bottom:1px solid var(--rule);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:background .3s}
+.ch:hover{background:#ffffff08}
+.ch .r{font:400 22px/1 var(--d);color:var(--lil2)}
+.ch .t{display:block;font:600 clamp(19px,1.8vw,24px)/1.2 var(--b);color:var(--wh)}
+.ch .s{display:block;font-size:15.5px;color:var(--lil2)}
+.ch .d{font:400 clamp(14px,1.4vw,18px)/1.15 var(--d);color:var(--oro);text-align:right;white-space:nowrap}
+.ch .d small{display:block;font:500 14px/1.3 var(--b);color:var(--lil2);margin-top:6px}
+.ch[aria-pressed=true]{background:linear-gradient(90deg,#FF4FA824,#FF4FA800)}
+.ch[aria-pressed=true] .r{color:var(--ros)}
+.ch.cap .t{color:var(--oro)}
+.toc-n{margin-top:16px;font-size:15px;color:var(--lil2)}
+
+/* la serata */
+.night{background:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.tl div{border-top:2px solid var(--ros);padding-top:18px}
+.tl b{display:block;font:400 clamp(26px,3vw,40px)/1 var(--d);color:var(--wh)}
+.tl span{display:block;margin-top:10px;font-weight:600;color:var(--ros2)}
+.tl p{margin-top:8px;font-size:16.5px}
+.tl div:nth-child(3){border-color:var(--oro)}
+.tl div:nth-child(3) span{color:var(--oro)}
+
+/* il tavolo */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:start}
+.plan{background:var(--ink);border-radius:28px;padding:clamp(14px,2.4vw,26px);position:sticky;top:20px}
+.plan svg{width:100%;height:auto}
+.plan p{text-align:center;font-size:14.5px;color:var(--lil2);margin-top:8px}
+.zone{cursor:pointer}
+.zone path,.zone rect{transition:fill .3s,stroke .3s,opacity .3s}
+.zone .zf{fill:#FFFFFF0d;stroke:#D9D2FF4d;stroke-width:2;stroke-dasharray:6 6}
+.zone.on .zf{fill:#FF4FA82e;stroke:var(--ros);stroke-dasharray:none}
+.zone.z2.on .zf{fill:#FFCB5726;stroke:var(--oro)}
+.zone:focus-visible{outline:none}
+.zone:focus-visible .zf{stroke:#fff;stroke-width:4}
+.form{background:var(--not2);border-radius:28px;padding:clamp(18px,2.8vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.form h3{font:700 16px/1.2 var(--b);color:var(--lil2);margin-bottom:10px;letter-spacing:0}
+label.f{display:grid;gap:8px;font:700 16px/1.2 var(--b);color:var(--lil2)}
+label.f input,label.f select{width:100%;min-height:52px;border-radius:14px;border:2px solid #D9D2FF33;background:var(--ink);padding:0 14px;font:500 17px var(--b);color:var(--wh)}
+label.f select{appearance:none;-webkit-appearance:none;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23D9D2FF' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+label.f input:focus,label.f select:focus{border-color:var(--ros);outline:none}
+label.f input::placeholder{color:#A99FE0aa}
+.ppl{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ppl output{font:400 38px/1 var(--d);color:var(--wh)}
+.ppl output small{font:500 16px var(--b);color:var(--lil2);margin-left:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:4px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ros) var(--v,30%),#D9D2FF2e var(--v,30%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#D9D2FF2e}
+input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:var(--ros)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:var(--wh);box-shadow:0 0 0 6px #FF4FA855,0 0 18px var(--ros)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--wh);border:0;box-shadow:0 0 0 6px #FF4FA855}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid #D9D2FF33;background:transparent;font:600 16px var(--b);color:var(--wh);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--wh);border-color:var(--wh);color:var(--ink)}
+.msg{background:var(--ink);border-radius:18px;padding:16px 18px;white-space:pre-line;font-size:16px;color:var(--wh);border-left:4px solid var(--ros)}
+.go{display:grid;gap:10px}
+.go .btn{width:100%}
+.fine{font-size:14.5px;color:var(--lil2)}
+
+/* proposta */
+.kit{background:var(--ink)}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;border:1.5px solid var(--oro);color:var(--oro);font:400 12px/1 var(--d);letter-spacing:.04em}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.card{background:var(--not2);border-radius:28px;padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card header b{font:400 16px/1.1 var(--d);color:var(--wh)}
+.card p{font-size:16.5px}
+.lg{background:var(--not);border-radius:20px;display:grid;place-items:center;padding:clamp(22px,3.4vw,40px) 12px}
+.lg svg{width:min(100%,440px);height:auto}
+.wb{background:#2E2470;border-radius:20px;display:grid;place-items:center;padding:18px 10px;min-height:150px}
+.wb svg{width:100%;height:auto;max-height:200px}
+.wide{grid-column:1/-1}
+.ins{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.ins h3{font-size:clamp(22px,2.4vw,32px)}
+.ins p{margin-top:12px}
+.fac{border-radius:20px;overflow:hidden;background:#0B0826}
+.fac svg{width:100%;height:auto;display:block}
+.fac .tube{fill:#4A3F7A;transition:fill .2s}
+.fac .glow{opacity:0;transition:opacity .2s}
+.fac.on .tube{fill:#FFE3F2}
+.fac.on .glow{opacity:1}
+.fac.on .tube.g{fill:#FFF1C9}
+.fac.on.fl .tube,.fac.on.fl .glow{animation:fl .9s steps(1,end)}
+@keyframes fl{0%{opacity:.3}20%{opacity:1}35%{opacity:.4}55%,100%{opacity:1}}
+.sw{display:flex;align-items:center;gap:14px;margin-top:20px;min-height:52px;padding:0 18px 0 8px;border-radius:999px;border:2px solid #D9D2FF33;background:transparent;color:var(--wh);font:600 16.5px var(--b);cursor:pointer}
+.sw i{width:56px;height:34px;border-radius:17px;background:#D9D2FF33;position:relative;transition:background .3s}
+.sw i:after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--wh);transition:transform .3s}
+.sw[aria-pressed=true] i{background:var(--ros)}
+.sw[aria-pressed=true] i:after{transform:translateX(22px)}
+
+@media (max-width:900px){
+  .bk,.ins,.kg{grid-template-columns:minmax(0,1fr)}
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .plan{position:relative;top:0}
+}
+@media (max-width:560px){
+  .ch{grid-template-columns:44px minmax(0,1fr);padding:16px 2px}
+  .ch .d{grid-column:2;text-align:left}
+  .ch .d small{display:inline;margin:0 0 0 8px}
+  .ch .r{font-size:17px}
+  .moon{top:-58px;right:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .neon i,.js.is-in .neon i{opacity:1;animation:none;text-shadow:0 0 4px #fff,0 0 12px var(--ros),0 0 28px var(--ros),0 0 60px #FF4FA88c}
+  .fac.on.fl .tube,.fac.on.fl .glow{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per La Favola Disco Club" data-note="Anteprima preparata da Umbra per La Favola Disco Club. Riapertura del 7 novembre, happy hour con vocalist, dj set dalle 22:30, dress code e telefono vengono dall'articolo di Valsusa Oggi; serate, generi, orari, pianta e zone dei tavoli sono d'esempio. Logo e insegna sono una proposta.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="tiles" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#E9E4FF"/><rect x="6" width="6" height="6" fill="#B9AEF0"/><rect y="6" width="6" height="6" fill="#FFC6E3"/><rect x="6" y="6" width="6" height="6" fill="#FFFFFF"/><path d="M0 0h12M0 6h12M0 0v12M6 0v12" stroke="#2E2470" stroke-width="1"/></pattern>
+  <radialGradient id="shade" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#1A1347" stop-opacity=".15"/><stop offset="1" stop-color="#1A1347" stop-opacity=".55"/></radialGradient>
+  <mask id="cres"><rect x="-10" y="-10" width="140" height="140" fill="#fff"/><circle cx="84" cy="44" r="46" fill="#000"/></mask>
+  <symbol id="moon" viewBox="0 0 120 120"><g mask="url(#cres)"><circle cx="58" cy="62" r="52" fill="url(#tiles)"/><circle cx="58" cy="62" r="52" fill="url(#shade)"/></g><path d="M96 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFCB57"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="w">
+    <a class="nm" href="#" aria-label="La Favola Disco Club, torna su">LA FAVOLA</a>
+    <a class="btn p" href="#tavolo">Prenota un tavolo</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1" data-dark>
+  <svg class="sky" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><circle cx="80" cy="120" r="1.6" opacity=".7"/><circle cx="210" cy="60" r="1.2" opacity=".5"/><circle cx="330" cy="180" r="1.8" opacity=".6"/><circle cx="520" cy="90" r="1.3" opacity=".6"/><circle cx="640" cy="40" r="1.6" opacity=".8"/><circle cx="760" cy="150" r="1.1" opacity=".5"/><circle cx="900" cy="70" r="1.7" opacity=".7"/><circle cx="1010" cy="210" r="1.2" opacity=".5"/><circle cx="1180" cy="120" r="1.5" opacity=".6"/><circle cx="1320" cy="260" r="1.8" opacity=".7"/><circle cx="1400" cy="80" r="1.2" opacity=".5"/><circle cx="140" cy="420" r="1.3" opacity=".4"/><circle cx="1250" cy="480" r="1.4" opacity=".4"/><circle cx="1100" cy="380" r="1" opacity=".5"/><circle cx="60" cy="640" r="1.5" opacity=".35"/><circle cx="1380" cy="620" r="1.3" opacity=".35"/></g><path d="M0 800 C200 700 420 690 640 740 C860 790 1080 700 1440 720 V800z" fill="#0F0B2E" opacity=".7"/></svg>
+  <div class="w">
+    <svg class="moon fx" style="--i:1" viewBox="0 0 120 120" aria-hidden="true"><use href="#moon"/></svg>
+    <h1 class="neon" aria-label="La Favola"><span aria-hidden="true"><i style="--k:0">L</i><i style="--k:1">a</i></span><span aria-hidden="true"><i style="--k:2">F</i><i style="--k:3">a</i><i style="--k:4">v</i><i style="--k:5">o</i><i style="--k:6">l</i><i style="--k:7">a</i></span></h1>
+    <p class="sub fx" style="--i:3">DISCO CLUB, AVIGLIANA</p>
+    <p class="lead fx" style="--i:4">C'era una volta il sabato sera. Dopo l'estate, <b>dal 7 novembre La Favola è tornata nella veste invernale</b>, con gli ambienti completamente ristrutturati. Qui le prossime serate e il tavolo da prenotare in un messaggio.</p>
+    <div class="cta fx" style="--i:5">
+      <a class="btn p" href="#tavolo">Prenota un tavolo</a>
+      <a class="btn o" href="#serate">Le prossime serate</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="serate" aria-labelledby="h-s">
+  <div class="w">
+    <div class="sh"><h2 id="h-s">L'indice delle prossime serate.</h2><p>Ogni serata è un capitolo. Toccatene uno per prenotare il tavolo proprio per quella notte.</p></div>
+    <div class="toc" id="toc" role="group" aria-labelledby="h-s"></div>
+    <p class="toc-n">Serate, generi e orari d'esempio: il calendario vero lo aggiornate voi dal telefono, anche all'ultimo momento.</p>
+  </div>
+</section>
+
+<section class="night sec" aria-labelledby="h-n">
+  <div class="w">
+    <div class="sh"><h2 id="h-n">Com'è andata la sera della riapertura.</h2><p>Il formato del 7 novembre, raccontato com'era nell'annuncio. Nel sito vero ogni serata ha il suo.</p></div>
+    <div class="tl">
+      <div><b>20:00</b><span>Happy hour</span><p>Intrattenimento musicale e vocalist, per cominciare la serata con calma.</p></div>
+      <div><b>22:30</b><span>Dj set</span><p>Si abbassano le luci e la festa continua in pista.</p></div>
+      <div><b>Dress code</b><span>Casual elegante</span><p>Il dress code della serata d'inaugurazione: meglio saperlo prima di uscire di casa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tavolo" aria-labelledby="h-t">
+  <div class="w">
+    <div class="sh"><h2 id="h-t">Il vostro tavolo, in un messaggio.</h2><p>Serata, quanti siete, a che nome e dove vi piacerebbe stare. La richiesta parte su WhatsApp e lo staff vi risponde con la conferma.</p></div>
+    <div class="bk">
+      <div class="plan">
+        <svg viewBox="0 0 400 300" id="plan" role="group" aria-label="Pianta d'esempio del locale: scegliete una zona">
+          <rect x="6" y="6" width="388" height="288" rx="18" fill="#1A1347" stroke="#D9D2FF33" stroke-width="2"/>
+          <rect x="150" y="16" width="100" height="26" rx="6" fill="#251C5E"/><text x="200" y="34" text-anchor="middle" font-family="Cha" font-weight="700" font-size="12" fill="#D9D2FF">CONSOLLE</text>
+          <g class="zone z1" data-z="vicino alla pista" tabindex="0" role="button" aria-label="Zona vicino alla pista">
+            <path class="zf" d="M110 66h180a40 40 0 0 1 40 40v88a40 40 0 0 1-40 40H110a40 40 0 0 1-40-40v-88a40 40 0 0 1 40-40z"/>
+            <g fill="#D9D2FF" opacity=".75"><circle cx="96" cy="90" r="9"/><circle cx="96" cy="150" r="9"/><circle cx="96" cy="210" r="9"/><circle cx="304" cy="90" r="9"/><circle cx="304" cy="150" r="9"/><circle cx="304" cy="210" r="9"/></g>
+          </g>
+          <ellipse cx="200" cy="150" rx="78" ry="60" fill="#2E2470" stroke="#FF4FA8" stroke-opacity=".5" stroke-width="2"/>
+          <g transform="translate(184 122)"><circle cx="16" cy="16" r="16" fill="url(#tiles)"/><circle cx="16" cy="16" r="16" fill="url(#shade)"/></g>
+          <text x="200" y="182" text-anchor="middle" font-family="RMO" font-size="13" fill="#FFF6FB">PISTA</text>
+          <g class="zone z2" data-z="nel privé" tabindex="0" role="button" aria-label="Zona privé">
+            <path class="zf" d="M16 244h112v40H16z"/>
+            <g fill="#FFCB57" opacity=".8"><rect x="30" y="256" width="24" height="16" rx="5"/><rect x="62" y="256" width="24" height="16" rx="5"/><rect x="94" y="256" width="24" height="16" rx="5"/></g>
+            <text x="72" y="238" text-anchor="middle" font-family="Cha" font-weight="700" font-size="13" fill="#FFCB57">PRIVÉ</text>
+          </g>
+          <g class="zone z3" data-z="in una zona più tranquilla" tabindex="0" role="button" aria-label="Zona più tranquilla">
+            <path class="zf" d="M272 244h112v40H272z"/>
+            <g fill="#A99FE0" opacity=".9"><circle cx="292" cy="264" r="9"/><circle cx="328" cy="264" r="9"/><circle cx="364" cy="264" r="9"/></g>
+            <text x="328" y="238" text-anchor="middle" font-family="Cha" font-weight="700" font-size="13" fill="#D9D2FF">PIÙ TRANQUILLO</text>
+          </g>
+          <text x="200" y="278" text-anchor="middle" font-family="Cha" font-weight="600" font-size="12" fill="#A99FE0">ingresso</text>
+        </svg>
+        <p>Pianta d'esempio: toccate una zona, oppure lasciate scegliere allo staff.</p>
+      </div>
+      <div class="form" aria-live="polite">
+        <label class="f">Serata<select id="ser"></select></label>
+        <div>
+          <div class="ppl"><h3 id="h-pp" style="margin:0">Quanti siete</h3><output id="pp">6<small>persone</small></output></div>
+          <input type="range" id="rg" min="2" max="20" value="6" aria-labelledby="h-pp" aria-valuetext="6 persone">
+        </div>
+        <div><h3>Dove vi piacerebbe stare</h3><div class="seg" id="zs" role="group" aria-label="Zona"><button type="button" aria-pressed="false" data-z="vicino alla pista">Vicino alla pista</button><button type="button" aria-pressed="false" data-z="nel privé">Privé</button><button type="button" aria-pressed="false" data-z="in una zona più tranquilla">Più tranquillo</button><button type="button" aria-pressed="true" data-z="">Decidete voi</button></div></div>
+        <label class="f">A che nome<input id="nm" placeholder="Nome e cognome" maxlength="40" autocomplete="name"></label>
+        <label class="f">Una nota (facoltativa)<input id="nt" placeholder="Un compleanno, un addio al celibato…" maxlength="80"></label>
+        <p class="msg" id="msg"></p>
+        <div class="go">
+          <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Manda su WhatsApp</a>
+          <a class="btn o" href="tel:+393423370356">Chiama 342 337 0356</a>
+        </div>
+        <p class="fine">Il tavolo è confermato solo dalla risposta dello staff.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kit sec" aria-labelledby="h-k" data-dark>
+  <div class="w">
+    <div class="sh"><div><span class="pill">PROPOSTA</span><h2 id="h-k" style="margin-top:16px">Una luna fatta a palla stroboscopica.</h2></div><p>Nelle favole c'è sempre la luna; in discoteca, la palla a specchi. Il marchio le mette insieme, e la scritta al neon fa il resto, dall'insegna al braccialetto d'ingresso.</p></div>
+    <div class="kg">
+      <article class="card">
+        <header><b>IL MARCHIO</b><span class="pill">PROPOSTA</span></header>
+        <div class="lg">
+          <svg viewBox="0 0 470 200" role="img" aria-label="Logo proposto: una luna crescente fatta di specchi con la scritta La Favola in caratteri al neon">
+            <use href="#moon" x="6" y="18" width="160" height="160"/>
+            <text x="170" y="120" font-family="Mon" font-size="52" fill="#FFE3F2" style="filter:drop-shadow(0 0 6px #FF4FA8)">Favola</text>
+            <text x="172" y="62" font-family="Mon" font-size="32" fill="#FFE3F2" style="filter:drop-shadow(0 0 4px #FF4FA8)">La</text>
+            <text x="174" y="160" font-family="RMO" font-size="15" fill="#FFCB57" letter-spacing="2">DISCO CLUB</text>
+          </svg>
+        </div>
+        <p>Il neon rosa per la notte, l'oro per i dettagli. La luna da sola diventa l'icona del sito e dei social.</p>
+      </article>
+      <article class="card">
+        <header><b>IL BRACCIALETTO</b><span class="pill">PROPOSTA</span></header>
+        <div class="wb">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Braccialetto d'ingresso con il marchio e la data della serata">
+            <rect x="10" y="70" width="380" height="60" rx="8" fill="#FF4FA8"/>
+            <rect x="10" y="70" width="40" height="60" rx="8" fill="#E23D92"/>
+            <g fill="#1A1347"><circle cx="23" cy="90" r="3"/><circle cx="23" cy="110" r="3"/><circle cx="37" cy="90" r="3"/><circle cx="37" cy="110" r="3"/></g>
+            <use href="#moon" x="56" y="76" width="48" height="48"/>
+            <text x="110" y="110" font-family="Mon" font-size="24" fill="#1A1347">La<tspan dx="9">Favola</tspan></text>
+            <path d="M318 74v52" stroke="#1A1347" stroke-width="2" stroke-dasharray="4 4" opacity=".5"/>
+            <text x="356" y="97" text-anchor="middle" font-family="RMO" font-size="12" fill="#1A1347" id="wbd1">SAB</text>
+            <text x="356" y="116" text-anchor="middle" font-family="RMO" font-size="12" fill="#1A1347" id="wbd">12 DIC</text>
+          </svg>
+        </div>
+        <p>Il braccialetto della serata, con la data stampata: utile all'ingresso, e il marchio resta al polso tutta la notte.</p>
+      </article>
+      <article class="card wide">
+        <div class="ins">
+          <div class="fac on" id="fac">
+            <svg viewBox="0 0 800 460" role="img" aria-label="La facciata del locale di notte con l'insegna al neon proposta">
+              <defs>
+                <filter id="ng" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+                <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120D36"/><stop offset="1" stop-color="#2A1F66"/></linearGradient>
+                <radialGradient id="pool" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#FF4FA8" stop-opacity=".35"/><stop offset="1" stop-color="#FF4FA8" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="800" height="460" fill="url(#nsky)"/>
+              <g fill="#fff" opacity=".6"><circle cx="60" cy="40" r="1.4"/><circle cx="180" cy="70" r="1"/><circle cx="620" cy="30" r="1.4"/><circle cx="740" cy="80" r="1.1"/><circle cx="420" cy="24" r="1"/></g>
+              <path d="M0 150 L120 110 L230 140 L330 96 L460 130 L560 100 L680 132 L800 108 V170 H0z" fill="#1B1550"/>
+              <rect x="60" y="120" width="680" height="270" fill="#221A58"/>
+              <rect x="60" y="120" width="680" height="10" fill="#2E2470"/>
+              <g stroke="#2E2470" stroke-width="2"><path d="M60 200h680M60 280h680"/></g>
+              <rect x="330" y="270" width="140" height="120" fill="#120D36"/>
+              <rect x="336" y="276" width="62" height="114" fill="#2E2470"/><rect x="402" y="276" width="62" height="114" fill="#2E2470"/>
+              <rect x="388" y="320" width="5" height="28" rx="2" fill="#FFCB57"/><rect x="407" y="320" width="5" height="28" rx="2" fill="#FFCB57"/>
+              <path d="M310 262h180l-14 14H324z" fill="#100C30"/>
+              <rect x="0" y="390" width="800" height="70" fill="#100C30"/>
+              <ellipse class="glow" cx="400" cy="392" rx="360" ry="40" fill="url(#pool)"/>
+              <g fill="#FFCB57"><rect x="262" y="376" width="6" height="32" rx="3"/><rect x="532" y="376" width="6" height="32" rx="3"/><circle cx="265" cy="374" r="6"/><circle cx="535" cy="374" r="6"/></g>
+              <path d="M268 384 C320 404 480 404 532 384" stroke="#B8274F" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <g class="glow" filter="url(#ng)"><text x="440" y="226" text-anchor="middle" font-family="Mon" font-size="62" fill="#FF4FA8">La<tspan dx="22">Favola</tspan></text><path d="M120 168a40 40 0 1 0 0 64a32 32 0 1 1 0-64z" fill="#FFCB57"/></g>
+              <text class="tube" x="440" y="226" text-anchor="middle" font-family="Mon" font-size="62">La<tspan dx="22">Favola</tspan></text>
+              <path class="tube g" d="M120 168a40 40 0 1 0 0 64a32 32 0 1 1 0-64z"/>
+              <path class="tube g" d="M150 176l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="pill">PROPOSTA</span>
+            <h3 style="margin-top:14px">L'insegna al neon, sulla facciata.</h3>
+            <p>La scritta di La Favola e la luna in tubi di neon rosa e oro, sopra l'ingresso. Accendetela e spegnetela: tubi, colori e misure si definiscono con l'insegnista.</p>
+            <button type="button" class="sw" id="swn" aria-pressed="true"><i></i><span>Insegna accesa</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>La Favola online: serate, tavoli e marchio.</h2>
+    <ul>
+      <li><b>Sito per la notte</b>Il locale, le serate, il dress code e come arrivare, pensato per chi lo apre dal telefono.</li>
+      <li><b>Tavoli su WhatsApp</b>Serata, persone, nome e zona: la richiesta arriva già scritta, voi confermate.</li>
+      <li><b>Calendario aggiornabile</b>Le serate e le novità si cambiano dal telefono, anche il pomeriggio stesso.</li>
+      <li><b>Marchio e insegna, se servono</b>La proposta definita insieme, con i file per l'insegna al neon e i braccialetti.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per La Favola Disco Club, Avigliana. Serate, generi, orari, pianta e zone d'esempio; logo e insegna sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393423370356';
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],G3=['DOM','LUN','MAR','MER','GIO','VEN','SAB'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],M3=['GEN','FEB','MAR','APR','MAG','GIU','LUG','AGO','SET','OTT','NOV','DIC'];
+  var RN=['I','II','III','IV','V','VI','VII','VIII'];
+  function rome(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
+    return{d:new Date(p.year,p.month-1,p.day,12),h:p.hour%24}}
+  var R=rome();
+
+  /* i capitoli: i prossimi venerdì e sabato, più Capodanno se arriva */
+  var T=[['Revival anni Novanta e Duemila','le hit che si cantano tutte'],['Commerciale e reggaeton','la pista piena fino a chiusura'],['House night','dj set lungo, luci basse'],['Serata latina','salsa e bachata, poi si balla di tutto'],['Hip hop e R&B','dai classici alle novità'],['Anni Ottanta','la favola che riparte dalla disco']];
+  var N=[],d=new Date(R.d);if(R.h>=5)d=new Date(d.getTime()+864e5);
+  var k=0;while(N.length<6){var x=new Date(d.getTime()+k*864e5);k++;var dw=x.getDay();
+    if(x.getMonth()===11&&x.getDate()===31){N.push({d:x,t:'Capodanno',s:'la notte più lunga dell\'anno',c:1});continue}
+    if(dw===5||dw===6){N.push({d:x,t:T[N.length%T.length][0],s:T[N.length%T.length][1]})}}
+  var si=0;
+  $('toc').innerHTML=N.map(function(n,i){return '<button type="button" class="ch'+(n.c?' cap':'')+'" aria-pressed="'+(i===si)+'" data-i="'+i+'"><span class="r" aria-hidden="true">'+RN[i]+'</span><span><span class="t">'+n.t+'</span><span class="s">'+n.s+'</span></span><span class="d">'+G3[n.d.getDay()]+' '+n.d.getDate()+' '+M3[n.d.getMonth()]+'<small>dalle 23</small></span></button>'}).join('');
+  $('ser').innerHTML=N.map(function(n,i){return '<option value="'+i+'">'+GG[n.d.getDay()]+' '+n.d.getDate()+' '+MM[n.d.getMonth()]+' · '+n.t+'</option>'}).join('');
+  function pick(i,go){si=i;[].forEach.call($('toc').children,function(b,j){b.setAttribute('aria-pressed',j===i)});$('ser').value=i;
+    var n=N[i];$('wbd1').textContent=G3[n.d.getDay()];$('wbd').textContent=n.d.getDate()+' '+M3[n.d.getMonth()];msg();if(go)U.scrollTo($('tavolo'))}
+  $('toc').addEventListener('click',function(e){var b=e.target.closest('.ch');if(!b)return;pick(+b.getAttribute('data-i'),true)});
+  $('ser').addEventListener('change',function(){pick(+this.value,false)});
+
+  /* persone */
+  function ppl(){var v=+$('rg').value;$('pp').innerHTML=v+'<small>persone</small>';$('rg').setAttribute('aria-valuetext',v+' persone');$('rg').style.setProperty('--v',((v-2)/18*100).toFixed(1)+'%');msg()}
+  $('rg').addEventListener('input',ppl);
+
+  /* zone: pianta e bottoni insieme */
+  var zone='';
+  function setZ(z){zone=z;[].forEach.call($('zs').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-z')===z)});
+    [].forEach.call(document.querySelectorAll('.zone'),function(g){var on=g.getAttribute('data-z')===z;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});msg()}
+  $('zs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setZ(b.getAttribute('data-z'))});
+  [].forEach.call(document.querySelectorAll('.zone'),function(g){function go(){var z=g.getAttribute('data-z');setZ(zone===z?'':z)}g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  $('nm').addEventListener('input',msg);$('nt').addEventListener('input',msg);
+
+  function msg(){var n=N[si],v=+$('rg').value,nm=$('nm').value.trim(),nt=$('nt').value.trim();
+    var t='Ciao La Favola! Vorrei prenotare un tavolo per '+GG[n.d.getDay()]+' '+n.d.getDate()+' '+MM[n.d.getMonth()]+' ('+n.t+'):\n• siamo in '+v+'\n• a nome '+(nm||'…')+'\n• '+(zone?'ci piacerebbe stare '+zone:'la zona la scegliete voi')+(nt?'\n• '+nt:'')+'\nGrazie!';
+    $('msg').textContent=t;$('wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+  ppl();pick(0,false);
+
+  /* insegna */
+  var fac=$('fac'),sw=$('swn');
+  sw.addEventListener('click',function(){var on=sw.getAttribute('aria-pressed')!=='true';sw.setAttribute('aria-pressed',on);sw.querySelector('span').textContent=on?'Insegna accesa':'Insegna spenta';
+    fac.classList.toggle('on',on);fac.classList.remove('fl');if(on&&!U.reduce){void fac.offsetWidth;fac.classList.add('fl')}});
+})();
+</script>
+</body>
+</html>
