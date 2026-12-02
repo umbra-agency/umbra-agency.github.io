@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geofirias, housekeeping e pulizie in outsourcing per hotel a Firenze</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Cardo;src:url(../lib/fonts/cardo-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cardo;src:url(../lib/fonts/cardo-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Cardo;src:url(../lib/fonts/cardo-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fira;src:url(../lib/fonts/fira-sans-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fira;src:url(../lib/fonts/fira-sans-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Fira;src:url(../lib/fonts/fira-sans-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Fira;src:url(../lib/fonts/fira-sans-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  /* Firenze, dentro: intonaco bianco e pietra serena che disegna l'ordine; il verde è quello del marchio Geofirias */
+  --bi:#FAFAF8; --li:#EEF1EE; --ps:#66716C; --ps2:#A3ABA6; --ps3:#D3D8D4; --ink:#1D2521; --mut:#4D5752; --vd:#2C5A3E; --vd2:#DCE8E0; --vd3:#3E7454;
+  --h:Cardo,"Iowan Old Style",Palatino,Georgia,serif; --b:Fira,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(18px,5vw,64px);
+}
+html{scroll-padding-top:84px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--bi)}
+:focus-visible{outline:3px solid var(--vd3);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:#FAFAF8f2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ps3)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo small{font:italic 400 14px/1 var(--h);color:var(--vd3);margin-left:2px}
+.logo b{font:700 25px/1 var(--h);letter-spacing:.06em;color:var(--vd);margin-top:2px}
+.top nav{display:none;gap:28px;font-size:15.5px}
+.top nav a{text-decoration:none;color:var(--mut);padding:10px 0}
+.top nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:2px;font-weight:500;font-size:16px;text-decoration:none;border:1.5px solid var(--vd);text-align:center;letter-spacing:.005em}
+.btn.v{background:var(--vd);color:#fff}
+.btn.v:hover{background:#234A32}
+.btn.l{color:var(--vd)}
+.btn.l:hover{background:var(--vd2)}
+.top .btn{min-height:44px;padding:0 16px;font-size:15px}
+
+/* apertura */
+.hero{padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,96px)}
+.hg{display:grid;gap:36px}
+.hero h1{font-size:clamp(46px,12vw,112px);line-height:1.04}
+.hero .sub{margin-top:26px;max-width:50ch;color:var(--mut);font-size:clamp(17px,1.45vw,19.5px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.plan{margin:0;border:1px solid var(--ps);padding:6px;background:#fff}
+.plan>div{border:1px solid var(--ps3);padding:clamp(12px,2vw,22px) clamp(10px,2vw,22px) 14px}
+.plan svg{width:100%;height:auto}
+.plan .wl{fill:none;stroke:var(--ps);stroke-width:2}
+.plan .wt{fill:none;stroke:var(--ps2);stroke-width:1.2}
+.plan .num{font:400 16px var(--h);fill:var(--ink)}
+.plan .dirty{opacity:0;transition:opacity .7s ease;transition-delay:calc(.55s + var(--k)*170ms)}
+.plan .ok{opacity:1;transform:none;transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.95s + var(--k)*170ms)}
+.plan .stay .dirty{opacity:1}
+.js:not(.is-in) .plan .dirty{opacity:1}
+.js:not(.is-in) .plan .ok{opacity:0;transform:scale(.3)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14.5px;color:var(--mut)}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg svg{width:20px;height:20px;flex:none}
+
+/* sezioni */
+.sec{padding-block:clamp(64px,9vw,124px)}
+.sec h2{font-size:clamp(38px,6vw,76px)}
+.intro{margin-top:18px;max-width:56ch;color:var(--mut);font-size:18px}
+.svc{margin-top:44px;border-top:1.5px solid var(--ps)}
+.svc li{display:grid;gap:6px;padding:22px 0 24px;border-bottom:1px solid var(--ps3)}
+.svc h3{font-size:clamp(26px,2.6vw,32px)}
+.svc p{color:var(--mut);max-width:58ch}
+.cc{margin-top:56px;display:grid;gap:26px;border:1px solid var(--ps);padding:6px;background:#fff}
+.cc>div{border:1px solid var(--ps3);padding:clamp(20px,3.4vw,40px)}
+.cc h3{font-size:clamp(30px,3.6vw,44px)}
+.cc p{margin-top:14px;color:var(--mut);max-width:52ch}
+.eq{margin-top:22px;display:grid;gap:0}
+.eq li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ps3);font-size:16.5px}
+.eq li:before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--vd);transform:rotate(45deg)}
+.eq .tot{border-bottom:0;padding-top:16px;font:400 clamp(24px,2.6vw,30px)/1.15 var(--h);color:var(--vd)}
+.eq .tot:before{width:22px;height:0;border:0;border-top:2px solid var(--vd);transform:none}
+
+.how{background:var(--li);border-block:1px solid var(--ps3)}
+.steps{margin-top:44px;display:grid;gap:0;counter-reset:s;border-top:1.5px solid var(--ps)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--ps2)}
+.steps li:before{content:counter(s);grid-row:span 2;font:400 44px/0.9 var(--h);color:var(--vd)}
+.steps b{font:400 clamp(24px,2.4vw,30px)/1.1 var(--h);font-weight:400}
+.steps p{color:var(--mut)}
+.motto{margin-top:48px;max-width:30ch;font:italic 400 clamp(26px,3.4vw,42px)/1.2 var(--h);color:var(--ink);text-wrap:balance}
+.motto cite{display:block;margin-top:14px;font:400 15px/1.4 var(--b);font-style:normal;color:var(--mut)}
+
+/* richiesta di sopralluogo */
+.rq{display:grid;gap:34px;margin-top:40px}
+.fs{border:0;margin:0;padding:0 0 22px;min-width:0}
+.fs+.fs{border-top:1px solid var(--ps3);padding-top:22px}
+.fs legend{float:left;width:100%;padding:0;font:400 26px/1.1 var(--h)}
+.fs legend+*{clear:both}
+.fs .hint{clear:both;padding-top:6px;color:var(--mut);font-size:15.5px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;clear:both}
+.seg button{min-height:48px;padding:0 16px;border:1.5px solid var(--ps2);border-radius:2px;background:#fff;font-size:16px;font-weight:500;color:var(--ink)}
+.seg button:hover{border-color:var(--vd)}
+.seg button[aria-pressed=true]{background:var(--vd);border-color:var(--vd);color:#fff}
+.seg[hidden],#caw[hidden]{display:none}
+#cah{margin-top:14px}
+.cnt{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:12px;margin-top:14px;clear:both}
+.cnt .pm{width:52px;height:52px;border:1.5px solid var(--ps);border-radius:50%;font-size:28px;line-height:1;display:grid;place-items:center;background:#fff;color:var(--ink)}
+.cnt .pm:hover{border-color:var(--vd);color:var(--vd)}
+.cnt output{text-align:center;font:400 64px/1 var(--h);color:var(--vd)}
+.cnt output small{display:block;font:400 15px/1.3 var(--b);color:var(--mut);margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:8px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ps)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--vd);margin-top:-12px}
+input[type=range]::-moz-range-track{height:2px;background:var(--ps)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--vd)}
+.multi button{position:relative;padding-left:40px}
+.multi button:before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;border:1.5px solid var(--ps);background:#fff}
+.multi button[aria-pressed=true]:before{border-color:#fff;background:#fff}
+.multi button[aria-pressed=true]:after{content:"";position:absolute;left:19px;top:50%;width:5px;height:9px;margin-top:-6.5px;border:solid var(--vd);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.flds{display:grid;gap:12px;margin-top:14px;clear:both}
+.fld span{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-bottom:6px}
+.fld input{width:100%;height:52px;border:1.5px solid var(--ps2);border-radius:2px;padding:0 14px;font-size:17px;background:#fff;color:var(--ink)}
+.fld input:focus{outline:none;border-color:var(--vd);box-shadow:0 0 0 3px #2C5A3E26}
+.letter{border:1px solid var(--ps);padding:6px;background:#fff;align-self:start}
+.letter>div{border:1px solid var(--ps3);padding:clamp(18px,3vw,32px)}
+.lh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1.5px solid var(--ps);padding-bottom:12px}
+.lh b{font:400 25px/1.1 var(--h)}
+.lh span{font-size:14px;color:var(--mut);white-space:nowrap}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:14px;font-size:15px}
+.meta dt{color:var(--mut)}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.body{margin-top:16px;padding-top:16px;border-top:1px solid var(--ps3);font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:grid;gap:8px;margin-top:20px}
+.acts .btn{width:100%}
+.note{margin-top:10px;font-size:14.5px;color:var(--mut);min-height:1.5em}
+
+/* contatti */
+.ct{border-top:1.5px solid var(--ps)}
+.cl{margin-top:34px;display:grid;border-top:1px solid var(--ps3)}
+.cl a{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--ps3);text-decoration:none;min-height:72px}
+.cl small{font-size:14.5px;color:var(--mut)}
+.cl b{font:400 clamp(26px,3vw,34px)/1.1 var(--h);overflow-wrap:anywhere}
+.cl a:hover b{color:var(--vd);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.fine{margin-top:24px;font-size:14.5px;color:var(--mut)}
+
+@media (min-width:760px){
+  .svc{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .cl{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+}
+@media (min-width:980px){
+  .top nav{display:flex}
+  .hg{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:start;gap:64px;margin-top:8px}
+  .hero h1{font-size:min(8.6vw,124px)}
+  .hero .sub{margin-top:30px}
+  .cc{grid-template-columns:1fr}
+  .cc>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  .cc .eq{margin-top:0}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:36px;border-top:0}
+  .steps li{grid-template-columns:1fr;border-top:1.5px solid var(--ps);border-bottom:0;align-content:start;padding-top:20px}
+  .steps li:before{grid-row:auto;margin-bottom:12px}
+  .rq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  .letter{position:sticky;top:96px}
+  .flds{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.plan .dirty,.plan .ok{transition:none}}
+</style>
+</head>
+<body data-umbra="per Geofirias" data-note="Anteprima preparata da Umbra per Geofirias. Servizi e storia vengono dal vostro sito attuale; aree comuni, passaggi del metodo, pianta e testi della richiesta sono d’esempio.">
+
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#" aria-label="Geofirias hotel service, torna all’inizio"><small>hotel service</small><b>GEOFIRIAS</b></a>
+    <nav aria-label="Sezioni"><a href="#servizi">Servizi</a><a href="#metodo">Come lavoriamo</a><a href="#contatti">Contatti</a></nav>
+    <a class="btn v" href="#sopralluogo">Sopralluogo</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Camere pronte,</span></span><span class="ln"><span class="li" style="--i:2">una sola fattura.</span></span></h1>
+    <div class="hg">
+    <div>
+      <p class="sub fx" style="--i:3">Geofirias gestisce in outsourcing le pulizie e l’housekeeping di alberghi e appartamenti turistici: personale ai piani, governanti, colazioni, facchinaggio e biancheria. A Firenze dal 1993.</p>
+      <div class="cta fx" style="--i:4">
+        <a class="btn v" href="#sopralluogo">Richiedi un sopralluogo</a>
+        <a class="btn l" href="tel:+390557095866">Chiama 055 709 5866</a>
+      </div>
+    </div>
+    <figure class="plan fx" style="--i:3">
+      <div>
+        <svg id="pl" role="img" aria-label="Pianta d’esempio di un piano d’albergo: le camere in partenza e in fermata diventano camere controllate dalla governante, tranne una con il non disturbare."></svg>
+        <figcaption class="leg">
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="url(#lh)" stroke="#66716C"/></svg>Partenza</span>
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="url(#ld)" stroke="#66716C"/></svg>Fermata</span>
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#2C5A3E"/><path d="M6 10.2l2.7 2.6L14 7.4" fill="none" stroke="#fff" stroke-width="2"/></svg>Controllata dalla governante</span>
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2h6v16H7z" fill="#fff" stroke="#2C5A3E" stroke-width="1.4"/><circle cx="10" cy="5" r="1.6" fill="none" stroke="#2C5A3E" stroke-width="1.2"/></svg>Non disturbare</span>
+        </figcaption>
+      </div>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="servizi" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Cosa prendiamo in carico.</h2>
+    <p class="intro">Un solo interlocutore per i servizi ai piani e in sala. La direzione sceglie cosa affidare all’esterno e torna a occuparsi degli ospiti.</p>
+    <ul class="svc">
+      <li><h3>Camere e bagni</h3><p>Rifacimento delle partenze e riassetto delle fermate secondo lo standard della struttura: letti, superfici, bagni e dotazioni.</p></li>
+      <li><h3>Governanti e controllo</h3><p>Le governanti seguono il personale ai piani e controllano camera per camera prima di consegnarla alla reception.</p></li>
+      <li><h3>Aree comuni</h3><p>Hall, corridoi, scale, sale meeting e spazi del personale, in orari che non intralciano gli ospiti.</p></li>
+      <li><h3>Biancheria</h3><p>Noleggio di lenzuola e spugne, lavaggio con sistemi igienizzanti e ripristino ai piani.</p></li>
+      <li><h3>Colazioni</h3><p>Gestione diretta della sala colazioni con personale formato, a costo per persona su un buffet concordato.</p></li>
+      <li><h3>Facchinaggio</h3><p>Bagagli e accoglienza, supporto ai piani e alle sale meeting, frigo bar e linea cortesia.</p></li>
+      <li><h3>Manutenzione e verde</h3><p>Manutenzione ordinaria e straordinaria, e cura del giardino con interventi programmati.</p></li>
+    </ul>
+    <div class="cc">
+      <div>
+        <div>
+          <h3>Un preventivo a costo camera.</h3>
+          <p>Tutto quello che serve a rendere pronta una camera è riferito a un solo prezzo, camera per camera. Per l’albergo i costi fissi diventano variabili: meno personale da assumere, più elasticità nei mesi di bassa.</p>
+        </div>
+        <ul class="eq">
+          <li>Coordinamento della pulizia e della detergenza</li>
+          <li>Lavanderia di spugne e lenzuola</li>
+          <li>Servizio frigo bar</li>
+          <li>Linea cortesia personalizzata e accessori di corredo</li>
+          <li class="tot">Un unico prezzo, un’unica fattura.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="metodo" aria-labelledby="h-m">
+  <div class="w">
+    <h2 id="h-m">Dal sopralluogo al primo turno.</h2>
+    <ol class="steps">
+      <li><b>Sopralluogo</b><p>Visitiamo camere, appartamenti e spazi comuni con la direzione, e fissiamo gli standard da rispettare.</p></li>
+      <li><b>Preventivo</b><p>Una proposta scritta, riferita al costo camera, con i soli servizi scelti.</p></li>
+      <li><b>Avvio</b><p>Personale selezionato, assunto con i CCNL di riferimento e coordinato dalle governanti.</p></li>
+      <li><b>Controllo</b><p>Verifiche camera per camera e corsi periodici di formazione e aggiornamento.</p></li>
+    </ol>
+    <blockquote class="motto">«L’elemento umano al centro dell’azienda: assumiamo persone per farne professionisti.»<cite>Geofirias, dal sito aziendale</cite></blockquote>
+  </div>
+</section>
+
+<section class="sec" id="sopralluogo" aria-labelledby="h-r">
+  <div class="w">
+    <h2 id="h-r">Richiedi un sopralluogo.</h2>
+    <p class="intro">Indica tipo di struttura, camere e servizi da affidare. La richiesta si compone mentre scegli e parte dalla tua email, già indirizzata a info@geofirias.it.</p>
+    <div class="rq">
+      <form id="f" onsubmit="return false">
+        <fieldset class="fs"><legend>Tipo di struttura</legend>
+          <div class="seg" id="ty"></div>
+          <div id="caw"><p class="hint" id="cah">Categoria</p><div class="seg" id="ca" role="group" aria-labelledby="cah"></div></div>
+        </fieldset>
+        <fieldset class="fs"><legend id="lc">Numero di camere</legend>
+          <div class="cnt"><button type="button" class="pm" data-s="-1" aria-label="Una camera in meno">−</button><output id="on" for="rn"></output><button type="button" class="pm" data-s="1" aria-label="Una camera in più">+</button></div>
+          <input type="range" id="rn" min="4" max="300" step="1" value="48" aria-labelledby="lc">
+        </fieldset>
+        <fieldset class="fs"><legend>Servizi da affidare</legend><p class="hint">Scegli tutti quelli che interessano.</p><div class="seg multi" id="sv"></div></fieldset>
+        <fieldset class="fs"><legend>Periodo</legend><div class="seg" id="pe"></div></fieldset>
+        <fieldset class="fs"><legend>Struttura e referente</legend>
+          <div class="flds">
+            <label class="fld"><span>Nome della struttura</span><input id="sn" autocomplete="organization" placeholder="Hotel Esempio"></label>
+            <label class="fld"><span>Zona</span><input id="sz" placeholder="Firenze, centro storico"></label>
+            <label class="fld"><span>Nome e ruolo</span><input id="rf" autocomplete="name" placeholder="Maria Rossi, direttrice"></label>
+            <label class="fld"><span>Telefono</span><input id="tl" type="tel" autocomplete="tel" placeholder="Per fissare la data"></label>
+          </div>
+        </fieldset>
+      </form>
+      <article class="letter" aria-live="polite" aria-label="Anteprima della richiesta">
+        <div>
+          <div class="lh"><b>Richiesta di sopralluogo</b><span id="dt"></span></div>
+          <dl class="meta"><dt>A</dt><dd>info@geofirias.it</dd><dt>Oggetto</dt><dd id="sb"></dd></dl>
+          <div class="body" id="bd"></div>
+          <div class="acts"><a class="btn v" id="send">Apri l’email con la richiesta</a><button type="button" class="btn l" id="cp">Copia il testo</button></div>
+          <p class="note" id="nt" role="status"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec ct" id="contatti" aria-labelledby="h-c">
+  <div class="w">
+    <h2 id="h-c">Contatti</h2>
+    <div class="cl">
+      <a href="tel:+390557095866"><small>Ufficio</small><b>055 709 5866</b></a>
+      <a href="tel:+393357455851"><small>Cellulare</small><b>335 745 5851</b></a>
+      <a href="mailto:info@geofirias.it?subject=Informazioni%20dal%20sito"><small>Email</small><b>info@geofirias.it</b></a>
+    </div>
+    <p class="fine">Geofirias, Firenze. Partita IVA 06550330481.</p>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un sito che parla ai direttori d’albergo.</h2>
+    <ul>
+      <li><b>Sito rinnovato</b>Servizi, metodo e contatti con il linguaggio della direzione, chiaro dal telefono come dal computer dell’ufficio.</li>
+      <li><b>Richiesta di sopralluogo</b>Struttura, camere, servizi e periodo: la richiesta arriva per email già completa.</li>
+      <li><b>Galleria aggiornabile</b>Foto di camere, sale e squadre al lavoro, che aggiornate da soli quando volete.</li>
+      <li><b>Logo, se serve</b>Rinfreschiamo il marchio hotel service tenendo il verde con cui vi riconoscono.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Geofirias. Servizi e storia dal vostro sito; pianta, metodo e richiesta d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PS='#66716C',PS2='#A3ABA6',VD='#2C5A3E';
+
+  /* pianta d'esempio di un piano: partenze e fermate diventano camere controllate */
+  var small=matchMedia('(max-width:620px)');
+  function plan(){
+    var n=small.matches?4:6,rw=small.matches?92:100,W=n*rw+24,top=12,rh=104,cor=54,H=top+rh*2+cor+12,h='';
+    h+='<defs><pattern id="ph" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="'+PS2+'" stroke-width="1.3"/></pattern><pattern id="pd" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.4" fill="'+PS2+'"/></pattern></defs>';
+    h+='<rect x="12" y="'+top+'" width="'+(n*rw)+'" height="'+(rh*2+cor)+'" fill="#fff" class="wl" style="stroke-width:3"/>';
+    h+='<path d="M12 '+(top+rh)+'H'+(12+n*rw)+'M12 '+(top+rh+cor)+'H'+(12+n*rw)+'" class="wl"/>';
+    var k=0,rooms=[];
+    for(var side=0;side<2;side++)for(var i=0;i<n;i++)rooms.push({side:side,i:i,num:(side?100+n+i+1:101+i)});
+    rooms.forEach(function(r,idx){
+      var x=12+r.i*rw,y=r.side?top+rh+cor:top,up=!r.side,doorY=up?y+rh:y,stay=(r.num===104),dep=(idx%3!==1);
+      h+='<g class="room'+(stay?' stay':'')+'" style="--k:'+(stay?0:k++)+'">';
+      if(r.i>0)h+='<path d="M'+x+' '+y+'V'+(y+rh)+'" class="wl"/>';
+      /* finestra sul lato esterno */
+      var wy=up?y:y+rh;h+='<path d="M'+(x+rw*.28)+' '+wy+'H'+(x+rw*.72)+'" stroke="#fff" stroke-width="4"/><path d="M'+(x+rw*.28)+' '+(wy+(up?2:-2))+'H'+(x+rw*.72)+'" class="wt"/>';
+      /* sporco di partenza o fermata */
+      h+='<rect class="dirty" x="'+(x+2)+'" y="'+(y+2)+'" width="'+(rw-4)+'" height="'+(rh-4)+'" fill="url(#'+(dep&&!stay?'ph':'pd')+')"/>';
+      /* bagno vicino alla porta, letto verso la finestra */
+      var bx=x+rw-36,by=up?y+rh-40:y+2;h+='<rect x="'+bx+'" y="'+by+'" width="34" height="38" fill="#fff" class="wt"/><circle cx="'+(bx+17)+'" cy="'+(by+19)+'" r="5" class="wt"/>';
+      var lx=x+8,ly=up?y+8:y+rh-56;h+='<rect x="'+lx+'" y="'+ly+'" width="36" height="48" rx="2" fill="#fff" class="wt"/><path d="M'+(lx+4)+' '+(up?ly+11:ly+37)+'H'+(lx+32)+'" class="wt"/>';
+      var dx=x+rw-62,dw=22;h+='<path d="M'+dx+' '+doorY+'H'+(dx+dw)+'" stroke="#fff" stroke-width="4"/>';
+      h+='<path d="M'+dx+' '+doorY+'V'+(up?doorY-dw:doorY+dw)+'A'+dw+' '+dw+' 0 0 '+(up?1:0)+' '+(dx+dw)+' '+doorY+'" class="wt"/>';
+      if(stay)h+='<g><rect x="'+(dx+2)+'" y="'+(up?doorY+6:doorY-24)+'" width="9" height="18" fill="#fff" stroke="'+VD+'" stroke-width="1.3"/><circle cx="'+(dx+6.5)+'" cy="'+(up?doorY+10:doorY-20)+'" r="1.8" fill="none" stroke="'+VD+'" stroke-width="1.1"/></g>';
+      h+='<text class="num" x="'+(x+9)+'" y="'+(up?y+rh-10:y+22)+'">'+r.num+'</text>';
+      var cx=x+rw*.66,cy=up?y+30:y+rh-30;
+      if(!stay)h+='<g class="ok"><circle cx="'+cx+'" cy="'+cy+'" r="13" fill="'+VD+'"/><path d="M'+(cx-6)+' '+cy+'l4.3 4.3 8.3-8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      h+='</g>';
+    });
+    h+='<text x="'+(12+n*rw/2)+'" y="'+(top+rh+cor/2+6)+'" text-anchor="middle" style="font:italic 400 17px Cardo,serif;fill:#66716C">corridoio, primo piano</text>';
+    var sv=$('pl');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.innerHTML=h;
+  }
+  plan();small.addEventListener&&small.addEventListener('change',plan);
+  /* motivi della legenda */
+  document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#A3ABA6" stroke-width="1.2"/></pattern><pattern id="ld" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#A3ABA6"/></pattern></defs></svg>');
+
+  /* richiesta di sopralluogo */
+  var TY=[['Albergo','albergo'],['Appartamenti turistici','appartamenti ad uso turistico'],['Residence','residence'],['Altra struttura','struttura ricettiva']];
+  var CA=[['Fino a 3 stelle','fino a 3 stelle'],['4 stelle','4 stelle'],['5 stelle e lusso','5 stelle']];
+  var SV=[['Camere e bagni','pulizia di camere e bagni'],['Governanti','servizio governante'],['Aree comuni','pulizia delle aree comuni'],['Biancheria a noleggio','noleggio e lavaggio della biancheria'],['Colazioni','gestione della sala colazioni'],['Facchinaggio','facchinaggio'],['Manutenzione','manutenzione ordinaria e straordinaria'],['Verde','manutenzione del verde']];
+  var PE=[['Tutto l’anno','tutto l’anno'],['Stagionale','stagionale, da definire i mesi'],['Da valutare insieme','da valutare insieme']];
+  var S={ty:0,ca:1,n:48,sv:[0,1,3],pe:0};
+  function seg(id,arr,key,multi){$(id).innerHTML=arr.map(function(a,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+a[0]+'</button>'}).join('');
+    $(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-i');
+      if(multi){var p=S[key].indexOf(i);if(p>-1)S[key].splice(p,1);else S[key].push(i);S[key].sort()}else S[key]=i;upd()})}
+  seg('ty',TY,'ty');seg('ca',CA,'ca');seg('sv',SV,'sv',true);seg('pe',PE,'pe');
+  var mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],d=new Date();
+  $('dt').textContent='Firenze, '+d.getDate()+' '+mesi[d.getMonth()]+' '+d.getFullYear();
+  function v(id){return $(id).value.trim()}
+  function unit(){return S.ty===1?(S.n===1?'appartamento':'appartamenti'):(S.n===1?'camera':'camere')}
+  function compose(){
+    var nome=v('sn'),zona=v('sz'),ref=v('rf'),tel=v('tl'),t=TY[S.ty][1]+(S.ty===0?' '+CA[S.ca][1]:'');
+    var sub='Richiesta di sopralluogo: '+(nome||(S.ty===1?'appartamenti turistici':TY[S.ty][0].toLowerCase()))+', '+S.n+' '+unit();
+    var L=['Buongiorno,','vorrei richiedere un sopralluogo e un preventivo per affidarvi i servizi di housekeeping della nostra struttura.','',
+      'Struttura: '+(nome?nome+', ':'')+t,
+      (S.ty===1?'Appartamenti: ':'Camere: ')+S.n,
+      'Zona: '+(zona||'Firenze'),
+      'Servizi: '+(S.sv.length?S.sv.map(function(i){return SV[i][1]}).join(', '):'da definire al sopralluogo'),
+      'Periodo: '+PE[S.pe][1],''];
+    if(ref||tel)L.push('Referente: '+(ref||'')+(ref&&tel?', ':'')+(tel?'tel. '+tel:''),'');
+    L.push('Restiamo in attesa di una proposta di data per il sopralluogo.','Cordiali saluti'+(ref?',\n'+ref.split(',')[0]:''));
+    return {sub:sub,body:L.join('\n')};
+  }
+  function upd(){
+    [['ty','ty'],['ca','ca'],['pe','pe']].forEach(function(p){[].forEach.call($(p[0]).children,function(b,i){b.setAttribute('aria-pressed',i===S[p[1]])})});
+    [].forEach.call($('sv').children,function(b,i){b.setAttribute('aria-pressed',S.sv.indexOf(i)>-1)});
+    $('caw').hidden=S.ty!==0;
+    $('lc').textContent=S.ty===1?'Numero di appartamenti':'Numero di camere';
+    $('on').innerHTML=S.n+'<small>'+unit()+'</small>';$('rn').value=S.n;
+    var c=compose();$('sb').textContent=c.sub;$('bd').textContent=c.body;
+    $('send').href='mailto:info@geofirias.it?subject='+encodeURIComponent(c.sub)+'&body='+encodeURIComponent(c.body);
+  }
+  $('rn').addEventListener('input',function(){S.n=+this.value;upd()});
+  [].forEach.call(document.querySelectorAll('.cnt .pm'),function(b){b.addEventListener('click',function(){S.n=Math.max(4,Math.min(300,S.n+(+b.getAttribute('data-s'))));upd()})});
+  ['sn','sz','rf','tl'].forEach(function(id){$(id).addEventListener('input',upd)});
+  $('cp').addEventListener('click',function(){var c=compose(),t='A: info@geofirias.it\nOggetto: '+c.sub+'\n\n'+c.body,nt=$('nt');
+    function ok(){nt.textContent='Testo copiato: incollalo in una nuova email a info@geofirias.it.'}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){nt.textContent='Seleziona il testo qui sopra e copialo a mano.'});
+    else nt.textContent='Seleziona il testo qui sopra e copialo a mano.'});
+  upd();
+})();
+</script>
+</body>
+</html>
