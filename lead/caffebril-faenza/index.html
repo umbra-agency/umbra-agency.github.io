@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E4796">
+<title>Caffèbril · Caffetteria e Ristorantino a Faenza: colazioni, pranzo e menu del giorno</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Capra;src:url(../lib/fonts/caprasimo-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Out;src:url(../lib/fonts/outfit-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* maiolica di Faenza: bianco dello smalto, blu di zaffera, giallo d'antimonio, verde ramina */
+  --glaze:#F1F4F3; --white:#FFFFFF; --cob:#1E4796; --cob2:#14336F; --cob3:#DCE5F5; --gia:#E5A52A; --gia2:#FBEBC6; --ver:#2E7D5B; --ver2:#DDEFE5; --ink:#1A2238; --mut:#535E78;
+  --h:Capra,Georgia,serif; --b:Out,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(16px,4.4vw,56px);
+}
+html{scroll-padding-top:12px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--glaze)}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+.dk :focus-visible{outline-color:var(--gia)}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font:600 16px/1.1 var(--b);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.cob{background:var(--cob);color:#fff}
+.btn.ghost{background:transparent;color:var(--cob);box-shadow:inset 0 0 0 2px var(--cob)}
+.btn.gia{background:var(--gia);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* testata */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.mark{text-decoration:none;color:var(--cob);line-height:1}
+.mark b{display:block;font:400 31px/1 var(--h)}
+.mark small{display:block;font:500 14px/1 var(--b);color:var(--mut);margin-top:6px}
+.top .btn{min-height:46px;padding:0 16px;font-size:15px}
+
+/* apertura: il piatto delle ore */
+.hero{padding-block:clamp(8px,3vw,40px) clamp(48px,7vw,96px)}
+.hg{display:grid;gap:26px}
+.hero h1{font-size:clamp(40px,11.2vw,64px);color:var(--cob)}
+.hero .sub{margin-top:16px;max-width:44ch;font-size:clamp(17px,1.5vw,20px);color:#323C57}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dial{position:relative;width:min(100%,520px);justify-self:center}
+.plate{position:relative;aspect-ratio:1}
+.plate svg{width:100%;height:100%;overflow:visible}
+@media (hover:hover) and (pointer:fine){.plate svg{cursor:grab}.plate svg:active{cursor:grabbing}}
+.eye{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.4);transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--k)*55ms + .2s)}
+.is-in .eye{opacity:1;transform:none}
+.hand{transform-box:view-box;transform-origin:200px 200px;transform:rotate(var(--a,-150deg));transition:transform 1.6s cubic-bezier(.16,1,.3,1) .5s}
+.hand.live{transition:transform .25s ease-out}
+.face{position:absolute;inset:28%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.face b{font:400 clamp(34px,10.4vw,64px)/1 var(--h);color:var(--ink);font-variant-numeric:tabular-nums}
+.face span{font:600 clamp(15px,3.8vw,19px)/1.2 var(--b);color:var(--cob);margin-top:6px}
+.ctl{margin-top:14px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font:600 15px var(--b);color:var(--mut)}
+.ctl label b{color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:4px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--trk)}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:var(--trk)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--cob);border:5px solid #fff;box-shadow:0 0 0 2px var(--cob),0 4px 10px #1A223844;margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--cob);border:5px solid #fff;box-shadow:0 0 0 2px var(--cob)}
+input[type=range]:focus-visible{outline:3px solid var(--cob);outline-offset:4px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:-4px}
+.segs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.segs button{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--white);color:var(--ink);font:600 15px var(--b);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 1.5px #1A223822}
+.segs button i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.segs button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.now{margin-top:16px;background:var(--white);border-radius:18px;padding:18px 18px 16px;box-shadow:0 1px 0 #1A223814}
+.now h2{font-size:26px;color:var(--ink)}
+.now p{color:var(--mut);margin-top:4px;font-size:16px}
+.now ul{margin-top:10px;display:grid;gap:2px}
+.now li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #1A223812;font-size:16.5px}
+.now li span:last-child{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.now a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--cob);text-underline-offset:4px}
+.state{display:flex;align-items:center;gap:10px;margin-top:20px;font:600 16px/1.35 var(--b);color:var(--ink)}
+.state i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ver);box-shadow:0 0 0 4px var(--ver2)}
+.state.off i{background:#9AA3B5;box-shadow:0 0 0 4px #E3E7EE}
+
+/* menu */
+.menu{padding-block:clamp(56px,8vw,110px);background:var(--white);border-radius:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 0 0}
+.mh h2{font-size:clamp(38px,7.6vw,70px);color:var(--cob)}
+.mh p{margin-top:12px;color:var(--mut);max-width:52ch}
+.tav{display:none;margin-top:18px;background:var(--gia2);border-radius:14px;padding:14px 16px;font-weight:600}
+.tav.on{display:block}
+.tabs{display:flex;gap:6px;margin-top:26px;background:var(--glaze);padding:5px;border-radius:999px;width:fit-content;max-width:100%}
+.tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 16px var(--b);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--cob);color:#fff}
+.panel{margin-top:22px}
+.panel[hidden]{display:none}
+.mg{display:grid;gap:28px}
+.mg h3{font-size:27px;color:var(--ink);margin-bottom:6px}
+.row{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #1A223814}
+.row div{min-width:0}
+.row b{font-weight:600;font-size:17.5px;display:block;line-height:1.3}
+.row small{display:block;font-size:15px;color:var(--mut);line-height:1.4}
+.row i{flex:1;min-width:12px;border-bottom:2px dotted #1A223833;transform:translateY(-4px)}
+.row em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dish{background:var(--glaze);border-radius:22px;padding:22px 20px;position:relative;overflow:hidden}
+.dish .dt{font:600 15px var(--b);color:var(--cob)}
+.dish h3{font-size:30px;margin-top:4px}
+.dish dl{margin:14px 0 0;display:grid;gap:12px}
+.dish dt{font:600 14px var(--b);color:var(--mut)}
+.dish dd{margin:2px 0 0;font:500 19px/1.3 var(--b);color:var(--ink)}
+.price{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.price span{background:var(--white);border-radius:999px;padding:9px 14px;font:600 15.5px var(--b)}
+.price span b{color:var(--cob)}
+.dish .wk{margin-top:16px;font-size:15px;color:var(--mut)}
+.fine{margin-top:18px;font-size:14px;color:var(--mut)}
+
+/* il cartoncino col QR */
+.qrsec{background:var(--cob2);color:#E6ECF8;padding-block:clamp(56px,8vw,110px)}
+.qrsec .w{display:grid;gap:40px;align-items:center}
+.qrsec h2{font-size:clamp(38px,7.6vw,70px);color:#fff}
+.qrsec p{margin-top:14px;color:#C9D4EC;max-width:46ch}
+.tent{justify-self:center;width:min(100%,330px);background:var(--white);color:var(--ink);border-radius:14px;padding:12px;transform:rotate(-2.5deg);box-shadow:0 40px 60px -30px #000a}
+.tent .in{position:relative;border-radius:8px;padding:30px 22px 24px;text-align:center;background:var(--white);box-shadow:inset 0 0 0 3px var(--cob),inset 0 0 0 7px #fff,inset 0 0 0 8.5px var(--gia)}
+.tent .co{position:absolute;width:34px;height:34px}
+.tent .co.a{left:2px;top:2px}.tent .co.b{right:2px;top:2px;transform:scaleX(-1)}.tent .co.c{left:2px;bottom:2px;transform:scaleY(-1)}.tent .co.d{right:2px;bottom:2px;transform:scale(-1)}
+.tent .nm{font:400 30px/1 var(--h);color:var(--cob)}
+.tent .tb{font:600 15px var(--b);color:var(--mut);margin-top:6px}
+.tent .q{width:180px;height:180px;margin:14px auto 0}
+.tent .q svg{width:100%;height:100%}
+.qrsec .tent .tx{font:600 16px/1.3 var(--b);margin-top:12px;color:var(--ink);max-width:none}
+.tctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.num{display:flex;align-items:center;gap:4px;background:#ffffff1a;border-radius:999px;padding:3px}
+.num button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--cob2);font:700 22px/1 var(--b);cursor:pointer}
+.num output{min-width:92px;text-align:center;font-weight:600;color:#fff}
+.qrsec .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}
+.try{margin-top:14px;font-size:15px;color:#AFC0E4}
+.try a{color:#fff;font-weight:600}
+
+/* Pranziamo */
+.pz{padding-block:clamp(56px,8vw,110px)}
+.pz .hd{display:grid;gap:14px}
+.pz h2{font-size:clamp(38px,7.6vw,70px);color:var(--cob)}
+.pz .hd p{color:#323C57;max-width:52ch}
+.steps{display:grid;gap:14px;margin-top:30px;counter-reset:s}
+.steps li{background:var(--white);border-radius:20px;padding:20px 20px 22px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gia);color:var(--ink);font:400 21px/1 var(--h);margin-bottom:12px}
+.steps b{display:block;font:400 24px/1.15 var(--h);color:var(--ink)}
+.steps p{margin-top:8px;color:#3A4560;font-size:16.5px}
+.facts{display:grid;gap:0;margin-top:26px;border-top:1.5px solid #1A223822}
+.facts div{display:grid;gap:4px;padding:14px 0;border-bottom:1.5px solid #1A223822}
+.facts dt{font-weight:700}
+.facts dd{margin:0;color:#3A4560}
+.pz .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pz .src{margin-top:14px;font-size:14px;color:var(--mut)}
+
+/* orari */
+.where{background:var(--white);padding-block:clamp(56px,8vw,110px)}
+.where .w{display:grid;gap:34px}
+.where h2{font-size:clamp(38px,7.6vw,70px);color:var(--cob)}
+.addr{font:400 clamp(26px,5vw,40px)/1.15 var(--h);color:var(--ink);margin-top:14px}
+.where .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hours{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+.hours th,.hours td{text-align:left;padding:13px 0;border-bottom:1px solid #1A223816;font-weight:500}
+.hours td{text-align:right}
+.hours th{font-weight:600}
+.hours tr.today th,.hours tr.today td{color:var(--cob);font-weight:700}
+.hours tr.today th::after{content:" · oggi";font-weight:500}
+.nb{margin-top:12px;font-size:14px;color:var(--mut)}
+
+#printTents{display:none}
+
+@media (min-width:640px){
+  .mg{grid-template-columns:1fr 1fr;column-gap:48px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:980px){
+  .hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t d" "n d";gap:28px 64px;align-items:start}
+  .hg>div:first-child{grid-area:t;padding-top:40px}
+  .dial{grid-area:d}
+  .now{grid-area:n;margin-top:0;align-self:start}
+  .qrsec .w{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px}
+  .qrsec .w>.tent{order:-1}
+  .pz .hd{grid-template-columns:1fr 1fr;align-items:end;gap:56px}
+  .facts{grid-template-columns:1fr 1fr;column-gap:56px}
+  .where .w{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .mlay{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){.eye,.hand{transition:none;opacity:1;transform:rotate(var(--a))}.eye{transform:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body>*{display:none!important}
+  body>#printTents{display:grid!important;grid-template-columns:1fr 1fr;gap:10mm}
+  #printTents .tent{transform:none;box-shadow:none;border:1px dashed #999;width:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+}
+</style>
+</head>
+<body data-umbra="per il Caffèbril, Faenza" data-note="Anteprima preparata da Umbra per il Caffèbril. Indirizzo, email e servizio Pranziamo sono vostri; telefono e orari vengono dalle schede online e vanno confermati. Piatti, prezzi e momenti della giornata sono d'esempio.">
+
+<header class="w top">
+  <a class="mark" href="#" aria-label="Caffèbril, torna all'inizio"><b>Caffèbril</b><small>Caffetteria e Ristorantino</small></a>
+  <a class="btn cob" href="tel:+390546622495"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Chiama</a>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h-1">
+  <div class="w hg">
+    <div>
+      <h1 id="h-1"><span class="ln"><span class="li" style="--i:1">Dal primo caffè</span></span><span class="ln"><span class="li" style="--i:2">al pranzo</span></span><span class="ln"><span class="li" style="--i:3">del giorno.</span></span></h1>
+      <p class="sub fx" style="--i:4">Caffetteria e ristorantino in Via Risorgimento 3/a, a Faenza. Colazioni, menu del giorno a pranzo e, per le aziende, la pausa pranzo con Pranziamo.</p>
+      <div class="cta fx" style="--i:5"><a class="btn cob" href="#menu">Sfoglia il menu</a><a class="btn ghost" href="#aziende">Pranzi per aziende</a></div>
+      <p class="state fx" id="state" style="--i:6"><i></i><span>Orari in caricamento</span></p>
+    </div>
+    <div class="dial fx" style="--i:3">
+      <div class="plate">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="pl" cx=".46" cy=".42" r=".62"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".78" stop-color="#F7F9F8"/><stop offset="1" stop-color="#E3E9E7"/></radialGradient>
+            <g id="eye">
+              <path d="M0-24C11-13 13 5 0 19-13 5-11-13 0-24Z" fill="#1E4796"/>
+              <path d="M0-14C6.5-7 7.5 3 0 11-7.5 3-6.5-7 0-14Z" fill="#E5A52A"/>
+              <circle cx="0" cy="0" r="4.3" fill="#2E7D5B"/>
+              <circle cx="-1.3" cy="-1.6" r="1.3" fill="#fff" opacity=".85"/>
+            </g>
+          </defs>
+          <circle cx="200" cy="206" r="192" fill="#1A2238" opacity=".08"/>
+          <circle cx="200" cy="200" r="192" fill="url(#pl)" stroke="#CDD6D3" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="184" fill="none" stroke="#1E4796" stroke-width="2.5"/>
+          <circle cx="200" cy="200" r="141" fill="none" stroke="#1E4796" stroke-width="2.5"/>
+          <circle cx="200" cy="200" r="136" fill="none" stroke="#E5A52A" stroke-width="2"/>
+          <g id="eyes"></g>
+          <g id="arcs"></g>
+          <g id="ticks" font-family="Out,system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#535E78" text-anchor="middle"></g>
+          <g class="hand" id="hand">
+            <circle cx="200" cy="76" r="13" fill="#1E4796" stroke="#fff" stroke-width="4"/>
+            <circle cx="200" cy="76" r="4" fill="#E5A52A"/>
+          </g>
+        </svg>
+        <div class="face" aria-live="polite"><b id="clk">7:30</b><span id="seg">Colazione</span></div>
+      </div>
+      <div class="ctl">
+        <label for="tm"><span>Scorri la giornata</span><b id="tmv">7:30</b></label>
+        <input type="range" id="tm" min="270" max="900" step="15" value="450" aria-valuetext="7:30, colazione">
+        <div class="ends" aria-hidden="true"><span>4:30</span><span>15:00</span></div>
+        <div class="segs" id="segs" role="group" aria-label="Momenti della giornata"></div>
+      </div>
+    </div>
+    <div class="now" id="now" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-m">
+  <div class="w">
+    <div class="mh">
+      <h2 id="h-m">Il menu, da sfogliare dal telefono.</h2>
+      <p>Lo stesso che trovate sul tavolo inquadrando il codice: colazione, pranzo e banco bar. Il menu del giorno si cambia ogni mattina, la data si aggiorna da sola.</p>
+      <p class="tav" id="tav" role="status"></p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sezioni del menu">
+      <button role="tab" id="t-col" aria-controls="p-col" aria-selected="true">Colazione</button>
+      <button role="tab" id="t-pra" aria-controls="p-pra" aria-selected="false" tabindex="-1">Pranzo</button>
+      <button role="tab" id="t-bar" aria-controls="p-bar" aria-selected="false" tabindex="-1">Bar</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-col" aria-labelledby="t-col"></div>
+    <div class="panel" role="tabpanel" id="p-pra" aria-labelledby="t-pra" hidden></div>
+    <div class="panel" role="tabpanel" id="p-bar" aria-labelledby="t-bar" hidden></div>
+    <p class="fine">Piatti e prezzi d'esempio: con il vostro listino diventano quelli veri.</p>
+  </div>
+</section>
+
+<section class="qrsec dk" aria-labelledby="h-q">
+  <div class="w">
+    <div>
+      <h2 id="h-q">Un cartoncino su ogni tavolo.</h2>
+      <p>Si inquadra con la fotocamera e il menu si apre già qui, con il numero del tavolo e la sezione giusta per l'ora: colazione la mattina, pranzo a mezzogiorno. Niente app da scaricare.</p>
+      <div class="tctl">
+        <div class="num" role="group" aria-label="Numero del tavolo"><button type="button" id="tMinus" aria-label="Tavolo precedente">−</button><output id="tNum">Tavolo 5</output><button type="button" id="tPlus" aria-label="Tavolo successivo">+</button></div>
+        <button class="btn gia" type="button" id="tPrint">Stampa 4 cartoncini</button>
+      </div>
+      <p class="try" id="try"></p>
+    </div>
+    <div class="tent" id="tent"></div>
+  </div>
+</section>
+
+<section class="pz" id="aziende" aria-labelledby="h-p">
+  <div class="w">
+    <div class="hd">
+      <h2 id="h-p">La pausa pranzo arriva in azienda.</h2>
+      <p>Per le aziende di Faenza e dei comuni vicini c'è Pranziamo, il nostro servizio di pranzi in convenzione. Qui lo raccontiamo in breve; convenzione, menu del mese e area dipendenti restano su pranziamofaenza.it.</p>
+    </div>
+    <ol class="steps">
+      <li><b>L'azienda attiva la convenzione</b><p>Si compila il modulo su Pranziamo e ci si incontra senza impegno per decidere pasti, orari e pagamenti. Si può chiedere anche un pranzo di prova gratuito.</p></li>
+      <li><b>Ognuno ordina entro le 9:00</b><p>Dal telefono o dal computer, per sé o per i colleghi, tra oltre 50 proposte al giorno: primi, secondi, panini, pizze e insalate, anche vegane e vegetariane.</p></li>
+      <li><b>Il pranzo arriva all'ora fissata</b><p>Consegna in ufficio o in mensa, a Faenza e nei comuni vicini. Il menu cambia ogni mese e ogni piatto si può personalizzare togliendo ingredienti.</p></li>
+    </ol>
+    <dl class="facts">
+      <div><dt>Pagamenti</dt><dd>L'azienda con bonifico sulla fattura mensile; i dipendenti con buoni pasto, Satispay, PayPal o contanti.</dd></div>
+      <div><dt>Piccoli gruppi</dt><dd>Da 3 a 10 colleghi si parte anche senza convenzione aziendale.</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn cob" href="https://www.pranziamofaenza.it/richiedi-la-tua-convenzione-aziendale/" target="_blank" rel="noopener">Attiva la convenzione su Pranziamo</a>
+      <a class="btn ghost" href="https://www.pranziamofaenza.it/menu-del-mese/" target="_blank" rel="noopener">Il menu del mese</a>
+    </div>
+    <p class="src">Le condizioni sono quelle pubblicate su pranziamofaenza.it.</p>
+  </div>
+</section>
+
+<section class="where" id="orari" aria-labelledby="h-o">
+  <div class="w">
+    <div>
+      <h2 id="h-o">Orari e indirizzo</h2>
+      <p class="addr">Via Risorgimento 3/a<br>48018 Faenza (RA)</p>
+      <div class="cta">
+        <a class="btn cob" href="https://www.google.com/maps/search/?api=1&amp;query=Caff%C3%A8bril%2C%20Via%20Risorgimento%203%2Fa%2C%20Faenza" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <a class="btn ghost" href="tel:+390546622495">0546 622495</a>
+        <a class="btn ghost" href="mailto:info@autobril.it?subject=Informazioni%20dal%20sito%20Caff%C3%A8bril">Scrivici</a>
+      </div>
+    </div>
+    <div>
+      <table class="hours" aria-describedby="nb-o"><caption class="sr">Orari di apertura</caption><tbody id="hours"></tbody></table>
+      <p class="nb" id="nb-o">Orari e telefono come compaiono nelle schede online: li confermiamo con voi prima della pubblicazione.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del Caffèbril, con il menu anche sul tavolo.</h2>
+    <ul>
+      <li><b>Sito su caffebril.it</b>Colazioni, pranzo, orari e indicazioni, pensato prima di tutto per il telefono.</li>
+      <li><b>Menu digitale con QR</b>Un codice per tavolo e i cartoncini pronti da stampare.</li>
+      <li><b>Menu del giorno in un minuto</b>Lo cambiate dal telefono ogni mattina; il sito mostra la data giusta da solo.</li>
+      <li><b>Collegato a Pranziamo</b>La pagina per le aziende porta dritta alla convenzione, senza doppioni.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Caffèbril. Piatti, prezzi e momenti della giornata d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<div id="printTents" aria-hidden="true"></div>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var NS='http://www.w3.org/2000/svg';
+  function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+  function ang(m){return -150+300*(m-270)/630}
+
+  /* momenti della giornata, d'esempio */
+  var S=[
+    {a:270,z:420,n:'Prima luce',c:'#8FA7DA',d:'Per chi comincia presto: caffè, cornetti e qualcosa di caldo.',it:[['Caffè espresso','1,20'],['Cornetto semplice','1,30'],['Cappuccino','1,60']],tab:'col'},
+    {a:420,z:630,n:'Colazione',c:'#E5A52A',d:'Il banco pieno: cornetti farciti, spremute, centrifughe.',it:[['Cornetto alla crema','1,40'],['Spremuta d\'arancia','3,50'],['Cappuccino d\'orzo','1,70']],tab:'col'},
+    {a:630,z:720,n:'Metà mattina',c:'#9CCBB0',d:'Una pausa salata: piadine e toast fatti al momento.',it:[['Piadina con squacquerone e rucola','5,00'],['Toast prosciutto e formaggio','3,50'],['Centrifuga di stagione','4,50']],tab:'bar'},
+    {a:720,z:870,n:'Pranzo',c:'#2E7D5B',d:'Il menu del giorno: primo, secondo e contorno.',it:null,tab:'pra'},
+    {a:870,z:900,n:'Ultimo caffè',c:'#1E4796',d:'Caffè e un dolce prima di tornare al lavoro.',it:[['Caffè espresso','1,20'],['Fetta di torta della casa','3,00'],['Amaro','3,00']],tab:'bar'}
+  ];
+  function segAt(m){for(var i=0;i<S.length;i++)if(m>=S[i].a&&m<S[i].z)return i;return S.length-1}
+
+  /* menu del giorno d'esempio, dal lunedì al venerdì */
+  var G=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var MD={1:['Strozzapreti al ragù','Pollo al forno con patate','Insalata mista'],2:['Tagliatelle al ragù','Polpette al sugo','Spinaci al burro'],3:['Garganelli salsiccia e piselli','Arrosto di maiale','Patate al forno'],4:['Lasagne alla bolognese','Scaloppine al limone','Fagiolini all\'olio'],5:['Pasta e ceci','Merluzzo gratinato','Verdure grigliate']};
+  var today=new Date(),md=new Date(today),wkNote='';
+  if(today.getDay()===0||today.getDay()===6){while(md.getDay()!==1)md=new Date(md.getTime()+864e5);wkNote='Il sabato e la domenica chiudiamo a mezzogiorno: il menu del giorno torna lunedì.'}
+  var dm=MD[md.getDay()],dLabel=G[md.getDay()]+' '+md.getDate()+' '+MM[md.getMonth()];
+
+  /* decoro del piatto: occhi di penna di pavone */
+  var eyes=$('eyes'),N=18;
+  for(var k=0;k<N;k++){var g=document.createElementNS(NS,'g');g.setAttribute('transform','rotate('+(k*360/N)+' 200 200) translate(200 40) scale(.92)');
+    var u=document.createElementNS(NS,'use');u.setAttribute('href','#eye');u.setAttribute('class','eye');u.style.setProperty('--k',k);g.appendChild(u);eyes.appendChild(g);var dt=document.createElementNS(NS,'circle');var pa=(k+.5)*2*Math.PI/N-Math.PI/2;dt.setAttribute('cx',(200+172*Math.cos(pa)).toFixed(1));dt.setAttribute('cy',(200+172*Math.sin(pa)).toFixed(1));dt.setAttribute('r','3');dt.setAttribute('fill','#2E7D5B');eyes.appendChild(dt)}
+  /* archi dei momenti e tacche delle ore */
+  function pol(a,r){a=(a-90)*Math.PI/180;return [200+r*Math.cos(a),200+r*Math.sin(a)]}
+  var arcs='';S.forEach(function(s){var p=pol(ang(s.a)+.8,124),q=pol(ang(s.z)-.8,124),l=ang(s.z)-ang(s.a)>180?1:0;arcs+='<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'A124 124 0 '+l+' 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+s.c+'" stroke-width="11" stroke-linecap="butt"/>'});
+  $('arcs').innerHTML=arcs;
+  var tk='';[270,360,480,600,720,840,900].forEach(function(m){var p=pol(ang(m),99);tk+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'">'+(m%60?hm(m):m/60)+'</text>'});
+  $('ticks').innerHTML=tk;
+
+  /* lancetta e pannello del momento */
+  var hand=$('hand'),tm=$('tm'),cur=-1;
+  $('segs').innerHTML=S.map(function(s,i){return '<button type="button" style="--c:'+s.c+'" aria-pressed="false" data-i="'+i+'"><i></i>'+s.n+'</button>'}).join('');
+  var trk=S.map(function(s){var a=(s.a-270)/630*100,z=(s.z-270)/630*100;return s.c+' '+a.toFixed(2)+'% '+z.toFixed(2)+'%'}).join(',');
+  tm.style.setProperty('--trk','linear-gradient(90deg,'+trk+')');
+  function set(m,live){
+    var i=segAt(m),s=S[i];hand.style.setProperty('--a',ang(m)+'deg');if(live)hand.classList.add('live');
+    $('clk').textContent=hm(m);$('tmv').textContent=hm(m);$('seg').textContent=s.n;tm.value=m;tm.setAttribute('aria-valuetext',hm(m)+', '+s.n.toLowerCase());
+    [].forEach.call($('segs').children,function(b,j){b.setAttribute('aria-pressed',j===i)});
+    if(i!==cur){cur=i;var it=s.it||dm.map(function(x,j){return [x,['primo','secondo','contorno'][j]]});
+      $('now').innerHTML='<h2>'+s.n+'</h2><p>'+(s.it?s.d:'Il menu del giorno di '+dLabel+'.')+'</p><ul>'+it.map(function(x){return '<li><span>'+x[0]+'</span><span>'+(s.it?x[1]+' €':x[1])+'</span></li>'}).join('')+'</ul><a href="#menu" data-tab="'+s.tab+'">Vedi tutto il menu</a>'}
+  }
+  tm.addEventListener('input',function(){set(+this.value,true)});
+  /* con il mouse si trascina anche il segno sul piatto; al dito resta lo scorrimento sotto */
+  var sv=document.querySelector('.plate svg'),drag=false;
+  function rel(e){var r=sv.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,r.width/2]}
+  function fromPt(e){var p=rel(e),a=Math.atan2(p[0],-p[1])*180/Math.PI;a=Math.max(-150,Math.min(150,a));set(Math.round((270+(a+150)/300*630)/15)*15,true)}
+  sv.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;var p=rel(e),d=Math.sqrt(p[0]*p[0]+p[1]*p[1])/p[2];if(d<.42||d>.82)return;drag=true;sv.setPointerCapture(e.pointerId);fromPt(e);e.preventDefault()});
+  sv.addEventListener('pointermove',function(e){if(drag)fromPt(e)});
+  sv.addEventListener('pointerup',function(){drag=false});sv.addEventListener('pointercancel',function(){drag=false});
+  $('segs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=S[+b.getAttribute('data-i')];set(s.a===270?300:s.a+15,true)});
+  $('now').addEventListener('click',function(e){var a=e.target.closest('a[data-tab]');if(a)tab(a.getAttribute('data-tab'))});
+
+  /* orari dalle schede online, da confermare */
+  var H=[['Lunedì',270,900],['Martedì',270,900],['Mercoledì',270,900],['Giovedì',270,900],['Venerdì',270,900],['Sabato',270,720],['Domenica',420,720]];
+  var di=(today.getDay()+6)%7,nowM=today.getHours()*60+today.getMinutes();
+  $('hours').innerHTML=H.map(function(h,i){return '<tr'+(i===di?' class="today"':'')+'><th scope="row">'+h[0]+'</th><td>'+hm(h[1])+' – '+hm(h[2])+'</td></tr>'}).join('');
+  var th=H[di],open=nowM>=th[1]&&nowM<th[2],st=$('state');
+  if(open)st.querySelector('span').textContent='Adesso siamo aperti, fino alle '+hm(th[2])+'.';
+  else{var nx=H[nowM<th[1]?di:(di+1)%7];st.classList.add('off');st.querySelector('span').textContent='Adesso siamo chiusi: '+(nowM<th[1]?'oggi':'domani')+' apriamo alle '+hm(nx[1])+'.'}
+  var start=open&&nowM<=900?Math.max(270,Math.round(nowM/15)*15):450;
+
+  /* menu a schede */
+  function rows(a){return a.map(function(x){return '<div class="row"><div><b>'+x[0]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</div><i></i><em>'+x[1]+' €</em></div>'}).join('')}
+  $('p-col').innerHTML='<div class="mg"><div><h3>Dal banco</h3>'+rows([['Cornetto','1,30','vuoto, alla crema, alla marmellata o al cioccolato'],['Cornetto integrale','1,40','con miele o frutti di bosco'],['Krapfen','1,60'],['Fetta di torta della casa','3,00','ogni giorno una diversa']])+'</div><div><h3>Da bere</h3>'+rows([['Caffè espresso','1,20'],['Cappuccino','1,60','anche con latte di soia o d\'avena'],['Caffè d\'orzo o ginseng','1,50'],['Spremuta d\'arancia','3,50']])+'</div></div>';
+  $('p-pra').innerHTML='<div class="mlay"><div class="dish"><p class="dt">Menu del giorno</p><h3>'+dLabel.charAt(0).toUpperCase()+dLabel.slice(1)+'</h3><dl><div><dt>Primo</dt><dd>'+dm[0]+'</dd></div><div><dt>Secondo</dt><dd>'+dm[1]+'</dd></div><div><dt>Contorno</dt><dd>'+dm[2]+'</dd></div></dl><div class="price"><span>Piatto unico <b>9,00 €</b></span><span>Menu completo <b>13,00 €</b></span></div>'+(wkNote?'<p class="wk">'+wkNote+'</p>':'<p class="wk">Acqua e caffè compresi nel menu completo. Anche da asporto.</p>')+'</div><div><h3>Sempre a pranzo</h3>'+rows([['Piadina farcita','5,50','squacquerone e rucola, crudo, cotto e formaggio'],['Insalatona','8,00','con tonno, mozzarella o pollo'],['Toast','3,50'],['Piatto di verdure grigliate','6,00']])+'</div></div>';
+  $('p-bar').innerHTML='<div class="mg"><div><h3>Caffetteria</h3>'+rows([['Caffè macchiato','1,30'],['Marocchino','1,80'],['Tè e tisane','2,50'],['Cioccolata calda','3,00']])+'</div><div><h3>Fresco</h3>'+rows([['Centrifuga di stagione','4,50'],['Acqua naturale o frizzante','1,00','mezzo litro'],['Bibite in lattina','2,50'],['Succhi di frutta','2,50']])+'</div></div>';
+  var TB={col:'t-col',pra:'t-pra',bar:'t-bar'};
+  function tab(k){Object.keys(TB).forEach(function(x){var b=$(TB[x]),on=x===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on})}
+  var tl=document.querySelector('.tabs');
+  tl.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b)tab(b.id.slice(2))});
+  tl.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var ks=Object.keys(TB),cu=ks.filter(function(x){return $(TB[x]).getAttribute('aria-selected')==='true'})[0],n=ks[(ks.indexOf(cu)+(e.key==='ArrowRight'?1:2))%3];tab(n);$(TB[n]).focus();e.preventDefault()});
+
+  /* tavolo arrivato dal QR */
+  var tv=(location.search.match(/[?&]tavolo=(\d{1,3})/)||[])[1];
+  var nowTab=S[segAt(open?Math.min(899,nowM):450)].tab;tab(nowTab);
+  if(tv){$('tav').textContent='Benvenuti al tavolo '+tv+': ecco il menu di adesso.';$('tav').classList.add('on')}
+
+  /* il cartoncino */
+  var BASE='https://umbra-agency.github.io/lead/caffebril-faenza/';
+  function qr(t){var q=qrcode(0,'M');q.addData(t);q.make();var n=q.getModuleCount(),p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+(c+2)+' '+(r+2)+'h1v1h-1z';
+    return '<svg viewBox="0 0 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges" role="img" aria-label="Codice QR del menu"><rect width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="#14336F"/></svg>'}
+  var co=function(k){return '<svg class="co '+k+'" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 3C14 3 25 8 29 17 20 15 12 18 7 27 3 20 2 11 3 3Z" fill="#1E4796"/><path d="M6 6C12 7 18 10 21 15 16 15 11 17 8 21 6 17 5 11 6 6Z" fill="#E5A52A"/><circle cx="10.5" cy="10.5" r="2.6" fill="#2E7D5B"/></svg>'};
+  function tent(n){var u=BASE+'?tavolo='+n+'#menu';return '<div class="in">'+co('a')+co('b')+co('c')+co('d')+'<div class="nm">Caffèbril</div><div class="tb">Tavolo '+n+'</div><div class="q">'+qr(u)+'</div><p class="tx">Inquadra e sfoglia il menu</p></div>'}
+  var tn=5;
+  function drawTent(){$('tent').innerHTML=tent(tn);$('tNum').textContent='Tavolo '+tn;$('try').innerHTML='Provate adesso: inquadrate il codice con il telefono, oppure <a href="?tavolo='+tn+'#menu">aprite il menu del tavolo '+tn+'</a>.'}
+  $('tMinus').onclick=function(){tn=Math.max(1,tn-1);drawTent()};$('tPlus').onclick=function(){tn=Math.min(99,tn+1);drawTent()};
+  $('tPrint').onclick=function(){var h='';for(var i=0;i<4;i++)h+='<div class="tent">'+tent(tn+i)+'</div>';$('printTents').innerHTML=h;window.print()};
+  drawTent();
+
+  /* partenza: la lancetta va all'ora di adesso */
+  set(start,false);hand.style.setProperty('--a','-150deg');
+  var go=function(){requestAnimationFrame(function(){hand.style.setProperty('--a',ang(start)+'deg')})};
+  if(document.documentElement.classList.contains('is-in'))go();else{var mo=new MutationObserver(function(){if(document.documentElement.classList.contains('is-in')){mo.disconnect();go()}});mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}
+})();
+</script>
+</body>
+</html>
