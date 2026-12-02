@@ -83,3 +83,43 @@
     if(!R)(function f(ts){var dt=last?Math.min(50,ts-last):16;last=ts;if(vis&&!down&&ts>idle){var o=S[k];if(o&&o.mx>2){if(o.x<=-o.mx+1)dir=1;else if(o.x>=-1)dir=-1;o.x+=dir*dt*.045;put(k)}}requestAnimationFrame(f)})(0);
   });
 })();
+
+/* ===== v14 (2/12): telefono e movimento mentre si scorre ===== */
+(function(){
+  var d=document,de=d.documentElement,U=window.U||{},R=U.reduce,esc=(window.IM&&IM.esc)||function(s){return s};
+  /* barra di avanzamento */
+  var pr=d.createElement('div');pr.className='prog';pr.setAttribute('aria-hidden','true');pr.innerHTML='<i></i>';d.body.appendChild(pr);
+  if(U.onScroll)U.onScroll(function(y){var m=de.scrollHeight-innerHeight;pr.style.setProperty('--sp',m>0?Math.min(1,y/m).toFixed(4):0)});
+  /* titoli: una parola alla volta (solo quelli di solo testo) */
+  if(!R)d.querySelectorAll('.h2,.base h2,.fine h2,.marchio h2').forEach(function(h){
+    if(h.children.length)return;var tx=h.textContent.trim(),i=0;if(!tx)return;
+    h.setAttribute('aria-label',tx);
+    h.innerHTML=tx.split(/\s+/).map(function(w){return '<span class="wo" aria-hidden="true"><span class="w" style="--i:'+(i++)+'">'+esc(w)+'</span></span>'}).join(' ');
+    h.classList.add('sw');
+  });
+  /* la nota dell'anteprima si apre solo se la tocca la persona (su telefono copriva i pulsanti) */
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.u-tag button');if(b)b.parentNode.classList.add('user')});
+  /* schede che si impilano: ognuna un poco più in basso della precedente */
+  var stk=[].slice.call(d.querySelectorAll('.sp__list>div,.ruoli>.ru'));
+  /* se una scheda è più alta dello schermo si ferma più su, così si legge sempre fino in fondo prima che arrivi la successiva */
+  function stack(){var vh=innerHeight,bar=matchMedia('(max-width:700px)').matches?78:16;stk.forEach(function(c){var k=[].indexOf.call(c.parentNode.children,c);c.style.setProperty('--st',Math.round(Math.min(58+k*9,vh-c.offsetHeight-bar))+'px')})}
+  stack();addEventListener('resize',stack);addEventListener('load',stack);setTimeout(stack,1500);
+  /* le foto dentro le schede respirano con lo scroll */
+  if(!R&&U.refresh){d.querySelectorAll('.sp__list .m,.side-ph').forEach(function(e){if(!e.hasAttribute('data-p')){e.setAttribute('data-p','');e.classList.add('par')}});U.refresh()}
+  /* zone: le foto scorrono di lato mentre si scende, con il contatore */
+  d.querySelectorAll('.zfp').forEach(function(z){var n=z.querySelectorAll('.zf figure').length,c=z.querySelector('.zfc b');z.style.setProperty('--n',n);
+    if(U.pin)U.pin(z,function(t){if(c)c.textContent=('0'+Math.min(n,1+Math.round(t*(n-1)))).slice(-2)})});
+  /* righe che si sfogliano di lato: una linea dice a che punto si è */
+  d.querySelectorAll('.voci-g,.targhe').forEach(function(g){var b=d.createElement('div');b.className='swp';b.setAttribute('aria-hidden','true');b.innerHTML='<i></i>';g.parentNode.insertBefore(b,g.nextSibling);
+    g.addEventListener('scroll',function(){var m=g.scrollWidth-g.clientWidth;b.firstChild.style.transform='scaleX('+(m>0?Math.max(.12,g.scrollLeft/m):1).toFixed(3)+')'},{passive:true})});
+  /* telefono: il pulsante principale resta a portata di pollice */
+  var cta=d.body.getAttribute('data-cta');
+  if(cta){var p=cta.split('|'),bar=d.createElement('div'),on={},k=0;bar.className='mcta';
+    bar.innerHTML='<a class="btn btn--o" href="'+p[0]+'">'+esc(p[1])+' <i>→</i></a><a class="call" href="tel:+39063200007" aria-label="Chiama Immobildream allo 06 3200007"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>';
+    d.body.appendChild(bar);
+    var upd=function(){var any=false;for(var x in on)if(on[x]){any=true;break}de.classList.toggle('mcta-on',scrollY>innerHeight*.75&&!any)};
+    if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target._k]=e.isIntersecting});upd()},{rootMargin:'-12% 0px -12% 0px'});
+      d.querySelectorAll(p[0]+',.fine,.altra,.torna,.pie,.u-end').forEach(function(t){t._k=k++;o.observe(t)})}
+    if(U.onScroll)U.onScroll(upd);
+  }
+})();
