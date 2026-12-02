@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF1CF">
+<title>Gelateria Favalli, Ghedi · il menu sul telefono e le torte gelato di Natale</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Qs;src:url(../lib/fonts/quicksand-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  /* i colori delle pagine del vostro menu, e il nero del logo */
+  --ink:#000; --paper:#fff; --mut:#2E2E2E;
+  --salvia:#DDE4D5; --rosa:#FFD4DF; --burro:#FFF1CF; --lilla:#E8D6FB; --menta:#CFFAEE; --lime:#CBF9B0; --albi:#FFB98C; --cielo:#C4EFFB; --pesca:#FFCFB0; --corallo:#FF9C97;
+  --pg:var(--burro); --f:Qs,system-ui,sans-serif; --pad:clamp(20px,5vw,60px);
+}
+html{scroll-padding-top:128px}
+body{font:500 17px/1.55 var(--f);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance}
+.sp{letter-spacing:.32em;text-transform:uppercase;font-weight:700}
+a{text-underline-offset:3px}
+
+.top{position:sticky;top:0;z-index:50;background:#ffffffeb;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid #0000000f}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px}
+.brand svg{width:40px;height:40px}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px}
+.nav{display:none;gap:24px;font-weight:700;font-size:15.5px}.nav a{text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}
+@media (min-width:880px){.nav{display:flex}}
+
+/* copertina: i rettangoli del vostro menu che si compongono */
+.cover{position:relative;overflow:hidden;background:#FFF8EA;isolation:isolate}
+.blk{position:absolute;mix-blend-mode:multiply;opacity:.78;z-index:-1;transition:transform 1.5s cubic-bezier(.16,1,.3,1),opacity 1.2s;transition-delay:calc(var(--i)*90ms)}
+.js .blk{transform:translate(var(--x),var(--y));opacity:0}
+.js.is-in .blk{transform:none;opacity:.78}
+.cv{display:grid;gap:clamp(26px,4vw,56px);padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,96px);align-items:center}
+.mono{width:clamp(110px,16vw,170px);height:auto}
+.cover h1{margin-top:18px;font-size:clamp(46px,9.6vw,112px);letter-spacing:-.03em;line-height:.95}
+.cover h1 small{display:block;font-size:clamp(15px,1.6vw,19px);letter-spacing:.42em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.cover p.lead{margin-top:18px;font-size:clamp(18px,1.6vw,21px);max-width:34ch;font-weight:600}
+.now{background:var(--paper);border-radius:22px;padding:clamp(18px,2.6vw,28px);box-shadow:0 24px 60px -34px #00000059;max-width:460px;width:100%;justify-self:start}
+.now .clk{font-size:15.5px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:8px}
+.now .clk i{width:10px;height:10px;border-radius:50%;background:#2E9D5B;box-shadow:0 0 0 4px #2E9D5B33}
+.now h2{font-size:clamp(26px,3vw,34px);margin-top:8px}
+.now p{margin-top:6px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 16.5px var(--f);text-decoration:none;cursor:pointer}
+.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.w2{background:#fff;color:var(--ink)}
+.now .btn{margin-top:16px;width:100%}
+.srch{display:block;margin-top:12px;position:relative}
+.srch input{width:100%;min-height:52px;border-radius:999px;border:2px solid var(--ink);padding:0 48px 0 20px;font:600 17px var(--f);background:#fff}
+.srch svg{position:absolute;right:18px;top:50%;width:20px;height:20px;transform:translateY(-50%);pointer-events:none}
+@media (min-width:900px){.cv{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.now{justify-self:end}}
+
+/* menu */
+.menu{background:var(--pg);transition:background-color .6s ease;padding-bottom:clamp(56px,8vw,100px)}
+.tabs{position:sticky;top:64px;z-index:40;background:var(--pg);transition:background-color .6s ease;border-bottom:1.5px solid #0000001a}
+.tabs .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;-webkit-overflow-scrolling:touch}
+.tabs .w::-webkit-scrollbar{display:none}
+.tab{flex:none;appearance:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:700 15.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tab i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab[aria-selected=true] i{border-color:#fff}
+.ph{padding-top:clamp(30px,5vw,60px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px}
+.ph h2{font-size:clamp(28px,4.6vw,52px);letter-spacing:.24em;text-transform:uppercase;line-height:1.15}
+.ph p{font-weight:600;color:var(--mut);max-width:42ch}
+.grp{margin-top:clamp(26px,4vw,44px)}
+.grp h3{font-size:clamp(24px,3vw,34px);letter-spacing:.22em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px var(--ink);font-weight:700}
+@supports not (-webkit-text-stroke:1px #000){.grp h3{color:var(--ink)}}
+.grp .gn{margin-top:6px;font-weight:600;color:var(--mut)}
+.items{display:grid;gap:0 48px;margin-top:10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 0;border-bottom:1.5px dashed #00000033}
+.it b{font-weight:700;font-size:17.5px}
+.it span{grid-column:1;font-size:16px;color:var(--mut);font-weight:500}
+.it em{grid-column:2;grid-row:1;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.it mark{background:#FFB98C;color:#000;border-radius:4px;padding:0 3px}
+@media (min-width:760px){.items{grid-template-columns:1fr 1fr}}
+.empty{margin-top:30px;font-weight:600}
+.allerg{margin-top:clamp(34px,5vw,56px);background:#ffffffb3;border-radius:18px;padding:18px 20px;font-size:15.5px;max-width:860px}
+.allerg b{display:block;font-size:17px;margin-bottom:4px}
+
+/* sì chef */
+.chef{display:grid;gap:26px;margin-top:20px}.chef>div:first-child{display:grid;gap:20px}
+.chef fieldset{border:0;margin:0;padding:0;min-width:0}
+.chef legend{font-weight:700;font-size:16px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{appearance:none;min-height:44px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:#ffffffa6;font:600 15.5px var(--f);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plate{background:#fff;border-radius:22px;padding:20px;display:grid;gap:12px;align-self:start}
+.plate .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:22px}
+.plate p{font-size:16.5px}
+.plate small{font-size:14.5px;color:var(--mut)}
+@media (min-width:900px){.chef{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}.plate{position:sticky;top:150px}}
+
+/* torte gelato di Natale */
+.xm{background:var(--ink);color:#fff;padding-block:clamp(64px,9vw,120px)}
+.xm h2{font-size:clamp(34px,5.4vw,66px);letter-spacing:-.02em}
+.xm .in{color:#E7E7E7;margin-top:14px;max-width:56ch}
+.cakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(26px,4vw,44px)}
+.ck{appearance:none;border:2px solid #ffffff40;background:transparent;color:#fff;border-radius:18px;padding:12px 8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 15px/1.2 var(--f);text-align:center;min-height:44px}
+.ck svg{width:100%;max-width:150px;height:auto}
+.ck small{font-weight:500;color:#D9D9D9;font-size:13.5px}
+.ck[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.ck[aria-pressed=true] small{color:var(--mut)}
+.xg{display:grid;gap:22px;margin-top:26px}
+.xg fieldset{border:0;margin:0;padding:0;min-width:0}
+.xg legend,.xg label>span{display:block;font-weight:700;margin-bottom:8px}
+.xm .chips button{background:transparent;color:#fff;border-color:#ffffff73}
+.xm .chips button[aria-pressed=true]{background:var(--burro);color:var(--ink);border-color:var(--burro)}
+.xm input{width:100%;min-height:50px;border-radius:12px;border:2px solid #ffffff59;background:#141414;color:#fff;padding:0 14px;font:600 17px var(--f);color-scheme:dark}
+.xm input::placeholder{color:#A8A8A8}
+.xm :focus-visible{outline-color:#fff}
+.ord{background:var(--burro);color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:14px;align-self:start}
+.ord pre{white-space:pre-wrap;font:600 16px/1.55 var(--f);margin:0}
+.ord small{font-size:14.5px;color:var(--mut)}
+@media (min-width:900px){.xg{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:start}.xg .f{display:grid;gap:22px}}
+@media (max-width:899px){.xg .f{display:grid;gap:22px}}
+
+/* QR per i tavoli e dove */
+.qr{padding-block:clamp(64px,9vw,120px);display:grid;gap:clamp(28px,5vw,70px);align-items:center}
+.qr h2{font-size:clamp(32px,4.6vw,56px)}
+.qr p{margin-top:14px;max-width:46ch;color:var(--mut)}
+.tent{justify-self:center;width:min(320px,100%);background:var(--rosa);border-radius:10px;padding:26px 24px 22px;text-align:center;box-shadow:0 30px 50px -30px #00000066;transform:rotate(-2deg);position:relative}
+.tent::after{content:"";position:absolute;left:8%;right:8%;bottom:-12px;height:14px;background:#00000014;border-radius:50%;filter:blur(6px);z-index:-1}
+.tent .mono{width:62px;margin:0 auto}
+.tent b{display:block;margin-top:8px;font-size:13px;letter-spacing:.38em;text-transform:uppercase}
+.tent svg.q{width:170px;height:170px;margin:16px auto 10px;background:#fff;border-radius:8px;padding:6px}
+.tent span{font-weight:700;font-size:16px}
+@media (min-width:880px){.qr{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}}
+.dove{background:var(--salvia);padding-block:clamp(56px,8vw,100px)}
+.dg{display:grid;gap:30px}
+.dove h2{font-size:clamp(32px,4.6vw,56px)}
+.dove .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.or{background:#fff;border-radius:18px;padding:20px 22px;align-self:start}
+.or dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:10px}
+.or dt{font-weight:700}.or dd{text-align:right;font-variant-numeric:tabular-nums}
+.or small{display:block;margin-top:10px;font-size:14.5px;color:var(--mut)}
+.legal{margin-top:40px;font-size:14.5px;color:var(--mut)}
+@media (min-width:880px){.dg{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+
+@media (prefers-reduced-motion:reduce){.js .blk{transform:none;opacity:.78;transition:none}.menu,.tabs{transition:none}}
+</style>
+</head>
+<body data-umbra="per Gelateria Favalli" data-note="Anteprima preparata da Umbra per Gelateria Favalli. Il menu, i prezzi e le avvertenze sugli allergeni sono presi dal vostro PDF (abbiamo solo tolto i marchi di altri); le torte di Natale, i gusti scelti e gli orari sono d'esempio.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg>Favalli</a>
+    <nav class="nav" aria-label="Sezioni"><a href="#menu">Il menu</a><a href="#natale">Torte di Natale</a><a href="#dove">Dove siamo</a></nav>
+    <a class="call" href="tel:+390308088195">Chiama</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="mono"><g id="beads"></g>
+    <path d="M27 38 C33 29 45 31 55 32 C64 33 72 31 77 23" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M53 32 C51 47 47 62 39 73 C34 80 26 80 24 73" fill="none" stroke="#000" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M37 53 C44 51 52 51 61 48" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</defs></svg>
+
+<main id="top">
+<section class="cover" aria-labelledby="h1">
+  <div class="blk" style="--i:0;--x:-60px;--y:-40px;left:-4%;top:0;width:44%;height:46%;background:var(--pesca)"></div>
+  <div class="blk" style="--i:1;--x:80px;--y:-30px;left:22%;top:6%;width:52%;height:30%;background:#EFDCC5"></div>
+  <div class="blk" style="--i:2;--x:60px;--y:0;right:-6%;top:0;width:26%;height:72%;background:var(--corallo)"></div>
+  <div class="blk" style="--i:3;--x:-80px;--y:30px;left:-6%;top:40%;width:38%;height:34%;background:#F7D9EA"></div>
+  <div class="blk" style="--i:4;--x:-40px;--y:60px;left:-4%;bottom:-6%;width:40%;height:30%;background:var(--lilla)"></div>
+  <div class="blk" style="--i:5;--x:60px;--y:60px;left:44%;bottom:-8%;width:30%;height:46%;background:var(--lime)"></div>
+  <div class="blk" style="--i:6;--x:0;--y:80px;left:30%;bottom:-10%;width:40%;height:28%;background:var(--cielo)"></div>
+  <div class="w cv">
+    <div>
+      <svg class="mono fx" style="--i:0" viewBox="0 0 100 100" role="img" aria-label="Il monogramma F di Favalli"><use href="#mono"/></svg>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1"><small>Gelateria moderna</small></span></span><span class="ln"><span class="li" style="--i:2">Gelateria Favalli</span></span></h1>
+      <p class="lead fx" style="--i:3">In piazza Roma a Ghedi: colazioni, gelato, coppe, yogurt e pranzi veloci. Il menu ora si sfoglia dal telefono.</p>
+    </div>
+    <div class="now fx" style="--i:4" aria-live="polite">
+      <p class="clk"><i></i><span id="clk">Adesso</span></p>
+      <h2 id="nowH">È l'ora della merenda</h2>
+      <p id="nowP">Coppe, affogati e frappè.</p>
+      <a class="btn" href="#menu" id="nowB">Apri il menu delle coppe</a>
+      <label class="srch"><span class="sr" style="position:absolute;left:-9999px">Cerca nel menu</span><input type="search" id="q" placeholder="Cerca: pistacchio, toast, senza lattosio" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#000" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg></label>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-label="Il menu">
+  <div class="tabs"><div class="w" role="tablist" aria-label="Sezioni del menu" id="tabs"></div></div>
+  <div class="w" id="panel" role="tabpanel" aria-live="polite"></div>
+  <div class="w"><div class="allerg"><b>Allergie e intolleranze</b>Ditelo al personale prima di ordinare: in negozio c'è il libro unico degli ingredienti con l'indicazione degli allergeni. Tutti i prodotti sono lavorati in un unico laboratorio, dove si usano farina e altri prodotti con glutine, latte, uova e altri allergeni. Su richiesta latte senza lattosio e bevande vegetali (riso, soia, mandorla), +0,30.</div></div>
+</section>
+
+<section class="xm" id="natale" data-dark aria-labelledby="h-x">
+  <div class="w">
+    <h2 id="h-x">Le torte gelato di Natale, prenotate da qui.</h2>
+    <p class="in">Scegli la torta, per quante persone e due gusti. La richiesta arriva ad Angelo già scritta: ti risponde con prezzo e conferma del ritiro in piazza Roma.</p>
+    <div class="cakes" id="cks" role="group" aria-label="Le torte"></div>
+    <div class="xg">
+      <div class="f">
+        <fieldset><legend>Per quante persone</legend><div class="chips" id="xp"></div></fieldset>
+        <fieldset><legend>Due gusti</legend><div class="chips" id="xs"></div></fieldset>
+        <fieldset><legend>Ritiro</legend><div class="chips" id="xd"></div></fieldset>
+        <label><span>Il tuo nome</span><input type="text" id="xn" maxlength="40" placeholder="Nome e cognome" autocomplete="name"></label>
+      </div>
+      <div class="ord" aria-live="polite"><pre id="xm"></pre><a class="btn" id="xmail" href="#">Invia la prenotazione via email</a><a class="btn l" href="tel:+390308088195">Oppure chiama 030 8088195</a><small>Torte e gusti d'esempio: li mettiamo con quelli che preparate davvero.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="w qr" aria-labelledby="h-q">
+  <div>
+    <h2 id="h-q">Il cartoncino per i tavoli.</h2>
+    <p>Chi si siede inquadra il codice e apre questo menu: niente PDF da scaricare, si legge bene anche sul telefono più piccolo. I prezzi li cambiate voi, e il codice resta lo stesso.</p>
+  </div>
+  <div class="tent"><svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg><b>Il menù</b><svg class="q" id="qr" viewBox="0 0 10 10" role="img" aria-label="Codice QR che apre questa pagina"></svg><span>Inquadra e scegli</span></div>
+</section>
+
+<section class="dove" id="dove" aria-labelledby="h-d">
+  <div class="w">
+    <div class="dg">
+      <div>
+        <h2 id="h-d">Piazza Roma 20/21, a Ghedi.</h2>
+        <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gelateria%20Favalli%20Piazza%20Roma%2020%20Ghedi" target="_blank" rel="noopener">Apri in Maps</a><a class="btn l" href="tel:+390308088195">030 8088195</a><a class="btn l" href="mailto:angelo@gelateriafavalli.it?subject=Informazioni">Scrivi ad Angelo</a><a class="btn l" href="https://www.instagram.com/gelateriafavallighedi/" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+      <div class="or"><b>Orari</b><dl><dt>Lunedì</dt><dd>chiuso</dd><dt>Martedì – venerdì</dt><dd>7:00 – 23:00</dd><dt>Sabato e domenica</dt><dd>7:30 – 23:30</dd></dl><small>Orari d'esempio: qui vanno i vostri.</small></div>
+    </div>
+    <p class="legal">Gelateria Favalli, piazza Roma 20/21, 25016 Ghedi (BS)</p>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il menu di Favalli che si apre in un attimo, dal tavolo e da casa.</h2>
+    <ul>
+      <li><b>Sito su una pagina</b>Menu completo con ricerca, la piazza, gli orari e i contatti, pensato prima di tutto per il telefono.</li>
+      <li><b>Prenotazione delle torte</b>Torta, persone, gusti e giorno di ritiro: vi arriva un'email già completa da confermare.</li>
+      <li><b>Menu che aggiornate voi</b>Cambiate un prezzo o un piatto da soli, e il QR sui tavoli resta lo stesso.</li>
+      <li><b>Cartoncino QR</b>Il file pronto da stampare per i tavoli, con i colori del vostro menu.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Gelateria Favalli. Menu e prezzi dal vostro PDF; torte, gusti e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/qrcode.js"></script>
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  /* perline del monogramma */
+  var bd='';for(var a=0;a<28;a++){var an=a/28*Math.PI*2,x=50+Math.cos(an)*44,y=50+Math.sin(an)*44;bd+=a%2?'<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="2"/>':'<ellipse cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" rx="3.4" ry="2.6" transform="rotate('+(an*180/Math.PI+90).toFixed(1)+' '+x.toFixed(2)+' '+y.toFixed(2)+')"/>'}
+  document.getElementById('beads').innerHTML=bd;
+
+  /* il menu, dal PDF */
+  var M=[
+   {k:'col',t:'Colazione',h:"L'ora della colazione",p:'Dolce o salata, e quella per tutta la famiglia.',c:'#DDE4D5',g:[
+     {s:'Le dolci',i:[['Zero Sbatti','6.00','Brioche artigianale, cappuccino e spremuta'],['Inglese','6.00','Bagel tostato dolce, tè caldo o freddo'],['Golosa','7.00','Pancakes dolci con caffè americano'],['Light','8.00','Yogurt con cereali, coppetta di frutta di stagione, caffè']]},
+     {s:'Le salate',i:[['Energetica','6.00','Toast cotto e fontina, succo di frutta e caffè'],['Alternativa','7.00','Croissant salato cotto e brie, spremuta e caffè'],['Americana','9.00','Avo-toast con salmone e avocado, caffè americano'],['Fit','9.00','Pane della casa con tacchino e formaggio fresco, spremuta di agrumi e caffè']]},
+     {s:'In famiglia',i:[['La colazione del papà','5.00','Bicchiere di latte caldo con muffin o dolcetto della casa'],['La colazione dei nonni','5.00','Succo di frutta e pane con crema alla nocciola o marmellata']]},
+     {s:'Una dolce pausa',i:[['Brioche o croissant artigianale farcito','1.40',''],['Krapfen o ciambella','1.50',''],['Biscotti della casa, 4 pezzi','2.00',''],['Fetta di torta artigianale','2.50',''],['Muffin assortiti','2.50',''],['Pane, burro e marmellata','3.00',''],['Bagel tostato dolce farcito','3.50',''],['Yogurt al naturale o greco','3.50','']]}]},
+   {k:'caf',t:'Caffè e bar',h:'Beviamo qualcosa?',p:'Su richiesta latte senza lattosio e bevande vegetali, +0,30.',c:'#FFD4DF',g:[
+     {s:'La caffetteria',i:[['Espresso','1.20',''],['Espresso macchiato','1.20',''],['Decaffeinato','1.20',''],['Latte bianco','1.20',''],['Macchiatone','1.40',''],['Caffè americano','1.50',''],['Orzo o ginseng piccolo','1.50',''],['Macchiatone orzo o ginseng','1.50',''],['Cappuccino','1.60',''],['Cappuccino decaffeinato','1.60',''],['Cappuccino orzo o ginseng','1.80',''],['Orzo o ginseng grande','1.80',''],['Cappuccino baby','1.00',''],['Latte macchiato','2.00',''],['Espresso doppio','2.40',''],['Caffè shakerato','2.50',''],['Crema caffè','3.50',''],['Cioccolata calda','3.50',''],['Cioccolata calda con panna','4.50','']]},
+     {s:'Un caffè speciale',n:'Quando un semplice caffè non basta: 2,00',i:[['Speciale fondente','','Cioccolato fondente, espresso, crema latte, scaglie di fondente'],['Speciale bianco','','Cioccolato bianco, espresso, crema latte, scaglie di cioccolato bianco'],['Speciale pistacchio','','Crema pistacchio, granella di pistacchi, espresso, crema latte'],['Speciale nocciola','','Crema nocciola, granella di nocciole, espresso, crema latte'],['Speciale miele e noci','','Miele e noci, espresso, crema latte'],['Della nonna','','Crema pasticcera, salsa al limone croccante, frollino, espresso, crema latte, nocciole tostate']]},
+     {s:'Un caldo abbraccio',n:'Tè, infusi e tisane: 3,50',i:[['English breakfast','','Tè di Ceylon e neri indonesiani, 3 minuti'],['Tè verde','','Tè cinese in foglie arrotolate, 2 minuti'],['Tè deteinato','','Foglie sottili di Ceylon, senza teina, 3 minuti'],['Camomilla','','4–5 minuti'],['Infuso ai frutti rossi','','Uvetta, ribes, mirtillo, mela, ibisco e rosa canina'],['Infuso limone e zenzero','','Fragola, tiglio, citronella e scorza d\u2019arancia'],['Infuso mela e cannella','','Mela, cannella, scorzette d\u2019arancia e ibisco']]},
+     {s:'Il bar',i:[['Acqua naturale o frizzante','1.00',''],['Acqua e menta','1.50',''],['Latte e menta','2.00',''],['Limonata artigianale','2.00',''],['Bibite in lattina o in vetro','2.50',''],['Succo di frutta bio','2.50',''],['Spremuta di arancia, pompelmo o agrumi','3.50',''],['Aperitivo della casa','5.00',''],['Frullati della casa','6.00','']]}]},
+   {k:'cop',t:'Coppe e frappè',h:'Golosiamo',p:'Coppe, affogati, milkshake e frappè.',c:'#FFF1CF',g:[
+     {s:'Le coppe',i:[['Ricca','9.00','Fiordilatte, yogurt e crema, frutta fresca, panna montata e biscotti'],['Fragolosa','9.00','Fiordilatte, crema e fragola con fragole fresche, panna montata e biscotti'],['Secca','9.00','Mandorla, nocciola, pistacchio con salsa al pistacchio, frutta secca, panna e biscotti'],['Liquirone','9.00','Fiordilatte, crema, liquirizia con salsa e polvere di liquirizia, panna e biscotti'],['Cherì','9.00','Fiordilatte, stracciatella e amarena, con amarene, scaglie di fondente, panna e biscotti'],['Creami tu','6.00','3 gusti a scelta, panna montata e biscotti'],['Mi fido di te','6.00','3 gusti a scelta del gelataio, panna montata (se vuole) e biscotti (sempre se vuole)'],['Coppa baby','4.00','Una super pallina con panna montata, confettini colorati e biscotti']]},
+     {s:'Affogato',i:[['Al caffè','8.00','Crema e fiordilatte con bricchetto di caffè, panna, cacao e biscotti'],['Al cioccolato','8.00','Fiordilatte e nocciola, cioccolata calda al latte, panna, salsa al cioccolato e biscotti'],['Al pistacchio','8.00','Pistacchio, cioccolata bianca, granella di pistacchio, panna, salsa di pistacchio, lamponi e biscotti'],['Alla fragola','8.00','Fiordilatte, purea di fragole fresche, panna, fragole fresche e biscotti'],['Ai frutti di bosco','8.00','Fiordilatte e crema, purea calda ai frutti di bosco, panna, frutti di bosco freschi e biscotti']]},
+     {s:'Milkshake',i:[['Fragola','6.00','Latte, gelato alla fragola, sciroppo alla fragola, panna e fragole fresche'],['Pistacchio','6.00','Latte, gelato al pistacchio, salsa al pistacchio, panna e granella'],['Unicorno','6.00','Latte, fiordilatte, sciroppo alla vaniglia, panna, zuccherini colorati e biscotti']]},
+     {s:'I frappè',n:'Se ti senti creativo crealo tu: latte e 2 gusti di gelato. Da asporto 4,00.',i:[['Frappuccino','5.00','Latte, gelato fiordilatte e caffè, cacao'],['Nocciolato','5.00','Latte, gelato alla nocciola e bacio, granella di nocciole tostate'],['Frutti rossi','5.00','Latte, gelato fragola e frutti di bosco, frutti di bosco freschi'],['Fresco','5.00','Latte, gelato al limone e liquirizia, foglioline di menta fresca']]}]},
+   {k:'yog',t:'Yogurt e frullati',h:'La yogurteria',p:'Yogurt da passeggio, al cucchiaio, e i frullati di frutta fresca.',c:'#E8D6FB',g:[
+     {s:'Yo-yogurt',n:'Da asporto 4,00',i:[['Fruits-Yo','5.00','Yogurt con frutta fresca mista'],['Red Fruits-Yo','5.00','Yogurt con frutti rossi e salsa ai frutti rossi'],['Mango-Yo','5.00','Yogurt con salsa al mango e fragole'],['Liqui-Yo','5.00','Yogurt con salsa alla liquirizia e liquirizia'],['Ciocco White-Yo','5.00','Yogurt con salsa e scaglie di cioccolato bianco'],['Ciocco-Yo','5.00','Yogurt con salsa e scaglie di cioccolato fondente'],['Cocco-Yo','5.00','Yogurt con salsa al cocco croccante, nocciole e cocco rapè'],['Pistakk-Yo','5.00','Yogurt con salsa e granella di pistacchio']]},
+     {s:'Al cucchiaio',n:'Su richiesta yogurt greco, +1,00',i:[['Yogurt bianco','3.50',''],['Con cereali, miele e scaglie di cioccolato','4.50',''],['Con cereali e frutti rossi','4.50',''],['Con frutta fresca di stagione','4.50',''],['Con miele e noci','4.50','']]},
+     {s:'I colori del benessere',n:'Frullati e smoothies di acqua e frutta fresca: 6,00',i:[['Viola antiossidante','','Banana, more, mirtilli'],['Rosso vitaminico','','Mela rossa, fragole e lamponi'],['Arancio energizzante','','Mango, pesca, albicocca e arancia'],['Giallo esotico','','Mela golden, banana, mango, ananas e cocco'],['Verde depurativo','','Mela verde, kiwi, limone e menta fresca'],['Proteico','','Latte di mandorla, cacao, banana e mandorle'],['Della casa','','Frutta mista di stagione']]}]},
+   {k:'cre',t:'Crêpes e pancakes',h:'Una dolce pausa',p:'Crêpes, waffle o pancakes: aggiunta gelato +2,00, panna +1,00.',c:'#CFFAEE',g:[
+     {s:'Crêpes, waffle e pancakes',i:[['Yogurt e frutti di bosco','6.00',''],['Yogurt e frutta fresca','6.00',''],['Crema e granella di pistacchio','6.00',''],['Crema pasticcera e fragole','6.00',''],['Sciroppo d\u2019acero e frutta fresca','6.00',''],['Burro d\u2019arachidi e mirtilli','6.00','']]},
+     {s:'Dolce creativo',n:'Scegli tra crêpes, waffle o pancakes con 2 farciture: 6,00. Extra farcitura +1,00.',i:[['Le farciture','','Crema alla nocciola, cioccolato fondente o bianco, crema di pistacchio, crema pasticcera, sciroppo d\u2019acero, caramello, confetture, miele, fragole, macedonia, frutti di bosco, banane, scaglie di cioccolato, granelle, nocciole caramellate, arachidi']]}]},
+   {k:'sal',t:'Non solo dolce',h:'Non solo dolce',p:'Pranzo veloce: toast, focacce, piadine, bagel, insalate.',c:'#CBF9B0',g:[
+     {s:'I toast',i:[['Easy','5.00','Prosciutto cotto e fontina'],['Genuino','6.00','Prosciutto crudo, mozzarella, pomodoro, insalata'],['Vegetariano','6.00','Fontina, pomodoro, verdure fresche o grigliate']]},
+     {s:'Le focacce',i:[['Estiva','5.00','Mozzarella, pomodoro e basilico'],['Bologna','7.00','Mortadella, brie e pistacchi'],['Nordica','7.00','Salmone, formaggio fresco, rucola e salsa rosa']]},
+     {s:'Le piadine',i:[['Emiliana','6.50','Crudo, mozzarella e rucola'],['Equilibrio','6.50','Tacchino, formaggio fresco, pomodoro e insalata'],['Tirolese','6.50','Speck, brie, pomodoro e salsa rosa']]},
+     {s:'Le crêpes salate',i:[['Semplice','6.00','Prosciutto cotto e fontina'],['Green','6.00','Fontina, rucola e zucchine grigliate'],['Decisa','6.00','Speck e brie']]},
+     {s:'I bagel',i:[['Classico','6.50','Salmone, formaggio fresco e avocado'],['Wellness','6.50','Tacchino, avocado, pomodoro e insalata'],['Originale','6.50','Speck, brie, miele']]},
+     {s:'Le insalate',i:[['Tonno','9.00','Insalata, pomodoro, carote, mais, olive, tonno e scaglie di grana'],['Benessere','9.00','Insalata, pomodoro, carote, avocado, tacchino e scaglie di grana'],['Frutta e verdura','9.00','Insalata, rucola, fragole, brie e mandorle']]},
+     {s:'Piatti freddi',n:'Serviti con pane multicereale fatto in casa',i:[['Caprese','10.00','Pomodoro, mozzarella, origano'],['Proteico','10.00','Bresaola, rucola e scaglie di grana'],['Della settimana','10.00','Chiedi cosa abbiamo preparato per te']]},
+     {s:'Le pizze',n:'Fatte in casa a lunga lievitazione',i:[['Margherita al trancio','3.50',''],['Farcita al trancio','5.00','']]}]},
+   {k:'chef',t:'Sì chef',h:'Sì chef',p:'Componi la tua pietanza: 8,00. Un ingrediente per categoria, ogni extra +1,00.',c:'#FFC9A3'}
+  ];
+  var CH=[['Base',['Pane bianco','Pane della casa ai cereali','Focaccia della casa','Bagel','Piadina','Crêpe salata']],['Proteine',['Prosciutto cotto','Prosciutto crudo','Mortadella','Bresaola','Tacchino','Speck','Salmone affumicato','Tonno all\u2019olio d\u2019oliva']],['Formaggi',['Formaggio fresco','Mozzarella','Brie','Fontina','Grana']],['Verdure',['Zucchine grigliate','Melanzane grigliate','Insalata','Pomodori','Carote','Rucola','Mais','Funghi','Carciofi','Olive']],['Salse',['Maionese','Salsa rosa','Salsa yogurt']],['Plus',['Avocado','Frutta secca','Frutta fresca','Semi di chia o quinoa']]];
+  var pick={Base:['Bagel'],Proteine:['Speck'],Formaggi:['Brie'],Verdure:['Rucola'],Salse:[],Plus:[]};
+
+  function eu(p){return p?p.replace('.',','):''}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  var cur=2,de=document.documentElement;
+  $('tabs').innerHTML=M.map(function(m,i){return '<button type="button" class="tab" role="tab" id="t-'+m.k+'" aria-selected="'+(i===cur)+'" data-i="'+i+'"><i style="background:'+m.c+'"></i>'+m.t+'</button>'}).join('');
+  function item(x,q){var n=esc(x[0]),d=esc(x[2]||'');if(q){var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');n=n.replace(re,'<mark>$1</mark>');d=d.replace(re,'<mark>$1</mark>')}
+    return '<div class="it"><b>'+n+'</b>'+(x[1]?'<em>'+eu(x[1])+'</em>':'')+(d?'<span>'+d+'</span>':'')+'</div>'}
+  function grp(g,q,items){return '<div class="grp"><h3>'+g.s+'</h3>'+(g.n?'<p class="gn">'+g.n+'</p>':'')+'<div class="items">'+(items||g.i).map(function(x){return item(x,q)}).join('')+'</div></div>'}
+  function chef(){
+    return '<div class="chef"><div>'+CH.map(function(c){return '<fieldset><legend>'+c[0]+(c[0]==='Base'?'':'')+'</legend><div class="chips" data-c="'+c[0]+'">'+c[1].map(function(v){return '<button type="button" aria-pressed="'+(pick[c[0]].indexOf(v)>-1)+'">'+v+'</button>'}).join('')+'</div></fieldset>'}).join('')+'</div><div class="plate" aria-live="polite" id="plate"></div></div>'}
+  function plate(){var all=[],extra=0;CH.forEach(function(c){var p=pick[c[0]];if(p.length>1)extra+=p.length-1;all=all.concat(p)});
+    var base=pick.Base[0],rest=all.filter(function(v){return v!==base}).map(function(v){return v.toLowerCase()});
+    var tot=8+extra,desc=base?(base+(rest.length?' con '+(rest.length>1?rest.slice(0,-1).join(', ')+' e '+rest[rest.length-1]:rest[0]):'')):'Scegli prima la base';
+    $('plate').innerHTML='<div class="tot"><span>Il tuo Sì chef</span><span>'+tot+',00</span></div><p>'+esc(desc)+'.</p><small>'+(extra?'Comprende '+extra+' ingrediente'+(extra>1?'i':'')+' extra a 1,00. ':'Un ingrediente per categoria è compreso. ')+'Mostralo al banco, oppure chiamaci per l\u2019asporto.</small><a class="btn" href="tel:+390308088195">Chiama 030 8088195</a>'}
+  function show(i,q){var m=M[i];cur=i;de.style.setProperty('--pg',m.c);
+    [].forEach.call($('tabs').children,function(b,k){b.setAttribute('aria-selected',k===i&&!q)});
+    var h;
+    if(q){var hits=0,o='';M.forEach(function(mm){if(!mm.g)return;mm.g.forEach(function(g){var f=g.i.filter(function(x){return norm(x[0]+' '+(x[2]||'')+' '+(g.n||'')+' '+g.s).indexOf(norm(q))>-1});if(f.length){hits+=f.length;o+=grp({s:g.s+' <span style="font-size:.55em;-webkit-text-stroke:0;color:#2E2E2E;letter-spacing:.1em">'+mm.t+'</span>',n:g.n},q,f)}})});
+      if(norm(q).indexOf('lattosio')>-1||norm(q).indexOf('vegetal')>-1){o='<p class="gn" style="margin-top:22px;font-weight:700">Su richiesta latte senza lattosio e bevande vegetali (riso, soia, mandorla) per tutta la caffetteria, +0,30.</p>'+o;hits++}
+      de.style.setProperty('--pg','#FFF8EA');h='<div class="ph"><h2 style="letter-spacing:.06em;text-transform:none">Risultati per «'+esc(q)+'»</h2><p>'+(hits?hits+' voci nel menu':'')+'</p></div>'+(o||'<p class="empty">Nel menu non c\u2019è niente con questa parola. Prova con un ingrediente, per esempio fragola o speck.</p>')}
+    else h='<div class="ph"><h2>'+m.h+'</h2><p>'+m.p+'</p></div>'+(m.g?m.g.map(function(g){return grp(g)}).join(''):chef());
+    $('panel').innerHTML=h;$('panel').setAttribute('aria-labelledby','t-'+m.k);if(!m.g&&!q)plate()}
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;$('q').value='';show(+b.getAttribute('data-i'));if($('menu').getBoundingClientRect().top<-10)U.scrollTo($('menu'));var r=b.getBoundingClientRect();if(r.left<0||r.right>innerWidth)b.parentNode.scrollBy({left:r.left-40,behavior:'smooth'})});
+  $('panel').addEventListener('click',function(e){var b=e.target.closest('.chips button');if(!b)return;var c=b.parentNode.getAttribute('data-c'),v=b.textContent,p=pick[c],i=p.indexOf(v);
+    if(c==='Base'){pick.Base=[v]}else if(i>-1)p.splice(i,1);else p.push(v);
+    [].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',pick[c].indexOf(x.textContent)>-1)});plate()});
+  var qt;$('q').addEventListener('input',function(){clearTimeout(qt);var v=this.value.trim();qt=setTimeout(function(){show(cur,v.length>1?v:'')},160)});
+  $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();U.scrollTo($('menu'))}});
+
+  /* adesso */
+  var d=new Date(),hh=d.getHours(),mm=d.getMinutes(),N;
+  if(hh>=6&&hh<11)N=[0,"È l'ora della colazione",'Dolce o salata, e quella per tutta la famiglia.','Apri il menu della colazione'];
+  else if(hh>=11&&hh<15)N=[5,'È ora di pranzo','Toast, piadine, bagel, insalate, oppure un Sì chef composto da te.','Apri il menu del pranzo'];
+  else if(hh>=15&&hh<19)N=[2,"È l'ora della merenda",'Coppe, affogati, milkshake e frappè.','Apri il menu delle coppe'];
+  else N=[2,'Dopocena da Favalli','Una coppa, un affogato al caffè, o un infuso caldo.','Apri il menu delle coppe'];
+  $('clk').textContent='Adesso sono le '+hh+':'+(mm<10?'0':'')+mm;$('nowH').textContent=N[1];$('nowP').textContent=N[2];$('nowB').textContent=N[3];
+  $('nowB').addEventListener('click',function(){$('q').value='';show(N[0])});
+  show(N[0]);
+
+  /* torte di Natale (d'esempio) */
+  var CK=[['Tronchetto','fiordilatte e cioccolato','log'],['Zuccotto','cupola e pan di Spagna','dome'],['Stella','semifreddo a stella','star']],ck=0;
+  var GU=['Fiordilatte','Crema','Pistacchio','Nocciola','Cioccolato','Fragola','Stracciatella','Amarena'],gu=['Pistacchio','Crema'],PE=['6 persone','8 persone','10 persone','12 persone'],pe=1;
+  var DD=['domenica 20 dicembre','mercoledì 23 dicembre','giovedì 24 dicembre','giovedì 31 dicembre'],dd=2;
+  function ckSvg(t){if(t==='log')return '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="86" rx="70" ry="9" fill="#ffffff22"/><rect x="18" y="38" width="118" height="44" rx="22" fill="#5A3424"/><path d="M30 46 C50 40 70 52 92 44 S124 50 130 46" stroke="#7B4A34" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 66 C52 60 76 72 98 64 S126 70 132 66" stroke="#7B4A34" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="136" cy="60" rx="14" ry="22" fill="#F6EFDF"/><ellipse cx="136" cy="60" rx="8" ry="13" fill="none" stroke="#5A3424" stroke-width="3"/><circle cx="60" cy="34" r="5" fill="#C9354B"/><circle cx="68" cy="32" r="5" fill="#C9354B"/><path d="M62 30 q8 -10 18 -4 q-8 2 -18 4z" fill="#3E8A55"/></svg>';
+    if(t==='dome')return '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="86" rx="70" ry="9" fill="#ffffff22"/><path d="M26 82 C26 30 134 30 134 82Z" fill="#D9A15F"/><path d="M40 82 C40 44 120 44 120 82Z" fill="#C4E0A8"/><path d="M52 82 C52 56 108 56 108 82Z" fill="#F6E6C2"/><path d="M26 82 C26 30 134 30 134 82" fill="none" stroke="#FFF1CF" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="80" cy="34" r="6" fill="#C9354B"/></svg>';
+    return '<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="88" rx="70" ry="8" fill="#ffffff22"/><path d="M80 10 L94 40 L128 42 L102 62 L112 92 L80 74 L48 92 L58 62 L32 42 L66 40Z" fill="#FFF1CF" stroke="#FFB98C" stroke-width="3" stroke-linejoin="round"/><path d="M80 26 L88 44 L108 45 L92 57 L98 76 L80 66 L62 76 L68 57 L52 45 L72 44Z" fill="#FF9C97" opacity=".7"/></svg>'}
+  $('cks').innerHTML=CK.map(function(c,i){return '<button type="button" class="ck" aria-pressed="'+(i===ck)+'">'+ckSvg(c[2])+'<span>'+c[0]+'<br><small>'+c[1]+'</small></span></button>'}).join('');
+  function chips(id,arr,isOn){$(id).innerHTML=arr.map(function(v,i){return '<button type="button" aria-pressed="'+isOn(v,i)+'">'+v+'</button>'}).join('')}
+  function paintX(){chips('xp',PE,function(v,i){return i===pe});chips('xs',GU,function(v){return gu.indexOf(v)>-1});chips('xd',DD,function(v,i){return i===dd})}
+  function xmsg(){var nm=$('xn').value.trim();var b='Buongiorno Angelo, vorrei prenotare una torta gelato per Natale.\nTorta: '+CK[ck][0]+'\nPersone: '+PE[pe].replace(' persone','')+'\nGusti: '+gu.join(' e ').toLowerCase()+'\nRitiro: '+DD[dd]+'\n'+(nm?'Nome: '+nm+'\n':'')+'Mi confermate prezzo e orario di ritiro? Grazie.';
+    $('xm').textContent=b;$('xmail').href='mailto:angelo@gelateriafavalli.it?subject='+encodeURIComponent('Torta gelato di Natale: '+CK[ck][0]+', '+PE[pe]+', ritiro '+DD[dd])+'&body='+encodeURIComponent(b)}
+  paintX();xmsg();
+  $('cks').addEventListener('click',function(e){var b=e.target.closest('.ck');if(!b)return;ck=[].indexOf.call(this.children,b);[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});xmsg()});
+  $('xp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pe=[].indexOf.call(this.children,b);paintX();xmsg()});
+  $('xd').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;dd=[].indexOf.call(this.children,b);paintX();xmsg()});
+  $('xs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.textContent,i=gu.indexOf(v);if(i>-1){if(gu.length>1)gu.splice(i,1)}else{gu.push(v);if(gu.length>2)gu.shift()}paintX();xmsg()});
+  $('xn').addEventListener('input',xmsg);
+
+  /* QR della pagina */
+  try{var q=qrcode(0,'M');q.addData(location.origin+location.pathname);q.make();var n=q.getModuleCount(),p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+c+' '+r+'h1v1h-1z';
+    $('qr').setAttribute('viewBox','-1 -1 '+(n+2)+' '+(n+2));$('qr').innerHTML='<path d="'+p+'" fill="#000"/>'}catch(e){}
+})();
+</script>
+</body>
+</html>
