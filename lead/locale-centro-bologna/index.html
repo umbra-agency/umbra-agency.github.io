@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Al Centro · cucina da dividere nel centro di Bologna: menu e prenotazioni</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Asul;src:url(../lib/fonts/asul-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Asul;src:url(../lib/fonts/asul-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Swash;src:url(../lib/fonts/cherry-swash-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* sfoglia gialla, inchiostro blu, mortadella, salvia, porcellana dei piatti */
+  --sf:#F2C64B; --sf2:#F8DE91; --ink:#1E1C3A; --mut:#4E4B66; --mor:#EFA9A0; --sal:#7E9A79; --por:#FBFAF6; --rule:#1E1C3A24;
+  --h:Asul,Georgia,serif; --sw:Swash,Asul,Georgia,serif; --pad:clamp(18px,4.4vw,64px);
+}
+body{font:400 18px/1.7 var(--h);color:var(--ink);background:var(--por)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px/1 var(--h);text-decoration:none;border:0;cursor:pointer}
+.btn.ink{background:var(--ink);color:var(--por)}
+.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* la tavola */
+.hero{background:var(--sf);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+.top .mk{display:flex;align-items:center;gap:10px;min-height:44px;font:700 24px/1 var(--sw);text-decoration:none}
+.top .mk svg{width:30px;height:30px}
+.top a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--por);font-weight:700;font-size:16px;text-decoration:none}
+.hg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(10px,3vw,40px) clamp(48px,7vw,96px)}
+.hero h1{font:700 clamp(64px,10.5vw,150px)/.92 var(--sw);letter-spacing:-.01em}
+.hero .k{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin-top:18px;max-width:20ch}
+.hero p.s{margin-top:16px;max-width:42ch;color:#3a3752}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.prov{margin-top:16px;font-size:15px;color:#4a4560}
+.tab{position:relative}
+.tab svg{width:100%;height:auto;overflow:visible}
+.hd .p{transition:transform 1.5s cubic-bezier(.16,1,.3,1),opacity .6s ease;transition-delay:calc(1s + var(--i)*110ms)}
+.js .hd .p{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+.js.is-in .hd .p{transform:none;opacity:1}
+.hd .p{transform-box:fill-box;transform-origin:center}
+
+/* menu e tavola */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+.sh h2{font-size:clamp(42px,6vw,80px)}
+.sh p{color:var(--mut);max-width:46ch}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cat+.cat{margin-top:34px}
+.cat h3{font-size:clamp(26px,2.6vw,32px);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.dish b{font-size:19px;line-height:1.3}
+.dish small{display:block;color:var(--mut);font-size:16px;line-height:1.45;margin-top:3px}
+.dish .pr{font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px;display:block}
+.dish button{min-height:46px;padding:0 14px;border-radius:999px;border:0;background:var(--sf2);color:var(--ink);font:700 15.5px/1.1 var(--h);cursor:pointer;white-space:nowrap}
+.dish button[aria-pressed=true]{background:var(--ink);color:var(--por)}
+.side{position:sticky;top:16px}
+.board{background:var(--ink);color:var(--por);border-radius:26px;padding:clamp(16px,2.4vw,26px)}
+.board h3{font-size:clamp(28px,3vw,38px)}
+.board .lede{color:#C9C7DA;font-size:16px;margin-top:6px}
+.tb{margin-top:14px;background:#2a2850;border-radius:18px;padding:6px}
+.tb svg{width:100%;height:auto;overflow:visible}
+.tb .dp{transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .4s}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff1a;color:var(--por);font:700 22px/1 var(--h);cursor:pointer}
+.step output{min-width:118px;text-align:center;font-weight:700;font-size:18px}
+.meter{flex:1;min-width:160px}
+.meter .bar{height:8px;border-radius:4px;background:#ffffff1f;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--sf);border-radius:4px;transition:width .5s}
+.meter p{font-size:15px;color:#C9C7DA;margin-top:6px}
+.auto{margin-top:12px;min-height:46px;width:100%;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:var(--por);font:700 16px/1 var(--h);cursor:pointer}
+.bk{display:flex;flex-direction:column;gap:16px}
+.bkw{margin-top:clamp(28px,4vw,48px)}
+.bk2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;padding:clamp(20px,3.4vw,44px)}
+.bk2 h3{margin-bottom:4px}
+.bk2 .note{margin-top:0}
+.bk h4,.bk label.t{display:block;font:700 15.5px/1.2 var(--h);color:#C9C7DA;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{min-height:46px;min-width:46px;padding:0 13px;border-radius:12px;border:0;background:#ffffff14;color:var(--por);font:700 15.5px/1.1 var(--h);cursor:pointer}
+.ch button small{display:block;font-weight:400;font-size:12.5px;opacity:.8}
+.ch button[aria-pressed=true]{background:var(--sf);color:var(--ink)}
+.bk input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid #ffffff38;background:#ffffff0d;color:var(--por);font:400 17px var(--h);padding:0 14px}
+.bk input::placeholder{color:#A9A6C2}
+.note{background:var(--por);color:var(--ink);border-radius:14px;padding:16px;font-size:16px;line-height:1.55;white-space:pre-line}
+.note small{display:block;font-weight:700;font-size:13px;color:var(--mut);margin-bottom:6px;white-space:normal}
+.board .btn{width:100%;background:var(--sf);color:var(--ink)}
+.fine{font-size:14px;color:#A9A6C2}
+.chip{position:fixed;right:16px;bottom:16px;z-index:70;display:none;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--por);font:700 16px/1 var(--h);text-decoration:none;box-shadow:0 10px 30px -10px #1E1C3A99}
+.chip i{width:26px;height:26px;border-radius:50%;background:var(--sf);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:14px}
+.chip.show{display:flex}
+
+/* orari */
+.ora{background:var(--sf2)}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.og h2{font-size:clamp(42px,6vw,80px)}
+.og p{color:#3a3752;margin-top:14px;max-width:44ch}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:14px 0;border-bottom:1px solid var(--rule)}
+td:last-child{text-align:right}
+
+/* kit */
+.k3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.k3>div>div{border-radius:22px;display:grid;place-items:center;aspect-ratio:1.15;padding:9%}
+.k3 svg{width:100%;height:auto}
+.lab{font-size:15px;color:var(--mut);margin-top:8px}
+.blk{margin-top:clamp(48px,7vw,96px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center}
+.blk h3{font-size:clamp(30px,3.6vw,48px)}
+.blk p{color:var(--mut);margin-top:12px;max-width:44ch}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.seg button{min-height:46px;padding:0 16px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);font:700 16px/1 var(--h);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--por);box-shadow:none}
+.fac{border-radius:22px;overflow:hidden}
+.fac svg{width:100%;height:auto}
+.fac .v{transition:opacity .6s}
+.fac[data-v="bandiera"] .v:not(.bandiera),.fac[data-v="vetro"] .v:not(.vetro),.fac[data-v="arco"] .v:not(.arco){opacity:0}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:20px;align-items:center}
+.sheet{container-type:inline-size;background:#fff;color:var(--ink);aspect-ratio:210/297;border-radius:4px;box-shadow:0 30px 60px -34px #1E1C3Aaa,0 0 0 1px #1E1C3A14;padding:7% 8%;display:flex;flex-direction:column;overflow:hidden}
+.sheet .t1{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding-bottom:3cqw;border-bottom:.4cqw solid var(--ink)}
+.sheet .t1 b{font:700 11cqw/1 var(--sw)}
+.sheet .t1 svg{width:13cqw;height:auto}
+.sheet .t2{font:400 3.1cqw/1.45 var(--h);color:var(--mut);margin-top:2cqw}
+.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 6cqw;margin-top:2cqw}
+.sheet h4{font:700 4.3cqw/1 var(--h);margin:5cqw 0 2cqw}
+.sheet li{display:flex;justify-content:space-between;gap:2cqw;font:400 2.9cqw/1.45 var(--h);margin-bottom:1cqw}
+.sheet .ft{margin-top:auto;font:400 2.7cqw/1.4 var(--h);color:var(--mut);padding-top:3cqw}
+.mat svg{width:100%;height:auto}
+
+@media (max-width:900px){
+  .hg,.sh,.mg,.og,.blk,.paper{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .bk2{grid-template-columns:minmax(0,1fr)}
+  .k3{grid-template-columns:1fr 1fr}
+  .k3>div:first-child{grid-column:1/-1}
+  .sheet{max-width:420px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hd .p,.tb .dp{transition:none}
+  .js .hd .p{transform:none;opacity:1}
+}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff!important}
+  body>*{display:none!important}
+  body>#print{display:block!important}
+  #print .sheet{width:210mm;height:296mm;max-width:none;border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#print{display:none}
+</style>
+</head>
+<body data-umbra="per Daniele" data-note="Anteprima preparata da Umbra per il nuovo locale nel centro di Bologna. «Al Centro» è un nome provvisorio: con il nome vero si rifà in poco. Piatti, prezzi, orari, date e la regola su quanti piatti ordinare sono d'esempio; logo, insegna e menu da stampare sono una proposta.">
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="50" r="9" fill="#EFA9A0"/></symbol>
+    <symbol id="f0" viewBox="-30 -30 60 60"><circle r="20" fill="#F3D9A2"/><g fill="#F2C64B" stroke="#C99A2E" stroke-width="1.2"><circle cx="-8" cy="-6" r="5"/><circle cx="6" cy="-9" r="5"/><circle cx="9" cy="5" r="5"/><circle cx="-5" cy="8" r="5"/><circle cx="1" cy="-1" r="5"/></g><g fill="#F3D9A2"><circle cx="-8" cy="-6" r="1.8"/><circle cx="6" cy="-9" r="1.8"/><circle cx="9" cy="5" r="1.8"/><circle cx="-5" cy="8" r="1.8"/><circle cx="1" cy="-1" r="1.8"/></g></symbol>
+    <symbol id="f1" viewBox="-30 -30 60 60"><g fill="none" stroke="#E9B84A" stroke-width="4" stroke-linecap="round"><path d="M-16 4c4-14 22-16 26-4 3 10-10 16-18 10-6-5 0-14 8-12"/><path d="M-12 12c10 8 26 0 26-12"/></g><circle cx="-1" cy="2" r="7" fill="#A8432E"/><circle cx="-3" cy="0" r="2" fill="#C65A3E"/></symbol>
+    <symbol id="f2" viewBox="-30 -30 60 60"><g fill="#E9C27A" stroke="#C89A4E" stroke-width="1.2"><rect x="-20" y="-16" width="16" height="14" rx="5"/><rect x="-2" y="-19" width="16" height="14" rx="5"/><rect x="-12" y="2" width="16" height="14" rx="5"/></g><g fill="#EFA9A0" stroke="#D98A80" stroke-width="1"><path d="M6 2c6-2 14 2 12 9-1 6-10 7-14 3-3-3-2-10 2-12z"/></g><circle cx="12" cy="8" r="1.3" fill="#fff"/><circle cx="8" cy="11" r="1" fill="#fff"/></symbol>
+    <symbol id="f3" viewBox="-30 -30 60 60"><g fill="#7E9A79"><path d="M-18 6c-2-14 10-22 18-18-6 6-6 14-2 20-6 4-14 4-16-2z"/><path d="M2-14c12-4 20 6 16 16-6-2-12 0-16 4-2-8-4-14 0-20z"/></g><g fill="#5E7A5A"><path d="M-6 8c2 8 14 10 18 2-6 0-12-2-18-2z"/></g><g fill="#F2C64B"><circle cx="-2" cy="-2" r="2.4"/><circle cx="6" cy="4" r="2.4"/><circle cx="-8" cy="2" r="2"/></g></symbol>
+    <symbol id="f4" viewBox="-30 -30 60 60"><ellipse cx="-4" cy="-2" rx="15" ry="11" fill="#6B3A2A"/><ellipse cx="-7" cy="-5" rx="5" ry="3" fill="#8C5440" opacity=".8"/><rect x="2" y="2" width="16" height="13" rx="3" fill="#F2C64B"/><path d="M4 6h12M4 10h12" stroke="#D9A93A" stroke-width="1"/></symbol>
+    <symbol id="f5" viewBox="-30 -30 60 60"><rect x="-15" y="-15" width="30" height="30" rx="3" fill="#F6E3B4"/><rect x="-15" y="-15" width="30" height="10" rx="3" fill="#EFA9A0"/><rect x="-15" y="2" width="30" height="5" fill="#B4495C"/><circle cx="-6" cy="-10" r="2" fill="#fff"/><circle cx="6" cy="-10" r="2" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="w top">
+    <a class="mk" href="#menu" aria-label="Al Centro, vai al menu"><svg aria-hidden="true" style="color:#1E1C3A"><use href="#mk"/></svg>Al Centro</a>
+    <a class="b" href="#prenota">Prenota</a>
+  </div>
+  <div class="w hg">
+    <div>
+      <h1 class="ln"><span class="li" style="--i:1">Al Centro</span></h1>
+      <p class="k ln"><span class="li" style="--i:2">Cucina da dividere, nel centro di Bologna.</span></p>
+      <p class="s fx" style="--i:3">I piatti arrivano in mezzo al tavolo, uno dopo l'altro: si ordina insieme e si assaggia tutto. Qui sotto il menu, e la tavola da comporre prima di prenotare.</p>
+      <div class="btns fx" style="--i:4"><a class="btn ink" href="#tavola">Componi la tavola</a><a class="btn ln" href="#menu">Leggi il menu</a></div>
+      <p class="prov fx" style="--i:5">«Al Centro» è un nome provvisorio, per l'anteprima.</p>
+    </div>
+    <div class="tab" aria-hidden="true">
+      <svg viewBox="0 0 600 500" class="hd">
+        <ellipse cx="300" cy="262" rx="268" ry="220" fill="#1E1C3A" opacity=".1"/>
+        <circle cx="300" cy="250" r="226" fill="#FBFAF6"/>
+        <circle cx="300" cy="250" r="226" fill="none" stroke="#1E1C3A" stroke-width="3"/>
+        <circle cx="300" cy="250" r="212" fill="none" stroke="#E4DFCF" stroke-width="1.5" stroke-dasharray="2 6"/>
+        <g id="sets"></g>
+        <g id="hplates"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec w" id="menu" aria-labelledby="t-menu">
+  <div class="sh">
+    <h2 id="t-menu">Il menu</h2>
+    <p>Piatti d'esempio, scritti per dare l'idea: con il cuoco si riscrivono ogni stagione e si cambiano dal telefono. Tocca «Al centro» sui piatti che vi incuriosiscono.</p>
+  </div>
+  <div class="mg">
+    <div id="cats"></div>
+    <div class="side" id="tavola">
+      <div class="board">
+        <h3>La vostra tavola</h3>
+        <p class="lede">Dite in quanti siete e toccate «Al centro» sui piatti: la tavola si riempie e la prenotazione qui sotto si scrive da sola.</p>
+        <div class="tb"><svg viewBox="0 0 600 400" id="tbl" aria-hidden="true">
+          <rect x="40" y="50" width="520" height="300" rx="26" fill="#F2C64B"/>
+          <rect x="40" y="50" width="520" height="300" rx="26" fill="none" stroke="#1E1C3A" stroke-width="3"/>
+          <rect x="56" y="66" width="488" height="268" rx="16" fill="none" stroke="#C99A2E" stroke-width="1.2" stroke-dasharray="3 6"/>
+          <g id="tsets"></g><g id="tdish"></g>
+          <text id="tempty" x="300" y="206" text-anchor="middle" font-family="Asul" font-size="19" fill="#5b4a12">Il centro del tavolo è ancora vuoto</text>
+        </svg></div>
+        <div class="cnt">
+          <div class="step" role="group" aria-label="Quante persone"><button type="button" id="pm" aria-label="Una persona in meno">−</button><output id="pp" aria-live="polite">4 persone</output><button type="button" id="pl" aria-label="Una persona in più">+</button></div>
+          <div class="meter"><div class="bar"><i id="mb"></i></div><p id="mt" aria-live="polite"></p></div>
+        </div>
+        <button type="button" class="auto" id="auto">Lasciate fare alla cucina</button>
+      </div>
+    </div>
+  </div>
+  <div class="bkw" id="prenota">
+    <div class="board bk2">
+      <div class="bk">
+        <h3>Prenota il tavolo</h3>
+
+          <div><h4 id="t-d">Che giorno</h4><div class="ch" id="days" role="group" aria-labelledby="t-d"></div></div>
+          <div><h4 id="t-h">A che ora</h4><div class="ch" id="hours" role="group" aria-labelledby="t-h"></div></div>
+          <div><label class="t" for="al">Allergie o intolleranze</label><input id="al" placeholder="Per esempio: una persona senza glutine"></div>
+          <div><label class="t" for="nm">Nome per la prenotazione</label><input id="nm" autocomplete="name" placeholder="Per esempio Marta Bianchi"></div>
+                </div>
+      <div class="bk">
+        <div class="note"><small>La richiesta che parte per email</small><span id="msg"></span></div>
+          <a class="btn" id="send" href="mailto:staff.centro1@gmail.com">Manda la richiesta per email</a>
+          <p class="fine">Si apre la vostra email con il testo già scritto. I piatti scelti sono un'idea per la cucina, non un ordine.</p>
+              </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ora" aria-labelledby="t-ora">
+  <div class="w og">
+    <div>
+      <h2 id="t-ora">Orari e dove</h2>
+      <p>Nel centro di Bologna; via e numero vanno qui, con la mappa. Gli orari sono d'esempio, da mettere con i vostri appena c'è la data d'apertura.</p>
+    </div>
+    <table>
+      <caption class="sr">Orari d'esempio</caption>
+      <tr><td>Lunedì</td><td>chiuso</td></tr>
+      <tr><td>Martedì – venerdì</td><td>19:00 – 23:30</td></tr>
+      <tr><td>Sabato</td><td>12:30 – 15:00 · 19:00 – 23:30</td></tr>
+      <tr><td>Domenica</td><td>12:30 – 15:30</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-kit">
+  <div class="w">
+    <div class="sh">
+      <h2 id="t-kit">Il kit d'apertura</h2>
+      <p>Il segno è un piatto visto dall'alto, con il punto in mezzo: il centro del tavolo e il centro della città. Logo, insegna sotto il portico e menu da stampare, da rifinire con il nome vero.</p>
+    </div>
+    <div class="k3">
+      <div><div style="background:var(--sf)"><svg viewBox="0 0 420 220" role="img" aria-label="Proposta di logo su giallo"><use href="#mk" x="168" y="8" width="84" height="84" style="color:#1E1C3A"/><text x="210" y="164" text-anchor="middle" font-family="Swash" font-weight="700" font-size="62" fill="#1E1C3A">Al Centro</text><text x="210" y="200" text-anchor="middle" font-family="Asul" font-size="17" fill="#1E1C3A">cucina da dividere · Bologna</text></svg></div><p class="lab">Logo, proposta</p></div>
+      <div><div style="background:var(--ink)"><svg viewBox="0 0 100 100" role="img" aria-label="Il segno in negativo" style="width:62%;color:#FBFAF6"><use href="#mk"/></svg></div><p class="lab">Il segno, per timbri e tovagliette</p></div>
+      <div><div style="background:var(--mor)"><svg viewBox="0 0 300 120" role="img" aria-label="Solo il nome"><text x="150" y="80" text-anchor="middle" font-family="Swash" font-weight="700" font-size="54" fill="#1E1C3A">Al Centro</text></svg></div><p class="lab">Solo il nome, per il vetro</p></div>
+    </div>
+
+    <div class="blk">
+      <div>
+        <h3>L'insegna sotto il portico</h3>
+        <p>In centro a Bologna l'insegna si vede da sotto il portico, di lato, mentre si cammina. Tre proposte sulla stessa campata.</p>
+        <div class="seg" role="group" aria-label="Tipo di insegna" id="segI">
+          <button type="button" data-v="bandiera" aria-pressed="true">A bandiera</button>
+          <button type="button" data-v="vetro" aria-pressed="false">Sul vetro</button>
+          <button type="button" data-v="arco" aria-pressed="false">Lettere sull'arco</button>
+        </div>
+      </div>
+      <div class="fac" id="fac" data-v="bandiera">
+        <svg viewBox="0 0 640 440" role="img" aria-label="La facciata sotto il portico con l'insegna proposta">
+          <defs><linearGradient id="vault" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a22"/><stop offset="1" stop-color="#b8802f"/></linearGradient></defs>
+          <rect width="640" height="440" fill="#D9A441"/>
+          <rect x="0" y="0" width="640" height="70" fill="#E3B356"/>
+          <g fill="#C08A2E"><rect x="70" y="14" width="60" height="44" rx="3"/><rect x="290" y="14" width="60" height="44" rx="3"/><rect x="510" y="14" width="60" height="44" rx="3"/></g>
+          <g fill="#55462a"><rect x="76" y="20" width="22" height="38"/><rect x="102" y="20" width="22" height="38"/><rect x="296" y="20" width="22" height="38"/><rect x="322" y="20" width="22" height="38"/><rect x="516" y="20" width="22" height="38"/><rect x="542" y="20" width="22" height="38"/></g>
+          <rect x="0" y="70" width="640" height="8" fill="#B8862F"/>
+          <path d="M40 420V200a140 110 0 0 1 280 0v220z" fill="#7c4f1d"/>
+          <path d="M320 420V200a140 110 0 0 1 280 0v220z" fill="#7c4f1d"/>
+          <path d="M40 420V200a140 110 0 0 1 280 0v220z" fill="url(#vault)" opacity=".55"/>
+          <path d="M320 420V200a140 110 0 0 1 280 0v220z" fill="url(#vault)" opacity=".55"/>
+          <g fill="#E3B356"><rect x="0" y="80" width="40" height="340"/><rect x="300" y="80" width="40" height="340"/><rect x="600" y="80" width="40" height="340"/></g>
+          <g fill="#C9963A"><rect x="-6" y="190" width="52" height="16"/><rect x="294" y="190" width="52" height="16"/><rect x="594" y="190" width="52" height="16"/><rect x="-6" y="404" width="52" height="16"/><rect x="294" y="404" width="52" height="16"/><rect x="594" y="404" width="52" height="16"/></g>
+          <rect x="90" y="250" width="180" height="170" fill="#2b2a44"/>
+          <rect x="98" y="258" width="164" height="162" fill="#F6E3A8" opacity=".85"/>
+          <rect x="98" y="258" width="164" height="162" fill="#1E1C3A" opacity=".12"/>
+          <circle cx="150" cy="340" r="20" fill="#FBFAF6" opacity=".9"/><circle cx="214" cy="330" r="14" fill="#FBFAF6" opacity=".9"/>
+          <rect x="380" y="250" width="70" height="170" fill="#2b2a44"/><rect x="386" y="256" width="58" height="164" fill="#F6E3A8" opacity=".6"/>
+          <rect x="470" y="270" width="90" height="70" fill="#2b2a44"/><rect x="476" y="276" width="78" height="58" fill="#F6E3A8" opacity=".7"/>
+          <rect x="0" y="420" width="640" height="20" fill="#9c8a6a"/>
+          <g class="v bandiera">
+            <path d="M340 140h82M340 134v12" stroke="#1E1C3A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M356 140v14M406 140v14" stroke="#1E1C3A" stroke-width="2.5"/>
+            <circle cx="381" cy="194" r="42" fill="#F2C64B" stroke="#1E1C3A" stroke-width="4"/>
+            <use href="#mk" x="353" y="166" width="56" height="56" style="color:#1E1C3A"/>
+          </g>
+          <g class="v vetro">
+            <use href="#mk" x="150" y="276" width="60" height="60" style="color:#1E1C3A"/>
+            <text x="180" y="372" text-anchor="middle" font-family="Swash" font-weight="700" font-size="30" fill="#1E1C3A">Al Centro</text>
+          </g>
+          <g class="v arco">
+            <path id="arcp" d="M80 214a100 74 0 0 1 200 0" fill="none"/>
+            <text font-family="Swash" font-weight="700" font-size="34" fill="#F2C64B" text-anchor="middle"><textPath href="#arcp" startOffset="50%">Al Centro</textPath></text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div>
+        <h3>Menu da stampare</h3>
+        <p>Il menu in A4 per i tavoli e la tovaglietta di carta con il segno al centro. Il foglio si genera dal menu qui sopra: cambiate un piatto e cambia anche la carta.</p>
+        <div class="seg"><button type="button" id="stampa" aria-pressed="false">Stampa il menu A4</button></div>
+      </div>
+      <div class="paper">
+        <div class="sheet" id="sheet1" aria-label="Anteprima del menu A4"></div>
+        <div class="mat" aria-hidden="true"><svg viewBox="0 0 300 220"><rect x="10" y="16" width="280" height="196" rx="6" fill="#1E1C3A" opacity=".12"/><rect x="10" y="10" width="280" height="196" rx="6" fill="#F8DE91"/><rect x="22" y="22" width="256" height="172" rx="3" fill="none" stroke="#1E1C3A" stroke-width="1" stroke-dasharray="2 4"/><circle cx="150" cy="104" r="56" fill="#FBFAF6" stroke="#1E1C3A" stroke-width="2"/><use href="#mk" x="124" y="78" width="52" height="52" style="color:#1E1C3A"/><text x="150" y="186" text-anchor="middle" font-family="Swash" font-weight="700" font-size="18" fill="#1E1C3A">Al Centro</text><path d="M66 70v68M60 70v20M72 70v20M60 90q6 6 12 0" fill="none" stroke="#1E1C3A" stroke-width="2" stroke-linecap="round"/><path d="M234 70v68M234 70q10 14 0 34" fill="none" stroke="#1E1C3A" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="chip" id="chip" href="#tavola"><i id="chipn">0</i>piatti al centro</a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un locale nuovo si prenota dal telefono già dalla prima settimana.</h2>
+    <ul>
+      <li><b>Sito del locale</b>Menu, orari e posizione in una pagina veloce, che aggiornate voi quando il cuoco cambia la carta.</li>
+      <li><b>Prenotazione guidata</b>Persone, giorno, ora, allergie e curiosità sui piatti: la richiesta arriva già scritta, per email o su WhatsApp.</li>
+      <li><b>Logo, insegna e menu</b>La proposta si rifinisce con il nome vero; i file per l'insegnista e per la stampa sono compresi.</li>
+      <li><b>Tutto a vostro nome</b>Dominio e accessi intestati al locale, con le istruzioni per cambiare testi e prezzi da soli.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Daniele. «Al Centro» è un nome provvisorio; piatti, prezzi, orari e date sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<div id="print"></div>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+  var M=[
+    {t:'Per cominciare',i:[['Crescentine fritte, mortadella e squacquerone','calde, da aprire con le mani',9,2],['Tigelle, lardo e rosmarino','sei tigelle, il lardo si scioglie sopra',8,2],['Polpette di bollito, salsa verde','quattro pezzi, da intingere',9,4],['Giardiniera di casa','verdure in agrodolce, per ripulire la bocca',5,3]]},
+    {t:'Dall\'orto',i:[['Cavolo nero, nocciole e Parmigiano','crudo, tagliato fine, con limone',8,3],['Zucca arrosto, aceto balsamico e semi','al forno, con la buccia',8,3],['Radicchio, pere e formaggio di fossa','amaro, dolce e salato',9,3]]},
+    {t:'La pasta',i:[['Tortellini in brodo di cappone','la ciotola da dividere in due',14,0],['Tagliatelle al ragù','tirate a mano, ragù cotto a lungo',13,1],['Gramigna, salsiccia e porro','la pasta corta di Bologna',12,1],['Tortelloni di ricotta, burro e salvia','ricotta e prezzemolo, burro nocciola',12,0]]},
+    {t:'Dal fuoco',i:[['Guancia brasata al Sangiovese, polenta','si taglia col cucchiaio',16,4],['Faraona, uva e castagne','la coscia arrosto, con il fondo',15,4],['Baccalà, ceci e rosmarino','confit, su crema di ceci',15,4]]},
+    {t:'Per chiudere',d:1,i:[['Zuppa inglese','crema, cioccolato, alchermes',6,5],['Torta di riso','come la fanno le nonne bolognesi',5,5],['Gelato al fiordilatte e saba','con il mosto cotto sopra',5,5]]}
+  ];
+  var ON={},order=[],ppl=4;
+  function eur(v){return v+(v%1?'':'')+' €'}
+  function key(a,b){return a+'-'+b}
+  function dish(k){var p=k.split('-');return M[+p[0]].i[+p[1]]}
+  $('cats').innerHTML=M.map(function(c,a){return '<div class="cat"><h3>'+c.t+'</h3>'+c.i.map(function(x,b){var k=key(a,b);
+    return '<div class="dish"><div><b>'+x[0]+'</b><small>'+x[1]+'</small><span class="pr">'+eur(x[2])+'</span></div><button type="button" data-k="'+k+'" aria-pressed="false" aria-label="Al centro: '+x[0]+'">Al centro</button></div>'}).join('')+'</div>'}).join('');
+  $('cats').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b)tog(b.dataset.k)});
+  function tog(k,force){var on=force!=null?force:!ON[k];if(on===!!ON[k])return;ON[k]=on;
+    if(on)order.push(k);else order=order.filter(function(x){return x!==k});
+    var b=document.querySelector('[data-k="'+k+'"]');b.setAttribute('aria-pressed',on);b.textContent=on?'Togli dal centro':'Al centro';draw()}
+
+  /* coperti attorno al tavolo */
+  function seats(n){var s=[],top=Math.ceil(n/2),bot=n-top;
+    for(var i=0;i<top;i++)s.push([40+520*(i+1)/(top+1),50,0]);for(i=0;i<bot;i++)s.push([40+520*(i+1)/(bot+1),350,1]);return s}
+  function setting(x,y,down){return '<g transform="translate('+x+' '+(down?y-30:y+30)+')"><circle r="23" fill="#FBFAF6" stroke="#1E1C3A" stroke-width="2"/><circle r="14" fill="none" stroke="#E4DFCF" stroke-width="1.5"/><path d="M-32 -12v24M32 -12v24" stroke="#1E1C3A" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="'+(down?-28:28)+'" r="7" fill="#ffffffaa" stroke="#1E1C3A" stroke-width="1.5"/></g>'}
+  function slots(n){var s=[],cols=Math.min(6,Math.max(3,Math.ceil(n/2))),rows=Math.ceil(n/cols);
+    for(var i=0;i<n;i++){var r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols);s.push([300+(c-(inRow-1)/2)*66,200+(r-(rows-1)/2)*62])}return s}
+  var els={};
+  function draw(){
+    $('tsets').innerHTML=seats(ppl).map(function(p){return setting(p[0],p[1],p[2])}).join('');
+    var sl=slots(order.length),g=$('tdish');
+    Object.keys(els).forEach(function(k){if(order.indexOf(k)<0){var e=els[k];e.style.opacity=0;e.style.transform+=' scale(.5)';setTimeout(function(){e.remove()},400);delete els[k]}});
+    order.forEach(function(k,i){var e=els[k],x=sl[i][0],y=sl[i][1];
+      if(!e){e=document.createElementNS(NS,'g');e.setAttribute('class','dp');e.innerHTML='<circle r="28" fill="#FBFAF6" stroke="#1E1C3A" stroke-width="2"/><circle r="21" fill="none" stroke="#E4DFCF" stroke-width="1.2"/><use href="#f'+dish(k)[3]+'" x="-26" y="-26" width="52" height="52"/>';
+        e.style.transform='translate('+x+'px,420px) scale(.6)';e.style.opacity=0;g.appendChild(e);els[k]=e;e.getBoundingClientRect()}
+      e.style.opacity=1;e.style.transform='translate('+x+'px,'+y+'px)'});
+    $('tempty').style.display=order.length?'none':'';
+    var rec=ppl*2+Math.ceil(ppl/2),n=order.length,sweet=order.filter(function(k){return M[+k.split('-')[0]].d}).length;
+    $('mb').style.width=Math.min(100,n/rec*100)+'%';
+    $('mt').textContent=n+' piatti al centro. Per '+ppl+' di solito ne bastano '+ppl*2+' salati e '+Math.ceil(ppl/2)+' dolci (regola d\'esempio).';
+    $('chipn').textContent=n;chip();msg()}
+  function pp(){$('pp').textContent=ppl+(ppl===1?' persona':' persone')}
+  $('pm').onclick=function(){if(ppl>2){ppl--;pp();draw()}};$('pl').onclick=function(){if(ppl<10){ppl++;pp();draw()}};
+  $('auto').onclick=function(){var want=ppl*2,picks=[],cs=[0,1,2,3];
+    order.slice().forEach(function(k){tog(k,false)});
+    for(var r=0;picks.length<want&&r<5;r++)cs.forEach(function(c){if(picks.length<want&&M[c].i[r])picks.push(key(c,r))});
+    for(var d=0;d<Math.ceil(ppl/2)&&d<M[4].i.length;d++)picks.push(key(4,d));
+    picks.forEach(function(k,i){setTimeout(function(){tog(k,true)},U.reduce?0:i*90)})};
+
+  /* tavola dell'hero */
+  var hp=[[300,250,1],[222,196,2],[378,196,0],[222,304,3],[378,304,4],[300,150,5],[300,350,3]];
+  $('sets').innerHTML=[[300,62,0],[300,438,1],[86,250,2],[514,250,3]].map(function(p){var t=p[2]===0?'translate(300 66)':p[2]===1?'translate(300 434) rotate(180)':p[2]===2?'translate(108 250) rotate(-90)':'translate(492 250) rotate(90)';
+    return '<g transform="'+t+'"><circle r="26" fill="#fff" stroke="#1E1C3A" stroke-width="2"/><circle r="16" fill="none" stroke="#E4DFCF" stroke-width="1.5"/><path d="M-38 -14v28M38 -14v28" stroke="#1E1C3A" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="30" r="9" fill="#fff" stroke="#1E1C3A" stroke-width="1.6"/></g>'}).join('');
+  var from=[[0,-260],[-260,-120],[260,-120],[-260,120],[260,120],[0,-300],[0,300]];
+  $('hplates').innerHTML=hp.map(function(p,i){var big=i===0;
+    return '<g transform="translate('+p[0]+' '+p[1]+')"><g class="p" style="--i:'+i+';--x:'+from[i][0]+'px;--y:'+from[i][1]+'px;--r:'+(i%2?-24:24)+'deg"><circle r="'+(big?50:40)+'" fill="#fff" stroke="#1E1C3A" stroke-width="2.2"/><circle r="'+(big?38:30)+'" fill="none" stroke="#E4DFCF" stroke-width="1.5"/><use href="#f'+p[2]+'" x="'+(big?-44:-35)+'" y="'+(big?-44:-35)+'" width="'+(big?88:70)+'" height="'+(big?88:70)+'"/></g></g>'}).join('');
+
+  /* prenotazione */
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var days=[],d=new Date();while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==1)days.push(new Date(d))}
+  var day=0,H=['12:30','13:15','19:30','20:15','21:00','21:45'],hr=3;
+  $('days').innerHTML=days.map(function(x,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===day)+'">'+GG[x.getDay()].slice(0,3)+'<small>'+x.getDate()+' '+MM[x.getMonth()].slice(0,3)+'</small></button>'}).join('');
+  function hours(){var x=days[day].getDay(),lunch=x===6||x===0,dinner=x!==0;if(!lunch&&hr<2)hr=3;if(!dinner&&hr>1)hr=0;
+    $('hours').innerHTML=H.map(function(h,i){var off=(i<2&&!lunch)||(i>1&&!dinner);return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===hr)+'"'+(off?' disabled style="opacity:.3"':'')+'>'+h+'</button>'}).join('')}
+  hours();
+  $('days').onclick=function(e){var b=e.target.closest('button');if(!b)return;day=+b.dataset.i;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});hours();msg()};
+  $('hours').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;hr=+b.dataset.i;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});msg()};
+  $('nm').oninput=msg;$('al').oninput=msg;
+  function msg(){if(!days.length)return;var x=days[day],n=$('nm').value.trim(),al=$('al').value.trim();
+    var when=GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+' alle '+H[hr];
+    var t='Buongiorno, vorrei prenotare un tavolo per '+ppl+' persone '+when+'.\n'+
+      (order.length?'Ci incuriosiscono (da decidere al tavolo):\n'+order.map(function(k){return '• '+dish(k)[0]}).join('\n')+'\n':'')+
+      'Allergie o intolleranze: '+(al||'nessuna')+'.\n'+(n?'A nome di '+n+'.':'A nome di: (scrivi il nome)');
+    $('msg').textContent=t;
+    $('send').href='mailto:staff.centro1@gmail.com?subject='+encodeURIComponent('Prenotazione '+ppl+' persone, '+GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+' ore '+H[hr])+'&body='+encodeURIComponent(t)}
+
+  /* chip mobile */
+  var vis=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting;chip()},{threshold:.05}).observe($('tavola'));
+  function chip(){$('chip').classList.toggle('show',order.length>0&&!vis&&innerWidth<900)}
+  addEventListener('resize',chip);
+
+  draw();
+
+  /* insegna */
+  $('segI').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('fac').setAttribute('data-v',b.dataset.v);[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)})};
+
+  /* menu A4 */
+  function sheet(){function sec(a){return '<h4>'+M[a].t+'</h4><ul>'+M[a].i.map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[2]+'</span></li>'}).join('')+'</ul>'}
+    return '<div class="t1"><b>Al Centro</b><svg viewBox="0 0 100 100" style="color:#1E1C3A" aria-hidden="true"><use href="#mk"/></svg></div><div class="t2">Cucina da dividere · centro di Bologna. I piatti arrivano in mezzo al tavolo: per due persone di solito ne bastano quattro, più un dolce.</div>'+
+      '<div class="cols"><div>'+sec(0)+sec(1)+sec(4)+'</div><div>'+sec(2)+sec(3)+'</div></div><div class="ft">Per allergie e intolleranze chiedete al personale. Prezzi in euro, d\'esempio.</div>'}
+  $('sheet1').innerHTML=sheet();
+  $('stampa').onclick=function(){$('print').innerHTML='<div class="sheet">'+sheet()+'</div>';window.print()};
+})();
+</script>
+</body>
+</html>
