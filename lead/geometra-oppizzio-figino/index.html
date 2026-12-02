@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geom. Marco Oppizzio, Figino Serenza: catasto, pratiche edilizie, APE e successioni</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:BC;src:url(../lib/fonts/barlow-condensed-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:BC;src:url(../lib/fonts/barlow-condensed-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:BC;src:url(../lib/fonts/barlow-condensed-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:BC;src:url(../lib/fonts/barlow-condensed-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:BC;src:url(../lib/fonts/barlow-condensed-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:KM;src:url(../lib/fonts/kode-mono-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  /* lucido da disegno, grafite, quote in cobalto, evidenziatore giallo per le differenze */
+  --lucido:#ECEFF1; --lucido2:#DFE4E8; --carta:#FFFFFF; --gr:#20252B; --gr2:#3A414A; --mut:#535C66; --rule:#20252B1f;
+  --cob:#2841A0; --cob2:#E3E8F7; --evid:#F4E24A; --ok:#22704C;
+  --f:BC,"Arial Narrow",system-ui,sans-serif; --k:KM,ui-monospace,Menlo,monospace; --pad:clamp(18px,4.4vw,64px);
+}
+html{scroll-padding-top:76px}
+body{font:400 19px/1.55 var(--f);color:var(--gr);background:var(--lucido)}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+a{text-underline-offset:4px}
+.k{font-family:var(--k)}
+
+.top{position:sticky;top:0;z-index:30;background:var(--gr);color:#fff}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.nm{text-decoration:none;color:#fff;line-height:1.1}
+.nm b{display:block;font-weight:700;font-size:21px;white-space:nowrap}
+.nm span{font-size:15px;color:#B9C1CA}
+.top nav{display:flex;align-items:center;gap:4px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#E3E7EB;text-decoration:none;font-size:18px}
+.top nav a:hover{color:#fff;text-decoration:underline}
+.top nav .tel{background:var(--evid);color:var(--gr);font-family:var(--k);font-size:14px;border-radius:3px;margin-left:6px;white-space:nowrap}
+.top nav .tel:hover{text-decoration:none;filter:brightness(1.05)}
+
+/* apertura: il titolo quotato */
+.hero{padding-block:clamp(56px,8vw,112px) clamp(56px,8vw,104px);overflow:hidden}
+.hero h1{font-weight:800;font-size:clamp(56px,11.4vw,166px);line-height:.94;letter-spacing:-.01em;margin-top:12px}
+.mq{display:inline-block;position:relative;padding-top:.34em}
+.mq+br+.mq{margin-top:.12em}
+.qt{position:absolute;left:0;right:0;top:.08em;height:.16em;color:var(--cob);pointer-events:none}
+.qt::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:currentColor;transform-origin:left;transform:scaleX(var(--s,1))}
+.qt i,.qt u{position:absolute;top:0;bottom:0;width:2px;background:currentColor}
+.qt i{left:0}.qt u{right:0;opacity:var(--s,1)}
+.qt b{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font:500 clamp(12px,1.3vw,17px)/1 var(--k);letter-spacing:0;background:var(--lucido);padding:0 8px;white-space:nowrap}
+.js .qt{--s:0}
+.hero .low{display:grid;grid-template-columns:1.1fr .9fr;gap:20px clamp(28px,5vw,80px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.hero .sub{max-width:46ch;font-size:clamp(20px,1.8vw,23px);color:var(--gr2);line-height:1.45}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;text-decoration:none;font:600 19px/1.1 var(--f);border:2px solid var(--gr);cursor:pointer;letter-spacing:.01em}
+.btn.pri{background:var(--gr);color:#fff}
+.btn.pri:hover{background:var(--gr2);border-color:var(--gr2)}
+.btn.sec{background:transparent;color:var(--gr)}
+.btn.sec:hover{background:var(--carta)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:18px;color:var(--mut);font-size:17px}
+.hero .cta{margin-top:0}
+
+/* controllo */
+.chk{background:var(--carta);padding-block:clamp(72px,10vw,128px);border-top:1px solid var(--rule)}
+.chk .head{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:end}
+.chk h2,.svc h2,.ape h2,.ct h2{font-size:clamp(40px,5.4vw,72px);line-height:.98;letter-spacing:-.005em}
+.chk .head p{color:var(--mut);max-width:48ch}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,60px);align-items:start}
+.qs{border-top:2px solid var(--gr)}
+.qq{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.qq p{font-size:20px;line-height:1.3;font-weight:500}
+.qq small{display:block;font-size:16px;color:var(--mut);font-weight:400;margin-top:2px}
+.yn{display:flex;border:2px solid var(--gr);border-radius:3px;overflow:hidden}
+.yn button{min-width:58px;min-height:44px;border:0;background:var(--carta);font:600 18px var(--f);cursor:pointer;color:var(--gr)}
+.yn button+button{border-left:2px solid var(--gr)}
+.yn button[aria-pressed=true]{background:var(--gr);color:#fff}
+.yn button:focus-visible{outline-offset:-4px}
+.grp{padding:20px 0;border-bottom:1px solid var(--rule)}
+.grp>p{font-size:20px;font-weight:500;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:3px;border:2px solid #20252B40;background:var(--carta);font:500 18px var(--f);color:var(--gr);cursor:pointer}
+.chips button:hover{border-color:var(--gr)}
+.chips button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.fl label{font-size:16px;color:var(--mut)}
+.fl input{display:block;width:100%;margin-top:4px;min-height:50px;padding:0 12px;border:2px solid #20252B40;border-radius:3px;font:400 17px var(--k);color:var(--gr);background:#fff}
+.fl input:focus{border-color:var(--cob);outline:none}
+.fl .w2{grid-column:1/-1}
+
+.board{position:sticky;top:84px}
+.pl{background:var(--lucido);border-radius:4px;padding:14px}
+.pl svg{width:100%;height:auto}
+.pl .wall{stroke:var(--gr);stroke-width:7;stroke-linecap:square;fill:none}
+.pl .iw{stroke:var(--gr);stroke-width:4.5;fill:none}
+.pl .win{stroke:var(--gr);stroke-width:1.2;fill:var(--carta)}
+.pl .old{stroke:var(--gr);stroke-width:2;stroke-dasharray:5 4;fill:none;opacity:0;transition:opacity .4s}
+.pl .hl{fill:var(--evid);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.pl .on .hl{opacity:.9;transform:none}
+.pl .on .old{opacity:1}
+.pl .on .gone{opacity:0}
+.pl .gone{transition:opacity .4s}
+.pl .nw{opacity:0;transition:opacity .4s}
+.pl .on .nw{opacity:1}
+.pl .rail{stroke:var(--gr);stroke-width:2;fill:none}
+.pl .glz{stroke:var(--cob);stroke-width:2;fill:none;opacity:0;transition:opacity .4s}
+.pl .on .glz{opacity:1}
+.pl .lb{font:400 11px var(--k);fill:var(--gr2);text-anchor:middle}
+.pl .lb2{font:700 11px var(--k);fill:var(--gr);text-anchor:middle;opacity:0;transition:opacity .4s}
+.pl .on .lb2{opacity:1}
+.pl .on .lb1{text-decoration:line-through;fill:#8B939C}
+.pl .dim{stroke:var(--cob);stroke-width:1.2}
+.pl .dt{font:500 11px var(--k);fill:var(--cob);text-anchor:middle}
+.pl .door{stroke:var(--gr2);stroke-width:1;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:16px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:22px;height:10px}
+.res{margin-top:14px;background:var(--gr);color:#E6E9EC;border-radius:4px;padding:clamp(18px,2.4vw,26px)}
+.res h3{font-size:28px;line-height:1.05;color:#fff}
+.res ul{margin-top:14px}
+.res li{position:relative;padding:8px 0 8px 26px;border-top:1px solid #ffffff1f;font-size:18px;line-height:1.35}
+.res li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:12px;background:var(--evid)}
+.res li small{display:block;color:#AEB6BF;font-size:16px}
+.res .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.res .btn.pri{background:var(--evid);color:var(--gr);border-color:var(--evid)}
+.res .btn.sec{color:#fff;border-color:#ffffff70}
+.res .btn.sec:hover{background:#ffffff14}
+.res .fine{margin-top:12px;font-size:15.5px;color:#AEB6BF;line-height:1.45}
+
+/* servizi */
+.svc{padding-block:clamp(72px,10vw,128px)}
+.sl{margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
+.sv{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:24px 0;border-top:2px solid var(--gr)}
+.sv svg{width:64px;height:64px}
+.sv h3{font-size:28px;line-height:1.1}
+.sv p{color:var(--mut);margin-top:6px;font-size:18.5px}
+
+/* APE */
+.ape{background:var(--gr);color:#E6E9EC;padding-block:clamp(72px,10vw,128px)}
+.ape h2{color:#fff}
+.ape .w>p{margin-top:18px;max-width:56ch;color:#B9C1CA;font-size:20px}
+.scale{margin-top:clamp(32px,4vw,48px);display:grid;gap:5px;max-width:760px}
+.scale div{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 14px;color:#fff;font:600 19px var(--k);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+.scale div span{font:400 16px var(--f);opacity:.9}
+.ape .fine{margin-top:16px;font-size:16px;color:#9AA3AD}
+
+/* contatti */
+.ct{padding-block:clamp(72px,10vw,128px)}
+.ct .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:start}
+.ct p.l{margin-top:16px;color:var(--mut);max-width:44ch}
+.tb{border-top:2px solid var(--gr)}
+.tb div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.tb dt{color:var(--mut)}
+.tb dd{margin:0}
+.tb a{color:var(--gr);font-weight:600}
+.tb .ex{display:block;font-size:16px;color:var(--mut)}
+
+@media (max-width:900px){
+  .chk .head,.cg,.ct .w{grid-template-columns:1fr}
+  .board{position:relative;top:0;order:-1}
+  .sl{grid-template-columns:1fr}
+  .top nav .hide{display:none}
+}
+@media (max-width:560px){
+  body{font-size:18px}
+  .nm span{display:none}
+  .hero h1{font-size:clamp(40px,12.2vw,60px)}
+  .mq{padding-top:.56em}
+  .mq+br+.mq{margin-top:.34em}
+  .hero .low{grid-template-columns:1fr}
+  .cta .btn{flex:1 1 100%}
+  .qq{grid-template-columns:1fr}
+  .yn{justify-self:start}
+  .fl{grid-template-columns:1fr}
+  .tb div{grid-template-columns:1fr;gap:2px}
+  .sv{grid-template-columns:48px 1fr}
+  .sv svg{width:48px;height:48px}
+  .res .acts .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .qt{--s:1}
+  .pl .hl,.pl .old,.pl .gone,.pl .glz,.pl .lb2,.pl .nw{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il Geom. Marco Oppizzio" data-note="Anteprima preparata da Umbra per il Geom. Marco Oppizzio. Nome, indirizzo e contatti vengono dalla vostra pagina; servizi, testi, pianta d'esempio e orari sono proposte da confermare con voi.">
+
+<header class="top">
+  <div class="w">
+    <a class="nm" href="#"><b>Geom. Marco Oppizzio</b><span>Figino Serenza</span></a>
+    <nav aria-label="Sezioni"><a class="hide" href="#controllo">Controllo</a><a class="hide" href="#servizi">Servizi</a><a class="hide" href="#contatti">Contatti</a><a class="tel" href="tel:+390315007385">031 500 7385</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <h1 id="h1"><span class="mq"><span class="ln"><span class="li" style="--i:1">La casa com'è,</span></span><span class="qt" aria-hidden="true"><i></i><u></u><b>0,00</b></span></span><br><span class="mq"><span class="ln"><span class="li" style="--i:2">la carta com'era.</span></span><span class="qt" aria-hidden="true"><i></i><u></u><b>0,00</b></span></span></h1>
+    <div class="low"><p class="sub fx" style="--i:3">Prima di vendere, affittare o ristrutturare, la planimetria in catasto deve raccontare la casa di oggi. Il Geom. Marco Oppizzio, a Figino Serenza, le rimette d'accordo: catasto, pratiche edilizie, APE e successioni.</p>
+    <div><div class="cta fx" style="--i:4"><a class="btn pri" href="#controllo">Fai il controllo in un minuto</a><a class="btn sec" href="tel:+390315007385">Chiama lo studio</a></div>
+    <p class="meta fx" style="--i:5"><span>Via A. de Gasperi 16D, Figino Serenza (CO)</span><span class="k" style="font-size:15px">031 500 7385</span></p></div></div>
+  </div>
+</section>
+
+<section class="chk" id="controllo" aria-labelledby="h-c">
+  <div class="w">
+    <div class="head">
+      <h2 id="h-c">La vostra planimetria è uguale alla casa?</h2>
+      <p>Quattro domande sui lavori fatti negli anni. A ogni sì la pianta d'esempio segna in giallo la differenza, e sotto compare cosa probabilmente serve. La risposta vera arriva col sopralluogo e le carte del Comune.</p>
+    </div>
+    <div class="cg">
+      <div>
+        <div class="qs" id="qs"></div>
+        <div class="grp"><p>Per cosa vi serve?</p>
+          <div class="chips" data-k="uso"><button type="button" aria-pressed="true" data-v="vendere">Vendere</button><button type="button" aria-pressed="false" data-v="affittare">Affittare</button><button type="button" aria-pressed="false" data-v="ristrutturare">Ristrutturare</button><button type="button" aria-pressed="false" data-v="successione">Successione</button><button type="button" aria-pressed="false" data-v="controllo">Solo un controllo</button></div>
+        </div>
+        <div class="grp"><p>Che immobile è?</p>
+          <div class="chips" data-k="tipo"><button type="button" aria-pressed="true" data-v="appartamento">Appartamento</button><button type="button" aria-pressed="false" data-v="casa indipendente o villetta">Casa o villetta</button><button type="button" aria-pressed="false" data-v="laboratorio o capannone">Laboratorio o capannone</button></div>
+        </div>
+        <div class="grp" style="border-bottom:0"><p>A chi rispondiamo?</p>
+          <div class="fl">
+            <label>Nome<input id="fn" autocomplete="name" placeholder="Luca Rossi"></label>
+            <label>Telefono<input id="ft" type="tel" inputmode="tel" autocomplete="tel" placeholder="333 123 4567"></label>
+            <label class="w2">Comune dell'immobile<input id="fc" autocomplete="address-level2" placeholder="Figino Serenza"></label>
+          </div>
+        </div>
+      </div>
+      <div class="board">
+        <div class="pl">
+          <svg id="plan" viewBox="0 0 420 340" role="img" aria-label="Pianta d'esempio di un appartamento: le differenze rispetto alla planimetria si colorano di giallo.">
+            <!-- quote -->
+            <g class="dim"><path d="M40 16H380M40 10V22M380 10V22"/><path d="M14 40V270M8 40H20M8 270H20"/></g>
+            <text class="dt" x="210" y="12">10,20</text>
+            <text class="dt" x="14" y="158" transform="rotate(-90 14 158)" dy="-5">6,90</text>
+            <!-- balcone -->
+            <g id="c-bal"><rect class="hl" x="60" y="272" width="130" height="34"/><path class="rail" d="M60 274V306H190V274"/><path class="glz" d="M57 309H193M57 274V309M193 274V309M84 274V309M166 274V309"/><text class="lb" x="125" y="296">balcone</text><text class="lb2" x="125" y="324">veranda chiusa</text></g>
+            <!-- parete cucina -->
+            <g id="c-par"><rect class="hl" x="40" y="124" width="104" height="12"/><path class="iw gone" d="M43 130H140"/><path class="old" d="M43 130H140"/></g>
+            <!-- finestra nuova -->
+            <g id="c-fin"><rect class="hl" x="371" y="66" width="18" height="68"/><path class="wall gone" d="M380 74V126"/><rect class="win nw" x="376" y="78" width="8" height="44"/></g>
+            <!-- muri perimetrali -->
+            <path class="wall" d="M40 40H80M130 40H260M320 40H380V74M380 126V200M380 235V270H40V220M40 170V40"/>
+            <!-- muri interni -->
+            <path class="iw" d="M200 40V150M200 180V270M200 160H230M260 160H380M300 160V190M300 215V270"/>
+            <!-- finestre esistenti -->
+            <g class="win"><rect x="80" y="36" width="50" height="8"/><rect x="260" y="36" width="60" height="8"/><rect x="376" y="200" width="8" height="35"/><rect x="36" y="170" width="8" height="50"/></g>
+            <!-- porte -->
+            <g class="door"><path d="M200 150A30 30 0 0 1 230 180"/><path d="M230 160A30 30 0 0 0 260 190"/><path d="M300 190A25 25 0 0 1 325 215"/></g>
+            <!-- locali -->
+            <text class="lb" x="120" y="88">cucina</text>
+            <text class="lb" x="120" y="205">soggiorno</text>
+            <text class="lb" x="290" y="104">camera</text>
+            <text class="lb" x="340" y="248">bagno</text>
+            <g id="c-uso"><rect class="hl" x="208" y="224" width="84" height="40"/><text class="lb lb1" x="250" y="240">ripostiglio</text><text class="lb2" x="250" y="256">ora studio</text></g>
+          </svg>
+          <div class="legend"><span><i style="background:var(--gr);height:5px"></i>com'è oggi</span><span><i style="border-top:2px dashed var(--gr);height:0"></i>com'era sulla carta</span><span><i style="background:var(--evid)"></i>differenza</span></div>
+        </div>
+        <div class="res" aria-live="polite">
+          <h3 id="rh"></h3>
+          <ul id="rl"></ul>
+          <div class="acts"><a class="btn pri" id="send" href="#">Chiedi un sopralluogo per email</a><a class="btn sec" href="tel:+390315007385">Chiama</a></div>
+          <p class="fine">Si apre la vostra email con le risposte già scritte, indirizzata a geometra@marco-oppizzio.com. È un orientamento, non un parere: il preventivo arriva dopo aver visto carte e casa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="servizi" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Il lavoro dello studio.</h2>
+    <div class="sl">
+      <article class="sv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" fill="none" stroke="#20252B" stroke-width="3"/><path d="M8 30H34V54M34 30V10" stroke="#20252B" stroke-width="3" fill="none"/><rect x="38" y="36" width="14" height="14" fill="#F4E24A"/></svg><div><h3>Catasto</h3><p>Visure, planimetrie, aggiornamenti con pratica DOCFA, volture. La carta torna uguale alla casa.</p></div></article>
+      <article class="sv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8H42L52 18V56H14Z" fill="none" stroke="#20252B" stroke-width="3"/><path d="M22 28H44M22 36H44M22 44H36" stroke="#2841A0" stroke-width="3"/></svg><div><h3>Pratiche edilizie</h3><p>CILA, SCIA e permessi per i lavori in casa; verifica dei titoli e, dove la legge lo consente, sanatorie.</p></div></article>
+      <article class="sv"><svg viewBox="0 0 64 64" aria-hidden="true"><g><rect x="10" y="12" width="22" height="7" fill="#2E8B57"/><rect x="10" y="23" width="30" height="7" fill="#9BC53D"/><rect x="10" y="34" width="38" height="7" fill="#F4C430"/><rect x="10" y="45" width="46" height="7" fill="#D7442E"/></g></svg><div><h3>APE</h3><p>Attestato di prestazione energetica per vendere o affittare, con il sopralluogo in casa.</p></div></article>
+      <article class="sv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54V26L32 10L54 26V54Z" fill="none" stroke="#20252B" stroke-width="3"/><path d="M24 54V38H40V54" stroke="#20252B" stroke-width="3" fill="none"/><path d="M4 58H60" stroke="#2841A0" stroke-width="3"/></svg><div><h3>Successioni</h3><p>Dichiarazione di successione e aggiornamento del catasto, con i documenti raccolti in una volta.</p></div></article>
+      <article class="sv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50L50 8L56 14L14 56Z" fill="#F4E24A" stroke="#20252B" stroke-width="3"/><path d="M20 38l4 4M26 32l6 6M32 26l4 4M38 20l6 6" stroke="#20252B" stroke-width="2.5"/></svg><div><h3>Rilievi e misure</h3><p>Rilievo di case, laboratori e capannoni, con le piante quotate che servono a tutto il resto.</p></div></article>
+      <article class="sv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" fill="none" stroke="#20252B" stroke-width="3"/><path d="M20 20H44M20 28H44M20 36H32" stroke="#20252B" stroke-width="3"/><path d="M34 46l5 5 9-12" stroke="#22704C" stroke-width="3.5" fill="none"/></svg><div><h3>Preventivo chiaro</h3><p>Dopo il sopralluogo, un preventivo scritto con le voci una per una: pratiche, diritti e tempi.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="ape" aria-labelledby="h-a" data-dark>
+  <div class="w">
+    <h2 id="h-a">Vendete o affittate? Serve l'APE.</h2>
+    <p>L'attestato di prestazione energetica dice quanto consuma la casa, su dieci classi. Va consegnato a chi compra o affitta, e la classe va indicata già nell'annuncio.</p>
+    <div class="scale" role="img" aria-label="Scala delle classi energetiche da A4, la migliore, a G, la peggiore">
+      <div style="width:44%;background:#1E7A46">A4<span>consuma meno</span></div>
+      <div style="width:50%;background:#2E8B57">A3</div>
+      <div style="width:56%;background:#4E9E4A">A2</div>
+      <div style="width:62%;background:#76AF3E">A1</div>
+      <div style="width:68%;background:#9BB935;color:#20252B">B</div>
+      <div style="width:74%;background:#C9BE2C;color:#20252B">C</div>
+      <div style="width:80%;background:#E7B42A;color:#20252B">D</div>
+      <div style="width:86%;background:#E48A2A;color:#20252B">E</div>
+      <div style="width:93%;background:#D7602E">F</div>
+      <div style="width:100%;background:#C63A2E">G<span>consuma di più</span></div>
+    </div>
+    <p class="fine">Scala illustrativa. La classe della vostra casa la stabilisce l'attestato, dopo il sopralluogo.</p>
+  </div>
+</section>
+
+<section class="ct" id="contatti" aria-labelledby="h-t">
+  <div class="w">
+    <div>
+      <h2 id="h-t">Lo studio, a Figino Serenza.</h2>
+      <p class="l">Per una domanda veloce basta una telefonata. Per un sopralluogo scrivete dove si trova l'immobile e cosa vi serve: lo studio richiama per fissare il giorno.</p>
+    </div>
+    <dl class="tb">
+      <div><dt>Indirizzo</dt><dd>Via A. de Gasperi 16D<br>22060 Figino Serenza (CO)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20de%20Gasperi%2016D%20Figino%20Serenza" target="_blank" rel="noopener">Apri in Mappe</a></dd></div>
+      <div><dt>Telefono</dt><dd><a class="k" href="tel:+390315007385">031 500 7385</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:geometra@marco-oppizzio.com?subject=Richiesta%20informazioni">geometra@marco-oppizzio.com</a></dd></div>
+      <div><dt>Orari</dt><dd>Lunedì–venerdì, su appuntamento<span class="ex">Orari d'esempio, da confermare.</span></dd></div>
+      <div><dt>Partita IVA</dt><dd class="k" style="font-size:16px">02425490139</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito dello studio, e richieste di sopralluogo che arrivano già con le risposte.</h2>
+    <ul>
+      <li><b>Sito dello studio</b>Catasto, pratiche, APE e successioni spiegati in parole semplici, perfetti dal telefono.</li>
+      <li><b>Richiesta guidata</b>Il controllo della planimetria prepara l'email con lavori fatti, uso e comune: richiamate sapendo già di cosa si parla.</li>
+      <li><b>Contenuti aggiornabili</b>Orari, servizi, novità sulle detrazioni: li aggiornate voi in pochi minuti.</li>
+      <li><b>Logo, se serve</b>Un marchio pulito per carta intestata e cartigli delle tavole.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Geom. Marco Oppizzio. Servizi, pianta e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},U=window.U;
+
+  /* ---------- quote sul titolo ---------- */
+  var qts=[].slice.call(d.querySelectorAll('.qt'));
+  function fmt(v){return v.toFixed(2).replace('.',',')}
+  function vals(){return qts.map(function(q){return q.parentNode.getBoundingClientRect().width/100})}
+  function setAll(t){var vs=vals();qts.forEach(function(q,k){var e=U.out(U.clamp(t-k*.12,0,1));q.style.setProperty('--s',e.toFixed(3));q.querySelector('b').textContent=fmt(vs[k]*e)})}
+  function run(){if(U.reduce){setAll(1.2);return}var t0=performance.now();(function f(){var t=(performance.now()-t0)/1400;setAll(t);if(t<1.2)requestAnimationFrame(f)})()}
+  var w=setInterval(function(){if(d.documentElement.classList.contains('is-in')){clearInterval(w);(d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){setTimeout(run,450)})}},60);
+  addEventListener('resize',function(){var done=qts.every(function(q){return q.style.getPropertyValue('--s')==='1.000'});if(done)setAll(1.2)});
+
+  /* ---------- controllo ---------- */
+  var Q=[
+    {id:'par',q:'Avete tolto, spostato o aggiunto una parete?',s:'Anche solo per unire cucina e soggiorno.'},
+    {id:'bal',q:'Avete chiuso un balcone o un portico?',s:'Vetrate, verande, serramenti fissi.'},
+    {id:'uso',q:'Un locale ha cambiato uso?',s:'Ripostiglio diventato studio, cantina diventata taverna.'},
+    {id:'fin',q:'Avete aperto o spostato una finestra o una porta esterna?',s:'Cambia il disegno della facciata.'}
+  ];
+  var st={par:0,bal:0,uso:0,fin:0,u:'vendere',tipo:'appartamento'};
+  $('qs').innerHTML=Q.map(function(x){return '<div class="qq"><p id="q-'+x.id+'">'+x.q+'<small>'+x.s+'</small></p><div class="yn" role="group" aria-labelledby="q-'+x.id+'"><button type="button" data-q="'+x.id+'" data-v="1" aria-pressed="false">Sì</button><button type="button" data-q="'+x.id+'" data-v="0" aria-pressed="true">No</button></div></div>'}).join('');
+  $('qs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-q');st[k]=+b.getAttribute('data-v');
+    b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()});
+  d.querySelectorAll('.chips').forEach(function(o){o.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(o.children,function(x){x.setAttribute('aria-pressed',x===b)});st[o.getAttribute('data-k')==='uso'?'u':'tipo']=b.getAttribute('data-v');draw()})});
+  ['fn','ft','fc'].forEach(function(i){$(i).addEventListener('input',draw)});
+  function draw(){
+    $('c-par').classList.toggle('on',!!st.par);$('c-bal').classList.toggle('on',!!st.bal);$('c-uso').classList.toggle('on',!!st.uso);$('c-fin').classList.toggle('on',!!st.fin);
+    var n=st.par+st.bal+st.uso+st.fin,R=[];
+    if(n)R.push(['Aggiornamento della planimetria catastale','Pratica DOCFA, perché la carta torni uguale alla casa.']);
+    if(st.bal||st.fin||st.par)R.push(['Verifica delle pratiche edilizie in Comune','Se un lavoro è stato fatto senza titolo, si valuta se e come sanarlo.']);
+    if(st.uso&&!st.bal&&!st.fin&&!st.par)R.push(['Verifica del cambio d\'uso','Dipende dal locale e dalle regole del Comune: lo controlliamo sulle carte.']);
+    if(st.u==='vendere'||st.u==='affittare')R.push(['APE, attestato di prestazione energetica','Serve per '+(st.u==='vendere'?'il rogito':'il contratto')+'; la classe va anche nell\'annuncio.']);
+    if(st.u==='vendere')R.push(['Conformità per il notaio','Al rogito si dichiara che casa e planimetria coincidono.']);
+    if(st.u==='successione')R.push(['Dichiarazione di successione e voltura','Raccogliamo i documenti e aggiorniamo il catasto a nome degli eredi.']);
+    if(st.u==='ristrutturare')R.push(['Rilievo e pratica per i nuovi lavori','CILA o SCIA secondo l\'intervento, partendo da uno stato di fatto in regola.']);
+    if(!n)R.unshift(['Una verifica veloce','Visura e confronto della planimetria con un sopralluogo: spesso basta questo.']);
+    $('rh').textContent=n?(n===1?'Una differenza da sistemare.':n+' differenze da sistemare.'):'Carta e casa sembrano d\'accordo.';
+    $('rl').innerHTML=R.map(function(r){return '<li>'+r[0]+'<small>'+r[1]+'</small></li>'}).join('');
+    var nm=$('fn').value.trim(),tl=$('ft').value.trim(),cm=$('fc').value.trim();
+    var L=['Buongiorno geometra,','vorrei un sopralluogo per '+(st.tipo==='appartamento'?'un appartamento':st.tipo==='laboratorio o capannone'?'un laboratorio o capannone':'una casa indipendente o villetta')+(cm?' a '+cm:'')+'. Mi serve per: '+(st.u==='controllo'?'un controllo':st.u)+'.','','Lavori fatti negli anni:'];
+    Q.forEach(function(x){L.push('- '+x.q.replace('?','')+': '+(st[x.id]?'sì':'no'))});
+    L.push('','Secondo il controllo sul sito potrebbe servire: '+R.map(function(r){return r[0].toLowerCase()}).join('; ')+'.','',(nm||'[nome]')+(tl?'\nTel. '+tl:''));
+    $('send').href='mailto:geometra@marco-oppizzio.com?subject='+encodeURIComponent('Richiesta sopralluogo'+(cm?' – '+cm:''))+'&body='+encodeURIComponent(L.join('\n'))}
+  draw();
+})();
+</script>
+</body>
+</html>
