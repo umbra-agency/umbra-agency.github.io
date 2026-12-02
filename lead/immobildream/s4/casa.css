@@ -399,7 +399,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 @media(max-width:800px){
   @supports (overflow:clip){
-    .zb{overflow:clip}
+    .zb{overflow:visible;clip-path:inset(0)}
     .zfp{height:calc(100svh + var(--n,12)*38vw);margin:14px calc(-1*var(--pad)) 0}
     .zfs{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
     .zfc{display:flex;justify-content:space-between;align-items:baseline;padding-inline:var(--pad);font:700 12.5px/1.3 var(--m);letter-spacing:.06em;color:var(--ott2)}
@@ -501,4 +501,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .zb .targhe .targa b{font-size:16px;letter-spacing:.04em;margin:6px 0 0}
   .zb .targhe .targa small{font-size:9px;letter-spacing:.14em}
   .zb .targhe .targa span{font-size:11px;line-height:1.3;margin-top:4px}
+}
+
+/* v16 (2/12): su iPhone le righe da sfogliare di lato non rispondevano al dito.
+   Il taglio orizzontale passa dal body alla finestra, e le righe diventano scorrimenti semplici. */
+html{overflow-x:hidden}
+body{overflow-x:visible}
+@media(max-width:700px){
+  .voci-g,.zb .targhe,.gal{overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:auto}
+  .voci-g .voce,.zb .targhe .targa,.gal .ph{scroll-snap-align:start;scroll-margin-left:var(--pad)}
 }
