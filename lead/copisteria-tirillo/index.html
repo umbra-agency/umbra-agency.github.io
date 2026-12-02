@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il Tirillò, Castelfiorentino: ordina una stampa e ritirala in negozio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Dark;src:url(../lib/fonts/darker-grotesque-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Mul;src:url(../lib/fonts/mulish-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Mul;src:url(../lib/fonts/mulish-italic.woff2) format("woff2");font-weight:200 1000;font-style:italic;font-display:swap}
+:root{
+  /* i colori del logo del Tirillò, il blu del tappetino da taglio, la carta bianca */
+  --ink:#1C1C1A; --mute:#5B5F64; --paper:#FFFFFF; --cloud:#EEF3F7; --line:#1C1C1A1f;
+  --mat:#2D6CA8; --mat2:#235A8F; --red:#D42A2F; --red2:#B71F24; --yellow:#F5C33B; --sky:#BFE0F5; --orange:#EE8A3C;
+  --h:Dark,"Arial Narrow",system-ui,sans-serif; --b:Mul,system-ui,sans-serif; --pad:clamp(18px,4.5vw,56px);
+}
+html{scroll-padding-top:12px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:.9;letter-spacing:-.012em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 16.5px/1.1 var(--b);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+.btn svg{flex:none}
+
+/* testata */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font:800 32px/1 var(--h);letter-spacing:-.01em}
+.brand b i{font-style:normal;color:var(--red)}
+.brand span{font-size:14px;color:var(--mute)}
+.top nav{display:none;gap:26px;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--cloud);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+
+/* apertura */
+.hero{padding-block:clamp(10px,3vw,30px) clamp(30px,5vw,56px)}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:8px 14px 8px 12px;border-radius:999px;background:var(--cloud)}
+.pill i{width:10px;height:10px;border-radius:50%;background:#8a8f94;flex:none}
+.pill.open i{background:#2E9D5B;box-shadow:0 0 0 4px #2e9d5b2b}
+.hero h1{font-size:clamp(54px,14.5vw,150px);margin-top:18px}
+.hero p.sub{max-width:52ch;margin-top:18px;font-size:clamp(17px,1.5vw,19.5px);color:#33363a}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tri{position:absolute;pointer-events:none}
+
+/* l'ordine */
+.order{padding-bottom:clamp(56px,8vw,110px)}
+.og{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(28px,4.5vw,72px)}
+.rail{display:none}
+.cfg{position:relative}
+.matbox{position:sticky;top:0;z-index:6;background:var(--paper);padding:10px 0 10px;margin:16px calc(var(--pad)*-1) 0;padding-inline:var(--pad);box-shadow:0 1px 0 var(--line)}
+.mat{position:relative;width:min(100%,calc(31vh*56/46));margin-inline:auto;aspect-ratio:56/46;border-radius:10px;background-color:var(--mat);
+  background-image:linear-gradient(#ffffff3a 1px,transparent 1px),linear-gradient(90deg,#ffffff3a 1px,transparent 1px),linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);
+  background-size:calc(100%/56*5) calc(100%/46*5),calc(100%/56*5) calc(100%/46*5),calc(100%/56) calc(100%/46),calc(100%/56) calc(100%/46);
+  background-position:calc(100%/56*2) calc(100%/46*2);box-shadow:inset 0 0 0 1px #ffffff22,0 18px 40px -28px #0b2a4a99;overflow:hidden}
+.mat .rul{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pile{position:absolute;transform:rotate(-1.2deg);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),width .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.2,.8,.2,1),opacity .5s .15s,transform 1.1s .15s cubic-bezier(.16,1,.3,1)}
+.js:not(.is-in) .mat .pile,.js .mat:not(.in) .pile{opacity:0;transform:translate(12%,-34%) rotate(8deg)}
+.ghost,.page{position:absolute;inset:0;background:var(--pc,#fff);border-radius:var(--rd,1px)}
+.ghost{box-shadow:0 1px 0 #0000001a;transform:translate(calc(var(--k)*1.6%),calc(var(--k)*1.1%)) rotate(calc(var(--k)*.9deg))}
+.page{box-shadow:0 var(--th,1px) 0 #00000026,0 10px 18px -12px #00000066;clip-path:var(--clip,none);overflow:hidden}
+.page svg,.fin{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fin{overflow:visible;pointer-events:none}
+.flap{position:absolute;right:0;bottom:0;width:var(--cy,0);height:var(--cx,0);clip-path:polygon(100% 0,0 100%,0 0);background:repeating-linear-gradient(180deg,#d9dadc 0 1.5px,#f3f3f1 1.5px 5px);filter:drop-shadow(-2px -2px 3px #0000002a)}
+.gloss{position:absolute;inset:0;background:linear-gradient(118deg,transparent 28%,#ffffff8c 42%,transparent 58%);mix-blend-mode:screen;pointer-events:none}
+.count{position:absolute;top:-12px;right:-12px;min-width:38px;height:30px;padding:0 9px;border-radius:15px;background:var(--yellow);color:var(--ink);font:800 17px/30px var(--h);text-align:center;box-shadow:0 3px 0 #0000001f;white-space:nowrap}
+.cap{margin-top:10px;text-align:center;font-size:14.5px;color:#34383d;min-height:1.6em}
+.cap b{font-weight:700}
+
+.steps{border-top:2px solid var(--ink);padding-top:22px}
+.steps h2{font-size:clamp(40px,8vw,66px)}
+.steps .lead{margin-top:10px;max-width:50ch;color:#3a3e43}
+fieldset{border:0;margin:0;padding:22px 0;border-bottom:2px dashed #1c1c1a26}
+fieldset:last-of-type{border-bottom:0}
+legend{float:left;width:100%;font:800 25px/1 var(--h);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+legend small{font:400 14px/1.3 var(--b);color:var(--mute)}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 15px;border-radius:12px;background:var(--paper);border:2px solid #1c1c1a1f;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;transition:border-color .2s,background .2s}
+.opt span small{font-weight:400;font-size:13.5px;color:var(--mute);margin-top:2px}
+.opt input:checked+span{border-color:var(--ink);background:var(--yellow)}
+.opt input:checked+span small{color:#3b3520}
+.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.opt:hover span{border-color:#1c1c1a55}
+.opts.big .opt{flex:1 1 calc(50% - 8px)}
+.opts.big .opt span{min-height:64px}
+.num{clear:both;display:flex;flex-wrap:wrap;gap:12px 26px}
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.stepper label{font-size:15px;color:var(--mute);flex:0 0 100%}
+.stepper button{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid #1c1c1a22;background:var(--paper);font:700 24px/1 var(--b);cursor:pointer;color:var(--ink);display:grid;place-items:center;padding:0}
+.stepper input{width:84px;height:48px;border-radius:12px;border:2px solid #1c1c1a22;background:var(--paper);text-align:center;font:800 24px/1 var(--h);-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.check{clear:both;display:flex;align-items:flex-start;gap:12px;margin-top:14px;font-size:15.5px;cursor:pointer}
+.check input{width:24px;height:24px;margin:0;accent-color:var(--red);flex:none}
+.fields{clear:both;display:grid;gap:12px}
+.fields label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.fields input,.fields textarea{width:100%;min-height:50px;border-radius:12px;border:2px solid #1c1c1a22;background:var(--paper);padding:11px 14px;font-size:17px;color:var(--ink)}
+.fields textarea{min-height:88px;resize:vertical}
+.hidden{display:none!important}
+
+/* il foglietto del banco */
+.ticket{margin-top:22px;background:var(--cloud);border-radius:0 0 6px 6px;padding:26px 22px 22px;position:relative}
+.ticket:before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(circle at 7px 0,transparent 6px,var(--cloud) 6.5px) -7px 0/14px 10px repeat-x}
+.ticket h3{font-size:32px}
+.ticket dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15.5px}
+.ticket dt{color:var(--mute)}
+.ticket dd{margin:0;font-weight:700}
+.ticket .act{display:grid;gap:10px;margin-top:20px}
+.ticket ol{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:2px dashed #1c1c1a26;display:grid;gap:10px;counter-reset:n;font-size:15px}
+.ticket ol li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.ticket ol li:before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:800 17px/28px var(--h);text-align:center}
+.ticket .fine{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:90;transition:transform .35s,visibility 0s .35s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s}
+
+/* al banco */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sh{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,44px)}
+.sh h2{font-size:clamp(44px,9vw,96px)}
+.sh p{max-width:54ch;color:#3a3e43}
+.svc{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.svc li svg{width:44px;height:44px}
+.svc b{display:block;font:800 30px/1 var(--h)}
+.svc p{margin-top:6px;color:#3a3e43;max-width:46ch}
+.svc a.go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--red2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* belle arti: i divisori del raccoglitore */
+.arts{background:var(--ink);color:#F4F4F2}
+.arts .sh p{color:#C9CCD0}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tabs a{position:relative;display:flex;align-items:flex-end;min-height:84px;padding:14px 14px 12px;border-radius:4px 14px 4px 4px;background:var(--c);color:var(--t,#1C1C1A);text-decoration:none;font:800 24px/1 var(--h);overflow:hidden}
+.tabs a:before{content:"";position:absolute;right:12px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:inset 0 2px 0 #00000055}
+.tabs a:hover{filter:brightness(1.05)}
+.arts .more{margin-top:20px;color:#C9CCD0;font-size:15.5px;max-width:60ch}
+
+/* dove */
+.where{display:grid;gap:clamp(24px,5vw,70px)}
+.where h2{font-size:clamp(44px,9vw,96px)}
+.addr{font:800 clamp(30px,4.4vw,46px)/1 var(--h);margin-top:18px}
+.addr small{display:block;font:400 17px/1.5 var(--b);color:var(--mute);margin-top:8px}
+.where .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hours{width:100%;border-collapse:collapse;font-size:16.5px}
+.hours th{font:800 23px/1 var(--h);text-align:left;padding:14px 0;border-bottom:2px solid var(--ink)}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{background:#F5C33B47}
+.hours td:first-child{padding-left:10px}.hours td:last-child{padding-right:10px}
+.hours tr.off td:last-child{color:var(--mute);font-weight:400}
+.legal{margin-top:26px;font-size:13.5px;color:var(--mute)}
+
+@media (min-width:720px) and (max-width:979px){
+  .opts.big .opt{flex:1 1 calc(25% - 8px)}
+}
+@media (min-width:720px){
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields label.full{grid-column:1/-1}
+}
+@media (min-width:980px){
+  .top nav{display:flex}
+  .og{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
+  .hero{grid-column:1;grid-row:1}
+  .steps{grid-column:1;grid-row:2}
+  .rail{display:block;grid-column:2;grid-row:1/3;padding-top:8px}
+  .rail .matbox{top:20px;margin:0;padding:0;box-shadow:none;background:none}
+  .rail .mat{width:100%}
+  .hero h1{font-size:clamp(52px,5.1vw,76px)}
+  .svc{grid-template-columns:1fr 1fr;column-gap:56px}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tabs a{min-height:120px}
+  .where{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (max-width:380px){ .opt span{padding:8px 12px;font-size:15.5px} .brand span{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .pile,.js:not(.is-in) .mat .pile,.js .mat:not(.in) .pile{transition:none;transform:none;opacity:1}
+  .toast{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il Tirillò" data-note="Anteprima preparata da Umbra per il Tirillò. Formati, carte e finiture sono d'esempio: si mettono quelli che fate voi. Il modulo non invia nulla da solo: prepara un'email con il riepilogo e il cliente allega il file.">
+
+<header class="w top">
+  <a class="brand" href="#" aria-label="Il Tirillò, torna su"><b>il Tirill<i>ò</i></b><span>copisteria, legatoria, belle arti</span></a>
+  <nav aria-label="Sezioni"><a href="#ordine">Ordina una stampa</a><a href="#banco">Servizi</a><a href="#arti">Belle arti</a><a href="#dove">Dove siamo</a></nav>
+  <a class="call" href="tel:+390571844532"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>0571 844532</a>
+</header>
+
+<main>
+<section class="order" id="ordine" aria-labelledby="h1">
+  <div class="w og">
+    <div class="hero">
+      <p class="pill fx" id="open" style="--i:0"><i></i><span>Via Palestro 8, Castelfiorentino</span></p>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Stampa da casa,</span></span><span class="ln"><span class="li" style="--i:2">ritira in negozio.</span></span></h1>
+      <p class="sub fx" style="--i:3">Scegli formato, carta e finitura: il sito scrive l'email con il riepilogo, tu alleghi il file e la mandi. Ti rispondiamo con il preventivo e il giorno in cui passare a prenderla.</p>
+      <div class="cta fx" style="--i:4"><a class="btn red" href="#h-o">Prepara l'ordine di stampa</a><a class="btn" href="#banco">Cosa facciamo al banco</a></div>
+    </div>
+    <div class="rail" id="rail"></div>
+
+    <form class="steps" id="f" novalidate>
+      <div class="cfg" id="cfg">
+        <h2 id="h-o">Il tuo ordine, in scala.</h2>
+        <p class="lead">Ogni quadretto del tappetino è un centimetro: quello che scegli lo vedi subito, nella misura vera.</p>
+        <div class="matbox" id="matbox">
+          <div class="mat" id="mat" data-in role="img" aria-label="Anteprima in scala del lavoro di stampa sul tappetino da taglio">
+            <svg class="rul" viewBox="0 0 56 46" preserveAspectRatio="none" aria-hidden="true" id="rul"></svg>
+            <div class="pile" id="pile"></div>
+          </div>
+          <p class="cap" id="cap" aria-live="polite"></p>
+        </div>
+
+        <fieldset><legend>Cosa stampi</legend><div class="opts big" id="o-t"></div>
+          <label class="check hidden" id="fmtg"><input type="checkbox" name="fmtg"><span>Mi serve anche l'impaginazione della tesi (margini, indice, numeri di pagina)</span></label>
+        </fieldset>
+        <fieldset><legend>Formato <small id="fmt-s"></small></legend><div class="opts" id="o-fmt"></div></fieldset>
+        <fieldset><legend>Colore</legend><div class="opts" id="o-color"></div><div class="opts" id="o-sides" style="margin-top:8px"></div></fieldset>
+        <fieldset><legend>Carta</legend><div class="opts" id="o-paper"></div></fieldset>
+        <fieldset><legend>Quante</legend>
+          <div class="num">
+            <div class="stepper" id="pg-box"><label for="pages">Pagine del file</label><button type="button" data-k="pages" data-d="-1" aria-label="Una pagina in meno">−</button><input id="pages" name="pages" inputmode="numeric" value="20"><button type="button" data-k="pages" data-d="1" aria-label="Una pagina in più">+</button></div>
+            <div class="stepper"><label for="copies">Copie</label><button type="button" data-k="copies" data-d="-1" aria-label="Una copia in meno">−</button><input id="copies" name="copies" inputmode="numeric" value="1"><button type="button" data-k="copies" data-d="1" aria-label="Una copia in più">+</button></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>Finitura</legend><div class="opts" id="o-fin"></div></fieldset>
+        <fieldset><legend>Ritiro <small>dal martedì al sabato</small></legend><div class="opts" id="o-day"></div><div class="opts" id="o-slot" style="margin-top:8px"></div></fieldset>
+      </div>
+      <fieldset class="who"><legend>Chi sei</legend>
+        <div class="fields">
+          <label>Nome e cognome<input name="name" autocomplete="name" placeholder="Per il foglietto sul pacco"></label>
+          <label>Telefono<input name="tel" type="tel" autocomplete="tel" placeholder="Se serve chiamarti"></label>
+          <label class="full">Note per il banco<textarea name="note" placeholder="Pagine a colori solo da 12 a 18, frontespizio a parte…"></textarea></label>
+        </div>
+      </fieldset>
+
+      <div class="ticket" id="ticket" aria-live="polite">
+        <h3>Il foglietto dell'ordine</h3>
+        <dl id="sum"></dl>
+        <div class="act">
+          <a class="btn red" id="mail" href="#">Scrivi l'email con il riepilogo</a>
+          <button class="btn" type="button" id="copy">Copia il riepilogo</button>
+        </div>
+        <ol>
+          <li>Si apre la tua email, già indirizzata al Tirillò e già scritta.</li>
+          <li>Tocca la graffetta e allega il file: meglio in PDF, così le pagine restano come le vedi tu.</li>
+          <li>Invia. Ti rispondiamo con il preventivo e la conferma del giorno di ritiro.</li>
+        </ol>
+        <p class="fine">File oltre i 20 MB? Mandalo con WeTransfer a copisteriatirillo@libero.it e scrivilo nelle note.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec w" id="banco" aria-labelledby="h-b">
+  <div class="sh"><h2 id="h-b">Al banco, e a mano.</h2><p>In ventitré metri quadrati, dal 2006: la copisteria per le stampe di tutti i giorni, e il laboratorio per i lavori che non si fanno con una macchina.</p></div>
+  <ul class="svc">
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="6" width="22" height="30" rx="1" fill="#fff" stroke="#1C1C1A" stroke-width="2"/><rect x="13" y="10" width="22" height="30" rx="1" fill="#BFE0F5" stroke="#1C1C1A" stroke-width="2"/><path d="M17 17h14M17 22h14M17 27h9" stroke="#1C1C1A" stroke-width="2"/></svg><div><b>Copisteria e stampa</b><p>Stampe e fotocopie in bianco e nero e a colori, volantini, brochure e biglietti da visita.</p><a class="go" href="#h-o" data-type="doc">Prepara una stampa</a></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="7" width="27" height="31" rx="2" fill="#1F2A44"/><rect x="8" y="7" width="5" height="31" fill="#141c30"/><path d="M17 17h13M19 22h9" stroke="#F5C33B" stroke-width="2"/></svg><div><b>Tesi di laurea</b><p>Impaginazione, stampa e rilegatura, con la cura che merita un giorno importante.</p><a class="go" href="#h-o" data-type="tesi">Prepara l'ordine della tesi</a></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 12q8-4 16 0v24q-8-4-16 0z" fill="#F5C33B" stroke="#1C1C1A" stroke-width="2"/><path d="M38 12q-8-4-16 0v24q8-4 16 0z" fill="#fff" stroke="#1C1C1A" stroke-width="2"/><path d="M22 12v24" stroke="#D42A2F" stroke-width="2" stroke-dasharray="3 3"/></svg><div><b>Legatoria artigianale</b><p>Libri, quaderni, album e agende rilegati a mano, su misura: ogni pezzo è unico.</p><a class="go" data-ask="Legatoria artigianale" href="#">Racconta cosa vuoi rilegare</a></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 9h24l4 4v22H8z" fill="#F3EEE2" stroke="#1C1C1A" stroke-width="2"/><path d="M14 18h16M14 23h10" stroke="#1C1C1A" stroke-width="2"/><path d="M24 27l8 8M24 35l8-8" stroke="#EE8A3C" stroke-width="2.4"/></svg><div><b>Restauro cartaceo</b><p>Libri e documenti rimessi in sesto con materiali e tecniche specifiche, senza fretta.</p><a class="go" data-ask="Restauro cartaceo" href="#">Chiedi per un restauro</a></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="15" y="5" width="14" height="14" rx="7" fill="#D42A2F"/><rect x="18" y="18" width="8" height="10" fill="#1C1C1A"/><rect x="9" y="27" width="26" height="8" rx="2" fill="#1C1C1A"/><path d="M11 39h22" stroke="#D42A2F" stroke-width="3"/></svg><div><b>Grafica e timbri</b><p>Il progetto grafico dei tuoi stampati, e timbri personalizzati per l'ufficio o per i tuoi lavori.</p><a class="go" data-ask="Grafica e timbri" href="#">Chiedi un timbro o una grafica</a></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 34 L24 8 L30 11 L16 37Z" fill="#F5C33B" stroke="#1C1C1A" stroke-width="2"/><path d="M16 37l-5 3 1-6z" fill="#1C1C1A"/><circle cx="32" cy="30" r="7" fill="#BFE0F5" stroke="#1C1C1A" stroke-width="2"/><circle cx="32" cy="30" r="2.4" fill="#D42A2F"/></svg><div><b>Belle arti e cartoleria</b><p>Colori, carte, attrezzi per legatoria e decorazione, e tutto quello che serve in ufficio.</p><a class="go" href="#arti">Vedi i reparti</a></div></li>
+  </ul>
+</section>
+
+<section class="sec arts" id="arti" aria-labelledby="h-a" data-dark>
+  <div class="w">
+    <div class="sh"><h2 id="h-a">Belle arti, dallo scaffale o su ordinazione.</h2><p>Pochi metri, scelta ampia. Tocca un reparto e scrivici cosa cerchi: se non è sullo scaffale, lo cerchiamo noi.</p></div>
+    <div class="tabs" id="tabs"></div>
+    <p class="more">E molto altro: carte speciali, colori, pennelli, attrezzi per la legatoria. Chiedi pure al banco.</p>
+  </div>
+</section>
+
+<section class="sec w where" id="dove" aria-labelledby="h-d">
+  <div>
+    <h2 id="h-d">Dove siamo.</h2>
+    <p class="addr">Via Palestro, 8<small>50051 Castelfiorentino (FI)</small></p>
+    <div class="cta">
+      <a class="btn red" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Palestro%208%2C%2050051%20Castelfiorentino%20FI" target="_blank" rel="noopener">Apri la mappa</a>
+      <a class="btn" href="tel:+390571844532">Chiama 0571 844532</a>
+      <a class="btn" href="mailto:copisteriatirillo@libero.it">Scrivi un'email</a>
+    </div>
+  </div>
+  <div>
+    <table class="hours" id="hours">
+      <thead><tr><th colspan="2">Orari</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="legal">Il Tirillò di Malatesti E. e Cianetti S. snc, Via Palestro 8, 50051 Castelfiorentino (FI), P. IVA 06000650488</p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Gli ordini di stampa arrivano anche il lunedì, già scritti.</h2>
+    <ul>
+      <li><b>Ordine di stampa guidato</b>Formato, carta, finitura e ritiro: l'email vi arriva con il riepilogo e il file allegato, voi rispondete con preventivo e conferma.</li>
+      <li><b>Una pagina per ogni lavoro</b>Copisteria, tesi, legatoria, restauro, grafica e timbri: quello che il cliente deve sapere prima di venire al banco.</li>
+      <li><b>Belle arti, pronte per il negozio</b>I reparti diventano le categorie del negozio online quando decidete di aprirlo.</li>
+      <li><b>Tutto a nome vostro</b>Dominio e accessi intestati a voi; orari, carte e finiture li cambiate da soli.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Tirillò. Formati, carte, finiture e testi d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},f=$('f');
+  var MAIL='copisteriatirillo@libero.it';
+
+  /* l'ora di Castelfiorentino, non quella del telefono */
+  function rome(d){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d||new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
+    return {wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:+o.hour*60+ +o.minute,y:+o.year,mo:+o.month,d:+o.day}}
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],GS=['dom','lun','mar','mer','gio','ven','sab'],MS=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+  var AM=[570,780],PM=[990,1185];
+  function hm(x){return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+  (function(){var r=rome(),el=$('open'),t;
+    var openDay=r.wd>=2&&r.wd<=6;
+    if(openDay&&r.m>=AM[0]&&r.m<AM[1])t=['Aperto adesso, fino alle 13:00',1];
+    else if(openDay&&r.m>=PM[0]&&r.m<PM[1])t=['Aperto adesso, fino alle 19:45',1];
+    else if(openDay&&r.m<AM[0])t=['Chiuso, apre oggi alle 9:30',0];
+    else if(openDay&&r.m>=AM[1]&&r.m<PM[0])t=['Pausa pranzo, riapre alle 16:30',0];
+    else{var n=r.wd,k=0;do{n=(n+1)%7;k++}while(n<2);t=['Chiuso, riapre '+(k===1?'domani':GG[n])+' alle 9:30',0]}
+    el.querySelector('span').textContent=t[0];el.classList.toggle('open',!!t[1]);
+    var tb=$('hours').querySelector('tbody'),rows=[[2,'Martedì'],[3,'Mercoledì'],[4,'Giovedì'],[5,'Venerdì'],[6,'Sabato'],[0,'Domenica'],[1,'Lunedì']];
+    tb.innerHTML=rows.map(function(x){var off=x[0]<2;return '<tr class="'+(off?'off ':'')+(x[0]===r.wd?'today':'')+'"><td>'+x[1]+(x[0]===r.wd?', oggi':'')+'</td><td>'+(off?'chiuso':'9:30–13:00, 16:30–19:45')+'</td></tr>'}).join('');
+  })();
+
+  /* i lavori, con formati, carte e finiture d'esempio */
+  var T={
+    doc:{n:'Documenti e fotocopie',s:'dispense, moduli, PDF',fmt:['A4','A3','A5'],paper:['p80','p100','p120','ric'],fin:['none','staple','coil','thermo'],pages:1,d:{fmt:'A4',color:'bn',sides:'2',paper:'p80',fin:'coil',pages:48,copies:2}},
+    tesi:{n:'Tesi di laurea',s:'stampa e rilegatura',fmt:['A4'],paper:['p80','p100','p120'],fin:['hard','thermo','coil'],pages:1,d:{fmt:'A4',color:'bn',sides:'1',paper:'p100',fin:'hard',pages:120,copies:3}},
+    vol:{n:'Volantini e brochure',s:'per eventi e negozi',fmt:['A5','A4','A3'],paper:['opa135','luc170','c250'],fin:['none','fold2','fold3'],pages:0,d:{fmt:'A5',color:'col',sides:'2',paper:'luc170',fin:'none',pages:1,copies:200}},
+    bv:{n:'Biglietti da visita',s:'cartoncino, 8,5 × 5,5',fmt:['BV'],paper:['c300o','c300n'],fin:['none','plast'],pages:0,d:{fmt:'BV',color:'col',sides:'2',paper:'c300o',fin:'none',pages:1,copies:100}}
+  };
+  var FMT={A5:[14.8,21,'A5','14,8 × 21 cm'],A4:[21,29.7,'A4','21 × 29,7 cm'],A3:[29.7,42,'A3','29,7 × 42 cm'],BV:[8.5,5.5,'Biglietto','8,5 × 5,5 cm']};
+  var PAPER={p80:['Comune','80 g',1,'#fff'],p100:['Più corposa','100 g',1.4,'#fff'],p120:['Spessa','120 g',1.8,'#fff'],ric:['Riciclata','80 g',1,'#F1EEE6'],opa135:['Patinata opaca','135 g',1.6,'#fff'],luc170:['Patinata lucida','170 g',2,'#fff',1],c250:['Cartoncino','250 g',3,'#fff'],c300o:['Cartoncino opaco','300 g',3,'#fff'],c300n:['Cartoncino naturale','300 g',3,'#F1ECE2']};
+  var FIN={none:['Nessuna','fogli sciolti'],staple:['Pinzatura','punto in alto a sinistra'],coil:['Spirale','si apre piatta'],thermo:['Termorilegatura','dorso incollato'],hard:['Copertina rigida','con scritta in oro'],fold2:['Piega a metà','4 facciate'],fold3:['Piega a tre ante','pieghevole'],plast:['Plastificati','opachi, più resistenti']};
+  var COLOR={bn:['Bianco e nero',''],col:['A colori','']},SIDES={'1':['Solo fronte',''],'2':['Fronte e retro','']};
+
+  /* i giorni di ritiro: i prossimi aperti, da domani */
+  var DAYS=[];(function(){var r=rome(),base=Date.UTC(r.y,r.mo-1,r.d,12);for(var i=1;DAYS.length<5&&i<12;i++){var x=new Date(base+i*864e5),wd=x.getUTCDay();if(wd>=2&&wd<=6)DAYS.push({k:'d'+i,s:(i===1?'domani':GS[wd])+' '+x.getUTCDate(),l:GG[wd]+' '+x.getUTCDate()+' '+MS[x.getUTCMonth()],m:MS[x.getUTCMonth()]})}})();
+  var S={t:'doc'};
+
+  function radios(id,name,keys,map,val){
+    $(id).innerHTML=keys.map(function(k){var m=map[k];return '<label class="opt"><input type="radio" name="'+name+'" value="'+k+'"'+(k===val?' checked':'')+'><span>'+m[0]+(m[1]?'<small>'+m[1]+'</small>':'')+'</span></label>'}).join('');
+  }
+  function setType(t,keep){
+    var c=T[t];S.t=t;
+    if(!keep){var d=c.d;S.fmt=d.fmt;S.color=d.color;S.sides=d.sides;S.paper=d.paper;S.fin=d.fin;S.pages=d.pages;S.copies=d.copies}
+    var fm={};c.fmt.forEach(function(k){fm[k]=[FMT[k][2],FMT[k][3]]});
+    radios('o-fmt','fmt',c.fmt,fm,S.fmt);
+    radios('o-color','color',['bn','col'],COLOR,S.color);
+    radios('o-sides','sides',['1','2'],SIDES,S.sides);
+    var pm={};c.paper.forEach(function(k){pm[k]=[PAPER[k][0],PAPER[k][1]]});radios('o-paper','paper',c.paper,pm,S.paper);
+    var fn={};c.fin.forEach(function(k){fn[k]=FIN[k]});radios('o-fin','fin',c.fin,fn,S.fin);
+    $('pg-box').classList.toggle('hidden',!c.pages);$('fmtg').classList.toggle('hidden',t!=='tesi');
+    $('pages').value=S.pages;$('copies').value=S.copies;
+    $('fmt-s').textContent=c.fmt.length===1?(t==='tesi'?'la tesi si stampa in A4':'formato standard'):'';
+    draw();
+  }
+  var tm={};Object.keys(T).forEach(function(k){tm[k]=[T[k].n,T[k].s]});radios('o-t','t',Object.keys(T),tm,'doc');
+  var dm={};DAYS.forEach(function(x){dm[x.k]=[x.s.charAt(0).toUpperCase()+x.s.slice(1),x.m]});radios('o-day','day',DAYS.map(function(x){return x.k}),dm,DAYS[1]?DAYS[1].k:DAYS[0].k);
+  radios('o-slot','slot',['am','pm'],{am:['Mattina','9:30–13:00'],pm:['Pomeriggio','16:30–19:45']},'pm');
+
+  /* il tappetino: righello in centimetri */
+  (function(){var s='',i;for(i=1;i<56;i++){var M=i%5===0;s+='<line x1="'+i+'" y1="0" x2="'+i+'" y2="'+(M?1.3:.6)+'" stroke="#fff" stroke-opacity=".75" stroke-width=".09"/>';if(M)s+='<text x="'+i+'" y="2.35" font-size="1.05" text-anchor="middle" fill="#fff" fill-opacity=".8" font-family="Mul,sans-serif">'+i+'</text>'}
+    for(i=1;i<46;i++){var N=i%5===0;s+='<line x1="0" y1="'+i+'" x2="'+(N?1.3:.6)+'" y2="'+i+'" stroke="#fff" stroke-opacity=".75" stroke-width=".09"/>';if(N)s+='<text x="1.9" y="'+(i+.38)+'" font-size="1.05" fill="#fff" fill-opacity=".8" font-family="Mul,sans-serif">'+i+'</text>'}
+    s+='<path d="M0 46 L22 24 M0 46 L13 23.5" stroke="#fff" stroke-opacity=".22" stroke-width=".09" fill="none"/>';$('rul').innerHTML=s})();
+
+  /* la faccia del foglio, disegnata in millimetri */
+  function face(w,h){
+    var t=S.t,col=S.color==='col',ink=col?'#1C1C1A':'#2a2a2a',g=col?'#9aa3ab':'#a7a7a7',s='';
+    var R=function(x,y,a,b,c,r){return '<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+c+'"'+(r?' rx="'+r+'"':'')+'/>'};
+    if(t==='bv'){
+      s+=R(0,0,w,h,'transparent');s+='<path d="M7 9 L17 6 L13 15Z" fill="'+(col?'#D42A2F':'#555')+'"/><path d="M13 15 L17 6 L21 13Z" fill="'+(col?'#F5C33B':'#999')+'"/>';
+      s+=R(7,24,40,4.2,ink,1)+R(7,31,26,2.4,g,1)+R(7,42,30,2,g,1)+R(7,46,22,2,g,1);
+      if(col)s+=R(w-9,0,9,h,'#BFE0F5');
+      return s;
+    }
+    var m=w*.12,lh=w*.035,y;
+    if(t==='tesi'&&S.fin==='hard'){
+      s+=R(0,0,w,h,'#1F2A44')+R(0,0,w*.05,h,'#151d31');
+      s+=R(w*.2,h*.14,w*.6,w*.022,'#D8B35B')+R(w*.3,h*.18,w*.4,w*.018,'#D8B35B');
+      s+=R(w*.16,h*.42,w*.68,w*.05,'#E2C06E')+R(w*.24,h*.49,w*.52,w*.03,'#D8B35B');
+      s+=R(w*.34,h*.8,w*.32,w*.022,'#D8B35B')+R(w*.4,h*.85,w*.2,w*.018,'#D8B35B');
+      return s;
+    }
+    if(t==='tesi'){
+      s+=R(w*.25,h*.1,w*.5,w*.02,g)+R(w*.32,h*.135,w*.36,w*.016,g);
+      s+=R(w*.15,h*.4,w*.7,w*.045,ink)+R(w*.22,h*.46,w*.56,w*.028,g);
+      s+=R(w*.36,h*.78,w*.28,w*.02,g)+R(w*.4,h*.82,w*.2,w*.016,g);
+      return s;
+    }
+    if(t==='vol'){
+      var c1=col?'#D42A2F':'#3a3a3a',c2=col?'#F5C33B':'#bdbdbd',c3=col?'#BFE0F5':'#e3e3e3';
+      s+=R(0,0,w,h*.46,c3);
+      s+='<circle cx="'+(w*.72)+'" cy="'+(h*.16)+'" r="'+(w*.1)+'" fill="'+c2+'"/>';
+      s+='<path d="M0 '+(h*.46)+' L'+(w*.36)+' '+(h*.22)+' L'+(w*.62)+' '+(h*.46)+'Z" fill="'+(col?'#2D6CA8':'#8d8d8d')+'"/><path d="M'+(w*.4)+' '+(h*.46)+' L'+(w*.7)+' '+(h*.28)+' L'+w+' '+(h*.46)+'Z" fill="'+(col?'#EE8A3C':'#a5a5a5')+'"/>';
+      s+=R(m,h*.52,w*.76,w*.075,c1)+R(m,h*.52+w*.1,w*.58,w*.075,c1);
+      for(y=h*.52+w*.24;y<h*.88;y+=lh*1.4)s+=R(m,y,w*(.5+((y*7)%30)/100),lh*.5,g);
+      s+=R(0,h*.92,w,h*.08,c1);
+      return s;
+    }
+    s+=R(m,m,w*.46,w*.04,ink);
+    var ln=0;
+    for(y=m+w*.11;y<h-m;y+=lh*1.25){
+      ln++;if(ln%7===0){continue}
+      if(col&&Math.abs(y-h*.45)<w*.17){if(Math.abs(y-h*.45)<lh){var bx=m,bw=(w-2*m);s+=R(bx,h*.45-w*.15,bw,w*.3,'#EEF3F7');[.5,.8,.35,.65,.9].forEach(function(v,i){s+=R(bx+bw*.1+i*bw*.17,h*.45+w*.12-w*.24*v,bw*.1,w*.24*v,['#2D6CA8','#D42A2F','#F5C33B','#EE8A3C','#2D6CA8'][i])})}continue}
+      s+=R(m,y,(w-2*m)*(ln%7===6?.38+((ln*17)%30)/100:.86+((ln*13)%14)/100),lh*.42,g);
+    }
+    return s;
+  }
+
+  function draw(){
+    var fm=FMT[S.fmt],w=fm[0],h=fm[1],MW=56,MH=46,p=PAPER[S.paper];
+    var pile=$('pile'),L=(MW-w)/2+1.2,Tp=(MH-h)/2+.6;
+    pile.style.left=(L/MW*100)+'%';pile.style.top=(Tp/MH*100)+'%';pile.style.width=(w/MW*100)+'%';pile.style.height=(h/MH*100)+'%';
+    var n=Math.min(Math.max(S.copies-1,0),4),g='',k;
+    var mm=S.fmt==='BV'?[85,55]:[100,141.42];
+    for(k=n;k>=1;k--)g+='<div class="ghost" style="--k:'+k+'"></div>';
+    var hard=S.t==='tesi'&&S.fin==='hard',curl=S.sides==='2'&&!hard,cut=curl?12:0;
+    var cx=cut*w/h,cy=cut;
+    var html=g+'<div class="page" style="--pc:'+(hard?'#1F2A44':p[3])+';--th:'+p[2]+'px;'+(curl?'--clip:polygon(0 0,100% 0,100% '+(100-cx)+'%,'+(100-cy)+'% 100%,0 100%)':'')+(S.fin==='plast'?';--rd:5px':'')+'"><svg viewBox="0 0 '+mm[0]+' '+mm[1]+'" preserveAspectRatio="none" aria-hidden="true">'+face(mm[0],mm[1])+'</svg>'+((p[4]||S.fin==='plast')?'<div class="gloss"></div>':'')+'</div>';
+    if(curl)html+='<div class="flap" style="--cx:'+cx+'%;--cy:'+cy+'%"></div>';
+    html+='<svg class="fin" viewBox="0 0 '+mm[0]+' '+mm[1]+'" preserveAspectRatio="none" aria-hidden="true">'+fin(mm[0],mm[1])+'</svg>';
+    if(S.copies>1)html+='<span class="count">× '+S.copies+'</span>';
+    pile.innerHTML=html;
+    var c=T[S.t];
+    $('cap').innerHTML='<b>'+fm[2]+'</b>, '+COLOR[S.color][0].toLowerCase()+', '+SIDES[S.sides][0].toLowerCase()+', '+PAPER[S.paper][0].toLowerCase()+' '+PAPER[S.paper][1]+(S.fin!=='none'?', '+FIN[S.fin][0].toLowerCase():'');
+    sum();
+  }
+  function fin(w,h){
+    var s='',i;
+    if(S.fin==='staple')s+='<rect x="'+(w*.05)+'" y="'+(w*.06)+'" width="'+(w*.09)+'" height="'+(w*.012)+'" fill="#7d838a" transform="rotate(-38 '+(w*.09)+' '+(w*.065)+')"/>';
+    if(S.fin==='coil'){var st=w*.045;for(i=h*.03;i<h*.97;i+=st)s+='<rect x="'+(-w*.03)+'" y="'+i+'" width="'+(w*.075)+'" height="'+(st*.32)+'" rx="'+(st*.16)+'" fill="none" stroke="#2b2f33" stroke-width="'+(w*.008)+'"/>'}
+    if(S.fin==='thermo')s+='<rect x="0" y="0" width="'+(w*.055)+'" height="'+h+'" fill="#2b2f33"/>';
+    if(S.fin==='fold2')s+='<rect x="'+(w*.5)+'" y="0" width="'+(w*.5)+'" height="'+h+'" fill="#000" fill-opacity=".06"/><line x1="'+(w*.5)+'" y1="0" x2="'+(w*.5)+'" y2="'+h+'" stroke="#000" stroke-opacity=".25" stroke-width="'+(w*.004)+'"/>';
+    if(S.fin==='fold3')s+='<rect x="'+(w/3)+'" y="0" width="'+(w/3)+'" height="'+h+'" fill="#000" fill-opacity=".06"/><line x1="'+(w/3)+'" y1="0" x2="'+(w/3)+'" y2="'+h+'" stroke="#000" stroke-opacity=".25" stroke-width="'+(w*.004)+'"/><line x1="'+(2*w/3)+'" y1="0" x2="'+(2*w/3)+'" y2="'+h+'" stroke="#000" stroke-opacity=".25" stroke-width="'+(w*.004)+'"/>';
+    return s;
+  }
+
+  function lines(){
+    var c=T[S.t],fm=FMT[S.fmt],d=DAYS.filter(function(x){return x.k===S.day})[0];
+    var L=[['Lavoro',c.n+(S.t==='tesi'&&S.fmtg?', con impaginazione':'')],['Formato',fm[2]+' ('+fm[3]+')'],['Stampa',COLOR[S.color][0]+', '+SIDES[S.sides][0].toLowerCase()],['Carta',PAPER[S.paper][0]+' '+PAPER[S.paper][1]]];
+    if(c.pages)L.push(['Pagine del file',String(S.pages)]);
+    L.push(['Copie',String(S.copies)]);
+    L.push(['Finitura',FIN[S.fin][0]+(S.fin!=='none'?' ('+FIN[S.fin][1]+')':'')]);
+    L.push(['Ritiro',(d?d.l:'')+', '+(S.slot==='am'?'mattina':'pomeriggio')]);
+    return L;
+  }
+  function sum(){
+    var L=lines();
+    $('sum').innerHTML=L.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+    var nm=(S.name||'').trim(),body='Ciao Tirillò,\nvorrei ordinare questa stampa:\n\n'+L.map(function(x){return x[0]+': '+x[1]}).join('\n')+(S.note&&S.note.trim()?'\nNote: '+S.note.trim():'')+'\n\nNome: '+(nm||'')+'\nTelefono: '+((S.tel||'').trim())+'\n\nAllego il file da stampare.\nGrazie!';
+    var d=DAYS.filter(function(x){return x.k===S.day})[0];
+    var sub='Ordine di stampa'+(nm?' di '+nm:'')+': '+T[S.t].n.toLowerCase()+', ritiro '+(d?d.s:'');
+    $('mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+    S._txt=sub+'\n\n'+body;
+  }
+
+  function read(){
+    var fd=new FormData(f);
+    var t=fd.get('t');if(t&&t!==S.t){setType(t);return}
+    ['fmt','color','sides','paper','fin','day','slot'].forEach(function(k){var v=fd.get(k);if(v)S[k]=v});
+    S.fmtg=!!fd.get('fmtg');S.name=fd.get('name');S.tel=fd.get('tel');S.note=fd.get('note');
+    var pg=parseInt($('pages').value,10),cp=parseInt($('copies').value,10);
+    S.pages=isNaN(pg)?S.pages:Math.max(1,Math.min(2000,pg));S.copies=isNaN(cp)?S.copies:Math.max(1,Math.min(5000,cp));
+    draw();
+  }
+  f.addEventListener('change',read);
+  f.addEventListener('input',function(e){if(e.target.name==='name'||e.target.name==='tel'||e.target.name==='note'){S[e.target.name]=e.target.value;sum()}});
+  f.addEventListener('submit',function(e){e.preventDefault()});
+  f.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.getAttribute('data-k'),step=S[k]>=100?(k==='copies'?10:10):1,v=Math.max(1,S[k]+(+b.getAttribute('data-d'))*step);if(k==='copies'&&S[k]>=100&&+b.getAttribute('data-d')<0&&S[k]-10<100)v=S[k]-1;S[k]=v;$(k).value=v;draw()});
+  ['pages','copies'].forEach(function(k){$(k).addEventListener('blur',function(){this.value=S[k]})});
+
+  var tt;function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},2600)}
+  $('copy').addEventListener('click',function(){
+    var t=S._txt||'';
+    function ok(){toast('Riepilogo copiato: incollalo in un\'email a '+MAIL)}
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,function(){fallback()});else fallback();
+    function fallback(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Non riesco a copiare: scrivi a '+MAIL)}a.remove()}
+  });
+
+  /* i reparti di belle arti */
+  var A=[['Legatoria e cartonaggio','#F5C33B'],['Restauro','#BFE0F5'],['Pittura e belle arti','#D42A2F','#fff'],['Calligrafia','#FFFFFF'],['Scrapbooking','#EE8A3C'],['Decorazione','#F5C33B'],['Cartoleria e ufficio','#BFE0F5'],['Cucito creativo','#FFFFFF'],['Mosaico','#2D6CA8','#fff'],['Bigiotteria','#EE8A3C']];
+  $('tabs').innerHTML=A.map(function(a){var body='Ciao Tirillò,\ncerco questo materiale ('+a[0].toLowerCase()+'):\n\n\nCe l\'avete in negozio o lo potete ordinare?\nGrazie!';return '<a href="mailto:'+MAIL+'?subject='+encodeURIComponent('Cerco materiale: '+a[0])+'&body='+encodeURIComponent(body)+'" style="--c:'+a[1]+(a[2]?';--t:'+a[2]:'')+'">'+a[0]+'</a>'}).join('');
+
+  /* il tappetino: sopra i passaggi sul telefono, nella colonna di destra sul computer */
+  var mq=matchMedia('(min-width:980px)'),mb=$('matbox'),anc=$('cfg').querySelector('fieldset');
+  function place(){if(mq.matches){if(mb.parentNode!==$('rail'))$('rail').appendChild(mb)}else if(mb.parentNode!==$('cfg'))$('cfg').insertBefore(mb,anc)}
+  if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);place();
+
+  document.querySelectorAll('[data-type]').forEach(function(a){a.addEventListener('click',function(){var t=a.getAttribute('data-type');var r=f.querySelector('input[name=t][value='+t+']');if(r){r.checked=true;setType(t)}})});
+  document.querySelectorAll('[data-ask]').forEach(function(a){var k=a.getAttribute('data-ask');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Richiesta: '+k)+'&body='+encodeURIComponent('Ciao Tirillò,\nvorrei un preventivo per '+k.toLowerCase()+'.\n\nDi cosa si tratta:\n\nPer quando mi servirebbe:\n\nPosso passare in negozio a farvelo vedere?\nGrazie!')});
+
+  setType('doc');
+  S.day=DAYS[1]?DAYS[1].k:DAYS[0].k;S.slot='pm';sum();
+})();
+</script>
+</body>
+</html>
