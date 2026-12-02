@@ -145,7 +145,7 @@ td:last-child{text-align:right}
 .fac .v{transition:opacity .6s ease}
 .fac[data-v="ottone"] .v:not(.ottone),.fac[data-v="cassone"] .v:not(.cassone),.fac[data-v="tenda"] .v:not(.tenda){opacity:0}
 .paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
-.sheet{container-type:inline-size;background:var(--gl);color:var(--ink);aspect-ratio:210/297;border-radius:6px;box-shadow:0 30px 60px -36px #231A2E99;padding:8cqw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.sheet{container-type:inline-size;background:var(--gl);color:var(--ink);aspect-ratio:210/297;border-radius:6px;box-shadow:0 30px 60px -36px #231A2E99;padding:8%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
 .sheet .s1{font:700 4.4cqw/1.2 var(--f)}
 .sheet .s2{font:950 25cqw/.8 var(--f);letter-spacing:-.055em;margin-left:-1cqw}
 .sheet .s3{font:700 7.2cqw/1 var(--f);letter-spacing:-.02em}
@@ -422,7 +422,7 @@ td:last-child{text-align:right}
   function card(p){var s=S[p.id];
     return '<article class="card" id="c-'+p.id+'"><div class="pic" style="--bg:'+p.bg+'">'+svg(p.g,C[s.c])+(p.nw?'<span class="tag">appena arrivato</span>':'')+'</div><div class="in"><div><h3>'+p.n+'</h3><small>'+p.d+' · '+p.p+' €</small></div>'+
       '<div class="sw8" role="group" aria-label="Colore di '+p.n+'">'+p.c.map(function(c){return '<button type="button" data-p="'+p.id+'" data-c="'+c+'" aria-pressed="'+(c===s.c)+'" aria-label="'+c+'" title="'+c+'" style="--c:'+C[c]+'"><i></i></button>'}).join('')+'</div>'+
-      '<button type="button" class="add" data-add="'+p.id+'" aria-pressed="'+s.on+'">'+(s.on?'In camerino ✓':'Aggiungi al camerino')+'</button></div></article>'}
+      '<button type="button" class="add" data-add="'+p.id+'" aria-pressed="'+s.on+'">'+(s.on?'In camerino':'Aggiungi al camerino')+'</button></div></article>'}
   $('grid').innerHTML=P.map(card).join('');
   $('grid').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.dataset.c){var s=S[b.dataset.p];s.c=b.dataset.c;var el=$('c-'+b.dataset.p);el.querySelector('.pic svg').style.color=C[s.c];[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)});list()}
@@ -430,7 +430,7 @@ td:last-child{text-align:right}
   function toggle(id){var s=S[id];
     if(!s.on&&order.length>=4){flash();return}
     s.on=!s.on;if(s.on)order.push(id);else order=order.filter(function(x){return x!==id});
-    var b=document.querySelector('[data-add="'+id+'"]');b.setAttribute('aria-pressed',s.on);b.textContent=s.on?'In camerino ✓':'Aggiungi al camerino';list()}
+    var b=document.querySelector('[data-add="'+id+'"]');b.setAttribute('aria-pressed',s.on);b.textContent=s.on?'In camerino':'Aggiungi al camerino';list()}
   function flash(){var e=$('list');e.querySelector('.full')||e.insertAdjacentHTML('afterbegin','<p class="empty full">Il camerino è pieno: togli un capo per aggiungerne un altro.</p>');setTimeout(function(){var f=e.querySelector('.full');f&&f.remove()},3200)}
 
   /* camerino */
