@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sergio Colantoni, studio osteopatico a Roma · via dei Giordani e via Magna Grecia</title>
+<meta name="description" content="Studio osteopatico Sergio Colantoni: due studi a Roma, in via dei Giordani 18 e in via Magna Grecia 30/A. Prenotazione su WhatsApp.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Ovo;src:url(../lib/fonts/ovo-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Ros;src:url(../lib/fonts/rosario-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Ros;src:url(../lib/fonts/rosario-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+:root{
+  /* Roma senza cartolina: travertino dei portoni, basalto dei sampietrini, ocra degli intonaci */
+  --trav:#EAE6DF; --trav2:#E0DAD0; --osso:#F4F1EB; --pietra:#CFC8BB; --bas:#26282B; --bas2:#4A4D52; --bas3:#6B6E73;
+  --ocra:#C98B2B; --ocra2:#8A5A12; --ocra3:#F1DDB8;
+  --h:Ovo,Georgia,"Times New Roman",serif; --b:Ros,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(20px,5vw,64px);
+}
+html{scroll-padding-top:20px}
+body{font:400 17px/1.62 var(--b);color:var(--bas);background:var(--trav)}
+:focus-visible{outline:3px solid var(--ocra2);outline-offset:3px;border-radius:3px}
+.w{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1.1;padding:6px 0}
+.logo b{font:400 25px/1.05 var(--h);letter-spacing:.01em}
+.logo span{font-size:14.5px;color:var(--bas2);margin-top:3px;letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--bas);color:var(--trav);font-weight:600;font-size:15.5px;text-decoration:none}
+.pill:hover{background:#000}
+
+/* apertura: la colonna si costruisce dal sacro in su */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 66px;grid-template-areas:"h s" "p p" "c c" "l l";column-gap:14px;padding-block:clamp(18px,4vw,40px) clamp(56px,8vw,104px)}
+.hero h1{grid-area:h;align-self:center;font-size:clamp(46px,6.6vw,104px);line-height:.98}
+.hero .sub{grid-area:p;margin-top:24px;font-size:clamp(17.5px,1.45vw,20px);max-width:44ch;color:var(--bas2)}
+.hero .go{grid-area:c;margin-top:26px}
+.sedi{grid-area:l;margin-top:30px;display:grid;gap:0;border-top:1px solid #26282B2e;max-width:520px}
+.sedi li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid #26282B2e}
+.sedi i{width:10px;height:10px;border-radius:50%;background:var(--ocra);box-shadow:0 0 0 4px #C98B2B33}
+.sedi b{font-weight:600}
+.sedi span{color:var(--bas2);font-size:15.5px;margin-left:6px}
+.sedi a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:15.5px;color:var(--ocra2);text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--ocra);color:var(--bas);font:700 16.5px/1.2 var(--b);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#D99A3A}
+.btn svg{flex:none}
+
+.spine{grid-area:s;position:relative;margin:0;align-self:center}
+.spine svg{width:100%;height:auto;overflow:visible}
+.spine .bd{fill:var(--osso);stroke:var(--bas);stroke-width:1.4}
+.spine .pr{fill:#D8D1C4;stroke:var(--bas);stroke-width:1.2}
+.spine .dk rect{fill:var(--ocra)}
+.js .spine .vb{opacity:0;transform:translateY(-34px)}
+.js.is-in .spine .vb{opacity:1;transform:none;transition:transform .9s cubic-bezier(.2,.9,.25,1),opacity .45s ease;transition-delay:calc(var(--k)*52ms + 120ms)}
+.js .spine .dk{opacity:0}
+.js.is-in .spine .dk{opacity:1;transition:opacity .5s ease;transition-delay:calc(var(--k)*52ms + 620ms)}
+.lab{display:none}
+
+/* trattamenti */
+.sec{padding-block:clamp(60px,8vw,112px)}
+.sh{display:grid;gap:14px;max-width:780px}
+.sh h2{font-size:clamp(36px,4.8vw,64px);line-height:1.02}
+.sh p{color:var(--bas2);font-size:clamp(17px,1.35vw,19px);max-width:56ch}
+.tr{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--bas)}
+.tr div{padding:20px 0 22px;border-bottom:1px solid #26282B2e}
+.tr dt{font:400 clamp(23px,2vw,27px)/1.2 var(--h)}
+.tr dd{margin:6px 0 0;color:var(--bas2);max-width:44ch}
+.fine{margin-top:22px;font-size:15.5px;color:var(--bas2);max-width:70ch}
+
+/* prima visita: quattro tempi */
+.visit{background:var(--trav2)}
+.vs{display:grid;gap:0;margin-top:clamp(28px,4vw,48px);counter-reset:v}
+.vs li{counter-increment:v;position:relative;padding:18px 0 22px 64px;border-top:1px solid #26282B2e}
+.vs li::before{content:counter(v);position:absolute;left:0;top:12px;font:400 44px/1 var(--h);color:var(--ocra2)}
+.vs b{display:block;font:400 25px/1.2 var(--h)}
+.vs p{margin-top:6px;color:var(--bas2);max-width:40ch}
+.dur{margin-top:24px;font-size:15.5px;color:var(--bas2)}
+
+/* la frase sulla sua pagina */
+.q{background:var(--bas);color:var(--trav);padding-block:clamp(64px,9vw,128px)}
+.q blockquote{margin:0;font:400 clamp(30px,4.2vw,58px)/1.16 var(--h);max-width:24ch;text-wrap:balance}
+.q figcaption{margin-top:26px;color:#B9B3A8;font-size:16px}
+.q figcaption b{color:var(--trav);font-weight:600}
+
+/* prenotazione per sede */
+.bk{display:grid;gap:30px;margin-top:clamp(28px,4vw,48px)}
+.st,.card dd,.sedi span{font-variant-numeric:lining-nums tabular-nums}
+.st{background:var(--osso);border-radius:18px;padding:18px 16px 14px}
+.st h3{font:400 26px/1.1 var(--h)}
+.st .ad{display:block;font-size:15px;color:var(--bas2);margin-top:4px}
+.st table{width:100%;border-collapse:separate;border-spacing:6px;margin:12px -6px 0;width:calc(100% + 12px)}
+.st caption{text-align:left}
+.st th{font-weight:600;font-size:14.5px;color:var(--bas2);text-align:left;padding:2px 4px}
+.st thead th{text-align:center}
+.st td{padding:0;height:46px}
+.st td button{width:100%;min-height:46px;border:1.5px solid #26282B33;border-radius:10px;background:var(--trav);font:600 15px/1.1 var(--b);color:var(--bas);cursor:pointer;transition:background .18s,border-color .18s}
+.st td button:hover{border-color:var(--bas)}
+.st td button[aria-pressed=true]{background:var(--ocra);border-color:var(--ocra2);color:var(--bas)}
+.st td.no{text-align:center;color:#26282B40;font-size:15px}
+.right{display:grid;gap:28px;align-content:start}
+.opts{display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.fl{display:block;font-weight:700;font-size:16px;margin-bottom:10px;padding:0}
+.fl span{font-weight:400;color:var(--bas2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;padding:0 18px;border:1.5px solid #26282B40;border-radius:999px;background:transparent;font:600 15.5px/1.2 var(--b);color:var(--bas);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bas);border-color:var(--bas);color:var(--trav)}
+.fl input{display:block;width:100%;margin-top:8px;padding:12px 14px;border:1.5px solid #26282B40;border-radius:12px;background:var(--osso);font:400 17px/1.4 var(--b);color:var(--bas)}
+.fl input::placeholder{color:#75787D}
+.fl input:focus-visible{outline:3px solid var(--ocra2);outline-offset:1px}
+
+/* il cartellino dell'appuntamento */
+.card{background:#FBFAF7;border-radius:6px;padding:20px 22px 18px;box-shadow:0 1px 0 #26282B14,0 30px 60px -40px #26282B88;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--ocra)}
+.card .k{font-size:14.5px;color:var(--bas2);margin-top:4px}
+.card .n{font:400 24px/1.15 var(--h);margin-top:2px}
+.card dl{margin:16px 0 0;display:grid;gap:0}
+.card dl div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed #26282B40}
+.card dt{color:var(--bas2);font-size:15px}
+.card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.card dd.vuoto{font-weight:400;color:var(--bas3)}
+.send{display:grid;gap:10px;margin-top:16px}
+.send .btn{width:100%}
+.note{font-size:15px;color:var(--bas2);line-height:1.5}
+.alt{font-size:15.5px;color:var(--bas2);margin-top:4px}
+.alt a{color:var(--bas);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+
+.ft{background:var(--bas);color:#CFC9BE;padding-block:56px 64px;font-size:16px;line-height:1.6}
+.ft .w{display:grid;gap:26px}
+.ft b{display:block;font:400 26px/1.1 var(--h);color:var(--trav);margin-bottom:6px}
+.ft a{color:var(--trav);text-underline-offset:4px}
+.ft h3{font:600 15px/1.4 var(--b);color:var(--trav);margin-bottom:4px;letter-spacing:0}
+.ft .sm{font-size:14.5px;color:#A9A397;grid-column:1/-1}
+
+@media (min-width:700px){
+  .tr{grid-template-columns:1fr 1fr;column-gap:48px}
+  .vs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+}
+@media (min-width:960px){
+  .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h s" "p s" "c s" "l s";column-gap:clamp(32px,5vw,80px);align-items:start}
+  .hero h1{align-self:end;padding-top:clamp(20px,4vw,60px)}
+  .spine{justify-self:center;width:min(142px,100%);margin-top:10px}
+  .lab{display:block;position:absolute;left:calc(100% + 6px);font-size:14.5px;color:var(--bas2);white-space:nowrap;padding-left:30px}
+  .lab::before{content:"";position:absolute;left:0;top:50%;width:22px;height:1px;background:#26282B66}
+  .vs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vs li{padding:70px 0 0;border-top:2px solid var(--bas)}
+  .vs li::before{top:16px}
+  .bk{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+  .ft .w{grid-template-columns:1.2fr 1fr 1fr}
+}
+@media (min-width:960px) and (max-width:1180px){
+  .bk{grid-template-columns:1fr 1fr}
+  .bk .right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .spine .vb,.js .spine .dk{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Sergio Colantoni" data-note="Anteprima preparata da Umbra. Nome, due studi e contatti sono quelli della tua pagina; trattamenti, giorni e orari degli studi e testi sono d’esempio. La richiesta parte dal WhatsApp di chi prenota: il sito non raccoglie dati.">
+
+<header class="top w">
+  <a class="logo" href="#top" aria-label="Sergio Colantoni, studio osteopatico: torna all’inizio"><b>Sergio Colantoni</b><span>Studio osteopatico</span></a>
+  <a class="pill" href="#prenota">Prenota</a>
+</header>
+
+<main id="top">
+<section class="hero w" aria-labelledby="h1">
+  <h1 id="h1" class="fx" style="--i:0">Due studi a Roma, le stesse mani.</h1>
+  <p class="sub fx" style="--i:2">Osteopatia, salute, benessere: in via dei Giordani e in via Magna Grecia. Scegli lo studio e il giorno più comodi e prenota con un messaggio su WhatsApp.</p>
+  <div class="go fx" style="--i:3"><a class="btn" href="#prenota">Scegli studio e giorno</a></div>
+  <ul class="sedi fx" style="--i:4">
+    <li><i aria-hidden="true"></i><div><b>Via dei Giordani 18</b><span>00199 Roma</span></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20dei%20Giordani%2018%2C%2000199%20Roma" target="_blank" rel="noopener" aria-label="Via dei Giordani 18 sulla mappa">Mappa</a></li>
+    <li><i aria-hidden="true"></i><div><b>Via Magna Grecia 30/A</b><span>00183 Roma</span></div><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Magna%20Grecia%2030%2FA%2C%2000183%20Roma" target="_blank" rel="noopener" aria-label="Via Magna Grecia 30/A sulla mappa">Mappa</a></li>
+  </ul>
+  <figure class="spine" aria-hidden="true">
+    <svg viewBox="40 20 140 650">
+<g class="vb" style="--k:0"><path class="bd" d="M75.7 572.5 L126.1 553.1 Q142.1 579.1 138.1 611.1 Q136.1 625.1 129.1 627.1 Q99.7 616.5 75.7 572.5Z"/><circle class="bd" cx="125.1" cy="636.1" r="4.2"/><circle class="bd" cx="119.1" cy="644.1" r="3.4"/></g>
+<g class="vb" style="--k:24"><g transform="translate(96.3 41.1) rotate(18.1)"><path d="M12.0 -3.5 L28.0 5.5 Q31.0 9.5 25.0 10.5 L12.0 3.7Z" class="pr"/><rect x="-14.0" y="-5.5" width="28.0" height="11.0" rx="3.7" class="bd"/></g></g>
+<g class="dk" style="--k:24"><rect transform="translate(93.4 50.3) rotate(16.6)" x="-11.2" y="-1.6" width="22.3" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:23"><g transform="translate(90.9 59.4) rotate(14.4)"><path d="M12.3 -3.6 L29.3 5.5 Q32.3 9.5 26.3 10.5 L12.3 3.9Z" class="pr"/><rect x="-14.3" y="-5.7" width="28.7" height="11.3" rx="3.8" class="bd"/></g></g>
+<g class="dk" style="--k:23"><rect transform="translate(88.8 68.6) rotate(11.4)" x="-11.5" y="-1.6" width="23.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:22"><g transform="translate(87.2 77.7) rotate(7.8)"><path d="M12.7 -3.7 L30.7 5.5 Q33.7 9.5 27.7 10.5 L12.7 4.0Z" class="pr"/><rect x="-14.7" y="-5.8" width="29.3" height="11.7" rx="3.9" class="bd"/></g></g>
+<g class="dk" style="--k:22"><rect transform="translate(86.3 86.9) rotate(3.8)" x="-11.8" y="-1.6" width="23.7" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:21"><g transform="translate(86.0 96.0) rotate(-0.5)"><path d="M13.0 -3.8 L32.0 5.5 Q35.0 9.5 29.0 10.5 L13.0 4.1Z" class="pr"/><rect x="-15.0" y="-6.0" width="30.0" height="12.0" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:21"><rect transform="translate(86.4 105.1) rotate(-4.7)" x="-12.2" y="-1.6" width="24.3" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:20"><g transform="translate(87.5 114.3) rotate(-8.6)"><path d="M13.3 -3.9 L33.3 5.5 Q36.3 9.5 30.3 10.5 L13.3 4.2Z" class="pr"/><rect x="-15.3" y="-6.2" width="30.7" height="12.3" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:20"><rect transform="translate(89.2 123.4) rotate(-12.1)" x="-12.5" y="-1.6" width="25.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:19"><g transform="translate(91.4 132.6) rotate(-14.9)"><path d="M13.7 -4.1 L34.7 5.5 Q37.7 9.5 31.7 10.5 L13.7 4.3Z" class="pr"/><rect x="-15.7" y="-6.3" width="31.3" height="12.7" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:19"><rect transform="translate(94.0 141.7) rotate(-17.0)" x="-12.8" y="-1.6" width="25.7" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:18"><g transform="translate(96.9 150.9) rotate(-18.3)"><path d="M14.0 -4.2 L36.0 5.5 Q39.0 9.5 33.0 10.5 L14.0 4.4Z" class="pr"/><rect x="-16.0" y="-6.5" width="32.0" height="13.0" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:18"><rect transform="translate(100.2 160.8) rotate(-14.9)" x="-13.5" y="-1.6" width="27.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:17"><g transform="translate(102.9 170.8) rotate(-14.8)"><path d="M15.0 -4.8 L39.0 12.1 Q42.0 16.1 36.0 17.1 L15.0 5.1Z" class="pr"/><rect x="-17.0" y="-7.5" width="34.0" height="15.0" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:17"><rect transform="translate(105.7 181.7) rotate(-14.4)" x="-14.2" y="-1.6" width="28.5" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:16"><g transform="translate(108.4 192.5) rotate(-13.8)"><path d="M15.5 -4.9 L40.2 12.1 Q43.2 16.1 37.2 17.1 L15.5 5.2Z" class="pr"/><rect x="-17.5" y="-7.6" width="34.9" height="15.3" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:16"><rect transform="translate(111.0 203.3) rotate(-13.0)" x="-14.7" y="-1.6" width="29.4" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:15"><g transform="translate(113.4 214.2) rotate(-11.9)"><path d="M15.9 -5.0 L41.4 12.1 Q44.4 16.1 38.4 17.1 L15.9 5.3Z" class="pr"/><rect x="-17.9" y="-7.8" width="35.8" height="15.5" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:15"><rect transform="translate(115.6 225.0) rotate(-10.6)" x="-15.1" y="-1.6" width="30.3" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:14"><g transform="translate(117.5 235.8) rotate(-9.2)"><path d="M16.4 -5.1 L42.5 12.1 Q45.5 16.1 39.5 17.1 L16.4 5.4Z" class="pr"/><rect x="-18.4" y="-7.9" width="36.7" height="15.8" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:14"><rect transform="translate(119.1 246.7) rotate(-7.6)" x="-15.6" y="-1.6" width="31.2" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:13"><g transform="translate(120.3 257.5) rotate(-5.8)"><path d="M16.8 -5.1 L43.7 12.1 Q46.7 16.1 40.7 17.1 L16.8 5.5Z" class="pr"/><rect x="-18.8" y="-8.0" width="37.6" height="16.1" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:13"><rect transform="translate(121.3 268.3) rotate(-3.9)" x="-16.0" y="-1.6" width="32.1" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:12"><g transform="translate(121.8 279.2) rotate(-2.0)"><path d="M17.3 -5.2 L44.9 12.1 Q47.9 16.1 41.9 17.1 L17.3 5.6Z" class="pr"/><rect x="-19.3" y="-8.2" width="38.5" height="16.4" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:12"><rect transform="translate(122.0 290.0) rotate(-0.0)" x="-16.5" y="-1.6" width="33.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:11"><g transform="translate(121.8 300.8) rotate(2.0)"><path d="M17.7 -5.3 L46.1 12.1 Q49.1 16.1 43.1 17.1 L17.7 5.7Z" class="pr"/><rect x="-19.7" y="-8.3" width="39.5" height="16.6" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:11"><rect transform="translate(121.3 311.7) rotate(3.9)" x="-17.0" y="-1.6" width="33.9" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:10"><g transform="translate(120.3 322.5) rotate(5.8)"><path d="M18.2 -5.4 L47.3 12.1 Q50.3 16.1 44.3 17.1 L18.2 5.7Z" class="pr"/><rect x="-20.2" y="-8.5" width="40.4" height="16.9" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:10"><rect transform="translate(119.1 333.3) rotate(7.6)" x="-17.4" y="-1.6" width="34.8" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:9"><g transform="translate(117.5 344.2) rotate(9.2)"><path d="M18.6 -5.5 L48.5 12.1 Q51.5 16.1 45.5 17.1 L18.6 5.8Z" class="pr"/><rect x="-20.6" y="-8.6" width="41.3" height="17.2" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:9"><rect transform="translate(115.6 355.0) rotate(10.6)" x="-17.9" y="-1.6" width="35.7" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:8"><g transform="translate(113.4 365.8) rotate(11.9)"><path d="M19.1 -5.5 L49.6 12.1 Q52.6 16.1 46.6 17.1 L19.1 5.8Z" class="pr"/><rect x="-21.1" y="-8.6" width="42.2" height="17.2" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:8"><rect transform="translate(111.0 376.7) rotate(13.0)" x="-18.3" y="-1.6" width="36.6" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:7"><g transform="translate(108.4 387.5) rotate(13.8)"><path d="M19.5 -5.5 L50.8 12.1 Q53.8 16.1 47.8 17.1 L19.5 5.8Z" class="pr"/><rect x="-21.5" y="-8.6" width="43.1" height="17.2" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:7"><rect transform="translate(105.7 398.3) rotate(14.4)" x="-18.8" y="-1.6" width="37.5" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:6"><g transform="translate(102.9 409.2) rotate(14.8)"><path d="M20.0 -5.5 L52.0 12.1 Q55.0 16.1 49.0 17.1 L20.0 5.8Z" class="pr"/><rect x="-22.0" y="-8.6" width="44.0" height="17.2" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:6"><rect transform="translate(99.4 421.6) rotate(22.0)" x="-20.0" y="-1.6" width="40.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:5"><g transform="translate(94.4 434.0) rotate(21.0)"><path d="M22.0 -6.7 L46.0 4.4 Q49.0 8.4 43.0 9.4 L22.0 7.1Z" class="pr"/><rect x="-24.0" y="-10.5" width="48.0" height="21.0" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:5"><rect transform="translate(89.4 448.0) rotate(18.1)" x="-21.5" y="-1.6" width="43.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:4"><g transform="translate(85.4 462.0) rotate(13.4)"><path d="M23.0 -6.9 L47.5 4.4 Q50.5 8.4 44.5 9.4 L23.0 7.3Z" class="pr"/><rect x="-25.0" y="-10.8" width="50.0" height="21.5" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:4"><rect transform="translate(82.9 476.0) rotate(7.1)" x="-22.5" y="-1.6" width="45.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:3"><g transform="translate(82.0 490.0) rotate(-0.0)"><path d="M24.0 -7.0 L49.0 4.4 Q52.0 8.4 46.0 9.4 L24.0 7.5Z" class="pr"/><rect x="-26.0" y="-11.0" width="52.0" height="22.0" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:3"><rect transform="translate(82.9 504.0) rotate(-7.1)" x="-23.5" y="-1.6" width="47.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:2"><g transform="translate(85.4 518.0) rotate(-13.4)"><path d="M25.0 -7.2 L50.5 4.4 Q53.5 8.4 47.5 9.4 L25.0 7.7Z" class="pr"/><rect x="-27.0" y="-11.2" width="54.0" height="22.5" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:2"><rect transform="translate(89.4 532.0) rotate(-18.1)" x="-24.5" y="-1.6" width="49.0" height="3.2" rx="1.6"/></g>
+<g class="vb" style="--k:1"><g transform="translate(94.4 546.0) rotate(-21.0)"><path d="M26.0 -7.4 L52.0 4.4 Q55.0 8.4 49.0 9.4 L26.0 7.8Z" class="pr"/><rect x="-28.0" y="-11.5" width="56.0" height="23.0" rx="4.0" class="bd"/></g></g>
+<g class="dk" style="--k:1"><rect transform="translate(99.7 559.8) rotate(-21.0)" x="-24.0" y="-1.6" width="48.0" height="3.2" rx="1.6"/></g>
+    </svg>
+    <span class="lab" style="top:9%">cervicale</span>
+    <span class="lab" style="top:39%">dorsale</span>
+    <span class="lab" style="top:70%">lombare</span>
+    <span class="lab" style="top:88%">sacro</span>
+  </figure>
+</section>
+
+<section class="sec w" id="trattamenti" aria-labelledby="h-t" style="padding-top:0">
+  <div class="sh">
+    <h2 id="h-t">Quando si viene in studio</h2>
+    <p>Alcuni dei motivi più comuni, a titolo d’esempio. Si parte sempre da una valutazione: se serve il parere di un medico o di un altro specialista, te lo dico subito.</p>
+  </div>
+  <dl class="tr">
+    <div><dt>Schiena e zona lombare</dt><dd>Rigidità al risveglio, fastidi che tornano, la schiena che si blocca nei movimenti di tutti i giorni.</dd></div>
+    <div><dt>Collo e spalle</dt><dd>Tensioni da scrivania, da telefono, da tante ore alla guida.</dd></div>
+    <div><dt>Postura e lavoro</dt><dd>Per chi passa la giornata seduto o in piedi e vuole capire come si muove.</dd></div>
+    <div><dt>Sport e movimento</dt><dd>Prima di riprendere un’attività, o dopo un periodo di allenamenti intensi.</dd></div>
+    <div><dt>Gravidanza e dopo il parto</dt><dd>Un trattamento manuale dolce, in accordo con chi ti segue durante la gravidanza.</dd></div>
+    <div><dt>Articolazioni</dt><dd>Anca, ginocchio, caviglia: quando un movimento non è più libero come prima.</dd></div>
+  </dl>
+</section>
+
+<section class="sec visit" aria-labelledby="h-v">
+  <div class="w">
+    <div class="sh"><h2 id="h-v">Come si svolge la prima visita</h2></div>
+    <ol class="vs">
+      <li><b>Colloquio</b><p>Mi racconti che cosa senti, da quando e che cosa lo peggiora. Se hai esami o referti, portali.</p></li>
+      <li><b>Valutazione</b><p>Osservo come ti muovi e valuto con le mani le zone in tensione.</p></li>
+      <li><b>Trattamento</b><p>Tecniche manuali adattate a te, alla tua età e a come stai quel giorno.</p></li>
+      <li><b>Indicazioni</b><p>Ti spiego che cosa ho trovato, ti lascio qualche consiglio pratico e decidiamo insieme se serve un altro incontro.</p></li>
+    </ol>
+    <p class="dur">La prima visita dura circa un’ora. Porta abiti comodi.</p>
+  </div>
+</section>
+
+<figure class="q" aria-labelledby="qc">
+  <div class="w">
+    <blockquote><p>«Il compito dell’osteopata non è cercare la malattia, ma ricercare la salute: chiunque è capace di trovare la malattia.»</p></blockquote>
+    <figcaption id="qc"><b>Andrew Taylor Still</b>, fondatore dell’osteopatia. La frase che apre la pagina dello studio.</figcaption>
+  </div>
+</figure>
+
+<section class="sec" id="prenota" aria-labelledby="h-p">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-p">Prenota nello studio che preferisci</h2>
+      <p>Tocca una mezza giornata in uno dei due studi, scegli il tipo di visita e manda la richiesta: ti arriva la conferma dell’orario su WhatsApp. Giorni e fasce orarie qui sotto sono d’esempio.</p>
+    </div>
+    <div class="bk">
+      <div class="st" data-s="g">
+        <h3>Via dei Giordani</h3><span class="ad">Via dei Giordani 18, 00199 Roma</span>
+        <table><caption class="sr" style="position:absolute;left:-9999px">Giorni di apertura dello studio di via dei Giordani</caption>
+          <thead><tr><th scope="col"><span style="position:absolute;left:-9999px">Giorno</span></th><th scope="col">mattina</th><th scope="col">pomeriggio</th></tr></thead>
+          <tbody id="tg"></tbody>
+        </table>
+      </div>
+      <div class="st" data-s="m">
+        <h3>Via Magna Grecia</h3><span class="ad">Via Magna Grecia 30/A, 00183 Roma</span>
+        <table><caption style="position:absolute;left:-9999px">Giorni di apertura dello studio di via Magna Grecia</caption>
+          <thead><tr><th scope="col"><span style="position:absolute;left:-9999px">Giorno</span></th><th scope="col">mattina</th><th scope="col">pomeriggio</th></tr></thead>
+          <tbody id="tm"></tbody>
+        </table>
+      </div>
+      <div class="right">
+        <div class="opts">
+          <fieldset><legend>Che visita?</legend>
+            <div class="seg" id="tipo"><button type="button" aria-pressed="true" data-v="una prima visita osteopatica">Prima visita</button><button type="button" aria-pressed="false" data-v="una visita di controllo">Controllo</button></div>
+          </fieldset>
+          <label class="fl">Nome e cognome<input id="nome" type="text" autocomplete="name" maxlength="50" placeholder="es. Marco Rossi"></label>
+          <label class="fl">Il motivo, in due parole <span>(facoltativo)</span><input id="mot" type="text" maxlength="90" placeholder="es. mal di schiena da qualche settimana"></label>
+        </div>
+        <div>
+          <div class="card" aria-live="polite">
+            <p class="k">Richiesta di appuntamento</p>
+            <p class="n">Studio osteopatico Sergio Colantoni</p>
+            <dl>
+              <div><dt>Visita</dt><dd id="cv"></dd></div>
+              <div><dt>Quando</dt><dd id="cq"></dd></div>
+              <div><dt>Dove</dt><dd id="cd"></dd></div>
+              <div><dt>Nome</dt><dd id="cn"></dd></div>
+            </dl>
+          </div>
+          <div class="send">
+            <a class="btn" id="wa" href="https://wa.me/393396205407" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Invia la richiesta su WhatsApp</a>
+            <p class="note">Il messaggio si apre già scritto nel tuo WhatsApp: lo controlli e lo invii tu.</p>
+            <p class="alt">Preferisci chiamare? <a href="tel:+393396205407">339 620 5407</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="w">
+    <div><b>Sergio Colantoni</b>Studio osteopatico. Osteopatia, salute, benessere.</div>
+    <div><h3>Studi</h3>Via dei Giordani 18, 00199 Roma<br>Via Magna Grecia 30/A, 00183 Roma</div>
+    <div><h3>Contatti</h3>Telefono e WhatsApp <a href="tel:+393396205407">339 620 5407</a><br><a href="mailto:info@sergiocolantoni.it?subject=Informazioni%20dal%20sito">info@sergiocolantoni.it</a></div>
+    <p class="sm">Partita IVA e dati professionali: da inserire. Informativa sulla privacy.</p>
+  </div>
+</footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Due studi, un solo sito, la prenotazione già divisa per sede.</h2>
+    <ul>
+      <li><b>Il sito</b>Studi, trattamenti, prima visita e contatti, con i tuoi testi e la tua frase di Still in apertura.</li>
+      <li><b>Prenotazione per studio</b>Chi prenota sceglie sede, giorno e tipo di visita: il messaggio ti arriva su WhatsApp già completo.</li>
+      <li><b>Contenuti aggiornabili</b>Giorni e fasce dei due studi li cambi in un minuto quando cambiano, e così i trattamenti.</li>
+      <li><b>Logo, se serve</b>Partiamo dal tuo, preparato per il web, o lo ridisegniamo con te.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Sergio Colantoni. Trattamenti, giorni, orari e testi sono d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393396205407';
+  var S={g:{n:'via dei Giordani',a:'Via dei Giordani 18, 00199 Roma'},m:{n:'via Magna Grecia',a:'Via Magna Grecia 30/A, 00183 Roma'}};
+  var D=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],F=['mattina','pomeriggio'],FO=['9–13','14–19'];
+  /* giorni d'esempio: [mattina, pomeriggio] per studio */
+  var A={g:[[1,1],[0,0],[0,1],[1,0],[1,1],[0,0]],m:[[0,0],[1,1],[1,0],[0,1],[0,0],[1,0]]};
+  var sel={s:'m',d:1,f:0};
+  function rows(s){return A[s].map(function(r,d){return '<tr><th scope="row">'+D[d].slice(0,3)+'</th>'+r.map(function(on,f){
+    return on?'<td><button type="button" data-s="'+s+'" data-d="'+d+'" data-f="'+f+'" aria-label="'+D[d]+' '+F[f]+', '+S[s].n+'" aria-pressed="false">'+FO[f]+'</button></td>':'<td class="no"><span aria-hidden="true">—</span><span style="position:absolute;left:-9999px">chiuso</span></td>'}).join('')+'</tr>'}).join('')}
+  $('tg').innerHTML=rows('g');$('tm').innerHTML=rows('m');
+  function one(id){var b=document.querySelector('#'+id+' [aria-pressed=true]');return b?b.getAttribute('data-v'):''}
+  function upd(){
+    document.querySelectorAll('.st td button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===sel.s&&+b.getAttribute('data-d')===sel.d&&+b.getAttribute('data-f')===sel.f)});
+    var tipo=one('tipo'),nome=$('nome').value.trim(),mot=$('mot').value.trim(),q=D[sel.d]+' '+F[sel.f];
+    $('cv').textContent=tipo==='una visita di controllo'?'Visita di controllo':'Prima visita osteopatica';
+    $('cq').textContent=q+', '+FO[sel.f].replace('–',' – ');
+    $('cd').textContent=S[sel.s].a;
+    $('cn').textContent=nome||'il tuo nome';$('cn').className=nome?'':'vuoto';
+    var t='Buongiorno, '+(nome?'sono '+nome+'. V':'v')+'orrei prenotare '+tipo+' nello studio di '+S[sel.s].a.split(',')[0]+'. Mi andrebbe bene '+q.toLowerCase()+' ('+FO[sel.f]+').'+(mot?' Motivo: '+mot+'.':'')+' Grazie!';
+    $('wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
+  }
+  document.querySelector('.bk').addEventListener('click',function(e){var b=e.target.closest('.st td button');if(!b)return;sel={s:b.getAttribute('data-s'),d:+b.getAttribute('data-d'),f:+b.getAttribute('data-f')};upd()});
+  $('tipo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});upd()});
+  ['nome','mot'].forEach(function(id){$(id).addEventListener('input',upd)});
+  upd();
+})();
+</script>
+</body>
+</html>
