@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DINE Spicchi &amp; Brace · pizzeria e braceria a Santo Janni, Catanzaro</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Any;src:url(../lib/fonts/anybody-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{
+  /* cenere del forno, melanzana scura, cipolla rossa di Tropea, 'nduja, brace viva */
+  --cen:#E9E5E6; --cen2:#DCD5D7; --mel:#2B0E26; --mel2:#3E1838; --cip:#7E2F66; --cip2:#B65C98; --ndu:#C63B1B; --bra:#F28A2B; --bra2:#FFB25E;
+  --ink:#2B0E26; --mut:#62505C; --rule:#2B0E2622; --onm:#F4EBF0; --onm2:#CDB8C6;
+  --f:Any,system-ui,sans-serif; --pad:clamp(20px,4.6vw,64px);
+}
+body{font:400 17px/1.58 var(--f);font-stretch:100%;color:var(--ink);background:var(--cen)}
+:focus-visible{outline:3px solid var(--cip);outline-offset:3px}
+.dk :focus-visible{outline-color:var(--bra2)}
+.w{width:min(1240px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--f);font-stretch:132%;font-weight:820;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:0;font:700 16px/1 var(--f);font-stretch:112%;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--cip);color:#fff}
+.btn.p:hover{background:#6C2657}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.dk .btn.o{color:var(--onm);box-shadow:inset 0 0 0 2px #F4EBF066}
+.btn.wa{background:#1E8F4F;color:#fff}
+.btn svg{flex:none}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--cen) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font:850 25px/1 var(--f);font-stretch:150%;letter-spacing:.01em}
+.brand svg{width:34px;height:34px}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* apertura */
+.hero .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,4vw,64px);align-items:center;padding-block:clamp(26px,5vw,70px) clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(40px,5.4vw,84px);font-stretch:128%}
+.hero h1 .s2{color:var(--cip)}
+.hero .lead{margin-top:22px;max-width:44ch;font-size:clamp(17px,1.35vw,19.5px);color:#47343F}
+.now{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 16px 9px 12px;border-radius:999px;background:#fff;font-weight:600;font-size:15.5px}
+.now i{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
+.now.on i{background:#1E8F4F;box-shadow:0 0 0 4px #1E8F4F2a}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mark{position:relative;justify-self:center;width:min(100%,500px)}
+.mark svg{width:100%;height:auto;overflow:visible}
+.mark p{text-align:center;color:var(--mut);font-size:14.5px;margin-top:6px}
+/* la regia: i quattro spicchi si chiudono, poi uno si alza dalla brace */
+.wg{transition:transform 1.25s cubic-bezier(.16,1,.3,1),opacity .7s ease;transition-delay:calc(var(--d)*110ms + 250ms)}
+.js .wg{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.js.is-in .wg{opacity:1;transform:none}
+.lift{transition:transform 1s cubic-bezier(.34,1.56,.64,1) 1.35s}
+.js .lift{transform:translate(0,0)}
+.js.is-in .lift{transform:translate(17px,-17px)}
+.glow{opacity:0;transition:opacity 1.6s ease 1.5s}
+.js.is-in .glow{opacity:1}
+.spk{opacity:0}
+.js.is-in .spk{animation:spk 2.2s ease-out forwards;animation-delay:calc(1.7s + var(--d)*.22s)}
+@keyframes spk{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--sx),-90px)}}
+
+/* la carta */
+.dk{background:var(--mel);color:var(--onm)}
+.sec{padding-block:clamp(64px,9vw,128px)}
+.carta h2{font-size:clamp(38px,5.4vw,80px);color:#fff}
+.carta .intro{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+.carta .intro p{max-width:46ch;color:var(--onm2)}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,420px);margin-top:30px;padding:5px;border-radius:999px;background:var(--mel2)}
+.sw:before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bra);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.sw[data-v=brace]:before{transform:translateX(100%)}
+.sw button{position:relative;min-height:52px;border:0;background:none;border-radius:999px;font:800 18px/1 var(--f);font-stretch:130%;color:var(--onm);cursor:pointer;transition:color .3s}
+.sw button[aria-pressed=true]{color:var(--mel)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:36px}
+.col h3{font-size:clamp(24px,2.4vw,32px);color:var(--bra);font-stretch:125%}
+.col .sub{color:var(--onm2);font-size:15.5px;margin-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:17px 0;border-bottom:1px solid #F4EBF01f}
+.it:first-of-type{margin-top:14px;border-top:1px solid #F4EBF01f}
+.it b{font:760 20px/1.2 var(--f);font-stretch:118%;color:#fff}
+.it span{grid-column:1;color:var(--onm2);font-size:15.5px}
+.it em{grid-row:1;grid-column:2;font:700 18px/1.2 var(--f);font-style:normal;font-variant-numeric:tabular-nums;color:var(--bra2);white-space:nowrap}
+.it.real b:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bra);margin-left:10px;vertical-align:middle;transform:translateY(-2px)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);margin-top:clamp(40px,5vw,64px)}
+.fc{background:var(--mel2);border-radius:26px;padding:clamp(22px,3vw,34px)}
+.fc small{display:block;color:var(--bra2);font-weight:700;font-size:15px}
+.fc h3{font-size:clamp(28px,3vw,42px);color:#fff;margin-top:10px}
+.fc p{color:var(--onm2);margin-top:12px;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{padding:8px 14px;border-radius:999px;background:#F4EBF014;color:var(--onm);font-size:15px}
+.legend{margin-top:26px;color:var(--onm2);font-size:15px;display:flex;align-items:center;gap:10px}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--bra);flex:none}
+
+/* il tavolo */
+.tav .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.tav h2{font-size:clamp(38px,5.4vw,80px)}
+.tav .lead{margin-top:16px;max-width:42ch;color:#47343F}
+.table{margin-top:28px;background:#fff;border-radius:28px;padding:18px 12px 12px}
+.table svg{width:100%;height:auto}
+.seat{cursor:pointer}
+.seat rect{transition:fill .3s,stroke .3s}
+.seat .pl{transition:opacity .35s,transform .35s;transform-box:fill-box;transform-origin:center}
+.seat:not(.on) .pl{opacity:0;transform:scale(.4)}
+.seat.on rect{fill:var(--cip)}
+.seat:focus-visible{outline:none}
+.seat:focus-visible rect{stroke:var(--ndu);stroke-width:4}
+.hint{color:var(--mut);font-size:14.5px;text-align:center;margin-top:6px}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0;background:#fff;border-radius:28px;padding:clamp(20px,3vw,34px)}
+.form h3{font:700 15.5px/1.2 var(--f);font-stretch:110%;letter-spacing:0;color:var(--mut);margin-bottom:10px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:52px;height:52px;border-radius:50%;border:0;background:var(--cen);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:118px;text-align:center;font:840 34px/1 var(--f);font-stretch:135%}
+.step output small{display:block;font:600 14px/1.3 var(--f);font-stretch:100%;color:var(--mut);margin-top:4px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.days button{flex:none;scroll-snap-align:start;width:66px;min-height:72px;border-radius:18px;border:2px solid var(--cen2);background:#fff;cursor:pointer;font:600 14px/1.2 var(--f);color:var(--ink);display:grid;place-content:center;gap:2px}
+.days button b{font:840 24px/1 var(--f);font-stretch:120%}
+.days button[aria-pressed=true]{background:var(--mel);border-color:var(--mel);color:#fff}
+.days button:disabled{opacity:.45;cursor:not-allowed;border-style:dashed}
+.days button small{font-size:12.5px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--cen2);background:#fff;font:650 16px/1 var(--f);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mel);border-color:var(--mel);color:#fff}
+.time{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.time output{font:840 34px/1 var(--f);font-stretch:135%;color:var(--cip)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:4px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--cip2),var(--ndu),var(--bra))}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--cip2),var(--ndu),var(--bra))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:#fff;border:4px solid var(--mel);box-shadow:0 4px 12px #2B0E2640}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--mel)}
+.scale{display:flex;justify-content:space-between;color:var(--mut);font-size:13.5px}
+label.f{display:grid;gap:8px;font:700 15.5px/1.2 var(--f);color:var(--mut)}
+label.f input{min-height:52px;border-radius:14px;border:2px solid var(--cen2);background:#fff;padding:0 14px;font:500 17px var(--f);color:var(--ink)}
+label.f input:focus{border-color:var(--cip);outline:none}
+.msg{border-left:4px solid var(--bra);padding:4px 0 4px 16px;white-space:pre-line;font-size:16px;color:#47343F}
+.go{display:grid;gap:10px}
+.go .btn{width:100%;font-stretch:100%}
+.fine{font-size:14px;color:var(--mut)}
+
+/* dove */
+.dove .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:end}
+.dove h2{font-size:clamp(38px,4.6vw,70px);font-stretch:135%}
+.dove h2 span{display:block;color:var(--cip);white-space:nowrap}
+.dove .lead{margin-top:18px;max-width:46ch;color:#47343F}
+.hours{border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.hours div b{font-weight:700}
+.hours div.today{color:var(--cip);font-weight:700}
+.dove .cta{margin-top:26px}
+
+/* proposta */
+.kit h2{font-size:clamp(38px,5.4vw,80px);color:#fff;max-width:16ch}
+.kit .intro p{max-width:50ch;color:var(--onm2);margin-top:16px}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--bra);color:var(--mel);font:800 13.5px/1 var(--f);font-stretch:115%}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:clamp(36px,5vw,60px)}
+.card{background:var(--mel2);border-radius:28px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card header b{font:780 22px/1.1 var(--f);font-stretch:125%;color:#fff}
+.card p{color:var(--onm2);font-size:15.5px}
+.logo-l{background:var(--cen);border-radius:20px;display:grid;place-items:center;padding:clamp(26px,4vw,48px) 16px}
+.logo-l svg{width:min(100%,440px);height:auto}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini>div{border-radius:20px;display:grid;place-items:center;min-height:170px;padding:14px}
+.mini .d{background:var(--mel)}
+.mini .w2{background:#C99868}
+.mini svg{width:100%;height:auto;max-height:180px}
+.fac{border-radius:20px;overflow:hidden;background:#211F3B}
+.fac svg{width:100%;height:auto}
+.fac .v{opacity:0;transition:opacity .5s}
+.fac[data-v=lettere] .v1,.fac[data-v=cassonetto] .v2,.fac[data-v=bandiera] .v3{opacity:1}
+.kit .seg button{background:transparent;color:var(--onm);border-color:#F4EBF033}
+.kit .seg button[aria-pressed=true]{background:var(--bra);border-color:var(--bra);color:var(--mel)}
+.wide{grid-column:1/-1}
+.ins{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.ins h3{font-size:clamp(26px,2.8vw,40px);color:#fff}
+.ins p{color:var(--onm2);margin-top:12px}
+.ins .seg{margin-top:18px}
+
+@media (max-width:900px){
+  .hero .w,.tav .w,.dove .w,.ins{grid-template-columns:minmax(0,1fr)}
+  .mark{width:min(84%,380px)}
+  .cols{grid-template-columns:minmax(0,1fr);margin-top:26px}
+  .carta[data-v=spicchi] .c2,.carta[data-v=brace] .c1{display:none}
+  .feat,.kgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:901px){.sw{display:none}}
+@media (max-width:420px){
+  .top .btn{padding:0 14px}
+  .brand b{font-size:22px}
+  .mini>div{min-height:140px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wg,.lift,.glow{transition:none}
+  .js .wg{opacity:1;transform:none}
+  .js .lift{transform:translate(17px,-17px)}
+  .glow{opacity:1}
+  .spk{display:none}
+  .sw:before,.fac .v{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per DINE Spicchi &amp; Brace" data-note="Anteprima preparata da Umbra per DINE. Indirizzo, orari, telefono e piatti con il pallino arancione vengono dall'articolo di CatanzaroInforma; le altre voci, i prezzi e gli orari prenotabili sono d'esempio. Logo e insegna sono una proposta.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="mk" viewBox="0 0 160 160"><path d="M73 81V17A64 64 0 0 0 9 81z" fill="var(--m1)"/><path d="M73 87H9a64 64 0 0 0 64 64z" fill="var(--m1)"/><path d="M79 87v64a64 64 0 0 0 64-64z" fill="var(--m1)"/><path d="M87 73V9a64 64 0 0 1 64 64z" fill="var(--m2)"/><path d="M92 30l38 38M104 18l38 38M90 50l20 20" stroke="var(--m3)" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="DINE, torna su">
+      <svg viewBox="0 0 160 160" aria-hidden="true" style="--m1:#2B0E26;--m2:#F28A2B;--m3:#2B0E26"><use href="#mk"/></svg>
+      <b>DINE</b>
+    </a>
+    <a class="btn p" href="#tavolo">Prenota</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Spicchi dal forno</span></span><span class="ln"><span class="li" style="--i:2">a legna, tagli</span></span><span class="ln"><span class="li s2" style="--i:3">dalla brace.</span></span></h1>
+      <p class="lead fx" style="--i:4">DINE è la nuova pizzeria e braceria di Santo Janni, a Catanzaro: in viale Fiume Busento 17, con ampio spazio per parcheggiare vicino al locale.</p>
+      <p class="now fx" style="--i:5" id="now" aria-live="polite"><i></i><span>Dal martedì alla domenica dalle 19</span></p>
+      <div class="cta fx" style="--i:6">
+        <a class="btn p" href="#tavolo">Prenota il tavolo</a>
+        <a class="btn o" href="tel:+393447581844"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>344 758 1844</a>
+      </div>
+    </div>
+    <figure class="mark">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Il segno di DINE: un cerchio in quattro spicchi, uno sollevato e segnato dalla griglia">
+        <defs>
+          <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F28A2B" stop-opacity=".55"/><stop offset="1" stop-color="#F28A2B" stop-opacity="0"/></radialGradient>
+          <linearGradient id="em" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C63B1B"/><stop offset=".6" stop-color="#F28A2B"/><stop offset="1" stop-color="#FFB25E"/></linearGradient>
+          <clipPath id="cq"><path d="M206 194V34a160 160 0 0 1 160 160z"/></clipPath>
+        </defs>
+        <circle cx="200" cy="200" r="186" fill="none" stroke="#2B0E26" stroke-opacity=".14" stroke-width="2"/>
+        <ellipse class="glow" cx="300" cy="96" rx="130" ry="120" fill="url(#gl)"/>
+        <g class="wg" style="--d:0;--x:-60px;--y:-50px;--r:-14deg"><path d="M194 194V34A160 160 0 0 0 34 194z" fill="#2B0E26"/><path d="M194 56a138 138 0 0 0-138 138" fill="none" stroke="#E9E5E6" stroke-opacity=".28" stroke-width="3"/></g>
+        <g class="wg" style="--d:1;--x:-60px;--y:60px;--r:12deg"><path d="M194 206H34a160 160 0 0 0 160 160z" fill="#2B0E26"/><path d="M56 206a138 138 0 0 0 138 138" fill="none" stroke="#E9E5E6" stroke-opacity=".28" stroke-width="3"/></g>
+        <g class="wg" style="--d:2;--x:60px;--y:60px;--r:-12deg"><path d="M206 206v160a160 160 0 0 0 160-160z" fill="#2B0E26"/><path d="M206 344a138 138 0 0 0 138-138" fill="none" stroke="#E9E5E6" stroke-opacity=".28" stroke-width="3"/></g>
+        <g class="wg" style="--d:3;--x:70px;--y:-70px;--r:16deg"><g class="lift">
+          <path d="M206 194V34a160 160 0 0 1 160 160z" fill="url(#em)"/>
+          <g clip-path="url(#cq)" stroke="#2B0E26" stroke-width="9" stroke-linecap="round" opacity=".82"><path d="M196 92 310 206M236 52l130 130M206 152l50 50"/></g>
+          <path d="M206 56a138 138 0 0 1 138 138" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+        </g></g>
+        <g fill="#F28A2B"><circle class="spk" cx="300" cy="70" r="4" style="--d:0;--sx:-14px"/><circle class="spk" cx="330" cy="96" r="3" style="--d:1;--sx:12px"/><circle class="spk" cx="270" cy="58" r="2.5" style="--d:2;--sx:-6px"/></g>
+      </svg>
+      <p class="fx" style="--i:7">Proposta di marchio: quattro spicchi, uno passato sulla brace.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="dk carta sec" id="carta" data-v="spicchi" aria-labelledby="h-c" data-dark>
+  <div class="w">
+    <div class="intro">
+      <h2 id="h-c">Spicchi o brace?</h2>
+      <p>La carta si sfoglia dal telefono, anche seduti al tavolo. Qui c'è un assaggio: nel sito vero la aggiornate voi, piatto per piatto.</p>
+    </div>
+    <div class="sw" id="sw" data-v="spicchi" role="group" aria-label="Scegli la parte della carta">
+      <button type="button" aria-pressed="true" data-v="spicchi">Spicchi</button>
+      <button type="button" aria-pressed="false" data-v="brace">Brace</button>
+    </div>
+    <div class="cols">
+      <div class="col c1">
+        <h3>La linea 4spicchi</h3>
+        <p class="sub">Dal forno a legna, dalla Margherita alla Kalabrian.</p>
+        <div class="it real"><b>Margherita</b><em>7,00 €</em><span>pomodoro, fiordilatte, basilico</span></div>
+        <div class="it"><b>Marinara</b><em>6,00 €</em><span>pomodoro, aglio, origano, olio extravergine</span></div>
+        <div class="it"><b>Diavola</b><em>8,00 €</em><span>pomodoro, fiordilatte, salame piccante</span></div>
+        <div class="it"><b>Ortolana alla brace</b><em>8,50 €</em><span>fiordilatte e verdure passate sulla griglia</span></div>
+        <div class="it"><b>Silana</b><em>9,50 €</em><span>patate, salsiccia, provola</span></div>
+        <div class="it real"><b>Kalabrian</b><em>10,00 €</em><span>'nduja di Spilinga e cipolla rossa di Tropea caramellata</span></div>
+      </div>
+      <div class="col c2">
+        <h3>Dalla brace</h3>
+        <p class="sub">I tagli grandi si pesano al tavolo, da dividere.</p>
+        <div class="it real"><b>Fiorentina</b><em>a peso</em><span>per due o più, cottura a vostra scelta</span></div>
+        <div class="it real"><b>Tomahawk</b><em>a peso</em><span>il taglio con l'osso lungo, da dividere</span></div>
+        <div class="it real"><b>Filetto</b><em>22,00 €</em><span>di manzo, alla brace</span></div>
+        <div class="it"><b>Salsiccia alla brace</b><em>9,00 €</em><span>con patate al forno</span></div>
+        <div class="it"><b>Costine di maiale</b><em>12,00 €</em><span>cotte lente, poi finite sulla griglia</span></div>
+        <div class="it"><b>Grigliata per due</b><em>36,00 €</em><span>salsiccia, costine, pancetta e verdure</span></div>
+      </div>
+    </div>
+    <div class="feat">
+      <article class="fc">
+        <small>Per cominciare</small>
+        <h3>Il Nuvolotto</h3>
+        <p>Il maritozzo salato passato sulla brace, in tre farciture. Da dividere mentre arrivano le pizze.</p>
+        <div class="chips" aria-label="Farciture d'esempio"><span>'nduja e stracciatella</span><span>porchetta e cipolla di Tropea</span><span>salsiccia e friarielli</span></div>
+      </article>
+      <article class="fc">
+        <small>Solo la domenica, dalle 12 alle 15</small>
+        <h3>La pasta fatta a mano</h3>
+        <p>Con il ragù di manzo e maiale e il pecorino romano: il pranzo della domenica, solo come servizio al tavolo.</p>
+      </article>
+    </div>
+    <p class="legend"><i></i>Con il pallino i piatti citati nell'articolo di apertura. Le altre voci, le farciture e i prezzi sono d'esempio.</p>
+  </div>
+</section>
+
+<section class="tav sec" id="tavolo" aria-labelledby="h-t">
+  <div class="w">
+    <div>
+      <h2 id="h-t">Quanti siete?</h2>
+      <p class="lead">Come al telefono: persone e orario. Qui si sceglie in un attimo e la richiesta arriva a DINE su WhatsApp già scritta, pronta da confermare.</p>
+      <div class="table">
+        <svg viewBox="0 0 400 230" id="tbl" aria-label="Il tavolo: tocca una sedia per cambiare il numero di persone"></svg>
+        <p class="hint">Tocca le sedie per dire quanti siete.</p>
+      </div>
+    </div>
+    <div class="form" aria-live="polite">
+      <div><h3>Persone</h3>
+        <div class="step"><button type="button" id="mn" aria-label="Una persona in meno"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><output id="pp">4<small>persone</small></output><button type="button" id="pl" aria-label="Una persona in più"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M11 4v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+      </div>
+      <div><h3 id="h-g">Giorno</h3><div class="days" id="days" role="group" aria-labelledby="h-g"></div></div>
+      <div id="srv" hidden><h3>Servizio</h3><div class="seg" id="sv" role="group" aria-label="Pranzo o cena"><button type="button" aria-pressed="false" data-v="pranzo">Pranzo</button><button type="button" aria-pressed="true" data-v="cena">Cena</button></div></div>
+      <div>
+        <div class="time"><h3 id="h-o">Orario</h3><output id="tm">20:30</output></div>
+        <input type="range" id="rg" min="0" max="14" step="1" value="6" aria-labelledby="h-o" aria-valuetext="20:30">
+        <div class="scale" id="sc"><span>19:00</span><span>22:30</span></div>
+      </div>
+      <div><h3>Cosa vi va?</h3><div class="seg" id="ws" role="group" aria-label="Cosa vi va"><button type="button" aria-pressed="false" data-v="la pizza">Pizza</button><button type="button" aria-pressed="false" data-v="la brace">Brace</button><button type="button" aria-pressed="true" data-v="un po' di tutto">Un po' di tutto</button></div></div>
+      <label class="f">A che nome<input id="nm" autocomplete="name" placeholder="Il tuo nome" maxlength="40"></label>
+      <label class="f">Note (facoltative)<input id="nt" placeholder="Seggiolone, allergie, una Fiorentina da tenere da parte…" maxlength="90"></label>
+      <p class="msg" id="msg"></p>
+      <div class="go">
+        <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Manda su WhatsApp</a>
+        <a class="btn o" href="tel:+393447581844">Chiama 344 758 1844</a>
+      </div>
+      <p class="fine">DINE risponde con la conferma. Giorni, servizi e orari seguono gli orari d'apertura; gli orari prenotabili sono d'esempio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dove sec" aria-labelledby="h-d" style="padding-top:0">
+  <div class="w">
+    <div>
+      <h2 id="h-d">Viale Fiume Busento 17<span>Santo Janni</span></h2>
+      <p class="lead">Quartiere Santo Janni, Catanzaro. Si parcheggia facilmente: c'è ampio spazio vicino al locale, anche quando si arriva in tanti.</p>
+      <div class="cta">
+        <a class="btn p" href="https://www.google.com/maps/search/?api=1&amp;query=Viale%20Fiume%20Busento%2017%2C%20Catanzaro" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <a class="btn o" href="tel:+393447581844">Chiama</a>
+      </div>
+    </div>
+    <div class="hours" id="hrs">
+      <div data-d="2"><b>Martedì</b><span>19:00 – 23:30</span></div>
+      <div data-d="3"><b>Mercoledì</b><span>19:00 – 23:30</span></div>
+      <div data-d="4"><b>Giovedì</b><span>19:00 – 23:30</span></div>
+      <div data-d="5"><b>Venerdì</b><span>19:00 – 23:30</span></div>
+      <div data-d="6"><b>Sabato</b><span>19:00 – 23:30</span></div>
+      <div data-d="0"><b>Domenica</b><span>12:00 – 15:00 · 19:00 – 23:30</span></div>
+      <div data-d="1"><b>Lunedì</b><span>chiuso</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dk kit sec" aria-labelledby="h-k" data-dark>
+  <div class="w">
+    <div class="intro">
+      <span class="pill">Proposta</span>
+      <h2 id="h-k" style="margin-top:18px">Lo stesso segno, dalla carta all'insegna.</h2>
+      <p>Avete appena aperto: è il momento in cui un marchio chiaro serve di più. Quattro spicchi e uno passato sulla brace dicono subito cosa si mangia da DINE, sul sito come sulla facciata.</p>
+    </div>
+    <div class="kgrid">
+      <article class="card">
+        <header><b>Il marchio</b><span class="pill">Proposta</span></header>
+        <div class="logo-l">
+          <svg viewBox="0 0 560 170" role="img" aria-label="Logo proposto: il segno a quattro spicchi accanto alla scritta DINE, spicchi e brace">
+            <use href="#mk" x="0" y="5" width="160" height="160" style="--m1:#2B0E26;--m2:#F28A2B;--m3:#2B0E26"/>
+            <text x="186" y="104" font-family="Any" font-weight="860" font-size="78" style="font-stretch:150%" fill="#2B0E26">DINE</text>
+            <text x="189" y="140" font-family="Any" font-weight="600" font-size="21" style="font-stretch:125%" fill="#7E2F66" letter-spacing="1.5">spicchi &amp; brace</text>
+          </svg>
+        </div>
+        <p>Il segno funziona da solo, come icona del sito e sui social, e con la scritta, sull'insegna e sulla carta. Due colori: melanzana e brace.</p>
+      </article>
+      <article class="card">
+        <header><b>Sul tagliere e in negativo</b><span class="pill">Proposta</span></header>
+        <div class="mini">
+          <div class="d"><svg viewBox="0 0 160 160" aria-label="Il segno in negativo, su fondo scuro" role="img" style="--m1:#E9E5E6;--m2:#F28A2B;--m3:#2B0E26;max-width:150px"><use href="#mk"/></svg></div>
+          <div class="w2"><svg viewBox="0 0 200 160" role="img" aria-label="Il segno marchiato a fuoco su un tagliere di legno">
+            <defs><filter id="burn" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+            <rect x="8" y="14" width="184" height="132" rx="18" fill="#D9AE7C"/>
+            <g stroke="#B98552" stroke-width="2" fill="none" opacity=".7"><path d="M16 40c50-8 110 10 170-4M14 70c60 6 110-12 176 2M16 102c40-10 120 12 172-2M18 128c60-6 100 8 166-4"/></g>
+            <circle cx="176" cy="30" r="7" fill="#C99868"/>
+            <g filter="url(#burn)" opacity=".86"><use href="#mk" x="58" y="28" width="96" height="96" style="--m1:#4A2412;--m2:#4A2412;--m3:#D9AE7C"/></g>
+          </svg></div>
+        </div>
+        <p>In negativo per i fondi scuri; marchiato a fuoco sui taglieri su cui arrivano i tagli alla brace.</p>
+      </article>
+      <article class="card wide">
+        <div class="ins">
+          <div class="fac" id="fac" data-v="lettere">
+            <svg viewBox="0 0 800 460" role="img" aria-label="La facciata di DINE la sera, con l'insegna proposta">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23214A"/><stop offset="1" stop-color="#6B3B5A"/></linearGradient>
+                <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0"/><stop offset="1" stop-color="#F0A24E"/></linearGradient>
+                <radialGradient id="fire" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#FFF2B0"/><stop offset=".45" stop-color="#FF9A2E"/><stop offset="1" stop-color="#B8321A"/></radialGradient>
+                <filter id="halo" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+                <radialGradient id="spill" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#FFB25E" stop-opacity=".38"/><stop offset="1" stop-color="#FFB25E" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="800" height="460" fill="url(#sky)"/>
+              <rect x="0" y="34" width="800" height="126" fill="#D3CBC8"/>
+              <rect x="0" y="34" width="800" height="8" fill="#BDB3B1"/>
+              <g><rect x="64" y="58" width="84" height="74" fill="#5E5560"/><rect x="58" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="132" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="54" y="130" width="104" height="5" fill="#A79D9B"/></g>
+              <g><rect x="258" y="58" width="84" height="74" fill="#6E6150"/><rect x="252" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="326" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="248" y="130" width="104" height="5" fill="#A79D9B"/><rect x="268" y="66" width="64" height="58" fill="#F6C98A" opacity=".55"/></g>
+              <g><rect x="458" y="58" width="84" height="74" fill="#5E5560"/><rect x="452" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="526" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="448" y="130" width="104" height="5" fill="#A79D9B"/></g>
+              <g><rect x="652" y="58" width="84" height="74" fill="#5E5560"/><rect x="646" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="720" y="54" width="22" height="82" fill="#8A9A8E"/><rect x="642" y="130" width="104" height="5" fill="#A79D9B"/></g>
+              <rect x="0" y="160" width="800" height="76" fill="#3A2735"/>
+              <rect x="0" y="236" width="800" height="164" fill="#2B1F29"/>
+              <rect x="40" y="252" width="270" height="140" rx="3" fill="url(#win)"/>
+              <g stroke="#7A4A2A" stroke-width="2"><path d="M100 252v26M175 252v26M250 252v26"/></g>
+              <g fill="#FFF3D6"><path d="M88 278h24l-4 10H92z"/><path d="M163 278h24l-4 10h-16z"/><path d="M238 278h24l-4 10h-16z"/></g>
+              <g fill="#8A4E2C"><rect x="64" y="338" width="70" height="7" rx="3"/><rect x="72" y="345" width="5" height="40"/><rect x="121" y="345" width="5" height="40"/><rect x="178" y="338" width="100" height="7" rx="3"/><rect x="186" y="345" width="5" height="40"/><rect x="265" y="345" width="5" height="40"/></g>
+              <g fill="#B76A3E"><rect x="60" y="326" width="16" height="12" rx="3"/><rect x="122" y="326" width="16" height="12" rx="3"/><rect x="178" y="326" width="16" height="12" rx="3"/><rect x="262" y="326" width="16" height="12" rx="3"/></g>
+              <rect x="171" y="252" width="6" height="140" fill="#2B1F29" opacity=".6"/>
+              <rect x="490" y="252" width="270" height="140" rx="3" fill="url(#win)"/>
+              <path d="M520 392V330a105 70 0 0 1 210 0v62z" fill="#A8542E"/>
+              <path d="M520 392V330a105 70 0 0 1 210 0v62z" fill="none" stroke="#7E3A20" stroke-width="3"/>
+              <g stroke="#7E3A20" stroke-width="2" opacity=".7"><path d="M540 300h170M528 322h194M522 346h206M521 370h208"/><path d="M590 300v22M660 300v22M560 322v24M625 322v24M690 322v24"/></g>
+              <path d="M580 392v-26a45 34 0 0 1 90 0v26z" fill="#2A120C"/>
+              <path d="M586 392v-22a39 28 0 0 1 78 0v22z" fill="url(#fire)"/>
+              <path d="M606 392c-4-14 8-18 6-30 10 8 14 18 10 30zM632 392c-6-12 6-22 2-34 12 10 18 24 12 34z" fill="#FFF2B0" opacity=".85"/>
+              <rect x="621" y="252" width="6" height="58" fill="#2B1F29" opacity=".6"/>
+              <rect x="350" y="252" width="100" height="148" fill="#1A1218"/>
+              <rect x="358" y="260" width="84" height="140" fill="url(#win)" opacity=".7"/>
+              <rect x="428" y="318" width="5" height="34" rx="2" fill="#2B1F29"/>
+              <use href="#mk" x="382" y="282" width="36" height="36" style="--m1:#2B0E26;--m2:#F28A2B;--m3:#2B0E26"/>
+              <rect x="0" y="400" width="800" height="60" fill="#2A2630"/>
+              <rect x="0" y="400" width="800" height="4" fill="#4A4552"/>
+              <ellipse cx="400" cy="404" rx="430" ry="30" fill="url(#spill)"/>
+              <g><path d="M318 400l6-34h30l6 34z" fill="#5B4652"/><circle cx="339" cy="352" r="22" fill="#4F6B4C"/><circle cx="326" cy="362" r="14" fill="#5D7D59"/><path d="M440 400l6-34h30l6 34z" fill="#5B4652"/><circle cx="461" cy="352" r="22" fill="#4F6B4C"/><circle cx="474" cy="362" r="14" fill="#5D7D59"/></g>
+              <g><rect x="22" y="300" width="5" height="160" fill="#6E6A78"/><rect x="4" y="262" width="42" height="42" rx="6" fill="#1F5FB0" stroke="#fff" stroke-width="3"/><text x="25" y="296" text-anchor="middle" font-family="Any" font-weight="800" font-size="30" fill="#fff">P</text></g>
+              <g class="v v1">
+                <text x="420" y="222" text-anchor="middle" font-family="Any" font-weight="860" font-size="66" style="font-stretch:150%" fill="#FFB25E" filter="url(#halo)" opacity=".9">DINE</text>
+                <text x="420" y="222" text-anchor="middle" font-family="Any" font-weight="860" font-size="66" style="font-stretch:150%" fill="#FFF4E6">DINE</text>
+                <use href="#mk" x="196" y="168" width="58" height="58" style="--m1:#FFF4E6;--m2:#F28A2B;--m3:#3A2735"/>
+              </g>
+              <g class="v v2">
+                <rect x="140" y="168" width="520" height="60" rx="8" fill="#FFB25E" filter="url(#halo)" opacity=".35"/>
+                <rect x="140" y="168" width="520" height="60" rx="8" fill="#2B0E26" stroke="#4E2346" stroke-width="3"/>
+                <use href="#mk" x="152" y="172" width="52" height="52" style="--m1:#F4EBF0;--m2:#F28A2B;--m3:#2B0E26"/>
+                <text x="214" y="213" font-family="Any" font-weight="860" font-size="40" style="font-stretch:150%" fill="#F4EBF0">DINE</text>
+                <text x="404" y="209" font-family="Any" font-weight="600" font-size="22" style="font-stretch:118%" fill="#FFB25E">spicchi &amp; brace</text>
+              </g>
+              <g class="v v3">
+                <text x="400" y="216" text-anchor="middle" font-family="Any" font-weight="860" font-size="46" style="font-stretch:150%" fill="#F4EBF0">DINE</text>
+                <rect x="764" y="150" width="10" height="74" fill="#1A1218"/>
+                <rect x="684" y="160" width="82" height="6" fill="#1A1218"/>
+                <rect x="708" y="164" width="8" height="8" fill="#1A1218"/>
+                <circle cx="712" cy="216" r="46" fill="#FFB25E" filter="url(#halo)" opacity=".45"/>
+                <circle cx="712" cy="216" r="44" fill="#2B0E26" stroke="#4E2346" stroke-width="3"/>
+                <use href="#mk" x="680" y="184" width="64" height="64" style="--m1:#F4EBF0;--m2:#F28A2B;--m3:#2B0E26"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <span class="pill">Proposta</span>
+            <h3 style="margin-top:14px">L'insegna, vista la sera.</h3>
+            <p>Tre modi di portare DINE sulla facciata: provateli. Misure, materiali e permessi si definiscono con l'insegnista; noi gli passiamo i file pronti.</p>
+            <div class="seg" id="ivs" role="group" aria-label="Tipo di insegna">
+              <button type="button" aria-pressed="true" data-v="lettere">Lettere luminose</button>
+              <button type="button" aria-pressed="false" data-v="cassonetto">Cassonetto</button>
+              <button type="button" aria-pressed="false" data-v="bandiera">A bandiera</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il kit d'apertura di DINE: sito, prenotazioni e marchio.</h2>
+    <ul>
+      <li><b>Sito con la carta</b>Spicchi, brace e domenica a pranzo, leggibili dal telefono anche al tavolo, con orari e indicazioni.</li>
+      <li><b>Prenotazione guidata</b>Persone, giorno e orario scelti in pochi tocchi: la richiesta vi arriva su WhatsApp già scritta.</li>
+      <li><b>Contenuti che aggiornate voi</b>Piatti, prezzi, chiusure e serate speciali si cambiano dal telefono in un minuto.</li>
+      <li><b>Marchio e insegna, se servono</b>Il segno definitivo in tutte le versioni e i file pronti per l'insegnista e la tipografia.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per DINE Spicchi &amp; Brace. Piatti non citati nell'articolo, farciture, prezzi e orari prenotabili sono d'esempio; logo e insegna sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393447581844';
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],G3=['dom','lun','mar','mer','gio','ven','sab'];
+  var MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+
+  /* ora di Catanzaro */
+  function rome(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
+    var d=new Date(p.year,p.month-1,p.day,12);return{d:d,dow:d.getDay(),m:(p.hour%24)*60+p.minute}}
+  var R=rome();
+
+  /* stato di oggi */
+  (function(){var w=R.dow,m=R.m,t,on=false,nx=function(){var n=(w+1)%7;return n===1?'martedì':'domani'};
+    if(w===1)t='Oggi è lunedì, giorno di chiusura: ci vediamo martedì dalle 19';
+    else if(w===0&&m<720)t='Oggi aperti a pranzo dalle 12 e a cena dalle 19';
+    else if(w===0&&m<900){t='Aperti adesso per il pranzo, fino alle 15';on=true}
+    else if(m<1140)t='Stasera apriamo alle 19';
+    else if(m<1410){t='Aperti adesso, fino alle 23:30';on=true}
+    else t='Per stasera abbiamo chiuso: '+(nx()==='martedì'?'ci vediamo martedì':'domani')+' dalle 19';
+    $('now').querySelector('span').textContent=t;$('now').classList.toggle('on',on);
+    var td=document.querySelector('#hrs [data-d="'+w+'"]');if(td)td.classList.add('today');
+  })();
+
+  /* carta: spicchi o brace */
+  $('sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');
+    [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});this.setAttribute('data-v',v);$('carta').setAttribute('data-v',v)});
+
+  /* il tavolo */
+  var N=12,n=4,svg=$('tbl'),ns='http://www.w3.org/2000/svg';
+  var pos=[];for(var i=0;i<6;i++){pos.push([58+i*57,28,0]);pos.push([58+i*57,202,1])}
+  var h='<rect x="34" y="52" width="332" height="126" rx="18" fill="#E6C9A3"/><rect x="34" y="52" width="332" height="126" rx="18" fill="none" stroke="#C9A27A" stroke-width="3"/>'+
+    '<g stroke="#D6B48C" stroke-width="2" opacity=".8"><path d="M44 82h312M44 114h312M44 146h312"/></g>'+
+    '<g id="card" transform="translate(200 115)"><path d="M-64 -24h128l8 44h-144z" fill="#fff" stroke="#2B0E26" stroke-opacity=".2"/><text y="-4" text-anchor="middle" font-family="Any" font-weight="800" font-size="13" style="font-stretch:130%" fill="#7E2F66">RISERVATO</text><text id="cn" y="13" text-anchor="middle" font-family="Any" font-weight="600" font-size="12" fill="#2B0E26">a nome di…</text></g>';
+  pos.forEach(function(p,k){var y=p[2]?p[1]:p[1];var py=p[2]?158:72;
+    h+='<g class="seat" data-k="'+k+'" tabindex="0" role="button" aria-label="Sedia '+(k+1)+'"><rect x="'+(p[0]-20)+'" y="'+(y-16)+'" width="40" height="32" rx="10" fill="#fff" stroke="#2B0E26" stroke-opacity=".35" stroke-width="2"/>'+
+      '<g class="pl"><circle cx="'+p[0]+'" cy="'+py+'" r="17" fill="#fff" stroke="#2B0E26" stroke-opacity=".18"/><path d="M'+p[0]+' '+py+'v-11a11 11 0 0 1 11 11z" fill="#F28A2B"/></g></g>'});
+  svg.innerHTML=h;
+  var seats=[].slice.call(svg.querySelectorAll('.seat'));
+  function setN(v){n=Math.max(1,Math.min(N,v));seats.forEach(function(s,k){s.classList.toggle('on',k<n);s.setAttribute('aria-pressed',k<n)});$('pp').innerHTML=n+'<small>'+(n===1?'persona':'persone')+'</small>';$('mn').disabled=n<=1;$('pl').disabled=n>=N;msg()}
+  seats.forEach(function(s,k){function go(){setN(k+1===n?k:k+1)}s.addEventListener('click',go);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  $('mn').onclick=function(){setN(n-1)};$('pl').onclick=function(){setN(n+1)};
+
+  /* giorni: da oggi (se si fa ancora in tempo) per due settimane, lunedì chiuso */
+  var days=[],d0=new Date(R.d);
+  for(var k=0;days.length<14;k++){var x=new Date(d0.getTime()+k*864e5);if(k===0&&R.m>22*60+30)continue;days.push(x)}
+  var di=days.findIndex(function(x){return x.getDay()!==1}),srv='cena';
+  $('days').innerHTML=days.map(function(x,i){var cl=x.getDay()===1;var lab=i===0&&x.getDate()===d0.getDate()?'oggi':G3[x.getDay()];
+    return '<button type="button" '+(cl?'disabled ':'')+'aria-pressed="'+(i===di)+'" aria-label="'+GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+(cl?', chiuso':'')+'">'+lab+'<b>'+x.getDate()+'</b><small>'+(cl?'chiuso':MM[x.getMonth()].slice(0,3))+'</small></button>'}).join('');
+  $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;[].forEach.call(this.children,function(z){z.setAttribute('aria-pressed',z===b)});di=[].indexOf.call(this.children,b);slots()});
+  $('sv').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(z){z.setAttribute('aria-pressed',z===b)});srv=b.getAttribute('data-v');slots()});
+
+  /* orari prenotabili, ogni 15 minuti */
+  var SL=[];
+  function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+  function slots(){var sun=days[di].getDay()===0;$('srv').hidden=!sun;if(!sun)srv='cena';
+    var a=srv==='pranzo'?12*60:19*60,z=srv==='pranzo'?14*60:22*60+30;SL=[];for(var m=a;m<=z;m+=15)SL.push(m);
+    var rg=$('rg'),old=+rg.value;rg.max=SL.length-1;rg.value=Math.min(old,SL.length-1);if(srv==='cena'&&!rg.dataset.t){rg.value=6;rg.dataset.t=1}
+    $('sc').innerHTML='<span>'+hm(a)+'</span><span>'+hm(z)+'</span>';tm()}
+  function tm(){var t=hm(SL[+$('rg').value]);$('tm').textContent=t;$('rg').setAttribute('aria-valuetext',t);msg()}
+  $('rg').addEventListener('input',tm);
+  var what="un po' di tutto";
+  $('ws').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(z){z.setAttribute('aria-pressed',z===b)});what=b.getAttribute('data-v');msg()});
+  $('nm').addEventListener('input',msg);$('nt').addEventListener('input',msg);
+
+  function msg(){if(!SL.length)return;var x=days[di],nm=$('nm').value.trim(),nt=$('nt').value.trim();
+    $('cn').textContent=nm?('a nome '+nm).slice(0,22):'a nome di…';
+    var t='Ciao DINE! Vorrei prenotare un tavolo:\n• '+n+(n===1?' persona':' persone')+'\n• '+GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+(srv==='pranzo'?', a pranzo':'')+', alle '+hm(SL[+$('rg').value])+'\n• a nome '+(nm||'…')+'\nPensiamo a '+what+'.'+(nt?'\nNote: '+nt:'')+'\nGrazie!';
+    $('msg').textContent=t;$('wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+
+  setN(4);slots();
+
+  /* insegna */
+  $('ivs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(z){z.setAttribute('aria-pressed',z===b)});$('fac').setAttribute('data-v',b.getAttribute('data-v'))});
+})();
+</script>
+</body>
+</html>
