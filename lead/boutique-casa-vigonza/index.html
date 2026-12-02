@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boutique Casa · Casalinghi e regali di Natale a Vigonza</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Overlock;src:url(../lib/fonts/overlock-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Overlock;src:url(../lib/fonts/overlock-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Overlock;src:url(../lib/fonts/overlock-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Overlock;src:url(../lib/fonts/overlock-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Overlock;src:url(../lib/fonts/overlock-900-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:MSans;src:url(../lib/fonts/merriweather-sans-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  /* un negozio nuovo: salvia dell'insegna, carta kraft dei sacchetti, ottone delle lettere, nastro rosso ribes solo sui regali */
+  --sage:#34493B; --sage2:#4E6656; --sage3:#DDE5D8; --kraft:#CBA77A; --kraft2:#EBDDC6; --brass:#B8914A; --paper:#F6F7F2;
+  --rib:#A33B3B; --ink:#2A3A2F; --mut:#5B6B5F; --rule:#2A3A2F1f;
+  --h:Overlock,"Trebuchet MS",sans-serif; --b:MSans,system-ui,sans-serif; --pad:clamp(20px,4vw,56px);
+}
+body{font:400 17px/1.65 var(--b);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:900;line-height:1;letter-spacing:-.01em;text-wrap:balance;color:var(--sage)}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font:700 16px/1.2 var(--b);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s}
+.btn.sg{background:var(--sage);color:#fff}
+.btn.sg:hover{background:#2A3C30}
+.btn.ln{border-color:var(--sage);color:var(--sage);background:transparent}
+.btn.ln:hover{background:#34493B0d}
+.btn svg{flex:none}
+
+/* testata */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sage)}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{display:block;font:900 22px/1 var(--h)}
+.brand small{display:block;font:400 13.5px/1.3 var(--b);color:var(--mut);margin-top:2px}
+.top .btn{min-height:44px;padding:0 16px;font-size:15px}
+
+/* vetrina in apertura */
+.hero{padding-bottom:clamp(56px,8vw,110px)}
+.hero .w{display:grid;gap:clamp(18px,3vw,48px);align-items:center}
+.shop{width:100%;max-width:560px;justify-self:center}
+.shop svg{width:100%;height:auto;display:block}
+.lit{opacity:1}
+.js .lit{opacity:0}
+.js.is-in .lit{opacity:1;transition:opacity 1.6s ease .5s}
+.hero h1{font-size:clamp(46px,11vw,96px)}
+.hero p.lead{margin-top:18px;max-width:46ch;font-size:clamp(17px,1.4vw,19.5px);color:#3E4E43}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+/* regali */
+.gifts{background:#fff;border-top:1px solid var(--rule)}
+.gh h2{font-size:clamp(40px,5.6vw,72px)}
+.gh p{margin-top:12px;max-width:50ch;color:#3E4E43}
+.tags{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 10px;margin:22px -4px 0;scrollbar-width:none}
+.tags::-webkit-scrollbar{display:none}
+.tags button{flex:none;position:relative;min-height:48px;padding:0 18px 0 30px;border:0;background:var(--kraft2);color:var(--ink);font:900 17px/1 var(--h);cursor:pointer;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);border-radius:0 8px 8px 0}
+.tags button::before{content:"";position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #0000002a}
+.tags button[aria-pressed=true]{background:var(--sage);color:#fff}
+.tags button small{font:400 13px var(--b);margin-left:6px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin-top:18px}
+.card{display:flex;flex-direction:column;background:var(--paper);border-radius:16px;overflow:hidden}
+.card[hidden]{display:none}
+.pic{position:relative;background:var(--bg,var(--sage3));aspect-ratio:6/5}
+.pic svg.obj{position:absolute;inset:6% 8% 0;width:84%;height:94%}
+.pic::after{content:"";position:absolute;left:0;right:0;bottom:12%;height:2px;background:#00000014}
+.price{position:absolute;top:10px;right:10px;z-index:1;background:#FBF6EC;color:var(--ink);font:900 17px/1 var(--h);padding:8px 10px 8px 16px;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%);transform:rotate(4deg);box-shadow:0 1px 0 #0000001a}
+.card .tx{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font:900 19px/1.15 var(--h);color:var(--ink)}
+.card p{font-size:16px;line-height:1.42;color:var(--mut)}
+.card .add{margin-top:auto;padding-top:10px}
+.add button{width:100%;min-height:46px;border-radius:999px;border:2px solid var(--sage);background:transparent;color:var(--sage);font:700 14.5px/1.15 var(--b);cursor:pointer;padding:0 10px}
+.add button[aria-pressed=true]{background:var(--sage);color:#fff}
+.gfine{margin-top:16px;font-size:15px;color:var(--mut)}
+
+/* sacchetto */
+.bagbtn{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px 0 12px;border-radius:999px;border:0;background:var(--sage);color:#fff;font:700 15.5px/1 var(--b);cursor:pointer;box-shadow:0 14px 28px -14px #1F2B22cc;transform:translateY(160%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.bagbtn.on{transform:none}
+.bagbtn svg{width:30px;height:30px}
+.bagbtn b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--rib);font:700 13px/1 var(--b);padding:0 6px}
+.bagbtn.pop b{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.5)}}
+.fly{position:fixed;z-index:70;pointer-events:none}
+dialog.sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:90vh;border-radius:22px 22px 0 0;background:var(--paper);color:var(--ink);box-shadow:0 -20px 60px -20px #0006}
+dialog.sheet::backdrop{background:#1F2B2299}
+.sh{overflow-y:auto;max-height:90vh;padding:18px var(--pad) 24px}
+.sh header{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--paper);padding:10px 0;z-index:1}
+.sh h2{font-size:32px}
+.x{width:46px;height:46px;border-radius:50%;border:0;background:#2A3A2F12;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.items{display:grid;gap:8px;margin-top:6px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px 8px 8px}
+.it svg{width:56px;height:48px;background:var(--bg,var(--sage3));border-radius:10px}
+.it b{display:block;font:900 17px/1.15 var(--h)}
+.it span{font-size:15.5px;color:var(--mut)}
+.qt{display:flex;align-items:center;border-radius:999px;border:1.5px solid var(--rule)}
+.qt button{width:44px;height:44px;border:0;background:transparent;border-radius:50%;font:700 20px/1 var(--b);cursor:pointer;color:var(--ink)}
+.qt output{min-width:20px;text-align:center;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px 4px;font-weight:700}
+.tot b{font:900 26px/1 var(--h)}
+.fld{margin-top:18px;display:grid;gap:8px}
+.lbl{font:700 15.5px/1.3 var(--b)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.days button,.seg button{min-height:52px;border-radius:12px;border:1.5px solid #2A3A2F2a;background:#fff;color:var(--ink);cursor:pointer;font:400 14px/1.2 var(--b)}
+.days button b{display:block;font:900 20px/1 var(--h)}
+.days button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{min-height:48px;font-weight:700}
+.tog{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;font-weight:700}
+.tog input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#2A3A2F2e;position:relative;margin:0;flex:none;cursor:pointer;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px #0003}
+.tog input:checked{background:var(--rib)}
+.tog input:checked::after{transform:translateX(20px)}
+.tog span{font-weight:400;color:var(--mut);font-size:14.5px;display:block}
+.inp{width:100%;min-height:52px;border:1.5px solid #2A3A2F33;border-radius:12px;background:#fff;padding:10px 14px;font:400 17px/1.3 var(--b);color:var(--ink)}
+.inp:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 3px #34493B26}
+.err{color:var(--rib);font-weight:700;font-size:15px;margin-top:10px}
+.err:empty{display:none}
+.sh .send{display:grid;gap:8px;margin-top:16px}
+.empty{padding:22px 4px;color:var(--mut)}
+
+/* dove */
+.dv .w{display:grid;gap:clamp(28px,5vw,72px)}
+.dv h2{font-size:clamp(40px,5.6vw,72px)}
+.dv address{font-style:normal;margin-top:16px;font:400 22px/1.4 var(--h)}
+.map{margin-top:22px;border-radius:18px;overflow:hidden;background:var(--sage3)}
+.map svg{display:block;width:100%;height:auto}
+.lk{display:grid;margin-top:18px;border-top:1px solid var(--rule)}
+.lk a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:900 19px/1.2 var(--h)}
+.lk a span{font:400 15px var(--b);color:var(--mut);text-align:right}
+.hrs{background:#fff;border-radius:18px;padding:clamp(20px,3vw,30px);align-self:start}
+.hrs h3{font-size:30px}
+.hrs dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:14px 0 0}
+.hrs dt{color:var(--mut)}
+.hrs dd{margin:0;font-weight:600}
+.hrs p{margin-top:14px;font-size:15px;color:var(--mut)}
+
+/* proposta di logo */
+.brandp{background:var(--sage);color:#E4EBE1}
+.brandp h2{color:#fff;font-size:clamp(40px,5.6vw,72px)}
+.brandp .gh p{color:#C9D6C9}
+.bp{display:grid;gap:14px;margin-top:clamp(28px,4vw,48px)}
+.bp figure{position:relative;border-radius:16px;overflow:hidden;background:var(--paper)}
+.bp figure svg{display:block;width:100%;height:auto}
+.bp figcaption{padding:12px 16px 14px;color:var(--ink);font-size:15px;background:#fff}
+.bp figcaption b{font:900 17px var(--h);display:block}
+.pro{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--rib);color:#fff;font:700 12.5px/1 var(--b);padding:5px 9px;border-radius:999px}
+
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .days{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bp{grid-template-columns:1fr 1fr}
+  .bp .wide{grid-column:1/-1}
+}
+@media (min-width:980px){
+  .hero .w{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .hero h1{font-size:clamp(52px,4.6vw,66px)}
+  .hero{padding-top:clamp(10px,2vw,30px)}
+  .shop{order:2}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dv .w{grid-template-columns:1.1fr .9fr}
+  dialog.sheet{margin:0 0 0 auto;height:100vh;max-height:100vh;width:460px;border-radius:22px 0 0 22px}
+  .sh{max-height:100vh}
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .lit{opacity:1;transition:none}
+  .bagbtn{transition:none}
+  .bagbtn.pop b{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per Boutique Casa" data-note="Anteprima preparata da Umbra per Boutique Casa. Prodotti, prezzi e orari sono d'esempio, logo e insegna sono una proposta: con la vostra merce e le vostre foto diventa il sito vero. Il pulsante WhatsApp apre un messaggio già scritto al cellulare del negozio, senza inviarlo.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 64 64"><path d="M10 29L32 10l22 19v26a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#34493B"/><path d="M29.5 12h5v46h-5zM10 35.5h44v5H10z" fill="#C9A45C"/><path d="M32 38c-8-10-18-8-16-1 2 6 10 4 16 1zM32 38c8-10 18-8 16-1-2 6-10 4-16 1z" fill="#C9A45C"/><path d="M32 38l-7 13 3.5 1L32 41zM32 38l7 13-3.5 1L32 41z" fill="#B8914A"/><circle cx="32" cy="38" r="3.6" fill="#B8914A"/></symbol>
+  <symbol id="mark-l" viewBox="0 0 64 64"><path d="M10 29L32 10l22 19v26a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#F6F7F2"/><path d="M29.5 12h5v46h-5zM10 35.5h44v5H10z" fill="#C9A45C"/><path d="M32 38c-8-10-18-8-16-1 2 6 10 4 16 1zM32 38c8-10 18-8 16-1-2 6-10 4-16 1z" fill="#C9A45C"/><path d="M32 38l-7 13 3.5 1L32 41zM32 38l7 13-3.5 1L32 41z" fill="#B8914A"/><circle cx="32" cy="38" r="3.6" fill="#B8914A"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path fill="currentColor" d="M9.3 8.2c.3-.3.7-.3.9 0l.9 1.6c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.6.9c.3.2.3.6 0 .9-.9.9-2 1.1-3.3.4-1.6-.8-2.9-2.1-3.7-3.7-.6-1.3-.4-2.4.5-3.2z"/></symbol>
+  <symbol id="bag" viewBox="0 0 40 40"><path d="M7 13h26l-2 23H9z" fill="#CBA77A"/><path d="M7 13h26" stroke="#B08A5A" stroke-width="1.5"/><path d="M14 16v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M16 24l4 3 4-3" fill="none" stroke="#A33B3B" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <!-- oggetti -->
+  <symbol id="o-mug" viewBox="0 0 120 100"><ellipse cx="58" cy="90" rx="30" ry="4" fill="#0000001a"/><path d="M80 48c12 0 14 18 2 22" fill="none" stroke="#C98F2C" stroke-width="7" stroke-linecap="round"/><path d="M36 40h44v40c0 6-4 10-10 10H46c-6 0-10-4-10-10z" fill="#D9A43A"/><ellipse cx="58" cy="40" rx="22" ry="5" fill="#B07E24"/><ellipse cx="58" cy="41" rx="19" ry="3.6" fill="#5B3A1E"/><path d="M42 50v28" stroke="#F0C96E" stroke-width="4" stroke-linecap="round"/><path d="M50 28c-4-6 4-8 0-14M62 28c-4-6 4-8 0-14" stroke="#BFC9BF" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="o-candle" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="26" ry="4" fill="#0000001a"/><path d="M38 34h44v50c0 4-3 6-6 6H44c-3 0-6-2-6-6z" fill="#DCE7E2" fill-opacity=".85" stroke="#B9CBC3" stroke-width="2"/><path d="M41 46h38v38c0 2-2 3-4 3H45c-2 0-4-1-4-3z" fill="#F4EBDC"/><path d="M60 46v-8" stroke="#3A3A3A" stroke-width="2"/><path d="M60 22c5 6 6 10 3 14-2 3-6 3-7 0-2-4 0-8 4-14z" fill="#F2B23E"/><path d="M60 29c2 3 2 5 1 6" stroke="#FFE7A6" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="44" y="60" width="32" height="16" rx="2" fill="#CBA77A"/><path d="M49 66h22M52 71h16" stroke="#8C6A40" stroke-width="1.6"/></symbol>
+  <symbol id="o-towel" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="38" ry="4" fill="#0000001a"/><rect x="24" y="62" width="72" height="26" rx="4" fill="#8FA58C"/><path d="M24 70h72M24 80h72" stroke="#7A9177" stroke-width="2"/><rect x="28" y="38" width="64" height="26" rx="4" fill="#F3EEE4"/><path d="M28 44h64M28 58h64" stroke="#A33B3B" stroke-width="3"/><path d="M28 50h64" stroke="#A33B3B" stroke-width="1.4"/><path d="M58 36v54" stroke="#A33B3B" stroke-width="5"/><path d="M58 38c-8-10-20-6-14 0 4 4 10 2 14 0zM58 38c8-10 20-6 14 0-4 4-10 2-14 0z" fill="#A33B3B"/></symbol>
+  <symbol id="o-teapot" viewBox="0 0 120 100"><ellipse cx="58" cy="90" rx="34" ry="4" fill="#0000001a"/><path d="M84 56c10-4 16-12 18-20" stroke="#2F5754" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30 62c0-16 12-26 28-26s28 10 28 26c0 14-10 26-28 26S30 76 30 62z" fill="#2F5754"/><path d="M40 30c6-12 30-12 36 0" stroke="#3E4A48" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="38" rx="16" ry="5" fill="#264845"/><circle cx="58" cy="32" r="4" fill="#3E6B67"/><g fill="#3F6E69"><circle cx="44" cy="56" r="2"/><circle cx="52" cy="52" r="2"/><circle cx="60" cy="50" r="2"/><circle cx="68" cy="52" r="2"/><circle cx="76" cy="56" r="2"/><circle cx="40" cy="64" r="2"/><circle cx="48" cy="62" r="2"/><circle cx="56" cy="60" r="2"/><circle cx="64" cy="60" r="2"/><circle cx="72" cy="62" r="2"/><circle cx="80" cy="64" r="2"/></g><path d="M38 70c4 8 10 12 18 13" stroke="#4E807B" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="o-board" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="40" ry="4" fill="#0000001a"/><path d="M26 44c0-8 6-12 14-12h40c8 0 14 4 14 12v34c0 6-4 10-10 10H36c-6 0-10-4-10-10z" fill="#BC8A5C"/><path d="M54 22h12c3 0 4 2 4 4v8H50v-8c0-2 1-4 4-4z" fill="#BC8A5C"/><circle cx="60" cy="27" r="3" fill="#F6F7F2"/><path d="M34 48c10 4 20-2 30 2s20 0 28 2M32 62c12 4 22-2 34 2s18 0 26 2M34 76c10 2 24-2 34 0s16 0 22 0" stroke="#9C6C42" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="o-reed" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="22" ry="4" fill="#0000001a"/><path d="M60 46L40 8M60 46L52 4M60 46L66 6M60 46L78 10M60 46L86 18" stroke="#6B5236" stroke-width="2.2" stroke-linecap="round"/><path d="M48 52c0-6 4-8 8-8h8c4 0 8 2 8 8v32c0 3-2 6-6 6H54c-4 0-6-3-6-6z" fill="#B9783A"/><rect x="54" y="38" width="12" height="8" rx="2" fill="#2E2E2E"/><rect x="51" y="62" width="18" height="14" rx="2" fill="#F3EBDD"/><path d="M54 67h12M56 71h8" stroke="#8C6A40" stroke-width="1.4"/><path d="M52 52v28" stroke="#D9A066" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="o-moka" viewBox="0 0 120 100"><ellipse cx="56" cy="90" rx="30" ry="4" fill="#0000001a"/><path d="M38 60h36l6 28H32z" fill="#A9AEB0"/><path d="M45 60l-3 28M56 60v28M67 60l3 28" stroke="#8E9496" stroke-width="2"/><path d="M40 58h32v-4H40z" fill="#6F7577"/><path d="M42 54l4-26h20l4 26z" fill="#BFC4C6"/><path d="M50 28v26M62 28v26" stroke="#A3A9AB" stroke-width="2"/><path d="M46 28h20l-2-6H48z" fill="#8E9496"/><circle cx="56" cy="19" r="4" fill="#2E2E2E"/><path d="M70 34c10 0 12 4 12 10s-4 10-10 10" stroke="#2E2E2E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 30l-6-4" stroke="#A9AEB0" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="o-vase" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="22" ry="4" fill="#0000001a"/><path d="M60 40C56 24 48 14 40 8M60 40c4-16 14-24 24-26M60 40c-2-12 2-24 6-34" stroke="#7B6A55" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#F3EEE4"><circle cx="40" cy="8" r="5"/><circle cx="84" cy="14" r="5"/><circle cx="66" cy="6" r="5"/><circle cx="48" cy="16" r="4"/><circle cx="74" cy="22" r="4"/></g><path d="M52 40h16c0 6 8 12 8 26 0 16-6 24-16 24s-16-8-16-24c0-14 8-20 8-26z" fill="#8FA58C"/><path d="M50 52c0 6 4 6 4 12M66 50c2 6-2 8 0 14" stroke="#7A9177" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 62c-2 10 0 18 4 22" stroke="#B5C6B1" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="o-plaid" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="40" ry="4" fill="#0000001a"/><defs><pattern id="tar" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#A84A3C"/><path d="M0 4h16M4 0v16" stroke="#F3EEE4" stroke-width="2"/><path d="M0 11h16M11 0v16" stroke="#7E3328" stroke-width="3"/></pattern></defs><rect x="22" y="56" width="76" height="32" rx="6" fill="url(#tar)"/><rect x="26" y="34" width="68" height="26" rx="6" fill="url(#tar)"/><path d="M22 66h76M22 78h76" stroke="#00000014" stroke-width="2"/><path d="M98 60v24M101 62v20M95 61v22" stroke="#F3EEE4" stroke-width="1.4"/></symbol>
+  <symbol id="o-pot" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="40" ry="4" fill="#0000001a"/><rect x="16" y="52" width="12" height="8" rx="3" fill="#8C2F2F"/><rect x="92" y="52" width="12" height="8" rx="3" fill="#8C2F2F"/><path d="M26 48h68v30c0 6-4 10-10 10H36c-6 0-10-4-10-10z" fill="#A33B3B"/><path d="M24 48c0-6 16-10 36-10s36 4 36 10z" fill="#B44848"/><rect x="52" y="30" width="16" height="8" rx="4" fill="#C9A45C"/><path d="M32 54v24" stroke="#C25A5A" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="o-teaset" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="44" ry="4" fill="#0000001a"/><path d="M70 46c8-2 12-8 14-14" stroke="#F3EEE4" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M38 54c0-12 8-20 18-20s18 8 18 20c0 10-8 18-18 18s-18-8-18-18z" fill="#F7F4EE" stroke="#D8D2C4" stroke-width="1.5"/><path d="M39 56h34" stroke="#8FA58C" stroke-width="5"/><ellipse cx="56" cy="35" rx="10" ry="3" fill="#E6E0D4"/><circle cx="56" cy="30" r="3" fill="#8FA58C"/><path d="M40 46c-6-2-8 2-8 6s4 8 8 6" stroke="#E6E0D4" stroke-width="4" fill="none"/><path d="M18 74h22v8c0 4-3 6-6 6h-10c-3 0-6-2-6-6z" fill="#F7F4EE" stroke="#D8D2C4" stroke-width="1.5"/><path d="M18 77h22" stroke="#8FA58C" stroke-width="3"/><path d="M80 74h22v8c0 4-3 6-6 6H86c-3 0-6-2-6-6z" fill="#F7F4EE" stroke="#D8D2C4" stroke-width="1.5"/><path d="M80 77h22" stroke="#8FA58C" stroke-width="3"/><ellipse cx="29" cy="88" rx="14" ry="2.5" fill="#E6E0D4"/><ellipse cx="91" cy="88" rx="14" ry="2.5" fill="#E6E0D4"/></symbol>
+  <symbol id="o-glass" viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="44" ry="4" fill="#0000001a"/><g fill="#E9F1EF" fill-opacity=".75" stroke="#9EB5AF" stroke-width="1.8"><path d="M24 22h22c0 18-4 26-11 28-7-2-11-10-11-28z"/><path d="M49 14h22c0 18-4 26-11 28-7-2-11-10-11-28z"/><path d="M74 22h22c0 18-4 26-11 28-7-2-11-10-11-28z"/></g><g stroke="#9EB5AF" stroke-width="2" stroke-linecap="round"><path d="M35 50v36M60 42v44M85 50v36M28 86h14M53 86h14M78 86h14"/></g><path d="M28 26c0 8 1 12 3 16M53 18c0 8 1 12 3 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+
+<header class="w top">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Boutique Casa</b><small>Casalinghi e regali</small></span></a>
+  <a class="btn sg" href="https://wa.me/393774580594" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w">
+    <div class="shop" aria-hidden="true">
+      <svg viewBox="0 0 520 380">
+        <defs>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4DA"/><stop offset="1" stop-color="#F3D9A4"/></linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient>
+          <clipPath id="win"><rect x="58" y="116" width="270" height="210"/></clipPath>
+        </defs>
+        <rect x="16" y="10" width="488" height="352" rx="6" fill="#E9E6DC"/>
+        <rect x="36" y="26" width="448" height="62" rx="4" fill="#34493B"/>
+        <use href="#mark-l" x="58" y="33" width="46" height="46"/>
+        <text x="118" y="68" font-family="Overlock,sans-serif" font-weight="900" font-size="32" fill="#E9D9B0">Boutique Casa</text>
+        <text x="460" y="66" font-family="Overlock,sans-serif" font-style="italic" font-size="16" fill="#C9D6C9" text-anchor="end">casalinghi e regali</text>
+        <rect x="48" y="106" width="290" height="230" rx="4" fill="#34493B"/>
+        <rect x="58" y="116" width="270" height="210" fill="#2C3B33"/>
+        <g class="lit" clip-path="url(#win)"><rect x="58" y="116" width="270" height="210" fill="url(#glow)"/><ellipse cx="193" cy="150" rx="150" ry="120" fill="url(#halo)"/></g>
+        <path d="M58 196h270M58 270h270" stroke="#B08A5A" stroke-width="5"/>
+        <use href="#o-teapot" x="66" y="136" width="84" height="70"/>
+        <use href="#o-candle" x="146" y="140" width="72" height="60"/>
+        <use href="#o-vase" x="208" y="126" width="96" height="80"/>
+        <use href="#o-mug" x="70" y="218" width="72" height="60"/>
+        <use href="#o-towel" x="134" y="214" width="86" height="64"/>
+        <use href="#o-pot" x="216" y="212" width="96" height="70"/>
+        <use href="#o-glass" x="74" y="282" width="80" height="46"/>
+        <use href="#o-board" x="170" y="282" width="70" height="46"/>
+        <use href="#o-moka" x="250" y="280" width="64" height="48"/>
+        <path d="M64 120l60 0-50 60z" fill="#fff" opacity=".12"/>
+        <rect x="356" y="106" width="118" height="256" rx="4" fill="#34493B"/>
+        <rect x="368" y="118" width="94" height="130" fill="#2C3B33"/>
+        <g class="lit"><rect x="368" y="118" width="94" height="130" fill="url(#glow)" opacity=".85"/></g>
+        <rect x="368" y="258" width="94" height="94" fill="#2F4136"/>
+        <rect x="446" y="268" width="6" height="40" rx="3" fill="#C9A45C"/>
+        <path d="M392 150v-14h46v14" stroke="#B8914A" stroke-width="1.5" fill="none"/>
+        <rect x="390" y="150" width="50" height="24" rx="3" fill="#F6F7F2"/>
+        <text x="415" y="167" font-family="Overlock,sans-serif" font-weight="900" font-size="13" fill="#34493B" text-anchor="middle">Aperto</text>
+        <rect x="16" y="356" width="488" height="10" fill="#D5D0C3"/>
+        <path d="M470 356c0-26 6-30 14-34" stroke="#6E5A40" stroke-width="3" fill="none"/>
+        <path d="M478 300c10 2 18 10 18 20M486 314c-8-2-16 0-20 6M492 328c-10-4-22 0-26 8" stroke="#6F8E6A" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M462 334h36l-4 24h-28z" fill="#CBA77A"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <h1><span class="ln"><span class="li" style="--i:1">I regali di Natale,</span></span><span class="ln"><span class="li" style="--i:2">divisi per prezzo.</span></span></h1>
+      <p class="lead fx" style="--i:3">Casalinghi e idee regalo in Via Cavour 28 a Vigonza, aperti dal 30 novembre. Scegli dalla vetrina, te lo mettiamo da parte e passi a ritirarlo in negozio, già incartato.</p>
+      <div class="cta fx" style="--i:4"><a class="btn sg" href="#regali">Guarda i regali</a><a class="btn ln" href="#dove">Orari e indirizzo</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="gifts sec" id="regali" aria-labelledby="h-r">
+  <div class="w">
+    <div class="gh">
+      <h2 id="h-r">Scegli il budget, poi il regalo.</h2>
+      <p>Tocca “Mettilo da parte”: il regalo finisce nel sacchetto, e con un messaggio ce lo fai tenere in negozio fino al ritiro.</p>
+    </div>
+    <div class="tags" id="tags" role="group" aria-label="Fascia di prezzo">
+      <button type="button" aria-pressed="true" data-b="-1">Tutti</button>
+      <button type="button" aria-pressed="false" data-b="0">Fino a 15 €</button>
+      <button type="button" aria-pressed="false" data-b="1">15–30 €</button>
+      <button type="button" aria-pressed="false" data-b="2">30–60 €</button>
+      <button type="button" aria-pressed="false" data-b="3">Oltre 60 €</button>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="gfine">Prodotti e prezzi d'esempio, disegnati al posto delle foto.</p>
+  </div>
+</section>
+
+<section class="dv sec" id="dove" aria-labelledby="h-d">
+  <div class="w">
+    <div>
+      <h2 id="h-d">Ci trovi in Via Cavour 28.</h2>
+      <address>Via C. Cavour 28, Vigonza (PD)</address>
+      <div class="map">
+        <svg viewBox="0 0 600 260" role="img" aria-label="Mappa schematica con il negozio in Via Cavour 28">
+          <rect width="600" height="260" fill="#DDE5D8"/>
+          <g stroke="#F6F7F2" stroke-width="18" fill="none" stroke-linecap="round"><path d="M-10 150C120 140 220 160 330 146s200-20 290-6"/><path d="M200 -10c10 80 30 170 20 280"/><path d="M430 -10c-20 90 0 180-30 280"/></g>
+          <g stroke="#CBD6C6" stroke-width="8" fill="none"><path d="M-10 60c120 10 240-10 360 4"/><path d="M60 270c20-60 80-100 150-120"/></g>
+          <text x="300" y="138" font-family="MSans,sans-serif" font-size="14" fill="#5B6B5F" text-anchor="middle">Via C. Cavour</text>
+          <g transform="translate(318 146)"><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z" fill="#A33B3B"/><circle cy="-40" r="8" fill="#fff"/></g>
+          <rect x="350" y="76" width="160" height="40" rx="8" fill="#fff"/><text x="430" y="101" font-family="Overlock,sans-serif" font-weight="900" font-size="17" fill="#34493B" text-anchor="middle">Boutique Casa, n. 28</text>
+          <text x="16" y="246" font-family="MSans,sans-serif" font-size="12" fill="#5B6B5F">mappa schematica</text>
+        </svg>
+      </div>
+      <nav class="lk" aria-label="Contatti">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Camillo%20Cavour%2028%2C%20Vigonza%20PD" target="_blank" rel="noopener">Indicazioni stradali<span>apre Google Maps</span></a>
+        <a href="https://wa.me/393774580594" target="_blank" rel="noopener">WhatsApp<span>377 458 0594</span></a>
+        <a href="tel:+393774580594">Telefono<span>377 458 0594</span></a>
+      </nav>
+    </div>
+    <div class="hrs">
+      <h3>Orari di dicembre</h3>
+      <dl><dt>Lunedì</dt><dd>15:30 – 19:30</dd><dt>Mar – sab</dt><dd>9:00 – 12:30, 15:30 – 19:30</dd><dt>Domeniche</dt><dd>9:30 – 12:30, 15:30 – 19:00</dd><dt>24 dicembre</dt><dd>9:00 – 18:00, orario continuato</dd></dl>
+      <p>Orari d'esempio, da confermare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="brandp sec" id="logo" data-dark aria-labelledby="h-l">
+  <div class="w">
+    <div class="gh">
+      <h2 id="h-l">Una proposta di logo e insegna.</h2>
+      <p>Una casa incartata come un regalo: il segno si legge da lontano sull'insegna e funziona in piccolo su sacchetti, cartellini e profilo WhatsApp. È una proposta, da decidere insieme.</p>
+    </div>
+    <div class="bp">
+      <figure class="wide">
+        <svg viewBox="0 0 800 260" role="img" aria-label="Proposta di insegna: pannello verde salvia con il logo e la scritta Boutique Casa in color ottone">
+          <rect width="800" height="260" fill="#E9E6DC"/>
+          <rect x="40" y="40" width="720" height="130" rx="6" fill="#34493B"/>
+          <rect x="52" y="52" width="696" height="106" rx="3" fill="none" stroke="#B8914A" stroke-width="1.5" opacity=".7"/>
+          <use href="#mark-l" x="92" y="61" width="88" height="88"/>
+          <text x="208" y="116" font-family="Overlock,sans-serif" font-weight="900" font-size="58" fill="#E9D9B0">Boutique Casa</text>
+          <text x="210" y="149" font-family="Overlock,sans-serif" font-style="italic" font-size="22" fill="#C9D6C9">casalinghi e regali</text>
+          <rect x="40" y="170" width="720" height="90" fill="url(#glow)"/>
+          <path d="M40 226h720" stroke="#B08A5A" stroke-width="5"/>
+          <use href="#o-teapot" x="96" y="176" width="66" height="52"/>
+          <use href="#o-vase" x="200" y="170" width="72" height="58"/>
+          <use href="#o-pot" x="460" y="178" width="70" height="50"/>
+          <use href="#o-candle" x="560" y="180" width="56" height="46"/>
+          <use href="#o-mug" x="640" y="180" width="56" height="46"/>
+          <path d="M60 170v90M400 170v90M740 170v90" stroke="#34493B" stroke-width="12"/>
+        </svg>
+        <figcaption><b>L'insegna <span class="pro">Proposta</span></b>Pannello salvia, lettere in ottone, illuminazione dall'alto.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 260" role="img" aria-label="Proposta di logo su fondo chiaro e su fondo scuro">
+          <rect width="200" height="260" fill="#F6F7F2"/><rect x="200" width="200" height="260" fill="#34493B"/>
+          <use href="#mark" x="64" y="52" width="72" height="72"/>
+          <text x="100" y="160" font-family="Overlock,sans-serif" font-weight="900" font-size="30" fill="#34493B" text-anchor="middle">Boutique</text>
+          <text x="100" y="192" font-family="Overlock,sans-serif" font-weight="900" font-size="30" fill="#34493B" text-anchor="middle">Casa</text>
+          <use href="#mark-l" x="264" y="52" width="72" height="72"/>
+          <text x="300" y="160" font-family="Overlock,sans-serif" font-weight="900" font-size="30" fill="#E9D9B0" text-anchor="middle">Boutique</text>
+          <text x="300" y="192" font-family="Overlock,sans-serif" font-weight="900" font-size="30" fill="#E9D9B0" text-anchor="middle">Casa</text>
+        </svg>
+        <figcaption><b>Il logo <span class="pro">Proposta</span></b>Su fondo chiaro e su fondo salvia.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 260" role="img" aria-label="Proposta di sacchetto in carta kraft e cartellino del prezzo con il logo">
+          <rect width="400" height="260" fill="#DDE5D8"/>
+          <path d="M70 70h150l-10 170H80z" fill="#CBA77A"/><path d="M70 70h150" stroke="#B08A5A" stroke-width="3"/>
+          <path d="M110 80V58a35 35 0 0 1 70 0v22" fill="none" stroke="#8C6A40" stroke-width="6" stroke-linecap="round"/>
+          <use href="#mark" x="115" y="118" width="60" height="60"/>
+          <text x="145" y="204" font-family="Overlock,sans-serif" font-weight="900" font-size="20" fill="#34493B" text-anchor="middle">Boutique Casa</text>
+          <g transform="rotate(8 300 130)"><path d="M250 90h96v100h-96l-14-50z" fill="#F6F7F2"/><circle cx="252" cy="140" r="5" fill="#DDE5D8"/><path d="M247 140c-20-10-40-6-56 6" stroke="#A33B3B" stroke-width="2" fill="none"/><use href="#mark" x="282" y="100" width="34" height="34"/><text x="300" y="160" font-family="Overlock,sans-serif" font-weight="900" font-size="26" fill="#34493B" text-anchor="middle">24,90 €</text><text x="300" y="178" font-family="MSans,sans-serif" font-size="11" fill="#5B6B5F" text-anchor="middle">tagliere in ulivo</text></g>
+        </svg>
+        <figcaption><b>Sacchetto e cartellino <span class="pro">Proposta</span></b>Carta kraft, il segno in salvia, i prezzi scritti grandi.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<button class="bagbtn" id="bagbtn" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#bag"/></svg><span>Il tuo sacchetto</span><b id="bagn">0</b></button>
+
+<dialog class="sheet" id="sheet" aria-labelledby="h-b">
+  <div class="sh">
+    <header><h2 id="h-b">Il tuo sacchetto</h2><button class="x" type="button" id="close" aria-label="Chiudi il sacchetto"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+    <div class="items" id="items"></div>
+    <div class="tot" id="tot"></div>
+    <label class="tog"><input type="checkbox" id="wrap" checked><span>Confezione regalo<span>carta e nastro, senza costi in più</span></span></label>
+    <div class="fld"><span class="lbl" id="l-d">Quando passi a ritirarlo</span><div class="days" id="days" role="group" aria-labelledby="l-d"></div></div>
+    <div class="fld"><div class="seg" id="fas" role="group" aria-label="Fascia oraria"><button type="button" aria-pressed="false">La mattina</button><button type="button" aria-pressed="true">Il pomeriggio</button></div></div>
+    <div class="fld"><label class="lbl" for="nome">Il tuo nome</label><input class="inp" id="nome" autocomplete="name" maxlength="40"></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="send"><a class="btn sg" id="go" href="#" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Chiedi di metterlo da parte</a><p style="font-size:14.5px;color:var(--mut)">Si paga in negozio al ritiro. Ti rispondiamo su WhatsApp per confermare.</p></div>
+  </div>
+</dialog>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>La vetrina di Natale online, e un'immagine per il negozio nuovo.</h2>
+    <ul>
+      <li><b>Sito del negozio</b>Vetrina dei prodotti, orari, mappa e contatti, con le vostre foto.</li>
+      <li><b>Pagina regali di Natale</b>Regali divisi per prezzo e “mettilo da parte” su WhatsApp. Pronta in pochi giorni anche da sola.</li>
+      <li><b>Vetrina sempre aggiornata</b>Prodotti e prezzi che cambiate voi dal telefono, quando arriva merce nuova.</li>
+      <li><b>Logo e insegna</b>Logo, insegna, sacchetti e cartellini nello stesso stile, partendo dalla proposta che vedete qui.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Boutique Casa. Prodotti, prezzi e orari d'esempio; logo e insegna sono una proposta.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},WA='393774580594';
+  function eur(n){return n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var P=[
+    {n:'Tazza in gres',d:'Smaltata a mano, 350 ml, color senape.',p:9.9,o:'o-mug',bg:'#EFE3C8'},
+    {n:'Candela in vasetto',d:'Profumo cannella e arancia, 40 ore.',p:12.5,o:'o-candle',bg:'#DDE5D8'},
+    {n:'Strofinacci di cotone',d:'Set da due, righe rosse e salvia.',p:11.9,o:'o-towel',bg:'#F1E4E0'},
+    {n:'Teiera in ghisa',d:'0,8 litri, con filtro in acciaio.',p:29.9,o:'o-teapot',bg:'#DCE6E3'},
+    {n:'Tagliere in ulivo',d:'Un pezzo unico, da usare in tavola.',p:24.9,o:'o-board',bg:'#EFE3C8'},
+    {n:'Diffusore a bastoncini',d:'Legni di cedro, 100 ml.',p:19.9,o:'o-reed',bg:'#F1E4E0'},
+    {n:'Caffettiera moka',d:'Sei tazze, alluminio, per tutti i fornelli.',p:34.9,o:'o-moka',bg:'#DDE5D8'},
+    {n:'Vaso in ceramica',d:'Fatto a mano, smalto salvia colato.',p:39,o:'o-vase',bg:'#EFE3C8'},
+    {n:'Plaid in lana',d:'Quadri rossi, 130 × 170 cm, con frange.',p:49,o:'o-plaid',bg:'#DCE6E3'},
+    {n:'Cocotte in ghisa',d:'24 cm, smaltata, anche per il forno.',p:89,o:'o-pot',bg:'#F1E4E0'},
+    {n:'Servizio da tè per quattro',d:'Porcellana bianca con il filo salvia.',p:74,o:'o-teaset',bg:'#DDE5D8'},
+    {n:'Calici in cristallo',d:'Set da sei, per il vino delle feste.',p:64,o:'o-glass',bg:'#EFE3C8'}
+  ];
+  function band(p){return p<15?0:p<30?1:p<=60?2:3}
+  var bag={},band0=-1;
+  P.forEach(function(p){p.b=band(p.p)});
+    function grid(){$('grid').innerHTML=P.map(function(p,i){var on=!!bag[i];return '<article class="card"'+(band0>=0&&p.b!==band0?' hidden':'')+'><div class="pic" style="--bg:'+p.bg+'"><span class="price">'+eur(p.p)+'</span><svg class="obj" aria-hidden="true"><use href="#'+p.o+'"/></svg></div><div class="tx"><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="add"><button type="button" data-i="'+i+'" aria-pressed="'+on+'">'+(on?'Nel sacchetto':'Mettilo da parte')+'</button></div></div></article>'}).join('')}
+  $('tags').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});band0=+b.getAttribute('data-b');grid()});
+
+  function count(){return Object.keys(bag).reduce(function(s,k){return s+bag[k]},0)}
+  function total(){return Object.keys(bag).reduce(function(s,k){return s+bag[k]*P[k].p},0)}
+  function badge(pop){var n=count(),bb=$('bagbtn');$('bagn').textContent=n;bb.classList.toggle('on',n>0);bb.setAttribute('aria-label','Il tuo sacchetto, '+n+(n===1?' regalo':' regali'));if(pop){bb.classList.remove('pop');void bb.offsetWidth;bb.classList.add('pop')}}
+  function fly(btn){if(U.reduce)return;var card=btn.closest('.card'),svg=card.querySelector('svg.obj'),r=svg.getBoundingClientRect(),c=svg.cloneNode(true);c.classList.add('fly');c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.style.height=r.height+'px';d.body.appendChild(c);
+    var tx=innerWidth-14-150+15-(r.left+r.width/2),ty=innerHeight-14-27-(r.top+r.height/2);
+    var a=c.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+tx*.5+'px,'+(ty*.5-80)+'px) scale(.6)',opacity:1,offset:.55},{transform:'translate('+tx+'px,'+ty+'px) scale(.15)',opacity:.2}],{duration:750,easing:'cubic-bezier(.5,0,.6,1)'});a.onfinish=function(){c.remove();badge(true)}}
+  $('grid').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-i');
+    if(bag[i]){delete bag[i];badge(false)}else{bag[i]=1;fly(b);if(U.reduce)badge(true);else badge(false)}
+    b.setAttribute('aria-pressed',!!bag[i]);b.textContent=bag[i]?'Nel sacchetto':'Mettilo da parte';sheet()});
+
+  /* sacchetto */
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],G3=['dom','lun','mar','mer','gio','ven','sab'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var DAYS=[],t0=new Date();t0.setHours(12,0,0,0);for(var k=1;k<=6;k++){DAYS.push(new Date(t0.getTime()+k*864e5))}
+  var di=1,fi=1;
+  function days(){$('days').innerHTML=DAYS.map(function(x,i){return '<button type="button" aria-pressed="'+(i===di)+'">'+G3[x.getDay()]+' <b>'+x.getDate()+'</b>'+MM[x.getMonth()].slice(0,3)+'</button>'}).join('')}
+  function msg(){var ks=Object.keys(bag),L=['Ciao! Ho visto la vetrina sul sito: mi mettete da parte questi regali?'];
+    ks.forEach(function(k){var p=P[k],q=bag[k];L.push('- '+(q>1?q+' × ':'')+p.n+' ('+eur(p.p*q)+')')});
+    var x=DAYS[di];L.push('Totale: '+eur(total()),'Confezione regalo: '+($('wrap').checked?'sì':'no'),'Passo a ritirare: '+GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]+', '+(fi?'il pomeriggio':'la mattina'),'Nome: '+($('nome').value.trim()||'...'),'Grazie!');return L.join('\n')}
+  function sheet(){var ks=Object.keys(bag);
+    $('items').innerHTML=ks.length?ks.map(function(k){var p=P[k];return '<div class="it"><svg aria-hidden="true" style="--bg:'+p.bg+'"><use href="#'+p.o+'"/></svg><div><b>'+esc(p.n)+'</b><span>'+eur(p.p*bag[k])+'</span></div><div class="qt"><button type="button" data-k="'+k+'" data-d="-1" aria-label="'+(bag[k]>1?'Uno in meno':'Togli dal sacchetto')+'">'+(bag[k]>1?'−':'×')+'</button><output>'+bag[k]+'</output><button type="button" data-k="'+k+'" data-d="1" aria-label="Uno in più">+</button></div></div>'}).join(''):'<p class="empty">Il sacchetto è vuoto: tocca “Mettilo da parte” su un regalo.</p>';
+    $('tot').innerHTML=ks.length?'<span>Totale</span><b>'+eur(total())+'</b>':'';
+    $('go').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
+  }
+  $('items').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');bag[k]=Math.min(9,(bag[k]||0)+(+b.getAttribute('data-d')));if(bag[k]<=0)delete bag[k];badge(false);sheet();grid();
+    var nb=$('items').querySelector('[data-k="'+k+'"][data-d="'+b.getAttribute('data-d')+'"]');(nb||$('close')).focus();if(!count())close()});
+  $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;di=[].indexOf.call(this.children,b);days();sheet()});
+  $('fas').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fi=[].indexOf.call(this.children,b);[].forEach.call(this.children,function(x,i){x.setAttribute('aria-pressed',i===fi)});sheet()});
+  $('wrap').onchange=sheet;$('nome').oninput=function(){if(this.value.trim())$('err').textContent='';sheet()};
+  $('go').addEventListener('click',function(e){if(!$('nome').value.trim()){e.preventDefault();$('err').textContent='Scrivi il tuo nome: così sappiamo per chi mettere da parte il regalo.';$('nome').focus()}});
+  var dlg=$('sheet');
+  function open(){sheet();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+  function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');$('bagbtn').focus()}
+  $('bagbtn').onclick=open;$('close').onclick=close;
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+
+  days();grid();sheet();badge(false);
+})();
+</script>
+</body>
+</html>
