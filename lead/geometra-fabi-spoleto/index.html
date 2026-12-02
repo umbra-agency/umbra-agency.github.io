@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Tecnico Geom. Paolo Fabi · pratiche edilizie, catasto e APE a Spoleto</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Geo;src:url(../lib/fonts/geologica-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* carta millimetrata, grafite, e i due colori delle tavole comparative: rosso per il nuovo, giallo per il demolito */
+  --paper:#ECEEE8; --sheet:#FBFBF8; --gr:#23262A; --gr2:#50565D; --grid:#DADFD6; --grid2:#C5CCC0;
+  --red:#B8322A; --reds:#F2D9D5; --yel:#E7C35A; --yels:#F7EBC4;
+  --f:Geo,system-ui,sans-serif; --pad:clamp(18px,4vw,60px);
+}
+html{scroll-padding-top:16px}
+body{font:400 17px/1.6 var(--f);color:var(--gr);background:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{max-width:1260px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:600;font-variation-settings:"SHRP" 70;letter-spacing:-.022em;text-wrap:balance}
+.mm{background-color:var(--paper);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px;background-position:-1px -1px}
+
+/* barra */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.logo b{display:block;font-weight:620;font-size:17px;line-height:1.15;letter-spacing:-.01em}
+.logo small{display:block;font-size:14.5px;color:var(--gr2);line-height:1.3}
+.bar nav{display:flex;gap:8px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border-radius:3px;border:1.5px solid var(--gr);background:var(--sheet);color:var(--gr);font:560 16.5px/1 var(--f);text-decoration:none;cursor:pointer;white-space:nowrap}
+.b.k{background:var(--gr);color:#fff}
+.b.k:hover{background:#000}
+.b.r{background:var(--red);border-color:var(--red);color:#fff}
+.b.r:hover{background:#9C2720}
+.b svg{flex:none}
+
+/* apertura: la mappa */
+.hero{border-block:1px solid var(--grid2)}
+.hg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(26px,4vw,64px);align-items:center;padding-block:clamp(30px,5vw,72px)}
+.kick{font-size:16px;color:var(--gr2);display:flex;flex-wrap:wrap;gap:4px 14px}
+.kick span{display:inline-flex;align-items:center;gap:8px}
+.kick span::before{content:"";width:14px;height:1.5px;background:var(--red)}
+h1{font-size:clamp(48px,6.6vw,96px);line-height:.96;margin-top:16px}
+.hero p.l{margin-top:20px;font-size:clamp(17px,1.35vw,19.5px);max-width:44ch;color:#33373C}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.map{background:var(--sheet);border:1.5px solid var(--gr);padding:10px;position:relative;box-shadow:8px 8px 0 #23262A14}
+.map svg{width:100%;height:auto}
+.map .pl{fill:none;stroke:var(--gr);stroke-width:1.2}
+.map .rd{fill:var(--paper);stroke:var(--gr);stroke-width:1.2}
+.map .fb{fill:url(#hat);stroke:var(--gr);stroke-width:1.2}
+.map .sel{fill:url(#hr);stroke:var(--red);stroke-width:2.6}
+.map .n{font:500 13px var(--f);fill:var(--gr2)}
+.map .ns{font:650 15px var(--f);fill:var(--red)}
+.map .t{font:500 12px var(--f);fill:var(--gr2)}
+.mapcap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--gr2);border-top:1px solid var(--grid2);margin-top:8px;padding-top:8px}
+.js .map .pl,.js .map .fb{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--d,0)*70ms + .3s)}
+.js .map .fb{fill-opacity:0;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1) .6s,fill-opacity .8s 1.8s}
+.js .map .sel{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1) 1.5s,fill-opacity .7s 2.4s}
+.js .map .ns{opacity:0;transition:opacity .6s 2.4s}
+.js.is-in .map .pl,.js.is-in .map .fb,.js.is-in .map .sel{stroke-dashoffset:0;fill-opacity:1}
+.js.is-in .map .ns{opacity:1}
+
+/* sezioni */
+.sec{padding-block:clamp(56px,8vw,110px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(26px,3.4vw,44px)}
+.sh h2{font-size:clamp(32px,4.2vw,58px);line-height:1.02}
+.sh p{color:var(--gr2);max-width:52ch}
+
+/* elenco pratiche */
+.pr{border-top:2px solid var(--gr)}
+.pr details{border-bottom:1px solid var(--grid2);background:var(--sheet)}
+.pr summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 18px;align-items:center;padding:18px clamp(14px,2vw,24px);cursor:pointer;min-height:64px}
+.pr summary::-webkit-details-marker{display:none}
+.pr summary b{font-weight:600;font-size:clamp(19px,1.7vw,23px);line-height:1.25;letter-spacing:-.01em}
+.pr summary span{grid-column:1;color:var(--gr2);font-size:16px;line-height:1.45}
+.pr summary i{grid-column:2;grid-row:1/span 2;width:44px;height:44px;border:1.5px solid var(--gr);border-radius:50%;display:grid;place-items:center}
+.pr summary i::before,.pr summary i::after{content:"";grid-area:1/1;width:14px;height:1.8px;background:var(--gr);transition:transform .3s}
+.pr summary i::after{transform:rotate(90deg)}
+.pr details[open] summary i::after{transform:rotate(0)}
+.pr details[open] summary{background:var(--yels)}
+.pr summary:hover b{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 30px;align-items:end;padding:6px clamp(14px,2vw,24px) 22px}
+.pd h4{font-weight:560;font-size:16px;color:var(--gr2)}
+.pd ul{margin-top:6px}
+.pd li{position:relative;padding:5px 0 5px 22px;line-height:1.45}
+.pd li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:10px;border:1.5px solid var(--red)}
+.fine{font-size:15px;color:var(--gr2);margin-top:16px;max-width:70ch}
+
+/* preventivo guidato e cartiglio */
+.pv{background:var(--gr);color:#E9EBEA}
+.pv .sh p{color:#B7BDC2}
+.pv h2{color:#fff}
+.pvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,4vw,60px);align-items:start}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset+fieldset{margin-top:22px}
+legend{font-weight:560;font-size:18px;color:#fff;margin-bottom:10px;padding:0;display:flex;align-items:baseline;gap:10px}
+legend small{font-weight:400;font-size:15px;color:#9EA5AB}
+legend em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--yel);font-size:15px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button{min-height:46px;padding:8px 14px;border-radius:3px;border:1.5px solid #5A6067;background:transparent;color:#E9EBEA;font:450 16.5px/1.25 var(--f);cursor:pointer;text-align:left}
+.op button:hover{border-color:#A9B0B6}
+.op button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--gr)}
+.pv select,.pv input,.pv textarea{width:100%;min-height:48px;border-radius:3px;border:1.5px solid #5A6067;background:#2E3237;color:#fff;font:400 17px/1.4 var(--f);padding:10px 12px}
+.pv textarea{min-height:92px;resize:vertical}
+.pv select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#E9EBEA 50%),linear-gradient(135deg,#E9EBEA 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label,.lab{display:block;font-size:15px;color:#B7BDC2}
+.two input,.lab textarea{margin-top:6px}
+
+.tav{position:sticky;top:20px}
+.sheet{background:var(--sheet);color:var(--gr);border:1.5px solid #fff;padding:12px;box-shadow:0 30px 60px -30px #000}
+.draw{border:1.5px solid var(--gr);aspect-ratio:16/9;position:relative;overflow:hidden}
+.draw svg{position:absolute;inset:0;width:100%;height:100%}
+.ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--gr);border-top:0}
+.ct>div{border-right:1px solid var(--gr);border-top:1px solid var(--gr);padding:7px 9px 8px;min-width:0}
+.ct>div:nth-child(4n){border-right:0}
+.ct small{display:block;font-size:12.5px;color:var(--gr2);line-height:1.2}
+.ct b{display:block;font-weight:560;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.ct .s2{grid-column:span 2}.ct .s4{grid-column:span 4}
+.ct .hd{background:var(--gr);color:#fff}
+.ct .hd small{color:#B7BDC2}
+.ct .hd b{font-size:17px}
+.ct b.flash{animation:fl .7s ease}
+@keyframes fl{from{background:var(--yels)}}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.send .b{flex:1 1 220px}
+.pv .b{border-color:#fff}
+.pv .b:not(.r){background:transparent;color:#fff}
+.note{font-size:15px;color:#9EA5AB;margin-top:12px}
+
+/* metodo */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--gr)}
+.steps li{padding:20px clamp(12px,1.6vw,22px) 4px 0;border-right:1px solid var(--grid2);margin-right:clamp(12px,1.6vw,22px)}
+.steps li:last-child{border-right:0;margin-right:0}
+.steps b{display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.01em}
+.steps b em{font-style:normal;font-size:15px;color:var(--red);font-variant-numeric:tabular-nums}
+.steps p{color:var(--gr2);margin-top:8px;font-size:16.5px}
+
+/* contatti */
+.ctt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.35fr) minmax(0,.95fr);border:1.5px solid var(--gr);background:var(--sheet)}
+.ctt>div{padding:18px 18px 20px;border-right:1px solid var(--grid2)}
+.ctt>div:last-child{border-right:0}
+.ctt small{display:block;font-size:15px;color:var(--gr2)}
+.ctt p,.ctt a{font-weight:520;font-size:18px;line-height:1.35}
+.ctt a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;overflow-wrap:anywhere}
+.foot{padding-block:22px 30px;font-size:15px;color:var(--gr2)}
+
+@media (max-width:980px){
+  .hg,.pvg,.sh{grid-template-columns:1fr}
+  .tav{position:static}
+  .steps{grid-template-columns:1fr 1fr;row-gap:10px}
+  .steps li:nth-child(2){border-right:0;margin-right:0}
+  .ctt{grid-template-columns:1fr 1fr}
+  .ctt>div:nth-child(2){border-right:0}
+  .ctt>div:nth-child(-n+2){border-bottom:1px solid var(--grid2)}
+}
+@media (max-width:620px){
+  .bar nav .k{display:none}
+  .bar nav .b{width:48px;padding:0}
+  .bar nav .b span{display:none}
+  .pd{grid-template-columns:1fr}
+  .pd .b{width:100%}
+  .steps{grid-template-columns:1fr}
+  .steps li{border-right:0;margin-right:0;border-bottom:1px solid var(--grid2);padding-bottom:16px}
+  .ctt{grid-template-columns:1fr}
+  .ctt>div{border-right:0;border-bottom:1px solid var(--grid2)}
+  .two{grid-template-columns:1fr}
+  .ct{grid-template-columns:1fr 1fr}
+  .ct>div:nth-child(4n){border-right:1px solid var(--gr)}
+  .ct>div:nth-child(2n){border-right:0}
+  .ct .s4,.ct .s2{grid-column:span 2}
+  .ct .s2 + .s2{border-right:0}
+}
+@media (prefers-reduced-motion:reduce){.ct b.flash{animation:none}.pr summary i::after{transition:none}}
+</style>
+</head>
+<body data-umbra="per il Geom. Paolo Fabi" data-note="Anteprima preparata da Umbra per lo Studio Tecnico Geom. Paolo Fabi. Nome, indirizzo e contatti sono veri; pratiche, documenti, orari e la mappa sono d'esempio, da sistemare insieme.">
+
+<div class="w">
+  <header class="bar">
+    <a class="logo" href="#" aria-label="Studio Tecnico Geom. Paolo Fabi, inizio pagina">
+      <svg width="38" height="42" viewBox="0 0 38 42" aria-hidden="true" fill="none" stroke="#23262A" stroke-width="1.6" stroke-linejoin="round"><rect x="11" y="3" width="16" height="11" rx="1.5"/><circle cx="19" cy="8.5" r="2.6" stroke="#B8322A"/><path d="M19 14v4M13 18h12M19 18 7 40M19 18v22M19 18l12 22"/></svg>
+      <span><b>Geom. Paolo Fabi</b><small>Studio tecnico a Spoleto</small></span>
+    </a>
+    <nav aria-label="Contatti rapidi">
+      <a class="b" href="tel:+390743234051" aria-label="Chiama lo 0743 234051"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4.2 1.6-.5 2.4a2.5 2.5 0 0 1-2.6 2A16 16 0 0 1 4.6 6.1a2.5 2.5 0 0 1 2-2.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>0743 234051</span></a>
+      <a class="b k" href="#preventivo">Chiedi un preventivo</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+<section class="hero mm" aria-labelledby="h1">
+  <div class="w hg">
+    <div>
+      <p class="kick fx" style="--i:0"><span>Pratiche edilizie</span><span>Catasto</span><span>APE</span><span>Successioni</span></p>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Le carte</span></span><span class="ln"><span class="li" style="--i:2">della casa,</span></span><span class="ln"><span class="li" style="--i:3">in regola.</span></span></h1>
+      <p class="l fx" style="--i:4">Studio tecnico del Geom. Paolo Fabi in via Marconi 206, a Spoleto. Pratiche in Comune, catasto, attestati energetici e verifiche prima di vendere o ristrutturare.</p>
+      <div class="acts fx" style="--i:5">
+        <a class="b r" href="#preventivo">Chiedi un preventivo</a>
+        <a class="b" href="#pratiche">Le pratiche</a>
+      </div>
+    </div>
+    <figure class="map fx" style="--i:3">
+      <svg viewBox="0 0 600 470" role="img" aria-labelledby="mapt">
+        <title id="mapt">Mappa catastale d'esempio: una particella evidenziata in rosso</title>
+        <defs>
+          <pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FBFBF8"/><line x1="0" y1="0" x2="0" y2="7" stroke="#23262A" stroke-width="1"/></pattern>
+          <pattern id="hr" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="9" height="9" fill="#F7E4E1"/><line x1="0" y1="0" x2="0" y2="9" stroke="#B8322A" stroke-width="1.1" stroke-opacity=".55"/></pattern>
+        </defs>
+        <polygon class="rd" points="0,340 172,320 330,300 480,272 600,240 600,264 480,296 330,324 172,344 0,364"/>
+        <polygon class="pl" pathLength="1" style="--d:0" points="0,0 180,0 165,140 0,160"/>
+        <polygon class="pl" pathLength="1" style="--d:1" points="180,0 330,0 320,120 165,140"/>
+        <polygon class="pl" pathLength="1" style="--d:2" points="330,0 460,0 470,110 320,120"/>
+        <polygon class="pl" pathLength="1" style="--d:3" points="460,0 600,0 600,95 470,110"/>
+        <polygon class="pl" pathLength="1" style="--d:4" points="0,160 165,140 168,230 0,245"/>
+        <polygon class="pl" pathLength="1" style="--d:5" points="0,245 168,230 172,320 0,340"/>
+        <polygon class="pl" pathLength="1" style="--d:7" points="320,120 470,110 480,272 330,300"/>
+        <polygon class="pl" pathLength="1" style="--d:8" points="470,110 600,95 600,240 480,272"/>
+        <polygon class="pl" pathLength="1" style="--d:9" points="0,364 172,344 160,470 0,470"/>
+        <polygon class="pl" pathLength="1" style="--d:10" points="172,344 330,324 345,470 160,470"/>
+        <polygon class="pl" pathLength="1" style="--d:11" points="330,324 480,296 470,470 345,470"/>
+        <polygon class="pl" pathLength="1" style="--d:12" points="480,296 600,264 600,470 470,470"/>
+        <polygon class="sel" pathLength="1" points="165,140 320,120 330,300 172,320"/>
+        <polygon class="fb" pathLength="1" points="205,178 276,170 281,226 210,234"/>
+        <polygon class="fb" pathLength="1" points="362,40 420,36 423,80 365,84"/>
+        <polygon class="fb" pathLength="1" points="212,388 262,383 265,428 215,433"/>
+        <polygon class="fb" pathLength="1" points="510,140 560,134 563,170 513,176"/>
+        <text class="n" x="70" y="80">112</text><text class="n" x="236" y="66">113</text><text class="n" x="380" y="104">245</text><text class="n" x="520" y="60">246</text>
+        <text class="n" x="66" y="202">318</text><text class="n" x="66" y="292">319</text><text class="n" x="388" y="220">513</text><text class="n" x="520" y="214">1043</text>
+        <text class="n" x="62" y="420">87</text><text class="n" x="278" y="455">88</text><text class="n" x="396" y="400">91</text><text class="n" x="526" y="380">92</text>
+        <text class="ns" x="226" y="284">512</text>
+        <text class="t" x="232" y="329" transform="rotate(-7.2 232 329)">strada vicinale</text>
+        <g transform="translate(560 410)" stroke="#23262A" stroke-width="1.2" fill="none"><circle r="18" fill="#FBFBF8"/><path d="M0-14 5 6 0 2-5 6Z" fill="#23262A"/></g>
+        <text class="t" x="555" y="447">N</text>
+      </svg>
+      <figcaption class="mapcap"><span>Foglio e particelle d'esempio</span><span>In rosso: l'immobile della pratica</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec w" id="pratiche" aria-labelledby="h-pr">
+  <div class="sh"><h2 id="h-pr">Le pratiche che seguiamo, e cosa serve per partire.</h2><p>Tocchi una voce per vedere i documenti da preparare. Se manca qualcosa, lo recuperiamo noi in Comune o al catasto.</p></div>
+  <div class="pr" id="pr"></div>
+  <p class="fine">Elenco e documenti d'esempio, indicativi: nel sito vero ci vanno le pratiche che lo studio segue e i testi scritti dal geometra.</p>
+</section>
+
+<section class="sec pv" id="preventivo" aria-labelledby="h-pv">
+  <div class="w">
+    <div class="sh"><h2 id="h-pv">Il preventivo parte da quattro risposte.</h2><p>Mentre sceglie, il cartiglio della tavola si compila da solo. Alla fine la richiesta arriva via email, completa, e lo studio risponde con un preventivo o una telefonata.</p></div>
+    <div class="pvg">
+      <div>
+        <fieldset><legend><em>1</em>Che pratica serve?</legend><div class="op" id="q-p"></div></fieldset>
+        <fieldset><legend><em>2</em>In quale comune?</legend>
+          <label class="lab"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Comune</span><select id="q-c"></select></label>
+        </fieldset>
+        <fieldset><legend><em>3</em>Che immobile è?</legend><div class="op" id="q-i"></div></fieldset>
+        <fieldset><legend><em>4</em>Quanta fretta c'è?</legend><div class="op" id="q-u"></div></fieldset>
+        <fieldset><legend>Recapiti <small>facoltativi</small></legend>
+          <div class="two"><label>Nome e cognome<input id="nm" autocomplete="name"></label><label>Telefono<input id="tl" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+          <label class="lab" style="margin-top:10px">Due righe sul lavoro<textarea id="nt"></textarea></label>
+        </fieldset>
+      </div>
+      <div class="tav">
+        <div class="sheet">
+          <div class="draw" aria-hidden="true">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">
+              <defs><pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#23262A" stroke-width=".8"/></pattern></defs>
+              <g id="dw" fill="none" stroke="#23262A" stroke-width="1.3"></g>
+            </svg>
+          </div>
+          <div class="ct" id="ct" aria-live="polite"></div>
+        </div>
+        <div class="send" id="send"></div>
+        <p class="note">Nessun dato passa da questo sito: il pulsante apre la sua email con il testo già scritto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" aria-labelledby="h-me">
+  <div class="sh"><h2 id="h-me">Come si lavora, dal primo sopralluogo alla consegna.</h2><p>Gli stessi passaggi per una piccola variazione catastale o per una ristrutturazione.</p></div>
+  <ol class="steps">
+    <li><b><em>1</em>Sopralluogo</b><p>Vediamo l'immobile e i documenti che ha già. Spesso basta mezz'ora.</p></li>
+    <li><b><em>2</em>Verifiche</b><p>Confronto tra stato reale, pratiche in Comune e planimetrie in catasto.</p></li>
+    <li><b><em>3</em>Pratica</b><p>Disegni, relazioni e deposito. La teniamo aggiornata su ogni passaggio.</p></li>
+    <li><b><em>4</em>Consegna</b><p>Ricevute e documenti in ordine, pronti per il notaio, la banca o l'impresa.</p></li>
+  </ol>
+</section>
+
+<section class="sec w" style="padding-top:0" aria-labelledby="h-ct">
+  <div class="sh"><h2 id="h-ct">Lo studio è in via Marconi.</h2><p>Si riceve su appuntamento. Per una domanda veloce basta una telefonata.</p></div>
+  <div class="ctt">
+    <div><small>Indirizzo</small><p>Via Guglielmo Marconi 206<br>06049 Spoleto (PG)</p></div>
+    <div><small>Telefono</small><a href="tel:+390743234051">0743 234051</a></div>
+    <div><small>Email</small><a href="mailto:info@geometrapaolofabi.it?subject=Richiesta%20di%20informazioni">info@geometrapaolofabi.it</a></div>
+    <div><small>Orari d'esempio</small><p>Lun–ven 9–13 e 15–18:30</p></div>
+  </div>
+  <p class="foot">Studio Tecnico Geometra Paolo Fabi, Spoleto. Qui vanno anche iscrizione al Collegio dei Geometri, partita IVA, privacy e cookie.</p>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito dello studio, e richieste che arrivano già complete.</h2>
+    <ul>
+      <li><b>Sito dello studio</b>Pratiche, documenti da preparare, dove siete e come contattarvi. Chiaro anche dal telefono.</li>
+      <li><b>Preventivo guidato</b>Pratica, comune, immobile e urgenza: la richiesta arriva via email in ordine, senza richiamare per chiedere i dettagli.</li>
+      <li><b>Testi aggiornabili</b>Pratiche e documenti si cambiano da soli, in pochi minuti.</li>
+      <li><b>Logo, se serve</b>Ridisegnato pulito, per il sito, la carta intestata e i timbri delle tavole.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per lo Studio Tecnico Geom. Paolo Fabi. Pratiche, documenti, orari e mappa d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var P=[
+    {k:'CILA o SCIA',t:'CILA, SCIA e permessi',s:'Lavori in casa, ristrutturazioni, cambi di destinazione: la pratica giusta in Comune.',d:['Atto di provenienza dell\'immobile','Ultima pratica edilizia, se la trova','Planimetria catastale','Due righe sui lavori che vuole fare']},
+    {k:'Variazione catastale',t:'Catasto',s:'Accatastamenti, variazioni e planimetrie aggiornate, frazionamenti e tipi mappali.',d:['Visura e planimetria attuali','Atto di provenienza','Pratiche edilizie dei lavori fatti']},
+    {k:'APE',t:'APE, attestato energetico',s:'Per vendere, affittare o chiudere una pratica di lavori.',d:['Visura e planimetria catastale','Libretto dell\'impianto di riscaldamento','Anno degli infissi, se lo sa']},
+    {k:'Conformità prima del rogito',t:'Verifiche prima di comprare o vendere',s:'Stato reale, Comune e catasto a confronto, prima che lo chieda il notaio.',d:['Atto di provenienza','Pratiche edilizie precedenti','Planimetria catastale']},
+    {k:'Successione e volture',t:'Successioni e volture',s:'La parte sugli immobili: valori, volture catastali, documenti per gli eredi.',d:['Certificato di morte','Documenti degli eredi','Elenco degli immobili, anche a voce']},
+    {k:'Rilievo o misura',t:'Rilievi e misure',s:'Rilievi di case e terreni, confini e misure per progetti e compravendite.',d:['Indirizzo o foglio e particella','Disegni esistenti, se ci sono']}
+  ];
+  var ico='<i aria-hidden="true"></i>';
+  $('pr').innerHTML=P.map(function(p,i){return '<details'+(i===0?' open':'')+'><summary><b>'+p.t+'</b><span>'+p.s+'</span>'+ico+'</summary><div class="pd"><div><h4>Cosa serve per partire</h4><ul>'+p.d.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><a class="b k" href="#preventivo" data-k="'+p.k+'">Preventivo per questa pratica</a></div></details>'}).join('');
+
+  var C=['Spoleto','Campello sul Clitunno','Castel Ritaldi','Giano dell\'Umbria','Trevi','Montefalco','Foligno','Sant\'Anatolia di Narco','Scheggino','Vallo di Nera','Cerreto di Spoleto','Sellano','Altro comune'];
+  $('q-c').innerHTML=C.map(function(c){return '<option>'+c+'</option>'}).join('');
+  var st={p:'APE',i:'Appartamento',u:'Entro un mese',c:'Spoleto'};
+  function ops(id,arr,key){$(id).innerHTML=arr.map(function(v){return '<button type="button" aria-pressed="'+(st[key]===v)+'">'+v+'</button>'}).join('');
+    $(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;st[key]=b.textContent;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});draw(key)}}
+  ops('q-p',P.map(function(p){return p.k}).concat(['Altro']),'p');
+  ops('q-i',['Appartamento','Casa singola','Rustico o casale','Terreno','Negozio o capannone'],'i');
+  ops('q-u',['Nessuna fretta','Entro un mese','C\'è una scadenza (rogito, lavori)'],'u');
+  $('q-c').onchange=function(){st.c=this.value;draw('c')};
+  ['nm','tl','nt'].forEach(function(k){$(k).addEventListener('input',function(){draw(k)})});
+  document.addEventListener('click',function(e){var a=e.target.closest('a[data-k]');if(!a)return;st.p=a.getAttribute('data-k');ops('q-p',P.map(function(p){return p.k}).concat(['Altro']),'p');draw('p')});
+
+  /* disegni schematici nel riquadro, uno per tipo di immobile */
+  var DW={
+    'Appartamento':'<rect x="70" y="30" width="180" height="120"/><path d="M70 90h70v60M140 30v40M190 30v60h60M190 120h60"/><path d="M120 150v-6M100 150h40" stroke-width="2.4" stroke="#FBFBF8"/><rect x="70" y="30" width="180" height="120" fill="url(#h2)" fill-opacity=".0"/><text x="98" y="66" font-size="9" fill="#50565D" stroke="none">soggiorno</text><text x="200" y="66" font-size="9" fill="#50565D" stroke="none">camera</text><text x="92" y="126" font-size="9" fill="#50565D" stroke="none">cucina</text><text x="208" y="110" font-size="9" fill="#50565D" stroke="none">bagno</text>',
+    'Casa singola':'<path d="M80 150V70l80-40 80 40v80Z"/><rect x="146" y="112" width="28" height="38"/><rect x="100" y="80" width="22" height="22"/><rect x="198" y="80" width="22" height="22"/><rect x="100" y="118" width="22" height="22"/><rect x="198" y="118" width="22" height="22"/><path d="M40 150h240" stroke-width="2"/><path d="M40 156h240" stroke="url(#h2)" stroke-width="10"/>',
+    'Rustico o casale':'<path d="M60 150V80h120v70ZM180 150V100h80v50"/><path d="M50 82 120 48 190 82M180 100l40-18 50 20"/><path d="M98 150v-34a14 14 0 0 1 28 0v34"/><rect x="74" y="94" width="18" height="18"/><rect x="146" y="94" width="18" height="18"/><rect x="208" y="116" width="24" height="18"/><path d="M30 150h270" stroke-width="2"/><path d="M30 156h270" stroke="url(#h2)" stroke-width="10"/>',
+    'Terreno':'<path d="M30 140 90 40l110 10 80 80-120 20Z"/><path d="M90 40l20 110M200 50 160 150" stroke-dasharray="4 4"/><circle cx="90" cy="40" r="3" fill="#B8322A" stroke="none"/><circle cx="200" cy="50" r="3" fill="#B8322A" stroke="none"/><circle cx="280" cy="130" r="3" fill="#B8322A" stroke="none"/><circle cx="30" cy="140" r="3" fill="#B8322A" stroke="none"/><circle cx="160" cy="150" r="3" fill="#B8322A" stroke="none"/>',
+    'Negozio o capannone':'<path d="M50 150V60h220v90Z"/><path d="M50 60l55-25h110l55 25"/><path d="M80 150V95h70v55M180 95h60v30h-60Z"/><path d="M30 150h260" stroke-width="2"/>'
+  };
+  function hl(){var p=st.p;return p==='APE'?'<path d="M276 40h16v60h-16Z" stroke="#B8322A"/><path d="M280 92h8V60h-8Z" fill="#B8322A" stroke="none"/>':(p==='CILA o SCIA'?'<path d="M140 30v40" stroke="#E7C35A" stroke-width="5"/><path d="M190 90h60" stroke="#B8322A" stroke-width="4"/>':'')}
+  var today=new Date(),dt=('0'+today.getDate()).slice(-2)+'/'+('0'+(today.getMonth()+1)).slice(-2)+'/'+today.getFullYear();
+  function draw(ch){
+    var nm=$('nm').value.trim(),tl=$('tl').value.trim(),nt=$('nt').value.trim();
+    $('dw').innerHTML=(DW[st.i]||DW['Appartamento'])+(st.i==='Appartamento'?hl():'');
+    var cells=[
+      ['hd s4','Studio Tecnico','Geom. Paolo Fabi, Spoleto'],
+      ['s2 p','Oggetto',st.p==='Altro'?'Da definire':st.p],['s2 c','Comune',st.c],
+      ['s2 i','Immobile',st.i],['s2 u','Urgenza',st.u],
+      ['s2 n','Committente',nm||'—'],['','Data',dt],['','Tavola','Richiesta']
+    ];
+    $('ct').innerHTML=cells.map(function(c){return '<div class="'+c[0]+'"><small>'+c[1]+'</small><b>'+c[2].replace(/</g,'&lt;')+'</b></div>'}).join('');
+    if(ch&&!U.reduce){var m={p:'.p',c:'.c',i:'.i',u:'.u',nm:'.n'}[ch];if(m){var el=$('ct').querySelector(m+' b');if(el)el.classList.add('flash')}}
+    var obj=st.p==='Altro'?'pratica da definire':st.p;
+    var subj='Richiesta di preventivo: '+obj+', '+st.c;
+    var body='Buongiorno Geom. Fabi,\n\nvorrei un preventivo.\n\nPratica: '+obj+'\nComune: '+st.c+'\nImmobile: '+st.i.toLowerCase()+'\nUrgenza: '+st.u.charAt(0).toLowerCase()+st.u.slice(1)+'\n'+(nt?'\nIl lavoro: '+nt+'\n':'')+(nm||tl?'\n':'')+(nm?'Nome: '+nm+'\n':'')+(tl?'Telefono: '+tl+'\n':'')+'\nGrazie, cordiali saluti'+(nm?'\n'+nm:'');
+    $('send').innerHTML='<a class="b r" href="mailto:info@geometrapaolofabi.it?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)+'">Invia la richiesta via email</a><a class="b" href="tel:+390743234051">Chiama lo 0743 234051</a>';
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
