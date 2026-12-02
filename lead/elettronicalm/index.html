@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elettronicalm · antenne, parabole, internet via satellite e allarmi a Castagneto Po</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Rub;src:url(../lib/fonts/rubik-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Teko;src:url(../lib/fonts/teko-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  /* sera sulla collina, nebbia del Po, rosso del vecchio marchio, giallo dello strumento */
+  --sera:#1D2B4A; --sera2:#273B62; --sera3:#34507F; --neb:#E8ECEF; --white:#FFFFFF; --ink:#18202C; --mut:#4F5B68; --line:#C9D1D8;
+  --red:#C8231B; --red2:#A51C15; --sig:#F4C542; --sky:#9DBBD6;
+  --b:Rub,system-ui,-apple-system,"Segoe UI",sans-serif; --n:Teko,"Arial Narrow",sans-serif;
+  --pad:clamp(20px,4vw,48px);
+}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--neb)}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:26px;border:2px solid var(--red);background:var(--red);color:#fff;font:600 16.5px/1.2 var(--b);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.line{background:transparent;border-color:currentColor;color:inherit}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+
+/* apertura */
+.hero{position:relative;background:linear-gradient(180deg,var(--sera) 0%,var(--sera2) 70%,var(--sera3) 100%);color:#fff;overflow:hidden}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.brand{text-decoration:none;color:#fff;line-height:1.1}
+.brand b{display:block;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.brand b i{font-style:normal;color:var(--sig)}
+.brand span{display:block;font-size:14px;color:#B9C6D8;margin-top:2px}
+.tel{display:inline-flex;align-items:center;gap:8px;min-width:48px;min-height:48px;justify-content:center;padding:0 14px;border-radius:24px;background:#fff;color:var(--sera);text-decoration:none;font-weight:600;font-size:15.5px}
+.tel span{display:none}
+.hero__g{position:relative;z-index:2;display:grid;gap:30px;padding-block:clamp(16px,4vw,48px) 0}
+.hero h1{font-size:clamp(40px,4.4vw,62px);line-height:1.02;font-weight:700}
+.hero .sub{margin-top:20px;max-width:44ch;font-size:clamp(17px,1.4vw,19.5px);color:#D2DBE7}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .free{margin-top:16px;font-size:16px;color:#B9C6D8}
+.hero .free b{color:var(--sig);font-weight:600}
+.meter{position:relative;justify-self:center;width:min(80%,310px);margin-bottom:-6px;transform:rotate(-3deg)}
+.meter svg{width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(5,10,25,.45))}
+.meter .num{font-family:var(--n);fill:#fff}
+.meter .lab{font:500 12.5px var(--b);fill:#93A3BD}
+.meter .mux{transform-box:fill-box;transform-origin:50% 100%}
+.js .meter .mux{transform:scaleY(.04)}
+.is-in .meter .mux{transform:none;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) calc(.5s + var(--k)*.12s)}
+.js .meter .seg{opacity:.12}
+.is-in .meter .seg{opacity:1;transition:opacity .2s calc(1.2s + var(--k)*.08s)}
+.hills{position:relative;z-index:1;display:block;width:100%;height:auto;margin-top:-90px;pointer-events:none}
+
+/* tv */
+.tvs{padding-block:clamp(56px,8vw,110px)}
+.tvs__h{max-width:760px}
+.tvs h2{font-size:clamp(32px,4.4vw,58px);line-height:1.04}
+.tvs__h p{margin-top:14px;color:var(--mut);max-width:56ch}
+.tvs__g{display:grid;gap:26px;margin-top:clamp(26px,4vw,44px)}
+.tv{position:relative}
+.tv__b{background:#11151C;border-radius:14px;padding:9px;box-shadow:0 30px 50px -30px rgba(10,20,40,.55)}
+.tv__s{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.tv canvas{position:absolute;inset:0;width:100%;height:100%}
+.osd{position:absolute;inset:0;pointer-events:none;font-family:var(--n);color:#fff}
+.osd .ch{position:absolute;left:4%;top:5%;font-size:clamp(20px,3vw,30px);line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.osd .bars{position:absolute;right:4%;top:6%;display:flex;gap:3px;align-items:end;height:18px}
+.osd .bars i{width:5px;background:#fff;border-radius:1px;opacity:.95}
+.osd .bars i:nth-child(1){height:30%}.osd .bars i:nth-child(2){height:50%}.osd .bars i:nth-child(3){height:70%}.osd .bars i:nth-child(4){height:100%}
+.osd .bars i.off{opacity:.25}
+.osd .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:58%;max-width:86%;padding:10px 16px 8px;border-radius:6px;background:rgba(10,16,28,.82);border:1px solid rgba(255,255,255,.18);text-align:center;font-size:clamp(20px,2.8vw,30px);line-height:1.05}
+.osd .box small{display:block;font:400 clamp(12.5px,1.3vw,14px)/1.35 var(--b);color:#C8D2DF;margin-top:4px}
+.osd .prog{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
+.osd .prog i{display:block;height:100%;width:64%;background:var(--sig)}
+.osd .spin{width:34px;height:34px;margin:2px auto 6px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tv__f{display:flex;justify-content:center}
+.tv__f i{width:30%;height:12px;background:linear-gradient(#2A313D,#11151C);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.sym{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sym button{min-height:56px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:500 15.5px/1.25 var(--b);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.sym button:hover{border-color:var(--sera3)}
+.sym button[aria-pressed=true]{background:var(--sera);border-color:var(--sera);color:#fff}
+.why{margin-top:18px;background:var(--white);border-radius:14px;padding:18px 20px;display:grid;gap:12px}
+.why h3{font-size:14.5px;font-weight:600;color:var(--mut);letter-spacing:0}
+.why p{font-size:16.5px;margin-top:2px}
+
+/* richiesta */
+.ask{margin-top:clamp(34px,5vw,60px);display:grid;gap:22px;border-top:2px solid var(--ink);padding-top:clamp(26px,4vw,40px)}
+.ask h3{font-size:clamp(26px,3vw,38px);line-height:1.08}
+.ask .lead{margin-top:10px;color:var(--mut);max-width:46ch}
+.fs{border:0;margin:0;padding:0}
+.fs legend{font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:10px 18px;border-radius:24px;border:1.5px solid var(--line);background:var(--white);font:500 16px/1.2 var(--b);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.in{display:grid;gap:6px;font-weight:600;font-size:16px}
+.in input{min-height:52px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);font:400 17px var(--b);color:var(--ink);width:100%}
+.in input:focus{outline:none;border-color:var(--sera3);box-shadow:0 0 0 3px rgba(52,80,127,.25)}
+.form{display:grid;gap:20px}
+.out{background:var(--sera);color:#fff;border-radius:18px;padding:clamp(18px,2.6vw,28px);align-self:start}
+.out h4{font-size:15px;font-weight:600;color:#B9C6D8}
+.bub{margin-top:12px;background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:14px 16px;white-space:pre-line;font-size:16px;line-height:1.5}
+.out .btns{display:grid;gap:8px;margin-top:16px}
+.out .btn.line{color:#fff;border-color:#6F84A8}
+.out p.n{margin-top:12px;font-size:14.5px;color:#B9C6D8}
+.out p.n a{color:#fff}
+
+/* servizi */
+.svc{background:var(--white);padding-block:clamp(56px,8vw,110px)}
+.svc h2{font-size:clamp(32px,4.4vw,58px);line-height:1.04;max-width:16ch}
+.list{margin-top:clamp(24px,4vw,44px);display:grid;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.list svg{width:52px;height:52px;fill:none;stroke:var(--sera);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.list svg .y{stroke:var(--red)}
+.list h3{font-size:20px;letter-spacing:-.01em}
+.list p{color:var(--mut);margin-top:4px;font-size:16.5px}
+
+/* nebbiogeno */
+.fog{background:var(--sera);color:#fff;padding-block:clamp(56px,8vw,110px);overflow:hidden}
+.fog__g{display:grid;gap:30px}
+.fog h2{font-size:clamp(32px,3.4vw,48px);line-height:1.06}
+.fog h2 span{display:block;text-wrap:balance}
+.fog p{margin-top:16px;color:#D2DBE7;max-width:50ch}
+.fog .for{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.fog .for span{padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.1);font-size:15px;color:#E4EAF2}
+.fog .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fog .btn.line{color:#fff}
+.shop{position:relative;border-radius:18px;overflow:hidden;background:#2E4168}
+.shop svg{display:block;width:100%;height:auto}
+.cloud{position:absolute;inset:0;pointer-events:none}
+.cloud i{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(236,240,245,.9) 0%,rgba(236,240,245,.76) 45%,rgba(236,240,245,0) 70%);transform:scale(0);opacity:0}
+.beacon{position:absolute;left:51.6%;top:10%;width:4.2%;aspect-ratio:1;margin:-2.1% 0 0 -2.1%;border-radius:50%;background:#7A2420;z-index:2;pointer-events:none}
+.shop.on .beacon{animation:bk .5s steps(2) infinite;box-shadow:0 0 30px 12px rgba(255,90,79,.55)}
+@keyframes bk{50%{background:#FF5A4F}}
+.shop.on .cloud i{transform:scale(var(--s,2.2));opacity:1;transition:transform 2.6s cubic-bezier(.2,.7,.3,1) var(--d),opacity .9s var(--d)}
+.siren{transition:fill .2s}
+.shop.on .siren{animation:bl .5s steps(2) infinite}
+@keyframes bl{50%{fill:#FF5A4F}}
+.shop .cnt{position:absolute;left:14px;top:12px;font:600 15px var(--b);background:rgba(10,16,28,.7);padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .3s}
+.shop.on .cnt{opacity:1}
+
+/* contatti */
+.ct{padding-block:clamp(56px,8vw,100px)}
+.ct__g{display:grid;gap:26px}
+.ct h2{font-size:clamp(32px,4.4vw,58px);line-height:1.04}
+.ct dl{display:grid;border-top:2px solid var(--ink)}
+.ct dl div{padding:16px 0;border-bottom:1px solid var(--line)}
+.ct dt{font-size:15px;color:var(--mut)}
+.ct dd{margin:2px 0 0;font-size:19px;font-weight:500}
+.ct dd a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:4px}
+.ct .acts{display:grid;gap:10px;align-content:start}
+.ct .btn.line{color:var(--ink)}
+.ct .btn.line:hover{background:var(--ink);color:#fff}
+.foot{border-top:1px solid var(--line);padding:18px 0 90px;font-size:14.5px;color:var(--mut)}
+
+@media (min-width:640px){.tel span{display:inline}}
+@media (min-width:1100px){.hero h1 .ln{white-space:nowrap}}
+@media (min-width:900px){
+  .hero__g{grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:end;column-gap:clamp(28px,4vw,56px)}
+  .meter{width:min(100%,380px)}
+  .hero__g>div:first-child{padding-bottom:clamp(60px,8vw,120px)}
+  .meter{justify-self:end;margin-bottom:-40px}
+  .hills{margin-top:-130px}
+  .tvs__g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:clamp(28px,4vw,56px)}
+  .tv{position:sticky;top:24px}
+  .ask{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(28px,4vw,56px)}
+  .ask>div:first-child{grid-column:1/-1}
+  .list{grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,72px)}
+  .fog__g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,72px)}
+  .ct__g{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);column-gap:clamp(24px,4vw,56px)}
+  .ct h2{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .meter .mux{transform:none}.js .meter .seg{opacity:1}
+  .shop.on .cloud i{transition:none}.shop.on .siren,.shop.on .beacon{animation:none}.osd .spin{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per Elettronicalm" data-note="Anteprima preparata da Umbra per Elettronicalm di Lanfranco Maurizio. Servizi e contatti vengono dal vostro sito; le simulazioni sulla TV, i valori dello strumento e i testi sono d'esempio. I pulsanti aprono davvero WhatsApp e la mail verso i vostri recapiti, con la richiesta già scritta.">
+
+<header class="hero">
+  <div class="w top">
+    <a class="brand" href="#" aria-label="Elettronicalm, torna su"><b>Elettronicalm<i>.it</i></b><span>di Lanfranco Maurizio, Castagneto Po</span></a>
+    <a class="tel" href="tel:+393475815330" aria-label="Chiama il 347 581 5330"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>347 581 5330</span></a>
+  </div>
+  <div class="w hero__g">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:1">La TV che si vede bene,</span></span><span class="ln"><span class="li" style="--i:2">anche in collina.</span></span></h1>
+      <p class="sub fx" style="--i:3">Antenne per il digitale terrestre, parabole, internet via satellite dove il cavo non arriva e sistemi d'allarme, per case, condomini e negozi.</p>
+      <div class="cta fx" style="--i:4"><a class="btn" href="#tv">Richiedi il sopralluogo</a><a class="btn line" href="tel:+393475815330">Chiama 347 581 5330</a></div>
+      <p class="free fx" style="--i:5"><b>Sopralluogo gratuito</b> per preventivi e soluzioni su misura.</p>
+    </div>
+    <div class="meter fx" style="--i:2">
+      <svg viewBox="0 0 360 470" role="img" aria-labelledby="m-t">
+        <title id="m-t">Misuratore di campo che mostra lo spettro del segnale televisivo con qualità ottima</title>
+        <rect x="0" y="0" width="360" height="470" rx="34" fill="#F4C542"/>
+        <rect x="12" y="12" width="336" height="446" rx="26" fill="#2A3344"/>
+        <rect x="34" y="40" width="292" height="246" rx="10" fill="#0C1424"/>
+        <text class="num" x="52" y="78" font-size="30">CH 34</text>
+        <text class="num" x="308" y="78" font-size="22" text-anchor="end" fill="#F4C542" style="fill:#F4C542">DVB-T</text>
+        <g stroke="#1F2C44" stroke-width="1"><path d="M48 112H312M48 140H312M48 168H312M48 196H312"/><path d="M92 96V222M136 96V222M180 96V222M224 96V222M268 96V222"/></g>
+        <path d="M48 214l6-3 5 2 6-4 5 3 6-2 5 3 5-3 6 2 5-2 6 3 5-4 6 3 5-2 5 3 6-3 5 2 6-3 5 4 5-3 6 2 5-3 6 3 5-2 5 3 6-4 5 3 6-2 5 2 5-3 6 3 5-2 6 3 5-4 5 3 6-2 5 2 6-3 5 3 5-2 6 3 5-3 6 2 5-2" fill="none" stroke="#5E7194" stroke-width="1.2"/>
+        <g fill="#F4C542" fill-opacity=".9">
+          <path class="mux" style="--k:0" d="M58 214C62 214 62 150 66 148H90C94 150 94 214 98 214Z"/>
+          <path class="mux" style="--k:1" d="M108 214C112 214 112 128 116 126H140C144 128 144 214 148 214Z"/>
+          <path class="mux" style="--k:2" d="M160 214C164 214 164 112 168 110H192C196 112 196 214 200 214Z"/>
+          <path class="mux" style="--k:3" d="M212 214C216 214 216 140 220 138H244C248 140 248 214 252 214Z"/>
+          <path class="mux" style="--k:4" d="M262 214C266 214 266 160 270 158H294C298 160 298 214 302 214Z"/>
+        </g>
+        <path d="M180 96V222" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <text class="lab" x="52" y="246">Livello</text><text class="num" x="52" y="276" font-size="32" id="lv">0 dBµV</text>
+        <text class="lab" x="190" y="246">MER</text><text class="num" x="190" y="276" font-size="32" id="mer">0 dB</text>
+        <g id="q"><rect class="seg" style="--k:0" x="40" y="300" width="22" height="12" rx="2" fill="#E6533F"/><rect class="seg" style="--k:1" x="66" y="300" width="22" height="12" rx="2" fill="#EE7B3A"/><rect class="seg" style="--k:2" x="92" y="300" width="22" height="12" rx="2" fill="#F29C38"/><rect class="seg" style="--k:3" x="118" y="300" width="22" height="12" rx="2" fill="#F4C542"/><rect class="seg" style="--k:4" x="144" y="300" width="22" height="12" rx="2" fill="#D9D24A"/><rect class="seg" style="--k:5" x="170" y="300" width="22" height="12" rx="2" fill="#B8D352"/><rect class="seg" style="--k:6" x="196" y="300" width="22" height="12" rx="2" fill="#93CF5B"/><rect class="seg" style="--k:7" x="222" y="300" width="22" height="12" rx="2" fill="#73C865"/><rect class="seg" style="--k:8" x="248" y="300" width="22" height="12" rx="2" fill="#5BC06E"/><rect class="seg" style="--k:9" x="274" y="300" width="22" height="12" rx="2" fill="#4BB876"/></g>
+        <text class="lab" x="300" y="311">ottima</text>
+        <circle cx="96" cy="380" r="30" fill="#1D2430"/><circle cx="96" cy="380" r="22" fill="#3A4558"/><path d="M96 360v12" stroke="#F4C542" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#3A4558"><rect x="164" y="352" width="48" height="26" rx="13"/><rect x="224" y="352" width="48" height="26" rx="13"/><rect x="164" y="388" width="48" height="26" rx="13"/><rect x="224" y="388" width="48" height="26" rx="13"/></g>
+        <circle cx="300" cy="366" r="6" fill="#5BC06E"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150C160 110 280 130 420 96S700 60 860 104 1160 70 1300 92 1440 80 1440 80V260H0Z" fill="#34507F" opacity=".55"/>
+    <path d="M0 196C140 160 260 150 400 168S640 124 800 150 1040 186 1200 150 1380 140 1440 150V260H0Z" fill="#2B4372"/>
+    <path d="M0 230C200 206 380 214 560 200S900 222 1080 206 1340 214 1440 208V260H0Z" fill="#E8ECEF"/>
+    <g fill="#223559"><rect x="250" y="134" width="12" height="30"/><rect x="246" y="130" width="20" height="6"/><rect x="262" y="146" width="34" height="20"/><path d="M258 146l21-12 21 12z"/></g><g stroke="#223559" stroke-width="2" fill="none"><path d="M286 140V112M278 116h16M280 122h12M282 128h8"/></g><path d="M268 140a9 9 0 0 1 10-9z" fill="#223559"/>
+  </svg>
+</header>
+
+<main>
+<section class="tvs w" id="tv" aria-labelledby="tv-t">
+  <div class="tvs__h">
+    <h2 id="tv-t">Cosa vedete sulla TV?</h2>
+    <p>Toccate il problema: la TV ve lo mostra e trovate subito cosa si controlla al sopralluogo. Poi la richiesta parte già spiegata, su WhatsApp o per email.</p>
+  </div>
+  <div class="tvs__g">
+    <div class="tv" aria-hidden="true">
+      <div class="tv__b"><div class="tv__s"><canvas id="cv"></canvas><div class="osd" id="osd"></div></div></div>
+      <div class="tv__f"><i></i></div>
+    </div>
+    <div>
+      <div class="sym" id="sym" role="group" aria-label="Il problema"></div>
+      <div class="why" aria-live="polite">
+        <div><h3 id="w1h">Cosa può essere</h3><p id="w1"></p></div>
+        <div><h3>Al sopralluogo</h3><p id="w2"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ask" id="richiesta">
+    <div>
+      <h3>Richiedete il sopralluogo gratuito.</h3>
+      <p class="lead">Ancora tre scelte: il messaggio qui accanto si completa da solo.</p>
+    </div>
+    <div class="form">
+      <fieldset class="fs"><legend>Dove si trova l'impianto</legend><div class="seg" id="kd"></div></fieldset>
+      <label class="in" for="cm">Comune<input id="cm" placeholder="Per esempio Castagneto Po" autocomplete="address-level2"></label>
+      <fieldset class="fs"><legend>Quando preferite essere richiamati</legend><div class="seg" id="kq"></div></fieldset>
+      <label class="in" for="nm">Il vostro nome<input id="nm" placeholder="Nome e cognome" autocomplete="name"></label>
+    </div>
+    <div class="out">
+      <h4>Il messaggio per Elettronicalm</h4>
+      <div class="bub" id="mt" aria-live="polite"></div>
+      <div class="btns"><a class="btn" id="swa" href="#" target="_blank" rel="noopener">Invia su WhatsApp</a><a class="btn line" id="sem" href="#">Invia per email</a></div>
+      <p class="n">Oppure chiamate il <a href="tel:+393475815330">347 581 5330</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="servizi" aria-labelledby="svc-t">
+  <div class="w">
+    <h2 id="svc-t">Impianti per vedere, collegarsi e proteggersi.</h2>
+    <ul class="list">
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 48V12M10 14h32M14 21h24M18 28h16"/><path class="y" d="M20 48h12"/></svg><div><h3>Antenne per il digitale terrestre</h3><p>Installazione, puntamento e centralini, per case singole e per condomini.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10 12a26 26 0 0 0 30 30Z"/><path d="M25 27l12-12"/><circle class="y" cx="38" cy="14" r="3"/><path d="M18 34l-6 14h14"/></svg><div><h3>Parabole satellitari</h3><p>Installazione e puntamento preciso, anche con impianti condominiali.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 14a24 24 0 0 0 24 24Z"/><path d="M20 26l10-10"/><rect x="30" y="34" width="16" height="10" rx="2"/><path class="y" d="M34 30a8 8 0 0 1 8 0M31 26a14 14 0 0 1 14 0"/></svg><div><h3>Internet e telefono via satellite</h3><p>Per le zone dove la linea via cavo non arriva: parabola bidirezionale, modem e telefono VoIP.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 24L26 9l18 15"/><path d="M13 20v22h26V20"/><circle class="y" cx="26" cy="30" r="5"/><path class="y" d="M26 22v-2M33 24l2-2M19 24l-2-2"/></svg><div><h3>Allarmi per la casa</h3><p>Sistemi d'allarme tradizionali e protezioni perimetrali.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="10" width="36" height="34" rx="2"/><path d="M8 20h36"/><path class="y" d="M14 30q4-4 8 0t8 0 8 0M14 37q4-4 8 0t8 0 8 0"/></svg><div><h3>Nebbiogeni</h3><p>Protezione volumetrica per negozi, esercizi pubblici, magazzini e capannoni.</p></div></li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 6h24v40H14z"/><path d="M20 16h12M20 24h12M20 32h7"/><path class="y" d="M30 34l4 4 8-9"/></svg><div><h3>Sopralluogo gratuito</h3><p>Prima si guarda l'impianto, poi si fa il preventivo: su misura per la casa, il condominio o il negozio.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fog" id="nebbiogeno" aria-labelledby="fog-t">
+  <div class="w fog__g">
+    <div>
+      <h2 id="fog-t"><span>Sul Po la nebbia la conosciamo.</span> <span>In negozio la usiamo contro i ladri.</span></h2>
+      <p>Il nebbiogeno si collega all'antifurto: quando l'allarme scatta, riempie il locale di una nebbia fitta in pochi secondi. Chi è entrato non vede più gli scaffali né la cassa, e i minuti che gli servirebbero per rubare non ci sono più.</p>
+      <div class="for" aria-label="Pensato per"><span>tabaccherie</span><span>bar con slot</span><span>farmacie</span><span>gioiellerie</span><span>profumerie</span><span>magazzini e capannoni</span></div>
+      <div class="acts"><button class="btn" type="button" id="fogb" aria-pressed="false">Fate scattare l'allarme</button><a class="btn line" href="#richiesta" id="fogr">Sopralluogo per il negozio</a></div>
+    </div>
+    <div class="shop" id="shop">
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="shop-t">
+        <title id="shop-t">Interno di una tabaccheria con bancone, scaffali e cassa; premendo il pulsante si riempie di nebbia</title>
+        <rect width="640" height="400" fill="#2E4168"/>
+        <rect x="0" y="300" width="640" height="100" fill="#263758"/>
+        <g fill="#3B5384"><rect x="40" y="60" width="250" height="16"/><rect x="40" y="130" width="250" height="16"/><rect x="40" y="200" width="250" height="16"/></g>
+        <g fill="#9DBBD6"><rect x="52" y="30" width="22" height="30" rx="2"/><rect x="80" y="36" width="22" height="24" rx="2"/><rect x="108" y="30" width="22" height="30" rx="2"/><rect x="136" y="38" width="30" height="22" rx="2"/><rect x="172" y="30" width="22" height="30" rx="2"/><rect x="200" y="36" width="22" height="24" rx="2"/><rect x="228" y="32" width="50" height="28" rx="2"/>
+          <rect x="52" y="104" width="34" height="26" rx="2"/><rect x="92" y="98" width="22" height="32" rx="2"/><rect x="120" y="104" width="34" height="26" rx="2"/><rect x="160" y="98" width="22" height="32" rx="2"/><rect x="188" y="104" width="34" height="26" rx="2"/><rect x="228" y="98" width="22" height="32" rx="2"/><rect x="256" y="104" width="24" height="26" rx="2"/>
+          <rect x="52" y="172" width="60" height="28" rx="2"/><rect x="120" y="176" width="40" height="24" rx="2"/><rect x="168" y="172" width="60" height="28" rx="2"/><rect x="236" y="176" width="44" height="24" rx="2"/></g>
+        <rect x="330" y="210" width="270" height="90" rx="4" fill="#1D2B4A"/><rect x="330" y="200" width="270" height="14" rx="3" fill="#4A6396"/>
+        <rect x="372" y="160" width="70" height="44" rx="4" fill="#9DBBD6"/><rect x="380" y="168" width="54" height="16" rx="2" fill="#1D2B4A"/>
+        <rect x="470" y="150" width="96" height="54" rx="3" fill="#F4C542" opacity=".9"/><path d="M482 166h72M482 178h50M482 190h60" stroke="#1D2B4A" stroke-width="3"/>
+        <rect x="560" y="40" width="44" height="26" rx="4" fill="#C9D1D8"/><circle cx="582" cy="53" r="6" fill="#1D2B4A"/>
+        <circle class="siren" cx="330" cy="40" r="10" fill="#7A2420"/>
+        <path d="M20 300V230h0" stroke="none"/>
+      </svg>
+      <div class="cloud" id="cloud"></div><i class="beacon" aria-hidden="true"></i>
+      <div class="cnt" id="cnt" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct w" id="contatti" aria-labelledby="ct-t">
+  <div class="ct__g">
+    <h2 id="ct-t">Elettronicalm, a Castagneto Po.</h2>
+    <dl>
+      <div><dt>Titolare</dt><dd>Lanfranco Maurizio</dd></div>
+      <div><dt>Dove</dt><dd>10090 Castagneto Po (TO)</dd></div>
+      <div><dt>Cellulare</dt><dd><a href="tel:+393475815330">347 581 5330</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:lanfrancom@libero.it">lanfrancom@libero.it</a></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="btn" href="tel:+393475815330">Chiama</a>
+      <a class="btn line" href="https://wa.me/393475815330" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn line" href="mailto:lanfrancom@libero.it?subject=Richiesta%20di%20informazioni">Email</a>
+    </div>
+  </div>
+  <p class="foot">Elettronicalm di Lanfranco Maurizio, Castagneto Po (TO). Installazioni elettroniche per TV, internet e sicurezza.</p>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito nuovo di Elettronicalm, con le richieste di sopralluogo già spiegate.</h2>
+    <ul>
+      <li><b>Sito rifatto da capo</b>Si legge bene dal telefono: servizi, internet via satellite, nebbiogeni e contatti in poche pagine chiare.</li>
+      <li><b>Richiesta di sopralluogo guidata</b>Il cliente sceglie il problema, il posto e l'orario: vi arriva un messaggio chiaro su WhatsApp o per email.</li>
+      <li><b>Le vostre foto</b>Antenne, parabole e impianti fatti da voi, al posto delle illustrazioni.</li>
+      <li><b>Logo nuovo, se vi serve</b>Un marchio semplice per sito, furgone e biglietti da visita.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Elettronicalm. Illustrazioni, simulazioni e testi d'esempio; servizi e contatti dal vostro sito.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var TEL='393475815330',MAIL='lanfrancom@libero.it';
+
+  /* lo strumento: i numeri salgono con lo spettro */
+  function count(el,to,unit,delay){if(U.reduce){el.textContent=to+' '+unit;return}setTimeout(function(){var t0=performance.now();(function f(t){var p=U.clamp((t-t0)/1300,0,1);el.textContent=Math.round(to*U.out(p))+' '+unit;if(p<1)requestAnimationFrame(f)})(t0)},delay)}
+  var hold=U.reduce||/nointro/.test(location.search)?0:1150;
+  setTimeout(function(){count($('lv'),58,'dBµV',500);count($('mer'),31,'dB',650)},hold);
+
+  /* i problemi */
+  var S=[
+    {k:'q',n:'Immagine a quadretti',m:'la TV va a quadretti e si blocca',a:"Il segnale arriva debole o disturbato: l'antenna si è spostata col vento, un cavo o un connettore si è ossidato, oppure l'amplificatore va regolato.",b:"Si misura il segnale presa per presa con lo strumento e si sistema il punto debole, senza rifare tutto l'impianto."},
+    {k:'n',n:'«Nessun segnale»',m:'la TV dice «nessun segnale»',a:"Spesso è l'alimentatore dell'amplificatore, un cavo interrotto, oppure il televisore va solo risintonizzato.",b:"Prima si controlla se il segnale arriva alla presa: se arriva, basta sistemare il televisore o il decoder."},
+    {k:'c',n:'Mancano canali',m:'mancano alcuni canali',a:"Con i cambi di frequenza degli ultimi anni molti canali si sono spostati: l'antenna può essere puntata sul ripetitore sbagliato, o serve un filtro diverso.",b:"Si verifica da quale ripetitore conviene ricevere a casa vostra e si riallinea l'impianto."},
+    {k:'p',n:'Parabola: va via se piove',m:'la parabola perde il segnale quando piove',a:"Con la pioggia forte un piccolo calo è normale. Se il segnale sparisce spesso, la parabola è puntata male, è piccola per la zona o il convertitore è vecchio.",b:"Si ripunta la parabola con lo strumento e, se serve, si cambia il convertitore."},
+    {k:'i',n:'Internet lento',m:'internet è lento o non arriva',a:"Dove la linea è lenta o non arriva, il problema è la copertura della zona, non il computer.",b:"Si valuta cosa si riesce a ricevere da casa vostra, compreso internet via satellite con parabola e modem, e il telefono VoIP."},
+    {k:'x',n:'Impianto nuovo',m:'vorrei un impianto nuovo',a:"Antenna, parabola o impianto centralizzato per il condominio, progettati sulla casa e sui televisori che avete.",b:"Sopralluogo gratuito, poi un preventivo su misura."},
+    {k:'a',n:'Allarme o nebbiogeno',m:'vorrei un allarme o un nebbiogeno',a:"Allarmi tradizionali per la casa, protezioni perimetrali, nebbiogeni per negozi e magazzini.",b:"Si guarda il locale, i punti d'accesso e cosa c'è da proteggere, poi si propone la soluzione adatta."}
+  ];
+  var KD=['Casa singola','Condominio','Negozio o capannone'],KQ=['Al mattino','Al pomeriggio','Indifferente'];
+  var cur=0,kd=null,kq=null;
+  function seg(el,arr,v){el.innerHTML=arr.map(function(a,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(v===i)+'">'+a+'</button>'}).join('')}
+  function sym(){$('sym').innerHTML=S.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(cur===i)+'">'+s.n+'</button>'}).join('');var s=S[cur];$('w1').textContent=s.a;$('w2').textContent=s.b;$('w1h').textContent=(s.k==='x'||s.k==='a')?'Cosa si può fare':'Cosa può essere';tv(s.k);msg()}
+  function msg(){
+    var s=S[cur],c=$('cm').value.trim(),nm=$('nm').value.trim();
+    var L=['Buongiorno, vi scrivo dal sito di Elettronicalm.','Vorrei un sopralluogo gratuito: '+s.m+'.'];
+    if(kd!==null||c)L.push('Dove: '+(kd!==null?KD[kd].toLowerCase():'')+(kd!==null&&c?' a ':'')+(c||'')+'.');
+    if(kq!==null&&kq<2)L.push('Preferisco essere richiamato '+KQ[kq].toLowerCase()+'.');
+    if(nm)L.push(nm);
+    var t=L.join('\n');$('mt').textContent=t;
+    $('swa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(t);
+    $('sem').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Richiesta di sopralluogo'+(c?', '+c:''))+'&body='+encodeURIComponent(t+'\nIl mio telefono: ');
+  }
+  $('sym').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-i');sym()});
+  $('kd').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;kd=+b.getAttribute('data-i');seg($('kd'),KD,kd);msg()});
+  $('kq').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;kq=+b.getAttribute('data-i');seg($('kq'),KQ,kq);msg()});
+  $('cm').addEventListener('input',msg);$('nm').addEventListener('input',msg);
+  seg($('kd'),KD,kd);seg($('kq'),KQ,kq);
+
+  /* la TV */
+  var cv=$('cv'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d'),W=0,H=0,mode='q',vis=false,raf=0,last=0,seed=1,drops=[];
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.max(2,Math.round(r.width*d));H=Math.max(2,Math.round(r.height*d));cv.width=W;cv.height=H}
+  function scene(c,w,h){
+    var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2B4170');g.addColorStop(.55,'#D9896A');g.addColorStop(.8,'#F2C58C');c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.fillStyle='#FCE6B4';c.beginPath();c.arc(w*.7,h*.56,h*.08,0,7);c.fill();
+    function hill(col,y0,pts){c.fillStyle=col;c.beginPath();c.moveTo(0,h);c.lineTo(0,h*y0);for(var i=0;i<pts.length;i+=4)c.bezierCurveTo(w*pts[i],h*pts[i+1],w*pts[i+2],h*pts[i+3],w*pts[i+2]+w*.08,h*pts[i+3]);c.lineTo(w,h);c.closePath();c.fill()}
+    hill('#7C88AE',.62,[.15,.5,.3,.6,.5,.48,.62,.58,.8,.5,.92,.6]);
+    hill('#55628A',.74,[.1,.64,.26,.7,.42,.66,.56,.76,.72,.68,.9,.74]);
+    c.fillStyle='#34405F';c.beginPath();c.moveTo(0,h);c.lineTo(0,h*.86);c.bezierCurveTo(w*.12,h*.74,w*.26,h*.7,w*.36,h*.74);c.bezierCurveTo(w*.5,h*.8,w*.7,h*.84,w,h*.8);c.lineTo(w,h);c.closePath();c.fill();
+    c.fillStyle='#2A3450';var bx=w*.24,by=h*.705,u=h*.03;c.fillRect(bx,by-u*3,u*1.4,u*3.2);c.fillRect(bx-u*.3,by-u*3.4,u*2,u*.6);c.fillRect(bx+u*1.4,by-u*1.6,u*3,u*1.8);
+    c.fillStyle='#FCE6B4';c.fillRect(bx+u*2,by-u*1.1,u*.5,u*.5);c.fillRect(bx+u*3.2,by-u*1.1,u*.5,u*.5);
+  }
+  function blocky(n){var bw=Math.max(8,Math.round(W/n)),bh=Math.max(5,Math.round(bw*9/16));off.width=bw;off.height=bh;scene(ox,bw,bh);cx.imageSmoothingEnabled=false;cx.drawImage(off,0,0,W,H);cx.imageSmoothingEnabled=true}
+  function macro(k){var s=Math.round(W/16);for(var i=0;i<k;i++){var x=Math.floor(rnd()*16)*s,y=Math.floor(rnd()*9)*s,dx=(rnd()-.5)*s*3,dy=(rnd()-.5)*s*2;try{cx.drawImage(cv,x,y,s*2,s,x+dx,y+dy,s*2,s)}catch(e){}if(rnd()<.35){cx.fillStyle=rnd()<.5?'rgba(40,200,120,.55)':'rgba(220,60,200,.45)';cx.fillRect(x,y,s,s)}}}
+  function frame(t){
+    if(mode==='q'){if(t-last<420)return;last=t;blocky(48);macro(14)}
+    else if(mode==='p'){var bad=Math.sin(t/900)>.2;if(bad)blocky(34);else scene(cx,W,H);if(bad)macro(8);cx.fillStyle='rgba(20,30,50,.25)';cx.fillRect(0,0,W,H);cx.strokeStyle='rgba(220,230,245,.55)';cx.lineWidth=Math.max(1,W/500);cx.beginPath();for(var i=0;i<drops.length;i++){var d=drops[i];d.y=(d.y+d.v)%1.1;cx.moveTo(d.x*W,d.y*H);cx.lineTo(d.x*W-W*.006,d.y*H+H*.05)}cx.stroke();osd(bad?'<div class="box">Segnale debole<small>il convertitore non aggancia il satellite</small></div>':'')}
+    else if(mode==='a'){if(t-last<60)return;last=t;var k=U.clamp((t-t0)/4200,0,1);scene(cx,W,H);var gr=cx.createRadialGradient(W*.5,H*.6,0,W*.5,H*.6,W*(.15+.9*k));gr.addColorStop(0,'rgba(236,240,245,'+(.97*k)+')');gr.addColorStop(1,'rgba(236,240,245,'+(.75*k)+')');cx.fillStyle=gr;cx.fillRect(0,0,W,H);if(k>=1)t0=t-4200}
+  }
+  var t0=0;
+  function loop(t){raf=0;if(!vis)return;frame(t);if(!U.reduce&&(mode==='q'||mode==='p'||mode==='a'))raf=requestAnimationFrame(loop)}
+  function bars(n){return '<div class="bars">'+[0,1,2,3].map(function(i){return '<i'+(i>=n?' class="off"':'')+'></i>'}).join('')+'</div>'}
+  function osd(h){$('osd').innerHTML=h}
+  function tv(k){mode=k;seed=7;last=0;t0=performance.now();if(!W)size();
+    if(k==='q'){blocky(48);macro(14);osd('<span class="ch">CH 1</span>'+bars(1))}
+    else if(k==='n'){cx.fillStyle='#0B0F16';cx.fillRect(0,0,W,H);osd('<div class="box">Nessun segnale<small>controllare il cavo d\'antenna</small></div>')}
+    else if(k==='c'){scene(cx,W,H);cx.fillStyle='rgba(8,12,22,.55)';cx.fillRect(0,0,W,H);osd('<div class="box">Ricerca canali<small>alcuni canali non sono stati trovati</small><div class="prog"><i></i></div></div>')}
+    else if(k==='p'){drops=[];for(var i=0;i<90;i++)drops.push({x:rnd()*1.05,y:rnd(),v:.012+rnd()*.01});scene(cx,W,H);osd('')}
+    else if(k==='i'){scene(cx,W,H);cx.fillStyle='rgba(8,12,22,.7)';cx.fillRect(0,0,W,H);osd('<div class="box"><div class="spin"></div>Caricamento<small>la connessione è troppo lenta per il video</small></div>')}
+    else if(k==='x'){scene(cx,W,H);osd('<span class="ch">CH 1</span>'+bars(4))}
+    else if(k==='a'){scene(cx,W,H);osd('<span class="ch" style="color:#FF8A80">Allarme</span>')}
+    if(U.reduce&&k==='a'){var gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(236,240,245,.8)');gr.addColorStop(1,'rgba(236,240,245,.95)');cx.fillStyle=gr;cx.fillRect(0,0,W,H)}
+    if(!raf&&vis)raf=requestAnimationFrame(loop);
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);else vis=true;
+  addEventListener('resize',function(){var r=cv.getBoundingClientRect();if(Math.abs(r.width*(Math.min(2,devicePixelRatio||1))-W)>4){size();tv(mode)}});
+  size();sym();
+
+  /* il nebbiogeno */
+  var shop=$('shop'),cl=$('cloud'),fb=$('fogb'),tm=0;
+  cl.innerHTML=[[88,16],[70,22],[50,20],[78,48],[30,24],[56,46],[90,72],[12,30],[36,52],[66,76],[16,66],[42,80]].map(function(p){var d=Math.hypot(p[0]-90,(p[1]-13)*.6)/90*1.3;return '<i style="left:'+(p[0]-23)+'%;top:'+(p[1]-37)+'%;--d:'+d.toFixed(2)+'s"></i>'}).join('');
+  fb.addEventListener('click',function(){var on=!shop.classList.contains('on');shop.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);fb.textContent=on?'Ripristina il negozio':"Fate scattare l'allarme";clearInterval(tm);
+    if(on){var s=0;$('cnt').textContent='Allarme scattato';tm=setInterval(function(){s++;$('cnt').textContent=s<4?'Allarme scattato: '+s+' s':'Il locale è pieno di nebbia';if(s>=4)clearInterval(tm)},1000)}else $('cnt').textContent=''});
+  $('fogr').addEventListener('click',function(){cur=6;sym()});
+})();
+</script>
+</body>
+</html>
