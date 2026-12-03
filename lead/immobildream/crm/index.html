@@ -598,14 +598,14 @@ $('sim').addEventListener('click',function(){if(busy)return;busy=true;this.disab
  let x;
  step(0,`<b>È arrivata una ${tipo}</b> da ${E(q.src)}: ${E(q.n)}.`)
  .then(()=>step(1,'Controllo di nome, telefono, email e doppioni…'))
- .then(()=>{if(!q.ok){F[1].className='';return step(1,`<span class="x">Scartata.</span> ${E(q.why)}. Non arriva a nessun agente: la trovate tra le «Scartate».`).then(()=>{SC.unshift({n:q.n,t:q.t,src:q.src,why:q.why,m:0,isNew:1});tab='s';cur=null;all()})}
+ .then(()=>{if(!q.ok){F[1].className='';return step(1,`<span class="x">Scartata.</span> ${E(q.why)}. Non arriva a nessun agente: la trovate tra le «Scartate».`).then(()=>{SC.unshift({n:q.n,t:q.t,src:q.src,why:q.why,m:0,isNew:1});tab='s';aiSet=null;aiLabel='';cur=null;all()})}
   if(q.kind==='p')x=mk({kind:'p',n:q.n,tip:q.tip,zona:q.zona,mq:q.mq,x:q.x,v:q.v,tm:q.tm,mo:q.mo,q:q.q,min:0,k:CP.map((l,j)=>[l,q.k[j],MP[j]]),src:q.src,st:0,ag:0,rem:null,tel:'333 000 03'+('0'+qi).slice(-2),t:q.tip+' · '+q.zona+' · '+q.mq+' m²'});
   else x=mk({kind:'c',n:q.n,tip:q.tip,zona:q.zona,x:q.x,anni:q.anni,min:0,k:q.k,ab:q.ab,iva:q.iva,src:q.src,st:0,ag:0,rem:null,tel:'333 000 03'+('0'+qi).slice(-2),t:q.tip+' · '+q.anni});
   return step(2,`Controllo superato. Punteggio <b>${x.s}/100</b>, priorità <b>${x.pr}</b>.`)
   .then(()=>{x.ag=x.kind==='p'?(ZA[x.zona]||2):5;x.log.push([nowL(),'Assegnata in automatico a '+AG[x.ag].n+(x.kind==='p'?' (zona '+x.zona+')':'')]);return step(3,`Profilo scritto. Assegnata a <b>${AG[x.ag].n}</b>${x.kind==='p'?', che segue '+E(x.zona):''}.`)})
   .then(()=>{const t=new Date(Date.now()+45*60000);const h=('0'+Math.min(19,Math.max(9,t.getHours()))).slice(-2)+':'+(t.getMinutes()<30?'00':'30');x.rem={d:0,t:h};x.log.push([nowL(),'Promemoria di richiamo: oggi alle '+h]);return step(4,`Promemoria a ${AG[x.ag].n}: <b>richiamare oggi alle ${h}</b>.`)})
-  .then(()=>step(5,`<b>Fatto, in meno di 5 secondi.</b> ${E(x.n)} è in cima all'elenco, pronta da chiamare.`))
-  .then(()=>{L.push(x);tab=x.kind;fPr='T';fSrc='T';cur=x;all(x.id)})})
+  .then(()=>step(5,`<b>Fatto, in meno di 5 secondi.</b> La richiesta di ${E(x.n)} è nell'elenco, al posto che le spetta per punteggio, pronta per la prima telefonata.`))
+  .then(()=>{L.push(x);tab=x.kind;fPr='T';fSrc='T';aiSet=null;aiLabel='';sortBy='score';sortAsc=false;drFor=null;cur=x;all(x.id);const r=$('list').querySelector('.row.new');if(r&&innerWidth>1020)r.scrollIntoView({block:'nearest'})})})
  .then(()=>{busy=false;$('sim').disabled=false;$('sim').firstChild.textContent='Simula un\'altra richiesta '});});
 /* ---- oggi ---- */
 function oggi(){const S=$('agS');
