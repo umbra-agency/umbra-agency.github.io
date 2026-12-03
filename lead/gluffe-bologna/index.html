@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gluffé, laboratorio senza glutine in via delle Lame a Bologna · prenota dal banco e ritira (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Poe;src:url(../lib/fonts/poetsen-one-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Nata;src:url(../lib/fonts/nata-sans-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* il glicine dei cortili bolognesi a primavera, la melanzana per l'inchiostro, la farina di mais, il riso */
+  --gli:#E9E0FB; --gli2:#D8CAF6; --gli3:#F5F0FE;
+  --mel:#2B1A4A; --mel2:#4E3D74; --mais:#FFC933; --mais2:#F0AE12; --riso:#FFFFFF;
+  --latte:#256FA6; --uovo:#B9570F; --foglia:#256B43;
+  --rule:#2B1A4A22; --h:Poe,"Trebuchet MS",sans-serif; --b:Nata,system-ui,sans-serif; --pad:clamp(16px,4.4vw,56px);
+}
+html{scroll-padding-top:70px}
+body{font:400 17px/1.55 var(--b);color:var(--mel);background:var(--gli)}
+:focus-visible{outline:3px solid var(--mel);outline-offset:3px;border-radius:6px}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,62px)}
+.sub{max-width:56ch;margin-top:14px;color:var(--mel2)}
+button{cursor:pointer}
+
+/* testata */
+.top{position:sticky;top:0;z-index:60;background:var(--gli);border-bottom:1.5px solid transparent;transition:border-color .3s}
+.scrolled .top{border-color:var(--rule)}
+.top .w{display:flex;align-items:center;gap:18px;height:62px}
+.brand{font:400 30px/1 var(--h);text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:10px}
+.brand small{font:500 13.5px/1 var(--b);color:var(--mel2);display:none}
+.top nav{display:none;gap:22px;font-weight:600;font-size:15.5px}
+.top nav a{text-decoration:none;padding:12px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--mel);color:#fff;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
+.wa svg{flex:none}
+@media(min-width:860px){.top nav{display:flex}.brand small{display:inline}}
+
+/* apertura: la pagnotta che lievita */
+.hero{position:relative;overflow:hidden;padding-top:clamp(34px,7vw,84px)}
+.hero h1{font-size:clamp(54px,12.6vw,150px);letter-spacing:-.01em}
+.hero p{max-width:44ch;margin-top:20px;font-size:clamp(17.5px,1.5vw,20px);color:var(--mel2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:25px;border:0;font:650 16px/1.1 var(--b);text-decoration:none}
+.btn.y{background:var(--mais);color:var(--mel)}
+.btn.o{background:transparent;color:var(--mel);box-shadow:inset 0 0 0 2px var(--mel)}
+.btn.d{background:var(--mel);color:#fff}
+.loafwrap{position:relative;height:clamp(196px,36vw,330px);margin-top:clamp(18px,3vw,30px)}
+.loaf{position:absolute;left:50%;bottom:-2px;width:max(680px,104vw);max-width:1500px;transform:translateX(-50%);transform-origin:50% 100%}
+.loaf svg{width:100%;height:auto;transform-origin:50% 100%}
+.js .loaf svg{transform:scale(.86,.24);transition:transform 2.1s cubic-bezier(.2,1.25,.32,1) .15s}
+.js.is-in .loaf svg{transform:none}
+.js .loaf .cut{stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset .9s ease 1.7s}
+.js.is-in .loaf .cut{stroke-dashoffset:0}
+.facts{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px 26px;flex-wrap:wrap;padding-inline:16px;font-weight:650;font-size:15px;color:var(--mel);text-align:center}
+.facts span{white-space:nowrap}
+@media(min-width:900px){.hero .w{position:relative;z-index:2}.loafwrap{margin-top:-40px;height:clamp(260px,27vw,400px)}.loaf{left:64%;width:min(1050px,76vw)}.facts{justify-content:flex-end;padding-right:max(var(--pad),calc((100vw - 1180px)/2 + var(--pad)));font-size:16px}}
+
+/* il banco */
+.banco{background:var(--riso);padding:clamp(54px,8vw,104px) 0 clamp(60px,8vw,110px)}
+.tools{position:sticky;top:62px;z-index:40;background:var(--riso);margin-top:26px;padding:12px 0 10px;border-bottom:1.5px solid var(--rule)}
+.need{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+.need::-webkit-scrollbar{display:none}
+.need>*{flex:none}
+.need>b{font-weight:650;font-size:15px;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;border:0;background:var(--gli3);box-shadow:inset 0 0 0 1.5px var(--rule);font:600 15px/1 var(--b);color:var(--mel)}
+.chip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1.5px currentColor;font:700 11.5px/1 var(--b);font-style:normal}
+.chip[data-f=L] i{color:var(--latte)}.chip[data-f=U] i{color:var(--uovo)}.chip[data-f=V] i{color:var(--foglia)}
+.chip[aria-pressed=true]{background:var(--mel);color:#fff;box-shadow:none}
+.chip[aria-pressed=true] i{box-shadow:none}
+.cats{display:flex;gap:4px;margin-top:6px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:transparent;font:600 15.5px/1 var(--b);color:var(--mel2)}
+.cat[aria-pressed=true]{background:var(--mais);color:var(--mel)}
+.count{margin-top:14px;font-size:15px;color:var(--mel2);min-height:1.5em}
+.list{display:grid;grid-template-columns:1fr;margin-top:4px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1.5px solid var(--rule);align-items:start}
+.it[hidden]{display:none}
+.it .ic{width:56px;height:56px;border-radius:50%;background:var(--gli3);display:grid;place-items:center}
+.it .ic svg{width:44px;height:44px}
+.it h3{font:650 18px/1.25 var(--b)}
+.it p{font-size:15.5px;line-height:1.45;color:var(--mel2);margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13.5px;font-weight:600}
+.tags span{display:inline-flex;align-items:center;gap:5px}
+.tags span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.tL{color:var(--latte)}.tU{color:var(--uovo)}.tV{color:var(--foglia)}
+.buy{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.pr{font-weight:700;font-size:17px}
+.pr small{font-weight:500;font-size:14px;color:var(--mel2);margin-left:4px}
+.st{display:flex;align-items:center;gap:2px}
+.st button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gli);color:var(--mel);font:500 24px/1 var(--b);display:grid;place-items:center}
+.st button.add{background:var(--mais)}
+.st output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.it.pop{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.empty{padding:34px 0;color:var(--mel2)}
+.ask{margin-top:26px;font-size:15.5px;color:var(--mel2);max-width:62ch}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr;column-gap:56px}.tools{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.cats,.need{margin:0;padding:0}}
+@media(min-width:1120px){.list{grid-template-columns:1fr 1fr 1fr;column-gap:48px}}
+
+/* il sacchetto che segue */
+.bag{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:23px;background:var(--mais);color:var(--mel);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 0 0 2px var(--mel);transform:translateY(90px);transition:transform .45s cubic-bezier(.2,1.2,.3,1);font-variant-numeric:tabular-nums}
+.bag.on{transform:none}
+
+/* prenota e ritira */
+.ritiro{background:var(--gli);padding:clamp(56px,8vw,110px) 0}
+.rg{display:grid;gap:34px;margin-top:30px}
+.step{padding:20px 0;border-top:1.5px solid var(--rule)}
+.step>b{display:block;font-weight:700;font-size:16px;margin-bottom:12px}
+.step>b span{font-weight:500;color:var(--mel2)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:0 15px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);font:600 15.5px/1.15 var(--b);color:var(--mel);text-align:center}
+.opt small{display:block;font-weight:500;font-size:12.5px;color:var(--mel2);margin-top:2px}
+.opt[aria-pressed=true]{background:var(--mel);color:#fff;box-shadow:none}
+.opt[aria-pressed=true] small{color:#D8CAF6}
+.fld{display:grid;gap:12px}
+.fld label{display:grid;gap:6px;font-weight:650;font-size:15px}
+.fld input,.fld textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:14px;border:1.5px solid #2B1A4A55;background:#fff;font-size:17px;font-weight:450}
+.fld textarea{resize:vertical;min-height:76px}
+/* il sacchetto di carta */
+.sack{position:relative;background:#fff;padding:34px 22px 24px;border-radius:0 0 14px 14px;align-self:start}
+.sack::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:linear-gradient(135deg,#fff 33.3%,transparent 0) 0 0/16px 12px repeat-x,linear-gradient(225deg,#fff 33.3%,transparent 0) 0 0/16px 12px repeat-x}
+.sack .mk{font:400 30px/1 var(--h);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sack .mk small{font:500 13.5px/1.2 var(--b);color:var(--mel2);text-align:right}
+.sack ul{margin-top:18px;border-top:1.5px dashed #2B1A4A55}
+.sack li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1.5px dashed #2B1A4A33;font-size:16px}
+.sack li b{font-weight:600}
+.sack li span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sack .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:14px}
+.sack .when{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--gli3);font-size:15.5px}
+.sack .when b{font-weight:700}
+.sack .btn{width:100%;margin-top:16px}
+.sack .fine{margin-top:12px;font-size:13.5px;color:var(--mel2)}
+.sack .nil{padding:18px 0 4px;color:var(--mel2)}
+@media(min-width:900px){.rg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px}.sack{position:sticky;top:96px}}
+
+/* torte */
+.torte{background:var(--mais);padding:clamp(56px,8vw,110px) 0}
+.torte .sub{color:var(--mel)}
+.tg{display:grid;gap:26px;margin-top:28px}
+.plate{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin-inline:auto}
+.plate svg{width:100%;height:100%;overflow:visible}
+.plate #cake{transition:transform .5s cubic-bezier(.2,1.3,.3,1);transform-origin:150px 150px}
+.plate .say{font-family:var(--h)}
+.torte .step{border-top-color:#2B1A4A40}
+.torte .opt{background:#FFE08A;box-shadow:inset 0 0 0 1.5px #2B1A4A40}
+.torte .opt[aria-pressed=true]{background:var(--mel);box-shadow:none}
+.torte .fld input{border-color:#2B1A4A77}
+.tsum{margin-top:6px;padding:18px;border-radius:16px;background:#fff}
+.tsum p{font-size:16px}
+.tsum p b{font-weight:700}
+.tsum .btn{width:100%;margin-top:14px}
+.tsum small{display:block;margin-top:10px;font-size:13.5px;color:var(--mel2)}
+@media(min-width:900px){.tg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}.plate{position:sticky;top:96px}}
+
+/* dove */
+.dove{background:var(--riso);padding:clamp(56px,8vw,110px) 0 0}
+.dg{display:grid;gap:30px;margin-top:28px}
+.dove dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;font-size:17px}
+.dove dt{font-weight:650}
+.dove dd{color:var(--mel2)}
+.dove dd.x{color:var(--mel);font-weight:650}
+.adr{font:400 clamp(26px,3.2vw,38px)/1.15 var(--h)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ex{font-size:14.5px;color:var(--mel2);margin-top:14px}
+.portico{margin-top:clamp(36px,5vw,64px)}
+.portico svg{width:100%;height:auto}
+@media(min-width:860px){.dg{grid-template-columns:1fr 1fr;gap:64px}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .loaf svg{transform:none;transition:none}.js .loaf .cut{stroke-dashoffset:0;transition:none}
+  .it.pop{animation:none}.bag,.plate #cake{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Gluffé, via delle Lame" data-note="Anteprima preparata da Umbra per Gluffé. Nome, indirizzo e contatti sono i vostri; prodotti, prezzi, orari e tempi di prenotazione sono d'esempio: con il vostro listino diventa il sito vero.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#su" aria-label="Gluffé, torna all'inizio">Gluffé <small>laboratorio senza glutine, Bologna</small></a>
+    <nav aria-label="Sezioni">
+      <a href="#banco">Il banco</a><a href="#ritiro">Prenota e ritira</a><a href="#torte">Torte</a><a href="#dove">Dove siamo</a>
+    </nav>
+    <a class="wa" href="https://wa.me/393281879302?text=Ciao%20Gluff%C3%A9%2C%20vorrei%20un%27informazione." aria-label="Scrivi a Gluffé su WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.300 1.300-1.900 1.400-.5.100-1.100.100-1.800-.100-1.700-.600-3.800-1.700-5.600-4.400-1.400-2.100-1.100-3.500-.200-4.400.300-.300.600-.300.800-.300h.600c.200 0 .500 0 .700.500l.900 2.100c.100.200.100.400 0 .600l-.700.900c-.100.200-.200.300 0 .600.700 1.200 1.700 2 2.900 2.600.300.100.500.100.600-.100l.800-1c.200-.300.400-.200.600-.100l2 1c.300.100.400.200.500.300 0 .100 0 .500-.200.900z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="su">
+<section class="hero">
+  <div class="w">
+    <h1><span class="ln"><span class="li" style="--i:0">Indica pure</span></span><span class="ln"><span class="li" style="--i:1">tutto il banco.</span></span></h1>
+    <p class="fx" style="--i:4">Da Gluffé, in via delle Lame a Bologna, pane, pasta fresca, pizze e dolci sono tutti senza glutine. Scegli da qui, prenoti, e passi a ritirare all'ora che ti è comoda.</p>
+    <div class="btns fx" style="--i:6">
+      <a class="btn d" href="#banco">Guarda il banco</a>
+      <a class="btn o" href="#torte">Ordina una torta</a>
+    </div>
+  </div>
+  <div class="loafwrap" aria-hidden="true">
+    <div class="loaf">
+      <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet">
+        <path d="M20 300C20 130 230 14 500 14s480 116 480 286z" fill="#FFC933"/>
+        <path d="M20 300C20 262 60 214 122 172c-30 46-44 90-44 128z" fill="#F0AE12"/>
+        <path d="M980 300c0-38-40-86-102-128 30 46 44 90 44 128z" fill="#F0AE12"/>
+        <g fill="none" stroke="#2B1A4A" stroke-width="7" stroke-linecap="round">
+          <path class="cut" d="M330 96c26 20 46 52 54 92"/>
+          <path class="cut" d="M470 72c26 22 44 56 50 98"/>
+          <path class="cut" d="M612 84c24 22 40 54 46 94"/>
+        </g>
+        <g fill="#fff" opacity=".85"><circle cx="250" cy="150" r="5"/><circle cx="286" cy="118" r="3.500"/><circle cx="716" cy="128" r="5"/><circle cx="760" cy="166" r="3.500"/><circle cx="430" cy="52" r="3.500"/><circle cx="566" cy="48" r="4"/><circle cx="820" cy="210" r="4"/><circle cx="186" cy="212" r="4"/></g>
+      </svg>
+    </div>
+    <div class="facts fx" style="--i:14"><span>via delle Lame 28b</span><span>ritiro in negozio</span><span>torte su ordinazione</span></div>
+  </div>
+</section>
+
+<section class="banco" id="banco">
+  <div class="w">
+    <h2>Cosa c'è al banco</h2>
+    <p class="sub">Qui il senza glutine non si cerca: lo è tutto. Se ti serve anche altro, dillo qui sotto e il banco si accorcia a quello che fa per te.</p>
+    <div class="tools">
+      <div class="need" role="group" aria-label="Mi serve anche">
+        <b>Mi serve anche</b>
+        <button class="chip" type="button" data-f="L" aria-pressed="false"><i>L</i>senza lattosio</button>
+        <button class="chip" type="button" data-f="U" aria-pressed="false"><i>U</i>senza uova</button>
+        <button class="chip" type="button" data-f="V" aria-pressed="false"><i>V</i>vegano</button>
+      </div>
+      <div class="cats" role="group" aria-label="Reparto" id="cats"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <p class="ask">Gli ingredienti completi di ogni prodotto sono sul cartellino al banco. Per allergie o esigenze particolari, chiedi sempre prima di ordinare: ti rispondiamo noi.</p>
+  </div>
+</section>
+
+<section class="ritiro" id="ritiro">
+  <div class="w">
+    <h2>Prenoti adesso, ritiri quando passi</h2>
+    <p class="sub">Tre scelte e l'ordine parte su WhatsApp già scritto. Te lo confermiamo noi con un messaggio, e paghi al ritiro.</p>
+    <div class="rg">
+      <div>
+        <div class="step"><b>Che giorno passi?</b><div class="opts" id="days" role="group" aria-label="Giorno di ritiro"></div></div>
+        <div class="step"><b>A che ora, più o meno?</b><div class="opts" id="slots" role="group" aria-label="Ora di ritiro"></div></div>
+        <div class="step"><b>A che nome? <span>e, se serve, una nota</span></b>
+          <div class="fld">
+            <label>Nome<input id="nome" type="text" autocomplete="given-name" maxlength="40" placeholder="Per esempio: Anna"></label>
+            <label>Nota per il laboratorio<textarea id="nota" maxlength="200" placeholder="Per esempio: la pagnotta già affettata"></textarea></label>
+          </div>
+        </div>
+      </div>
+      <div class="sack" aria-live="polite">
+        <div class="mk">Gluffé <small>il tuo sacchetto<br>da ritirare</small></div>
+        <div id="sack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="torte" id="torte">
+  <div class="w">
+    <h2>La torta la decidi tu</h2>
+    <p class="sub">Compleanni, lauree, la domenica dai nonni. Scegli base, farcitura e per quanti siete: noi la prepariamo senza glutine e tu la ritiri in negozio.</p>
+    <div class="tg">
+      <div class="plate" aria-hidden="true">
+        <svg viewBox="0 0 300 300"><g id="cake"></g></svg>
+      </div>
+      <div>
+        <div class="step"><b>La base</b><div class="opts" id="tb" role="group" aria-label="Base"></div></div>
+        <div class="step" id="farbox"><b>Sopra e dentro</b><div class="opts" id="tf" role="group" aria-label="Farcitura"></div></div>
+        <div class="step"><b>Per quanti siete? <span>una tacca sul bordo per ogni fetta</span></b><div class="opts" id="tp" role="group" aria-label="Persone"></div></div>
+        <div class="step"><b>Vi serve anche <span>facoltativo</span></b><div class="opts" id="te" role="group" aria-label="Altre esigenze"></div></div>
+        <div class="step"><b>Scritta e giorno</b>
+          <div class="fld">
+            <label id="scrl">Scritta sulla torta<input id="scritta" type="text" maxlength="24" placeholder="Per esempio: Auguri Marta"></label>
+            <label>Giorno del ritiro<input id="tdata" type="date"></label>
+          </div>
+        </div>
+        <div class="tsum">
+          <p id="tsum"></p>
+          <a class="btn d" id="tsend" href="#" target="_blank" rel="noopener">Chiedi questa torta su WhatsApp</a>
+          <small>Le torte si ordinano con almeno tre giorni di anticipo. Il prezzo è indicativo: te lo confermiamo nel messaggio di risposta.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dove" id="dove">
+  <div class="w">
+    <h2>Sotto il portico di via delle Lame</h2>
+    <div class="dg">
+      <div>
+        <p class="adr">Via delle Lame 28b<br>40122 Bologna</p>
+        <div class="links">
+          <a class="btn d" href="https://wa.me/393281879302?text=Ciao%20Gluff%C3%A9%2C%20vorrei%20un%27informazione.">WhatsApp 328 187 9302</a>
+          <a class="btn o" href="mailto:info@gluffe.com?subject=Richiesta%20dal%20sito&body=Buongiorno%2C%0Avorrei%20sapere%E2%80%A6">info@gluffe.com</a>
+          <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Via+delle+Lame+28b+Bologna" target="_blank" rel="noopener">Apri la mappa</a>
+        </div>
+      </div>
+      <div>
+        <dl>
+          <dt>Da martedì a sabato</dt><dd class="x">7:30–13:30 e 16:00–19:30</dd>
+          <dt>Domenica</dt><dd class="x">8:00–13:00</dd>
+          <dt>Lunedì</dt><dd>chiuso</dd>
+        </dl>
+        <p class="ex">Orari d'esempio, da sostituire con i vostri.</p>
+      </div>
+    </div>
+  </div>
+  <div class="portico" aria-hidden="true">
+    <svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" id="portico"></svg>
+  </div>
+</section>
+</main>
+
+<a class="bag" id="bag" href="#ritiro" aria-label="Vai al ritiro">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1A4A" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l-1.200 12H6.200z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  <span id="bagt"></span>
+</a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di Gluffé, con il banco che si prenota.</h2>
+    <ul>
+      <li><b>Sito su gluffe.com</b>Il banco, le torte, dove siete e gli orari, pensato per chi vi cerca dal telefono.</li>
+      <li><b>Prenota e ritira</b>L'ordine arriva su WhatsApp già scritto, con giorno, ora e nome: vi resta solo da confermare.</li>
+      <li><b>Banco aggiornabile da voi</b>Prodotti, prezzi e avvisi («oggi tortellini finiti») si cambiano in un minuto, senza chiamarci.</li>
+      <li><b>Il vostro marchio</b>Qui il nome è composto in un carattere d'esempio: logo, colori e foto del laboratorio sono i vostri.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra, studio web di Rovigo, per Gluffé. Prodotti, prezzi, orari e tempi d'ordine sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='https://wa.me/393281879302?text=';
+  var eur=function(v){return v.toFixed(2).replace('.',',')+' €'};
+  var S='fill="none" stroke="#2B1A4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  var O='stroke="#2B1A4A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  /* disegni del banco */
+  var I={
+    pagnotta:'<path d="M8 42c0-14 11-24 24-24s24 10 24 24c0 4-3 7-8 7H16c-5 0-8-3-8-7z" fill="#E09A3A" '+O+'/><path d="M22 28l4 8M31 25l4 9M40 27l4 8" '+S+'/>',
+    rosetta:'<ellipse cx="32" cy="37" rx="23" ry="15" fill="#F4C065" '+O+'/><path d="M32 26v11M21 30l11 7M43 30l-11 7" '+S+'/>',
+    cassetta:'<path d="M12 50V30c-4-6 0-13 8-12 3-4 9-4 12-1 4-3 10-2 12 2 7-1 11 6 8 11v20z" fill="#E6A84A" '+O+'/><circle cx="24" cy="36" r="1.600" fill="#2B1A4A"/><circle cx="34" cy="31" r="1.600" fill="#2B1A4A"/><circle cx="41" cy="39" r="1.600" fill="#2B1A4A"/><circle cx="29" cy="43" r="1.600" fill="#2B1A4A"/>',
+    tigelle:'<ellipse cx="32" cy="45" rx="21" ry="7.500" fill="#F3D08A" '+O+'/><ellipse cx="32" cy="35" rx="21" ry="7.500" fill="#F3D08A" '+O+'/><ellipse cx="32" cy="25" rx="21" ry="7.500" fill="#F8DFA6" '+O+'/><path d="M32 21v8M26 25h12M27.500 22.500l9 5M36.500 22.500l-9 5" '+S+' stroke-width="1.600"/>',
+    grissini:'<g transform="rotate(-24 32 32)"><rect x="17" y="6" width="6.500" height="52" rx="3.200" fill="#E6A84A" '+O+'/><rect x="28" y="10" width="6.500" height="50" rx="3.200" fill="#F4C065" '+O+'/><rect x="39" y="6" width="6.500" height="52" rx="3.200" fill="#E6A84A" '+O+'/></g>',
+    tagliatelle:'<ellipse cx="32" cy="36" rx="24" ry="16" fill="#FFD75E" '+O+'/><path d="M14 35c5-10 31-11 36-1M18 41c6-9 23-9 28-2M25 45c4-4 11-4 15-1M22 29c6-5 16-5 21-1" '+S+'/>',
+    tortellino:'<path d="M12 39c0-13 9-22 20-22s20 9 20 22c0 7-7 10-11 5-2-3-3-7-9-7s-7 4-9 7c-4 5-11 2-11-5z" fill="#FFD75E" '+O+'/><path d="M23 30c5-5 13-5 18 0" '+S+'/>',
+    gnocchi:'<g fill="#FBE7A7" '+O+'><ellipse cx="20" cy="26" rx="10" ry="7.500" transform="rotate(-20 20 26)"/><ellipse cx="42" cy="28" rx="10" ry="7.500" transform="rotate(15 42 28)"/><ellipse cx="30" cy="44" rx="10" ry="7.500" transform="rotate(-8 30 44)"/></g><path d="M16 24l1 5M20 23l1 5M24 22l1 5M39 25l-1 5M43 26l-1 5M47 27l-1 5M26 42l1 5M30 41l1 5M34 41l1 5" '+S+' stroke-width="1.600"/>',
+    lasagna:'<path d="M8 44l24-10 24 10-24 10z" fill="#DE5238" '+O+'/><path d="M8 36l24-10 24 10-24 10z" fill="#8FBF6B" '+O+'/><path d="M8 28l24-10 24 10-24 10z" fill="#FFE8A6" '+O+'/>',
+    pizza:'<rect x="9" y="16" width="46" height="34" rx="8" fill="#E9B04E" '+O+'/><rect x="15" y="21" width="34" height="24" rx="5" fill="#DE5238"/><circle cx="24" cy="29" r="4.500" fill="#fff"/><circle cx="39" cy="37" r="4.500" fill="#fff"/><circle cx="40" cy="27" r="3" fill="#fff"/><path d="M27 39c3-3 6-3 8 0-3 2-6 2-8 0z" fill="#256B43"/>',
+    pizzav:'<rect x="9" y="16" width="46" height="34" rx="8" fill="#E9B04E" '+O+'/><rect x="15" y="21" width="34" height="24" rx="5" fill="#DE5238"/><circle cx="24" cy="29" r="4" fill="#6C4A9E"/><circle cx="40" cy="38" r="4" fill="#6C4A9E"/><path d="M33 26c4-2 8-1 10 2-4 2-8 1-10-2zM20 39c3-3 7-3 10 0-3 2-7 2-10 0z" fill="#256B43"/><circle cx="32" cy="34" r="2.500" fill="#FFC933"/>',
+    focaccia:'<rect x="8" y="20" width="48" height="26" rx="10" fill="#F0BE5E" '+O+'/><g fill="#C98A28"><circle cx="19" cy="29" r="2.600"/><circle cx="31" cy="27" r="2.600"/><circle cx="44" cy="30" r="2.600"/><circle cx="24" cy="38" r="2.600"/><circle cx="38" cy="39" r="2.600"/></g><g fill="#fff"><circle cx="26" cy="31" r="1.300"/><circle cx="37" cy="33" r="1.300"/><circle cx="46" cy="38" r="1.300"/><circle cx="16" cy="37" r="1.300"/></g>',
+    salata:'<path d="M8 46L50 20c6 7 8 17 5 26z" fill="#E9B04E" '+O+'/><path d="M17 43l31-18c3 5 4 11 3 18z" fill="#8FBF6B"/><circle cx="36" cy="38" r="2.600" fill="#fff"/><circle cx="44" cy="33" r="2.200" fill="#fff"/>',
+    riso:'<path d="M32 22l22 16-22 16-22-16z" fill="#F0BE5E" '+O+'/><path d="M32 22v-14" '+S+'/><circle cx="32" cy="8" r="2.400" fill="#2B1A4A"/><path d="M24 36l8 6 8-6" '+S+' stroke-width="1.600"/>',
+    bigne:'<path d="M12 44c0-6 8-8 20-8s20 2 20 8c0 5-9 7-20 7s-20-2-20-7z" fill="#E9B04E" '+O+'/><path d="M11 37c3-5 6 0 10-4s6 2 11-2 7 3 11-1 7 2 10 6c-3 4-39 5-42 1z" fill="#fff" '+O+'/><path d="M17 31c0-8 7-13 15-13s15 5 15 13c-9 3-21 3-30 0z" fill="#F4C065" '+O+'/>',
+    crostatina:'<circle cx="32" cy="34" r="22" fill="#E9B04E" '+O+'/><circle cx="32" cy="34" r="15" fill="#E0762A"/><path d="M22 23l20 22M42 23L22 45M32 19v30M17 34h30" stroke="#F4C065" stroke-width="3.400" stroke-linecap="round"/>',
+    biscotti:'<circle cx="24" cy="28" r="14" fill="#7A4A2E" '+O+'/><circle cx="42" cy="42" r="14" fill="#7A4A2E" '+O+'/><g fill="#F4C065"><circle cx="20" cy="25" r="2.200"/><circle cx="28" cy="31" r="2.200"/><circle cx="26" cy="22" r="1.800"/><circle cx="38" cy="40" r="2.200"/><circle cx="46" cy="45" r="2.200"/><circle cx="44" cy="37" r="1.800"/></g>',
+    plumcake:'<path d="M12 50V30c0-8 9-14 20-14s20 6 20 14v20z" fill="#FFE08A" '+O+'/><path d="M12 31c0-9 9-15 20-15s20 6 20 15" fill="none" stroke="#C98A28" stroke-width="5"/><path d="M12 50V30c0-8 9-14 20-14s20 6 20 14v20z" '+S+'/><path d="M26 26c4 3 8 3 12 0" '+S+' stroke-width="1.600"/>',
+    muffin:'<path d="M17 36h30l-4 18H21z" fill="#D8CAF6" '+O+'/><path d="M24 37l1 16M32 37v16M40 37l-1 16" '+S+' stroke-width="1.600"/><path d="M13 36c0-11 8-19 19-19s19 8 19 19c-12 3-26 3-38 0z" fill="#B97A45" '+O+'/><g fill="#3D2416"><circle cx="25" cy="27" r="2.300"/><circle cx="36" cy="24" r="2.300"/><circle cx="40" cy="32" r="2.300"/><circle cx="29" cy="33" r="1.800"/></g>',
+    certosino:'<circle cx="32" cy="34" r="23" fill="#7A4A2E" '+O+'/><g '+O+' stroke-width="1.600"><ellipse cx="32" cy="20" rx="3.400" ry="6" fill="#FBE7A7"/><ellipse cx="32" cy="48" rx="3.400" ry="6" fill="#FBE7A7"/><ellipse cx="18" cy="34" rx="6" ry="3.400" fill="#FBE7A7"/><ellipse cx="46" cy="34" rx="6" ry="3.400" fill="#FBE7A7"/></g><circle cx="32" cy="34" r="4.500" fill="#DE5238"/><circle cx="23" cy="25" r="3" fill="#8FBF6B"/><circle cx="41" cy="43" r="3" fill="#8FBF6B"/><circle cx="41" cy="25" r="3" fill="#F0AE12"/><circle cx="23" cy="43" r="3" fill="#F0AE12"/>'
+  };
+  var C=[['tutto','Tutto'],['pane','Pane'],['pasta','Pasta fresca'],['pizze','Pizze e salato'],['dolci','Dolci']];
+  /* u: come si vende · t: L senza lattosio, U senza uova, V vegano */
+  var P=[
+    {c:'pane',i:'pagnotta',n:'Pagnotta di grano saraceno',d:'Crosta scura e mollica fitta. Intera, da mezzo chilo.',p:5.5,u:'al pezzo',t:'LUV'},
+    {c:'pane',i:'rosetta',n:'Rosette morbide',d:'Per la merenda e per i panini della scuola.',p:.9,u:'al pezzo',t:'U'},
+    {c:'pane',i:'cassetta',n:'Pane in cassetta ai semi',d:'Già affettato: tiene bene tre giorni nel suo sacchetto.',p:4.8,u:'al pezzo',t:'LUV'},
+    {c:'pane',i:'tigelle',n:'Crescentine da scaldare',d:'Sei pezzi: due minuti in padella e sono pronte per i salumi.',p:4.5,u:'la confezione',t:'LU'},
+    {c:'pane',i:'grissini',n:'Grissini al rosmarino',d:'Stirati a mano, friabili.',p:3.2,u:'il sacchetto',t:'LUV'},
+    {c:'pasta',i:'tagliatelle',n:'Tagliatelle all\'uovo',d:'Tirate al mattino. Un etto abbondante a testa.',p:3.2,u:'all\'etto',e:1,t:'L'},
+    {c:'pasta',i:'tortellino',n:'Tortellini',d:'Chiusi a mano, con il ripieno di carne come vuole Bologna.',p:5.8,u:'all\'etto',e:1,t:''},
+    {c:'pasta',i:'gnocchi',n:'Gnocchi di patate',d:'Solo patate e farina di riso.',p:1.9,u:'all\'etto',e:1,t:'LUV'},
+    {c:'pasta',i:'lasagna',n:'Lasagna verde alla bolognese',d:'Porzione singola, da finire in forno a casa.',p:7.5,u:'la porzione',t:''},
+    {c:'pizze',i:'pizza',n:'Pizza margherita in teglia',d:'Alta e soffice, pomodoro e fiordilatte.',p:3.5,u:'al trancio',t:'U'},
+    {c:'pizze',i:'pizzav',n:'Pizza rossa alle verdure',d:'Melanzane, zucchine e pomodoro. Senza formaggio.',p:3.5,u:'al trancio',t:'LUV'},
+    {c:'pizze',i:'focaccia',n:'Focaccia al sale grosso',d:'Olio buono e niente altro.',p:2.8,u:'al trancio',t:'LUV'},
+    {c:'pizze',i:'salata',n:'Torta salata bietole e ricotta',d:'Sfoglia friabile, ripieno morbido.',p:3.8,u:'a fetta',t:''},
+    {c:'dolci',i:'riso',n:'Torta di riso bolognese',d:'Il dolce degli addobbi, a rombi con lo stecchino: senza farina per ricetta.',p:3.2,u:'a fetta',t:''},
+    {c:'dolci',i:'bigne',n:'Bignè alla crema',d:'Riempiti al momento del ritiro.',p:1.6,u:'al pezzo',t:''},
+    {c:'dolci',i:'crostatina',n:'Crostatina all\'albicocca',d:'Frolla all\'olio, confettura fatta qui.',p:2.4,u:'al pezzo',t:'LU'},
+    {c:'dolci',i:'biscotti',n:'Biscotti cacao e nocciole',d:'Sacchetto da due etti, per la colazione.',p:4.5,u:'il sacchetto',t:'LUV'},
+    {c:'dolci',i:'plumcake',n:'Plumcake al limone',d:'Soffice, con la scorza grattugiata.',p:2.2,u:'a fetta',t:'L'},
+    {c:'dolci',i:'muffin',n:'Muffin banana e cioccolato',d:'Senza latte né uova, e non si direbbe.',p:2.5,u:'al pezzo',t:'LUV'},
+    {c:'dolci',i:'certosino',n:'Certosino di Natale',d:'Il panspeziale bolognese con miele, mandorle e canditi. Solo a dicembre.',p:14,u:'al pezzo',t:'LU'}
+  ];
+  P.forEach(function(p,k){p.q=0;p.k=k});
+  var TL={L:'senza lattosio',U:'senza uova',V:'vegano'},F={L:false,U:false,V:false},cat='tutto';
+
+  /* banco */
+  $('cats').innerHTML=C.map(function(c){return '<button class="cat" type="button" data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('');
+  $('list').innerHTML=P.map(function(p){
+    var tg=p.t.split('').filter(Boolean).map(function(t){return '<span class="t'+t+'">'+TL[t]+'</span>'}).join('');
+    return '<article class="it" data-k="'+p.k+'"><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">'+I[p.i]+'</svg></div><div><h3>'+p.n+'</h3><p>'+p.d+'</p>'+(tg?'<div class="tags">'+tg+'</div>':'')+'</div><div class="buy"><span class="pr">'+eur(p.p)+'<small>'+p.u+'</small></span><div class="st"></div></div></article>'}).join('')+'<p class="empty" id="empty" hidden>Con queste scelte, in questo reparto oggi non c\'è niente. Prova un altro reparto oppure scrivici: spesso si può fare su ordinazione.</p>';
+  var rows=[].slice.call($('list').querySelectorAll('.it'));
+  function st(p){var el=rows[p.k].querySelector('.st');
+    el.innerHTML=p.q?'<button type="button" data-d="-1" aria-label="Togli '+p.n+'">−</button><output>'+p.q+'</output><button type="button" class="add" data-d="1" aria-label="Aggiungi '+p.n+'">+</button>':'<button type="button" class="add" data-d="1" aria-label="Aggiungi '+p.n+'">+</button>'}
+  function filt(anim){var n=0,tot=0;
+    P.forEach(function(p){var inC=cat==='tutto'||p.c===cat;if(inC)tot++;var ok=inC&&['L','U','V'].every(function(f){return !F[f]||p.t.indexOf(f)>=0});
+      var r=rows[p.k],was=r.hidden;r.hidden=!ok;r.classList.remove('pop');if(ok){n++;if(anim&&was){void r.offsetWidth;r.classList.add('pop')}}});
+    var act=['L','U','V'].filter(function(f){return F[f]}).map(function(f){return f==='V'?'vegani':TL[f]});
+    $('empty').hidden=n>0;
+    $('count').textContent=act.length?(n+' prodotti su '+tot+' sono anche '+act.join(' e ')+'.'):(tot+' prodotti, tutti senza glutine.')}
+  document.querySelector('.need').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var f=b.getAttribute('data-f');F[f]=!F[f];b.setAttribute('aria-pressed',F[f]);filt(true)});
+  $('cats').addEventListener('click',function(e){var b=e.target.closest('.cat');if(!b)return;cat=b.getAttribute('data-c');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});filt(true)});
+  $('list').addEventListener('click',function(e){var b=e.target.closest('.st button');if(!b)return;var p=P[+b.closest('.it').getAttribute('data-k')];p.q=Math.max(0,Math.min(30,p.q+(+b.getAttribute('data-d'))));st(p);sack();var f=rows[p.k].querySelector('.add');if(f)f.focus({preventScroll:true})});
+
+  /* giorno e ora */
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var days=[],d0=new Date();d0.setHours(12,0,0,0);
+  for(var k=1;days.length<6;k++){var dd=new Date(d0.getTime()+k*864e5);if(dd.getDay()!==1)days.push(dd)}
+  var day=0,slot='',SW=['8:00','9:30','11:00','12:30','16:30','18:00','19:00'],SD=['8:30','10:00','11:30','12:30'];
+  function long(x){return GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]}
+  $('days').innerHTML=days.map(function(x,i){return '<button class="opt" type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+long(x)+'">'+(i===0?'domani':GG[x.getDay()].slice(0,3))+'<small>'+x.getDate()+' '+MM[x.getMonth()].slice(0,3)+'</small></button>'}).join('');
+  function slots(){var L=days[day].getDay()===0?SD:SW;if(L.indexOf(slot)<0)slot=L[0];
+    $('slots').innerHTML=L.map(function(s){return '<button class="opt" type="button" aria-pressed="'+(s===slot)+'">'+s+'</button>'}).join('')}
+  $('days').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;day=+b.getAttribute('data-i');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});slots();sack()});
+  $('slots').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;slot=b.textContent;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});sack()});
+  ['nome','nota'].forEach(function(i){$(i).addEventListener('input',sack)});
+
+  /* il sacchetto e il messaggio */
+  function qty(p){return p.e?(p.q===1?'1 etto di ':p.q+' etti di ')+p.n.charAt(0).toLowerCase()+p.n.slice(1):p.q+' × '+p.n}
+  function sack(){
+    var it=P.filter(function(p){return p.q>0}),tot=it.reduce(function(a,p){return a+p.q*p.p},0),n=it.reduce(function(a,p){return a+p.q},0);
+    $('bag').classList.toggle('on',n>0);$('bagt').textContent=n+' · '+eur(tot);
+    $('bag').setAttribute('aria-label','Nel sacchetto: '+n+' prodotti, '+eur(tot)+'. Vai al ritiro');
+    var when=long(days[day])+', verso le '+slot,nm=$('nome').value.trim(),nt=$('nota').value.trim();
+    if(!it.length){$('sack').innerHTML='<p class="nil">Il sacchetto è vuoto. Aggiungi qualcosa dal banco con il tasto +, poi torna qui.</p><div class="when">Ritiro: <b>'+when+'</b></div><a class="btn y" href="#banco">Vai al banco</a>';return}
+    var msg='Ciao Gluffé, vorrei prenotare e ritirare in negozio:\n'+it.map(function(p){return '• '+qty(p)}).join('\n')+'\nTotale indicativo: '+eur(tot)+'\nRitiro: '+when+'\nNome: '+(nm||'(da scrivere)')+(nt?'\nNota: '+nt:'');
+    $('sack').innerHTML='<ul>'+it.map(function(p){return '<li><b>'+qty(p)+'</b><span>'+eur(p.q*p.p)+'</span></li>'}).join('')+'</ul><div class="tot"><span>Totale indicativo</span><span>'+eur(tot)+'</span></div><div class="when">Ritiro: <b>'+when+'</b>'+(nm?'<br>A nome: <b></b>':'')+'</div><a class="btn d" target="_blank" rel="noopener" href="'+WA+encodeURIComponent(msg)+'">Manda l\'ordine su WhatsApp</a><p class="fine">Si apre WhatsApp con il messaggio già scritto: lo rileggi e lo invii tu. Si paga al ritiro.</p>';
+    if(nm)$('sack').querySelector('.when b:last-child').textContent=nm}
+
+  /* torte */
+  var TB=[['spagna','Pan di spagna','#F6CF72','#FFFDF6'],['cacao','Pan di spagna al cacao','#6B3F2A','#FFFDF6'],['riso','Torta di riso bolognese','#D9963A','#F0BE5E']];
+  var TF=[['panna','Crema e panna'],['ciocco','Cioccolato'],['frutta','Crema e frutta fresca'],['fragole','Chantilly e fragole']];
+  var TP=[6,8,10,12,16,20],TE=[['L','senza lattosio'],['U','senza uova']];
+  var T={b:'spagna',f:'fragole',p:10,e:{}};
+  function opts(id,arr,cur,lab){$(id).innerHTML=arr.map(function(a){var v=a.join?a[0]:a;return '<button class="opt" type="button" data-v="'+v+'" aria-pressed="'+(String(v)===String(cur))+'">'+(a.join?a[1]:lab(a))+'</button>'}).join('')}
+  opts('tb',TB,T.b);opts('tf',TF,T.f);opts('tp',TP,T.p,function(n){return n+' persone'});
+  $('te').innerHTML=TE.map(function(a){return '<button class="opt" type="button" data-v="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>'}).join('');
+  function pick(id,key,num){$(id).addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;T[key]=num?+b.getAttribute('data-v'):b.getAttribute('data-v');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});cake()})}
+  pick('tb','b');pick('tf','f');pick('tp','p',true);
+  $('te').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;var v=b.getAttribute('data-v');T.e[v]=!T.e[v];b.setAttribute('aria-pressed',!!T.e[v]);cake()});
+  var td=$('tdata'),min=new Date(d0.getTime()+3*864e5),iso=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
+  td.min=iso(min);td.value=iso(new Date(d0.getTime()+5*864e5));
+  td.addEventListener('input',cake);$('scritta').addEventListener('input',cake);
+  function pol(r,a){return [(150+r*Math.cos(a)).toFixed(1),(150+r*Math.sin(a)).toFixed(1)]}
+  function cake(){
+    var b=TB.filter(function(x){return x[0]===T.b})[0],riso=T.b==='riso',n=T.p,R=74+(TP.indexOf(n))*6.5,s='',k,a,p,q;
+    $('farbox').hidden=riso;$('scrl').hidden=riso;
+    /* il centrino */
+    for(k=0;k<30;k++){p=pol(R+22,k/30*6.283);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#fff"/>'}
+    s+='<circle cx="150" cy="150" r="'+(R+22)+'" fill="#fff"/><circle cx="150" cy="150" r="'+(R+10)+'" fill="none" stroke="#2B1A4A" stroke-opacity=".14" stroke-width="1.500" stroke-dasharray="1 6" stroke-linecap="round"/>';
+    var top=riso?b[3]:T.f==='ciocco'?'#5A3220':'#FFFDF6',ink=T.f==='ciocco'&&!riso?'#FFE08A':'#2B1A4A';
+    s+='<circle cx="150" cy="150" r="'+R+'" fill="'+b[2]+'" stroke="#2B1A4A" stroke-width="3"/><circle cx="150" cy="150" r="'+(R-9)+'" fill="'+top+'"/>';
+    if(riso){ /* tagliata a rombi */
+      s+='<clipPath id="ck"><circle cx="150" cy="150" r="'+(R-9)+'"/></clipPath><g clip-path="url(#ck)" stroke="#2B1A4A" stroke-opacity=".45" stroke-width="2">';
+      for(k=-8;k<=8;k++){s+='<path d="M'+(150+k*30-160)+' 0L'+(150+k*30+160)+' 300M'+(150+k*30+160)+' 0L'+(150+k*30-160)+' 300"/>'}
+      s+='</g>';
+    }else{
+      for(k=0;k<n;k++){a=(k+.5)/n*6.283-1.571;p=pol(R-27,a);
+        if(T.f==='panna')s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#fff" stroke="#2B1A4A" stroke-width="1.800"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.500" fill="none" stroke="#2B1A4A" stroke-width="1.400"/>';
+        else if(T.f==='ciocco')s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#8A5636"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#FFE08A"/>';
+        else if(T.f==='frutta')s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8.500" fill="'+['#DE3B4E','#8FBF6B','#F0AE12','#5B3F99'][k%4]+'" stroke="#2B1A4A" stroke-width="1.800"/>';
+        else s+='<g transform="translate('+p[0]+' '+p[1]+') rotate('+(a*57.3+90).toFixed(0)+')"><path d="M0 10C-9 2-8-8 0-8s9 10 0 18z" fill="#DE3B4E" stroke="#2B1A4A" stroke-width="1.800" stroke-linejoin="round"/><path d="M-4-8l4 3 4-3" fill="none" stroke="#256B43" stroke-width="2.400" stroke-linecap="round"/></g>'}
+      var tx=$('scritta').value.trim();
+      if(tx){var w=2*(R-48),fs=Math.min(30,w/(tx.length*.5)),parts=[tx];
+        if(fs<17&&tx.indexOf(' ')>0){var m=tx.lastIndexOf(' ',Math.ceil(tx.length/2)+2);if(m<1)m=tx.indexOf(' ');parts=[tx.slice(0,m),tx.slice(m+1)];fs=Math.min(26,w/(Math.max(parts[0].length,parts[1].length)*.5))}
+        s+='<text class="say" x="150" y="'+(parts.length>1?150-fs*.15:150+fs*.34)+'" text-anchor="middle" font-size="'+fs.toFixed(1)+'" fill="'+ink+'" data-say="1"></text>';
+        T._parts=parts;T._fs=fs}else T._parts=null}
+    /* una tacca per ogni fetta */
+    for(k=0;k<n;k++){a=k/n*6.283-1.571;p=pol(R-9,a);q=pol(R+1,a);s+='<path d="M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1]+'" stroke="#2B1A4A" stroke-width="2.400" stroke-linecap="round"/>'}
+    var g=$('cake');g.innerHTML=s;
+    var say=g.querySelector('[data-say]');
+    if(say&&T._parts){T._parts.forEach(function(x,i){var ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x','150');if(i)ts.setAttribute('dy',(T._fs*1.05).toFixed(1));ts.textContent=x;say.appendChild(ts)})}
+    if(!U.reduce){g.style.transform='scale(.94)';requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.transform=''})})}
+    /* riepilogo */
+    var es=TE.filter(function(x){return T.e[x[0]]}).map(function(x){return x[1]}),far=riso?'':TF.filter(function(x){return x[0]===T.f})[0][1].toLowerCase();
+    var dv=td.value?new Date(td.value+'T12:00:00'):null,dl=dv&&!isNaN(dv)?long(dv):'da decidere insieme',tx2=riso?'':$('scritta').value.trim(),pr=n*(riso?3.2:4.5);
+    $('tsum').innerHTML='<b></b><br>Ritiro: <b></b><br>Da '+eur(pr)+' circa';
+    var bs=$('tsum').querySelectorAll('b');
+    bs[0].textContent=b[1]+(far?', '+far:'')+', per '+n+' persone'+(es.length?', '+es.join(' e '):'')+(tx2?', con la scritta «'+tx2+'»':'');bs[1].textContent=dl;
+    var msg='Ciao Gluffé, vorrei ordinare una torta:\n• Base: '+b[1].toLowerCase()+(far?'\n• Farcitura: '+far:'')+'\n• Per '+n+' persone'+(es.length?'\n• Mi serve anche: '+es.join(' e '):'')+(tx2?'\n• Scritta: «'+tx2+'»':'')+'\nRitiro in negozio: '+dl+'\nMi confermate se si può fare e il prezzo? Grazie';
+    $('tsend').href=WA+encodeURIComponent(msg)}
+
+  /* il portico */
+  (function(){var s='<rect x="0" y="0" width="1200" height="190" fill="#D8CAF6"/><rect x="0" y="0" width="1200" height="26" fill="#2B1A4A"/>';
+    for(var i=0;i<8;i++){var x=i*150+15,on=i===5;
+      s+='<path d="M'+x+' 190V96a60 60 0 0 1 120 0v94z" fill="'+(on?'#FFC933':'#2B1A4A')+'"'+(on?'':' fill-opacity=".86"')+'/>';
+      if(on)s+='<rect x="'+(x+30)+'" y="112" width="60" height="78" rx="4" fill="#fff"/><rect x="'+(x+36)+'" y="118" width="48" height="40" rx="2" fill="#E9E0FB"/><text x="'+(x+60)+'" y="80" text-anchor="middle" font-family="Poe,sans-serif" font-size="24" fill="#2B1A4A">Gluffé</text><text x="'+(x+60)+'" y="180" text-anchor="middle" font-family="Nata,sans-serif" font-weight="700" font-size="15" fill="#2B1A4A">28b</text>'}
+    $('portico').innerHTML=s})();
+
+  P.forEach(st);filt(false);slots();sack();cake();
+})();
+</script>
+</body>
+</html>
