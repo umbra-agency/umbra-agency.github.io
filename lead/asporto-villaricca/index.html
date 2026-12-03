@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nuttata · graffe, cornetti, pizze e kebab da asporto a Villaricca</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Modak;src:url(../lib/fonts/modak-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mur;src:url(../lib/fonts/murecho-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* la serata che passa: l'azzurro delle cinque, il rosa della glassa al tramonto, il blu della notte; crema pasticcera e pasta fritta */
+  --az:#3BB0F3; --az2:#8FD3FA; --rosa:#FF9CBB; --rosa2:#FFC4D6; --notte:#0C1A40; --notte2:#16296A; --crema:#FFD447; --fritto:#E9A53E; --fritto2:#BE7620;
+  --zuc:#FFFDF7; --ink:#0C1A40; --rule:#0C1A4030;
+  --h:Modak,"Arial Black",Impact,sans-serif; --b:Mur,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(18px,4.6vw,64px);
+}
+html{scroll-padding-top:12px}
+body{font:500 17px/1.5 var(--b);color:var(--ink);background:var(--az)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.night :focus-visible{outline-color:var(--crema)}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:.86;text-wrap:balance}
+h2{font-size:clamp(46px,7vw,92px)}
+.lead{font-size:clamp(17.5px,1.5vw,20px);max-width:50ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 24px;border-radius:16px;border:0;font:800 17px/1.1 var(--b);text-decoration:none;cursor:pointer;background:var(--ink);color:#fff}
+.btn.y{background:var(--crema);color:var(--ink)}
+.fine{font-size:15px;margin-top:16px;opacity:.86}
+
+/* testata */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.mark{display:flex;align-items:center;gap:8px;font:400 34px/1 var(--h);color:var(--ink)}
+.mark svg{width:34px;height:34px;flex:none;margin-top:-4px}
+.now{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
+.now i{width:9px;height:9px;border-radius:50%;background:var(--crema)}
+.now.off i{background:#8FA0C8}
+.hero{overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
+.hg{display:grid;gap:10px 40px;align-items:center}
+.hero h1{font-size:clamp(62px,10.6vw,150px);margin-top:clamp(14px,3vw,30px);color:var(--ink)}
+.hero h1 .wt{color:var(--zuc)}
+.prov{font-size:15px;margin-top:14px;max-width:52ch}
+.gr{position:relative;display:grid;justify-items:center;gap:14px}
+.gr svg{width:min(84vw,430px);height:auto;overflow:visible}
+.js .gr .roll{transform:translateX(70%) rotate(200deg);transform-origin:150px 150px;transform-box:view-box;transition:transform 1.7s cubic-bezier(.16,1,.3,1) .35s}
+.js.is-in .gr .roll{transform:none}
+#glz{transition:fill .35s}
+.gr .tops{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.tops button{min-height:46px;padding:6px 15px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:700 15.5px/1.1 var(--b);color:var(--ink);cursor:pointer}
+.tops button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gr .btn{width:min(100%,360px)}
+
+/* le ore */
+.ora{padding-block:clamp(40px,6vw,80px) clamp(54px,8vw,110px)}
+.ora .hh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+.ora .hh span{font:800 clamp(22px,2.6vw,32px)/1 var(--b);background:var(--ink);color:var(--zuc);border-radius:12px;padding:9px 13px;align-self:center;font-variant-numeric:tabular-nums}
+.ora.adesso .hh span{background:var(--crema);color:var(--ink)}
+.cols{display:grid;gap:8px 56px;margin-top:28px}
+.cols h3{font:800 20px/1.2 var(--b);margin-top:16px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:12px;align-items:center;padding:11px 0;border-bottom:2px dashed var(--rule)}
+.rw b{display:block;font-weight:800;font-size:18px;line-height:1.2}
+.rw small{display:block;font-size:15px;line-height:1.3;opacity:.86}
+.rw .pz{font-weight:800;font-size:17px;white-space:nowrap}
+.add{width:48px;height:48px;border-radius:16px;border:0;background:var(--ink);color:#fff;font:800 22px/1 system-ui,sans-serif;cursor:pointer;position:relative}
+.add:active{transform:scale(.92)}
+.add[data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;right:-7px;top:-7px;min-width:24px;height:24px;border-radius:12px;background:var(--crema);color:var(--ink);font:800 13.5px/24px var(--b);padding:0 5px;box-shadow:0 0 0 2px var(--ink)}
+.o17{background:linear-gradient(var(--az) calc(100% - 150px),var(--rosa));padding-bottom:180px}
+.o20{background:linear-gradient(var(--rosa) calc(100% - 170px),#7A5BA8 calc(100% - 70px),var(--notte));padding-bottom:200px}
+.night{background:var(--notte);color:var(--zuc);--rule:#FFFDF740}
+.night .hh span{background:var(--zuc);color:var(--ink)}
+.night .add{background:var(--crema);color:var(--ink)}
+.night .add[data-n]:not([data-n="0"])::after{background:var(--rosa);box-shadow:0 0 0 2px var(--notte)}
+.stars{position:relative}
+.stars::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#FFFDF7 1.2px,transparent 1.6px) 10px 20px/140px 110px,radial-gradient(circle,#FFD447 1.4px,transparent 1.8px) 80px 70px/190px 160px;opacity:.5;pointer-events:none}
+.stars>*{position:relative}
+.tomb{margin-top:44px;border:2px dashed #FFFDF766;border-radius:22px;padding:22px 20px;display:grid;gap:14px 30px;align-items:center}
+.tomb h3{font-size:clamp(34px,4.4vw,52px);color:var(--crema)}
+.tomb .rw:last-child{border-bottom:0}
+
+/* il sacchetto */
+.bagsec{padding-block:clamp(20px,4vw,50px) clamp(60px,8vw,110px)}
+.bg2{display:grid;gap:28px;align-items:start}
+.bag{background:#E8D5B0;color:var(--ink);border-radius:0 0 14px 14px;padding:30px 18px 24px;position:relative;margin-top:14px}
+.bag::before{content:"";position:absolute;left:0;right:0;top:-12px;height:13px;background:linear-gradient(135deg,transparent 50%,#E8D5B0 51%) 0 0/16px 13px,linear-gradient(225deg,transparent 50%,#E8D5B0 51%) 0 0/16px 13px}
+.bag h3{font-size:42px}
+.bag ul{margin-top:10px}
+.bag li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--rule);font-weight:700}
+.bag li.empty{font-weight:500;display:block}
+.bag li.tot{border:0;font-weight:800;font-size:18.5px}
+.qt{display:flex;align-items:center;gap:2px}
+.qt button{width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);background:transparent;font:700 22px/1 system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.qt output{min-width:30px;text-align:center;font-weight:800}
+fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
+legend{font-weight:800;margin-bottom:8px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pills button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:700 15.5px/1.1 var(--b);color:var(--ink);cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bag input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:#FFFDF7;font:500 17px var(--b)}
+.msg{white-space:pre-wrap;background:#FFFDF7;border-radius:12px;padding:14px;margin-top:18px;font-size:15.5px;line-height:1.45}
+.bag .btn{width:100%;margin-top:14px}
+.bag .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.dove dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.dove dt{font-weight:800;color:var(--crema)}
+.dove a{color:var(--crema);font-weight:800}
+
+.cart{position:fixed;right:14px;bottom:14px;z-index:70;min-height:48px;padding:0 18px;border-radius:999px;background:var(--crema);color:var(--ink);font:800 16px/1 var(--b);display:none;align-items:center;gap:8px;text-decoration:none;box-shadow:0 0 0 2px var(--ink),0 10px 24px -8px #0C1A40}
+.cart.on{display:inline-flex}.cart.near{display:none}
+.cart b{background:var(--ink);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 6px}
+
+/* kit */
+.kit{background:var(--zuc);padding-block:clamp(56px,8vw,110px)}
+.kgrid{display:grid;gap:20px;margin-top:32px;align-items:start}
+.kit figure{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff}
+.kit figcaption{font-size:15.5px;padding:12px 16px 16px;line-height:1.4}
+.kit figcaption b{display:block;font-size:17.5px;font-weight:800}
+.logo{aspect-ratio:1.3;background:var(--az);display:grid;place-items:center;text-align:center}
+.logo svg{width:34%;margin:0 auto}
+.logo b{font:400 clamp(54px,7vw,84px)/.8 var(--h);display:block;margin-top:8px}
+.stk{aspect-ratio:1.3;background:#E8D5B0;display:grid;place-items:center}
+.stk div{width:56%;aspect-ratio:1;border-radius:50%;background:var(--notte);color:var(--crema);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);box-shadow:0 0 0 6px #E8D5B0,0 0 0 8px var(--notte)}
+.stk b{font:400 clamp(30px,3.6vw,44px)/.8 var(--h)}
+.stk small{font:700 11.5px/1.2 var(--b);color:#fff;margin-top:6px}
+
+footer.ft{background:var(--notte);color:#C9D2EE;padding:28px 0;font-size:15px}
+footer.ft .w{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+
+@media (min-width:700px){.cols{grid-template-columns:1fr 1fr}.kgrid{grid-template-columns:1.3fr 1fr 1fr}.tomb{grid-template-columns:1fr 1fr;padding:30px}}
+@media (min-width:940px){
+  .hg{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}
+  .hg>div:first-child{container-type:inline-size}
+  .hero h1{font-size:min(11.6cqw,112px)}
+  .hero h1 .li{white-space:nowrap}
+  .bg2{grid-template-columns:1fr 1fr;gap:64px}
+}
+@media (prefers-reduced-motion:reduce){.js .gr .roll{transform:none;transition:none}}
+</style>
+</head>
+<body data-umbra="per il nuovo asporto di Villaricca" data-note="Anteprima preparata da Umbra per il nuovo asporto di Villaricca. «Nuttata» è un nome provvisorio; menu, prezzi e orari sono d'esempio: con i vostri diventa il sito vero.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="luna" viewBox="0 0 60 60"><path d="M30 2a28 28 0 1 0 0 56 28 28 0 0 0 0-56Zm0 19a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z" fill="#FFD447" fill-rule="evenodd"/><path d="M30 2a28 28 0 0 0 0 56c-9-6-14-16-14-28S21 8 30 2Z" fill="#E9A53E"/></symbol>
+</defs></svg>
+
+<header class="w top fx">
+  <span class="mark"><svg><use href="#luna"/></svg>Nuttata</span>
+  <span class="now" id="now"><i></i><span>Dalle 17 a notte fonda</span></span>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w hg">
+    <div>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Graffe calde.</span></span><span class="ln"><span class="li wt" style="--i:2">Pizze e kebab.</span></span><span class="ln"><span class="li" style="--i:3">Cornetti di notte.</span></span></h1>
+      <p class="lead fx" style="--i:4">Il nuovo asporto di Villaricca apre alle cinque del pomeriggio e chiude quando la serata è finita. Ordini dal telefono, passi e trovi il sacchetto pronto.</p>
+      <p class="prov fx" style="--i:5">«Nuttata» è un nome provvisorio: con il nome vero la pagina si rifà in poco.</p>
+    </div>
+    <div class="gr fx" style="--i:2">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Una graffa: scegli come la vuoi">
+        <g class="roll">
+          <path d="M150 20a130 130 0 1 0 0 260 130 130 0 0 0 0-260Zm0 90a40 40 0 1 1 0 80 40 40 0 0 1 0-80Z" fill="#E9A53E" fill-rule="evenodd"/>
+          <path d="M150 20a130 130 0 0 0-92 222 130 130 0 0 1 184-184A130 130 0 0 0 150 20Z" fill="#F4C065" opacity=".7"/>
+          <path d="M242 242a130 130 0 0 1-184 0c40 22 144 22 184 0Z" fill="#BE7620" opacity=".55"/>
+          <path id="glz" fill-rule="evenodd" fill="#FFD447" d=""/>
+          <g id="spr"></g>
+        </g>
+      </svg>
+      <div class="tops" id="tops" role="group" aria-label="Come vuoi la graffa"></div>
+      <button class="btn" type="button" id="gadd">Mettila nel sacchetto</button>
+    </div>
+  </div>
+</section>
+
+<section class="ora o17" id="o17" aria-labelledby="h17">
+  <div class="w">
+    <div class="hh"><span>17:00</span><h2 id="h17">La merenda</h2></div>
+    <p class="lead">Si comincia a friggere. Le graffe escono calde ogni mezz'ora e si scelgono al banco: zucchero, crema, cioccolato.</p>
+    <div class="cols"><div data-cat="g"></div><div data-cat="g2"></div></div>
+  </div>
+</section>
+
+<section class="ora o20" id="o20" aria-labelledby="h20">
+  <div class="w">
+    <div class="hh"><span>20:00</span><h2 id="h20">La cena</h2></div>
+    <p class="lead">Si accende il forno e gira lo spiedo. Tutto da asporto, incartato per arrivare caldo a casa.</p>
+    <div class="cols"><div><h3>Pizze</h3><div data-cat="p"></div></div><div><h3>Kebab e fritti</h3><div data-cat="k"></div></div></div>
+  </div>
+</section>
+
+<div class="night stars" data-dark>
+<section class="ora o24" id="o24" aria-labelledby="h24">
+  <div class="w">
+    <div class="hh"><span>00:00</span><h2 id="h24">'A nuttata</h2></div>
+    <p class="lead">Dopo mezzanotte escono i cornetti. Caldi, da mangiare sul marciapiede prima di tornare a casa.</p>
+    <div class="cols"><div data-cat="c"></div><div data-cat="c2"></div></div>
+    <div class="tomb">
+      <div><h3>Per la tombolata</h3><p style="margin-top:10px">A Natale le graffe si portano a casa degli altri. I vassoi di mini graffe si ordinano il giorno prima e si ritirano dalle 17.</p></div>
+      <div data-cat="f"></div>
+    </div>
+    <p class="fine">Menu, prezzi e orari d'esempio: i vostri li mettete voi.</p>
+  </div>
+</section>
+
+<section class="bagsec" id="sacchetto" aria-labelledby="hs">
+  <div class="w bg2">
+    <div class="dove">
+      <h2 id="hs">Il sacchetto ti aspetta.</h2>
+      <p class="lead">L'ordine parte su WhatsApp già scritto. Rispondiamo con l'ora in cui è pronto, tu passi e paghi al banco.</p>
+      <dl>
+        <dt>Dove</dt><dd>Villaricca (NA): via e numero li aggiungiamo noi</dd>
+        <dt>Dom–Gio</dt><dd>17:00–2:00</dd>
+        <dt>Ven e Sab</dt><dd>17:00–3:00</dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/393381621875?text=Ciao%2C%20vorrei%20un%27informazione.">338 162 1875</a></dd>
+      </dl>
+    </div>
+    <div class="bag">
+      <h3>Il tuo sacchetto</h3>
+      <ul id="lines"></ul>
+      <fieldset><legend>Quando passi</legend><div class="pills" id="quando"><button type="button" aria-pressed="true">appena è pronto</button><button type="button" aria-pressed="false">tra mezz'ora</button><button type="button" aria-pressed="false">tra un'ora</button><button type="button" aria-pressed="false">dopo mezzanotte</button></div></fieldset>
+      <fieldset><legend><label for="nome">Il nome sul sacchetto</label></legend><input id="nome" autocomplete="given-name" placeholder="Per esempio: Genny"></fieldset>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <a class="btn" id="send" href="#sacchetto" aria-disabled="true">Manda l'ordine su WhatsApp</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="kit" aria-labelledby="hk">
+  <div class="w">
+    <h2 id="hk">Il kit per aprire.</h2>
+    <p class="lead">Insieme al menu sul telefono prepariamo il nome scritto bene, l'insegna e il bollino che chiude il sacchetto. Sono proposte: si cambiano insieme.</p>
+    <div class="kgrid">
+      <figure>
+        <svg viewBox="0 0 640 400" role="img" aria-label="Proposta di insegna luminosa sulla facciata, di sera">
+          <rect width="640" height="400" fill="#0C1A40"/><rect y="340" width="640" height="60" fill="#070F26"/>
+          <rect x="70" y="150" width="500" height="190" fill="#16296A"/>
+          <rect x="96" y="176" width="300" height="164" fill="#FFD447"/><rect x="96" y="250" width="300" height="90" fill="#E9A53E"/>
+          <g fill="#0C1A40"><circle cx="150" cy="232" r="20"/><circle cx="210" cy="232" r="20"/><circle cx="270" cy="232" r="20"/><circle cx="330" cy="232" r="20"/></g><g fill="#FFD447"><circle cx="150" cy="232" r="6"/><circle cx="210" cy="232" r="6"/><circle cx="270" cy="232" r="6"/><circle cx="330" cy="232" r="6"/></g>
+          <rect x="430" y="176" width="112" height="164" fill="#FFFDF7"/><circle cx="526" cy="262" r="5" fill="#0C1A40"/>
+          <ellipse cx="320" cy="96" rx="250" ry="64" fill="#FF9CBB" opacity=".16"/>
+          <use href="#luna" x="96" y="60" width="72" height="72"/>
+          <text x="182" y="128" font-family="Modak,Arial Black,sans-serif" font-size="96" fill="#FF9CBB">Nuttata</text>
+          <text x="184" y="146" font-family="Mur,sans-serif" font-weight="700" font-size="15" fill="#FFFDF7">graffe · cornetti · pizze · kebab</text>
+        </svg>
+        <figcaption><b>L'insegna</b>Lettere piene e luminose: di notte si vede da in fondo alla strada.</figcaption>
+      </figure>
+      <figure><div class="logo"><div><svg viewBox="0 0 60 60"><use href="#luna"/></svg><b>Nuttata</b></div></div><figcaption><b>Il marchio (proposta)</b>Una graffa che è anche una luna.</figcaption></figure>
+      <figure><div class="stk"><div><b>Nuttata</b><small>fritta adesso</small></div></div><figcaption><b>Il bollino</b>Chiude il sacchetto di carta. Costa poco e gira per tutto il paese.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="cart" id="cart" href="#sacchetto">Sacchetto <b id="cn">0</b></a>
+<footer class="ft"><div class="w"><span>Nuttata (nome provvisorio), asporto a Villaricca (NA)</span><span>WhatsApp 338 162 1875</span></div></footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il menu sul telefono, e gli ordini che arrivano già scritti.</h2>
+    <ul>
+      <li><b>Menu digitale</b>Graffe, cornetti, pizze e kebab con i prezzi, da aprire con un tocco o dal codice QR sul banco.</li>
+      <li><b>Ordini su WhatsApp</b>Il cliente riempie il sacchetto e l'ordine arriva completo: cosa, quando passa, a che nome.</li>
+      <li><b>Menu che cambiate voi</b>Prezzi, gusti e orari si aggiornano dal telefono, anche a locale aperto.</li>
+      <li><b>Nome, insegna e bollino</b>Il marchio, l'insegna luminosa e gli adesivi per i sacchetti, coordinati.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il nuovo asporto di Villaricca. Nome provvisorio; menu, prezzi e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='393381621875';
+  var T=[{k:'gz',n:'Zucchero',g:null,s:['#FFFDF7']},{k:'gc',n:'Crema',g:'#FFD447',s:['#FFF3B8']},{k:'gn',n:'Cioccolato',g:'#5A3320',s:['#E8C08A','#F4DDB8']},{k:'gp',n:'Pistacchio',g:'#A8C86A',s:['#5F7F2A','#DCEBB4']},{k:'gr',n:'Glassa rosa',g:'#FF9CBB',s:['#FFFDF7','#3BB0F3','#FFD447','#0C1A40']}];
+  var I=[
+    {k:'gz',c:'g',n:'Graffa con lo zucchero',d:'la classica, calda',p:1.2},
+    {k:'gc',c:'g',n:'Graffa con la crema',d:'crema pasticcera sopra',p:1.8},
+    {k:'gn',c:'g',n:'Graffa al cioccolato',d:'glassa fondente e granella',p:1.8},
+    {k:'gp',c:'g2',n:'Graffa al pistacchio',d:'crema e granella di pistacchio',p:2},
+    {k:'gr',c:'g2',n:'Graffa con la glassa rosa',d:'e i confettini colorati',p:1.8},
+    {k:'gm',c:'g2',n:'Mini graffe, sacchetto da 6',d:'con lo zucchero',p:4},
+    {k:'p1',c:'p',n:'Margherita',d:'pomodoro, fiordilatte, basilico',p:5},
+    {k:'p2',c:'p',n:'Diavola',d:'con salame piccante',p:6.5},
+    {k:'p3',c:'p',n:'Salsiccia e friarielli',d:'con provola',p:7.5},
+    {k:'p4',c:'p',n:'Pizza fritta',d:'ricotta, provola e cicoli',p:5.5},
+    {k:'k1',c:'k',n:'Kebab nel panino',d:'insalata, pomodoro, cipolla e salsa',p:5.5},
+    {k:'k2',c:'k',n:'Kebab arrotolato',d:'nella piadina, con le patatine dentro',p:6},
+    {k:'k3',c:'k',n:'Kebab al piatto',d:'con patatine e insalata',p:7.5},
+    {k:'k4',c:'k',n:'Patatine fritte',d:'cartoccio grande',p:2.5},
+    {k:'c1',c:'c',n:'Cornetto vuoto',d:'appena uscito dal forno',p:1},
+    {k:'c2',c:'c',n:'Cornetto alla crema',d:'farcito al momento',p:1.3},
+    {k:'c3',c:'c',n:'Cornetto al cioccolato',d:'farcito al momento',p:1.3},
+    {k:'c4',c:'c2',n:'Cornetto crema e amarena',d:'',p:1.5},
+    {k:'c5',c:'c2',n:'Cornetto al pistacchio',d:'',p:1.6},
+    {k:'c6',c:'c2',n:'Sei cornetti misti',d:'nel vassoio, da portare agli amici',p:6.5},
+    {k:'f1',c:'f',n:'Vassoio da 12 mini graffe',d:'zucchero o miste',p:8},
+    {k:'f2',c:'f',n:'Vassoio da 24 mini graffe',d:'zucchero o miste',p:15}
+  ],Q={},top=T[1];
+  function eur(v){return v.toFixed(2).replace('.',',')+' €'}
+  function by(k){return I.filter(function(x){return x.k===k})[0]}
+  /* la graffa */
+  function blob(ro,wo,ri,wi){var a='',b='',n=96,i,t,r;for(i=0;i<n;i++){t=i/n*6.2832;r=ro+wo*Math.sin(t*6+.8)*Math.cos(t*2.5)+wo*.4*Math.sin(t*11);a+=(i?'L':'M')+(150+r*Math.cos(t)).toFixed(1)+' '+(150+r*Math.sin(t)).toFixed(1)}
+    for(i=n;i>0;i--){t=i/n*6.2832;r=ri+wi*Math.sin(t*5+2);b+=(i===n?'M':'L')+(150+r*Math.cos(t)).toFixed(1)+' '+(150+r*Math.sin(t)).toFixed(1)}return a+'Z'+b+'Z'}
+  $('glz').setAttribute('d',blob(108,9,54,4));
+  function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+  function graffa(){var g=$('glz');g.style.opacity=top.g?1:0;if(top.g)g.style.fill=top.g;
+    var r=rnd(top.k.charCodeAt(1)*7),h='',n=top.g?(top.k==='gc'?0:34):90,i,a,d,x,y;
+    for(i=0;i<n;i++){a=r()*6.2832;d=top.g?66+r()*30:48+r()*76;x=150+d*Math.cos(a);y=150+d*Math.sin(a);
+      h+=top.g?'<rect x="'+(x-6).toFixed(1)+'" y="'+(y-2.2).toFixed(1)+'" width="12" height="4.4" rx="2.2" fill="'+top.s[i%top.s.length]+'" transform="rotate('+Math.round(r()*180)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>':'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1.4+r()*1.6).toFixed(1)+'" fill="#FFFDF7"/>'}
+    if(top.g)h+='<path d="M72 118c8-22 24-38 46-46" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/>';
+    $('spr').innerHTML=h;$('gadd').textContent='Mettila nel sacchetto, '+eur(by(top.k).p)}
+  $('tops').innerHTML=T.map(function(t,i){return '<button type="button" aria-pressed="'+(i===1)+'" data-i="'+i+'">'+t.n+'</button>'}).join('');
+  $('tops').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;top=T[+b.getAttribute('data-i')];[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});graffa()});
+  $('gadd').onclick=function(){Q[top.k]=(Q[top.k]||0)+1;sync();var b=this;b.textContent='Nel sacchetto!';setTimeout(graffa,1300)};
+  /* il menu */
+  [].forEach.call(document.querySelectorAll('[data-cat]'),function(el){var c=el.getAttribute('data-cat');
+    el.innerHTML=I.filter(function(x){return x.c===c}).map(function(it){return '<div class="rw"><div><b>'+it.n+'</b>'+(it.d?'<small>'+it.d+'</small>':'')+'</div><span class="pz">'+eur(it.p)+'</span><button class="add" type="button" data-k="'+it.k+'" data-n="0" aria-label="Aggiungi '+it.n+' al sacchetto">+</button></div>'}).join('')});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.add');if(b){var k=b.getAttribute('data-k');Q[k]=Math.min(30,(Q[k]||0)+1);sync();return}
+    b=e.target.closest&&e.target.closest('.qt button');if(b){k=b.getAttribute('data-k');Q[k]=Math.max(0,Math.min(30,(Q[k]||0)+(+b.getAttribute('data-s'))));sync()}});
+  function pick(id){var b=$(id).querySelector('[aria-pressed=true]');return b?b.textContent:''}
+  function sync(){var L=[],tot=0,cnt=0;
+    I.forEach(function(it){var q=Q[it.k]||0;[].forEach.call(document.querySelectorAll('.add[data-k="'+it.k+'"]'),function(b){b.setAttribute('data-n',q)});if(!q)return;tot+=q*it.p;cnt+=q;L.push(it)});
+    $('lines').innerHTML=L.length?L.map(function(it){return '<li><span>'+it.n+'</span><span class="qt"><button type="button" data-k="'+it.k+'" data-s="-1" aria-label="Togli '+it.n+'">−</button><output>'+Q[it.k]+'</output><button type="button" data-k="'+it.k+'" data-s="1" aria-label="Aggiungi '+it.n+'">+</button></span></li>'}).join('')+'<li class="tot"><span>Totale</span><span>'+eur(tot)+'</span></li>':'<li class="empty">Ancora vuoto. Tocca il più accanto a quello che ti va.</li>';
+    var nome=$('nome').value.trim();
+    var t='Ciao! Vorrei ordinare da asporto:\n'+(L.length?L.map(function(it){return '• '+Q[it.k]+' × '+it.n.toLowerCase()}).join('\n'):'• (sacchetto ancora vuoto)')+(L.length?'\nTotale: '+eur(tot):'')+'\nPasso: '+pick('quando')+'.'+(nome?'\nNome: '+nome+'.':'');
+    $('msg').textContent=t;var a=$('send');
+    if(L.length){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);a.setAttribute('aria-disabled','false');a.target='_blank';a.rel='noopener'}else{a.href='#sacchetto';a.setAttribute('aria-disabled','true');a.removeAttribute('target')}
+    $('cn').textContent=cnt;$('cart').classList.toggle('on',cnt>0)}
+  $('quando').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});sync()});
+  $('nome').addEventListener('input',sync);
+  /* che ore sono */
+  (function(){var d=new Date(),h=d.getHours()+d.getMinutes()/60,open=h>=17||h<2,el=$('now'),id=h>=17&&h<20?'o17':h>=20?'o20':h<2?'o24':'';
+    el.classList.toggle('off',!open);el.lastChild.textContent=open?(id==='o17'?'Adesso si frigge':id==='o20'?'Adesso: forno acceso':'Adesso: cornetti caldi'):'Apriamo alle 17:00';
+    if(id)$(id).classList.add('adesso')})();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('cart').classList.toggle('near',e[0].isIntersecting)}).observe(document.querySelector('.bag'));
+  graffa();sync();
+})();
+</script>
+</body>
+</html>
