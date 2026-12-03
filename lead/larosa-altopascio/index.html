@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reparto grafico esterno: un mese di lavoro d'esempio per un negozio di Altopascio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Pjs;src:url(../lib/fonts/plus-jakarta-sans-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Pjs;src:url(../lib/fonts/plus-jakarta-sans-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:Jura;src:url(../lib/fonts/jura-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  /* tavolo luminoso della prestampa: grigio freddo, inchiostro, e i due colori del negozio che cambiano col settore */
+  --tav:#E9EDF1;--tav2:#D8DEE5;--wh:#fff;--ink:#17181C;--mut:#565B66;--line:#17181C26;--reg:#17181C;
+  --a:#1F5A46;--a2:#F6D55C;
+  --d:Pjs,system-ui,sans-serif;--t:Jura,ui-monospace,monospace;--pad:clamp(16px,4vw,56px)
+}
+html{scroll-padding-top:76px}
+body{font:400 17px/1.55 var(--d);color:var(--ink);background:var(--tav)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:800;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+button{cursor:pointer}
+.spec{font:600 14.5px/1.5 var(--t);color:var(--mut);letter-spacing:.01em}
+
+.hero{padding:clamp(34px,6vw,88px) 0 clamp(28px,4vw,56px)}
+.hero .who{font-size:15.5px;color:var(--mut)}
+.hero h1{font-size:clamp(46px,8.2vw,124px);margin-top:14px;max-width:12ch}
+.hero .sub{margin-top:22px;max-width:58ch;font-size:clamp(17px,1.45vw,20px);color:#33363d}
+
+/* comandi sempre a portata: nome e settore */
+.ctl{position:sticky;top:0;z-index:40;background:var(--tav);border-block:1px solid var(--line)}
+.ctl .w{display:flex;align-items:center;gap:10px;padding-block:8px}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--mut);min-width:0}
+.ctl label span{white-space:nowrap}
+.ctl input,.ctl select{height:46px;min-width:0;padding:0 12px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:700;font-size:16px}
+.ctl input{width:170px}
+.ctl .chips{display:flex;gap:6px;margin-left:auto}
+.ctl .chips button{height:46px;padding:0 15px;border:1.5px solid var(--ink);border-radius:8px;background:transparent;font-weight:600;font-size:15px;white-space:nowrap}
+.ctl .chips button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.ctl select{display:none;flex:1}
+
+.wk{padding-block:clamp(40px,6vw,84px);border-bottom:1px solid var(--line)}
+.wk__g{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:start}
+.wk__t{position:sticky;top:96px}
+.wk__t .n{display:inline-block;font:700 14.5px/1 var(--t);padding:8px 10px;background:var(--ink);color:#fff}
+.wk__t h2{font-size:clamp(34px,3.8vw,52px);margin-top:16px}
+.wk__t p{margin-top:12px;color:#33363d}
+.wk__t .spec{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;margin-top:16px}
+
+/* crocini di taglio attorno a ogni pezzo */
+.crop{position:relative;padding:22px;min-width:0}
+.crop::before,.crop::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   linear-gradient(var(--reg),var(--reg)) 22px 0/1px 14px no-repeat,linear-gradient(var(--reg),var(--reg)) 0 22px/14px 1px no-repeat,
+   linear-gradient(var(--reg),var(--reg)) calc(100% - 22px) 0/1px 14px no-repeat,linear-gradient(var(--reg),var(--reg)) 100% 22px/14px 1px no-repeat}
+.crop::after{transform:scaleY(-1)}
+
+/* 1 · banner */
+.brw{background:#fff;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.brw__c{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--tav2)}
+.brw__c i{width:9px;height:9px;border-radius:50%;background:#17181c40}
+.brw__c span{margin-left:10px;font:600 13px/1 var(--t);color:var(--mut)}
+.brw__n{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;font-size:14px;color:var(--mut)}
+.brw__n b{font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.03em}
+.ban{container-type:inline-size;aspect-ratio:3/1;background:var(--a);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center}
+.ban *{line-height:1.05}
+.ban__t{position:relative;z-index:1;padding-left:5cqw;width:62%}
+.ban__t small{font-size:1.9cqw;font-weight:600;color:var(--a2)}
+.ban__t b{display:block;font-size:6.4cqw;font-weight:800;letter-spacing:-.04em;margin-top:1cqw}
+.ban__t p{font-size:2.2cqw;margin-top:1.4cqw;line-height:1.3}
+.ban__t u{display:inline-block;text-decoration:none;background:var(--a2);color:var(--ink);font-weight:700;font-size:2cqw;padding:1.3cqw 2.4cqw;margin-top:2.2cqw;border-radius:99px}
+.ban__g{position:absolute;right:4cqw;top:50%;width:34cqw;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:var(--a2);display:grid;place-items:center}
+.ban__g svg{width:70%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:22px;align-items:end;margin-top:8px}
+.banm{container-type:inline-size;aspect-ratio:4/5;background:var(--a);color:#fff;position:relative;overflow:hidden;border-radius:18px;border:6px solid var(--ink)}
+.banm *{line-height:1.05}
+.banm small{display:block;padding:8cqw 8cqw 0;font-size:5cqw;font-weight:600;color:var(--a2)}
+.banm b{display:block;padding:2cqw 8cqw 0;font-size:13cqw;font-weight:800;letter-spacing:-.04em}
+.banm u{display:inline-block;text-decoration:none;background:var(--a2);color:var(--ink);font-weight:700;font-size:5cqw;padding:3cqw 6cqw;margin:5cqw 8cqw 0;border-radius:99px}
+.banm div{position:absolute;right:-8cqw;bottom:-8cqw;width:66cqw;aspect-ratio:1;border-radius:50%;background:var(--a2);display:grid;place-items:center}
+.banm svg{width:66%}
+
+/* 2 · volantino A5 */
+.a5{container-type:inline-size;aspect-ratio:148/210;width:min(100%,460px);background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.a5 *{line-height:1.05}
+.a5__h{background:var(--a);color:#fff;display:flex;justify-content:space-between;align-items:baseline;padding:4cqw 6cqw}
+.a5__h b{font-size:6cqw;font-weight:800;letter-spacing:-.03em}
+.a5__h span{font-size:2.6cqw}
+.a5__k{display:grid;grid-template-columns:1fr 26cqw;gap:2cqw;align-items:center;padding:5cqw 6cqw 3cqw}
+.a5__k b{font-size:12.4cqw;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.a5__k div{aspect-ratio:1;border-radius:50%;background:var(--a2);display:grid;place-items:center}
+.a5__k svg{width:70%}
+.a5__l{flex:1 1 0;min-height:0;overflow:hidden;padding:0 6cqw;display:grid;align-content:start}
+.a5__h,.a5__k,.a5__o,.a5__f{flex:none}
+.a5__l li{display:grid;grid-template-columns:1fr auto auto;gap:3cqw;align-items:baseline;padding:3cqw 0 2.6cqw;border-top:.4cqw solid var(--ink)}
+.a5__l li span{font-size:4.5cqw;font-weight:600}
+.a5__l li s{font-size:3.6cqw;color:var(--mut)}
+.a5__l li b{font-size:8.6cqw;font-weight:800;letter-spacing:-.04em;color:var(--a)}
+.a5__o{margin:0 6cqw 4cqw;border:.4cqw dashed var(--ink);padding:2.6cqw 3cqw;font-size:3.5cqw;font-weight:700;text-align:center}
+.a5__f{background:var(--a2);padding:3cqw 6cqw;font-size:2.5cqw;line-height:1.4;font-weight:500}
+.cmyk{display:flex;gap:0;margin-top:10px}
+.cmyk i{width:22px;height:10px}
+
+/* 3 · sei quadrati */
+.sqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sq{container-type:inline-size;aspect-ratio:1;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.sq *{line-height:1.02}
+.sq>small{position:absolute;left:7cqw;top:7cqw;font-size:4.4cqw;font-weight:700}
+.sq>b{font-size:13cqw;font-weight:800;letter-spacing:-.045em;padding:0 7cqw 7cqw}
+.sq>p{font-size:6.2cqw;font-weight:600;padding:0 7cqw 7cqw;line-height:1.25}
+.sq>p+p{margin-top:-5cqw}
+.sq .g{position:absolute;right:6cqw;top:6cqw;width:44cqw}
+.q1{background:var(--a);color:#fff}.q1>b{font-size:15.5cqw}.q1>small{color:var(--a2)}
+.q2{background:var(--a2)}
+.q3{background:#fff}.q3>b{color:var(--a)}
+.q4{background:var(--ink);color:#fff}.q4>small{color:var(--a2)}
+.q5{background:var(--a2)}.q5>b{font-size:16cqw}
+.q6{background:var(--a);color:#fff}
+
+/* 4 · ritocco */
+.rt{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff;--x:50%;user-select:none}
+.rt__b,.rt__a{position:absolute;inset:0;display:grid;place-items:center}
+.rt__b{background:linear-gradient(#b3a58c 0 66%,#8a7c66 66% 67%,#9c8d75 67%)}
+.rt__b::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#ffc35a40,#3b2a1466 90%)}
+.rt__b svg.p{width:40%;transform:rotate(-7deg) translate(6%,6%);filter:saturate(.45) brightness(.72) contrast(.85) sepia(.25)}
+.rt__b .junk{position:absolute;inset:0;width:100%;height:100%}
+.rt__a{background:radial-gradient(60% 60% at 50% 45%,#fff,#eef0f2);clip-path:inset(0 0 0 var(--x))}
+.rt__a svg.p{width:44%;filter:drop-shadow(0 18px 14px #17181c33)}
+.rt__l{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px #17181c55;pointer-events:none}
+.rt__l::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink);background-image:linear-gradient(45deg,transparent 46%,var(--ink) 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--ink) 47% 53%,transparent 54%);background-size:9px 9px,9px 9px;background-position:9px 50%,26px 50%;background-repeat:no-repeat}
+.rt__t{position:absolute;top:12px;font:700 13.5px/1 var(--t);padding:7px 9px;background:var(--ink);color:#fff;pointer-events:none}
+.rt__t.b{left:12px}.rt__t.a{right:12px}
+.rt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.rt input:focus-visible+.rt__l::after{box-shadow:0 0 0 4px var(--a2),0 0 0 1.5px var(--ink)}
+.fix{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fix li{font-size:14.5px;font-weight:600;padding:8px 12px;border:1.5px solid var(--ink);border-radius:99px}
+
+/* richiesta di un lavoro */
+.job{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,112px)}
+.job h2{font-size:clamp(42px,6vw,88px);max-width:14ch}
+.job .sub{margin-top:16px;color:#C9CDD4;max-width:56ch}
+.job__g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);margin-top:36px;align-items:start}
+.job fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+.job legend{padding:0;font-weight:700;font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.job legend i{font:700 14px/1 var(--t);font-style:normal;color:var(--a2)}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:46px;padding:0 15px;border:1.5px solid #ffffff59;border-radius:8px;background:transparent;color:#fff;font-weight:600;font-size:15.5px}
+.opt button[aria-pressed=true]{background:var(--a2);border-color:var(--a2);color:var(--ink)}
+.job input[type=date],.job textarea{width:100%;border:1.5px solid #ffffff59;border-radius:8px;background:transparent;color:#fff;padding:12px;font-size:16px;color-scheme:dark}
+.job input[type=date]{height:48px;max-width:230px;margin-top:10px}
+.job textarea{min-height:104px;resize:vertical}
+.job :focus-visible{outline-color:var(--a2)}
+.tk{position:sticky;top:96px;background:#fff;color:var(--ink);padding:22px;font-size:15.5px}
+.tk h3{font-size:22px;letter-spacing:-.02em}
+.tk pre{margin:14px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;padding-top:14px;border-top:1px dashed var(--ink)}
+.tk .btn{width:100%;background:var(--a);margin-top:18px}
+.tk small{display:block;margin-top:10px;color:var(--mut);font-size:14px;line-height:1.4}
+
+@media(max-width:900px){
+  .wk__g,.job__g{grid-template-columns:1fr}
+  .wk__t,.tk{position:static}
+  .ctl .chips{display:none}.ctl select{display:block}
+  .ctl label span{display:none}
+  .ctl label{flex:0 0 40%}
+  .ctl input{width:100%}
+}
+@media(max-width:560px){
+  .two{grid-template-columns:1fr}
+  .banm{max-width:230px}
+  .sqs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .crop{padding:16px}
+  .crop::before,.crop::after{background:
+   linear-gradient(var(--reg),var(--reg)) 16px 0/1px 10px no-repeat,linear-gradient(var(--reg),var(--reg)) 0 16px/10px 1px no-repeat,
+   linear-gradient(var(--reg),var(--reg)) calc(100% - 16px) 0/1px 10px no-repeat,linear-gradient(var(--reg),var(--reg)) 100% 16px/10px 1px no-repeat}
+  .brw__n span{display:none}
+}
+@media print{
+  @page{size:A5;margin:0}
+  body *{visibility:hidden!important}
+  #a5,#a5 *{visibility:visible!important}
+  #a5{position:fixed;left:0;top:0;width:148mm;height:210mm}
+  .u-tag,.u-intro,.ctl{display:none!important}
+}
+</style>
+</head>
+<body data-umbra="per il vostro negozio di Altopascio" data-note="Anteprima preparata da Umbra. Il nome «La Rosa» è provvisorio, ricavato dal vostro indirizzo email: scrivete quello vero in alto e cambia ovunque. Non sapendo ancora cosa vendete abbiamo preparato quattro settori. Promozioni, prezzi, orari e date sono d'esempio.">
+
+<main>
+<section class="hero">
+  <div class="w">
+    <p class="who fx" style="--i:0">Reparto grafico esterno, per un negozio con e-commerce ad Altopascio</p>
+    <h1><span class="ln"><span class="li" style="--i:1">Un mese</span></span><span class="ln"><span class="li" style="--i:2">di grafica,</span></span><span class="ln"><span class="li" style="--i:3">già sul tavolo.</span></span></h1>
+    <p class="sub fx" style="--i:5">Banner per lo shop, volantino da stampare, sei quadrati coordinati e il ritocco delle foto: quello che esce da un reparto grafico in quattro settimane. Scrivete il nome del negozio e scegliete cosa vendete: ogni pezzo si ridisegna.</p>
+  </div>
+</section>
+
+<div class="ctl">
+  <div class="w">
+    <label><span>Negozio</span><input id="nome" value="La Rosa" maxlength="18" aria-label="Nome del negozio" autocomplete="off"></label>
+    <select id="selS" aria-label="Cosa vendete"></select>
+    <div class="chips" id="chS" role="group" aria-label="Cosa vendete"></div>
+  </div>
+</div>
+
+<section class="wk">
+  <div class="w wk__g">
+    <div class="wk__t">
+      <span class="n">Settimana 1</span>
+      <h2>Banner per lo shop</h2>
+      <p>La promozione del mese in testa al negozio online, in due tagli: largo per il computer, alto per il telefono.</p>
+      <p class="spec">1200 × 400 px e 1080 × 1350 px<br>JPG leggero, testo vero per Google</p>
+    </div>
+    <div class="crop">
+      <div class="two">
+        <div class="brw">
+          <div class="brw__c"><i></i><i></i><i></i><span>il vostro shop</span></div>
+          <div class="brw__n"><b data-n></b><span>Offerte&ensp;Novità&ensp;Carrello</span></div>
+          <div class="ban"><div class="ban__t"><small data-k="tag"></small><b data-k="b1"></b><p data-k="b2"></p><u>Guarda le offerte</u></div><div class="ban__g" data-g="1"></div></div>
+        </div>
+        <div class="banm"><small data-k="tag"></small><b data-k="b1"></b><u>Guarda le offerte</u><div data-g="1"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wk">
+  <div class="w wk__g">
+    <div class="wk__t">
+      <span class="n">Settimana 2</span>
+      <h2>Volantino A5</h2>
+      <p>Da mettere nei sacchetti e sul banco. Stesso titolo e stessi colori del banner: chi lo riceve riconosce il negozio.</p>
+      <p class="spec">148 × 210 mm, abbondanze 3 mm<br>PDF per la tipografia</p>
+      <button class="btn" type="button" id="print">Stampa il volantino</button>
+    </div>
+    <div class="crop">
+      <article class="a5" id="a5" aria-label="Volantino in formato A5">
+        <div class="a5__h"><b data-n></b><span>Altopascio (LU)</span></div>
+        <div class="a5__k"><b data-k="vol"></b><div data-g="1"></div></div>
+        <ul class="a5__l" id="vl"></ul>
+        <div class="a5__o">Gli stessi prezzi anche sullo shop online</div>
+        <div class="a5__f">Offerte valide dal 5 al 24 dicembre 2026, fino a esaurimento scorte. <span data-n></span>, Altopascio (LU). Qui indirizzo, telefono e orari.</div>
+      </article>
+      <div class="cmyk" aria-hidden="true"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#17181C"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="wk">
+  <div class="w wk__g">
+    <div class="wk__t">
+      <span class="n">Settimana 3</span>
+      <h2>Sei quadrati coordinati</h2>
+      <p>Una promozione, un prodotto, i nuovi arrivi, gli orari, la spedizione, gli auguri: sei immagini con la stessa mano, pronte da pubblicare quando volete.</p>
+      <p class="spec">1080 × 1080 px ciascuno<br>modello riutilizzabile ogni mese</p>
+    </div>
+    <div class="crop">
+      <div class="sqs">
+        <div class="sq q1"><small data-n></small><b data-k="b1"></b></div>
+        <div class="sq q2"><small>Il prodotto della settimana</small><div class="g" data-g="2"></div><p data-k="pw"></p></div>
+        <div class="sq q3"><small>Nuovi arrivi</small><b data-k="na"></b></div>
+        <div class="sq q4"><small>Orari delle feste</small><p>Da lunedì a sabato<br>9-13 e 15.30-19.30</p><p>Domenica 20 dicembre aperti</p></div>
+        <div class="sq q5"><small>Sullo shop online</small><b>Spedizione gratuita</b><p>per ordini sopra 59 €</p></div>
+        <div class="sq q6"><div class="g" data-g="1"></div><b>Buone feste da <span data-n></span></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wk">
+  <div class="w wk__g">
+    <div class="wk__t">
+      <span class="n">Settimana 4</span>
+      <h2>Ritocco delle foto</h2>
+      <p>Le foto dei prodotti fatte in magazzino diventano foto da catalogo. Trascinate la linea per vedere la differenza.</p>
+      <p class="spec">scontorno, colori, 1200 × 1200 px<br>qui simulato su un disegno</p>
+    </div>
+    <div class="crop">
+      <div class="rt" id="rt">
+        <div class="rt__b"><svg class="junk" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><rect x="16" y="150" width="70" height="52" fill="#7d705b"/><path d="M16 162h70M40 150v52" stroke="#6b604d" stroke-width="3"/><circle cx="338" cy="214" r="22" fill="none" stroke="#d9cdb2" stroke-width="10"/><path d="M250 260 C290 236 330 284 400 250" fill="none" stroke="#3b3327" stroke-width="5"/><rect x="300" y="40" width="64" height="44" fill="#c9bda3" transform="rotate(4 332 62)"/></svg><div data-g="1" data-p style="display:contents"></div></div>
+        <div class="rt__a"><div data-g="1" data-p style="display:contents"></div></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Confronto prima e dopo il ritocco" id="rr">
+        <div class="rt__l"></div>
+        <span class="rt__t b">Prima</span><span class="rt__t a">Dopo</span>
+      </div>
+      <ul class="fix"><li>Scontornato</li><li>Raddrizzato</li><li>Colori corretti</li><li>Fondo bianco</li><li>Ombra morbida</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="job" id="richiesta" data-dark>
+  <div class="w">
+    <h2>Serve un lavoro? Si chiede così.</h2>
+    <p class="sub">Tre scelte e due righe: la richiesta parte per email già completa, senza giri di telefonate per capire formato e scadenza.</p>
+    <div class="job__g">
+      <form id="jf" onsubmit="return false">
+        <fieldset><legend><i>1</i>Cosa serve</legend><div class="opt" id="o1"></div></fieldset>
+        <fieldset><legend><i>2</i>In che formato</legend><div class="opt" id="o2"></div></fieldset>
+        <fieldset><legend><i>3</i>Per quando</legend><div class="opt" id="o3"></div><input type="date" id="dt" aria-label="Data di consegna"></fieldset>
+        <fieldset><legend><i>4</i>Cosa deve dire</legend><textarea id="nt" placeholder="Titolo, prodotti, prezzi, cosa mettere in evidenza" aria-label="Testi e note" maxlength="600"></textarea></fieldset>
+      </form>
+      <div class="tk" aria-live="polite">
+        <h3>La richiesta, pronta da inviare</h3>
+        <pre id="tp"></pre>
+        <a class="btn" id="ts" href="#">Apri l'email con la richiesta</a>
+        <small>In questa anteprima il destinatario resta vuoto. Nel lavoro vero la richiesta arriva al vostro grafico in Umbra, che risponde con tempi e bozza.</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>La grafica che vi serve, senza un posto in più in ufficio.</h2>
+    <ul>
+      <li><b>Lavori a progetto</b>Banner, volantini, formati quadrati e ritocco foto: ogni lavoro ha un prezzo fisso e una data di consegna.</li>
+      <li><b>File pronti</b>PDF per la tipografia con abbondanze, immagini leggere per lo shop, modelli che potete riusare.</li>
+      <li><b>Richiesta guidata</b>Una pagina come quella qui sopra, con i vostri formati: chi in negozio ha bisogno di un lavoro lo chiede in un minuto.</li>
+      <li><b>La vostra immagine</b>Colori, caratteri e logo veri al posto di questi; se il logo va ridisegnato, lo facciamo.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra. Nome provvisorio; settori, promozioni, prezzi, orari e date d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},K="#17181C";
+  /* due disegni per settore, nei colori del negozio */
+  var GL={
+    lan:'<path d="M44 30Q60 4 76 30" fill="none" stroke="'+K+'" stroke-width="4"/><rect x="36" y="28" width="48" height="11" fill="var(--a)"/><rect x="42" y="39" width="36" height="58" fill="#fff" stroke="var(--a)" stroke-width="4"/><rect x="54" y="72" width="12" height="25" fill="#C9CDD4"/><path d="M60 48q9 11 0 23q-9-12 0-23z" fill="#F58B1F"/><rect x="32" y="97" width="56" height="11" fill="var(--a)"/>',
+    cal:'<path d="M38 16H82Q82 62 60 66Q38 62 38 16Z" fill="#fff" stroke="var(--a)" stroke-width="4"/><path d="M42 38H78Q76 58 60 62Q44 58 42 38Z" fill="var(--a)" opacity=".85"/><path d="M60 66V100M40 104H80" stroke="var(--a)" stroke-width="6" stroke-linecap="round"/>',
+    bor:'<path d="M46 46Q46 14 60 14Q74 14 74 46" fill="none" stroke="'+K+'" stroke-width="5"/><path d="M24 44H96L104 106H16Z" fill="var(--a)"/><rect x="50" y="60" width="20" height="14" rx="2" fill="#fff"/><path d="M24 44H96" stroke="'+K+'" stroke-width="3"/>',
+    sti:'<path d="M42 12H74V68L102 84Q110 88 110 98V102H42Z" fill="var(--a)"/><rect x="42" y="102" width="68" height="7" fill="'+K+'"/><rect x="42" y="96" width="18" height="13" fill="'+K+'"/><path d="M42 28H74M42 38H74" stroke="#fff" stroke-width="4"/>',
+    tra:'<rect x="18" y="30" width="60" height="28" rx="7" fill="var(--a)"/><path d="M78 34H92L99 41V47L92 54H78Z" fill="'+K+'"/><rect x="99" y="42" width="18" height="4" fill="'+K+'"/><path d="M32 58H58L52 94H28Z" fill="var(--a)"/><rect x="22" y="94" width="40" height="15" rx="3" fill="'+K+'"/><rect x="58" y="60" width="7" height="13" rx="2" fill="#fff"/><path d="M28 40H62" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    sec:'<path d="M30 40Q60 -8 90 40" fill="none" stroke="'+K+'" stroke-width="3"/><path d="M28 40H92L86 106H34Z" fill="var(--a)"/><ellipse cx="60" cy="40" rx="32" ry="9" fill="#fff" stroke="var(--a)" stroke-width="3"/><rect x="44" y="62" width="32" height="24" fill="#fff"/><path d="M50 70H70M50 78H64" stroke="var(--a)" stroke-width="3"/>',
+    bot:'<rect x="53" y="8" width="14" height="12" fill="'+K+'"/><path d="M53 20H67V40Q80 48 80 62V110H40V62Q40 48 53 40Z" fill="var(--a)"/><rect x="45" y="66" width="30" height="28" fill="#fff"/><path d="M50 75H70M50 84H64" stroke="var(--a)" stroke-width="3"/>',
+    pan:'<path d="M28 62Q26 20 60 20Q94 20 92 62Z" fill="#B9773A"/><circle cx="46" cy="42" r="3.4" fill="'+K+'"/><circle cx="64" cy="34" r="3.4" fill="'+K+'"/><circle cx="76" cy="50" r="3.4" fill="'+K+'"/><circle cx="56" cy="52" r="3" fill="#fff"/><path d="M26 60H94L88 106H32Z" fill="var(--a)"/><path d="M40 60L43 106M54 60L55 106M66 60L65 106M80 60L77 106" stroke="#fff" stroke-width="2" opacity=".55"/>'
+  };
+  function gl(k,cls){return '<svg viewBox="0 0 120 120"'+(cls?' class="'+cls+'"':'')+' aria-hidden="true">'+GL[k]+'</svg>'}
+  var S=[
+    {l:"Casa e giardino",a:"#1F5A46",a2:"#F6D55C",g:["lan","cal"],tag:"Dicembre in casa",b1:"La tavola delle feste",b2:"Piatti, calici e tovaglie: una selezione a prezzi di dicembre.",vol:"Offerte di dicembre",it:[["Set 6 calici","19,90","14,90"],["Padella 28 cm","34,90","24,90"],["Lanterna","29,90","19,90"],["Plaid in pile","24,90","16,90"]],pw:"Set 6 calici a 14,90 €",na:"Lanterne, plaid e luci da esterno"},
+    {l:"Moda e calzature",a:"#5A2A4D",a2:"#F3B8C2",g:["bor","sti"],tag:"Collezione inverno",b1:"Il regalo che si indossa",b2:"Borse, stivaletti e sciarpe: una selezione a prezzi di dicembre.",vol:"Offerte di dicembre",it:[["Borsa tracolla","59,90","44,90"],["Stivaletto","89,90","69,90"],["Sciarpa lana","29,90","19,90"],["Cintura cuoio","24,90","17,90"]],pw:"Stivaletto in pelle a 69,90 €",na:"Borse, stivaletti e sciarpe"},
+    {l:"Ferramenta e fai da te",a:"#1B4B72",a2:"#FFB648",g:["tra","sec"],tag:"Lavori d'inverno",b1:"Tutto per i lavori in casa",b2:"Utensili, pitture e scale: una selezione a prezzi di dicembre.",vol:"Offerte di dicembre",it:[["Trapano 18 V","99,00","79,00"],["Pittura 14 l","44,90","34,90"],["Scala 5 pioli","59,90","46,90"],["Set 12 chiavi","27,90","19,90"]],pw:"Pittura lavabile 14 l a 34,90 €",na:"Utensili a batteria e pitture"},
+    {l:"Alimentari e vini",a:"#6E1F2B",a2:"#EBC25E",g:["bot","pan"],tag:"Sapori delle feste",b1:"I cesti di Natale",b2:"Vini, olio nuovo e panettoni artigianali: una selezione a prezzi di dicembre.",vol:"Offerte di dicembre",it:[["Olio nuovo 1 l","16,90","13,90"],["6 vini rossi","54,00","45,00"],["Panettone","28,00","24,00"],["Cesto regalo","39,00","32,00"]],pw:"Panettone artigianale a 24,00 €",na:"Olio nuovo, vini e panettoni"}
+  ];
+  var cur=0,sel=$("selS"),ch=$("chS");
+  S.forEach(function(s,i){var o=d.createElement("option");o.value=i;o.textContent=s.l;sel.appendChild(o);var b=d.createElement("button");b.type="button";b.textContent=s.l;b.setAttribute("data-i",i);ch.appendChild(b)});
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function name(){var n=$("nome").value.trim()||"Il vostro negozio";d.querySelectorAll("[data-n]").forEach(function(e){e.textContent=n});ticket()}
+  function theme(i){
+    cur=i;var s=S[i];d.body.style.setProperty("--a",s.a);d.body.style.setProperty("--a2",s.a2);sel.value=i;
+    ch.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-i")===i)});
+    d.querySelectorAll("[data-k]").forEach(function(e){e.textContent=s[e.getAttribute("data-k")]});
+    d.querySelectorAll("[data-g]").forEach(function(e){e.innerHTML=gl(s.g[+e.getAttribute("data-g")-1],e.hasAttribute("data-p")?"p":"")});
+    $("vl").innerHTML=s.it.map(function(x){return "<li><span>"+esc(x[0])+"</span><s>"+x[1]+" €</s><b>"+x[2]+" €</b></li>"}).join("");
+  }
+  sel.addEventListener("change",function(){theme(+sel.value)});
+  ch.addEventListener("click",function(e){var b=e.target.closest("button");if(b)theme(+b.getAttribute("data-i"))});
+  $("nome").addEventListener("input",name);
+  $("print").addEventListener("click",function(){window.print()});
+  $("rr").addEventListener("input",function(){$("rt").style.setProperty("--x",this.value+"%")});
+
+  /* richiesta guidata */
+  var W=[["Banner per lo shop",["Largo, per il computer","Alto, per il telefono","Tutti e due"]],["Volantino",["A5","A4","Locandina A3"]],["Formati quadrati",["Un quadrato","Serie da 3","Serie da 6"]],["Ritocco foto",["Fino a 10 foto","Da 10 a 30 foto","Più di 30 foto"]],["Altro",["Lo spiego nelle note"]]];
+  var Q=[["Tra 3 giorni",3],["Tra una settimana",7],["Tra due settimane",14]],w=0,f=0,q=1;
+  function iso(n){var t=new Date();t.setDate(t.getDate()+n);return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
+  function opts(el,list,on,fn){el.innerHTML="";list.forEach(function(t,i){var b=d.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",i===on);b.onclick=function(){fn(i)};el.appendChild(b)})}
+  function draw(){
+    opts($("o1"),W.map(function(x){return x[0]}),w,function(i){w=i;f=0;draw()});
+    opts($("o2"),W[w][1],f,function(i){f=i;draw()});
+    opts($("o3"),Q.map(function(x){return x[0]}),q,function(i){q=i;$("dt").value=iso(Q[i][1]);draw()});
+    ticket();
+  }
+  function ticket(){
+    var n=$("nome").value.trim()||"Il vostro negozio",dv=$("dt").value,dd=dv?new Date(dv+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}):"da concordare";
+    var note=$("nt").value.trim()||"(da scrivere)";
+    var sub="Richiesta grafica: "+W[w][0].toLowerCase()+", consegna "+dd;
+    var body="Negozio: "+n+", Altopascio\nLavoro: "+W[w][0]+"\nFormato: "+W[w][1][f]+"\nConsegna: "+dd+"\n\nCosa deve dire:\n"+note;
+    $("tp").textContent=body;$("ts").href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);
+  }
+  $("dt").min=iso(1);$("dt").value=iso(7);
+  $("dt").addEventListener("input",function(){q=-1;draw()});$("nt").addEventListener("input",ticket);
+  theme(0);name();draw();
+})();
+</script>
+</body>
+</html>
