@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121514">
+<title>Ottica Corniello · Alife, Caiazzo, Alvignano, Marzano Appio · il negozio più vicino a te</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Epu;src:url(../lib/fonts/epunda-slab-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Sof;src:url(../lib/fonts/sofia-sans-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{
+  /* il nero e il verde salvia della loro pagina; la carta chiara è quella delle mappe stradali */
+  --nero:#121514; --nero2:#1C211F; --sal:#8DB79C; --sal2:#3C6A50; --sal3:#DCE9E0; --carta:#F2F5F1; --ink:#161A18; --mut:#56605A; --wh:#fff; --line:#161A1822; --lineD:#ffffff26;
+  --h:Epu,Rockwell,Georgia,serif; --b:Sof,system-ui,-apple-system,"Segoe UI",sans-serif; --pad:clamp(20px,5vw,72px);
+}
+html{scroll-padding-top:20px}
+[hidden]{display:none!important}
+body{font:400 18px/1.55 var(--b);color:var(--ink);background:var(--carta)}
+:focus-visible{outline:3px solid var(--sal2);outline-offset:3px;border-radius:6px}
+.dk :focus-visible{outline-color:var(--sal)}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(33px,4.6vw,58px)}
+p{text-wrap:pretty}
+.lead{font-size:clamp(18px,1.4vw,20.5px);color:var(--mut);max-width:54ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:10px;border:2px solid var(--nero);background:var(--nero);color:#fff;font:650 17px/1.15 var(--b);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#2A302D}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:#161A180f}
+.dk .btn{background:var(--sal);border-color:var(--sal);color:var(--nero)}
+.dk .btn:hover{background:#A3C8B0;border-color:#A3C8B0}
+.dk .btn.o{background:transparent;color:#fff;border-color:#ffffff66}
+.dk .btn.o:hover{background:#ffffff14}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* apertura: la mappa */
+.hero{background:var(--nero);color:#EEF2EF;padding-bottom:clamp(40px,6vw,80px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.mark{text-decoration:none;font:600 21px/1 var(--h);letter-spacing:.01em;display:flex;align-items:center;min-height:44px}
+.mark span{color:var(--sal);margin-right:.3em;font-weight:400}
+.top a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--lineD);text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+.top a.go:hover{border-color:#fff}
+.hg{display:grid;gap:22px;padding-top:clamp(8px,2vw,28px)}
+.hero h1{font-size:clamp(39px,5vw,68px);color:#fff}
+.hero .sub{margin-top:14px;font-size:clamp(18px,1.4vw,20.5px);color:#B9C4BD;max-width:44ch}
+.from{display:grid;gap:10px;margin-top:22px}
+.from label{font-weight:600;font-size:17px}
+.selw{position:relative}
+.selw select{width:100%;min-height:56px;border-radius:10px;border:1.5px solid #ffffff55;background:#1C211F;color:#fff;padding:0 46px 0 16px;font-size:18px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.selw::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2px solid var(--sal);border-bottom:2px solid var(--sal);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.geo{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--sal);font:600 16.5px var(--b);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.geo svg{width:18px;height:18px}
+.geo:hover{color:#B7D7C2}
+.map{position:relative;border-radius:16px;background:var(--nero2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--lineD)}
+.map svg{width:100%;height:auto}
+.map .riv{fill:none;stroke:#4E7E8C;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.map .hill{fill:none;stroke:#ffffff2e;stroke-width:1.6;stroke-linecap:round}
+.map .geo-l{font:italic 400 12px var(--h);fill:#93A09A;letter-spacing:.04em}
+.map .tw{fill:#ffffff40}
+.map .pin circle.o{fill:var(--sal);stroke:var(--nero2);stroke-width:3}
+.map .pin circle.r{fill:none;stroke:var(--sal);stroke-width:1.5;opacity:0}
+.map .pin text{font:700 15px var(--b);fill:#fff;paint-order:stroke;stroke:var(--nero2);stroke-width:4px;stroke-linejoin:round}
+.map .pin.on circle.o{fill:#fff}
+.map .pin.on circle.r{opacity:1}
+.map .you circle{fill:var(--nero2);stroke:#fff;stroke-width:2.5}
+.map .you text{font:600 13.5px var(--b);fill:#fff;paint-order:stroke;stroke:var(--nero2);stroke-width:4px;stroke-linejoin:round}
+.map .way{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:2 7;stroke-linecap:round}
+.js .map .riv{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1) .1s}
+.js.is-in .map .riv{stroke-dashoffset:0}
+.js .map .pin{opacity:0;transform:translateY(-16px);transition:opacity .45s ease,transform .7s cubic-bezier(.34,1.5,.64,1);transition-delay:calc(var(--k)*170ms + .9s)}
+.js.is-in .map .pin{opacity:1;transform:none}
+.map .cap{position:absolute;left:12px;bottom:9px;font-size:13px;color:#93A09A}
+.res{border-top:1.5px solid var(--lineD);margin-top:20px;padding-top:18px;display:grid;gap:14px}
+.res p{font-size:19px;color:#DDE4DF}
+.res p b{font-family:var(--h);font-weight:600;font-size:1.5em;color:#fff;display:block;line-height:1.1;margin:2px 0 4px}
+.res .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (min-width:940px){
+  .hg{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+  .map{order:2}
+}
+
+/* sezioni */
+.sec{padding-block:clamp(64px,9vw,124px)}
+.white{background:#fff}
+
+/* le sedi */
+.sedi{margin-top:clamp(26px,4vw,44px);border-top:2px solid var(--ink)}
+.sd{display:grid;gap:8px 20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.sd h3{font-size:clamp(28px,3vw,38px);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sd h3 em{font:600 14px/1 var(--b);font-style:normal;background:var(--sal3);color:#274B37;padding:6px 10px;border-radius:6px;letter-spacing:0}
+.sd address{font-style:normal;color:var(--mut)}
+.sd .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sd .btn{min-height:48px;font-size:16.5px;padding:0 18px}
+@media (min-width:860px){.sd{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto}.sd .acts{margin:0;justify-content:flex-end}}
+.hrs{margin-top:22px;font-size:16.5px;color:var(--mut);max-width:60ch}
+.hrs b{color:var(--ink)}
+
+/* scrivi al negozio */
+.rq{display:grid;gap:clamp(26px,4vw,56px);margin-top:clamp(26px,4vw,44px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.tabs button{min-height:58px;padding:8px 10px;border:0;background:transparent;font:650 16.5px/1.15 var(--b);cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.fld{display:grid;gap:22px;margin-top:24px}
+.fld fieldset{border:0;padding:0;margin:0;min-width:0}
+.fld legend,.fld label.l{display:block;font-size:17.5px;font-weight:650;margin-bottom:10px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:0 16px;border-radius:10px;border:1.5px solid #161A1840;background:#fff;color:var(--ink);font:500 17px/1 var(--b);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sal2);color:#fff;border-color:var(--sal2)}
+.fld input,.fld select{width:100%;min-height:54px;border-radius:10px;border:1.5px solid #161A1840;background:#fff;color:var(--ink);padding:0 14px;font-size:18px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.two.s{grid-template-columns:1fr}
+@media (min-width:560px){.two.s{grid-template-columns:1fr 1fr}}
+.stp{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #161A1840;border-radius:10px;background:#fff;padding:4px}
+.stp button{width:46px;height:46px;border:0;border-radius:7px;background:var(--carta);font:600 22px/1 var(--b);cursor:pointer;color:var(--ink)}
+.stp output{min-width:44px;text-align:center;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.hint{font-size:16px;color:var(--mut);margin-top:8px;max-width:52ch}
+.mail{background:var(--nero);color:#EEF2EF;border-radius:16px;padding:clamp(18px,2.6vw,28px);display:grid;gap:14px;align-content:start}
+.mail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--lineD)}
+.mail dt{color:#93A09A}
+.mail dd{font-weight:600;overflow-wrap:anywhere}
+.mail pre{font:400 17px/1.5 var(--b);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-height:12em}
+.mail .btn{width:100%}
+.mail .alt{font-size:16px;color:#B9C4BD;text-align:center}
+.mail .alt a{color:#fff;font-weight:650}
+@media (min-width:940px){.rq{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:start}.mail{position:sticky;top:24px}}
+
+/* in negozio */
+.svc{display:grid;gap:0 56px;margin-top:clamp(26px,4vw,44px);border-top:2px solid var(--ink)}
+.svc li{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;align-items:start}
+.svc svg{width:58px;height:40px;grid-row:1/span 2;margin-top:2px}
+.svc svg *{fill:none;stroke:var(--sal2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.svc b{font:600 21px/1.2 var(--h)}
+.svc span{color:var(--mut)}
+@media (min-width:860px){.svc{grid-template-columns:1fr 1fr}}
+.endbar{background:var(--nero);color:#B9C4BD;padding-block:36px;font-size:16px}
+.endbar .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+.endbar a{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){.js .map .riv,.js .map .pin{transition:none}}
+</style>
+</head>
+<body data-umbra="per Ottica Corniello" data-note="Anteprima preparata da Umbra per Ottica Corniello. Sedi, indirizzi e telefoni sono i vostri; orari, distanze in linea d'aria, mappa disegnata e testi dei servizi sono d'esempio, da sistemare insieme.">
+
+<header class="hero dk" data-dark>
+  <div class="w">
+    <div class="top">
+      <a class="mark" href="#" aria-label="Ottica Corniello, inizio pagina"><span>Ottica</span>Corniello</a>
+      <a class="go" href="#scrivi">Prenota il controllo</a>
+    </div>
+    <div class="hg">
+      <div class="map" id="map">
+        <svg viewBox="0 0 464 414" role="img" aria-label="Mappa disegnata dell'alto Casertano con i quattro negozi Ottica Corniello: Marzano Appio a ovest, Alife a nord, Alvignano al centro, Caiazzo a sud">
+          <g id="hills"></g>
+          <path class="riv" id="riv" pathLength="1"/>
+          <text class="geo-l" x="356" y="34">Matese</text>
+          <text class="geo-l" x="14" y="150">Roccamonfina</text>
+          <text class="geo-l" x="182" y="140" transform="rotate(8 182 140)">Volturno</text>
+          <g id="towns"></g>
+          <path class="way" id="way" d=""/>
+          <g id="pins"></g>
+          <g class="you" id="you" hidden><circle r="6"/><text x="0" y="-12" text-anchor="middle"></text></g>
+        </svg>
+        <span class="cap">Mappa disegnata, non in scala stradale</span>
+      </div>
+      <div>
+        <h1><span class="ln"><span class="li" style="--i:0">Quattro negozi.</span></span><span class="ln"><span class="li" style="--i:1">Uno è vicino a te.</span></span></h1>
+        <p class="sub fx" style="--i:2">Alife, Caiazzo, Alvignano e Marzano Appio. Dimmi da dove parti e ti indico il più vicino.</p>
+        <div class="from fx" style="--i:3">
+          <label for="town">Da dove parti?</label>
+          <div class="selw"><select id="town"><option value="">Scegli il tuo comune</option></select></div>
+          <button class="geo" type="button" id="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Usa la mia posizione</button>
+        </div>
+        <div class="res" id="res" aria-live="polite">
+          <p id="res-t">Scegli il comune qui sopra, oppure guarda <a href="#sedi">tutte e quattro le sedi</a>.</p>
+          <div class="acts" id="res-a" hidden><a class="btn" id="res-call" href="#">Chiama</a><a class="btn o" href="#scrivi">Prenota qui il controllo</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec white" id="sedi" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Le sedi.</h2>
+    <div class="sedi" id="sedi-l"></div>
+    <p class="hrs"><b>Orari d'esempio:</b> dal lunedì al sabato 9:00–13:00 e 16:00–20:00. Qui vanno gli orari veri di ogni negozio, con ferie e festivi.</p>
+  </div>
+</section>
+
+<section class="sec" id="scrivi" aria-labelledby="h-r">
+  <div class="w">
+    <h2 id="h-r">Scrivi al tuo negozio.</h2>
+    <p class="lead">Scegli cosa ti serve e in quale sede: il messaggio si scrive da solo e parte dalla tua posta.</p>
+    <div class="rq">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Cosa ti serve">
+          <button type="button" role="tab" id="t-v" aria-selected="true" aria-controls="p-v">Controllo della vista</button>
+          <button type="button" role="tab" id="t-l" aria-selected="false" aria-controls="p-l">Riordino lenti a contatto</button>
+        </div>
+        <div class="fld">
+          <fieldset><legend>In quale sede</legend><div class="seg" id="sede"></div></fieldset>
+
+          <div id="p-v" role="tabpanel" aria-labelledby="t-v" class="fld" style="margin:0">
+            <fieldset><legend>In quali giorni puoi</legend><div class="seg" id="days"><button type="button" aria-pressed="false">Lunedì</button><button type="button" aria-pressed="false">Martedì</button><button type="button" aria-pressed="true">Mercoledì</button><button type="button" aria-pressed="false">Giovedì</button><button type="button" aria-pressed="false">Venerdì</button><button type="button" aria-pressed="true">Sabato</button></div></fieldset>
+            <fieldset><legend>In che momento</legend><div class="seg" id="when"><button type="button" aria-pressed="true">Mattina</button><button type="button" aria-pressed="false">Pomeriggio</button><button type="button" aria-pressed="false">Indifferente</button></div></fieldset>
+            <fieldset><legend>Porti già gli occhiali?</legend><div class="seg" id="has"><button type="button" aria-pressed="true">Sì</button><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Lenti a contatto</button></div></fieldset>
+          </div>
+
+          <div id="p-l" role="tabpanel" aria-labelledby="t-l" class="fld" style="margin:0" hidden>
+            <fieldset><legend>Che lenti usi</legend><div class="seg" id="kind"><button type="button" aria-pressed="true">Giornaliere</button><button type="button" aria-pressed="false">Quindicinali</button><button type="button" aria-pressed="false">Mensili</button></div></fieldset>
+            <div><label class="l" for="box">Nome scritto sulla confezione</label><input id="box" placeholder="Copialo dalla scatola" autocomplete="off"><p class="hint">Qui riordini lenti che usi già. Per il primo paio serve una prova in negozio.</p></div>
+            <div class="two">
+              <div><label class="l" for="od">Occhio destro</label><select id="od"></select></div>
+              <div><label class="l" for="os">Occhio sinistro</label><select id="os"></select></div>
+            </div>
+            <fieldset><legend>Confezioni per occhio</legend><div class="stp"><button type="button" id="q-m" aria-label="Una in meno">−</button><output id="q">2</output><button type="button" id="q-p" aria-label="Una in più">+</button></div></fieldset>
+          </div>
+
+          <div class="two s">
+            <div><label class="l" for="nm">Nome e cognome</label><input id="nm" autocomplete="name"></div>
+            <div><label class="l" for="ph">Telefono</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mail dk" aria-live="polite">
+        <dl><dt>A</dt><dd>Ottica Corniello</dd><dt>Oggetto</dt><dd id="m-s"></dd></dl>
+        <pre id="m-b"></pre>
+        <a class="btn" id="m-go" href="#">Apri l'email già scritta</a>
+        <p class="alt">Oppure chiama <span id="m-n"></span>: <a id="m-tel" href="#"></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="negozio" aria-labelledby="h-n">
+  <div class="w">
+    <h2 id="h-n">Cosa trovi in ogni negozio.</h2>
+    <p class="lead">Le lenti si scelgono per come vivi: quanto guidi, quante ore passi allo schermo, se leggi molto. Te lo chiediamo prima di proporti qualsiasi cosa.</p>
+    <ul class="svc">
+      <li><svg viewBox="0 0 58 40" aria-hidden="true"><circle cx="15" cy="22" r="11"/><circle cx="43" cy="22" r="11"/><path d="M26 20q3-4 6 0M4 18L1 12M54 18l3-6"/></svg><b>Occhiali da vista</b><span>Lenti monofocali, progressive e per l'ufficio, con la montatura scelta sui lineamenti del viso.</span></li>
+      <li><svg viewBox="0 0 58 40" aria-hidden="true"><path d="M4 14h20v8a10 10 0 0 1-20 0zM34 14h20v8a10 10 0 0 1-20 0zM24 16q5-4 10 0"/><path d="M9 20l6-5M39 20l6-5" stroke-width="1.6"/></svg><b>Occhiali da sole</b><span>Anche graduati, con lenti polarizzate per chi guida molto.</span></li>
+      <li><svg viewBox="0 0 58 40" aria-hidden="true"><path d="M8 14c6 16 36 16 42 0"/><path d="M8 14c8-5 34-5 42 0"/><path d="M20 20q9 5 18 0" stroke-width="1.6"/></svg><b>Lenti a contatto</b><span>Prima applicazione, controlli e riordino delle lenti che usi già.</span></li>
+      <li><svg viewBox="0 0 58 40" aria-hidden="true"><circle cx="18" cy="24" r="8"/><circle cx="40" cy="24" r="8"/><path d="M26 23q3-3 6 0M29 4v6M22 7l3 4M36 7l-3 4"/></svg><b>Bambini</b><span>Lenti leggere e resistenti, montature regolate sul loro viso.</span></li>
+      <li><svg viewBox="0 0 58 40" aria-hidden="true"><path d="M6 30h46M12 30V12h34v18M20 12V6h18v6"/><path d="M22 20h14M29 16v8" stroke-width="1.8"/></svg><b>Lenti per chi lavora</b><span>Per il computer, per la guida e per chi passa da vicino a lontano tutto il giorno.</span></li>
+      <li><svg viewBox="0 0 58 40" aria-hidden="true"><path d="M10 30l20-20 6 6-20 20zM33 7l4-4 8 8-4 4M8 34l-4 2 2-4"/></svg><b>Regolazioni e riparazioni</b><span>Naselli, viti e aste: spesso si sistema mentre aspetti.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div class="endbar dk"><div class="w"><span>Ottica Corniello · Alife, Caiazzo, Alvignano, Marzano Appio</span><span><a href="https://www.facebook.com/otticacorniello/" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="https://www.instagram.com/otticacorniello/" target="_blank" rel="noopener">Instagram</a></span></div></div>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un sito solo per quattro negozi, con le richieste che arrivano già divise per sede.</h2>
+    <ul>
+      <li><b>Sito su misura</b>Le quattro sedi con indirizzi, telefoni e orari di ciascuna, sul vostro dominio otticacorniello.it.</li>
+      <li><b>«Il più vicino a te»</b>Il cliente sceglie il comune o usa la posizione e vede subito il negozio giusto, con il tasto per chiamare.</li>
+      <li><b>Richieste guidate</b>Controllo della vista e riordino delle lenti a contatto arrivano per email con sede, giorni e dati già scritti.</li>
+      <li><b>Contenuti aggiornabili</b>Orari, ferie e servizi di ogni negozio li cambiate voi; vi mostriamo come.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Ottica Corniello. Orari, distanze e testi dei servizi sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},NS='http://www.w3.org/2000/svg';
+  function X(lon){return (lon-13.94)*860}function Y(lat){return (41.41-lat)*1150}
+  var S=[
+    {k:'alife',n:'Alife',a:'Via Napoli-Roma 86',t:'0823 783394',la:41.327,lo:14.335},
+    {k:'alvignano',n:'Alvignano',a:'Piazza Mercato 1',t:'0823 865620',la:41.245,lo:14.337},
+    {k:'caiazzo',n:'Caiazzo',a:'Via Latina',t:'0823 868907',la:41.178,lo:14.365},
+    {k:'marzano',n:'Marzano Appio',a:'C.C. Plaza, via Casilina km 170,600',t:'0823 1213026',la:41.305,lo:14.07}
+  ];
+  var T=[['Alife',41.327,14.335],['Alvignano',41.245,14.337],['Baia e Latina',41.300,14.250],['Caianello',41.305,14.085],['Caiazzo',41.178,14.365],['Capua',41.106,14.213],['Castel Campagnano',41.183,14.453],['Dragoni',41.275,14.303],['Gioia Sannitica',41.300,14.444],['Liberi',41.227,14.290],['Marzano Appio',41.317,14.045],['Piana di Monte Verna',41.167,14.333],['Piedimonte Matese',41.354,14.371],['Pietramelara',41.270,14.187],['Pontelatone',41.195,14.250],['Presenzano',41.377,14.079],['Riardo',41.262,14.150],['Roccamonfina',41.288,13.983],['Ruviano',41.210,14.410],['Sant\'Angelo d\'Alife',41.362,14.262],['Teano',41.250,14.067],['Vairano Patenora',41.335,14.132]];
+  function tel(t){return 'tel:+39'+t.replace(/\s/g,'')}
+  function km(a,b,c,e){var dy=(a-c)*111,dx=(b-e)*83.6;return Math.sqrt(dx*dx+dy*dy)}
+  function el(n,a,p){var e=d.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+  /* la mappa */
+  var R=[[41.41,14.075],[41.365,14.10],[41.335,14.165],[41.312,14.245],[41.297,14.315],[41.272,14.378],[41.225,14.438],[41.19,14.452],[41.162,14.42],[41.147,14.36],[41.14,14.30],[41.122,14.245],[41.10,14.21],[41.05,14.165]];
+  var pd='M'+X(R[0][1]).toFixed(1)+','+Y(R[0][0]).toFixed(1);
+  for(var i=1;i<R.length-1;i++){var mx=(X(R[i][1])+X(R[i+1][1]))/2,my=(Y(R[i][0])+Y(R[i+1][0]))/2;pd+='Q'+X(R[i][1]).toFixed(1)+','+Y(R[i][0]).toFixed(1)+' '+mx.toFixed(1)+','+my.toFixed(1)}
+  pd+='L'+X(R[R.length-1][1]).toFixed(1)+','+Y(R[R.length-1][0]).toFixed(1);$('riv').setAttribute('d',pd);
+  var hl='';[[372,52],[400,44],[428,58],[388,72],[420,82],[448,40],[350,62],[30,170],[52,160],[40,188],[66,180]].forEach(function(p){hl+='<path class="hill" d="M'+(p[0]-9)+','+(p[1]+6)+'l9,-12l9,12"/>'});$('hills').innerHTML=hl;
+  T.forEach(function(t){if(!S.some(function(s){return s.n===t[0]}))el('circle',{'class':'tw',cx:X(t[2]).toFixed(1),cy:Y(t[1]).toFixed(1),r:2.4},$('towns'))});
+  S.forEach(function(s,i){var g=el('g',{'class':'pin',id:'pin-'+s.k,style:'--k:'+i},$('pins')),x=X(s.lo),y=Y(s.la);
+    el('circle',{'class':'r',cx:x,cy:y,r:15},g);el('circle',{'class':'o',cx:x,cy:y,r:8},g);
+    var tx=el('text',{x:x+15,y:y+5},g);tx.textContent=s.n});
+
+  var st={sede:'alife',near:null,mode:'v',q:2};
+  function sede(){return S.filter(function(s){return s.k===st.sede})[0]}
+  $('town').insertAdjacentHTML('beforeend',T.map(function(t,i){return '<option value="'+i+'">'+t[0]+'</option>'}).join(''));
+  function nearest(la,lo,name){var best=null,bd=1e9;S.forEach(function(s){var k=km(la,lo,s.la,s.lo);if(k<bd){bd=k;best=s}});
+    st.near=best.k;st.sede=best.k;var inMap=lo>13.95&&lo<14.47&&la>41.06&&la<41.40,same=name===best.n;
+    S.forEach(function(s){$('pin-'+s.k).classList.toggle('on',s.k===best.k)});
+    var you=$('you'),way=$('way');
+    if(inMap&&!same){var x=X(lo),y=Y(la);you.removeAttribute('hidden');you.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');you.querySelector('text').textContent=name||'Tu';you.querySelector('text').setAttribute('y',y<40?22:-12);
+      way.setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'L'+X(best.lo).toFixed(1)+','+Y(best.la).toFixed(1))}
+    else{you.setAttribute('hidden','');way.setAttribute('d','')}
+    var kmt=bd<1.5?'a due passi':'a circa '+Math.round(bd)+' km in linea d\'aria';
+    $('res-t').innerHTML=(same?'Sei già in paese: il negozio è':(name?'Da '+name+' il più vicino è':'Dalla tua posizione il più vicino è'))+' <b>'+best.n+'</b>'+best.a+(same?'':', '+kmt)+'.';
+    $('res-a').hidden=false;$('res-call').href=tel(best.t);$('res-call').textContent='Chiama '+best.t;draw()}
+  $('town').addEventListener('change',function(){if(this.value==='')return;var t=T[+this.value];nearest(t[1],t[2],t[0])});
+  $('geo').addEventListener('click',function(){var b=this;
+    function no(){$('res-t').textContent='Non riesco a leggere la posizione dal telefono: scegli il tuo comune dall\'elenco qui sopra.';$('res-a').hidden=true}
+    if(!navigator.geolocation){no();return}
+    $('res-t').textContent='Cerco la tua posizione…';
+    navigator.geolocation.getCurrentPosition(function(p){$('town').value='';nearest(p.coords.latitude,p.coords.longitude,'')},no,{timeout:9000,maximumAge:600000})});
+
+  /* sedi */
+  function draw(){
+    $('sedi-l').innerHTML=S.map(function(s){return '<article class="sd"><h3>'+s.n+(st.near===s.k?' <em>la più vicina a te</em>':'')+'</h3><address>'+s.a+'</address><div class="acts"><a class="btn o" href="'+tel(s.t)+'">'+s.t+'</a><button class="btn" type="button" data-k="'+s.k+'">Prenota qui</button></div></article>'}).join('');
+    $('sede').innerHTML=S.map(function(s){return '<button type="button" data-k="'+s.k+'" aria-pressed="'+(st.sede===s.k)+'">'+s.n+'</button>'}).join('');
+    msg()}
+  $('sedi-l').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.sede=b.dataset.k;draw();U.scrollTo($('scrivi'))});
+  $('sede').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.sede=b.dataset.k;draw()});
+
+  /* richiesta */
+  function on(id){return [].filter.call($(id).children,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent})}
+  ['when','has','kind'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});msg()})});
+  $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');msg()});
+  function tab(m){st.mode=m;$('t-v').setAttribute('aria-selected',m==='v');$('t-l').setAttribute('aria-selected',m==='l');$('p-v').hidden=m!=='v';$('p-l').hidden=m!=='l';msg()}
+  $('t-v').onclick=function(){tab('v')};$('t-l').onclick=function(){tab('l')};
+  var po='<option value="">Sulla scatola</option>';for(var v=-10;v<=8;v+=.25){if(v===0)continue;po+='<option>'+(v>0?'+':'−')+Math.abs(v).toFixed(2).replace('.',',')+'</option>'}
+  $('od').innerHTML=po;$('os').innerHTML=po;
+  $('q-m').onclick=function(){st.q=Math.max(1,st.q-1);$('q').textContent=st.q;msg()};$('q-p').onclick=function(){st.q=Math.min(12,st.q+1);$('q').textContent=st.q;msg()};
+  ['nm','ph','box','od','os'].forEach(function(id){$(id).addEventListener('input',msg)});
+  function msg(){var s=sede(),nm=$('nm').value.trim(),ph=$('ph').value.trim(),sub,L=['Buongiorno,'];
+    if(st.mode==='v'){var dd=on('days'),wh=on('when')[0],h=on('has')[0];
+      sub='Controllo della vista · sede di '+s.n;
+      L.push('vorrei prenotare un controllo della vista nella sede di '+s.n+'.','','Giorni in cui posso: '+(dd.length?dd.join(', ').toLowerCase():'qualsiasi giorno')+'.','Momento: '+(wh==='Indifferente'?'mattina o pomeriggio, è uguale':wh.toLowerCase())+'.',h==='Sì'?'Porto già gli occhiali.':h==='No'?'Non porto occhiali.':'Porto lenti a contatto.')}
+    else{var k=on('kind')[0],bx=$('box').value.trim(),od=$('od').value,os=$('os').value;
+      sub='Riordino lenti a contatto · ritiro ad '+s.n;if(!/^[AEIOU]/.test(s.n))sub=sub.replace('ritiro ad','ritiro a');
+      L.push('vorrei riordinare le mie lenti a contatto, con ritiro nella sede di '+s.n+'.','','Tipo: '+k.toLowerCase()+'.','Nome sulla confezione: '+(bx||'(da copiare dalla scatola)')+'.','Occhio destro: '+(od||'come sulla scatola')+'.','Occhio sinistro: '+(os||'come sulla scatola')+'.','Confezioni: '+st.q+' per occhio.')}
+    L.push('',ph?'Potete richiamarmi al '+ph+'.':'Potete rispondermi a questa email.','','Grazie,',nm||'(nome e cognome)');
+    var body=L.join('\n');$('m-s').textContent=sub;$('m-b').textContent=body;
+    $('m-go').href='mailto:ottica.corniello@virgilio.it?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+    $('m-n').textContent=s.n;$('m-tel').textContent=s.t;$('m-tel').href=tel(s.t)}
+  draw();
+})();
+</script>
+</body>
+</html>
