@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sima Sport, Ghedi · disegna la divisa della squadra e chiedi il preventivo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Cap;src:url(../lib/fonts/capriola-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:And;src:url(../lib/fonts/andika-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:And;src:url(../lib/fonts/andika-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Cou;src:url(../lib/fonts/courier-prime-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cou;src:url(../lib/fonts/courier-prime-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* la stampa a sublimazione: carta transfer, nero di registro e i quattro inchiostri */
+  --pa:#F3F4EF; --wh:#FFFFFF; --k:#16181D; --k2:#2A2D35; --c:#0A9FD8; --m:#E2077E; --y:#FFD60A; --gr:#D9DCD4; --mut:#535861; --rule:#16181D26;
+  --h:Cap,"Trebuchet MS",sans-serif; --b:And,system-ui,sans-serif; --d:Cou,"Courier New",monospace; --pad:clamp(16px,4.5vw,56px);
+}
+html{scroll-padding-top:12px}
+body{font:400 17px/1.6 var(--b);color:var(--k);background:var(--pa)}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px;border-radius:3px}
+[data-dark] :focus-visible{outline-color:var(--y)}
+.w{max-width:1160px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}
+.lead{max-width:58ch;margin-top:14px;color:var(--mut);font-size:clamp(17px,1.5vw,19px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:8px;border:0;font:700 17px/1.2 var(--b);text-decoration:none;cursor:pointer}
+.btn.k{background:var(--k);color:#fff}
+.btn.y{background:var(--y);color:var(--k)}
+.btn.o{background:transparent;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+.eg{margin-top:20px;font-size:15px;color:var(--mut);max-width:66ch}
+.bar4{height:8px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--k) 75%)}
+.sec{padding-block:clamp(60px,8.5vw,116px)}
+
+/* ---- testata ---- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.top b{font:400 22px/1 var(--h);display:flex;align-items:center;gap:9px}
+.top b i{width:16px;height:16px;border-radius:50%;border:2px solid var(--k);position:relative;flex:none}
+.top b i::before,.top b i::after{content:"";position:absolute;background:var(--k);left:50%;top:50%}
+.top b i::before{width:24px;height:2px;margin:-1px 0 0 -12px}.top b i::after{width:2px;height:24px;margin:-12px 0 0 -1px}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--k);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none}
+.hd{display:grid;gap:14px;padding-block:clamp(18px,4vw,48px) clamp(22px,3vw,40px)}
+.hd h1{font-size:clamp(46px,13vw,104px);line-height:.98}
+.hd p{max-width:50ch;color:var(--k2);font-size:clamp(17px,1.5vw,19px)}
+@media (min-width:900px){.hd{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end}.hd h1{font-size:clamp(64px,7.4vw,104px)}}
+
+/* ---- il configuratore ---- */
+.cfg{display:grid;gap:0;padding-bottom:clamp(50px,7vw,90px)}
+.stage{position:sticky;top:0;z-index:6;background:var(--wh);border:2px solid var(--k);border-radius:4px;overflow:hidden;margin-inline:calc(var(--pad)*-1 + 8px)}
+.stage .views{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:14px 10px 2px;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:22px 22px;background-position:center}
+.stage figure{display:grid;justify-items:center;gap:0}
+.stage figure svg{width:min(100%,300px);height:auto;max-height:21vh}
+.stage figcaption{font:400 13.5px/1.6 var(--d);color:var(--mut)}
+.stage .cap{font:700 13.5px/1.3 var(--d);padding:6px 12px 7px;border-top:2px solid var(--k);background:var(--pa)}
+.head{position:absolute;left:0;right:0;top:8px;height:12px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--k) 75%);opacity:0;pointer-events:none}
+/* la regia d'apertura: la testina passa e la maglia esce stampata */
+.js .stage figure svg{clip-path:inset(0 0 100% 0)}
+.js.is-in .stage figure svg{clip-path:inset(0);transition:clip-path 1.5s cubic-bezier(.6,0,.3,1) .45s}
+.js.is-in .head{animation:testina 1.5s cubic-bezier(.6,0,.3,1) .45s both}
+@keyframes testina{0%{top:8px;opacity:1}90%{opacity:1}100%{top:calc(100% - 50px);opacity:0}}
+.steps{display:grid;gap:34px;padding-top:28px}
+.st>h2{font-size:clamp(25px,3vw,32px);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.st>h2 i{flex:none;width:36px;height:36px;border-radius:4px;display:grid;place-items:center;font:700 19px/1 var(--d);font-style:normal;color:#fff}
+.st:nth-child(1)>h2 i{background:var(--c)}.st:nth-child(2)>h2 i{background:var(--m)}.st:nth-child(3)>h2 i{background:var(--y);color:var(--k)}.st:nth-child(4)>h2 i{background:var(--k)}
+.lb{display:block;font-weight:700;font-size:15.5px;margin:16px 0 8px}
+.lb span{font-weight:400;color:var(--mut)}
+.pick{display:grid;gap:8px}
+.pick.m4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pick.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick button{display:grid;justify-items:center;gap:2px;padding:8px 2px 8px;border:2px solid var(--gr);border-radius:8px;background:var(--wh);color:var(--k);font:700 14px/1.2 var(--b);cursor:pointer;min-height:64px}
+.pick button svg{width:min(100%,64px);height:auto}
+.pick button[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;padding:8px 14px;border-radius:8px;border:2px solid var(--gr);background:var(--wh);color:var(--k);font:700 15px var(--b);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:420px}
+.sw button{aspect-ratio:1;min-height:44px;border-radius:50%;border:2px solid var(--k);cursor:pointer;padding:0;position:relative}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pa),0 0 0 6px var(--k)}
+.fld{display:grid;gap:12px}
+.fld.two{grid-template-columns:96px minmax(0,1fr)}
+.fld.half{grid-template-columns:1fr 1fr}
+.fld label{display:block;font-weight:700;font-size:15.5px;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=number]{width:100%;min-height:50px;border:2px solid var(--k);border-radius:8px;padding:8px 12px;background:var(--wh);color:var(--k);font:400 17px var(--b)}
+.sz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sz label{display:grid;gap:4px;font:700 13px/1.2 var(--d);text-align:center;white-space:nowrap}
+.sz input{text-align:center;font:700 19px var(--d);padding:6px 2px;-moz-appearance:textfield}
+.sz input::-webkit-outer-spin-button,.sz input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tot{font:700 17px/1.4 var(--d);margin-top:12px}
+.tk{margin-top:22px;background:var(--wh);border:2px solid var(--k);border-radius:4px}
+.tk h3{font:700 16px/1.3 var(--d);padding:10px 14px;border-bottom:2px dashed var(--k);letter-spacing:0}
+.tk pre{margin:0;padding:14px;font:400 14.5px/1.55 var(--d);white-space:pre-wrap;overflow-wrap:anywhere}
+.send{display:grid;gap:10px;margin-top:16px}
+.send p{font-size:15px;color:var(--mut)}
+@media (min-width:980px){
+  .stage .cap{font-size:14.5px;padding:9px 14px}
+  .cfg{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start}
+  .stage{order:2;top:20px;margin-inline:0}
+  .stage figure svg{max-height:none}
+  .steps{padding-top:0}
+  .head{top:8px}
+}
+
+/* ---- catalogo d'esempio ---- */
+.cat{background:var(--k);color:#E9EAE6}
+.cat h2{color:#fff}
+.cat .lead{color:#B9BCC2}
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.kit{display:grid;justify-items:center;gap:6px;padding:14px 8px 12px;border:0;border-radius:6px;background:var(--k2);color:#fff;cursor:pointer;font:700 15px/1.25 var(--b);text-align:center}
+.kit svg{width:min(100%,150px);height:auto}
+.kit small{display:block;font:400 13.5px/1.3 var(--d);color:#B9BCC2}
+.also{display:grid;gap:22px 48px;margin-top:38px;border-top:1px solid #ffffff2e;padding-top:26px}
+.also h3{font-size:23px;color:var(--y)}
+.also p{color:#C9CCD1;margin-top:6px}
+.cat .eg{color:#B9BCC2}
+@media (min-width:760px){.kits{grid-template-columns:repeat(3,minmax(0,1fr))}.also{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1040px){.kits{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ---- come nasce ---- */
+.how ol{display:grid;gap:26px 40px;margin-top:34px;counter-reset:s}
+.how li{counter-increment:s;border-top:8px solid var(--c);padding-top:16px}
+.how li:nth-child(2){border-color:var(--m)}.how li:nth-child(3){border-color:var(--y)}
+.how li svg{width:76px;height:76px;margin-bottom:10px}
+.how h3{font-size:25px}
+.how h3::before{content:counter(s) ". "}
+.how li p{color:var(--mut);margin-top:6px}
+.who{margin-top:34px;max-width:62ch;font-size:18px}
+@media (min-width:820px){.how ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---- contatti ---- */
+.ct{background:var(--y)}
+.cg{display:grid;gap:30px;margin-top:26px}
+.ct address{font-style:normal;font-size:19px;line-height:1.5}
+.ct address b{display:block;font:400 30px/1.1 var(--h)}
+.ct .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hrs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #16181D55}
+.hrs div:first-child{border-top:2px solid var(--k)}
+.hrs dt{font-weight:700}
+.hrs dd{font:400 16.5px/1.6 var(--d);text-align:right}
+@media (min-width:860px){.cg{grid-template-columns:1fr 1fr;gap:64px}}
+@media (prefers-reduced-motion:reduce){.js .stage figure svg{clip-path:none;transition:none!important}.js.is-in .head{animation:none}}
+</style>
+</head>
+<body data-umbra="per Sima Sport, Ghedi" data-note="Anteprima preparata da Umbra per Sima Sport. Contatti, orari, lavorazioni e prodotti vengono dal vostro sito attuale; modelli, disegni, colori e taglie del configuratore sono d'esempio e si adattano al vostro catalogo.">
+
+<div class="bar4" aria-hidden="true"></div>
+<header class="w">
+  <div class="top"><b><i aria-hidden="true"></i>Sima Sport</b><a class="fx" style="--i:6" href="tel:+39030902409">030 902409</a></div>
+  <div class="hd">
+    <h1><span class="ln"><span class="li" style="--i:1">La divisa,</span></span><span class="ln"><span class="li" style="--i:2">prima di</span></span><span class="ln"><span class="li" style="--i:3">ordinarla.</span></span></h1>
+    <p class="fx" style="--i:4">A Ghedi stampiamo in sublimazione e cuciamo divise per calcio, pallavolo, basket e running. Scegli modello e colori, prova nome e numero, poi manda la richiesta di preventivo per tutta la squadra.</p>
+  </div>
+</header>
+
+<main>
+<section class="w cfg" id="config" aria-label="Configuratore della divisa">
+  <div class="stage" id="stage">
+    <div class="head" aria-hidden="true"></div>
+    <div class="views">
+      <figure><div id="vf"></div><figcaption>davanti</figcaption></figure>
+      <figure><div id="vb"></div><figcaption>dietro</figcaption></figure>
+    </div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+  </div>
+
+  <div class="steps">
+    <div class="st">
+      <h2><i>1</i>Il modello</h2>
+      <div class="pick m4" id="mod" role="group" aria-label="Modello"></div>
+      <span class="lb" id="lcol">Colletto</span>
+      <div class="seg" id="col" role="group" aria-labelledby="lcol"><button type="button" aria-pressed="true">Girocollo</button><button type="button" aria-pressed="false">Scollo a V</button></div>
+    </div>
+    <div class="st">
+      <h2><i>2</i>Disegno e colori</h2>
+      <div class="pick m3" id="des" role="group" aria-label="Disegno"></div>
+      <span class="lb" id="l1">Colore principale: <span id="n1"></span></span>
+      <div class="sw" id="c1" role="group" aria-labelledby="l1"></div>
+      <span class="lb" id="l2">Secondo colore: <span id="n2"></span></span>
+      <div class="sw" id="c2" role="group" aria-labelledby="l2"></div>
+    </div>
+    <div class="st">
+      <h2><i>3</i>Nome, numero, sponsor</h2>
+      <div class="fld two">
+        <div><label for="num">Numero</label><input id="num" type="text" inputmode="numeric" maxlength="2" value="10" autocomplete="off"></div>
+        <div><label for="nam">Nome sulla schiena</label><input id="nam" type="text" maxlength="12" value="ROSSI" autocomplete="off" autocapitalize="characters"></div>
+      </div>
+      <span class="lb" id="ltc">Colore di nome e numero</span>
+      <div class="seg" id="tc" role="group" aria-labelledby="ltc"><button type="button" aria-pressed="true">Bianco</button><button type="button" aria-pressed="false">Nero</button><button type="button" aria-pressed="false">Secondo colore</button></div>
+      <span class="lb" id="lex">Sul davanti</span>
+      <div class="seg" id="ex" role="group" aria-labelledby="lex"><button type="button" aria-pressed="true" data-k="sp">Spazio sponsor</button><button type="button" aria-pressed="true" data-k="sm">Stemma della società</button></div>
+    </div>
+    <div class="st">
+      <h2><i>4</i>Taglie e preventivo</h2>
+      <div class="sz" id="sz"></div>
+      <p class="tot" id="tot" aria-live="polite"></p>
+      <span class="lb" id="lmo">Serve anche</span>
+      <div class="seg" id="mo" role="group" aria-labelledby="lmo"></div>
+      <div class="fld half" style="margin-top:18px">
+        <div><label for="tm">Squadra o società</label><input id="tm" type="text" maxlength="40" placeholder="Polisportiva Esempio" autocomplete="organization"></div>
+        <div><label for="rf">Chi segue l'ordine</label><input id="rf" type="text" maxlength="30" placeholder="Marco" autocomplete="name"></div>
+      </div>
+      <div class="fld half" style="margin-top:12px">
+        <div><label for="ph">Telefono</label><input id="ph" type="tel" maxlength="16" placeholder="333 1234567" autocomplete="tel"></div>
+        <div><span class="lb" id="lwh" style="margin-top:0;margin-bottom:6px">Per quando</span><div class="seg" id="wh" role="group" aria-labelledby="lwh"><button type="button" aria-pressed="true">Un mese</button><button type="button" aria-pressed="false">Due mesi</button></div></div>
+      </div>
+      <div class="tk"><h3>Scheda della richiesta</h3><pre id="tkt" aria-live="polite"></pre></div>
+      <div class="send">
+        <a class="btn k" id="send" href="mailto:info@simasport.it">Manda la richiesta a Sima Sport</a>
+        <p>Si apre la tua email con la scheda già scritta e il link a questo bozzetto. Da qui non parte nulla da solo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cat" data-dark>
+  <div class="w">
+    <h2>Da dove partire</h2>
+    <p class="lead">Sei divise d'esempio, una per idea. Toccane una e continua a modificarla nel configuratore.</p>
+    <div class="kits" id="kits"></div>
+    <div class="also">
+      <div><h3>Felpe e tute</h3><p>Di rappresentanza o da allenamento, con gli stessi colori della divisa.</p></div>
+      <div><h3>Per i tifosi</h3><p>Sciarpe, cuscini da stadio, scaldacollo e sacche con i colori della società.</p></div>
+      <div><h3>Per il campo</h3><p>Bandiere, bandiere a vela e striscioni per il bordo campo e gli sponsor.</p></div>
+    </div>
+    <p class="eg">Le sei divise sono esempi disegnati per questa anteprima, senza marchi né stemmi veri. Al loro posto vanno le foto dei vostri lavori.</p>
+  </div>
+</section>
+
+<section class="sec how">
+  <div class="w">
+    <h2>Come nasce una divisa</h2>
+    <p class="lead">Tutto fatto in casa, dal file al capo finito.</p>
+    <ol>
+      <li><svg viewBox="0 0 76 76" aria-hidden="true"><rect x="8" y="14" width="60" height="42" rx="3" fill="#fff" stroke="#16181D" stroke-width="3"/><path d="M30 26l-8 4-6 8 6 6 4-3v11h24V41l4 3 6-6-6-8-8-4q-8 5-16 0z" fill="#0A9FD8" stroke="#16181D" stroke-width="2.500" stroke-linejoin="round"/><path d="M28 64h20M38 56v8" stroke="#16181D" stroke-width="3" stroke-linecap="round"/></svg><h3>La bozza</h3><p>Prima di stampare vedi l'anteprima in 3D del capo, con i tuoi colori, i nomi e gli sponsor al posto giusto.</p></li>
+      <li><svg viewBox="0 0 76 76" aria-hidden="true"><rect x="6" y="22" width="64" height="20" rx="3" fill="#16181D"/><rect x="14" y="42" width="48" height="24" fill="#fff" stroke="#16181D" stroke-width="3"/><path d="M14 50h12v16H14z" fill="#0A9FD8"/><path d="M26 50h12v16H26z" fill="#E2077E"/><path d="M38 50h12v16H38z" fill="#FFD60A"/><path d="M50 50h12v16H50z" fill="#16181D"/><rect x="20" y="10" width="36" height="12" fill="#fff" stroke="#16181D" stroke-width="3"/></svg><h3>La stampa</h3><p>Sublimazione su tessuto 100% poliestere: il colore entra nella fibra, non si screpola e non pesa.</p></li>
+      <li><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M10 58q14-12 28 0t28 0" fill="none" stroke="#16181D" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M52 8l6 6-30 34-8 2 2-8z" fill="#fff" stroke="#16181D" stroke-width="3" stroke-linejoin="round"/><circle cx="52" cy="14" r="2.500" fill="#16181D"/><path d="M54 12q10-6 14 4" fill="none" stroke="#E2077E" stroke-width="2.500" stroke-linecap="round"/></svg><h3>La confezione</h3><p>Le macchine per cucire sono in laboratorio: il capo esce finito, senza passare da altri.</p></li>
+    </ol>
+    <p class="who">Sima Sport nasce a Ghedi nel 2015 da Silvano Alghisi, dopo circa trent'anni di lavoro nel settore: prodotti sportivi e gadget personalizzati in ogni dettaglio.</p>
+  </div>
+</section>
+
+<section class="sec ct" id="contatti">
+  <div class="w">
+    <h2>Passa in laboratorio</h2>
+    <div class="cg">
+      <div>
+        <address><b>Sima Sport</b>Via Carlo Goldoni 15, 25016 Ghedi (BS)</address>
+        <div class="btns"><a class="btn k" href="tel:+39030902409">Chiama 030 902409</a><a class="btn o" href="mailto:info@simasport.it?subject=Informazione%20dal%20sito&body=Buongiorno%2C%0Avorrei%20un%27informazione%20su%20">info@simasport.it</a></div>
+      </div>
+      <dl class="hrs">
+        <div><dt>Da lunedì a venerdì</dt><dd>8.00 – 12.00<br>13.30 – 17.30</dd></div>
+        <div><dt>Sabato e domenica</dt><dd>chiuso</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di Sima Sport, sul suo dominio.</h2>
+    <ul>
+      <li><b>Sito nuovo su simasport.it</b>Chi siete, cosa stampate, dove siete: al posto della pagina provvisoria, sul vostro indirizzo.</li>
+      <li><b>Configuratore con preventivo</b>La società disegna la divisa e la richiesta arriva per email completa di colori, taglie e bozzetto.</li>
+      <li><b>Catalogo che aggiornate voi</b>Modelli, disegni e foto dei lavori si aggiungono senza chiamarci.</li>
+      <li><b>Grafica a progetto</b>Cataloghi, bozze e materiali per le società, a prezzo fisso e solo quando servono.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Sima Sport, Ghedi. Modelli, disegni, colori e taglie del configuratore sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var K='#16181D';
+  var COL=[['bianco','#FFFFFF'],['nero','#1B1D22'],['rosso','#D3212C'],['granata','#7B1832'],['arancio','#F26A1B'],['giallo','#FFD400'],['verde','#11954A'],['verde bosco','#14532D'],['azzurro','#41A9E1'],['blu royal','#1D4ED8'],['blu navy','#152447'],['viola','#6C2AA8']];
+  var DES=['Tinta unita','Righe verticali','Banda diagonale','Fascia sul petto','Sfumato','A contrasto'];
+  /* modelli: contorno, maniche (o fianchi per le canotte), bordi, posizioni di stemma, numero e sponsor */
+  var MOD=[
+    {n:'Calcio',f:'maglia da calcio',x:[70,130,18],nf:34,nb:16,v:30,o:'M70 18L40 28 8 58 28 86 46 72V212H154V72L172 86 192 58 160 28 130 18',side:['M42 27L8 58 28 86 46 72 52 36Z','M158 27L192 58 172 86 154 72 148 36Z'],tr:'M8 58L28 86M192 58L172 86',se:'M46 72L52 36M154 72L148 36',sm:[72,66],nu:[128,73],sp:[58,94,84,26],bn:66,bb:152,bs:76},
+    {n:'Basket',f:'canotta da basket',x:[70,130,14],nf:56,nb:26,v:40,o:'M70 14L52 14Q52 62 30 80V212H170V80Q148 62 148 14L130 14',side:['M30 80L50 102V212H30Z','M170 80L150 102V212H170Z'],tr:'M52 14Q52 62 30 80M148 14Q148 62 170 80',se:'',sm:[70,78],nu:[130,84],sp:[60,102,80,26],bn:74,bb:156,bs:72},
+    {n:'Pallavolo',f:'maglia da pallavolo',x:[72,128,18],nf:30,nb:14,v:28,o:'M72 18L46 26 22 48 36 70 50 62 52 212H148L150 62 164 70 178 48 154 26 128 18',side:['M48 25L22 48 36 70 50 62 56 34Z','M152 25L178 48 164 70 150 62 144 34Z'],tr:'M22 48L36 70M178 48L164 70',se:'M50 62L56 34M150 62L144 34',sm:[76,66],nu:[124,73],sp:[62,92,76,26],bn:64,bb:148,bs:72},
+    {n:'Running',f:'canotta da running',x:[76,124,12],nf:60,nb:34,v:44,o:'M76 12L62 12Q62 66 38 86V212H162V86Q138 66 138 12L124 12',side:['M38 86L56 108V212H38Z','M162 86L144 108V212H162Z'],tr:'M62 12Q62 66 38 86M138 12Q138 66 162 86',se:'',sm:[78,84],nu:[122,90],sp:[64,106,72,24],bn:84,bb:160,bs:64}
+  ];
+  var SIZ=['6-8 anni','10-12 anni','14 anni','S','M','L','XL','XXL'],MORE=['Pantaloncini','Felpa','Tuta','Sacca','Scaldacollo','Sciarpa'];
+  var S={m:0,d:1,c1:9,c2:0,v:0,tc:0,sp:1,sm:1,num:'10',nam:'ROSSI'},Q=[0,0,0,4,8,6,0,0],uid=0;
+  function lum(h){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);return (.299*r+.587*g+.114*b)/255}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  /* la maglia: un solo disegno per configuratore, miniature ed esempi */
+  function jersey(s,side,mini){
+    var M=MOD[s.m],a=COL[s.c1][1],b=COL[s.c2][1],p='j'+(uid++),x1=M.x[0],x2=M.x[1],y=M.x[2],front=side==='f';
+    var nk=(front&&s.v)?'L100 '+(y+M.v)+' '+x1+' '+y:'Q100 '+(y+(front?M.nf:M.nb))+' '+x1+' '+y;
+    var out=M.o+nk+'Z',trim=(front&&s.v)?'M'+x2+' '+y+'L100 '+(y+M.v)+' '+x1+' '+y:'M'+x2+' '+y+'Q100 '+(y+(front?M.nf:M.nb))+' '+x1+' '+y;
+    var h='<svg viewBox="0 0 200 222" role="img" aria-label="'+esc(M.f)+', '+(front?'davanti':'dietro')+'"><defs><clipPath id="'+p+'c"><path d="'+out+'"/></clipPath>'+
+      '<linearGradient id="'+p+'g" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="'+a+'"/><stop offset=".95" stop-color="'+b+'"/></linearGradient>'+
+      '<linearGradient id="'+p+'s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".28" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>'+
+      '<g clip-path="url(#'+p+'c)"><rect width="200" height="222" fill="'+(s.d===4?'url(#'+p+'g)':a)+'"/>';
+    if(s.d===1)for(var i=0;i<6;i++)h+='<rect x="'+(12+i*32)+'" width="16" height="222" fill="'+b+'"/>';
+    if(s.d===2)h+='<path d="M124 0H176L76 222H24Z" fill="'+b+'"/>';
+    if(s.d===3)h+='<rect y="'+(M.sp[1]-6)+'" width="200" height="38" fill="'+b+'"/><rect y="'+(M.sp[1]+38)+'" width="200" height="5" fill="'+b+'"/>';
+    if(s.d===5)h+='<path d="'+M.side[0]+M.side[1]+'" fill="'+b+'"/>';
+    h+='<path d="'+trim+'" fill="none" stroke="'+b+'" stroke-width="11"/><path d="'+M.tr+'" fill="none" stroke="'+b+'" stroke-width="'+(M.se?12:10)+'"/><rect y="205" width="200" height="8" fill="'+b+'" opacity="'+(s.d===4?0:1)+'"/>'+
+      '<rect width="200" height="222" fill="url(#'+p+'s)"/></g>'+
+      (M.se?'<path d="'+M.se+'" stroke="'+K+'" stroke-width="1.5" opacity=".35"/>':'')+
+      '<path d="'+out+'" fill="none" stroke="'+K+'" stroke-width="2.6" stroke-linejoin="round"/>';
+    if(!mini){
+      var tc=s.tc===0?'#FFFFFF':s.tc===1?'#1B1D22':b,ol=lum(tc)>.55?'#1B1D22':'#FFFFFF',num=esc(s.num),nam=esc(s.nam);
+      var T='font-family="Cap,Trebuchet MS,sans-serif" text-anchor="middle" fill="'+tc+'" stroke="'+ol+'" paint-order="stroke" stroke-linejoin="round"';
+      if(front){
+        if(s.sm)h+='<circle cx="'+M.sm[0]+'" cy="'+M.sm[1]+'" r="10" fill="#fff" fill-opacity=".85" stroke="'+K+'" stroke-width="1.4" stroke-dasharray="3 2.4"/><text x="'+M.sm[0]+'" y="'+(M.sm[1]+2.4)+'" text-anchor="middle" font-family="Cou,monospace" font-size="5.6" fill="'+K+'">stemma</text>';
+        if(num)h+='<text x="'+M.nu[0]+'" y="'+M.nu[1]+'" font-size="19" stroke-width="2" '+T+'>'+num+'</text>';
+        if(s.sp)h+='<rect x="'+M.sp[0]+'" y="'+M.sp[1]+'" width="'+M.sp[2]+'" height="'+M.sp[3]+'" rx="2" fill="#fff" fill-opacity=".85" stroke="'+K+'" stroke-width="1.4" stroke-dasharray="4 3"/><text x="100" y="'+(M.sp[1]+M.sp[3]/2+3.6)+'" text-anchor="middle" font-family="Cou,monospace" font-weight="700" font-size="10.5" fill="'+K+'">sponsor</text>';
+      }else{
+        if(s.d===1)h+='<rect x="'+(100-M.bs*.72)+'" y="'+(M.bn-17)+'" width="'+(M.bs*1.44)+'" height="'+(M.bb-M.bn+30)+'" rx="5" fill="'+a+'"/>';
+        if(nam)h+='<text x="100" y="'+M.bn+'" font-size="15" letter-spacing="1.5" stroke-width="1.6" '+(nam.length>8?'textLength="'+(M.bs+30)+'" lengthAdjust="spacingAndGlyphs" ':'')+T+'>'+nam+'</text>';
+        if(num)h+='<text x="100" y="'+M.bb+'" font-size="'+M.bs+'" stroke-width="3.4" '+T+'>'+num+'</text>';
+      }
+    }
+    return h+'</svg>';
+  }
+  function with_(o){var r={};for(var k in S)r[k]=S[k];for(k in o)r[k]=o[k];return r}
+  function press(box,i){[].forEach.call(box.children,function(x,j){x.setAttribute('aria-pressed',j===i)})}
+
+  /* controlli */
+  $('c1').innerHTML=$('c2').innerHTML=COL.map(function(c){return '<button type="button" aria-pressed="false" aria-label="'+c[0]+'" title="'+c[0]+'" style="background:'+c[1]+'"></button>'}).join('');
+  $('sz').innerHTML=SIZ.map(function(z,i){return '<label>'+z+'<input type="number" inputmode="numeric" min="0" max="99" value="'+Q[i]+'" data-i="'+i+'"></label>'}).join('');
+  $('mo').innerHTML=MORE.map(function(z){return '<button type="button" aria-pressed="false">'+z+'</button>'}).join('');
+  function hash(){return '#d='+[S.m,S.d,S.c1,S.c2,S.v,S.tc,S.sp,S.sm,encodeURIComponent(S.num),encodeURIComponent(S.nam)].join('.')}
+  function read(){var m=/^#d=(\d)\.(\d)\.(\d+)\.(\d+)\.(\d)\.(\d)\.(\d)\.(\d)\.([^.]*)\.(.*)$/.exec(location.hash);if(!m)return;
+    var n=function(v,max){v=+v;return v>=0&&v<=max?v:0};S.m=n(m[1],3);S.d=n(m[2],5);S.c1=n(m[3],11);S.c2=n(m[4],11);S.v=n(m[5],1);S.tc=n(m[6],2);S.sp=n(m[7],1);S.sm=n(m[8],1);
+    try{S.num=decodeURIComponent(m[9]).replace(/\D/g,'').slice(0,2);S.nam=decodeURIComponent(m[10]).slice(0,12).toUpperCase()}catch(e){}}
+  function ticket(){
+    var M=MOD[S.m],tot=Q.reduce(function(a,b){return a+b},0),tm=$('tm').value.trim(),rf=$('rf').value.trim(),ph=$('ph').value.trim();
+    var sizes=SIZ.map(function(z,i){return Q[i]?z+' × '+Q[i]:''}).filter(Boolean).join(', ')||'(da indicare)';
+    var more=[].filter.call($('mo').children,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent.toLowerCase()});
+    var wh=$('wh').querySelector('[aria-pressed=true]').textContent.toLowerCase();
+    var L=['Modello: '+M.f+', '+(S.v?'scollo a V':'girocollo'),'Disegno: '+DES[S.d].toLowerCase(),'Colori: '+COL[S.c1][0]+' e '+COL[S.c2][0]+', scritte '+['bianche','nere','nel secondo colore'][S.tc],
+      'Dietro: '+((S.nam||'')+' '+(S.num||'')).trim()+' (nomi e numeri di tutti li mando in elenco)','Davanti: '+(S.sp?'spazio sponsor':'senza sponsor')+', '+(S.sm?'stemma della società':'senza stemma'),
+      'Taglie: '+sizes,'Totale: '+tot+(tot===1?' pezzo':' pezzi')];
+    if(more.length)L.push('Serve anche: '+more.join(', '));
+    L.push('Consegna: entro '+wh);
+    $('tkt').textContent=L.join('\n');$('tot').textContent='Totale: '+tot+(tot===1?' maglia':' maglie');
+    var link=location.origin+location.pathname+hash();
+    var sj='Preventivo divise'+(tm?' '+tm:'')+': '+tot+' pezzi, '+M.n.toLowerCase();
+    var bd='Buongiorno,\nvorrei un preventivo per le divise'+(tm?' di '+tm:'')+'.\n\n'+L.join('\n')+'\nBozzetto: '+link+'\n\nReferente: '+(rf||'(nome)')+(ph?', '+ph:'')+'\nGrazie!';
+    $('send').href='mailto:info@simasport.it?subject='+encodeURIComponent(sj)+'&body='+encodeURIComponent(bd)}
+  function draw(){
+    $('vf').innerHTML=jersey(S,'f');$('vb').innerHTML=jersey(S,'b');
+    $('cap').textContent=MOD[S.m].f.charAt(0).toUpperCase()+MOD[S.m].f.slice(1)+', '+DES[S.d].toLowerCase()+', '+COL[S.c1][0]+' e '+COL[S.c2][0];
+    $('mod').innerHTML=MOD.map(function(M,i){return '<button type="button" aria-pressed="'+(i===S.m)+'">'+jersey({m:i,d:0,c1:0,c2:1,v:0},'f',1)+M.n+'</button>'}).join('');
+    $('des').innerHTML=DES.map(function(n,i){return '<button type="button" aria-pressed="'+(i===S.d)+'">'+jersey(with_({d:i}),'f',1)+n+'</button>'}).join('');
+    press($('c1'),S.c1);press($('c2'),S.c2);press($('col'),S.v);press($('tc'),S.tc);
+    $('n1').textContent=COL[S.c1][0];$('n2').textContent=COL[S.c2][0];
+    $('ex').children[0].setAttribute('aria-pressed',!!S.sp);$('ex').children[1].setAttribute('aria-pressed',!!S.sm);
+    if($('num').value!==S.num)$('num').value=S.num;if($('nam').value!==S.nam)$('nam').value=S.nam;
+    ticket();
+  }
+  function pick(id,key){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=[].indexOf.call(this.children,b);
+    if(key==='c1')S.tc=lum(COL[S.c1][1])>.6?1:0;
+    draw()})}
+  pick('mod','m');pick('des','d');pick('c1','c1');pick('c2','c2');pick('col','v');pick('tc','tc');
+  $('ex').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');S[k]=S[k]?0:1;draw()});
+  $('num').addEventListener('input',function(){this.value=S.num=this.value.replace(/\D/g,'').slice(0,2);draw()});
+  $('nam').addEventListener('input',function(){S.nam=this.value.toUpperCase().slice(0,12);draw()});
+  $('sz').addEventListener('input',function(e){var i=+e.target.getAttribute('data-i');Q[i]=Math.max(0,Math.min(99,parseInt(e.target.value,10)||0));ticket()});
+  $('mo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');ticket()});
+  $('wh').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,[].indexOf.call(this.children,b));ticket()});
+  ['tm','rf','ph'].forEach(function(id){$(id).addEventListener('input',ticket)});
+
+  /* esempi da cui partire */
+  var PRE=[
+    ['Righe classiche','calcio',{m:0,d:1,c1:9,c2:0,v:0,tc:0,num:'10',nam:'ROSSI'}],
+    ['Diagonale','basket',{m:1,d:2,c1:1,c2:4,v:1,tc:0,num:'23',nam:'BIANCHI'}],
+    ['Sfumata','pallavolo',{m:2,d:4,c1:8,c2:10,v:1,tc:0,num:'7',nam:'FERRARI'}],
+    ['Fascia sul petto','running',{m:3,d:3,c1:5,c2:1,v:0,tc:1,num:'42',nam:'GALLI'}],
+    ['Tinta unita','calcio',{m:0,d:0,c1:3,c2:5,v:1,tc:2,num:'9',nam:'CONTI'}],
+    ['Fianchi a contrasto','basket',{m:1,d:5,c1:6,c2:0,v:0,tc:0,num:'11',nam:'RIVA'}]
+  ];
+  $('kits').innerHTML=PRE.map(function(p){var s=with_(p[2]);s.sp=1;s.sm=1;return '<button type="button" class="kit">'+jersey(s,'f')+'<span>'+p[0]+'<small>'+p[1]+'</small></span></button>'}).join('');
+  $('kits').addEventListener('click',function(e){var b=e.target.closest('.kit');if(!b)return;var p=PRE[[].indexOf.call(this.children,b)][2];for(var k in p)S[k]=p[k];draw();U.scrollTo($('config'))});
+  read();draw();
+})();
+</script>
+</body>
+</html>
