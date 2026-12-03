@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>PetMania Lizzano · la toelettatura nuova: prenota il bagnetto</title>
+<meta name="description" content="La nuova toelettatura di PetMania in via Mascagni 73 a Lizzano: bagno, asciugatura e taglio per cani di ogni taglia, prenotazione guidata via email.">
+<meta name="theme-color" content="#1F2A55">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Mal;src:url(../lib/fonts/montserrat-alternates-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mal;src:url(../lib/fonts/montserrat-alternates-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Mal;src:url(../lib/fonts/montserrat-alternates-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Mal;src:url(../lib/fonts/montserrat-alternates-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mal;src:url(../lib/fonts/montserrat-alternates-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  /* acqua della vasca, schiuma, asciugamano giallo, rosa della lingua */
+  --ink:#1F2A55; --ink2:#36437A; --aq:#A8E6E2; --aq2:#5CC6C0; --aq3:#2E9C96; --foam:#EFFAF9;
+  --sun:#FFD35C; --pink:#FF8FA3; --white:#FFFFFF; --mut:#4A5478; --rule:#1F2A5524;
+  --f:Mal,"Trebuchet MS",system-ui,sans-serif; --pad:clamp(20px,5vw,64px);
+  scroll-padding-top:76px;
+}
+body{font:400 17px/1.6 var(--f);color:var(--ink);background:var(--white)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.w{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+button{cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 17px/1 var(--f);text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 4px 0 #0f1633}
+.btn.p:hover{background:var(--ink2)}
+.btn.y{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #D9A923}
+.btn.y:hover{background:#FFDD7E}
+.btn.o{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+
+/* testata */
+.top{position:sticky;top:0;z-index:40;background:rgba(239,250,249,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:10px;height:66px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 23px/1 var(--f);letter-spacing:-.03em;min-height:44px}
+.brand svg{width:30px;height:30px}
+.top .btn{min-height:44px;padding:0 18px;font-size:15.5px;box-shadow:none;gap:0}
+.xl{display:none}
+@media (min-width:600px){.xl{display:inline}}
+
+/* apertura */
+.hero{background:var(--foam);overflow:hidden;position:relative}
+.hero .w{padding-top:clamp(28px,6vw,72px)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:7px 14px 7px 8px;font-size:15px;font-weight:600}
+.pill i{width:22px;height:22px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-style:normal;font-size:13px}
+.hero h1{font-size:clamp(46px,9.6vw,112px);margin-top:16px;max-width:11ch}
+.hero .sub{margin-top:16px;max-width:40ch;font-size:clamp(18px,2vw,21px);color:var(--mut)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.tubband{position:relative;margin-top:clamp(28px,5vw,48px);height:150px}
+.tubband svg{position:absolute;inset:0;width:100%;height:100%}
+@media (min-width:600px){.tubband{height:220px}}
+@media (min-width:960px){.tubband{height:270px;margin-top:20px}.hero h1{max-width:none;font-size:clamp(46px,6.6vw,92px)}}
+.heads .hd{transform-box:fill-box;transform-origin:50% 100%}
+.js .heads .hd{transform:translateY(80%)}
+.js .heads .hd{transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+.js .heads .hd:nth-child(2){transition-delay:.12s}.js .heads .hd:nth-child(3){transition-delay:.24s}.js .heads .hd:nth-child(4){transition-delay:.36s}
+.is-in .heads .hd{transform:none}
+.bub{fill:none;stroke:#fff;stroke-width:3;opacity:0}
+.is-in .rise .bub{animation:up 3.2s cubic-bezier(.3,0,.6,1) forwards}
+.rise .bub:nth-child(2){animation-delay:.5s}.rise .bub:nth-child(3){animation-delay:.9s}.rise .bub:nth-child(4){animation-delay:1.2s}.rise .bub:nth-child(5){animation-delay:.3s}.rise .bub:nth-child(6){animation-delay:1.5s}.rise .bub:nth-child(7){animation-delay:.7s}
+@keyframes up{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:0;transform:translateY(-180px)}}
+
+.sec{padding-block:clamp(72px,10vw,120px)}
+.sec h2{font-size:clamp(36px,5.4vw,60px)}
+.lead{max-width:52ch;margin-top:14px;color:var(--mut);font-size:18px}
+
+/* prenota il bagnetto */
+.book{background:var(--white)}
+.book .grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,64px);margin-top:34px}
+.grid>*{min-width:0}
+.q{padding:22px 0;border-top:2px solid var(--foam)}
+.q:first-child{border-top:0;padding-top:0}
+.q h3{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+.q h3 b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--aq);display:grid;place-items:center;font-size:16px;font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:50px;min-width:50px;padding:8px 16px;border-radius:16px;background:var(--foam);box-shadow:inset 0 0 0 2px transparent;font:600 16px/1.2 var(--f);color:var(--ink);text-align:left;transition:background .2s,box-shadow .2s}
+.opt small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.opt[aria-pressed=true]{background:var(--aq);box-shadow:inset 0 0 0 2px var(--ink)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt.ck{display:inline-flex;align-items:center;gap:10px}
+.opt.ck i{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;flex:none;font-style:normal;font-size:14px;line-height:1}
+.opt.ck[aria-pressed=true] i{background:var(--ink);color:#fff}
+.opt.ck[aria-pressed=true] i::after{content:"✓"}
+.days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad) 6px}
+.days::-webkit-scrollbar{display:none}
+.days .opt{flex:none;text-align:center;min-width:70px}
+.catnote{font-size:15px;color:var(--mut)}
+.fl{display:block;margin-top:12px}
+.fl span{font-size:15px;color:var(--mut);font-weight:500}
+.fl input,.fl textarea{display:block;width:100%;margin-top:4px;padding:13px 16px;border:0;border-radius:16px;background:var(--foam);box-shadow:inset 0 0 0 2px transparent;font:500 17px/1.4 var(--f);color:var(--ink)}
+.fl textarea{min-height:90px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--aq3)}
+.fl.bad input{box-shadow:inset 0 0 0 2px #B3261E}
+.two{display:grid;grid-template-columns:1fr;gap:0 12px}
+.hint{font-size:15px;color:#B3261E;margin-top:6px}
+
+.card{position:sticky;top:84px;align-self:start;background:var(--ink);color:#fff;border-radius:28px;overflow:hidden}
+.stage{position:relative;background:var(--aq);height:250px}
+.stage svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto}
+.pet{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.wig{animation:wig .5s ease}
+@keyframes wig{30%{rotate:-4deg}60%{rotate:3deg}}
+.pop .bub{animation:up 1.8s ease-out forwards}
+.js .pop .bub{animation:none}
+.js.is-in .pop .bub{animation:up 1.8s ease-out forwards}
+.card .in{padding:22px 24px 26px}
+.who{font:800 24px/1.15 var(--f);letter-spacing:-.02em}
+.what{margin-top:6px;color:#C8CFEA;font-size:16px}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.est div{background:#ffffff14;border-radius:16px;padding:12px 14px}
+.est small{display:block;font-size:13.5px;color:#B5BEDF}
+.est b{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.card .btn{width:100%;margin-top:18px}
+.card .fine{margin-top:10px;font-size:14px;color:#B5BEDF}
+details.mail{margin-top:14px}
+details.mail summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--aq)}
+details.mail pre{white-space:pre-wrap;font:400 15px/1.55 var(--f);background:#ffffff10;border-radius:14px;padding:14px;margin:6px 0 0;color:#E6EAF7}
+
+/* servizi */
+.svc{background:var(--foam)}
+.svc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--white);padding:5px;border-radius:999px;width:100%;max-width:460px}
+.sizes button{min-height:46px;padding:0 6px;border-radius:999px;font:600 15px/1 var(--f)}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.price{margin-top:28px;display:grid;grid-template-columns:1fr;gap:12px}
+.price li{background:var(--white);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;align-content:start}
+.price h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.price p{grid-column:1/-1;color:var(--mut);font-size:16px}
+.price .eur{font:800 22px/1 var(--f);white-space:nowrap}
+.price .eur small{font-size:14px;font-weight:500;color:var(--mut)}
+.svc .note{margin-top:18px;font-size:15px;color:var(--mut)}
+
+/* come funziona */
+.how ol{margin-top:34px;display:grid;grid-template-columns:1fr;gap:12px;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:start;padding:18px 0;border-top:2px solid var(--foam)}
+.how li::before{content:counter(s);grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:800 22px/1 var(--f)}
+.how h3{font-size:20px;font-weight:700;letter-spacing:-.01em;padding-top:4px}
+.how p{color:var(--mut)}
+
+/* negozio */
+.shop{background:var(--ink);color:#fff}
+.shop .lead{color:#C8CFEA}
+.aisles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+.aisles li{background:#ffffff10;border-radius:22px;padding:18px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.aisles svg{width:40px;height:40px}
+.aisles b{font-weight:700;font-size:16px;line-height:1.3}
+.gift{margin-top:22px;background:var(--sun);color:var(--ink);border-radius:22px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.gift p{max-width:52ch}
+.gift b{font-weight:800}
+
+/* dove */
+.where .grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.addr{font:700 24px/1.3 var(--f);margin-top:16px;letter-spacing:-.01em}
+.hours{margin-top:20px}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px solid var(--foam)}
+.hours .on{font-weight:700}
+.where .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mailbig{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);word-break:break-all}
+
+@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){
+  .aisles{grid-template-columns:repeat(4,1fr)}
+  .price{grid-template-columns:1fr 1fr}
+  .how ol{grid-template-columns:repeat(4,1fr);gap:24px}
+  .how li{grid-template-columns:1fr;border-top:0;padding:0}
+  .how li::before{grid-row:auto;margin-bottom:10px}
+}
+@media (min-width:960px){
+  .book .grid{grid-template-columns:1.15fr .85fr}
+  .where .grid{grid-template-columns:1fr 1fr}
+  .days{flex-wrap:wrap;margin-inline:0;padding:0;overflow:visible}
+  .stage{height:290px}
+}
+@media (max-width:959px){.card{position:relative;top:0}}
+@media (prefers-reduced-motion:reduce){
+  .js .heads .hd{transform:none;transition:none}
+  .is-in .rise .bub,.pop .bub{animation:none;opacity:0}
+  .pet{transition:none}.wig{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per PetMania Lizzano" data-note="Anteprima preparata da Umbra per PetMania Lizzano. Servizi, prezzi, tempi e orari della toelettatura sono d'esempio: con i vostri diventa la pagina vera.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="PetMania, torna su"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5CC6C0"/><ellipse cx="20" cy="25" rx="8" ry="6.5" fill="#1F2A55"/><ellipse cx="11" cy="17" rx="3.4" ry="4.2" fill="#1F2A55"/><ellipse cx="17" cy="12" rx="3.4" ry="4.2" fill="#1F2A55"/><ellipse cx="23" cy="12" rx="3.4" ry="4.2" fill="#1F2A55"/><ellipse cx="29" cy="17" rx="3.4" ry="4.2" fill="#1F2A55"/></svg>PetMania</a>
+    <a class="btn p" href="#prenota">Prenota<span class="xl">&nbsp;il bagnetto</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <p class="pill fx" style="--i:0"><i aria-hidden="true">✦</i>Nuovo a Lizzano, in via Mascagni 73</p>
+    <h1 id="h1"><span class="ln"><span class="li" style="--i:1">La toelettatura</span></span><span class="ln"><span class="li" style="--i:2">di PetMania</span></span></h1>
+    <p class="sub fx" style="--i:3">Bagno, asciugatura e taglio per cani di ogni taglia, nello stesso negozio dove prendi pappa e accessori. Scegli taglia e pelo, e la richiesta parte già scritta.</p>
+    <div class="cta fx" style="--i:4"><a class="btn y" href="#prenota">Prenota il bagnetto</a><a class="btn o" href="#prezzi">Servizi e prezzi</a></div>
+  </div>
+  <div class="tubband" aria-hidden="true">
+    <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" id="band"></svg>
+  </div>
+</section>
+
+<section class="sec book" id="prenota" aria-labelledby="h-b">
+  <div class="w">
+    <h2 id="h-b">Prenota il bagnetto</h2>
+    <p class="lead">Sei domande, un minuto. Mentre scegli vedi chi stai prenotando e una stima del prezzo; alla fine parte l'email per PetMania con tutto dentro.</p>
+    <div class="grid">
+      <form id="f" novalidate>
+        <div class="q"><h3><b>1</b>Chi viene?</h3><div class="opts" id="o-an"></div></div>
+        <div class="q" id="q-size"><h3><b>2</b>Che taglia?</h3><div class="opts" id="o-size"></div><p class="catnote" id="catnote" hidden>Per i gatti la taglia non cambia il prezzo.</p></div>
+        <div class="q"><h3><b>3</b>Che pelo?</h3><div class="opts" id="o-coat"></div></div>
+        <div class="q"><h3><b>4</b>Che servizio?</h3><div class="opts" id="o-svc"></div><div class="opts" id="o-ext" style="margin-top:10px"></div></div>
+        <div class="q"><h3><b>5</b>Quando?</h3><div class="opts days" id="o-day"></div><div class="opts" id="o-slot" style="margin-top:10px"></div></div>
+        <div class="q"><h3><b>6</b>Due righe su di voi</h3>
+          <div class="two">
+            <label class="fl"><span>Nome del cane</span><input id="pname" placeholder="Es. Birba" autocomplete="off"></label>
+            <label class="fl"><span>Razza (se c'è)</span><input id="breed" placeholder="Es. barboncino, meticcio" autocomplete="off"></label>
+            <label class="fl" id="fl-own"><span>Il tuo nome</span><input id="own" autocomplete="name"></label>
+            <label class="fl"><span>Cellulare, per confermarti l'orario</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+          </div>
+          <p class="hint" id="hint" role="alert"></p>
+          <label class="fl"><span>Note</span><textarea id="notes" placeholder="Prima volta in toelettatura, ha paura del phon, nodi sulle orecchie…"></textarea></label>
+        </div>
+      </form>
+      <aside class="card" aria-live="polite">
+        <div class="stage"><svg viewBox="0 0 300 300" id="tub" aria-hidden="true"></svg></div>
+        <div class="in">
+          <p class="who" id="who"></p>
+          <p class="what" id="what"></p>
+          <div class="est"><div><small>Prezzo d'esempio</small><b id="eur"></b></div><div><small>Tempo, circa</small><b id="dur"></b></div></div>
+          <a class="btn y" id="send" href="mailto:petmanializzano2026@gmail.com">Invia la richiesta</a>
+          <p class="fine">Si apre la tua email con tutto già scritto. PetMania ti risponde con l'orario preciso.</p>
+          <details class="mail"><summary>Vedi l'email che parte</summary><pre id="body"></pre></details>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec svc" id="prezzi" aria-labelledby="h-s">
+  <div class="w">
+    <div class="head">
+      <div><h2 id="h-s">Servizi e prezzi</h2><p class="lead">Prezzi d'esempio per un cane in ordine; nodi e pelo molto folto si valutano in negozio. Li mettete voi.</p></div>
+      <div class="sizes" role="group" aria-label="Taglia" id="sizes"></div>
+    </div>
+    <ul class="price" id="price"></ul>
+    <p class="note">Gatti: bagno e asciugatura da 35 €, sfoltimento del pelo lungo da 45 €, su appuntamento.</p>
+  </div>
+</section>
+
+<section class="sec how" aria-labelledby="h-h">
+  <div class="w">
+    <h2 id="h-h">Come va la mattinata</h2>
+    <ol>
+      <li><h3>Prenoti</h3><p>Mandi la richiesta da qui; ti confermiamo l'orario con un messaggio.</p></li>
+      <li><h3>Lo porti</h3><p>Guardiamo insieme il pelo e ti diciamo subito il prezzo giusto.</p></li>
+      <li><h3>Bagno e taglio</h3><p>Shampoo adatto al suo pelo, asciugatura con calma, taglio e unghie.</p></li>
+      <li><h3>Ti avvisiamo</h3><p>Quando è pronto ti scriviamo. Intanto puoi fare la spesa in negozio.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec shop dk" data-dark aria-labelledby="h-n">
+  <div class="w">
+    <h2 id="h-n">E poi c'è il negozio</h2>
+    <p class="lead">Tutto per cani, gatti e piccoli animali, a due passi dalla vasca. I reparti sono d'esempio.</p>
+    <ul class="aisles">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h30l-3 12a4 4 0 0 1-4 3H12a4 4 0 0 1-4-3z" fill="#5CC6C0"/><ellipse cx="20" cy="20" rx="15" ry="3.5" fill="#A8E6E2"/><circle cx="15" cy="17" r="3" fill="#FFD35C"/><circle cx="21" cy="15" r="3" fill="#FFD35C"/><circle cx="26" cy="18" r="3" fill="#FFD35C"/></svg><b>Alimenti secchi e umidi</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 14a4 4 0 1 1 4-4l8 8a4 4 0 1 1 4 4 4 4 0 1 1-4 4l-8-8a4 4 0 1 1-4-4z" fill="#FFD35C"/></svg><b>Snack e masticabili</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="12" width="14" height="24" rx="4" fill="#A8E6E2"/><rect x="16" y="5" width="8" height="8" rx="2" fill="#FF8FA3"/><circle cx="20" cy="24" r="4" fill="#fff"/></svg><b>Igiene e antiparassitari</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="12" r="6" fill="none" stroke="#FF8FA3" stroke-width="3"/><path d="M15 16c6 6 6 12 14 18" stroke="#FF8FA3" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="30" width="8" height="6" rx="2" fill="#FFD35C"/></svg><b>Guinzagli e pettorine</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30c0-10 7-16 16-16s16 6 16 16z" fill="#5CC6C0"/><path d="M10 30c0-6 4-10 10-10s10 4 10 10z" fill="#A8E6E2"/><rect x="3" y="29" width="34" height="5" rx="2.5" fill="#FFD35C"/></svg><b>Cucce e trasportini</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="12" fill="#FF8FA3"/><path d="M9 17c6 3 16 3 22 0M9 25c6-3 16-3 22 0" stroke="#fff" stroke-width="2.5" fill="none"/></svg><b>Giochi</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 18h28l-3 16H9z" fill="#A8E6E2"/><path d="M6 18h28" stroke="#5CC6C0" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="15" r="2" fill="#FFD35C"/><circle cx="20" cy="14" r="2" fill="#FFD35C"/><circle cx="26" cy="15" r="2" fill="#FFD35C"/></svg><b>Lettiere e cose da gatti</b></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="24" rx="12" ry="9" fill="#FFD35C"/><circle cx="14" cy="15" r="5" fill="#FFD35C"/><circle cx="12.5" cy="14" r="1.2" fill="#1F2A55"/><path d="M8 15l-4 1 4 1" fill="#FF8FA3"/></svg><b>Piccoli animali e uccelli</b></li>
+    </ul>
+    <div class="gift"><p><b>A Natale, un bagnetto da regalare.</b> Il buono toelettatura si chiede in negozio, con il nome del cane scritto sopra.</p><a class="btn p" href="mailto:petmanializzano2026@gmail.com?subject=Buono%20toelettatura%20da%20regalare&amp;body=Buongiorno%20PetMania%2C%0D%0Avorrei%20un%20buono%20toelettatura%20da%20regalare.%0D%0A%0D%0AGrazie!">Chiedi il buono</a></div>
+  </div>
+</section>
+
+<section class="sec where" id="dove" aria-labelledby="h-d">
+  <div class="w grid">
+    <div>
+      <h2 id="h-d">Dove siamo</h2>
+      <p class="addr">Via Mascagni 73<br>Lizzano (TA)</p>
+      <div class="acts">
+        <a class="btn p" href="https://www.google.com/maps/search/?api=1&amp;query=PetMania%20via%20Mascagni%2073%20Lizzano%20TA" target="_blank" rel="noopener">Apri nelle mappe</a>
+      </div>
+      <p style="margin-top:18px;color:var(--mut)">Per tutto il resto: <a class="mailbig" href="mailto:petmanializzano2026@gmail.com?subject=Informazioni">petmanializzano2026@gmail.com</a></p>
+    </div>
+    <div>
+      <h3 style="font-size:22px;font-weight:700">Orari d'esempio</h3>
+      <div class="hours" id="hours"></div>
+      <p style="margin-top:12px;font-size:15px;color:var(--mut)">La toelettatura lavora su appuntamento.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>La pagina della toelettatura nuova, con le prenotazioni già complete.</h2>
+    <ul>
+      <li><b>La pagina</b>Servizi, prezzi per taglia, orari e indirizzo del negozio: si legge bene dal telefono.</li>
+      <li><b>Prenotazione guidata</b>Animale, taglia, pelo, servizio e giorno: arriva un'email con tutto quello che serve per dare l'orario.</li>
+      <li><b>La aggiornate voi</b>Prezzi, servizi e giorni di chiusura si cambiano dal telefono in un minuto.</li>
+      <li><b>Il buono regalo</b>Il buono toelettatura da stampare, con la stessa grafica della pagina.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per PetMania Lizzano. Servizi, prezzi, tempi e orari d'esempio; nessun marchio di prodotti.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var MAIL='petmanializzano2026@gmail.com';
+  function $(id){return document.getElementById(id)}
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],GS=['dom','lun','mar','mer','gio','ven','sab'],
+      MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+
+  /* teste disegnate: cane con quattro tipi di pelo, gatto */
+  var COL={rust:['#C8693F','#EBB08E','#A3502C'],sand:['#E8B57E','#F7DDBA','#C98E55'],snow:['#F1EFEA','#FFFFFF','#D4D0C6'],cocoa:['#9A6A47','#C99D78','#6F4A30'],grey:['#9AA0B5','#C9CDDA','#6F7690']};
+  function eyes(){return '<circle cx="124" cy="142" r="8.5" fill="#1F2A55"/><circle cx="176" cy="142" r="8.5" fill="#1F2A55"/><circle cx="127" cy="139" r="2.6" fill="#fff"/><circle cx="179" cy="139" r="2.6" fill="#fff"/>'}
+  function face(c){return '<ellipse cx="150" cy="178" rx="38" ry="27" fill="'+c[1]+'"/>'+eyes()+
+    '<ellipse cx="150" cy="163" rx="13" ry="9" fill="#1F2A55"/><path d="M150 172v8M135 182q15 11 30 0" stroke="#1F2A55" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+    '<path d="M143 188q7 14 14 0z" fill="#FF8FA3"/><circle cx="104" cy="170" r="9" fill="#FF8FA3" opacity=".4"/><circle cx="196" cy="170" r="9" fill="#FF8FA3" opacity=".4"/>'}
+  function mirror(p){return '<g>'+p+'</g><g transform="translate(300 0) scale(-1 1)">'+p+'</g>'}
+  function dog(coat,c){var s='';
+    if(coat==='lungo')s+=mirror('<path d="M94 112C66 118 56 168 60 222c2 22 30 28 40 10 10-24 8-74 6-108z" fill="'+c[2]+'"/><path d="M70 200c-4 10-2 22 6 28M84 206c-2 10 0 20 6 26" stroke="'+c[0]+'" stroke-width="3" fill="none" stroke-linecap="round"/>');
+    if(coat==='medio')s+=mirror('<ellipse cx="86" cy="152" rx="22" ry="40" transform="rotate(16 86 152)" fill="'+c[2]+'"/>');
+    if(coat==='corto')s+=mirror('<path d="M98 106L68 116l8 50c10-6 22-22 30-48z" fill="'+c[2]+'"/>');
+    if(coat==='riccio')s+=mirror('<circle cx="84" cy="138" r="18" fill="'+c[2]+'"/><circle cx="78" cy="166" r="18" fill="'+c[2]+'"/><circle cx="82" cy="194" r="17" fill="'+c[2]+'"/><circle cx="92" cy="218" r="14" fill="'+c[2]+'"/>');
+    s+='<ellipse cx="150" cy="152" rx="66" ry="60" fill="'+c[0]+'"/>';
+    if(coat==='riccio')s+='<g fill="'+c[0]+'"><circle cx="112" cy="102" r="20"/><circle cx="136" cy="88" r="22"/><circle cx="164" cy="88" r="22"/><circle cx="188" cy="102" r="20"/><circle cx="150" cy="80" r="20"/></g>';
+    if(coat==='lungo')s+='<path d="M112 104c10-14 26-20 38-20s28 6 38 20c-10-4-18-2-24 4-4-8-10-10-14-10s-10 2-14 10c-6-6-14-8-24-4z" fill="'+c[2]+'"/>';
+    if(coat==='medio')s+='<path d="M124 96c8-8 18-10 26-10s18 2 26 10c-8 0-14 4-18 8-2-6-6-8-8-8s-6 2-8 8c-4-4-10-8-18-8z" fill="'+c[2]+'"/>';
+    return s+face(c)}
+  function cat(coat,c){var s='';
+    s+=mirror('<path d="M96 128L100 66l42 44z" fill="'+c[0]+'"/><path d="M104 116l3-36 24 26z" fill="#FF8FA3" opacity=".7"/>');
+    if(coat==='lungo')s+=mirror('<path d="M86 160c-10 10-12 30-4 44 8-4 14-12 16-22z" fill="'+c[0]+'"/>');
+    s+='<ellipse cx="150" cy="156" rx="64" ry="56" fill="'+c[0]+'"/>';
+    if(coat==='lungo')s+='<path d="M110 196c12 14 26 20 40 20s28-6 40-20c-6 16-20 30-40 30s-34-14-40-30z" fill="'+c[1]+'"/>';
+    s+='<ellipse cx="126" cy="150" rx="10" ry="11" fill="#2E9C96"/><ellipse cx="174" cy="150" rx="10" ry="11" fill="#2E9C96"/><ellipse cx="126" cy="150" rx="3" ry="9" fill="#1F2A55"/><ellipse cx="174" cy="150" rx="3" ry="9" fill="#1F2A55"/>'+
+      '<path d="M144 170h12l-6 7z" fill="#FF8FA3"/><path d="M150 177v5M140 186q10 6 10-4q0 10 10 4" stroke="#1F2A55" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+      '<path d="M92 172l30 2M94 184l28-4M208 172l-30 2M206 184l-28-4" stroke="#1F2A55" stroke-width="2" stroke-linecap="round" opacity=".55"/>';
+    return s}
+  function foam(){return '<g fill="#fff" stroke="#A8E6E2" stroke-width="2"><circle cx="130" cy="96" r="12"/><circle cx="150" cy="88" r="15"/><circle cx="170" cy="96" r="12"/><circle cx="141" cy="102" r="9"/><circle cx="160" cy="103" r="9"/></g>'}
+  function paws(c){return '<ellipse cx="112" cy="250" rx="24" ry="15" fill="'+c[0]+'"/><ellipse cx="188" cy="250" rx="24" ry="15" fill="'+c[0]+'"/><path d="M102 244v8M112 242v10M122 244v8M178 244v8M188 242v10M198 244v8" stroke="'+c[2]+'" stroke-width="2.5" stroke-linecap="round"/>'}
+
+  /* fascia d'apertura: quattro teste dalla schiuma */
+  (function(){var heads=[['riccio','rust',.62,494],['corto','sand',.78,664],['lungo','cocoa',.92,856],['medio','grey',1.04,1066]];
+    var s='<rect y="200" width="1600" height="100" fill="#5CC6C0"/><g class="heads">';
+    heads.forEach(function(h){var c=COL[h[1]],sc=h[2];s+='<g class="hd"><g transform="translate('+(h[3]-150*sc)+' '+(206-215*sc)+') scale('+sc+')">'+dog(h[0],c)+paws(c)+'</g></g>'});
+    s+='</g><path d="M0 214'+'c40-16 80-16 120 0s80 16 120 0'.repeat(7)+'c40-16 80-16 120 0V300H0z" fill="#A8E6E2"/>';
+    s+='<g fill="#fff">';for(var i=0;i<34;i++){var x=i*48+12+(i%2)*10;s+='<circle cx="'+x+'" cy="'+(214+(i%3)*4)+'" r="'+(12+(i%4)*3)+'"/>'}s+='</g>';
+    s+='<g class="rise"><circle class="bub" cx="420" cy="200" r="10"/><circle class="bub" cx="580" cy="196" r="7"/><circle class="bub" cx="760" cy="198" r="12"/><circle class="bub" cx="800" cy="204" r="6"/><circle class="bub" cx="970" cy="196" r="9"/><circle class="bub" cx="1170" cy="200" r="11"/><circle class="bub" cx="1230" cy="206" r="6"/></g>';
+    $('band').innerHTML=s})();
+
+  /* dati d'esempio */
+  var SIZES=[['S','Piccola','fino a 10 kg',.78],['M','Media','10–25 kg',.88],['L','Grande','25–40 kg',.98],['XL','Gigante','oltre 40 kg',1.06]];
+  var SVC={cane:[['bagno','Bagno e asciugatura','Shampoo adatto al pelo, asciugatura e spazzolata',[20,25,32,40],[45,60,75,90]],
+                 ['taglio','Bagno e taglio','Bagno, asciugatura e taglio a forbice o macchinetta',[30,38,48,60],[75,90,110,130]],
+                 ['completa','Toelettatura completa','Bagno, taglio, unghie, orecchie e profumo',[38,46,58,72],[90,105,125,150]],
+                 ['strip','Stripping','Per il pelo duro: si toglie il pelo morto a mano',[40,50,60,70],[90,110,130,150]]],
+           gatto:[['bagno','Bagno e asciugatura','Con calma, in un momento tranquillo',[35,35,35,35],[60,60,60,60]],
+                  ['sfolt','Sfoltimento','Per il pelo lungo che fa nodi',[45,45,45,45],[75,75,75,75]]]};
+  var EXT=[['unghie','Taglio unghie',6,10],['orecchie','Pulizia orecchie',6,10]];
+  var COAT={cane:[['corto','Corto'],['medio','Medio'],['lungo','Lungo'],['riccio','Riccio']],gatto:[['corto','Corto'],['lungo','Lungo']]};
+  var ADD={corto:0,medio:0,lungo:5,riccio:8};
+  var S={an:'cane',size:1,coat:'riccio',svc:'taglio',ext:{},day:null,slot:'Mattina'};
+
+  function opts(box,arr,cur,on,lab){box.innerHTML='';arr.forEach(function(a){var b=el('button','opt',lab(a));b.type='button';b.setAttribute('aria-pressed',a[0]===cur);b.onclick=function(){on(a[0]);paint(true)};box.appendChild(b)})}
+  function svcList(){return SVC[S.an]}
+  function paint(anim){
+    opts($('o-an'),[['cane','Cane'],['gatto','Gatto']],S.an,function(v){if(S.an!==v){S.an=v;S.coat=v==='gatto'?'corto':'riccio';S.svc='bagno'}},function(a){return a[1]});
+    $('o-size').hidden=S.an==='gatto';$('catnote').hidden=S.an!=='gatto';
+    opts($('o-size'),SIZES.map(function(z,i){return [i,z[1],z[2]]}),S.size,function(v){S.size=v},function(a){return a[1]+'<small>'+a[2]+'</small>'});
+    opts($('o-coat'),COAT[S.an],S.coat,function(v){S.coat=v},function(a){return a[1]});
+    if(!svcList().some(function(x){return x[0]===S.svc}))S.svc=svcList()[0][0];
+    opts($('o-svc'),svcList(),S.svc,function(v){S.svc=v},function(a){return a[1]});
+    var ex=$('o-ext');ex.innerHTML='';
+    EXT.forEach(function(e){var inc=S.svc==='completa',b=el('button','opt ck','<i></i>'+e[1]+(inc?'<small style="margin-left:4px">compreso</small>':''));b.type='button';b.disabled=inc;b.setAttribute('aria-pressed',inc||!!S.ext[e[0]]);
+      b.onclick=function(){S.ext[e[0]]=!S.ext[e[0]];paint(false)};ex.appendChild(b)});
+    draw(anim);sum()}
+
+  /* giorni e fasce */
+  var now=new Date(),dbox=$('o-day');
+  for(var k=1;k<=12;k++){(function(d){var closed=d.getDay()===0;
+    var b=el('button','opt',(GS[d.getDay()])+'<small>'+(closed?'chiuso':d.getDate()+' '+MM[d.getMonth()].slice(0,3))+'</small>');b.type='button';b.setAttribute('aria-pressed','false');
+    if(closed){b.disabled=true;b.setAttribute('aria-label',GG[d.getDay()]+' chiuso')}
+    b.onclick=function(){S.day=d;[].forEach.call(dbox.children,function(x){x.setAttribute('aria-pressed',x===b)});sum()};dbox.appendChild(b);
+    if(!closed&&!S.day){S.day=d;b.setAttribute('aria-pressed','true')}})(new Date(now.getFullYear(),now.getMonth(),now.getDate()+k))}
+  var sl=$('o-slot');[['Mattina','9–13'],['Pomeriggio','16:30–20']].forEach(function(a){var b=el('button','opt',a[0]+'<small>'+a[1]+'</small>');b.type='button';b.setAttribute('aria-pressed',S.slot===a[0]);
+    b.onclick=function(){S.slot=a[0];[].forEach.call(sl.children,function(x){x.setAttribute('aria-pressed',x===b)});sum()};sl.appendChild(b)});
+
+  /* vasca */
+  var lastKey='',tub=$('tub');
+  tub.innerHTML='<g class="pop" id="pop"><circle class="bub" cx="60" cy="230" r="9"/><circle class="bub" cx="246" cy="226" r="7"/><circle class="bub" cx="222" cy="236" r="11"/></g>'+
+    '<g class="pet" id="pet"><g id="petin" transform="translate(0 -6)"></g></g>'+
+    '<path d="M22 252h256v14a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#EFFAF9"/><path d="M34 272h232l-12 22H46z" fill="#5CC6C0"/><path d="M34 272h232" stroke="#2E9C96" stroke-width="3"/>'+
+    (function(){var f='<g fill="#fff">';for(var i=0;i<11;i++)f+='<circle cx="'+(30+i*24)+'" cy="'+(252-(i%2)*4)+'" r="'+(10+(i%3)*3)+'"/>';return f+'</g>'})();
+  function draw(anim){var c=S.an==='gatto'?COL.snow:(S.coat==='riccio'?COL.rust:S.coat==='lungo'?COL.cocoa:S.coat==='medio'?COL.grey:COL.sand);
+    var sc=S.an==='gatto'?.8:SIZES[S.size][3];
+    var key=S.an+S.size+S.coat;if(key===lastKey)return;
+    $('petin').innerHTML=(S.an==='gatto'?cat(S.coat,c):dog(S.coat,c))+foam()+paws(c);
+    var p=$('pet');p.style.transform='scale('+sc+')';
+    if(anim){p.classList.remove('wig');void p.getBoundingClientRect();p.classList.add('wig');
+      var po=$('pop'),cl=po.cloneNode(true);po.parentNode.replaceChild(cl,po)}
+    lastKey=key}
+
+  /* riepilogo e email */
+  function fmtMin(m){var h=Math.floor(m/60),r=m%60;return (h?h+' h':'')+(r?(h?' ':'')+r+' min':'')}
+  function calc(){var sv=svcList().filter(function(x){return x[0]===S.svc})[0],i=S.an==='gatto'?0:S.size;
+    var eur=sv[3][i]+(S.an==='gatto'?(S.coat==='lungo'?10:0):ADD[S.coat]),min=sv[4][i];
+    var extra=[];if(S.svc!=='completa')EXT.forEach(function(e){if(S.ext[e[0]]){eur+=e[2];min+=e[3];extra.push(e[1].toLowerCase())}});
+    return{sv:sv,eur:eur,min:min,extra:extra}}
+  function sum(){var r=calc(),pn=$('pname').value.trim(),z=SIZES[S.size];
+    var animal=S.an==='gatto'?'gatto':'cane di taglia '+z[1].toLowerCase();
+    $('who').textContent=(pn||(S.an==='gatto'?'Il tuo gatto':'Il tuo cane'));
+    $('what').textContent=animal.charAt(0).toUpperCase()+animal.slice(1)+', pelo '+S.coat+'. '+r.sv[1]+(r.extra.length?' + '+r.extra.join(' + '):'')+'.';
+    $('eur').textContent='da '+r.eur+' €';$('dur').textContent=fmtMin(r.min);
+    var d=S.day,own=$('own').value.trim(),tel=$('tel').value.trim(),br=$('breed').value.trim(),no=$('notes').value.trim();
+    var subj='Toelettatura: '+(pn||S.an)+', '+GG[d.getDay()]+' '+d.getDate()+' '+MM[d.getMonth()]+' ('+S.slot.toLowerCase()+')';
+    var body='Buongiorno PetMania,\nvorrei prenotare la toelettatura.\n\n'+
+      'Animale: '+(S.an==='gatto'?'gatto':'cane, taglia '+z[1].toLowerCase()+' ('+z[2]+')')+', pelo '+S.coat+'\n'+
+      'Nome: '+(pn||'…')+'\n'+(br?'Razza: '+br+'\n':'')+
+      'Servizio: '+r.sv[1].toLowerCase()+(r.extra.length?' + '+r.extra.join(' + '):'')+'\n'+
+      'Quando: '+GG[d.getDay()]+' '+d.getDate()+' '+MM[d.getMonth()]+', '+S.slot.toLowerCase()+'\n'+
+      'Prezzo indicativo visto sul sito: da '+r.eur+' €\n\n'+
+      'Il mio nome: '+(own||'…')+'\n'+(tel?'Cellulare: '+tel+'\n':'')+(no?'Note: '+no+'\n':'')+
+      '\nAspetto la conferma dell\'orario. Grazie!';
+    $('body').textContent=body;
+    $('send').href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'))}
+  ['pname','breed','own','tel','notes'].forEach(function(id){$(id).oninput=function(){if(id==='own'){$('fl-own').classList.remove('bad');$('hint').textContent=''}sum()}});
+  $('send').addEventListener('click',function(e){if(!$('own').value.trim()){e.preventDefault();$('fl-own').classList.add('bad');$('hint').textContent='Scrivi il tuo nome, così sanno chi richiamare. Poi premi di nuovo.';$('own').focus()}});
+  paint(false);
+
+  /* listino per taglia */
+  var szb=$('sizes'),cur=1;
+  SIZES.forEach(function(z,i){var b=el('button','',z[1]);b.type='button';b.setAttribute('aria-pressed',i===cur);b.onclick=function(){cur=i;[].forEach.call(szb.children,function(x,j){x.setAttribute('aria-pressed',j===i)});list()};szb.appendChild(b)});
+  function list(){var u=$('price');u.innerHTML='';
+    SVC.cane.forEach(function(s){u.appendChild(el('li','','<h3>'+s[1]+'</h3><span class="eur"><small>da </small>'+s[3][cur]+' €</span><p>'+s[2]+'. Circa '+fmtMin(s[4][cur])+'.</p>'))});
+    EXT.forEach(function(e){u.appendChild(el('li','','<h3>'+e[1]+'</h3><span class="eur">'+e[2]+' €</span><p>Anche senza bagno, in pochi minuti.</p>'))})}
+  list();
+
+  /* orari d'esempio */
+  var H=[['lunedì','9–13 e 16:30–20'],['martedì','9–13 e 16:30–20'],['mercoledì','9–13 e 16:30–20'],['giovedì','9–13 e 16:30–20'],['venerdì','9–13 e 16:30–20'],['sabato','9–13 e 16:30–20'],['domenica','chiuso']],td=GG[now.getDay()];
+  H.forEach(function(r){$('hours').appendChild(el('div',r[0]===td?'on':'','<span>'+r[0].charAt(0).toUpperCase()+r[0].slice(1)+(r[0]===td?' (oggi)':'')+'</span><span>'+r[1]+'</span>'))});
+})();
+</script>
+</body>
+</html>
