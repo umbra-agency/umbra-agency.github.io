@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>STO CACTUS, Foggia · Urban Mexican Kitchen: componi il tuo taco, ordina e ritira (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Dela;src:url(../lib/fonts/dela-gothic-one-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Bar;src:url(../lib/fonts/barlow-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Bar;src:url(../lib/fonts/barlow-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Bar;src:url(../lib/fonts/barlow-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* muro di cemento, asfalto, verde nopal, magenta del frutto di fico d'India, giallo mais */
+  --cem:#DBD8D1; --cem2:#C8C4BA; --asf:#1C1C1E; --asf2:#2A2A2D; --nop:#12794B; --nop2:#0B5234; --nop3:#7CC79F; --tuna:#D40F75; --tuna2:#FF5DAE; --mais:#F7C948; --bia:#FFFFFF; --mut:#55524C;
+  --h:Dela,Impact,sans-serif; --b:Bar,system-ui,sans-serif; --pad:clamp(16px,4.4vw,56px);
+}
+html{scroll-padding-top:16px}
+body{font:400 18px/1.5 var(--b);color:var(--asf);background:var(--cem)}
+:focus-visible{outline:3px solid var(--tuna);outline-offset:3px}
+[data-dark] :focus-visible{outline-color:var(--mais)}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(30px,6.4vw,62px);letter-spacing:-.01em}
+.lead{margin-top:14px;max-width:50ch;font-size:clamp(18px,1.5vw,21px)}
+.muro{background-color:var(--cem);background-image:radial-gradient(#0000000f 1px,transparent 1.4px),radial-gradient(#ffffff59 1px,transparent 1.4px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;border:0;border-radius:0;font:700 17.5px/1.15 var(--b);text-decoration:none;cursor:pointer}
+.btn.t{background:var(--tuna);color:#fff;box-shadow:5px 5px 0 var(--asf)}
+.btn.a{background:var(--asf);color:#fff}
+.btn.m{background:var(--mais);color:var(--asf);box-shadow:5px 5px 0 #000}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,70px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-weight:700;font-size:16px}
+.bar a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:var(--asf);color:#fff;text-decoration:none}
+.hh{position:relative;font-size:min(16.2vw,188px);padding-top:2em}
+.hero h1{font-size:1em;line-height:.86;letter-spacing:-.02em;position:relative;z-index:2}
+.strip{display:inline-block;position:relative;z-index:3;background:var(--tuna);color:#fff;font:700 clamp(17px,2.1vw,26px)/1 var(--b);padding:9px 14px 10px;transform:rotate(-3deg);position:absolute;left:2px;top:.9em;box-shadow:4px 4px 0 var(--asf)}
+.cactus{position:absolute;right:0;bottom:.8em;height:2.95em;width:auto;z-index:1;overflow:visible}
+.js .cactus .pd{transform:scale(0);transform-box:fill-box;transform-origin:50% 100%}
+.js.is-in .cactus .pd{transform:none;transition:transform .7s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--k)*130ms + .5s)}
+.js .cactus .fr{transform:scale(0);transform-box:fill-box;transform-origin:center}
+.js.is-in .cactus .fr{transform:none;transition:transform .45s cubic-bezier(.2,1.8,.4,1);transition-delay:calc(var(--k)*90ms + 1.45s)}
+.hero .sub{max-width:44ch;margin-top:clamp(26px,4vw,44px);font-size:clamp(18.5px,1.7vw,23px);font-weight:500;position:relative;z-index:3}
+.hero .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;position:relative;z-index:3}
+.stk{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:34px;position:relative;z-index:3}
+.stk span{font:400 clamp(15px,1.6vw,19px)/1 var(--h);padding:10px 13px;background:#fff;border:2.5px solid var(--asf)}
+.stk span:nth-child(1){transform:rotate(-2deg)}.stk span:nth-child(2){transform:rotate(1.5deg);background:var(--mais)}.stk span:nth-child(3){transform:rotate(-1deg);background:var(--asf);color:#fff}
+@media(min-width:760px){.hh{padding-top:.95em}.cactus{height:1.86em;right:4%}.strip{top:.42em}}
+
+.sec{padding-block:clamp(60px,9vw,120px)}
+
+/* componi il tuo taco */
+.comp{background:var(--asf);color:#fff}
+.comp .lead{color:#D5D2CB}
+.cg{display:grid;gap:clamp(22px,4vw,54px);margin-top:clamp(26px,4vw,44px)}
+@media(min-width:920px){.cg{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}}
+.piatto{background:var(--asf2);padding:18px 14px 20px;position:sticky;top:10px;z-index:5;border-bottom:5px solid var(--tuna)}
+.piatto svg{width:100%;height:auto;max-height:36vh;overflow:visible}
+.drop>*{animation:giu .38s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d,0)*22ms)}
+@keyframes giu{from{transform:translateY(-34px);opacity:0}}
+.pinfo{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:8px}
+.pinfo b{font:400 clamp(17px,2vw,22px)/1.2 var(--h);display:block}
+.pinfo small{display:block;color:#C9C6BF;font-size:15.5px;margin-top:5px}
+.pinfo em{font:400 clamp(24px,3vw,32px)/1 var(--h);font-style:normal;color:var(--mais);white-space:nowrap}
+.picc{display:inline-flex;gap:4px;vertical-align:-2px;margin-left:6px}
+.picc i{width:9px;height:14px;background:#555;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.picc i.on{background:var(--tuna2)}
+.grp{border:0;padding:0;margin:0 0 24px;min-width:0}
+.grp legend{font:400 19px/1.2 var(--h);padding:0;margin-bottom:11px;color:#fff}
+.grp legend small{font:500 15.5px var(--b);color:#C9C6BF;margin-left:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:48px;padding:8px 14px;border:2px solid #5a5a5e;background:transparent;color:#fff;font:500 16.5px/1.2 var(--b);cursor:pointer;text-align:left}
+.ch button small{display:block;font-size:14px;color:#BDBAB3}
+.ch button[aria-pressed=true]{background:var(--mais);border-color:var(--mais);color:var(--asf);font-weight:700}
+.ch button[aria-pressed=true] small{color:#4b3c0c}
+.addrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.qty{display:inline-flex;align-items:center;border:2px solid currentColor}
+.qty button{width:48px;height:50px;border:0;background:transparent;color:inherit;font:700 22px/1 var(--b);cursor:pointer}
+.qty output{min-width:34px;text-align:center;font:700 19px var(--b)}
+
+/* menu */
+.menu h2 span{display:block}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px calc(var(--pad)*-1) 0;padding:4px var(--pad) 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:48px;padding:8px 16px;border:2.5px solid var(--asf);background:transparent;font:400 16px/1 var(--h);color:var(--asf);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--asf);color:#fff}
+.carta{background:#fff;margin-top:14px;padding:clamp(8px,2vw,20px) clamp(14px,3vw,34px);position:relative;box-shadow:8px 8px 0 var(--cem2)}
+.carta::before,.carta::after{content:"";position:absolute;width:86px;height:26px;background:#f7c948c9;top:-12px}
+.carta::before{left:22px;transform:rotate(-4deg)}.carta::after{right:22px;transform:rotate(3deg)}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:16px 0;border-bottom:2px dashed #1c1c1e2e}
+.pi:last-child{border-bottom:0}
+.pi b{font-weight:700;font-size:19px}
+.pi b i{font:700 13.5px var(--b);font-style:normal;background:var(--nop);color:#fff;padding:2px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.pi p{color:var(--mut);font-size:16.5px;line-height:1.4;grid-column:1}
+.pi .dx{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pi em{font:400 19px var(--h);font-style:normal;white-space:nowrap}
+.pi button{min-width:48px;min-height:44px;padding:0 14px;border:0;background:var(--tuna);color:#fff;font:700 16px var(--b);cursor:pointer}
+.pi button.no{background:var(--cem);color:var(--mut);cursor:default}
+.nota{font-size:15.5px;color:var(--mut);margin-top:18px;max-width:64ch}
+
+/* ordine */
+.ord{background:var(--tuna);color:#fff}
+.ord .lead{color:#fff}
+.og{display:grid;gap:clamp(20px,4vw,50px);margin-top:clamp(24px,4vw,40px)}
+@media(min-width:920px){.og{grid-template-columns:1fr 1fr;align-items:start}}
+.scon{background:#fff;color:var(--asf);padding:clamp(16px,2.6vw,28px);font-size:17px}
+.scon h3{font-size:20px;margin-bottom:6px}
+.riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:2px dashed #1c1c1e2e}
+.riga b{font-weight:700}.riga small{display:block;color:var(--mut);font-size:15px}
+.riga .qty button{width:44px;height:44px}
+.riga .pr{grid-column:1/3;display:flex;justify-content:space-between;color:var(--mut);font-size:15.5px}
+.vuoto{padding:20px 0;color:var(--mut)}
+.vuoto a{color:var(--tuna);font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font-weight:700}
+.tot b{font:400 28px var(--h)}
+.ord .grp legend,.tav .grp legend{color:inherit}
+.ord .ch button,.tav .ch button{border-color:#ffffff8c}
+.ord .ch button small,.tav .ch button small{color:#ffffffe6}
+.ord .ch button[aria-pressed=true] small,.tav .ch button[aria-pressed=true] small{color:#4b3c0c}
+.ord input,.tav input{width:100%;min-height:52px;padding:12px 14px;border:2px solid #ffffff8c;background:transparent;color:#fff;font:500 18px var(--b);border-radius:0}
+.ord input::placeholder,.tav input::placeholder{color:#ffffffb8}
+.grp label{display:block;font:400 19px/1.2 var(--h);margin-bottom:11px}
+.mail{background:var(--asf);color:#fff;padding:16px;margin:4px 0 20px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.mail b{display:block;color:var(--mais);margin-bottom:8px;font-weight:700}
+.sotto{font-size:15.5px;margin-top:16px;max-width:52ch}
+
+/* tavolo */
+.tav{background:var(--nop);color:#fff}
+.tg{display:grid;gap:clamp(20px,4vw,50px);margin-top:clamp(24px,4vw,40px)}
+@media(min-width:920px){.tg{grid-template-columns:1fr 1fr;align-items:start}}
+.tav .qty{color:#fff}
+.tav .mail{background:var(--nop2)}
+.dove{margin-top:clamp(40px,6vw,70px);padding-top:26px;border-top:2px solid #ffffff59;display:grid;gap:20px}
+@media(min-width:760px){.dove{grid-template-columns:repeat(3,1fr)}}
+.dove b{display:block;font:400 18px var(--h);margin-bottom:6px}
+.dove a{color:#fff;font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere;display:inline-block;padding-block:6px}
+
+.cart{position:fixed;right:12px;bottom:12px;z-index:70;min-height:50px;padding:0 16px;background:var(--asf);color:#fff;font:700 16px var(--b);text-decoration:none;display:flex;align-items:center;gap:10px;box-shadow:4px 4px 0 var(--mais);transform:translateY(90px);transition:transform .35s}
+.cart.on{transform:none}
+.cart.on.via{transform:translateY(90px)}
+.cart b{background:var(--mais);color:var(--asf);min-width:26px;height:26px;display:grid;place-items:center;font-size:15px}
+@media (prefers-reduced-motion:reduce){.js .cactus .pd,.js .cactus .fr{transform:none;transition:none}.drop>*{animation:none}.cart{transition:none}}
+</style>
+</head>
+<body data-umbra="per STO CACTUS" data-note="Anteprima preparata da Umbra per STO CACTUS. Nome, città ed email sono veri; menu, prezzi, orari e indirizzo sono d'esempio: con i tuoi diventa il sito vero.">
+
+<header class="hero muro">
+  <div class="w">
+    <div class="bar"><span class="fx" style="--i:5">Nuova apertura a Foggia</span><a href="#ordine" class="fx" style="--i:5">Il tuo ordine</a></div>
+    <div class="hh">
+      <svg class="cactus" viewBox="0 0 400 520" aria-hidden="true">
+        <g class="pd" style="--k:0"><path d="M150 520l10-150h100l10 150z" fill="#D40F75"/><path d="M160 370h100l-2-22H162z" fill="#1C1C1E"/><path d="M168 420h84M166 452h88" stroke="#fff" stroke-width="6"/></g>
+        <g class="pd" style="--k:1"><ellipse cx="210" cy="270" rx="78" ry="104" fill="#12794B"/><ellipse cx="190" cy="250" rx="42" ry="70" fill="#1A9460" opacity=".55"/></g>
+        <g class="pd" style="--k:2"><ellipse cx="118" cy="150" rx="56" ry="76" transform="rotate(-24 118 150)" fill="#12794B"/><ellipse cx="108" cy="140" rx="28" ry="48" transform="rotate(-24 108 140)" fill="#1A9460" opacity=".55"/></g>
+        <g class="pd" style="--k:3"><ellipse cx="300" cy="146" rx="52" ry="72" transform="rotate(22 300 146)" fill="#0E6A41"/><ellipse cx="292" cy="140" rx="24" ry="44" transform="rotate(22 292 140)" fill="#1A9460" opacity=".5"/></g>
+        <g class="pd" style="--k:4"><ellipse cx="336" cy="48" rx="30" ry="42" transform="rotate(30 336 48)" fill="#12794B"/></g>
+        <g fill="#F4F1EA"><circle cx="186" cy="212" r="3.5"/><circle cx="236" cy="236" r="3.5"/><circle cx="196" cy="290" r="3.5"/><circle cx="244" cy="318" r="3.5"/><circle cx="170" cy="330" r="3.5"/><circle cx="104" cy="118" r="3"/><circle cx="134" cy="160" r="3"/><circle cx="98" cy="180" r="3"/><circle cx="290" cy="118" r="3"/><circle cx="316" cy="158" r="3"/><circle cx="286" cy="182" r="3"/><circle cx="338" cy="44" r="2.6"/></g>
+        <g class="fr" style="--k:0"><ellipse cx="76" cy="74" rx="15" ry="20" transform="rotate(-30 76 74)" fill="#D40F75"/></g>
+        <g class="fr" style="--k:1"><ellipse cx="124" cy="62" rx="14" ry="19" transform="rotate(-8 124 62)" fill="#FF5DAE"/></g>
+        <g class="fr" style="--k:2"><ellipse cx="270" cy="70" rx="14" ry="19" transform="rotate(8 270 70)" fill="#D40F75"/></g>
+        <g class="fr" style="--k:3"><ellipse cx="360" cy="6" rx="12" ry="16" transform="rotate(30 360 6)" fill="#FF5DAE"/></g>
+        <g class="fr" style="--k:4"><ellipse cx="226" cy="158" rx="13" ry="17" fill="#F7C948"/></g>
+      </svg>
+      <h1><span class="ln"><span class="li" style="--i:0">STO</span></span><span class="ln l2"><span class="li" style="--i:1">CACTUS</span></span></h1>
+      <span class="strip fx" style="--i:3">Urban Mexican Kitchen</span>
+    </div>
+    <p class="sub fx" style="--i:4">Tacos, burritos e bowl fatti al momento, a Foggia. Componi il tuo taco, ordina e passa a ritirare, oppure prenota un tavolo.</p>
+    <div class="btns fx" style="--i:5">
+      <a class="btn t" href="#componi">Componi il tuo taco</a>
+      <a class="btn a" href="#menu">Guarda il menu</a>
+    </div>
+    <div class="stk fx" style="--i:6" aria-label="Tacos, tequila, cattive decisioni"><span>Tacos</span><span>Tequila</span><span>Cattive decisioni</span></div>
+  </div>
+</header>
+
+<main>
+<section class="comp sec" id="componi" data-dark aria-labelledby="h-comp">
+  <div class="w">
+    <h2 id="h-comp">Componi il tuo taco.</h2>
+    <p class="lead">Quattro scelte e lo vedi nascere. Poi lo metti nell'ordine, anche due o tre.</p>
+    <div class="cg">
+      <div class="piatto">
+        <svg id="taco" viewBox="0 0 400 250" role="img" aria-label="Il taco che stai componendo"></svg>
+        <div class="pinfo"><div><b id="tNome"></b><small id="tDesc"></small></div><em id="tPrezzo"></em></div>
+      </div>
+      <form onsubmit="return false">
+        <fieldset class="grp"><legend>La tortilla</legend><div class="ch" id="cT"></div></fieldset>
+        <fieldset class="grp"><legend>Il ripieno</legend><div class="ch" id="cR"></div></fieldset>
+        <fieldset class="grp"><legend>La salsa</legend><div class="ch" id="cS"></div></fieldset>
+        <fieldset class="grp"><legend>Sopra ci metto <small>quanti ne vuoi</small></legend><div class="ch" id="cX"></div></fieldset>
+        <div class="addrow">
+          <div class="qty"><button type="button" id="tM" aria-label="Un taco in meno">−</button><output id="tQ">2</output><button type="button" id="tP" aria-label="Un taco in più">+</button></div>
+          <button type="button" class="btn m" id="tAdd">Metti nell'ordine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="menu sec muro" id="menu" aria-labelledby="h-menu">
+  <div class="w">
+    <h2 id="h-menu">Il menu, senza giri di parole.</h2>
+    <div class="tabs" role="tablist" aria-label="Sezioni del menu" id="tabs"></div>
+    <div class="carta" id="carta" role="tabpanel"></div>
+    <p class="nota">Piatti e prezzi sono d'esempio, scritti per far vedere come funziona: li sostituiamo con il menu vero, allergeni compresi.</p>
+  </div>
+</section>
+
+<section class="ord sec" id="ordine" aria-labelledby="h-ord">
+  <div class="w">
+    <h2 id="h-ord">Ordina, poi passa a ritirare.</h2>
+    <p class="lead">Niente app e niente registrazione: scegli l'ora, scrivi il nome e l'ordine parte già scritto.</p>
+    <div class="og">
+      <div class="scon" aria-live="polite">
+        <h3>Nel tuo ordine</h3>
+        <div id="righe"></div>
+        <div class="tot"><span>Totale da pagare al ritiro</span><b id="tot">0 €</b></div>
+      </div>
+      <form onsubmit="return false">
+        <fieldset class="grp"><legend>Quando passi</legend><div class="ch" id="oG"></div></fieldset>
+        <fieldset class="grp"><legend>A che ora</legend><div class="ch" id="oO"></div></fieldset>
+        <div class="grp"><label for="oN">A che nome</label><input id="oN" placeholder="Il tuo nome" autocomplete="given-name" maxlength="30"></div>
+        <div class="mail" id="oMail"></div>
+        <a class="btn m" id="oSend" href="#">Manda l'ordine per email</a>
+        <p class="sotto">Si apre la tua posta con l'ordine già scritto: è valido quando STO CACTUS risponde con la conferma. Se preferite WhatsApp, lo stesso ordine parte da lì.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="tav sec" id="tavolo" aria-labelledby="h-tav">
+  <div class="w">
+    <h2 id="h-tav">Oppure vieni a sederti.</h2>
+    <p class="lead">Dici in quanti siete e quando: la richiesta arriva completa, senza telefonate a metà servizio.</p>
+    <div class="tg">
+      <form onsubmit="return false">
+        <fieldset class="grp"><legend>In quanti</legend><div class="qty"><button type="button" id="pM" aria-label="Una persona in meno">−</button><output id="pQ">4</output><button type="button" id="pP" aria-label="Una persona in più">+</button></div></fieldset>
+        <fieldset class="grp"><legend>Che giorno</legend><div class="ch" id="pG"></div></fieldset>
+        <fieldset class="grp"><legend>A che ora</legend><div class="ch" id="pO"></div></fieldset>
+        <div class="grp"><label for="pN">A che nome</label><input id="pN" placeholder="Il tuo nome" autocomplete="given-name" maxlength="30"></div>
+      </form>
+      <div>
+        <div class="mail" id="pMail"></div>
+        <a class="btn m" id="pSend" href="#">Chiedi il tavolo per email</a>
+        <p class="sotto">La prenotazione vale quando ricevi la risposta. Orari e turni sono d'esempio.</p>
+      </div>
+    </div>
+    <div class="dove">
+      <div><b>Dove</b>Foggia. Qui va l'indirizzo, con il percorso che si apre sul telefono.</div>
+      <div><b>Quando</b>Pranzo 12:00 – 15:00 e cena 19:30 – 23:30, lunedì chiuso (orari d'esempio).</div>
+      <div><b>Scrivici</b><a href="mailto:stocactusfoggia@gmail.com">stocactusfoggia@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="cart" id="cart" href="#ordine"><b id="cartN">0</b><span id="cartT">Vedi l'ordine</span></a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di STO CACTUS, pronto per il giorno dell'apertura.</h2>
+    <ul>
+      <li><b>Sito con il menu</b>Tacos, burritos e bowl con prezzi e allergeni, da leggere al volo sul telefono e dal codice sul tavolo.</li>
+      <li><b>Ordini da ritirare</b>Il cliente compone, sceglie l'ora e l'ordine vi arriva già scritto, per email o su WhatsApp: decidete voi il canale.</li>
+      <li><b>Tavoli prenotati</b>Persone, giorno e turno in una richiesta sola, a cui basta rispondere sì.</li>
+      <li><b>Menu che cambi tu</b>Piatti del giorno, prezzi e orari si aggiornano in un minuto, senza chiamare nessuno. Il vostro marchio resta com'è.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per STO CACTUS. Menu, prezzi, orari e indirizzo sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function eur(n){return n.toFixed(2).replace('.',',').replace(',00','')+' €'}
+  var MAIL='stocactusfoggia@gmail.com';
+  /* ——— componi il tuo taco ——— */
+  var TORT=[{n:'Mais giallo',d:'la classica',c:'#F2C04A',k:'#D9A531',s:'#B98420'},{n:'Mais blu',d:'più rustica',c:'#59608F',k:'#444A75',s:'#343961'},{n:'Grano',d:'morbida',c:'#EFDDB4',k:'#DEC692',s:'#C2A468'}];
+  var RIP=[{n:'Pollo tinga',d:'sfilacciato, pomodoro e chipotle',p:4.5,c:['#D8672C','#C2521E','#E88442']},{n:'Manzo barbacoa',d:'cotto piano, a lungo',p:5,c:['#6A3A22','#542915','#83492C']},{n:'Maiale al pastor',d:'marinato, con ananas',p:5,c:['#C4452A','#A93419','#F4D35E']},{n:'Funghi e fagioli neri',d:'senza carne',p:4.5,c:['#3A3030','#8A6F55','#2B2222']}];
+  var SAL=[{n:'Verde',d:'tomatillo, dolce',h:1,c:'#7DB52F'},{n:'Roja',d:'pomodoro arrosto, media',h:2,c:'#D2301E'},{n:'Habanero e mango',d:'forte davvero',h:3,c:'#F58A1F'}];
+  var EXT=[{n:'Guacamole',p:1},{n:'Cipolla rossa in agrodolce',p:0},{n:'Formaggio fresco',p:.5},{n:'Coriandolo',p:0},{n:'Lime',p:0}];
+  var T={t:0,r:0,s:1,x:[true,true,false,false,true],q:2};
+  function chips(id,arr,fmt,get,set){var b=$(id);b.innerHTML=arr.map(function(a,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+get(i)+'">'+fmt(a)+'</button>'}).join('');
+    b.onclick=function(e){var x=e.target.closest('button');if(!x)return;set(+x.getAttribute('data-i'));[].forEach.call(b.children,function(c,i){c.setAttribute('aria-pressed',get(i))})}}
+  function tprezzo(){var p=RIP[T.r].p;EXT.forEach(function(e,i){if(T.x[i])p+=e.p});return p}
+  function taco(anim){
+    var to=TORT[T.t],r=RIP[T.r],sa=SAL[T.s],o='',i,d=0;
+    o+='<path d="M58 96A142 146 0 0 0 342 96z" fill="'+to.k+'"/>';
+    o+='<g class="'+(anim?'drop':'')+'">';
+    for(i=0;i<11;i++){var x=74+i*23.5,y=84+((i*7)%5)*3-((i%2)*6);o+='<rect style="--d:'+(d++)+'" x="'+x+'" y="'+y+'" width="'+(26+(i%3)*5)+'" height="'+(17+(i%2)*5)+'" rx="7" fill="'+r.c[i%3]+'" transform="rotate('+(((i*37)%24)-12)+' '+(x+14)+' '+(y+10)+')"/>'}
+    if(T.x[0])for(i=0;i<4;i++)o+='<ellipse style="--d:'+(d++)+'" cx="'+(104+i*64)+'" cy="'+(80-(i%2)*5)+'" rx="19" ry="12" fill="#9BBE3D"/>';
+    if(T.x[2])for(i=0;i<9;i++)o+='<rect style="--d:'+(d++)+'" x="'+(84+i*27)+'" y="'+(70+((i*5)%3)*5)+'" width="11" height="8" rx="2" fill="#FFFDF5" transform="rotate('+((i*29)%40-20)+' '+(90+i*27)+' 76)"/>';
+    o+='<path style="--d:'+(d++)+'" d="M74 92l22-16 22 16 22-16 22 16 22-16 22 16 22-16 22 16 22-16 22 16 22-16 18 14" fill="none" stroke="'+sa.c+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+    if(T.x[1])for(i=0;i<5;i++)o+='<path style="--d:'+(d++)+'" d="M'+(90+i*52)+' 82a15 13 0 0 1 30 0" fill="none" stroke="#E24B93" stroke-width="5" stroke-linecap="round"/>';
+    if(T.x[3])for(i=0;i<8;i++)o+='<circle style="--d:'+(d++)+'" cx="'+(88+i*31)+'" cy="'+(66+((i*3)%4)*4)+'" r="5.5" fill="#2E9247"/>';
+    o+='</g>';
+    o+='<path d="M44 104A156 142 0 0 0 356 104z" fill="'+to.c+'"/>';
+    [[110,150,7],[170,196,5],[236,160,8],[290,138,5],[150,128,4],[212,214,6],[262,200,4],[86,124,4],[318,118,4]].forEach(function(s){o+='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+s[2]+'" fill="'+to.s+'" opacity=".55"/>'});
+    if(T.x[4])o+='<g class="'+(anim?'drop':'')+'"><path d="M330 206a34 34 0 0 1 60 -28z" fill="#5DA831"/><path d="M337 201a25 25 0 0 1 44 -21z" fill="#CFE88A"/></g>';
+    $('taco').innerHTML=o;
+    var ex=EXT.filter(function(e,i){return T.x[i]}).map(function(e){return e.n.toLowerCase()});
+    $('tNome').innerHTML=r.n+' <span class="picc" aria-hidden="true"><i class="on"></i><i class="'+(sa.h>1?'on':'')+'"></i><i class="'+(sa.h>2?'on':'')+'"></i></span>';
+    $('tDesc').textContent='Tortilla di '+to.n.toLowerCase()+', salsa '+sa.n.toLowerCase()+(ex.length?', '+ex.join(', '):'');
+    $('tPrezzo').textContent=eur(tprezzo());$('tQ').textContent=T.q;$('tM').disabled=T.q<=1;
+  }
+  chips('cT',TORT,function(a){return a.n+'<small>'+a.d+'</small>'},function(i){return T.t===i},function(i){T.t=i;taco(false)});
+  chips('cR',RIP,function(a){return a.n+'<small>'+a.d+' · '+eur(a.p)+'</small>'},function(i){return T.r===i},function(i){T.r=i;taco(true)});
+  chips('cS',SAL,function(a){return a.n+'<small>'+a.d+'</small>'},function(i){return T.s===i},function(i){T.s=i;taco(true)});
+  chips('cX',EXT,function(a){return a.n+(a.p?'<small>+ '+eur(a.p)+'</small>':'')},function(i){return !!T.x[i]},function(i){T.x[i]=!T.x[i];taco(true)});
+  $('tM').onclick=function(){T.q=Math.max(1,T.q-1);taco(false)};$('tP').onclick=function(){T.q=Math.min(12,T.q+1);taco(false)};
+  taco(false);
+
+  /* ——— menu d'esempio ——— */
+  var MENU=[['Tacos',[['Tinga de pollo','due tacos, pollo sfilacciato, cipolla rossa, salsa roja',8],['Barbacoa','due tacos, manzo cotto a lungo, coriandolo, lime',9],['Al pastor','due tacos, maiale marinato, ananas alla piastra',9],['Hongos','due tacos, funghi, fagioli neri, avocado',8,'veg'],['Pescado','due tacos, pesce croccante, cavolo viola, maionese al lime',9.5]]],
+    ['Burritos',[['Burrito del barrio','riso al lime, fagioli, manzo, formaggio, pico de gallo',10],['Burrito de pollo','pollo tinga, mais arrosto, riso, panna acida',9.5],['Burrito verde','verdure alla piastra, fagioli neri, guacamole',9,'veg']]],
+    ['Bowl',[['Bowl del barrio','riso al lime, pollo, fagioli, mais, pico de gallo',11],['Bowl barbacoa','riso, manzo, cipolla in agrodolce, avocado',12],['Bowl de la huerta','riso, patate dolci, fagioli neri, guacamole',10,'veg']]],
+    ['Contorni e da bere',[['Nachos con guacamole','da dividere, o anche no',6,'veg'],['Elote','pannocchia arrosto, formaggio fresco, lime e peperoncino',5,'veg'],['Patate dolci speziate','con salsa allo yogurt',4.5,'veg'],['Agua fresca del giorno','frutta, acqua e ghiaccio',3.5],['Birra in bottiglia','chiara, da 33 cl',4.5],['Margarita','solo al tavolo',8,'','x']]]];
+  var CART=[],tab=0;
+  function tabs(){ $('tabs').innerHTML=MENU.map(function(m,i){return '<button type="button" role="tab" aria-selected="'+(i===tab)+'" data-i="'+i+'">'+m[0]+'</button>'}).join('');
+    $('carta').innerHTML=MENU[tab][1].map(function(p,i){return '<div class="pi"><b>'+p[0]+(p[3]?'<i>senza carne</i>':'')+'</b><p>'+p[1]+'</p><div class="dx"><em>'+eur(p[2])+'</em>'+(p[4]?'<button type="button" class="no" disabled>al tavolo</button>':'<button type="button" data-i="'+i+'" aria-label="Aggiungi '+p[0]+' all\'ordine">Aggiungi</button>')+'</div></div>'}).join('')}
+  $('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;tab=+b.getAttribute('data-i');tabs()};
+  function add(n,d,p,q){var f=CART.filter(function(c){return c.n===n&&c.d===d})[0];if(f)f.q=Math.min(20,f.q+q);else CART.push({n:n,d:d,p:p,q:q});cart()}
+  $('carta').onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var p=MENU[tab][1][+b.getAttribute('data-i')];add(p[0],'',p[2],1);b.textContent='Aggiunto';setTimeout(function(){b.textContent='Aggiungi'},900)};
+  $('tAdd').onclick=function(){var b=this;add('Taco '+RIP[T.r].n.toLowerCase(),$('tDesc').textContent.charAt(0).toLowerCase()+$('tDesc').textContent.slice(1),tprezzo(),T.q);b.textContent='Aggiunto all\'ordine';setTimeout(function(){b.textContent='Metti nell\'ordine'},1100)};
+  tabs();
+
+  /* ——— ordine da ritirare ——— */
+  var GN=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MN=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var now=new Date(),days=[];for(var i=0;days.length<6;i++){var dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(dd.getDay()!==1)days.push({d:dd,i:i})}
+  function dlab(x){return x.i===0?'Oggi':x.i===1?'Domani':GN[x.d.getDay()].charAt(0).toUpperCase()+GN[x.d.getDay()].slice(1)}
+  function dtxt(x){return (x.i===0?'oggi, ':x.i===1?'domani, ':'')+GN[x.d.getDay()]+' '+x.d.getDate()+' '+MN[x.d.getMonth()]}
+  var O={g:0,o:'20:00'},ORE=['12:30','13:00','13:30','14:00','19:30','20:00','20:30','21:00','21:30','22:00','22:30'];
+  chips('oG',days.slice(0,2),function(a){return dlab(a)+'<small>'+a.d.getDate()+' '+MN[a.d.getMonth()]+'</small>'},function(i){return O.g===i},function(i){O.g=i;mailO()});
+  chips('oO',ORE,function(a){return a},function(i){return O.o===ORE[i]},function(i){O.o=ORE[i];mailO()});
+  function cart(){var n=0,t=0;CART.forEach(function(c){n+=c.q;t+=c.q*c.p});
+    $('righe').innerHTML=CART.length?CART.map(function(c,i){return '<div class="riga"><div><b>'+c.n+'</b>'+(c.d?'<small>'+c.d+'</small>':'')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Uno in meno">−</button><output>'+c.q+'</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Uno in più">+</button></div><div class="pr"><span>'+eur(c.p)+' l\'uno</span><span>'+eur(c.p*c.q)+'</span></div></div>'}).join(''):'<p class="vuoto">Ancora niente. <a href="#componi">Componi un taco</a> o <a href="#menu">scegli dal menu</a>.</p>';
+    $('tot').textContent=eur(t);$('cartN').textContent=n;$('cartT').textContent=n?'Vedi l\'ordine, '+eur(t):'Vedi l\'ordine';$('cart').classList.toggle('on',n>0);mailO()}
+  $('righe').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=CART[+b.getAttribute('data-i')];c.q+=+b.getAttribute('data-d');if(c.q<=0)CART.splice(CART.indexOf(c),1);cart()};
+  function mailO(){var nome=$('oN').value.trim(),t=0,L=CART.map(function(c){t+=c.q*c.p;return '• '+c.q+' × '+c.n+(c.d?' ('+c.d+')':'')+', '+eur(c.p*c.q)});
+    var sub='Ordine da ritirare'+(nome?', '+nome:'')+', '+dlab(days[O.g]).toLowerCase()+' alle '+O.o;
+    var body='Ciao STO CACTUS, vorrei ordinare da ritirare.\n\n'+(L.length?L.join('\n'):'• (ordine ancora vuoto)')+'\n\nTotale: '+eur(t)+'\nRitiro: '+dtxt(days[O.g])+' alle '+O.o+'\nNome: '+(nome||'(da scrivere)')+'\n\nMi confermate? Grazie!';
+    $('oMail').innerHTML='<b></b><span></span>';$('oMail').firstChild.textContent='Oggetto: '+sub;$('oMail').lastChild.textContent=body;
+    $('oSend').href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+  $('oN').addEventListener('input',mailO);cart();
+
+  /* ——— tavolo ——— */
+  var P={n:4,g:0,o:'20:30'},PO=['12:30','13:30','19:30','20:30','21:30'];
+  chips('pG',days,function(a){return dlab(a)+'<small>'+a.d.getDate()+' '+MN[a.d.getMonth()]+'</small>'},function(i){return P.g===i},function(i){P.g=i;mailP()});
+  chips('pO',PO,function(a){return a},function(i){return P.o===PO[i]},function(i){P.o=PO[i];mailP()});
+  function mailP(){var nome=$('pN').value.trim();$('pQ').textContent=P.n;$('pM').disabled=P.n<=1;
+    var sub='Prenotazione tavolo, '+P.n+(P.n===1?' persona, ':' persone, ')+GN[days[P.g].d.getDay()]+' '+days[P.g].d.getDate()+' '+MN[days[P.g].d.getMonth()]+' alle '+P.o;
+    var body='Ciao STO CACTUS, vorrei prenotare un tavolo.\n\n• Persone: '+P.n+'\n• Quando: '+dtxt(days[P.g])+' alle '+P.o+'\n• Nome: '+(nome||'(da scrivere)')+'\n\nAspetto la vostra conferma. Grazie!';
+    $('pMail').innerHTML='<b></b><span></span>';$('pMail').firstChild.textContent='Oggetto: '+sub;$('pMail').lastChild.textContent=body;
+    $('pSend').href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+  $('pM').onclick=function(){P.n=Math.max(1,P.n-1);mailP()};$('pP').onclick=function(){P.n=Math.min(20,P.n+1);mailP()};
+  $('pN').addEventListener('input',mailP);mailP();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('cart').classList.toggle('via',e[0].isIntersecting)}).observe($('ordine'));
+})();
+</script>
+</body>
+</html>
