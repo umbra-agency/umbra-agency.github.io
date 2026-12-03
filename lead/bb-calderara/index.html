@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scalo (nome provvisorio) · B&amp;B a Calderara di Reno, a pochi minuti dall'aeroporto di Bologna: calcola la sveglia e chiedi la notte</title>
+<meta name="description" content="Anteprima del sito per il nuovo B&B di Calderara di Reno (BO): dimmi l'ora del volo e ti dico a che ora svegliarti, camere, servizi, richiesta di disponibilità via email, logo, targhetta e stampati.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Istok;src:url(../lib/fonts/istok-web-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Istok;src:url(../lib/fonts/istok-web-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Istok;src:url(../lib/fonts/istok-web-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* la segnaletica dell'aeroporto: giallo dei cartelli, nero dei pittogrammi, asfalto del piazzale, cielo chiaro di prima mattina */
+  --gia:#FFD21F; --gia2:#FFE37A; --nero:#14181D; --asf:#20262E; --asf2:#2D3540; --alba:#DFE6EC; --alba2:#CDD7DF; --bianco:#FFFFFF;
+  --mut:#4A5560; --rule:#14181D24; --f:Istok,system-ui,sans-serif; --pad:clamp(16px,4.4vw,64px);
+}
+html{scroll-padding-top:14px}
+body{font:400 17.5px/1.55 var(--f);color:var(--nero);background:var(--alba)}
+:focus-visible{outline:3px solid var(--nero);outline-offset:3px;border-radius:4px}
+.dk :focus-visible{outline-color:var(--gia)}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:700;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:8px;border:0;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
+.btn.n{background:var(--nero);color:#fff}
+.btn.y{background:var(--gia);color:var(--nero)}
+.btn.l{background:transparent;color:var(--nero);box-shadow:inset 0 0 0 2px var(--nero)}
+.pic{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.pic .f{fill:currentColor;stroke:none}
+
+/* ---------- hero: il cartello appeso ---------- */
+.prov{display:inline-block;margin-top:14px;font-size:15px;border-bottom:1px dashed var(--nero)}
+[hidden]{display:none!important}
+.hg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(22px,4vw,56px);align-items:end;padding-bottom:clamp(48px,6vw,90px)}
+.hang{position:relative;padding-top:clamp(44px,6vw,84px);transform-origin:50% 0}
+.hang::before,.hang::after{content:"";position:absolute;top:-80px;width:6px;height:calc(80px + clamp(44px,6vw,84px));background:var(--asf)}
+.hang::before{left:12%}.hang::after{right:12%}
+.js .hang{transform:translateY(-110%) rotate(-2.5deg)}
+.js.is-in .hang{transform:none;transition:transform 1.25s cubic-bezier(.3,1.35,.5,1) .1s}
+.sign{position:relative;z-index:1;background:var(--gia);border-radius:10px;padding:clamp(16px,2.6vw,30px) clamp(18px,3vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.6vw,34px);align-items:center;box-shadow:0 18px 30px -22px #14181D}
+.sign svg{width:clamp(64px,10vw,128px);height:auto}
+.sign h1{font-size:clamp(70px,10.4vw,132px);line-height:.84;letter-spacing:-.045em}
+.sign p{font-weight:700;font-size:clamp(17px,2vw,27px);line-height:1.15;margin-top:8px;letter-spacing:-.01em}
+.say{font-size:clamp(21px,2.3vw,31px);line-height:1.25;font-weight:700;letter-spacing:-.015em;margin-top:clamp(16px,2vw,26px);max-width:26ch}
+.say+p{margin-top:12px;max-width:50ch;color:#2B333C}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dirs{background:var(--asf);color:#fff;border-radius:10px;padding:8px clamp(16px,2vw,24px)}
+.dirs li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff1f}
+.dirs li:last-child{border:0}
+.dirs svg{width:46px;height:46px;background:var(--gia);color:var(--nero);border-radius:7px;padding:7px}
+.dirs b{display:block;font-size:19px;line-height:1.2}
+.dirs small{font-size:15px;color:#B8C2CC}
+.dirs i{font-style:normal;font-weight:700;color:var(--gia);font-size:19px;white-space:nowrap}
+.dirs .nt{font-size:14.5px;color:#B8C2CC;padding:10px 0 12px}
+
+/* ---------- sezioni ---------- */
+.sec{padding-block:clamp(58px,8vw,112px)}
+.sh{max-width:780px}
+.sh h2{font-size:clamp(36px,5vw,66px)}
+.sh p{margin-top:14px;color:var(--mut);max-width:58ch}
+.es{font-size:15px;color:var(--mut);margin-top:18px}
+
+/* il volo e la richiesta */
+.fly{background:var(--asf);color:#E7ECF0}
+.fly .sh h2{color:#fff}
+.fly .sh p{color:#B8C2CC}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,4.5vw,64px);margin-top:38px;align-items:start}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modes button{min-height:96px;border-radius:10px;border:2px solid #ffffff2e;background:transparent;color:#fff;cursor:pointer;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 16px/1.15 var(--f)}
+.modes button svg{width:34px;height:34px}
+.modes button[aria-pressed=true]{background:var(--gia);color:var(--nero);border-color:var(--gia)}
+fieldset{border:0;padding:0;margin:24px 0 0;min-width:0}
+legend,.lb{font:700 16.5px/1.3 var(--f);margin-bottom:10px;padding:0;color:#fff;display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.txt{width:100%;min-height:56px;border:2px solid #ffffff2e;border-radius:8px;padding:10px 14px;background:#ffffff0f;font:700 19px var(--f);color:#fff;color-scheme:dark}
+.txt.t{font-size:26px;letter-spacing:.02em}
+input.txt::placeholder{color:#ffffff90;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:48px;padding:6px 15px;border-radius:8px;border:2px solid #ffffff2e;background:transparent;font:400 16.5px/1.2 var(--f);color:#fff;cursor:pointer;text-align:left}
+.chips button small{display:block;font-size:14px;opacity:.78}
+.chips button[aria-pressed=true]{background:var(--gia);border-color:var(--gia);color:var(--nero);font-weight:700}
+.step{display:flex;align-items:center;justify-content:space-between;border:2px solid #ffffff2e;border-radius:8px;padding:3px;min-height:56px}
+.step button{width:46px;height:46px;border:0;border-radius:6px;background:#ffffff1c;font:700 24px/1 var(--f);color:#fff;cursor:pointer}
+.step output{font-weight:700;font-size:19px}
+.side{position:sticky;top:16px;display:grid;gap:14px}
+.board{background:var(--nero);border-radius:10px;padding:8px 18px 14px;border:2px solid #ffffff14}
+.board .br{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff1a}
+.board .br span{font-size:17px;color:#D5DCE2}
+.board .br.hl span{color:var(--gia);font-weight:700}
+.tm{display:flex;gap:3px;font:700 26px/1 var(--f)}
+.tm b{display:grid;place-items:center;width:27px;height:40px;border-radius:4px;background:linear-gradient(#3A4451 0 50%,#2B333D 50% 100%);color:#fff}
+.tm b.c{width:10px;background:transparent}
+.br.hl .tm b:not(.c){background:linear-gradient(#FFDB4D 0 50%,#F7C600 50% 100%);color:var(--nero)}
+.tm b.fl{animation:flip .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:rotateX(-88deg)}to{transform:none}}
+.tm.tx{font-size:17px;color:var(--gia);font-weight:700}
+.board p{font-size:14.5px;color:#9AA6B1;padding-top:12px}
+.pass{background:#fff;color:var(--nero);border-radius:10px;overflow:hidden}
+.pass .top{background:var(--gia);padding:12px 18px;display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15.5px}
+.pass .sj{padding:14px 18px 0;font-weight:700;font-size:16px}
+.pass pre{white-space:pre-wrap;font:400 16.5px/1.5 var(--f);margin:0;padding:10px 18px 18px}
+.side .btn{width:100%}
+.side .nt{font-size:14.5px;color:#9AA6B1}
+
+/* camere */
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}
+.gate{background:#fff;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.gate .g{display:flex;align-items:center;gap:12px}
+.gate .g b{display:grid;place-items:center;width:64px;height:64px;border-radius:8px;background:var(--gia);font-size:30px;letter-spacing:-.03em}
+.gate .g svg{width:38px;height:38px;margin-left:auto;color:var(--mut)}
+.gate h3{font-size:25px;margin-top:8px}
+.gate p{color:var(--mut)}
+.gate .pz{margin-top:auto;padding-top:12px;font-weight:700;font-size:20px;border-top:1px solid var(--rule)}
+.gate .pz small{font-weight:400;font-size:15px;color:var(--mut)}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px;margin-top:44px}
+.serv li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;align-items:start}
+.serv svg{width:58px;height:58px;background:var(--gia);border-radius:8px;padding:9px}
+.serv b{display:block;font-size:19px;line-height:1.25}
+.serv span{color:var(--mut);font-size:16.5px}
+
+/* kit */
+.kit{background:var(--alba2)}
+.kg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:38px}
+.card{background:#fff;border-radius:10px;padding:clamp(18px,2.6vw,28px)}
+.card h3{font-size:27px}
+.card>p,.card>div>p{color:var(--mut);margin-top:8px;max-width:52ch}
+.pro{display:inline-block;margin-bottom:12px;font-size:14.5px;font-weight:700;background:var(--nero);color:var(--gia);border-radius:5px;padding:3px 10px}
+.k1{grid-column:span 5}.k2{grid-column:span 7;display:flex;flex-direction:column;align-items:flex-start}.k3{grid-column:span 12;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,50px);align-items:center}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.lg>div{border-radius:8px;display:grid;place-items:center;padding:16px;min-height:140px}
+.lg>div:first-child{grid-column:span 2;background:var(--alba);min-height:190px}
+.lg>div:nth-child(2){background:var(--nero)}
+.lg>div:nth-child(3){background:var(--gia)}
+.lk{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;font-weight:700}
+.lk svg{width:74px;height:74px;background:var(--nero);color:var(--gia);padding:13px}
+.lk span{background:var(--gia);display:flex;flex-direction:column;justify-content:center;padding:0 20px 0 16px;font-size:40px;line-height:.9;letter-spacing:-.04em}
+.lk span small{font-size:12.5px;letter-spacing:0;line-height:1.3;margin-top:5px}
+.lg>div:nth-child(n+2) svg{width:84px;height:84px}
+.fac{margin-top:18px;border-radius:8px;overflow:hidden;flex:1;width:100%;display:flex;align-items:center;background:#D9D4CB}
+.fac svg,.pr2 svg{width:100%;height:auto}
+
+@media (max-width:920px){
+  .hg,.k3{grid-template-columns:1fr}
+  .fg{display:flex;flex-direction:column;gap:0}
+  .fg>div{display:contents}
+  .fg fieldset,.fg .row2{order:4}
+  .fg .modes{order:1}.fg #flyRow{order:2}
+  .fg .board{order:3;margin-top:24px}
+  .fg .pass{order:5;margin-top:28px}.fg #send{order:6;margin-top:14px}.fg .side .nt{order:7;margin-top:12px}
+  .k1,.k2{grid-column:span 12}
+  .side{position:relative;top:0}
+  .gates{grid-template-columns:1fr}
+  .serv{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .serv{grid-template-columns:1fr}
+  .cta .btn{flex:1 1 100%}
+  .modes button{font-size:15px}
+  .dirs li{grid-template-columns:42px minmax(0,1fr) auto;gap:11px}
+  .dirs svg{width:42px;height:42px}
+  .dirs b{font-size:17.5px}.dirs i{font-size:17px}
+  .tm{font-size:23px}.tm b{width:24px;height:37px}
+  .board .br span{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.js .hang{transform:none;transition:none}.tm b.fl{animation:none}}
+</style>
+</head>
+<body data-umbra="per il nuovo B&amp;B di Calderara di Reno" data-note="Anteprima preparata da Umbra per il nuovo B&B di Calderara di Reno. «Scalo» è un nome provvisorio: con il nome vero si rifà in poco. Camere, prezzi, servizi, orari e tempi di percorrenza sono d'esempio; logo, targhetta e stampati sono una proposta.">
+
+<header class="hero">
+  <div class="w hg" id="top">
+    <div>
+      <div class="hang">
+        <div class="sign">
+          <svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M6 36V12M6 30h36v6M42 30v-4a6 6 0 0 0-6-6H21v10"/><circle cx="13" cy="22" r="3.6"/></svg>
+          <div><h1>Scalo</h1><p>B&amp;B a Calderara di Reno</p></div>
+        </div>
+      </div>
+      <span class="prov fx" style="--i:4">«Scalo» è un nome provvisorio</span>
+      <p class="say fx" style="--i:5">Atterri tardi o parti all'alba? Dormi a pochi minuti dall'aeroporto di Bologna.</p>
+      <p class="fx" style="--i:6">Entri da solo con il codice, a qualsiasi ora. La colazione ti aspetta anche alle quattro e mezza.</p>
+      <div class="cta fx" style="--i:7"><a class="btn n" href="#volo">Calcola la sveglia</a><a class="btn l" href="#camere">Le camere</a></div>
+    </div>
+    <ul class="dirs fx" style="--i:8" aria-label="Distanze indicative dal B&amp;B">
+      <li><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path class="f" d="M24 4c2.200 0 3.400 2.200 3.400 5.400v8.800L43 27.600v4.200l-15.600-4.400v8.800l5.200 4v3.400L24 41.200l-8.600 2.400v-3.400l5.200-4v-8.800L5 31.800v-4.200l15.600-9.400V9.400C20.600 6.200 21.800 4 24 4z"/></svg><div><b>Aeroporto di Bologna</b><small>in auto o in taxi</small></div><i>10 min</i></li>
+      <li><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><rect x="12" y="6" width="24" height="28" rx="5"/><path d="M12 21h24M17 34l-5 8M31 34l5 8"/><circle class="f" cx="18" cy="27.500" r="2.200"/><circle class="f" cx="30" cy="27.500" r="2.200"/></svg><div><b>Bologna Centrale</b><small>in treno da Calderara-Bargellino</small></div><i>10 min</i></li>
+      <li><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M6 40V20l12-8v8l12-8v8l12-8v28zM14 40v-8h6v8M28 28h6"/></svg><div><b>Fiera di Bologna</b><small>in tangenziale</small></div><i>20 min</i></li>
+      <li><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M8 42V10h10v32M30 42V18h10v24M4 42h40M13 16v0M13 24v0M13 32v0M35 25v0M35 33v0"/></svg><div><b>Centro di Bologna</b><small>in auto</small></div><i>25 min</i></li>
+      <li class="nt" style="display:block">Tempi indicativi: li sistemiamo con l'indirizzo esatto.</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="sec fly dk" id="volo" aria-labelledby="h-vo">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-vo">Dimmi l'ora del volo. Ti dico a che ora suona la sveglia.</h2>
+      <p>Chi dorme vicino all'aeroporto ha una domanda sola: a che ora devo alzarmi? Il tabellone fa il conto, poi la richiesta della notte parte via email, già scritta.</p>
+    </div>
+    <div class="fg">
+      <div>
+        <div class="modes" role="group" aria-label="Perché dormi qui" id="modes">
+          <button type="button" aria-pressed="true" data-m="p"><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M4 40h40M8 30l8 2 22-10c4-2 3-6-1-5l-9 2-14-9-4 1 9 11-7 3-5-3-3 1z"/></svg>Parto presto</button>
+          <button type="button" aria-pressed="false" data-m="a"><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M4 40h40M9 12l4 9 22 9c4 2 6-2 3-4l-7-5-5-15-4-1 1 13-8-3-2-5z"/></svg>Atterro tardi</button>
+          <button type="button" aria-pressed="false" data-m="l"><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><rect x="6" y="15" width="36" height="25" rx="4"/><path d="M18 15v-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M6 27h36"/></svg>Fiera o lavoro</button>
+        </div>
+        <div class="row2" id="flyRow">
+          <fieldset><label class="lb" for="fTime" id="lTime">Il volo parte alle</label><input class="txt t" type="time" id="fTime" value="06:40"></fieldset>
+          <fieldset><legend>Bagaglio</legend><div class="chips" id="fBag"><button type="button" aria-pressed="true" data-v="0">Solo a mano</button><button type="button" aria-pressed="false" data-v="1">In stiva</button></div></fieldset>
+        </div>
+        <div class="row2">
+          <fieldset><label class="lb" for="fDate">Notte del</label><input class="txt" type="date" id="fDate"></fieldset>
+          <fieldset><legend>Notti</legend><div class="step" data-k="no" data-min="1" data-max="14"><button type="button" aria-label="Una notte in meno">−</button><output aria-live="polite">1</output><button type="button" aria-label="Una notte in più">+</button></div></fieldset>
+        </div>
+        <div class="row2">
+          <fieldset><legend>Persone</legend><div class="step" data-k="pe" data-min="1" data-max="6"><button type="button" aria-label="Una persona in meno">−</button><output aria-live="polite">2</output><button type="button" aria-label="Una persona in più">+</button></div></fieldset>
+          <fieldset><label class="lb" for="fName">Il tuo nome</label><input class="txt" id="fName" autocomplete="name" placeholder="Es. Marta Neri" style="font-weight:400;font-size:17px"></fieldset>
+        </div>
+        <fieldset><legend>Camera</legend><div class="chips" id="fRoom"></div></fieldset>
+        <fieldset id="rideF"><legend>Passaggio per l'aeroporto</legend><div class="chips" id="fRide"><button type="button" aria-pressed="true" data-v="sì, se potete prenotarmi un taxi">Sì, prenotatemi un taxi</button><button type="button" aria-pressed="false" data-v="no, ho l'auto">No, ho l'auto</button></div></fieldset>
+      </div>
+      <div class="side">
+        <div class="board" aria-live="polite"><div id="rows"></div><p id="bNote"></p></div>
+        <div class="pass">
+          <div class="top"><span>La tua richiesta</span><span id="pNights"></span></div>
+          <p class="sj" id="sj"></p>
+          <pre id="msg"></pre>
+        </div>
+        <a class="btn y" id="send" href="#">Manda la richiesta via email</a>
+        <p class="nt">Si apre la tua posta con il messaggio già scritto. Se preferite ricevere le richieste su WhatsApp, basta un vostro numero.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="camere" aria-labelledby="h-ca">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-ca">Tre camere, come tre gate.</h2>
+      <p>Abbiamo immaginato un appartamento con tre camere: nomi, dotazioni e prezzi sono d'esempio, e qui andranno le vostre foto.</p>
+    </div>
+    <div class="gates" id="gates"></div>
+    <ul class="serv" id="serv"></ul>
+    <p class="es">Servizi d'esempio: teniamo solo quelli che offrite davvero.</p>
+  </div>
+</section>
+
+<section class="sec kit" id="kit" aria-labelledby="h-kit">
+  <div class="w">
+    <div class="sh">
+      <h2 id="h-kit">Per aprire: marchio, targhetta, stampati.</h2>
+      <p>Il linguaggio è quello che chi viaggia sa già leggere: i cartelli gialli dell'aeroporto. Il nome è provvisorio: con il vostro il kit si rifà in poco.</p>
+    </div>
+    <div class="kg">
+      <div class="card k1">
+        <span class="pro">proposta di logo</span>
+        <h3>Un cartello, non un fiocco</h3>
+        <p>Pittogramma del letto e nome in una targa: si riconosce sul citofono, sulla mappa e nell'icona del telefono.</p>
+        <div class="lg">
+          <div><div class="lk"><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M6 36V12M6 30h36v6M42 30v-4a6 6 0 0 0-6-6H21v10"/><circle cx="13" cy="22" r="3.6"/></svg><span>Scalo<small>B&amp;B a Calderara di Reno</small></span></div></div>
+          <div><svg viewBox="0 0 48 48" class="pic" style="color:#FFD21F" aria-hidden="true"><path d="M6 36V12M6 30h36v6M42 30v-4a6 6 0 0 0-6-6H21v10"/><circle cx="13" cy="22" r="3.6"/></svg></div>
+          <div><svg viewBox="0 0 48 48" class="pic" aria-hidden="true"><path d="M6 36V12M6 30h36v6M42 30v-4a6 6 0 0 0-6-6H21v10"/><circle cx="13" cy="22" r="3.6"/></svg></div>
+        </div>
+      </div>
+      <div class="card k2">
+        <span class="pro">proposta di targhetta</span>
+        <h3>Sul citofono e sulla cassetta delle chiavi</h3>
+        <p>Chi arriva a mezzanotte con la valigia deve trovare il portone al primo colpo: targhetta gialla sul citofono e la stessa sulla cassetta con il codice.</p>
+        <div class="fac">
+          <svg viewBox="0 0 700 340" role="img" aria-label="Il citofono con la targhetta gialla Scalo e la cassetta delle chiavi con il tastierino accanto al portone">
+            <rect width="700" height="340" fill="#D9D4CB"/>
+            <g fill="#CEC8BD"><rect x="0" y="60" width="700" height="2"/><rect x="0" y="130" width="700" height="2"/><rect x="0" y="200" width="700" height="2"/><rect x="0" y="270" width="700" height="2"/></g>
+            <rect x="40" y="20" width="230" height="320" fill="#5A6470"/><rect x="56" y="36" width="198" height="304" fill="#20262E"/>
+            <rect x="72" y="52" width="76" height="130" rx="3" fill="#2D3540"/><rect x="162" y="52" width="76" height="130" rx="3" fill="#2D3540"/><rect x="72" y="196" width="76" height="144" rx="3" fill="#2D3540"/><rect x="162" y="196" width="76" height="144" rx="3" fill="#2D3540"/>
+            <rect x="232" y="180" width="8" height="40" rx="4" fill="#B8C2CC"/>
+            <g transform="translate(320 60)">
+              <rect width="150" height="230" rx="10" fill="#B8C2CC"/><rect x="6" y="6" width="138" height="218" rx="7" fill="#E6EBEF"/>
+              <circle cx="75" cy="38" r="15" fill="#20262E"/><circle cx="75" cy="38" r="6" fill="#4A5560"/>
+              <g><rect x="20" y="68" width="110" height="30" rx="4" fill="#fff" stroke="#9AA6B1"/><rect x="20" y="106" width="110" height="30" rx="4" fill="#FFD21F"/><rect x="20" y="144" width="110" height="30" rx="4" fill="#fff" stroke="#9AA6B1"/><rect x="20" y="182" width="110" height="30" rx="4" fill="#fff" stroke="#9AA6B1"/></g>
+              <g font-family="Istok,system-ui,sans-serif" font-size="13" fill="#4A5560"><text x="30" y="88">Fam. Rossi</text><text x="30" y="164">Studio B.</text><text x="30" y="202">int. 4</text></g>
+              <text x="30" y="127" font-family="Istok,system-ui,sans-serif" font-weight="700" font-size="16" fill="#14181D">Scalo B&amp;B</text>
+              <g fill="#9AA6B1"><circle cx="120" cy="83" r="5"/><circle cx="120" cy="159" r="5"/><circle cx="120" cy="197" r="5"/></g><circle cx="120" cy="121" r="5" fill="#14181D"/>
+            </g>
+            <g transform="translate(530 96)">
+              <rect width="120" height="170" rx="12" fill="#20262E"/>
+              <rect x="14" y="14" width="92" height="40" rx="5" fill="#FFD21F"/>
+              <text x="60" y="41" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-weight="700" font-size="19" fill="#14181D">Scalo</text>
+              <g fill="#4A5560"><rect x="18" y="66" width="24" height="20" rx="4"/><rect x="48" y="66" width="24" height="20" rx="4"/><rect x="78" y="66" width="24" height="20" rx="4"/><rect x="18" y="92" width="24" height="20" rx="4"/><rect x="48" y="92" width="24" height="20" rx="4"/><rect x="78" y="92" width="24" height="20" rx="4"/><rect x="18" y="118" width="24" height="20" rx="4"/><rect x="48" y="118" width="24" height="20" rx="4"/><rect x="78" y="118" width="24" height="20" rx="4"/></g>
+              <rect x="40" y="146" width="40" height="12" rx="6" fill="#B8C2CC"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="card k3">
+        <div>
+          <span class="pro">proposta per la stampa</span>
+          <h3>L'appendiporta di chi ha il volo e il portachiavi della camera</h3>
+          <p>Due oggetti piccoli che gli ospiti fotografano: l'appendiporta «sveglia alle 4:30» e il portachiavi con il numero della camera scritto come un gate.</p>
+        </div>
+        <div class="pr2">
+          <svg viewBox="0 0 640 330" role="img" aria-label="L'appendiporta giallo con scritto Sveglia alle 4:30, non disturbare, e il portachiavi nero della camera A1">
+            <rect width="640" height="330" rx="10" fill="#DFE6EC"/>
+            <g transform="rotate(-5 190 165)">
+              <rect x="110" y="26" width="160" height="280" rx="12" fill="#FFD21F"/>
+              <circle cx="190" cy="74" r="28" fill="#DFE6EC"/>
+              <g transform="translate(166 116) scale(1)" fill="#14181D"><path d="M24 4c2.200 0 3.400 2.200 3.400 5.400v8.800L43 27.600v4.200l-15.600-4.400v8.800l5.200 4v3.400L24 41.200l-8.600 2.400v-3.400l5.200-4v-8.800L5 31.800v-4.200l15.600-9.400V9.400C20.600 6.200 21.800 4 24 4z"/></g>
+              <text x="190" y="204" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-weight="700" font-size="29" letter-spacing="-.8" fill="#14181D">Sveglia</text>
+              <text x="190" y="236" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-weight="700" font-size="29" letter-spacing="-.8" fill="#14181D">alle 4:30</text>
+              <text x="190" y="270" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-size="15.5" fill="#14181D">per favore, non disturbare</text>
+            </g>
+            <g transform="rotate(8 460 170)">
+              <circle cx="460" cy="62" r="24" fill="none" stroke="#9AA6B1" stroke-width="5"/>
+              <rect x="390" y="84" width="140" height="200" rx="14" fill="#14181D"/>
+              <circle cx="460" cy="108" r="8" fill="#DFE6EC"/>
+              <text x="460" y="200" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-weight="700" font-size="74" letter-spacing="-3" fill="#FFD21F">A1</text>
+              <text x="460" y="232" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-size="15" fill="#B8C2CC">matrimoniale</text>
+              <text x="460" y="262" text-anchor="middle" font-family="Istok,system-ui,sans-serif" font-weight="700" font-size="16" fill="#fff">Scalo B&amp;B</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del B&amp;B per chi ha un volo, con le richieste già complete.</h2>
+    <ul>
+      <li><b>Sito su misura</b>Camere, servizi e distanze vere da aeroporto, stazione e fiera: fatto per chi prenota dal telefono in coda al gate.</li>
+      <li><b>Richiesta di disponibilità</b>Notte, persone, camera e ora del volo arrivano in un'unica email (o su WhatsApp), senza portali in mezzo.</li>
+      <li><b>Contenuti che cambiate voi</b>Prezzi, foto, servizi e periodi di chiusura si aggiornano in un minuto, senza chiamare nessuno.</li>
+      <li><b>Logo, targhetta e stampati</b>Il marchio con il vostro nome vero e i file pronti per chi stampa.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il nuovo B&amp;B di Calderara di Reno. Nome provvisorio; camere, prezzi, servizi e tempi d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},EM='baisimartina@gmail.com';
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var P={bed:'<path d="M6 36V12M6 30h36v6M42 30v-4a6 6 0 0 0-6-6H21v10"/><circle cx="13" cy="22" r="3.6"/>',
+    twin:'<path d="M5 38V14M5 30h16v8M21 30v-4a4 4 0 0 0-4-4H5M27 38V14M27 30h16v8M43 30v-4a4 4 0 0 0-4-4H27"/>',
+    desk:'<path d="M5 20h38M9 20v20M39 20v20M24 20v10h15M15 12h14v8H15z"/>',
+    key:'<circle cx="15" cy="24" r="8"/><path d="M23 24h20M37 24v7M43 24v5"/>',
+    cup:'<path d="M9 18h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 28zM33 21h3a5 5 0 0 1 0 10h-3.400M7 43h30M17 12c-2-3 2-4 0-7M25 12c-2-3 2-4 0-7"/>',
+    wifi:'<path d="M5 20a27 27 0 0 1 38 0M11.500 27a18 18 0 0 1 25 0M18 34a9 9 0 0 1 12 0"/><circle class="f" cx="24" cy="40" r="2.800"/>',
+    park:'<rect x="7" y="7" width="34" height="34" rx="6"/><path d="M19 34V14h7a6 6 0 0 1 0 12h-7"/>',
+    bag:'<rect x="9" y="15" width="30" height="26" rx="4"/><path d="M18 15v-6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6M17 15v26M31 15v26"/>',
+    taxi:'<path d="M6 32v-6l4-10h28l4 10v6zM6 32v6h6v-6M36 32v6h6v-6M10 26h28M19 16v-5h10v5"/><circle class="f" cx="14" cy="29" r="1.800"/><circle class="f" cx="34" cy="29" r="1.800"/>'};
+  function ic(k){return '<svg viewBox="0 0 48 48" class="pic" aria-hidden="true">'+P[k]+'</svg>'}
+
+  var RM=[['A1','bed','Matrimoniale','Letto matrimoniale, bagno privato, tapparelle che fanno buio vero anche alle tre del pomeriggio.',75,'matrimoniale (A1)'],
+          ['A2','twin','Due letti','Due letti singoli per colleghi in trasferta o amici in partenza, con bagno privato.',75,'due letti singoli (A2)'],
+          ['A3','desk','Singola con scrivania','Per chi è a Bologna per lavoro o per la fiera: scrivania, presa accanto al letto, silenzio.',55,'singola (A3)']];
+  $('gates').innerHTML=RM.map(function(r){return '<article class="gate"><div class="g"><b>'+r[0]+'</b>'+ic(r[1])+'</div><h3>'+r[2]+'</h3><p>'+r[3]+'</p><p class="pz">'+r[4]+' € <small>a notte, colazione compresa</small></p></article>'}).join('');
+  $('fRoom').innerHTML=RM.map(function(r,i){return '<button type="button" aria-pressed="'+(i==0)+'" data-v="'+r[5]+'">'+r[0]+'<small>'+r[2].toLowerCase()+'</small></button>'}).join('')+'<button type="button" aria-pressed="false" data-v="quella che avete libera">Quella libera</button>';
+  var SV=[['key','Entri da solo, a qualsiasi ora','Il giorno dell\'arrivo ricevi il codice della cassetta delle chiavi: nessuno da aspettare se il volo ritarda.'],['cup','Colazione dalle 4:30','Caffè, brioche e yogurt pronti in cucina dalla sera prima, per chi esce con il buio.'],['taxi','Taxi prenotato la sera','Ci dici l\'ora e lo prenotiamo noi: al mattino lo trovi sotto casa.'],['park','Posto auto','Un posto per la notte, da prenotare insieme alla camera.'],['bag','Deposito bagagli','Lasci la valigia dopo il check-out e ti godi Bologna fino all\'ora del volo.'],['wifi','Wi-Fi e scrivania','Per chiudere l\'ultima email prima di spegnere il telefono in pista.']];
+  $('serv').innerHTML=SV.map(function(s){return '<li>'+ic(s[0])+'<div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></li>'}).join('');
+
+  /* stato */
+  var T=new Date();T.setHours(12,0,0,0);
+  var S={m:'p',no:1,pe:2},last={};
+  function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+  function par(v){var p=(v||'').split('-');return p.length==3?new Date(+p[0],p[1]-1,+p[2],12):null}
+  function lab(x){return GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]}
+  var tom=new Date(T);tom.setDate(T.getDate()+1);$('fDate').value=iso(tom);$('fDate').min=iso(T);
+  function hm(min){min=((min%1440)+1440)%1440;return ('0'+Math.floor(min/60)).slice(-2)+':'+('0'+min%60).slice(-2)}
+  function mins(v){var p=(v||'').split(':');return p.length>=2?(+p[0])*60+(+p[1]):null}
+  function tiles(k,t){var h='',o=last[k]||'';for(var i=0;i<t.length;i++)h+='<b class="'+(t[i]==':'?'c':'')+(o&&o[i]!=t[i]?' fl':'')+'">'+t[i]+'</b>';last[k]=t;return '<span class="tm" aria-label="'+t+'">'+h+'</span>'}
+  function pick(box,b){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)})}
+  function val(id){var b=$(id).querySelector('[aria-pressed=true]');return b?b.getAttribute('data-v'):''}
+  $('modes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick(this,b);S.m=b.getAttribute('data-m');
+    $('flyRow').hidden=S.m=='l';$('rideF').hidden=S.m=='l';
+    $('lTime').textContent=S.m=='a'?'Il volo atterra alle':'Il volo parte alle';$('fTime').value=S.m=='a'?'23:35':'06:40';
+    $('fBag').children[1].textContent=S.m=='a'?'Da ritirare':'In stiva';
+    $('fRide').previousElementSibling.textContent=S.m=='a'?'Passaggio dall\'aeroporto':'Passaggio per l\'aeroporto';last={};write()});
+  ['fBag','fRoom','fRide'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick(this,b);write()})});
+  d.querySelectorAll('.step').forEach(function(s){var k=s.getAttribute('data-k'),o=s.querySelector('output'),bs=s.querySelectorAll('button');
+    function set(v){S[k]=U.clamp(v,+s.getAttribute('data-min'),+s.getAttribute('data-max'));o.textContent=S[k];write()}
+    bs[0].onclick=function(){set(S[k]-1)};bs[1].onclick=function(){set(S[k]+1)}});
+  ['fTime','fDate','fName'].forEach(function(id){$(id).addEventListener('input',write)});
+
+  function write(){var t=mins($('fTime').value),bag=val('fBag')=='1',R=[],note,fl='',out='';
+    if(S.m=='p'){if(t==null)t=400;var ap=t-(bag?120:90),ex=ap-15,wk=ex-30;
+      R=[['Sveglia',hm(wk),1],['Esci dal B&B',hm(ex)],['Sei in aeroporto',hm(ap)],['Decollo',hm(t)]];
+      note='Conto indicativo: mezz\'ora per prepararti, un quarto d\'ora di strada, in aeroporto '+(bag?'due ore':'un\'ora e mezza')+' prima del volo.';
+      fl='Volo: parto alle '+hm(t)+' dall\'aeroporto di Bologna, '+(bag?'con bagaglio in stiva':'solo bagaglio a mano');out='Uscita dal B&B: verso le '+hm(ex)}
+    else if(S.m=='a'){if(t==null)t=1415;var ou=t+(bag?45:20),ar=ou+15;
+      R=[['Atterri',hm(t)],['Esci dagli arrivi',hm(ou)],['Sei in camera',hm(ar),1],['Check-in','con il codice']];
+      note='Conto indicativo: '+(bag?'tre quarti d\'ora':'venti minuti')+' per uscire dagli arrivi, un quarto d\'ora di strada. Se il volo ritarda non cambia nulla: entri da solo.';
+      fl='Volo: atterro alle '+hm(t)+' all\'aeroporto di Bologna, '+(bag?'con bagaglio da ritirare':'solo bagaglio a mano');out='Arrivo al B&B: verso le '+hm(ar)}
+    else{R=[['Check-in','dalle 15:00'],['Check-out','entro le 10:30'],['Bologna Centrale','10 min di treno',1],['Fiera','20 min in auto']];
+      note='Orari e tempi d\'esempio. Per le settimane di fiera conviene chiedere con anticipo.'}
+    $('rows').innerHTML=R.map(function(r,i){return '<div class="br'+(r[2]?' hl':'')+'"><span>'+r[0]+'</span>'+(/^\d\d:\d\d$/.test(r[1])?tiles(S.m+i,r[1]):'<span class="tm tx">'+r[1]+'</span>')+'</div>'}).join('');
+    $('bNote').textContent=note;
+    var a=par($('fDate').value)||tom,z=new Date(a);z.setDate(a.getDate()+S.no);var nm=$('fName').value.trim();
+    var sub='Richiesta disponibilità: notte del '+a.getDate()+' '+MM[a.getMonth()]+', '+S.pe+(S.pe==1?' persona':' persone');
+    var L=['Buongiorno,','vorrei sapere se avete posto.','','Arrivo: '+lab(a),'Partenza: '+lab(z)+' ('+S.no+(S.no==1?' notte':' notti')+')','Persone: '+S.pe,'Camera: '+val('fRoom')];
+    if(S.m=='l')L.push('Motivo: sono a Bologna per lavoro o per la fiera');else L.push(fl,out,(S.m=='a'?'Passaggio dall\'aeroporto: ':'Passaggio per l\'aeroporto: ')+val('fRide'));
+    L.push('');if(nm)L.push('Nome: '+nm);L.push('Grazie, aspetto conferma e prezzo.');
+    var m=L.join('\n');$('pNights').textContent=S.no+(S.no==1?' notte':' notti')+', '+S.pe+(S.pe==1?' persona':' persone');
+    $('sj').textContent=sub;$('msg').textContent=m;
+    $('send').href='mailto:'+EM+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(m)}
+  write();
+})();
+</script>
+</body>
+</html>
