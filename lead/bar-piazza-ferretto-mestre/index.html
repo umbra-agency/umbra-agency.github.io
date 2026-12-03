@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lancetta (nome provvisorio) · bar e snack in piazza Ferretto, Mestre: cosa c'è al banco a ogni ora</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Kaffee;src:url(../lib/fonts/yanone-kaffeesatz-normal.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:Tauri;src:url(../lib/fonts/tauri-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* la piazza: cielo di terraferma, mattone della torre, pietra d'Istria, il rosso delle tende, il sole */
+  --ink:#16233F; --mut:#46526E; --cielo:#E4EFF8; --bia:#FFFFFF; --verm:#D93A22; --verm2:#B32D18; --sole:#FFC93C; --matt:#B4533A; --pie:#ECE7DD; --rule:#16233F24;
+  --sky1:#BFDDF2; --sky2:#E9F4FB; --night:0; --lit:0; --fg:#16233F;
+  --h:Kaffee,"Arial Narrow",sans-serif; --b:Tauri,system-ui,sans-serif; --pad:clamp(18px,5vw,64px);
+}
+html{scroll-padding-top:12px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--bia)}
+:focus-visible{outline:3px solid var(--verm);outline-offset:3px;border-radius:4px}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(52px,8vw,112px)}
+.sub{font-size:clamp(17px,1.5vw,19px);max-width:52ch;color:var(--mut);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--verm);color:#fff;font:600 23px/1 var(--h);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--verm2)}
+.btn.k{background:var(--ink)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* apertura: il cielo della piazza segue l'ora */
+.hero{position:relative;color:var(--fg);background:linear-gradient(var(--sky1),var(--sky2) 80%);overflow:hidden;transition:color .5s}
+.sun,.moon{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
+.sun{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--sole);box-shadow:0 0 0 20px #FFC93C40}
+.moon{width:46px;height:46px;right:12%;left:auto;top:92px;background:#FDF6D8;box-shadow:inset -12px 6px 0 #E9DFB4;opacity:0}
+.top{display:flex;align-items:center;gap:12px;padding-block:16px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;font:700 32px/1 var(--h);text-decoration:none}
+.brand svg{width:34px;height:34px;--lkf:transparent}
+.prov{padding:4px 10px;border-radius:999px;background:#ffffff66;color:var(--ink);font:400 13.5px/1.3 var(--b)}
+.top .btn{margin-left:auto;min-height:44px;padding:0 18px;font-size:21px}
+.hero__g{padding-top:clamp(6px,2vw,28px);padding-bottom:calc(min(30vw,46svh)*.93);position:relative;z-index:2}
+.hero__g>div{max-width:680px}
+.hero h1{font-size:clamp(62px,9vw,136px);letter-spacing:-.005em}
+.hero h1 .li{white-space:nowrap}
+.hero h1 b{font-weight:700;font-variant-numeric:tabular-nums}
+.hero__r{font-size:clamp(17px,1.5vw,19.5px);max-width:42ch;margin-top:10px}
+.sl{margin-top:18px;max-width:540px}
+.sl label{display:block;font:600 24px/1 var(--h);margin-bottom:4px}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0;display:block}
+.sl input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#F6C9B4,#9CCEF2 40%,#B9D8EE 62%,#F2B48C 80%,#3B3F86);box-shadow:0 0 0 2px #16233F}
+.sl input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#F6C9B4,#9CCEF2 40%,#B9D8EE 62%,#F2B48C 80%,#3B3F86);box-shadow:0 0 0 2px #16233F}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-14px;border-radius:50%;background:var(--sole);border:3px solid #16233F;box-shadow:0 3px 0 #16233F}
+.sl input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--sole);border:3px solid #16233F;box-shadow:0 3px 0 #16233F}
+.sl ol{display:flex;justify-content:space-between;font:600 19px/1 var(--h);padding-inline:4px}
+.ora{background:var(--bia);color:var(--ink);border-radius:12px;padding:22px 24px 20px;position:absolute;z-index:3;right:max(var(--pad),calc((100vw - 1200px)/2 + var(--pad)));bottom:7%;width:min(410px,32vw);box-shadow:8px 8px 0 #16233F;border:2px solid #16233F}
+.ora h2{font-size:clamp(40px,4vw,56px)}
+.ora small{display:block;color:var(--mut);font-size:15px;margin:4px 0 8px}
+.ora li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1.5px dotted #16233F55}
+.ora li span:last-child{font:600 22px/1.2 var(--h);white-space:nowrap}
+.ora a{display:inline-block;margin-top:10px;font:600 22px/1 var(--h);color:var(--verm2);text-underline-offset:4px;padding:10px 0}
+.scene{display:block;position:absolute;left:0;right:0;bottom:0;width:100%;height:min(30vw,46svh);z-index:1}
+.scene .lit{opacity:var(--lit)}
+.scene .bld{filter:brightness(calc(1 - var(--night))) saturate(calc(1 - var(--night)*.5))}
+
+/* il listino */
+.lis{padding:clamp(60px,9vw,120px) 0}
+.lis__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:3px solid var(--ink)}
+.fa{padding:20px 20px 24px 0;border-right:1.5px solid var(--rule);margin-right:20px;position:relative}
+.fa:last-child{border-right:0;margin-right:0;padding-right:0}
+.fa h3{font-size:44px}
+.fa h3 small{display:block;font:400 15px/1.4 var(--b);color:var(--mut);margin-top:4px}
+.fa ul{margin-top:14px}
+.fa li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+.fa li span:last-child{font:600 21px/1.2 var(--h);white-space:nowrap}
+.fa.now::before{content:"adesso";position:absolute;top:-3px;left:0;transform:translateY(-100%);background:var(--verm);color:#fff;font:600 18px/1 var(--h);padding:5px 10px 4px;border-radius:6px 6px 0 0}
+.fa.now h3{color:var(--verm2)}
+.lis p.n{margin-top:18px;color:var(--mut);font-size:15px}
+
+/* prenota */
+.pre{background:var(--cielo);padding:clamp(60px,9vw,120px) 0}
+.pre__g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,5vw,70px);align-items:start;margin-top:36px}
+.q{border:0;padding:0;margin:0 0 24px;min-width:0}
+.q legend,.q>label{display:block;padding:0;font:700 28px/1 var(--h);margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:48px;padding:6px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bia);font:400 16px/1.2 var(--b);cursor:pointer;color:var(--ink)}
+.ch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stp{display:inline-flex;align-items:center;gap:4px}
+.stp button{width:48px;height:48px;border-radius:8px;border:2px solid var(--ink);background:var(--bia);font:700 28px/1 var(--h);cursor:pointer;color:var(--ink)}
+.stp output{min-width:110px;text-align:center;font:700 34px/1 var(--h)}
+.q input{width:100%;max-width:360px;min-height:50px;border:2px solid var(--ink);border-radius:8px;padding:0 14px;background:var(--bia);font:400 17px var(--b)}
+.let{position:sticky;top:20px;background:var(--bia);border-radius:6px;padding:24px;box-shadow:8px 8px 0 var(--ink);border:2px solid var(--ink)}
+.let h3{font-size:36px}
+.let dl{margin:12px 0 0;font-size:15.5px}
+.let dt{color:var(--mut);float:left;margin-right:8px}
+.let dd{overflow-wrap:anywhere}
+.let p{white-space:pre-line;margin:14px 0 18px;padding-top:14px;border-top:1.5px dotted #16233F77;font-size:16.5px;line-height:1.5}
+.let .btn{width:100%}
+.let small{display:block;margin-top:12px;font-size:14.5px;color:var(--mut)}
+
+/* kit */
+.kit{padding:clamp(60px,9vw,120px) 0}
+.kit__g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:40px}
+.kit figure{border:2px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:var(--bia)}
+.kit figcaption{padding:14px 18px 18px;font-size:15.5px;line-height:1.45;color:var(--mut);border-top:2px solid var(--ink)}
+.kit figcaption b{display:block;font:700 30px/1 var(--h);color:var(--ink);margin-bottom:4px}
+.pp{display:inline-block;margin-left:6px;padding:3px 8px 2px;border-radius:4px;background:var(--sole);font:600 17px/1.1 var(--h);vertical-align:middle}
+.k1{grid-column:span 4}.k2{grid-column:span 8}.k3{grid-column:span 7}.k4{grid-column:span 5}
+.k1 .a{flex:1;display:grid;grid-template-rows:1fr 1fr}
+.k1 .a>div{display:grid;place-items:center;padding:22px 12px;min-height:170px}
+.lg{display:flex;align-items:center;gap:10px;font:700 clamp(50px,5.4vw,66px)/1 var(--h)}
+.lg svg{width:1em;height:1em}
+.lgs{display:block;text-align:center;font:400 14px/1 var(--b);margin-top:6px}
+.kit svg.il{width:100%;height:auto;display:block}
+.fog{flex:1;display:grid;place-items:center;padding:28px 16px;background:var(--cielo)}
+.fog>div{width:min(100%,330px);background:#fff;padding:20px 20px 16px;transform:rotate(-2deg);box-shadow:0 18px 26px -18px #16233F99}
+.fog .lg{font-size:36px;justify-content:center}
+.fog dl{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;margin-top:12px;font-size:13.5px;line-height:1.3;align-items:baseline}
+.fog dt{font:700 19px/1 var(--h);color:var(--verm2)}
+.fog dd:last-of-type{}
+.fog dd.p{font:600 17px/1 var(--h)}
+
+/* dove */
+.dove{background:var(--ink);color:#fff;padding:clamp(60px,9vw,120px) 0}
+.dove__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);margin-top:30px}
+.dove h3{font-size:40px;margin-bottom:8px}
+.dove p{color:#C9D3E6;max-width:44ch}
+.dove .btn{margin-top:18px}
+.dove li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff33}
+.dove li span:last-child{font:600 24px/1.1 var(--h)}
+
+@media (max-width:920px){
+  .hero__g{padding-bottom:0}
+  .hero h1{font-size:clamp(62px,17.4vw,120px)}
+  .scene{position:relative;height:auto;aspect-ratio:630/400;margin-top:-4px}
+  .ora{position:relative;right:auto;bottom:auto;width:auto;border-radius:0;border-width:2px 0 0;box-shadow:none;padding-inline:var(--pad)}
+  .lis__g{grid-template-columns:1fr 1fr;border-top:0}
+  .fa{border-top:3px solid var(--ink);border-right:0;margin-right:0;padding-right:0;margin-top:26px}
+  .fa:nth-child(odd){margin-right:16px}
+  .pre__g,.dove__g{grid-template-columns:1fr}
+  .let{position:static}
+  .k1,.k2,.k3,.k4{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .lis__g{grid-template-columns:1fr}
+  .fa:nth-child(odd){margin-right:0}
+  .top .btn{display:none}
+  .prov{margin-left:auto}
+}
+</style>
+</head>
+<body data-umbra="per il nuovo bar di piazza Ferretto" data-note="Anteprima preparata da Umbra per il nuovo bar e snack bar di piazza Ferretto, a Mestre. «Lancetta» è un nome provvisorio: con il nome vero si rifà in poco. Listino, prezzi e orari sono d'esempio; la piazza è disegnata, logo e insegna sono una proposta.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="lk" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="var(--lkf,#fff)" stroke="currentColor" stroke-width="5"/><path d="M32 13V32H47" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="4.4" fill="#D93A22"/></symbol>
+</defs></svg>
+
+<header class="hero" id="hero">
+  <i class="sun" id="sun" aria-hidden="true"></i><i class="moon" id="moon" aria-hidden="true"></i>
+  <div class="w top">
+    <a class="brand" href="#hero" aria-label="Lancetta, torna su"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lk"/></svg>Lancetta</a>
+    <span class="prov">nome provvisorio</span>
+    <a class="btn" href="#prenota">Prenota</a>
+  </div>
+  <div class="w hero__g">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:1">Piazza Ferretto,</span></span><span class="ln"><span class="li" style="--i:2">ore <b id="hh">7:00</b></span></span></h1>
+      <p class="hero__r fx" style="--i:5"><span id="rd">È l'ora della colazione.</span> Bar e snack bar a Mestre, aperto dal primo caffè all'aperitivo.</p>
+      <div class="sl fx" style="--i:7">
+        <label for="t">Sposta l'ora e guarda cosa c'è al banco</label>
+        <input id="t" type="range" min="7" max="21" step="0.25" value="7" aria-valuetext="ore 7:00">
+        <ol aria-hidden="true"><li>7:00</li><li>10:30</li><li>14:00</li><li>17:30</li><li>21:00</li></ol>
+      </div>
+    </div>
+  </div>
+  <svg class="scene fx" id="scene" style="--i:3" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Piazza Ferretto disegnata: la torre dell'orologio, i portici e il duomo. Il cielo cambia con l'ora scelta.">
+    <!-- case in fondo -->
+    <g class="bld">
+      <rect x="-20" y="210" width="190" height="170" fill="#F2C6A0"/><rect x="170" y="190" width="150" height="190" fill="#E7D7A6"/><rect x="460" y="200" width="210" height="180" fill="#F0B9A6"/><rect x="930" y="196" width="150" height="184" fill="#DCE3C6"/><rect x="1080" y="214" width="160" height="166" fill="#F2C6A0"/>
+      <path d="M-20 210h190v-8H-20zM170 190h150v-8H170zM460 200h210v-8H460zM930 196h150v-8H930zM1080 214h160v-8h-160z" fill="#16233F" opacity=".25"/>
+      <g fill="#5B6C8C"><path d="M10 236h26v40H10zM66 236h26v40H66zM122 236h26v40h-26zM192 216h24v40h-24zM234 216h24v40h-24zM276 216h24v40h-24zM482 226h26v40h-26zM532 226h26v40h-26zM582 226h26v40h-26zM632 226h26v40h-26zM950 222h24v40h-24zM992 222h24v40h-24zM1034 222h24v40h-24zM1100 240h26v40h-26zM1150 240h26v40h-26z"/></g>
+      <g fill="#fff" opacity=".9"><path d="M-4 380v-70a34 34 0 0 1 68 0v70zM80 380v-70a34 34 0 0 1 68 0v70zM180 380v-74a30 30 0 0 1 60 0v74zM252 380v-74a30 30 0 0 1 60 0v74zM940 380v-72a30 30 0 0 1 60 0v72zM1012 380v-72a30 30 0 0 1 60 0v72zM1092 380v-66a30 30 0 0 1 60 0v66z" fill="#16233F" fill-opacity=".72"/></g>
+    </g>
+    <!-- la torre dell'orologio -->
+    <g class="bld">
+      <rect x="350" y="96" width="88" height="284" fill="#B4533A"/><rect x="350" y="96" width="14" height="284" fill="#9E452F"/>
+      <path d="M344 96V70h14v12h12V70h14v12h12V70h14v12h12V70h14v26z" fill="#B4533A"/><rect x="344" y="94" width="100" height="8" fill="#8A3A27"/>
+      <rect x="384" y="226" width="20" height="34" rx="10" fill="#5A2418"/><rect x="384" y="282" width="20" height="30" rx="10" fill="#5A2418"/>
+      <path d="M374 380v-34a20 20 0 0 1 40 0v34z" fill="#3A1810"/>
+      <circle cx="394" cy="158" r="30" fill="#FDF9EE" stroke="#16233F" stroke-width="4"/>
+      <g stroke="#16233F" stroke-width="2"><path d="M394 132v6M394 178v6M368 158h6M414 158h6"/></g>
+      <path id="hH" d="M394 158V142" stroke="#16233F" stroke-width="4.5" stroke-linecap="round"/><path id="hM" d="M394 158V134" stroke="#D93A22" stroke-width="3" stroke-linecap="round"/><circle cx="394" cy="158" r="3" fill="#16233F"/>
+    </g>
+    <!-- il duomo e il suo campanile -->
+    <g class="bld">
+      <rect x="880" y="84" width="46" height="296" fill="#D9B38A"/><path d="M876 84h54l-27-40z" fill="#8A6B55"/><rect x="893" y="104" width="20" height="34" rx="10" fill="#5B6C8C"/><rect x="876" y="146" width="54" height="6" fill="#B58E69"/>
+      <rect x="690" y="168" width="190" height="212" fill="#ECE7DD"/><path d="M680 168h210L785 108z" fill="#ECE7DD"/><path d="M680 168h210v10H680z" fill="#CFC8BA"/><path d="M700 162h170L785 118z" fill="#DDD6C8"/>
+      <g fill="#CFC8BA"><rect x="702" y="186" width="14" height="194"/><rect x="748" y="186" width="14" height="194"/><rect x="808" y="186" width="14" height="194"/><rect x="854" y="186" width="14" height="194"/></g>
+      <path d="M768 380v-74a17 17 0 0 1 34 0v74z" fill="#6B4B38"/><circle cx="785" cy="230" r="16" fill="#5B6C8C"/>
+    </g>
+    <!-- il bar, sotto il portico -->
+    <g class="bld">
+      <rect x="456" y="268" width="218" height="20" fill="#16233F"/><text x="565" y="284" text-anchor="middle" font-family="Kaffee,sans-serif" font-weight="700" font-size="19" fill="#fff" letter-spacing="1.5">LANCETTA BAR SNACK</text>
+      <path d="M468 380v-50a30 30 0 0 1 60 0v50zM535 380v-50a30 30 0 0 1 60 0v50zM602 380v-50a30 30 0 0 1 60 0v50z" fill="#3B2A28"/>
+      <g><path d="M462 292h74l10 26h-94z" fill="#D93A22"/><path d="M529 292h74l10 26h-94z" fill="#fff"/><path d="M596 292h74l10 26h-94z" fill="#D93A22"/><path d="M481 292h18l3 26h-24zM615 292h18l3 26h-24z" fill="#fff"/><path d="M548 292h18l3 26h-24z" fill="#D93A22"/></g>
+    </g>
+    <g class="lit" fill="#FFD36B"><path d="M10 236h26v40H10zM122 236h26v40h-26zM234 216h24v40h-24zM482 226h26v40h-26zM582 226h26v40h-26zM632 226h26v40h-26zM992 222h24v40h-24zM1100 240h26v40h-26z"/><path d="M468 380v-50a30 30 0 0 1 60 0v50zM535 380v-50a30 30 0 0 1 60 0v50zM602 380v-50a30 30 0 0 1 60 0v50z" opacity=".85"/><circle cx="394" cy="158" r="28" opacity=".55"/><circle cx="785" cy="230" r="16" opacity=".7"/></g>
+    <!-- selciato e tavolini -->
+    <g class="bld"><rect x="-20" y="380" width="1240" height="40" fill="#D9D4CC"/><path d="M-20 392H1220M-20 406H1220" stroke="#C4BEB3" stroke-width="1.5"/></g>
+    <g fill="#16233F"><path d="M486 372h30v3h-13v18h-4v-18h-13zM553 372h30v3h-13v18h-4v-18h-13zM620 372h30v3h-13v18h-4v-18h-13z"/></g>
+  </svg>
+  <section class="ora fx" style="--i:9" aria-live="polite" aria-labelledby="oh">
+      <h2 id="oh">Colazione</h2>
+      <small id="os">dalle 7:00 alle 11:00</small>
+      <ul id="ol"></ul>
+      <a href="#listino">Tutto il listino</a>
+  </section>
+</header>
+
+<main>
+<section class="lis" id="listino" aria-labelledby="t-lis">
+  <div class="w">
+    <h2 id="t-lis">Il listino, ora per ora</h2>
+    <p class="sub">La giornata del banco ha quattro tempi. Il tramezzino c'è sempre: a Mestre non si discute.</p>
+    <div class="lis__g" id="fasce"></div>
+    <p class="n">Listino d'esempio: voci e prezzi li sostituiamo con i tuoi. Servizio al tavolo in piazza compreso.</p>
+  </div>
+</section>
+
+<section class="pre" id="prenota" aria-labelledby="t-pre">
+  <div class="w">
+    <h2 id="t-pre">Tavolo o vassoio?</h2>
+    <p class="sub">Un tavolo in piazza per il caffè con i colleghi, oppure i tramezzini da portare in ufficio. Scegli, e la richiesta si scrive da sola.</p>
+    <div class="pre__g">
+      <form onsubmit="return false">
+        <fieldset class="q"><legend>Cosa ti serve?</legend><div class="ch" id="cosa"><button type="button" aria-pressed="true" data-v="tf">Un tavolo fuori, in piazza</button><button type="button" aria-pressed="false" data-v="td">Un tavolo dentro</button><button type="button" aria-pressed="false" data-v="va">Un vassoio di tramezzini</button></div></fieldset>
+        <fieldset class="q"><legend>Che giorno?</legend><div class="ch" id="gg"></div></fieldset>
+        <fieldset class="q"><legend>A che ora?</legend><div class="ch" id="hhs"><button type="button" aria-pressed="false">8:00</button><button type="button" aria-pressed="false">10:30</button><button type="button" aria-pressed="true">13:00</button><button type="button" aria-pressed="false">16:00</button><button type="button" aria-pressed="false">18:30</button><button type="button" aria-pressed="false">19:30</button></div></fieldset>
+        <fieldset class="q"><legend id="ql">In quanti siete?</legend><div class="stp"><button type="button" id="me" aria-label="Meno">−</button><output id="qo" aria-live="polite">4 persone</output><button type="button" id="pi" aria-label="Più">+</button></div></fieldset>
+        <div class="q"><label for="nome">A che nome?</label><input id="nome" autocomplete="name" placeholder="Nome e cognome" maxlength="40"></div>
+      </form>
+      <aside class="let" aria-label="La richiesta pronta">
+        <h3>La tua richiesta</h3>
+        <dl><dt>Oggetto:</dt><dd id="sog"></dd></dl>
+        <p id="msg"></p>
+        <a class="btn" id="send" href="#">Apri l'email già scritta</a>
+        <small>Si apre la tua posta con tutto compilato: devi solo premere invia. La conferma arriva per risposta.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="kit" aria-labelledby="t-kit">
+  <div class="w">
+    <h2 id="t-kit">Il kit d'apertura</h2>
+    <p class="sub">Il segno è un orologio fermo sulle tre: le due lancette disegnano la «L» del nome. Sta sull'insegna, sul piattino e sul listino da banco.</p>
+    <div class="kit__g">
+      <figure class="k1">
+        <div class="a">
+          <div style="background:#fff"><div><div class="lg" role="img" aria-label="Proposta di logo, versione chiara"><svg viewBox="0 0 64 64"><use href="#lk"/></svg>Lancetta</div><span class="lgs">bar e snack, piazza Ferretto</span></div></div>
+          <div style="background:var(--verm);color:#fff"><div><div class="lg" role="img" aria-label="Proposta di logo, su rosso" style="--lkf:#D93A22"><svg viewBox="0 0 64 64"><use href="#lk"/></svg>Lancetta</div><span class="lgs">bar e snack, piazza Ferretto</span></div></div>
+        </div>
+        <figcaption><b>Il logo <span class="pp">proposta</span></b>Con il nome vero si ridisegna in pochi giorni.</figcaption>
+      </figure>
+      <figure class="k2">
+        <svg class="il" viewBox="0 0 800 400" role="img" aria-label="L'insegna proposta sotto il portico: fascia con il nome, tende a righe e bandiera rotonda">
+          <rect width="800" height="400" fill="#F0B9A6"/><rect y="0" width="800" height="26" fill="#DFA590"/>
+          <g fill="#5B6C8C"><rect x="90" y="46" width="60" height="70"/><rect x="250" y="46" width="60" height="70"/><rect x="490" y="46" width="60" height="70"/><rect x="650" y="46" width="60" height="70"/></g>
+          <g fill="#fff"><rect x="82" y="116" width="76" height="8"/><rect x="242" y="116" width="76" height="8"/><rect x="482" y="116" width="76" height="8"/><rect x="642" y="116" width="76" height="8"/></g>
+          <rect x="60" y="150" width="680" height="46" fill="#16233F"/>
+          <g fill="#fff" font-family="Kaffee,sans-serif" font-weight="700"><svg x="236" y="155" width="36" height="36" viewBox="0 0 64 64" color="#fff" style="--lkf:#16233F"><use href="#lk"/></svg><text x="282" y="186" font-size="40" letter-spacing="2">LANCETTA</text><text x="470" y="184" font-size="26" font-weight="400" letter-spacing="1">bar e snack</text></g>
+          <rect y="366" width="800" height="34" fill="#D9D4CC"/>
+          <path d="M80 366V268a70 70 0 0 1 140 0v98zM330 366V268a70 70 0 0 1 140 0v98zM580 366V268a70 70 0 0 1 140 0v98z" fill="#3B2A28"/>
+          <path d="M92 366V270a58 58 0 0 1 116 0v96zM342 366V270a58 58 0 0 1 116 0v96zM592 366V270a58 58 0 0 1 116 0v96z" fill="#FFD36B" opacity=".5"/>
+          <g><path d="M70 202h160l14 40H56z" fill="#D93A22"/><path d="M110 202h40l5 40h-50zM190 202h40l14 40h-45z" fill="#fff"/><path d="M320 202h160l14 40H306z" fill="#D93A22"/><path d="M360 202h40l5 40h-50zM440 202h40l14 40h-45z" fill="#fff"/><path d="M570 202h160l14 40H556z" fill="#D93A22"/><path d="M610 202h40l5 40h-50zM690 202h40l14 40h-45z" fill="#fff"/></g>
+          <path d="M275 214v16" stroke="#16233F" stroke-width="4"/><circle cx="275" cy="262" r="34" fill="#fff" stroke="#16233F" stroke-width="4"/><svg x="249" y="236" width="52" height="52" viewBox="0 0 64 64" color="#16233F"><use href="#lk"/></svg>
+          <g fill="#16233F"><path d="M120 352h60v4h-27v10h-6v-10h-27zM370 352h60v4h-27v10h-6v-10h-27zM620 352h60v4h-27v10h-6v-10h-27z"/></g>
+        </svg>
+        <figcaption><b>L'insegna <span class="pp">proposta</span></b>Fascia scura con le lettere chiare, tende a righe e una bandiera rotonda sotto l'arco, che si legge da tutta la piazza. La facciata è disegnata: la rifacciamo sulla foto della tua.</figcaption>
+      </figure>
+      <figure class="k3">
+        <div class="fog"><div>
+          <div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lk"/></svg>Lancetta</div>
+          <dl><dt>7–11</dt><dd>Caffè, cappuccino, brioche</dd><dd class="p">da 1,30</dd><dt>11–15</dt><dd>Tramezzini, toast, panini</dd><dd class="p">da 2,20</dd><dt>15–18</dt><dd>Cioccolata, tè, torte</dd><dd class="p">da 3,50</dd><dt>18–21</dt><dd>Cicchetti e analcolici</dd><dd class="p">da 5,00</dd></dl>
+        </div></div>
+        <figcaption><b>Il listino da banco <span class="pp">proposta</span></b>Un foglio A5 per la cassa e i tavoli, con il codice che apre questa pagina. Cambi un prezzo sul sito e ristampi il foglio.</figcaption>
+      </figure>
+      <figure class="k4">
+        <svg class="il" viewBox="0 0 500 380" role="img" aria-label="Tazzina vista dall'alto con il segno sul piattino e bustina di zucchero">
+          <rect width="500" height="380" fill="#E4EFF8"/>
+          <ellipse cx="205" cy="212" rx="150" ry="150" fill="#16233F" opacity=".12"/>
+          <circle cx="200" cy="200" r="148" fill="#fff" stroke="#16233F" stroke-width="3"/><circle cx="200" cy="200" r="112" fill="none" stroke="#D93A22" stroke-width="5"/>
+          <path d="M268 150c40-26 78 4 60 40c-10 20-34 22-50 14" fill="none" stroke="#16233F" stroke-width="14" stroke-linecap="round"/><path d="M268 150c40-26 78 4 60 40c-10 20-34 22-50 14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="200" cy="200" r="82" fill="#fff" stroke="#16233F" stroke-width="3"/><circle cx="200" cy="200" r="68" fill="#4A2A1B"/><path d="M160 190c20-22 60-22 80 0" fill="none" stroke="#C99A6B" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+          <svg x="96" y="286" width="40" height="40" viewBox="0 0 64 64" color="#16233F"><use href="#lk"/></svg>
+          <g transform="rotate(14 410 250)"><rect x="366" y="170" width="92" height="160" rx="4" fill="#D93A22"/><path d="M366 186h92M366 314h92" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><svg x="388" y="210" width="48" height="48" viewBox="0 0 64 64" color="#fff" style="--lkf:#D93A22"><use href="#lk"/></svg><text x="412" y="286" text-anchor="middle" font-family="Kaffee,sans-serif" font-weight="700" font-size="22" fill="#fff">zucchero</text></g>
+        </svg>
+        <figcaption><b>Piattino e bustina <span class="pp">proposta</span></b>Il segno a un colore sulle cose che passano di mano in mano.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="dove" aria-labelledby="t-dove" data-dark>
+  <div class="w">
+    <h2 id="t-dove">Ci vediamo in piazza</h2>
+    <div class="dove__g">
+      <div>
+        <h3>Piazza Ferretto, Mestre</h3>
+        <p>Nel salotto pedonale di Mestre, tra la torre e il duomo. Qui mettiamo il numero civico, la mappa che apre il navigatore e il telefono del bar.</p>
+        <a class="btn" href="#prenota">Chiedi un tavolo</a>
+      </div>
+      <ul aria-label="Orari d'esempio">
+        <li><span>Da lunedì a giovedì</span><span>7:00 – 20:30</span></li>
+        <li><span>Venerdì e sabato</span><span>7:00 – 21:00</span></li>
+        <li><span>Domenica</span><span>8:00 – 20:30</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Chi passa in piazza trova il bar anche sul telefono.</h2>
+    <ul>
+      <li><b>Il sito</b>Listino per fasce orarie, orari e mappa in una pagina leggera, che si apre anche dal codice sul tavolo.</li>
+      <li><b>Richieste già scritte</b>Tavoli e vassoi arrivano per email con giorno, ora e quantità; se preferisci, su WhatsApp.</li>
+      <li><b>Lo aggiorni tu</b>Prezzi, voci e orari si cambiano dal telefono, e il listino da banco si ristampa uguale.</li>
+      <li><b>Logo e insegna, di persona</b>Siamo a Rovigo, a un'ora da Mestre: passiamo in piazza a vedere la facciata e rifiniamo il segno con il nome vero.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il nuovo bar di piazza Ferretto. «Lancetta» è un nome provvisorio; listino, prezzi e orari sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},de=document.documentElement,hero=$('hero');
+  var F=[
+    {a:7,z:11,n:'Colazione',r:'È l\'ora della colazione.',v:[['Caffè','1,30'],['Cappuccino','1,70'],['Brioche vuota, crema o pistacchio','1,50'],['Spremuta d\'arancia','4,00'],['Toast del mattino','4,50']]},
+    {a:11,z:15,n:'Pranzo veloce',r:'È l\'ora del tramezzino.',v:[['Tramezzino, sei gusti al giorno','2,20'],['Toast farcito','5,00'],['Panino del giorno','6,00'],['Insalatona','9,00'],['Piatto freddo della casa','10,00']]},
+    {a:15,z:18,n:'Merenda',r:'È l\'ora della merenda.',v:[['Cioccolata calda','4,00'],['Tè e infusi','3,50'],['Fetta di torta','4,50'],['Frullato di frutta','5,00'],['Tramezzino','2,20']]},
+    {a:18,z:21,n:'Aperitivo',r:'È l\'ora dell\'aperitivo.',v:[['Cicchetti, tre pezzi','6,00'],['Tramezzini mignon, quattro','5,00'],['Analcolico della casa','5,00'],['Spritz','4,00'],['Tagliere piccolo','10,00']]}
+  ];
+  function hm(x){return Math.floor(x)+':00'}
+  $('fasce').innerHTML=F.map(function(f,i){return '<div class="fa" data-i="'+i+'"><h3>'+f.n+'<small>dalle '+hm(f.a)+' alle '+hm(f.z)+'</small></h3><ul>'+f.v.map(function(v){return '<li><span>'+v[0]+'</span><span>'+v[1]+' €</span></li>'}).join('')+'</ul></div>'}).join('');
+
+  /* il cielo */
+  var K=[[7,'F6C9B4','FCE9D6'],[9,'BFDDF2','E9F4FB'],[13,'9CCEF2','DDF0FB'],[16.5,'B9D8EE','F6E7C6'],[18.5,'F2B48C','F9DDB4'],[19.75,'7D6AA6','F0A68C'],[21,'1F2A5C','4A4C8C']];
+  function mix(a,b,t){var o='#';for(var i=0;i<6;i+=2){var x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16),v=Math.round(x+(y-x)*t).toString(16);o+=v.length<2?'0'+v:v}return o}
+  var cur=-1,sun=$('sun'),sc=$('scene'),G={w:0,h:0},lastT=7;
+  function geo(){var m=innerWidth<=920;sc.setAttribute('viewBox',m?'318 0 630 400':'0 0 1200 420');var r=sc.getBoundingClientRect(),hr=hero.getBoundingClientRect();G.w=hr.width;G.hz=r.top-hr.top+r.height*.9;G.top=m?96:110;setT(lastT)}
+  function setT(t){
+    var i=0;while(i<K.length-2&&t>K[i+1][0])i++;var k=(t-K[i][0])/(K[i+1][0]-K[i][0]);k=U.clamp(k,0,1);
+    hero.style.setProperty('--sky1',mix(K[i][1],K[i+1][1],k));hero.style.setProperty('--sky2',mix(K[i][2],K[i+1][2],k));
+    hero.style.setProperty('--night',(U.map(t,18.2,20.6)*.6).toFixed(3));hero.style.setProperty('--lit',U.map(t,18,19.6).toFixed(3));
+    hero.style.setProperty('--fg',t>=19.5?'#FFFFFF':'#16233F');
+    lastT=t;var a=U.map(t,6.2,20.4)*Math.PI,x=G.w/2-Math.min(G.w*.4,520)*Math.cos(a),y=G.hz+40-(G.hz+40-G.top)*Math.sin(a);
+    sun.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    $('moon').style.opacity=U.map(t,19.6,20.6).toFixed(2);
+    $('hH').setAttribute('transform','rotate('+((t%12)*30).toFixed(1)+' 394 158)');$('hM').setAttribute('transform','rotate('+((t%1)*360).toFixed(1)+' 394 158)');
+    var h=Math.floor(t+1e-6),m=Math.round((t-h)*60);if(m===60){h++;m=0}
+    $('hh').textContent=h+':'+(m<10?'0':'')+m;
+    var f=t<11?0:t<15?1:t<18?2:3;
+    if(f!==cur){cur=f;var d=F[f];$('oh').textContent=d.n;$('os').textContent='dalle '+hm(d.a)+' alle '+hm(d.z);$('rd').textContent=d.r;
+      $('ol').innerHTML=d.v.map(function(v){return '<li><span>'+v[0]+'</span><span>'+v[1]+' €</span></li>'}).join('');
+      [].forEach.call($('fasce').children,function(x,j){x.classList.toggle('now',j===f)})}
+  }
+  var inp=$('t'),now=new Date(),nt=now.getHours()+Math.round(now.getMinutes()/15)/4,target=(nt>=7&&nt<=21)?nt:9.5;
+  inp.addEventListener('input',function(){run=0;var v=+inp.value;setT(v);inp.setAttribute('aria-valuetext','ore '+$('hh').textContent)});
+  /* all'apertura il sole sale dalle 7 fino all'ora di adesso */
+  var run=0;
+  function rise(){if(U.reduce){inp.value=target;setT(target);return}
+    run=1;var t0=performance.now(),D=1900;(function f(n){if(!run)return;var k=U.clamp((n-t0)/D,0,1),v=7+(target-7)*U.out(k);v=Math.round(v*4)/4;inp.value=v;setT(v);if(k<1)requestAnimationFrame(f);else{run=0;inp.setAttribute('aria-valuetext','ore '+$('hh').textContent)}})(t0)}
+  geo();addEventListener('resize',geo);
+  if(de.classList.contains('is-in'))rise();else{var mo=new MutationObserver(function(){if(de.classList.contains('is-in')){mo.disconnect();setTimeout(rise,350)}});mo.observe(de,{attributes:true,attributeFilter:['class']})}
+
+  /* la richiesta */
+  var GN=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MN=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var days=[],d=new Date();d.setHours(12,0,0,0);for(var i=0;i<5;i++){days.push(new Date(d));d.setDate(d.getDate()+1)}
+  $('gg').innerHTML=days.map(function(x,i){return '<button type="button" aria-pressed="'+(i===1)+'" data-i="'+i+'">'+(i===0?'Oggi':i===1?'Domani':GN[x.getDay()].charAt(0).toUpperCase()+GN[x.getDay()].slice(1)+' '+x.getDate())+'</button>'}).join('');
+  var st={c:'tf',g:1,p:4,z:20};
+  function press(box,b){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)})}
+  function msg(){
+    var x=days[st.g],dl=GN[x.getDay()]+' '+x.getDate()+' '+MN[x.getMonth()],o=$('hhs').querySelector('[aria-pressed=true]').textContent,n=$('nome').value.trim(),va=st.c==='va';
+    $('ql').textContent=va?'Quanti tramezzini?':'In quanti siete?';$('qo').textContent=va?st.z+' pezzi':st.p+(st.p===1?' persona':' persone');
+    var s=va?'Vassoio di '+st.z+' tramezzini per '+dl+', ore '+o:'Tavolo per '+st.p+' '+(st.c==='tf'?'in piazza':'all\'interno')+', '+dl+' alle '+o;
+    var t='Buongiorno,\n'+(va?'vorrei ordinare un vassoio di '+st.z+' tramezzini misti, da ritirare '+dl+' alle '+o+'.':'vorrei prenotare un tavolo '+(st.c==='tf'?'fuori, in piazza,':'all\'interno')+' per '+st.p+(st.p===1?' persona':' persone')+', '+dl+' alle '+o+'.')+'\nMi confermate per risposta?\n\nGrazie'+(n?',\n'+n:'');
+    $('sog').textContent=s;$('msg').textContent=t;
+    $('send').href='mailto:eihospitality26@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(t);
+  }
+  $('cosa').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);st.c=b.getAttribute('data-v');msg()});
+  $('gg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);st.g=+b.getAttribute('data-i');msg()});
+  $('hhs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);msg()});
+  $('me').onclick=function(){if(st.c==='va')st.z=Math.max(10,st.z-10);else st.p=Math.max(1,st.p-1);msg()};
+  $('pi').onclick=function(){if(st.c==='va')st.z=Math.min(120,st.z+10);else st.p=Math.min(24,st.p+1);msg()};
+  $('nome').addEventListener('input',msg);
+  msg();
+})();
+</script>
+</body>
+</html>
