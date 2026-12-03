@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stampati coordinati · Il Negozietto della Pianta: cartellini, lavagna del giorno, volantino</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Solway;src:url(../lib/fonts/solway-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Solway;src:url(../lib/fonts/solway-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Solway;src:url(../lib/fonts/solway-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Sorgente;src:url(../lib/fonts/source-sans-3-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Rancho;src:url(../lib/fonts/rancho-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--blu:#17409A;--blu2:#0F2C70;--notte:#0E1B3D;--fuga:#DCE5F1;--cielo:#EAF1FB;--burro:#FFD84A;--burro2:#FFF0B0;--rosso:#B8160F;--mirto:#17463A;--mut:#3B4664;
+  --t:Solway,Rockwell,Georgia,serif;--b:Sorgente,system-ui,sans-serif;--m:Rancho,"Comic Sans MS",cursive}
+body{font:400 19px/1.55 var(--b);color:var(--notte);background:var(--cielo)}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:4px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.testa{background:var(--blu);color:#fff;padding:22px 0 44px;border-bottom:3px solid var(--notte)}
+.testa a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:#fff;text-underline-offset:4px}
+.testa h1{font:800 clamp(36px,7vw,68px)/1.02 var(--t);letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
+.testa p{font-size:clamp(20px,2.2vw,23px);max-width:32em;margin-top:16px;color:#E8EEFB}
+.pezzo{padding-block:clamp(44px,7vw,84px);border-bottom:3px solid var(--notte)}
+.pezzo:nth-of-type(even){background:#fff}
+.pezzo__g{display:grid;gap:30px}
+h2{font:800 clamp(30px,4.6vw,46px)/1.08 var(--t);letter-spacing:-.01em}
+.pezzo h2+p{margin-top:12px;max-width:30em}
+.et{font:700 19px/1.2 var(--t);margin-top:24px}
+.scelte{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.scelte button{flex:1 1 130px;min-height:52px;padding:10px 14px;border-radius:10px;border:2.5px solid var(--notte);background:#fff;font:700 17px/1.15 var(--t);cursor:pointer}
+.scelte button[aria-pressed=true]{background:var(--blu);color:#fff}
+.righe{display:grid;gap:8px;margin-top:10px}
+.righe div{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+.righe input{min-height:52px;width:100%;padding:10px 12px;border:2.5px solid var(--notte);border-radius:10px;background:#fff;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;width:100%;margin-top:26px;padding:12px 24px;border-radius:12px;border:3px solid var(--notte);background:var(--burro);color:var(--notte);box-shadow:0 5px 0 var(--notte);font:700 20px/1.2 var(--t);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--notte)}
+.nota{font-size:16.5px;color:var(--mut);margin-top:14px}
+@media (min-width:900px){.pezzo__g{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:60px;align-items:start}.btn{width:auto}}
+
+/* anteprima in scala: i fogli sono in millimetri veri */
+.ante{position:relative;overflow:hidden;border:3px solid var(--notte);box-shadow:6px 7px 0 var(--notte);background:#fff}
+.foglio{position:relative;transform-origin:0 0;background:#fff;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a4{width:210mm;height:297mm}
+.a4o{width:297mm;height:210mm}
+
+/* 1 · cartellini, otto per foglio (A7) */
+.f-cart{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
+.cz{position:relative;border:.3mm dashed #8A93A8;padding:7mm 8mm 0;background:var(--burro);overflow:hidden}
+.f-cart.chiaro .cz{background:#fff}
+.cz strong{display:block;font:800 21pt/1.08 var(--t);max-width:78mm}
+.cz small{display:block;font:400 14.5pt/1.2 var(--b);margin-top:1.5mm}
+.cz em{position:absolute;right:8mm;bottom:11mm;font:400 62pt/1 var(--m);color:var(--rosso);white-space:nowrap}
+.cz em span{font-size:30pt;margin-left:1.5mm}
+.cz u{position:absolute;left:0;right:0;bottom:0;height:9mm;display:flex;align-items:center;justify-content:space-between;padding:0 8mm;background:var(--notte);color:#fff;font:700 9.5pt/1 var(--t);text-decoration:none}
+.cz u i{font:400 9pt var(--b);font-style:normal;color:var(--burro)}
+.cz[data-vuoto] strong{border-bottom:.5mm dotted var(--notte);height:12mm}
+
+/* 2 · lavagna del giorno */
+.f-lav{background:var(--notte);color:#fff;padding:24mm 20mm;font-family:var(--m);display:flex;flex-direction:column}
+.f-lav::before{content:"";position:absolute;inset:8mm;border:1.2mm solid #C9A45C;border-radius:4mm;pointer-events:none}
+.f-lav h3{font:400 92pt/1 var(--m);color:var(--burro);text-align:center}
+.f-lav time{display:block;text-align:center;font-size:30pt;margin-top:2mm}
+.f-lav ul{margin-top:14mm;display:grid;gap:9mm}
+.f-lav li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8mm;align-items:end;font-size:40pt;line-height:1.05;padding-bottom:5mm;border-bottom:.8mm dotted rgba(255,255,255,.5)}
+.f-lav li b{font-weight:400;font-size:50pt;color:var(--burro);white-space:nowrap}
+.f-lav footer{margin-top:auto;text-align:center;font:700 15pt/1.3 var(--t);letter-spacing:.02em}
+.f-lav.chiaro{background:#fff;color:var(--notte)}
+.f-lav.chiaro::before{border-color:var(--notte)}
+.f-lav.chiaro h3,.f-lav.chiaro li b{color:var(--rosso)}
+.f-lav.chiaro li{border-bottom-color:rgba(14,27,61,.5)}
+
+/* 3 · volantino A5, due per foglio */
+.f-vol{display:grid;grid-template-columns:1fr 1fr}
+.vol{position:relative;height:210mm;padding:0 12mm 10mm;display:flex;flex-direction:column;overflow:hidden;background-color:#fff;background-image:linear-gradient(var(--fuga) .5mm,transparent .5mm),linear-gradient(90deg,var(--fuga) .5mm,transparent .5mm);background-size:12.375mm 12.375mm;background-position:50% 0}
+.vol+.vol{border-left:.3mm dashed #8A93A8}
+.vol__t{margin:0 -12mm;height:13mm;background:repeating-linear-gradient(90deg,var(--blu) 0 9mm,#fff 9mm 18mm);position:relative}
+.vol__t::after{content:"";position:absolute;left:0;right:0;top:100%;height:4.5mm;background:radial-gradient(circle at 4.5mm 0,var(--blu) 4.4mm,transparent 4.5mm) 0 0/18mm 4.5mm repeat-x,radial-gradient(circle at 4.5mm 0,#fff 4.4mm,transparent 4.5mm) 9mm 0/18mm 4.5mm repeat-x;filter:drop-shadow(0 .6mm 0 rgba(14,27,61,.25))}
+.vol__s{align-self:flex-start;margin-top:13mm;background:var(--blu);color:#fff;border-radius:3mm;padding:4.5mm 7mm 4mm;text-align:center;font:800 17pt/1.05 var(--t);box-shadow:inset 0 0 0 1.1mm var(--blu),inset 0 0 0 1.7mm #fff,0 1.3mm 0 var(--notte)}
+.vol__s small{display:block;font:400 9pt/1.2 var(--t);letter-spacing:.04em;margin-top:1.5mm}
+.vol h3{font:800 31pt/1 var(--t);letter-spacing:-.02em;margin-top:8mm}
+.vol h3 span{display:table;background:#fff;box-shadow:0 0 0 1.5mm #fff}
+.vol p{font:400 13.5pt/1.4 var(--b);margin-top:5mm;background:#fff;box-shadow:0 0 0 1.5mm #fff}
+.vol ul{margin-top:5mm;display:grid;gap:2.2mm}
+.vol li{font:600 12.5pt/1.3 var(--b);background:var(--burro);border:.5mm solid var(--notte);border-radius:1.5mm;padding:2mm 3.5mm}
+.vol table{margin-top:auto;width:100%;border-collapse:collapse;background:#fff;border:.6mm solid var(--notte)}
+.vol caption{font:800 12pt/1 var(--t);letter-spacing:.14em;color:var(--blu);padding:0 0 2mm;text-align:left;caption-side:top}
+.vol th,.vol td{font:600 11.5pt/1.2 var(--b);padding:1.9mm 3mm;border-top:.3mm solid var(--fuga);text-align:left}
+.vol td{text-align:right}
+.vol__f{margin-top:4mm;background:var(--notte);color:#fff;margin-inline:-12mm;margin-bottom:-10mm;padding:5mm 12mm 6mm}
+.vol__f b{display:block;font:800 16pt/1.1 var(--t);color:var(--burro)}
+.vol__f span{display:block;font:400 10.5pt/1.35 var(--b);margin-top:1.2mm}
+
+.u-end{border-top:0}
+@page a4v{size:A4 portrait;margin:0}
+@page a4o{size:A4 landscape;margin:0}
+@media print{
+  body{background:#fff}
+  .testa,.comandi,.u-end,.u-tag,.u-intro{display:none!important}
+  .pezzo{padding:0;border:0;background:none!important}
+  .w{width:auto;margin:0}.pezzo__g{display:block}
+  .ante{border:0;box-shadow:none;height:auto!important;overflow:visible}
+  .foglio{transform:none!important;break-after:page;break-inside:avoid}
+  .a4{page:a4v}.a4o{page:a4o}
+  body[data-solo] .pezzo{display:none}
+  body[data-solo=cart] #p-cart,body[data-solo=lav] #p-lav,body[data-solo=vol] #p-vol{display:block}
+}
+</style>
+</head>
+<body data-umbra="stampati per Il Negozietto della Pianta" data-note="Proposta di Umbra per Il Negozietto della Pianta: cartellini, lavagna e volantino prendono prodotti, prezzi e orari dalla stessa lista dell'anteprima del sito. Prodotti, prezzi e orari sono d'esempio.">
+
+<header class="testa">
+  <div class="w">
+    <a href="./">Torna al negozio</a>
+    <h1>Gli stampati del Negozietto</h1>
+    <p>Tre cose da stampare, con gli stessi prodotti, prezzi e orari del sito. Scegliete, ritoccate, stampate: cambiato un prezzo, è cambiato dappertutto.</p>
+  </div>
+</header>
+
+<main>
+<section class="pezzo" id="p-cart" aria-labelledby="h-cart">
+  <div class="w pezzo__g">
+    <div class="comandi">
+      <h2 id="h-cart">Cartellini dei prezzi</h2>
+      <p>Otto per foglio A4: si tagliano lungo il tratteggio e si infilano nel portaprezzi.</p>
+      <p class="et" id="e-rep">Di quale banco?</p>
+      <div class="scelte" id="rep" role="group" aria-labelledby="e-rep"></div>
+      <p class="et" id="e-fon">Fondo</p>
+      <div class="scelte" id="fon-c" role="group" aria-labelledby="e-fon"><button type="button" aria-pressed="true" data-v="">Giallo</button><button type="button" aria-pressed="false" data-v="chiaro">Bianco, meno inchiostro</button></div>
+      <button class="btn" type="button" data-stampa="cart">Stampa i cartellini</button>
+      <p class="nota">I posti vuoti restano in bianco, da scrivere a mano.</p>
+    </div>
+    <div class="ante"><div class="foglio a4 f-cart" id="f-cart"></div></div>
+  </div>
+</section>
+
+<section class="pezzo" id="p-lav" aria-labelledby="h-lav">
+  <div class="w pezzo__g">
+    <div class="comandi">
+      <h2 id="h-lav">Lavagna del giorno</h2>
+      <p>Un foglio A4 da mettere in vetrina o sul cavalletto. La data è quella di oggi.</p>
+      <p class="et">Cosa c'è oggi <span style="font:400 16px var(--b)">(riscrivete pure)</span></p>
+      <div class="righe" id="righe"></div>
+      <p class="et" id="e-fl">Fondo</p>
+      <div class="scelte" id="fon-l" role="group" aria-labelledby="e-fl"><button type="button" aria-pressed="true" data-v="">Lavagna scura</button><button type="button" aria-pressed="false" data-v="chiaro">Bianco, meno inchiostro</button></div>
+      <button class="btn" type="button" data-stampa="lav">Stampa la lavagna</button>
+    </div>
+    <div class="ante"><div class="foglio a4 f-lav" id="f-lav"><h3>Oggi al banco</h3><time id="lav-d"></time><ul id="lav-r"></ul><footer>Il Negozietto della Pianta<br><span style="font-weight:400">via Somalia 15</span></footer></div></div>
+  </div>
+</section>
+
+<section class="pezzo" id="p-vol" aria-labelledby="h-vol">
+  <div class="w pezzo__g">
+    <div class="comandi">
+      <h2 id="h-vol">Volantino «Aperti in quartiere»</h2>
+      <p>Formato A5, due per foglio A4: si taglia a metà e si lascia nelle buchette o sul banco.</p>
+      <button class="btn" type="button" data-stampa="vol">Stampa i volantini</button>
+      <p class="nota">Gli orari sono gli stessi della pagina del negozio.</p>
+    </div>
+    <div class="ante"><div class="foglio a4o f-vol" id="f-vol"></div></div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end" data-dark>
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Dal sito alla vetrina, con lo stesso carattere.</h2>
+    <ul>
+      <li><b>Cartellini dei prezzi</b>Con i vostri prodotti veri, pronti da stampare ogni volta che cambia un prezzo.</li>
+      <li><b>Lavagna del giorno</b>Si riscrive dal telefono e si stampa in un minuto.</li>
+      <li><b>Volantino per il quartiere</b>Con indirizzo e orari presi dal sito, sempre aggiornati.</li>
+      <li><b>Insegna coordinata</b>Il disegno della targa pronto per chi la realizza, o il vostro marchio se lo avete già.</li>
+    </ul>
+    <div class="u-end__f"><span>Proposta preparata da Umbra per Il Negozietto della Pianta. Prodotti, prezzi e orari sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+/* DATI: lo stesso blocco sta in index.html */
+var NEG={
+  nome:'Il Negozietto della Pianta',via:'via Somalia 15',citta:'Forlì',email:'ilnegoziettodellapianta@gmail.com',
+  /* minuti dalla mezzanotte, 0 = domenica (orari d'esempio) */
+  orari:{1:[390,1170],2:[390,1170],3:[390,1170],4:[390,1170],5:[390,1170],6:[420,1170],0:[450,750]},
+  reparti:[
+    {id:'bar',nome:'Bar e colazioni',spesa:false,voci:[
+      {id:'caffe',n:'Caffè',u:'al banco',p:1.2},
+      {id:'cappuccino',n:'Cappuccino',u:'al banco',p:1.6},
+      {id:'brioche',n:'Brioche del mattino',u:'l’una',p:1.3},
+      {id:'spremuta',n:'Spremuta d’arancia',u:'il bicchiere',p:3},
+      {id:'toast',n:'Toast caldo',u:'l’uno',p:3.5},
+      {id:'te',n:'Tè o tisana',u:'la tazza',p:2}]},
+    {id:'latteria',nome:'Latteria',spesa:true,voci:[
+      {id:'latte',n:'Latte fresco intero',u:'1 litro',p:1.7,c:['litro','litri'],d:'latte fresco intero'},
+      {id:'yogurt',n:'Yogurt bianco',u:'vasetto da 500 g',p:2.4,c:['vasetto','vasetti'],d:'yogurt bianco'},
+      {id:'burro',n:'Burro',u:'panetto da 250 g',p:3.2,c:['panetto','panetti'],d:'burro'},
+      {id:'ricotta',n:'Ricotta fresca',u:'vaschetta da 250 g',p:2.9,c:['vaschetta','vaschette'],d:'ricotta fresca'},
+      {id:'squacquerone',n:'Squacquerone',u:'vaschetta da 250 g',p:3.9,c:['vaschetta','vaschette'],d:'squacquerone'},
+      {id:'mozzarella',n:'Mozzarella fiordilatte',u:'125 g',p:1.6,c:['mozzarella','mozzarelle'],d:'fiordilatte'},
+      {id:'uova',n:'Uova fresche',u:'confezione da 6',p:2.8,c:['confezione','confezioni'],d:'uova fresche'},
+      {id:'parmigiano',n:'Parmigiano Reggiano',u:'all’etto',p:2.3,c:['etto','etti'],d:'Parmigiano Reggiano'}]},
+    {id:'dispensa',nome:'Pane e dispensa',spesa:true,voci:[
+      {id:'pane',n:'Pane del giorno',u:'pagnotta da 500 g',p:2.2,c:['pagnotta','pagnotte'],d:'pane del giorno'},
+      {id:'piadina',n:'Piadine romagnole',u:'confezione da 5',p:2.9,c:['confezione','confezioni'],d:'piadine romagnole'},
+      {id:'pasta',n:'Pasta di semola',u:'pacco da 500 g',p:1.4,c:['pacco','pacchi'],d:'pasta di semola'},
+      {id:'passata',n:'Passata di pomodoro',u:'bottiglia da 700 g',p:1.9,c:['bottiglia','bottiglie'],d:'passata di pomodoro'},
+      {id:'macinato',n:'Caffè macinato',u:'pacchetto da 250 g',p:4.5,c:['pacchetto','pacchetti'],d:'caffè macinato'},
+      {id:'olio',n:'Olio extravergine',u:'bottiglia da 0,75 l',p:9.8,c:['bottiglia','bottiglie'],d:'olio extravergine'},
+      {id:'biscotti',n:'Biscotti da colazione',u:'sacchetto da 350 g',p:3.2,c:['sacchetto','sacchetti'],d:'biscotti da colazione'}]},
+    {id:'sardegna',nome:'Dalla Sardegna',spesa:true,voci:[
+      {id:'pecorino-s',n:'Pecorino sardo stagionato',u:'all’etto',p:2.6,c:['etto','etti'],d:'pecorino sardo stagionato'},
+      {id:'pecorino-g',n:'Pecorino sardo giovane',u:'all’etto',p:2.2,c:['etto','etti'],d:'pecorino sardo giovane'},
+      {id:'salsiccia',n:'Salsiccia sarda stagionata',u:'al pezzo',p:8.5,c:['pezzo','pezzi'],d:'salsiccia sarda stagionata'},
+      {id:'carasau',n:'Pane carasau',u:'confezione da 250 g',p:3.8,c:['confezione','confezioni'],d:'pane carasau'},
+      {id:'marmellata',n:'Marmellata di arance',u:'vasetto da 300 g',p:5.5,c:['vasetto','vasetti'],d:'marmellata di arance'},
+      {id:'cannonau',n:'Cannonau di una piccola cantina',u:'la bottiglia',p:12,c:['bottiglia','bottiglie'],d:'Cannonau'},
+      {id:'vermentino',n:'Vermentino di una piccola cantina',u:'la bottiglia',p:11,c:['bottiglia','bottiglie'],d:'Vermentino'}]}
+  ],
+  oggi:[
+    {n:'Colazione della Pianta: cappuccino, brioche e spremuta',p:5},
+    {n:'Squacquerone e piadina calda',p:5.5},
+    {n:'Tagliere sardo: pecorino, salsiccia e carasau',p:9},
+    {n:'Pane carasau appena arrivato',p:3.8}],
+  bacheca:[
+    {chi:'Dal Negozietto',t:'Giovedì arriva il pane carasau fresco. Se ne volete, ditecelo: ve lo mettiamo da parte.'},
+    {chi:'Dal Negozietto',t:'La spesa a casa, in quartiere: per chi fa fatica a uscire la portiamo noi. Basta chiedere.'},
+    {chi:'Dal quartiere',t:'Regalo vasi e talee di geranio. Lasciate detto al banco.'},
+    {chi:'Dal Negozietto',t:'Sabato dalle 18 assaggio di pecorini con un calice: il primo aperitivo del Negozietto.'},
+    {chi:'Dal quartiere',t:'Lezioni di chitarra per ragazzi, qui alla Pianta. Il numero è appeso al banco.'}]
+};
+(function(){
+  var $=function(i){return document.getElementById(i)},d=document;
+  var eur=function(v){return v.toFixed(2).replace('.',',')};
+  var ora=function(m){var h=Math.floor(m/60),x=m%60;return h+':'+(x<10?'0':'')+x};
+  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+  var G=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],M=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var now=new Date();
+  function premi(box,fn){box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)});fn(b)})}
+
+  /* cartellini */
+  var rep='latteria';
+  $('rep').innerHTML=[1,2,3,0].map(function(i){var r=NEG.reparti[i];return '<button type="button" data-r="'+r.id+'" aria-pressed="'+(r.id===rep)+'">'+esc(r.nome)+'</button>'}).join('');
+  function cart(){
+    var r=NEG.reparti.filter(function(x){return x.id===rep})[0],h='';
+    for(var i=0;i<8;i++){var v=r.voci[i];
+      h+=v?'<div class="cz"><strong>'+esc(v.n)+'</strong><small>'+esc(v.u)+'</small><em>'+eur(v.p)+'<span>€</span></em><u>'+esc(NEG.nome)+(rep==='sardegna'?'<i>dalla Sardegna</i>':'')+'</u></div>'
+           :'<div class="cz" data-vuoto><strong></strong><u>'+esc(NEG.nome)+'</u></div>'}
+    $('f-cart').innerHTML=h;
+  }
+  premi($('rep'),function(b){rep=b.getAttribute('data-r');cart()});
+  premi($('fon-c'),function(b){$('f-cart').classList.toggle('chiaro',!!b.getAttribute('data-v'))});
+  cart();
+
+  /* lavagna */
+  var L=NEG.oggi.map(function(o){return {n:o.n,p:eur(o.p)}});
+  $('lav-d').textContent=G[now.getDay()]+' '+now.getDate()+' '+M[now.getMonth()];
+  $('righe').innerHTML=L.map(function(o,i){return '<div><input type="text" data-i="'+i+'" data-k="n" value="'+esc(o.n)+'" aria-label="Riga '+(i+1)+': cosa"><input type="text" inputmode="decimal" data-i="'+i+'" data-k="p" value="'+esc(o.p)+'" aria-label="Riga '+(i+1)+': prezzo"></div>'}).join('');
+  function lav(){$('lav-r').innerHTML=L.filter(function(o){return o.n.trim()}).map(function(o){return '<li><span>'+esc(o.n)+'</span>'+(o.p.trim()?'<b>'+esc(o.p)+' €</b>':'')+'</li>'}).join('')}
+  $('righe').addEventListener('input',function(e){var t=e.target;L[+t.getAttribute('data-i')][t.getAttribute('data-k')]=t.value;lav()});
+  premi($('fon-l'),function(b){$('f-lav').classList.toggle('chiaro',!!b.getAttribute('data-v'))});
+  lav();
+
+  /* volantino: gli orari uguali vengono raggruppati */
+  (function(){
+    var ord=[1,2,3,4,5,6,0],gr=[];
+    ord.forEach(function(g){var o=NEG.orari[g],k=o.join('-'),u=gr[gr.length-1];if(u&&u.k===k)u.b=g;else gr.push({k:k,a:g,b:g,o:o})});
+    var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
+    var righe=gr.map(function(x){return '<tr><th scope="row">'+(x.a===x.b?cap(G[x.a]):'Da '+G[x.a]+' a '+G[x.b])+'</th><td>'+ora(x.o[0])+' – '+ora(x.o[1])+'</td></tr>'}).join('');
+    var v='<div class="vol"><div class="vol__t"></div><div class="vol__s">Il Negozietto<br>della Pianta<small>bar, latteria, alimentari</small></div>'
+      +'<h3><span>Abbiamo aperto</span><span>sotto casa vostra.</span></h3>'
+      +'<p>In '+esc(NEG.via)+', alla Pianta: il caffè del mattino, latte e formaggi freschi, e una dispensa di cose buone scelte in Sardegna.</p>'
+      +'<ul><li>La spesa pronta: ce la scrivete, la trovate preparata</li><li>La spesa a casa, in quartiere, su richiesta</li><li>Laboratorio a vista</li></ul>'
+      +'<table><caption>Orario</caption><tbody>'+righe+'</tbody></table>'
+      +'<div class="vol__f"><b>Passate a trovarci</b><span>'+esc(NEG.via.charAt(0).toUpperCase()+NEG.via.slice(1))+', '+esc(NEG.citta)+'<br>'+esc(NEG.email)+'</span></div></div>';
+    $('f-vol').innerHTML=v+v;
+  })();
+
+  /* anteprime in scala */
+  function scala(){[].forEach.call(d.querySelectorAll('.ante'),function(a){var f=a.firstElementChild,w=f.offsetWidth,vol=f.id==='f-vol'&&a.clientWidth<700,s=a.clientWidth/(vol?w/2:w);f.style.transform='scale('+s+')';a.style.height=Math.round(f.offsetHeight*s)+'px'})}
+  scala();addEventListener('resize',scala);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(scala);
+
+  /* stampa di un pezzo solo */
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-stampa]');if(!b)return;d.body.setAttribute('data-solo',b.getAttribute('data-stampa'));window.print()});
+  addEventListener('afterprint',function(){d.body.removeAttribute('data-solo')});
+})();
+</script>
+</body>
+</html>
