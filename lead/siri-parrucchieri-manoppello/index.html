@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SiRi Parrucchieri · Manoppello, nuova sede in via XX Settembre (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Geo;src:url(../lib/fonts/georama-full-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 150%;font-display:swap}
+:root{
+  /* la targa della via: smalto blu, bianco, blu notte; lo zafferano d'Abruzzo per le cose da toccare */
+  --blu:#2434C2; --blu2:#1B279A; --notte:#0D1247; --bianco:#F6F5F0; --cielo:#DCE2FF; --cielo2:#B9C4FF; --zaf:#FFBE2E; --zaf2:#FFD26B; --mut:#4A507A;
+  --f:Geo,system-ui,sans-serif; --pad:clamp(18px,4.6vw,64px);
+}
+html{scroll-padding-top:84px}
+body{font:400 18px/1.55 var(--f);color:var(--notte);background:var(--bianco)}
+:focus-visible{outline:3px solid var(--zaf);outline-offset:3px;border-radius:4px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--f);font-stretch:66%;font-weight:800;line-height:.9;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(46px,7vw,104px)}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 26px;border-radius:999px;border:2px solid transparent;font:700 17px/1.2 var(--f);font-stretch:100%;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.b-zaf{background:var(--zaf);color:var(--notte)}
+.b-zaf:hover{background:var(--zaf2)}
+.b-ln{border-color:#ffffff88;color:#fff}
+.b-ln:hover{background:#fff;color:var(--blu2)}
+.b-blu{background:var(--blu);color:#fff}
+.b-blu:hover{background:var(--blu2)}
+.b-nt{border-color:var(--notte);color:var(--notte)}
+.b-nt:hover{background:var(--notte);color:#fff}
+.es{font-size:15.5px;color:var(--mut)}
+
+/* ---------- barra ---------- */
+.bar{position:sticky;top:0;z-index:50;background:var(--blu);color:#fff}
+.bar .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.nm{display:flex;gap:8px;min-height:44px;align-items:center;text-decoration:none;white-space:nowrap}
+.nm b{font:800 25px/1 var(--f);font-stretch:118%;letter-spacing:-.01em}
+.nm span{font:400 17px/1 var(--f)}
+.bar nav{display:flex;align-items:center;gap:4px}
+.bar nav a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;font-size:16.5px;text-decoration:none}
+.bar nav a.l:hover{text-decoration:underline;text-underline-offset:6px}
+.bar .btn{min-height:44px;padding:6px 20px;font-size:16px;margin-left:8px}
+
+/* ---------- apertura ---------- */
+.hero{background:var(--blu);color:#fff;padding-block:clamp(26px,5vw,64px) clamp(56px,8vw,104px);overflow:hidden}
+.hero h1{font-size:clamp(52px,13.4vw,168px);font-stretch:62.5%;font-weight:800;line-height:.86}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,80px);align-items:center;margin-top:clamp(30px,5vw,64px)}
+.hero .lead{font-size:clamp(18.5px,1.6vw,22px);max-width:40ch;color:#E6E9FF}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.vel{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:22px}
+.vel a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16.5px;text-underline-offset:5px;color:#fff}
+
+/* la targa: prima la vecchia via, poi si gira sulla nuova */
+.tg{position:relative;container-type:inline-size;width:min(100%,560px);justify-self:center;perspective:1300px;transform:rotate(-2.5deg)}
+.tg .in{position:relative;aspect-ratio:2.5/1;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.3,1.35,.45,1) .75s}
+.js .tg .in{transform:rotateX(-180deg)}
+.js.is-in .tg .in{transform:none}
+.fc{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;border-radius:2.6cqw;background:
+  radial-gradient(circle at 5% 13%,#8A8FA8 0 1.1cqw,#5D6283 1.15cqw 1.5cqw,transparent 1.6cqw),radial-gradient(circle at 95% 13%,#8A8FA8 0 1.1cqw,#5D6283 1.15cqw 1.5cqw,transparent 1.6cqw),
+  radial-gradient(circle at 5% 87%,#8A8FA8 0 1.1cqw,#5D6283 1.15cqw 1.5cqw,transparent 1.6cqw),radial-gradient(circle at 95% 87%,#8A8FA8 0 1.1cqw,#5D6283 1.15cqw 1.5cqw,transparent 1.6cqw),var(--bianco);
+  color:var(--notte);box-shadow:inset 0 0 0 1.6cqw var(--bianco),inset 0 0 0 2.2cqw var(--notte),0 3cqw 6cqw -2.4cqw #0009;text-align:center}
+.fc small{font:500 3.5cqw/1 var(--f);font-stretch:100%}
+.fc b{font:700 11.6cqw/1 var(--f);font-stretch:66%;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.fc.old{transform:rotateX(180deg);background-color:#E3E3E0}
+.fc.old b{color:#3B4070}
+.bol{position:absolute;right:-3%;top:-27%;width:27cqw;height:27cqw;border-radius:50%;background:var(--zaf);color:var(--notte);display:grid;place-items:center;text-align:center;font:700 3.7cqw/1.12 var(--f);font-stretch:84%;transform:rotate(11deg);transition:transform .7s cubic-bezier(.3,1.7,.4,1) 1.95s,opacity .2s 1.95s}
+.js .bol{transform:rotate(-30deg) scale(.2);opacity:0}
+.js.is-in .bol{transform:rotate(11deg);opacity:1}
+
+/* ---------- listino e tempi ---------- */
+.sec{padding-block:clamp(64px,9vw,124px)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,50px)}
+.sh p{max-width:40ch;color:var(--mut)}
+.lt{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,5vw,72px);align-items:start}
+.gr + .gr{margin-top:34px}
+.gr h3{font-size:30px;font-stretch:72%;line-height:1;padding-bottom:10px;border-bottom:3px solid var(--notte)}
+.sv{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:62px;padding:10px 0;border:0;border-bottom:1px solid #0D124722;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.sv i{grid-row:1/3;width:30px;height:30px;border-radius:50%;border:2px solid var(--notte);position:relative;transition:background .15s,border-color .15s}
+.sv i::before,.sv i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--notte);transform:translate(-50%,-50%);transition:transform .2s,background .15s}
+.sv i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.sv[aria-pressed=true] i{background:var(--blu);border-color:var(--blu)}
+.sv[aria-pressed=true] i::before{background:#fff;width:8px;transform:translate(-95%,40%) rotate(45deg)}
+.sv[aria-pressed=true] i::after{background:#fff;width:15px;transform:translate(-28%,-50%) rotate(-50deg)}
+.sv b{font-weight:600}
+.sv span{font:700 19px/1.2 var(--f);font-stretch:84%;white-space:nowrap}
+.sv small{grid-column:2/-1;font-size:15.5px;color:var(--mut)}
+.sv:hover b{text-decoration:underline;text-underline-offset:4px}
+.oc{margin-top:22px;color:var(--mut);font-size:16.5px}
+
+.mini{display:none}
+.rp{position:sticky;top:88px;background:var(--cielo);border-radius:22px;padding:clamp(20px,2.6vw,34px)}
+.rp .tot{font:800 clamp(64px,7.4vw,108px)/.86 var(--f);font-stretch:62.5%}
+.rp .ee{margin-top:10px;font-weight:600}
+.rp label{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;font-weight:600}
+.rp select{min-height:46px;padding:6px 12px;border-radius:10px;border:2px solid var(--notte);background:#fff;font:600 17px var(--f)}
+.tl{display:flex;gap:3px;height:46px;margin-top:22px;border-radius:10px;overflow:hidden}
+.tl div{background:var(--blu);min-width:5px;transition:flex-grow .45s cubic-bezier(.3,1,.4,1)}
+.tl div.p{background:repeating-linear-gradient(135deg,var(--cielo2) 0 6px,#fff 6px 12px)}
+.tl div.v{background:#fff;flex:1}
+.lg{margin-top:14px;display:grid;gap:4px;font-size:16px}
+.lg li{display:flex;justify-content:space-between;gap:12px}
+.lg li.p{color:var(--mut)}
+.rp .pz{margin-top:16px;padding-top:14px;border-top:2px solid var(--notte);display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:19px}
+.rp .btn{width:100%;margin-top:18px}
+.rp .btn + .btn{margin-top:10px}
+.rp .es{margin-top:14px}
+
+/* ---------- squadra ---------- */
+.sq{background:var(--notte);color:#fff}
+.sq .sh p{color:#C9CEF0}
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.pe{position:relative;border-radius:22px;padding:clamp(18px,2.2vw,30px);min-height:clamp(300px,34vw,440px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.pe:nth-child(1){background:var(--blu)}
+.pe:nth-child(2){background:var(--zaf);color:var(--notte)}
+.pe:nth-child(3){background:var(--cielo);color:var(--notte)}
+.pe .ini{position:absolute;right:-.04em;top:-.2em;font:900 clamp(220px,30vw,400px)/1 var(--f);font-stretch:62.5%;opacity:.16;pointer-events:none}
+.pe h3{font-size:clamp(40px,4.6vw,62px);position:relative}
+.pe p{position:relative;margin-top:8px;font-weight:600}
+.pe p + p{font-weight:400;font-size:16px;opacity:.86}
+.dal{margin-top:clamp(34px,5vw,64px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center}
+.dal b{font:800 clamp(76px,11vw,160px)/.82 var(--f);font-stretch:62.5%;color:var(--zaf)}
+.dal p{max-width:44ch;font-size:clamp(18px,1.5vw,21px);color:#E6E9FF}
+
+/* ---------- dove e quando ---------- */
+.dv{background:var(--cielo)}
+.dq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:start}
+.dq address{font-style:normal;font:700 clamp(26px,2.8vw,38px)/1.1 var(--f);font-stretch:76%;margin-top:22px}
+.dq address small{display:block;font:400 16px/1.4 var(--f);font-stretch:100%;color:var(--mut);margin-top:8px}
+.az{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ct{display:grid;gap:2px;margin-top:20px}
+.ct a{display:inline-flex;align-items:center;min-height:46px;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}
+.or{background:#fff;border-radius:22px;padding:clamp(20px,2.6vw,34px)}
+.or .og{font:800 clamp(30px,3.2vw,44px)/.95 var(--f);font-stretch:66%;margin-bottom:16px}
+.or li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #0D124722;font-size:17px}
+.or li.t{font-weight:700;color:var(--blu2)}
+.or li span:last-child{text-align:right}
+.or .es{margin-top:12px}
+.pie{background:var(--cielo);padding:0 0 96px;font-size:15.5px;color:var(--mut)}
+.pie p{padding-top:24px;border-top:1px solid #0D124733}
+
+@media (max-width:900px){
+  .bar nav a.l{display:none}
+  .hg,.lt,.dq{grid-template-columns:minmax(0,1fr)}
+  .tg{order:-1;margin-top:26px}
+  .hg{margin-top:20px;gap:44px}
+  .rp{position:static}
+  .mini{display:flex;position:sticky;top:64px;z-index:20;margin:0 calc(var(--pad)*-1) 18px;padding:10px var(--pad);background:var(--notte);color:#fff;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}
+  .mini a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--zaf);color:var(--notte);font-weight:700;text-decoration:none;white-space:nowrap}
+  .tre{grid-template-columns:minmax(0,1fr)}
+  .pe{min-height:170px}
+  .pe .ini{font-size:230px;top:-.24em}
+}
+@media (max-width:520px){
+  .nm b{font-size:22px}.nm span{font-size:15.5px}
+  .bar .btn{padding-inline:16px}
+  .btns .btn,.az .btn{width:100%}
+  .dal{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .tg .in{transform:none;transition:none}
+  .js .bol{transform:rotate(11deg);opacity:1;transition:none}
+  .tl div{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Simona Rizzi" data-note="Anteprima preparata da Umbra per SiRi Parrucchieri. Nome, nuova sede, squadra e contatti sono quelli veri; listino, durate, orari e testi sulla squadra sono d’esempio. «Prenota online» apre la vostra scheda di prenotazione attuale.">
+
+<div class="bar"><div class="w">
+  <a class="nm" href="#" aria-label="SiRi Parrucchieri, torna all’inizio"><b>SiRi</b><span>Parrucchieri</span></a>
+  <nav aria-label="Sezioni"><a class="l" href="#listino">Listino e tempi</a><a class="l" href="#squadra">Squadra</a><a class="l" href="#dove">Dove siamo</a><a class="btn b-zaf" href="https://beautyroom.app/siri-parrucchieri" target="_blank" rel="noopener">Prenota</a></nav>
+</div></div>
+
+<header class="hero" data-dark>
+  <div class="w">
+    <h1><span class="ln"><span class="li" style="--i:1">Stesse mani,</span></span><span class="ln"><span class="li" style="--i:2">indirizzo nuovo.</span></span></h1>
+    <div class="hg">
+      <div>
+        <p class="lead fx" style="--i:3">Dal 30 novembre SiRi Parrucchieri è in via XX Settembre, a Manoppello. Simona, Angelica e Taisia sono quelle di sempre: è cambiata solo la porta.</p>
+        <div class="btns fx" style="--i:4"><a class="btn b-zaf" href="https://beautyroom.app/siri-parrucchieri" target="_blank" rel="noopener">Prenota online</a><a class="btn b-ln" href="https://wa.me/393248132184?text=Ciao%20Simona%2C%20vorrei%20prenotare%20un%20appuntamento." target="_blank" rel="noopener">Scrivici su WhatsApp</a></div>
+        <div class="vel fx" style="--i:5"><a href="https://www.google.com/maps/search/?api=1&query=SiRi+Parrucchieri+via+XX+Settembre+Manoppello" target="_blank" rel="noopener">Portami alla nuova sede</a><a href="#listino">Quanto dura il mio appuntamento?</a></div>
+      </div>
+      <div class="tg" aria-hidden="true">
+        <div class="in">
+          <div class="fc"><small>Comune di Manoppello</small><b>via XX Settembre</b></div>
+          <div class="fc old"><small>Comune di Manoppello</small><b>via A. Volta</b></div>
+        </div>
+        <div class="bol">nuova sede<br>dal 30<br>novembre</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec w" id="listino" aria-labelledby="h-l">
+  <div class="sh"><h2 id="h-l">Listino e tempi</h2><p>Tocca quello che vuoi fare: vedi subito quanto tempo ti serve e più o meno quanto spendi. Poi scegli giorno e ora online.</p></div>
+  <div class="mini" aria-hidden="true"><span id="m-t"></span><a href="#riepilogo">Vedi e prenota</a></div>
+  <div class="lt">
+    <div id="lista"></div>
+    <aside class="rp" id="riepilogo" aria-live="polite" aria-label="Il tuo appuntamento">
+      <p class="tot" id="r-t"></p>
+      <p class="ee" id="r-e"></p>
+      <label for="ent">Se entro alle <select id="ent"></select></label>
+      <div class="tl" id="r-b"></div>
+      <ul class="lg" id="r-l"></ul>
+      <p class="pz"><span>Spesa indicativa</span><span id="r-p"></span></p>
+      <a class="btn b-blu" href="https://beautyroom.app/siri-parrucchieri" target="_blank" rel="noopener">Scegli giorno e ora online</a>
+      <a class="btn b-nt" id="r-w" href="https://wa.me/393248132184" target="_blank" rel="noopener">Oppure chiedi su WhatsApp</a>
+      <p class="es">Servizi, durate e prezzi d’esempio. «Online» apre l’agenda che usate già.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec sq" id="squadra" aria-labelledby="h-s" data-dark>
+  <div class="w">
+    <div class="sh"><h2 id="h-s">Chi trovi in salone</h2><p>Quando prenoti puoi chiedere di chi ti segue da sempre.</p></div>
+    <div class="tre">
+      <article class="pe"><span class="ini" aria-hidden="true">S</span><h3>Simona</h3><p>Titolare</p><p>Qui la sua foto e due righe sulle sue specialità.</p></article>
+      <article class="pe"><span class="ini" aria-hidden="true">A</span><h3>Angelica</h3><p>Collaboratrice</p><p>Qui la sua foto e due righe sulle sue specialità.</p></article>
+      <article class="pe"><span class="ini" aria-hidden="true">T</span><h3>Taisia</h3><p>Collaboratrice</p><p>Qui la sua foto e due righe sulle sue specialità.</p></article>
+    </div>
+    <div class="dal"><b>2015</b><p>È l’anno in cui SiRi ha cominciato a Manoppello. Fino a novembre il salone era in via Volta; dal 30 novembre 2026 è in via XX Settembre, con la stessa squadra.</p></div>
+  </div>
+</section>
+
+<section class="sec dv" id="dove" aria-labelledby="h-d">
+  <div class="w dq">
+    <div>
+      <h2 id="h-d">Dove siamo adesso</h2>
+      <address>Via XX Settembre<br>Manoppello (PE)<small>Il numero civico lo aggiungiamo con voi.</small></address>
+      <div class="az">
+        <a class="btn b-blu" href="https://www.google.com/maps/search/?api=1&query=SiRi+Parrucchieri+via+XX+Settembre+Manoppello" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <a class="btn b-nt" href="https://wa.me/?text=SiRi%20Parrucchieri%20ha%20cambiato%20sede%3A%20adesso%20%C3%A8%20in%20via%20XX%20Settembre%2C%20a%20Manoppello.%20Per%20prenotare%3A%20https%3A%2F%2Fbeautyroom.app%2Fsiri-parrucchieri" target="_blank" rel="noopener">Avvisa un’amica del nuovo indirizzo</a>
+      </div>
+      <div class="ct">
+        <a href="https://wa.me/393248132184?text=Ciao%20Simona%2C%20vorrei%20prenotare%20un%20appuntamento." target="_blank" rel="noopener">WhatsApp 324 813 2184</a>
+        <a href="tel:+393248132184">Chiama il 324 813 2184</a>
+        <a href="mailto:siriparrucchieri.simonarizzi@gmail.com?subject=Richiesta%20di%20appuntamento&body=Ciao%20Simona%2C%0Avorrei%20prenotare%20un%20appuntamento.%0A%0AServizio%3A%20%0AGiorno%20e%20orario%20preferiti%3A%20%0ANome%20e%20telefono%3A%20">siriparrucchieri.simonarizzi@gmail.com</a>
+      </div>
+    </div>
+    <div class="or">
+      <p class="og" id="og">Gli orari della settimana</p>
+      <ul id="orari"></ul>
+      <p class="es">Orario continuato. Orari d’esempio.</p>
+    </div>
+  </div>
+</section>
+<footer class="pie"><div class="w"><p>SiRi Parrucchieri di Simona Rizzi, via XX Settembre, Manoppello (PE).</p></div></footer>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di SiRi, con la nuova sede in prima pagina e la prenotazione che usate già.</h2>
+    <ul>
+      <li><b>Sito del salone</b>Una casa vostra, oltre alla pagina Facebook: nuova sede, squadra, listino e orari, fatta per il telefono.</li>
+      <li><b>Prenotazione collegata</b>Il pulsante «Prenota» apre la vostra agenda online attuale, senza cambiare abitudini. In alternativa parte un WhatsApp già scritto.</li>
+      <li><b>Listino con i tempi</b>La cliente vede prima quanto dura e quanto costa. Voci, durate e prezzi li aggiornate voi in un minuto.</li>
+      <li><b>Nuovo indirizzo ovunque</b>Via XX Settembre sul sito, sulla mappa e nel messaggio da girare alle clienti. Dominio e accessi intestati a voi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per SiRi Parrucchieri. Listino, durate, orari e testi sulla squadra sono d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='https://wa.me/393248132184?text=';
+  /* listino d'esempio: l = lavoro, p = posa (minuti), o = ordine in salone */
+  var S=[
+    {g:'Taglio e piega',n:'Piega',l:30,p:0,e:18,o:6,on:1},
+    {g:'Taglio e piega',n:'Taglio donna',l:30,p:0,e:20,o:4,on:1},
+    {g:'Taglio e piega',n:'Taglio uomo',l:25,p:0,e:16,o:4},
+    {g:'Taglio e piega',n:'Taglio bimbi',l:20,p:0,e:12,o:4},
+    {g:'Colore',n:'Ritocco alle radici',l:30,p:35,e:32,o:1,on:1},
+    {g:'Colore',n:'Colore completo',l:40,p:35,e:40,o:1},
+    {g:'Colore',n:'Schiariture o balayage',l:60,p:40,e:65,da:1,o:2},
+    {g:'Colore',n:'Tonalizzante',l:10,p:10,e:15,o:3},
+    {g:'Cura',n:'Trattamento ricostruzione',l:20,p:0,e:15,o:5},
+    {g:'Cura',n:'Maschera e massaggio alla cute',l:15,p:0,e:10,o:5},
+    {g:'Occasioni',n:'Raccolto',l:45,p:0,e:35,da:1,o:7}
+  ];
+  function dur(m){var h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+('0'+r).slice(-2):'')):r+' min'}
+  function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+  var gs=[],html='';S.forEach(function(s){if(gs.indexOf(s.g)<0)gs.push(s.g)});
+  gs.forEach(function(g){html+='<div class="gr"><h3>'+g+'</h3>';
+    S.forEach(function(s,i){if(s.g!==g)return;html+='<button type="button" class="sv" data-i="'+i+'" aria-pressed="'+(!!s.on)+'"><i aria-hidden="true"></i><b>'+s.n+'</b><span>'+(s.da?'da ':'')+s.e+' €</span><small>'+(s.l+s.p)+' minuti'+(s.p?', di cui '+s.p+' di posa':'')+'</small></button>'});
+    html+='</div>'});
+  $('lista').innerHTML=html+'<p class="oc">Sposa e cerimonie: prova e preventivo su appuntamento.</p>';
+  var o='';for(var m=540;m<=1080;m+=30)o+='<option value="'+m+'"'+(m===900?' selected':'')+'>'+hm(m)+'</option>';$('ent').innerHTML=o;
+
+  function draw(){
+    var sel=S.filter(function(s){return s.on}).sort(function(a,b){return a.o-b.o}),tot=0,pos=0,eur=0,da=false,seg=[],lg='';
+    sel.forEach(function(s){tot+=s.l+s.p;pos+=s.p;eur+=s.e;if(s.da)da=true;seg.push({m:s.l});if(s.p)seg.push({m:s.p,p:1});
+      lg+='<li><span>'+s.n+'</span><span>'+s.l+' min</span></li>'+(s.p?'<li class="p"><span>posa, ti rilassi</span><span>'+s.p+' min</span></li>':'')});
+    var st=+$('ent').value,n=sel.length;
+    $('r-t').textContent=n?dur(tot):'0 min';
+    $('r-e').textContent=n?'Entri alle '+hm(st)+', esci verso le '+hm(st+tot)+'.':'Tocca un servizio del listino per cominciare.';
+    $('r-b').innerHTML=n?seg.map(function(x){return '<div'+(x.p?' class="p"':'')+' style="flex-grow:'+x.m+'"></div>'}).join(''):'<div class="v"></div>';
+    $('r-l').innerHTML=lg;
+    $('r-p').textContent=n?(da?'da ':'')+eur+' €':'–';
+    $('m-t').textContent=n?(n===1?'1 servizio':n+' servizi')+', '+dur(tot)+', '+(da?'da ':'')+eur+' €':'Scegli i servizi';
+    var t='Ciao Simona, vorrei prenotare'+(n?': '+sel.map(function(s){return s.n.toLowerCase()}).join(', ')+' (circa '+dur(tot)+').':' un appuntamento.')+'\nQuando avete posto nei prossimi giorni?\nGrazie!';
+    $('r-w').href=WA+encodeURIComponent(t);
+  }
+  $('lista').addEventListener('click',function(e){var b=e.target.closest('.sv');if(!b)return;var s=S[+b.getAttribute('data-i')];s.on=!s.on;b.setAttribute('aria-pressed',!!s.on);draw()});
+  $('ent').addEventListener('change',draw);draw();
+
+  /* orari d'esempio, con oggi in evidenza */
+  var G=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],H={2:[[540,1140]],3:[[540,1140]],4:[[540,1140]],5:[[510,1200]],6:[[480,1080]]};
+  var now=new Date(),td=now.getDay(),mm=now.getHours()*60+now.getMinutes(),x='';
+  [2,3,4,5,6,0,1].forEach(function(k){var h=H[k];x+='<li'+(k===td?' class="t"':'')+'><span>'+G[k].charAt(0).toUpperCase()+G[k].slice(1)+'</span><span>'+(h?hm(h[0][0])+' – '+hm(h[0][1]):'chiuso')+'</span></li>'});
+  $('orari').innerHTML=x;
+  var h=H[td],s='Oggi il salone è chiuso';
+  if(h)s=mm<h[0][0]?'Oggi apriamo alle '+hm(h[0][0]):mm<h[0][1]?'Oggi aperti fino alle '+hm(h[0][1]):'Per oggi abbiamo chiuso';
+  $('og').textContent=s;
+})();
+</script>
+</body>
+</html>
