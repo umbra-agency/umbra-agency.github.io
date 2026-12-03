@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panificio Pasticceria Iob, Mereto di Tomba · il pane di domani e la gubana delle feste, prenotati da qui</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Not;src:url(../lib/fonts/noticia-text-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Not;src:url(../lib/fonts/noticia-text-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Not;src:url(../lib/fonts/noticia-text-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Not;src:url(../lib/fonts/noticia-text-700-italic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+:root{
+  /* medio Friuli a dicembre: il loden, la brina sui campi, la blave (il mais), la segale, la crosta della gubana */
+  --lod:#4C5B42; --lod2:#3A4732; --lod3:#C9D2BF;
+  --bri:#EEF1EC; --bri2:#DDE3DA; --bla:#EDB92B; --bla2:#F6D774;
+  --seg:#2A1E17; --seg2:#5B4A3F; --cro:#B56E2C; --cro2:#7C4619; --car:#FFFFFF;
+  --rule:#2A1E1726;
+  --f:Not,Georgia,serif; --pad:clamp(20px,5vw,64px);
+}
+html{scroll-padding-top:16px}
+body{font:400 17.5px/1.6 var(--f);color:var(--seg);background:var(--bri)}
+:focus-visible{outline:3px solid var(--seg);outline-offset:3px;border-radius:4px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--f);font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,58px)}
+.lead{font-size:clamp(17.5px,1.45vw,20px);max-width:56ch;margin-top:16px}
+.sec{padding-block:clamp(60px,8.5vw,116px)}
+.eg{font-size:15px;font-style:italic;color:var(--seg2);margin-top:12px}
+
+/* ——— testata ——— */
+.hero{background:var(--lod);color:#fff;overflow:clip}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:16px}
+.mark{font:700 23px/1.05 var(--f);letter-spacing:-.01em;text-decoration:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.mark small{font:400 14px/1.2 var(--f);color:var(--lod3);letter-spacing:0}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid #ffffff80;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(12px,4vw,56px);align-items:center;padding-block:clamp(22px,4vw,54px) clamp(44px,6vw,84px)}
+.hero h1{font-size:clamp(42px,6.6vw,92px)}
+.hero h1 .li{padding-bottom:.06em}
+.hero .lead{color:#EEF1E8}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:8px;font:700 17px/1.15 var(--f);text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center}
+.btn.y{background:var(--bla);color:var(--seg);border-color:var(--bla)}
+.btn.o{border-color:#ffffffa6;color:#fff}
+.btn.d{background:var(--seg);color:#fff;border-color:var(--seg)}
+.btn.l{border-color:var(--seg);color:var(--seg);background:transparent}
+.hero :focus-visible{outline-color:var(--bla)}
+.open{margin-top:22px;font-size:16px;color:var(--lod3)}
+.open b{color:#fff}
+
+/* la gubana si arrotola: l'unica animazione della pagina */
+.gub{width:100%;max-width:470px;margin-inline:auto;aspect-ratio:1}
+.gub svg{width:100%;height:100%;overflow:visible}
+.js .gub .coil{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.25,1) .5s}
+.js.is-in .gub .coil{stroke-dashoffset:0}
+.js .gub .sug{opacity:0;transition:opacity 1s ease 2.9s}
+.js.is-in .gub .sug{opacity:1}
+.cap{text-align:center;font-style:italic;font-size:15.5px;color:var(--lod3);margin-top:6px}
+
+/* ——— l'orario del forno ——— */
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px var(--pad) 10px;margin:26px calc(var(--pad)*-1) 0;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;min-width:64px;min-height:62px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--seg);background:var(--car);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 15px/1.1 var(--f);color:var(--seg)}
+.days button b{font-size:21px;line-height:1.15}
+.days button[aria-pressed=true]{background:var(--seg);color:#fff}
+.tt{width:100%;border-collapse:collapse;margin-top:18px;background:var(--car);border-radius:10px;overflow:hidden;table-layout:fixed}
+.tt th,.tt td{padding:0;text-align:center;border-bottom:1px solid var(--rule);height:50px}
+.tt thead th{font:700 14.5px/1 var(--f);height:42px;border-bottom:2px solid var(--seg)}
+.tt th:first-child{text-align:left;padding:8px 8px 8px 14px;width:44%;font:700 16.5px/1.2 var(--f)}
+.tt tbody tr:last-child th,.tt tbody tr:last-child td{border-bottom:0}
+.tt td i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--cro)}
+.tt td.no i{width:7px;height:2px;border-radius:1px;background:var(--bri2)}
+.tt .on{background:var(--bla2)}
+.tt thead .on{background:var(--bla)}
+.pick{margin-top:clamp(28px,4vw,44px)}
+.pick h3{font-size:clamp(24px,2.6vw,32px)}
+.rows{margin-top:14px;border-top:2px solid var(--seg)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.rows b{display:block;font-size:19px;line-height:1.2}
+.rows small{display:block;font-size:15.5px;color:var(--seg2);line-height:1.4}
+.rows small strong{color:var(--seg)}
+.rows li.na b,.rows li.na small{color:#756B63}
+.rows li.na .nt{font-style:italic;font-size:15.5px;color:var(--seg2);max-width:12ch;text-align:right;line-height:1.25}
+.qt{display:flex;align-items:center;gap:2px}
+.qt button{width:46px;height:46px;border-radius:8px;border:1.5px solid var(--seg);background:var(--car);color:var(--seg);font:700 22px/1 var(--f);cursor:pointer}
+.qt output{min-width:30px;text-align:center;font:700 19px/1 var(--f)}
+.pick .rows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,72px)}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+
+/* ——— feste ——— */
+.fe{background:var(--bla)}
+.fe .rows{border-top-color:var(--seg)}
+.fe .rows li{border-bottom-color:#2A1E1740}
+.fe .rows small{color:#3F3027}
+.fe .eg{color:#3F3027}
+.fg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:0 15px;border-radius:8px;border:1.5px solid var(--seg);background:transparent;font:400 16.5px/1.1 var(--f);cursor:pointer;color:var(--seg)}
+.chips button[aria-pressed=true]{background:var(--seg);color:#fff}
+fieldset{border:0;padding:0;margin:26px 0 0;min-width:0}
+legend,.lab{display:block;font:700 16px/1.3 var(--f);margin-bottom:9px;padding:0}
+
+/* ——— il foglietto ——— */
+.sl{background:var(--lod2);color:#fff}
+.sl h2{color:#fff}
+.sl .lead{color:#E3E8DC}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(26px,4vw,44px)}
+.paper{background:var(--car);color:var(--seg);padding:34px clamp(18px,3vw,34px) 30px;position:relative;transform:rotate(-1.2deg);box-shadow:0 26px 40px -30px #000;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100% repeat-x}
+.paper::before{content:"";position:absolute;left:50%;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--lod2)}
+.paper h3{font-size:22px;text-align:center;margin-top:8px}
+.paper pre{font:italic 400 17px/1.55 var(--f);white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0 0;border-top:1.5px dashed var(--seg2);padding-top:14px;min-height:150px}
+.sl input{width:100%;min-height:50px;border:0;border-radius:8px;background:var(--car);padding:10px 14px;font:400 17px/1.3 var(--f);color:var(--seg)}
+.sl .lab{color:#fff}
+.sl :focus-visible{outline-color:var(--bla)}
+.ff{display:grid;gap:16px}
+.fine{font-size:15px;color:#D4DBCB;margin-top:4px}
+.fine a{color:#fff}
+
+/* ——— dove ——— */
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.addr{font:700 clamp(26px,3.2vw,40px)/1.12 var(--f);letter-spacing:-.02em;margin-top:18px}
+.hrs{border-top:2px solid var(--seg);margin-top:20px}
+.hrs li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.hrs li.td{font-weight:700}
+.cta{display:grid;gap:10px;margin-top:24px;max-width:430px}
+.loc{margin-top:34px;padding:20px;background:var(--car);border-radius:10px;border-left:6px solid var(--bla)}
+.loc b{display:block;font-size:19px}
+.foot{padding:24px 0 96px;font-size:15px;color:var(--seg2);border-top:1px solid var(--rule)}
+
+/* pillola del foglietto */
+.pill{position:fixed;right:14px;bottom:14px;z-index:70;display:none;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;background:var(--bla);color:var(--seg);font:700 16px/1 var(--f);text-decoration:none;box-shadow:0 10px 24px -10px #000a}
+.pill.on{display:inline-flex}
+
+@media (max-width:860px){
+  .hg,.og,.fg,.sg,.info,.pick .rows{grid-template-columns:minmax(0,1fr)}
+  .gw{order:-1}
+  .gub{max-width:190px;margin:0}
+  .cap{display:none}
+  .hg{padding-top:6px}
+  .paper{transform:none}
+  .tt th:first-child{font-size:15.5px;padding-left:10px}
+  .mark small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.js .gub .coil{stroke-dashoffset:0;transition:none}.js .gub .sug{opacity:1;transition:none}}
+</style>
+</head>
+<body data-umbra="per il Panificio Iob" data-note="Anteprima preparata da Umbra per il Panificio Pasticceria Iob. Veri: nome, indirizzo, telefono ed email. Orari presi da un elenco pubblico, da confermare. Pani, giorni di sfornata, dolci, prezzi e date sono d'esempio: con i vostri diventa il sito vero.">
+
+<header class="hero" data-dark>
+  <div class="w">
+    <div class="top">
+      <a class="mark" href="#top">Panificio Iob<small>pane e pasticceria a Mereto di Tomba</small></a>
+      <a class="tel" href="tel:+390432865559">0432 865559</a>
+    </div>
+    <div class="hg" id="top">
+      <div>
+        <h1><span class="ln"><span class="li" style="--i:1">Il pane</span></span><span class="ln"><span class="li" style="--i:2">di domani,</span></span><span class="ln"><span class="li" style="--i:3">messo da parte</span></span><span class="ln"><span class="li" style="--i:4">stasera.</span></span></h1>
+        <p class="lead fx" style="--i:5">Scegli il giorno, segni quello che ti serve e l'ordine arriva al forno di via Diaz già scritto. Per le feste, da qui si prenotano anche la gubana e la pinza.</p>
+        <div class="btns fx" style="--i:6"><a class="btn y" href="#pane">Prenota il pane</a><a class="btn o" href="#feste">Dolci delle feste</a></div>
+        <p class="open fx" style="--i:7" id="open"></p>
+      </div>
+      <div class="fx gw" style="--i:2" aria-hidden="true">
+        <div class="gub" id="gub"></div>
+        <p class="cap">La gubana, vista da sopra.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="pane" aria-labelledby="h-p">
+  <div class="w">
+    <div class="og">
+      <div>
+        <h2 id="h-p">Cosa esce dal forno, giorno per giorno.</h2>
+        <p class="lead">Non tutti i pani si fanno tutti i giorni: la segale e il pan di sorc hanno i loro. Tocca il giorno in cui passi e vedi cosa trovi.</p>
+        <p class="eg">Pani, giorni e prezzi sono d'esempio per questa anteprima.</p>
+      </div>
+      <div>
+        <div class="days" id="days" role="group" aria-label="Giorno del ritiro"></div>
+        <table class="tt" id="tt" aria-label="Giorni di sfornata di ogni pane"></table>
+      </div>
+    </div>
+    <div class="pick">
+      <h3 id="pickh" aria-live="polite"></h3>
+      <ul class="rows" id="rows"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec fe" id="feste" aria-labelledby="h-f">
+  <div class="w fg">
+    <div>
+      <h2 id="h-f">La gubana e gli altri dolci delle feste.</h2>
+      <p class="lead">Si fanno su prenotazione, nei giorni prima di Natale e dell'Epifania. Segna quanti te ne servono e quando passi a prenderli.</p>
+      <p class="eg">Dolci, pesi, prezzi e date d'esempio.</p>
+      <fieldset><legend>Quando passi a ritirarli</legend><div class="chips" id="fday"><button type="button" aria-pressed="false">sab 19 dic</button><button type="button" aria-pressed="false">lun 21 dic</button><button type="button" aria-pressed="false">mar 22 dic</button><button type="button" aria-pressed="true">mer 23 dic</button><button type="button" aria-pressed="false">gio 24 dic</button><button type="button" aria-pressed="false">mar 5 gen</button></div></fieldset>
+    </div>
+    <ul class="rows" id="frows"></ul>
+  </div>
+</section>
+
+<section class="sec sl" id="foglietto" aria-labelledby="h-s" data-dark>
+  <div class="w">
+    <h2 id="h-s">Il foglietto per il forno.</h2>
+    <p class="lead">È quello che di solito si lascia al banco, solo che lo scrivi dal telefono. Controlla, metti nome e numero e mandalo.</p>
+    <div class="sg">
+      <div class="paper" aria-live="polite"><h3>Da mettere da parte</h3><pre id="pre"></pre></div>
+      <div class="ff">
+        <div><label class="lab" for="nm">Il tuo nome</label><input id="nm" type="text" autocomplete="name"></div>
+        <div><label class="lab" for="ph">Telefono</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <a class="btn y" id="send" href="mailto:panificioiob@libero.it">Manda il foglietto per email</a>
+        <p class="fine">Si apre la tua posta con l'ordine già scritto per panificioiob@libero.it. Paghi al ritiro. Se fai prima a voce: <a href="tel:+390432865559">0432 865559</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w info" aria-labelledby="h-d">
+  <div>
+    <h2 id="h-d">Dove siamo.</h2>
+    <p class="addr">Via Diaz 4<br>Mereto di Tomba (UD)</p>
+    <div class="cta">
+      <a class="btn d" href="tel:+390432865559">Chiama lo 0432 865559</a>
+      <a class="btn l" href="mailto:panificioiob@libero.it?subject=Informazioni">panificioiob@libero.it</a>
+      <a class="btn l" href="https://www.google.com/maps/search/?api=1&query=Panificio+Pasticceria+Iob+via+Diaz+4+Mereto+di+Tomba" target="_blank" rel="noopener">Apri sulla mappa</a>
+    </div>
+  </div>
+  <div>
+    <h2>Quando.</h2>
+    <ul class="hrs" id="hrs"></ul>
+    <p class="eg">Orari da confermare con il panificio.</p>
+    <div class="loc"><b>Hai un bar, una trattoria, un agriturismo?</b>Il pane si può fissare una volta per tutta la settimana. <a href="mailto:panificioiob@libero.it?subject=Fornitura%20di%20pane%20per%20il%20nostro%20locale&body=Buongiorno%2C%20vorrei%20informazioni%20per%20una%20fornitura%20fissa%20di%20pane.%0A%0ALocale%3A%20%0AComune%3A%20%0AQuantit%C3%A0%20indicativa%20al%20giorno%3A%20%0AGiorni%20di%20consegna%20o%20ritiro%3A%20%0A%0AGrazie">Scrivici per una fornitura</a>.</div>
+  </div>
+</section>
+<div class="w foot">Panificio Pasticceria Iob Ivan e C. s.a.s. · Via Diaz 4, 33036 Mereto di Tomba (UD) · P. IVA 02287200303</div>
+</main>
+
+<a class="pill" id="pill" href="#foglietto">Foglietto · <span id="pn">0</span></a>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del forno, con le prenotazioni che arrivano già scritte.</h2>
+    <ul>
+      <li><b>Sito completo</b>Pani, dolci, orari e contatti in una pagina chiara, pensata per chi la apre dal telefono la sera prima.</li>
+      <li><b>Prenotazione del pane e delle feste</b>Il cliente sceglie giorno e quantità: vi arriva un'email ordinata, con nome e telefono, da mettere sul banco.</li>
+      <li><b>Contenuti che cambiate voi</b>Giorni di sfornata, prezzi, dolci di stagione e chiusure si aggiornano in un minuto, senza chiamare nessuno.</li>
+      <li><b>Marchio e insegna, se servono</b>Se volete, disegniamo anche il segno del panificio per sacchetti, vetrina e carta.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il Panificio Pasticceria Iob. Pani, giorni di sfornata, dolci, prezzi e date sono d'esempio; nome, indirizzo e contatti sono i vostri, gli orari vengono da un elenco pubblico.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},MAIL='panificioiob@libero.it';
+  var WD=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],W3=['dom','lun','mar','mer','gio','ven','sab'],MO=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  function eur(v){return '€\u00a0'+v.toFixed(2).replace('.',',')}
+
+  /* ——— la gubana: una spirale di pasta, il ripieno in mezzo ——— */
+  (function(){var p='',n=560,turns=4.35;for(var i=0;i<=n;i++){var t=i/n,a=t*turns*2*Math.PI-1.2,r=10+t*152;p+=(i?'L':'M')+(200+Math.cos(a)*r).toFixed(1)+' '+(200+Math.sin(a)*r).toFixed(1)}
+    var s='<svg viewBox="0 0 400 400"><circle cx="200" cy="204" r="190" fill="#3A4732"/><circle cx="200" cy="200" r="184" fill="#EEF1EC"/><circle cx="200" cy="200" r="176" fill="none" stroke="#C9D2BF" stroke-width="1.5"/>'+
+      '<path class="coil" pathLength="1" d="'+p+'" fill="none" stroke="#7C4619" stroke-width="36" stroke-linecap="round"/>'+
+      '<path class="coil" pathLength="1" d="'+p+'" fill="none" stroke="#C9822F" stroke-width="29" stroke-linecap="round"/>'+
+      '<path class="coil" pathLength="1" d="'+p+'" fill="none" stroke="#E0A552" stroke-width="12" stroke-linecap="round" transform="translate(-2 -3)" opacity=".7"/>'+
+      '<path class="coil" pathLength="1" d="'+p+'" fill="none" stroke="#3B2314" stroke-width="3.2" stroke-linecap="round"/><g class="sug" fill="#fff">';
+    for(var k=0;k<120;k++){var a2=k*2.399963,r2=Math.sqrt(k/120)*158;s+='<circle cx="'+(200+Math.cos(a2)*r2).toFixed(1)+'" cy="'+(200+Math.sin(a2)*r2).toFixed(1)+'" r="'+(1+(k%4)*.45).toFixed(2)+'" opacity="'+(.5+(k%3)*.2)+'"/>'}
+    $('gub').innerHTML=s+'</g></svg>'})();
+
+  /* ——— pani d'esempio: d = giorni della settimana in cui si sfornano (1 lun … 6 sab) ——— */
+  var B=[{n:'Filone di grano tenero',f:'500 g',p:2.2,d:[1,2,3,4,5,6]},{n:'Rosette',f:'4 pezzi',p:1.8,d:[1,2,3,4,5,6]},{n:'Pagnotta di segale',f:'500 g, crosta scura e mollica fitta',p:3.4,d:[2,4,6]},{n:'Pane integrale',f:'500 g',p:3,d:[1,3,5]},{n:'Pane alle noci',f:'400 g',p:3.8,d:[3,6]},{n:'Pan di sorc',f:'400 g: mais, segale, fichi secchi e semi di finocchio',p:4.5,d:[5,6]},{n:'Grissini stirati a mano',f:'sacchetto da 250 g',p:3.2,d:[2,4,6]}];
+  B.forEach(function(b){b.q=0});
+  /* i prossimi sei giorni di apertura (domenica chiuso), da domani */
+  var rome=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})),DAYS=[],c=new Date(rome.getFullYear(),rome.getMonth(),rome.getDate());
+  while(DAYS.length<6){c=new Date(c.getFullYear(),c.getMonth(),c.getDate()+1);if(c.getDay()!==0)DAYS.push(c)}
+  var cur=0;
+  function long(d){return WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]}
+  function when(b){return b.d.length===6?'tutti i giorni':'si fa '+b.d.map(function(x){return W3[x]}).join(', ')}
+  function bread(){
+    var wd=DAYS[cur].getDay();
+    $('days').innerHTML=DAYS.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'" aria-label="'+long(d)+'">'+W3[d.getDay()]+'<b>'+d.getDate()+'</b></button>'}).join('');
+    $('tt').innerHTML='<thead><tr><th scope="col">Pane</th>'+[1,2,3,4,5,6].map(function(x){return '<th scope="col" class="'+(x===wd?'on':'')+'">'+W3[x]+'</th>'}).join('')+'</tr></thead><tbody>'+B.map(function(b){return '<tr><th scope="row">'+b.n+'</th>'+[1,2,3,4,5,6].map(function(x){var y=b.d.indexOf(x)>=0;return '<td class="'+(x===wd?'on ':'')+(y?'':'no')+'"><i></i><span style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">'+(y?'sì':'no')+'</span></td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+    $('pickh').textContent='Per '+long(DAYS[cur])+' metti da parte:';
+    $('rows').innerHTML=B.map(function(b,i){var ok=b.d.indexOf(wd)>=0;if(!ok)b.q=0;
+      return '<li class="'+(ok?'':'na')+'"><div><b>'+b.n+'</b><small>'+b.f+' · <strong>'+eur(b.p)+'</strong></small></div>'+(ok?'<div class="qt"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Togli: '+b.n+'">−</button><output>'+b.q+'</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Aggiungi: '+b.n+'">+</button></div>':'<span class="nt">'+when(b)+'</span>')+'</li>'}).join('');
+    slip()}
+  $('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-i');var x=$('days').scrollLeft;bread();$('days').scrollLeft=x});
+  $('rows').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=B[+b.getAttribute('data-i')];x.q=Math.max(0,Math.min(20,x.q+(+b.getAttribute('data-d'))));b.parentNode.querySelector('output').textContent=x.q;slip()});
+
+  /* ——— dolci delle feste, d'esempio ——— */
+  var F=[{n:'Gubana',f:'700 g. Pasta lievitata arrotolata con noci, uvetta, pinoli e un goccio di grappa',p:19,q:0},{n:'Strucchi',f:'vassoio da 12. Il ripieno della gubana in un boccone',p:9.5,q:0},{n:'Pinza dell\'Epifania',f:'600 g. Farina di mais, fichi secchi, uvetta e semi di finocchio',p:11,q:0},{n:'Panettone del forno',f:'1 kg, uvetta e arancia candita',p:28,q:0},{n:'Biscotti di mais',f:'sacchetto da 300 g, da regalare',p:6.5,q:0}];
+  var FD={'sab 19 dic':'sabato 19 dicembre','lun 21 dic':'lunedì 21 dicembre','mar 22 dic':'martedì 22 dicembre','mer 23 dic':'mercoledì 23 dicembre','gio 24 dic':'giovedì 24 dicembre','mar 5 gen':'martedì 5 gennaio'},fd='mer 23 dic';
+  $('frows').innerHTML=F.map(function(b,i){return '<li><div><b>'+b.n+'</b><small>'+b.f+' · <strong>'+eur(b.p)+'</strong></small></div><div class="qt"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Togli: '+b.n+'">−</button><output>0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Aggiungi: '+b.n+'">+</button></div></li>'}).join('');
+  $('frows').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=F[+b.getAttribute('data-i')];x.q=Math.max(0,Math.min(20,x.q+(+b.getAttribute('data-d'))));b.parentNode.querySelector('output').textContent=x.q;slip()});
+  $('fday').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});fd=b.textContent;slip()});
+
+  /* ——— il foglietto ——— */
+  function slip(){
+    var bb=B.filter(function(x){return x.q>0}),ff=F.filter(function(x){return x.q>0}),tot=0,t='',n=0;
+    bb.concat(ff).forEach(function(x){tot+=x.q*x.p;n+=x.q});
+    if(bb.length)t+='Pane per '+long(DAYS[cur])+'\n'+bb.map(function(x){return '• '+x.q+' × '+x.n+' ('+x.f.split(/[,.:]/)[0]+')'}).join('\n')+'\n\n';
+    if(ff.length)t+='Dolci delle feste, ritiro '+FD[fd]+'\n'+ff.map(function(x){return '• '+x.q+' × '+x.n+' ('+x.f.split(/[,.:]/)[0]+')'}).join('\n')+'\n\n';
+    if(!n)t='Il foglietto è ancora vuoto.\nAggiungi il pane o un dolce con il +.\n\n';else t+='Totale indicativo: '+eur(tot)+'\n';
+    var nm=$('nm').value.trim(),ph=$('ph').value.trim();
+    t+='Nome: '+(nm||'…')+'\nTelefono: '+(ph||'…');
+    $('pre').textContent=t;
+    $('pn').textContent=n;$('pill').classList.toggle('on',n>0);
+    var sub=(bb.length?'Pane per '+long(DAYS[cur]):'')+(bb.length&&ff.length?' e ':'')+(ff.length?'dolci delle feste':'');
+    $('send').href='mailto:'+MAIL+'?subject='+encodeURIComponent((sub?'Prenotazione: '+sub:'Prenotazione')+(nm?' · '+nm:''))+'&body='+encodeURIComponent('Buongiorno, vorrei mettere da parte:\n\n'+t+'\n\nPasso a ritirare in via Diaz 4 e pago al ritiro. Attendo conferma, grazie!')}
+  ['nm','ph'].forEach(function(i){$(i).addEventListener('input',slip)});
+  /* la pillola sparisce quando il foglietto è in vista */
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('pill').style.visibility=e[0].isIntersecting?'hidden':''},{threshold:.05}).observe($('foglietto'));
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('pill').style.opacity=e[0].isIntersecting?'0':'';$('pill').style.pointerEvents=e[0].isIntersecting?'none':''},{threshold:.02}).observe(document.querySelector('.u-end'));
+
+  /* ——— orari (elenco pubblico: lun-sab 7:30-13:00, domenica chiuso) ——— */
+  var wd0=rome.getDay(),mins=rome.getHours()*60+rome.getMinutes();
+  $('hrs').innerHTML=[1,2,3,4,5,6,0].map(function(d){return '<li class="'+(d===wd0?'td':'')+'"><span>'+WD[d].charAt(0).toUpperCase()+WD[d].slice(1)+(d===wd0?' · oggi':'')+'</span><span>'+(d===0?'chiuso':'7:30-13:00')+'</span></li>'}).join('');
+  $('open').innerHTML=wd0!==0&&mins>=450&&mins<780?'<b>Aperto adesso</b>, fino alle 13:00.':(wd0!==0&&mins<450?'<b>Apre alle 7:30</b> e chiude alle 13:00.':'<b>Adesso è chiuso.</b> Riapre '+(wd0===6||(wd0===0)?'lunedì':'domani')+' alle 7:30.');
+
+  bread();
+})();
+</script>
+</body>
+</html>
