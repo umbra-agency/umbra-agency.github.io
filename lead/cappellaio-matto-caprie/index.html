@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il Cappellaio Matto, Novaretto di Caprie · pizzeria, cucina e cenone di Capodanno</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Snig;src:url(../lib/fonts/sniglet-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Snig;src:url(../lib/fonts/sniglet-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Itim;src:url(../lib/fonts/itim-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* piazza di paese d'inverno: menta chiara, verde bottiglia, pomodoro, oro del brindisi */
+  --menta:#CFEBDF; --menta2:#A9DAC5; --bott:#10392F; --bott2:#1A4D40; --bott3:#0B2A22; --pom:#C23B22; --pom2:#E2583A;
+  --oro:#EBC15A; --oro2:#F6DC94; --latte:#FAFDFB; --ink:#12271F; --mut:#46605A;
+  --h:Snig,system-ui,sans-serif; --b:Itim,system-ui,sans-serif; --pad:clamp(18px,4.4vw,60px);
+}
+body{font:400 18px/1.55 var(--b);color:var(--ink);background:var(--latte)}
+:focus-visible{outline:3px solid var(--pom);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:16px;border:0;font:800 17px/1.15 var(--h);text-decoration:none;cursor:pointer}
+.b-pom{background:var(--pom);color:#fff;box-shadow:0 4px 0 #8A2614}
+.b-bt{background:var(--bott);color:#fff;box-shadow:0 4px 0 var(--bott3)}
+.b-oro{background:var(--oro);color:var(--bott3);box-shadow:0 4px 0 #B48E2C}
+.b-wa{background:#1E7D46;color:#fff;width:100%;box-shadow:0 4px 0 #125C31}
+.btn:active{transform:translateY(2px);box-shadow:none}
+
+/* testata */
+.hero{background:var(--menta);position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bott);min-height:44px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--h)}
+.brand b span{display:inline-block}
+.brand small{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.wa-top{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--bott);color:#fff;text-decoration:none;font-size:16px;white-space:nowrap}
+.hg{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(16px,4vw,60px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(56px,7vw,100px)}
+.hero h1{font-size:clamp(35px,4.5vw,68px);color:var(--bott)}
+.lead{max-width:44ch;margin-top:22px;font-size:clamp(18px,1.4vw,20px);color:#2E4A42}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pzw{position:relative}
+.pzw svg{width:100%;height:auto;max-height:560px;overflow:visible}
+.tk{position:absolute;left:0;bottom:6%;transform:rotate(-5deg);background:var(--bott);color:#fff;border-radius:14px;padding:12px 16px 12px 18px;font-size:16px;line-height:1.3;box-shadow:0 10px 24px -14px #0B2A22}
+.tk b{display:block;font:800 22px/1.1 var(--h);color:var(--oro)}
+.js .pz .dough{transform:scale(.4);opacity:0}
+.js .pz .sauce,.js .pz .mz,.js .pz .bs,.js .pz .ol{opacity:0;transform:scale(.6)}
+.pz .dough,.pz .sauce,.pz .mz,.pz .bs,.pz .ol{transform-box:fill-box;transform-origin:center}
+.js.is-in .pz .dough{transform:none;opacity:1;transition:transform .9s cubic-bezier(.34,1.4,.64,1) .2s,opacity .3s .2s}
+.js.is-in .pz .sauce{transform:none;opacity:1;transition:transform .8s cubic-bezier(.16,1,.3,1) .55s,opacity .4s .55s}
+.js.is-in .pz .mz,.js.is-in .pz .bs,.js.is-in .pz .ol{transform:none;opacity:1;transition:transform .5s cubic-bezier(.34,1.6,.64,1),opacity .25s;transition-delay:calc(var(--i)*55ms + .9s)}
+.js .pz .slice{transform:none}
+.js.is-in .pz .slice{transform:translate(30px,20px) rotate(7deg);transition:transform .9s cubic-bezier(.34,1.5,.64,1) 1.9s}
+.pz .slice{transform:translate(30px,20px) rotate(7deg)}
+
+/* menu */
+.sec{padding-block:clamp(64px,8vw,116px)}
+.sec h2{font-size:clamp(38px,4.6vw,64px);color:var(--bott)}
+.sub{max-width:56ch;margin-top:12px;color:var(--mut);font-size:clamp(18px,1.3vw,19.5px)}
+.tabs{display:flex;gap:6px;margin-top:30px;background:#E6F3EC;border-radius:18px;padding:5px;width:max-content;max-width:100%}
+.tabs button{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:transparent;font:800 17px var(--h);color:var(--bott);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bott);color:#fff}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,60px);margin-top:26px}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:2px dotted #10392F33;align-items:start}
+.mi h3{font:800 21px/1.2 var(--h);color:var(--ink)}
+.mi p{grid-column:1;color:var(--mut);font-size:16.5px}
+.mi .eu{font:800 20px/1.2 var(--h);color:var(--pom);text-align:right;white-space:nowrap}
+.mi .ad{grid-column:2;grid-row:2;justify-self:end;display:flex;align-items:center;gap:4px}
+.ad button{width:44px;height:44px;border-radius:12px;border:2px solid var(--bott);background:var(--latte);font:800 22px/1 var(--h);color:var(--bott);cursor:pointer}
+.ad button.pl{background:var(--bott);color:#fff}
+.ad output{min-width:24px;text-align:center;font:800 18px var(--h)}
+.note{font-size:15.5px;color:var(--mut);margin-top:22px}
+.mcat{grid-column:1/-1;font:800 15px var(--h);color:var(--pom);margin-top:22px;padding-bottom:4px}
+.mcat:first-child{margin-top:0}
+
+/* capodanno */
+.cap{background:var(--bott);color:#DCEBE4;position:relative;overflow:hidden}
+.cap h2{color:#fff}
+.cap .sub{color:#B5D3C6}
+.cap::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#EBC15A 1.6px,transparent 2px),radial-gradient(circle,#F6DC9466 1.2px,transparent 1.6px);background-size:86px 92px,53px 61px;background-position:0 0,22px 30px;opacity:.35;pointer-events:none}
+.cg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;margin-top:40px}
+.card{background:#FFFCF3;color:var(--ink);border-radius:8px;padding:clamp(22px,3vw,40px);box-shadow:0 30px 60px -30px #000a;transform:rotate(-1.2deg)}
+.card .hd{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.card .hd small{display:block;font-size:15.5px;color:var(--mut)}
+.card .hd b{display:block;font:800 30px/1.1 var(--h);color:var(--bott);margin-top:4px}
+.card h3{font:800 16px var(--h);color:var(--pom);margin-top:20px;text-align:center}
+.card p{text-align:center;font-size:17px;line-height:1.45;margin-top:6px}
+.card .pp{margin-top:22px;padding-top:16px;border-top:2px solid var(--ink);text-align:center;font:800 24px var(--h);color:var(--bott)}
+.card .pp small{display:block;font:400 15.5px var(--b);color:var(--mut);margin-top:4px}
+.cd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cd b{font:800 clamp(56px,7vw,96px)/1 var(--h);color:var(--oro)}
+.cd span{font-size:19px;color:#DCEBE4}
+.facts{margin-top:24px;border-top:1px solid #ffffff2a}
+.facts li{padding:12px 0;border-bottom:1px solid #ffffff2a;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.facts li::before{content:"";width:12px;height:12px;margin-top:7px;border-radius:50%;background:var(--oro)}
+.calc{margin-top:26px;background:var(--bott2);border-radius:20px;padding:clamp(16px,2.4vw,24px)}
+.calc .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0}
+.calc .r small{display:block;color:#B5D3C6;font-size:15px}
+.st{display:inline-flex;align-items:center;gap:4px}
+.st button{width:44px;height:44px;border-radius:12px;border:2px solid #ffffff55;background:transparent;font:800 22px/1 var(--h);color:#fff;cursor:pointer}
+.st output{min-width:30px;text-align:center;font:800 20px var(--h);color:#fff}
+.calc .tt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #ffffff2a;margin-top:8px;padding-top:12px}
+.calc .tt b{font:800 34px var(--h);color:var(--oro)}
+.calc .btn{width:100%;margin-top:14px}
+
+/* prenota */
+.pg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,70px);align-items:start;margin-top:36px}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend,.lb{display:block;font:800 17px var(--h);color:var(--bott);margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid #10392F33;background:#fff;font:400 17px/1.2 var(--b);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bott);border-color:var(--bott);color:#fff}
+.big .chip{min-height:58px;font:800 17px var(--h)}
+.inp{width:100%;min-height:50px;border:2px solid #10392F33;border-radius:14px;background:#fff;padding:10px 14px;font:400 18px var(--b);color:var(--ink)}
+.stb{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #10392F33;border-radius:16px;padding:3px}
+.stb button{width:44px;height:44px;border-radius:12px;border:0;background:var(--menta);font:800 22px/1 var(--h);color:var(--bott);cursor:pointer}
+.stb output{min-width:34px;text-align:center;font:800 20px var(--h)}
+.tkt{position:sticky;top:18px;background:var(--menta);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+.tkt h3{font-size:26px;color:var(--bott)}
+.bub{margin-top:14px;background:#fff;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:16.5px;line-height:1.5;white-space:pre-line}
+.tkt .btn{margin-top:14px}
+.asp{margin-top:4px;background:#fff;border-radius:14px;padding:6px 14px;border:2px dashed #10392F33}
+.asp .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+.hide{display:none!important}
+
+/* dove */
+.dove{background:var(--menta)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.dl{margin-top:22px}
+.dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:2px dotted #10392F33}
+.dl dt{font:800 17px var(--h);color:var(--bott)}
+.dl a{color:var(--ink);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.fac svg{width:100%;height:auto}
+
+@media (max-width:900px){
+  .hg,.cg,.pg,.dg{grid-template-columns:1fr}
+  .pzw{max-width:440px;margin:0 auto;order:-1}
+  .mg{grid-template-columns:1fr}
+  .tkt{position:static}
+  .card{transform:none}
+}
+@media (max-width:560px){
+  .tabs{width:100%}
+  .tabs button{flex:1;padding:0 8px}
+  .dl div{grid-template-columns:1fr;gap:2px}
+  .wa-top span{display:none}
+  .brand small{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .pz *{transition:none!important}
+}
+</style>
+</head>
+<body data-umbra="per Il Cappellaio Matto" data-note="Anteprima preparata da Umbra per Il Cappellaio Matto. Il cenone di San Silvestro è quello che avete pubblicato; pizze, piatti, prezzi del menu e orari sono d'esempio: con il vostro menu diventa il sito vero.">
+
+<header class="hero">
+  <div class="w top">
+    <a class="brand" href="#" aria-label="Il Cappellaio Matto, inizio pagina">
+      <svg viewBox="-26 -26 52 52" aria-hidden="true"><circle r="22" fill="#E3B062"/><circle r="18" fill="#C23B22"/><circle cx="-7" cy="-6" r="4" fill="#FFF7E8"/><circle cx="5" cy="-9" r="3.4" fill="#FFF7E8"/><circle cx="-3" cy="7" r="3.6" fill="#FFF7E8"/><path d="M0 0L22 0A22 22 0 0 1 15.6 15.6Z" fill="#CFEBDF"/><g transform="translate(5 4) rotate(9)"><path d="M0 0L22 0A22 22 0 0 1 15.6 15.6Z" fill="#E3B062"/><path d="M0 0L18 0A18 18 0 0 1 12.7 12.7Z" fill="#C23B22"/><circle cx="11" cy="5" r="3" fill="#FFF7E8"/></g></svg>
+      <span><b>Il Cappellaio <span style="transform:rotate(-4deg)">M</span><span style="transform:rotate(5deg) translateY(1px)">a</span><span style="transform:rotate(-3deg)">t</span><span style="transform:rotate(7deg) translateY(-1px)">t</span><span style="transform:rotate(-6deg)">o</span></b><small>ristorantino pizzeria · Novaretto di Caprie</small></span>
+    </a>
+    <a class="wa-top" href="https://wa.me/393403507585?text=Ciao%2C%20vorrei%20un'informazione." target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp al 340 350 7585"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>340 350 7585</span></a>
+  </div>
+  <div class="w hg">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:1">Pizza, cucina</span></span><span class="ln"><span class="li" style="--i:2">e un Capodanno</span></span><span class="ln"><span class="li" style="--i:3">tranquillo.</span></span></h1>
+      <p class="lead fx" style="--i:4">Il ristorantino pizzeria di piazza del Popolo, a Novaretto. A San Silvestro niente DJ e niente confusione: solo una cena buona e il brindisi a mezzanotte. Prenoti il tavolo, le pizze da portare a casa o il cenone del 31 su WhatsApp, in un minuto.</p>
+      <div class="btns fx" style="--i:5"><a class="btn b-pom" href="#prenota">Prenota un tavolo</a><a class="btn b-bt" href="#capodanno">Il cenone del 31</a></div>
+    </div>
+    <div class="pzw">
+      <svg viewBox="-230 -230 470 470" class="pz" aria-hidden="true">
+        <defs>
+          <clipPath id="cmain"><path id="pmain"/></clipPath>
+          <clipPath id="cslice"><path id="pslice"/></clipPath>
+        </defs>
+        <ellipse cx="10" cy="196" rx="190" ry="22" fill="#10392F" opacity=".12"/>
+        <g clip-path="url(#cmain)" id="gmain"></g>
+        <g class="slice"><g clip-path="url(#cslice)" id="gslice"></g></g>
+      </svg>
+      <div class="tk fx" style="--i:6"><b>31 dicembre</b>cenone a 68 €, tutto compreso</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="menu" aria-labelledby="h-m">
+  <div class="w">
+    <h2 id="h-m">Il menu</h2>
+    <p class="sub">Le pizze dal forno e i piatti della cucina. Con il + metti le pizze nell'ordine da asporto, che trovi più sotto.</p>
+    <div class="tabs" role="tablist" aria-label="Sezioni del menu"><button role="tab" aria-selected="true" aria-controls="mg" data-t="pizze">Pizze</button><button role="tab" aria-selected="false" aria-controls="mg" data-t="cucina">Cucina</button><button role="tab" aria-selected="false" aria-controls="mg" data-t="dolci">Dolci</button></div>
+    <div class="mg" id="mg" role="tabpanel" aria-live="polite"></div>
+    <p class="note">Piatti, ingredienti e prezzi d'esempio: il menu vero lo scrivete voi e lo cambiate quando volete.</p>
+  </div>
+</section>
+
+<section class="sec cap" id="capodanno" aria-labelledby="h-c" data-dark>
+  <div class="w">
+    <h2 id="h-c">Il cenone di San Silvestro</h2>
+    <p class="sub">Giovedì 31 dicembre, a tavola fino al brindisi di mezzanotte. Niente DJ e niente confusione: solo musica di sottofondo.</p>
+    <div class="cg">
+      <article class="card" aria-label="Menu del cenone">
+        <div class="hd"><small>Il Cappellaio Matto · 31 dicembre</small><b>Menu di San Silvestro</b></div>
+        <h3>Antipasti</h3>
+        <p>Battuta al coltello di fassona piemontese con nocciole delle Langhe e cipolla di Tropea caramellata</p>
+        <p>Sfogliatina salata con funghi porcini e taleggio</p>
+        <p>Filetto di salmone al forno su letto di datterino al profumo di liquirizia</p>
+        <h3>Primi</h3>
+        <p>Risotto ai tesori del mare, profumato al lime e sfumato al pinot nero</p>
+        <p>Plin ai tre arrosti</p>
+        <h3>Secondo</h3>
+        <p>Stinco di maiale sfumato alla birra con gâteau di patate</p>
+        <h3>Dolce</h3>
+        <p>Tiramisù al marsala con crema di zabaione</p>
+        <h3>A mezzanotte</h3>
+        <p>Brindisi con pandoro o panettone e spumante</p>
+        <div class="pp">68 € a persona<small>tutto compreso: una bottiglia di vino ogni quattro persone, acqua e caffè</small></div>
+      </article>
+      <div>
+        <div class="cd" id="cd"><b id="cdn">–</b><span id="cdt">giorni al cenone</span></div>
+        <ul class="facts">
+          <li>Adulti 68 € a persona, tutto compreso</li>
+          <li>Bambini da 4 a 10 anni 33 €; fino a 3 anni non pagano</li>
+          <li>Una bottiglia di vino ogni quattro persone, acqua e caffè inclusi</li>
+          <li>A mezzanotte pandoro o panettone e spumante</li>
+        </ul>
+        <div class="calc" aria-labelledby="h-k">
+          <h3 id="h-k" style="font-size:22px;color:#fff">Quanti siete?</h3>
+          <div class="r"><div>Adulti<small>68 € a persona</small></div><div class="st" role="group" aria-label="Adulti"><button type="button" data-c="a" data-d="-1" aria-label="Un adulto in meno">−</button><output id="ca">2</output><button type="button" data-c="a" data-d="1" aria-label="Un adulto in più">+</button></div></div>
+          <div class="r"><div>Bambini da 4 a 10 anni<small>33 € a testa</small></div><div class="st" role="group" aria-label="Bambini da 4 a 10 anni"><button type="button" data-c="b" data-d="-1" aria-label="Un bambino in meno">−</button><output id="cb">0</output><button type="button" data-c="b" data-d="1" aria-label="Un bambino in più">+</button></div></div>
+          <div class="r"><div>Bambini fino a 3 anni<small>non pagano</small></div><div class="st" role="group" aria-label="Bambini fino a 3 anni"><button type="button" data-c="c" data-d="-1" aria-label="Un bimbo in meno">−</button><output id="cc">0</output><button type="button" data-c="c" data-d="1" aria-label="Un bimbo in più">+</button></div></div>
+          <div class="tt"><span>Totale</span><b id="ctot">136 €</b></div>
+          <a class="btn b-oro" href="#prenota" id="tocen">Prenota il cenone</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prenota" aria-labelledby="h-p">
+  <div class="w">
+    <h2 id="h-p">Prenota</h2>
+    <p class="sub">Scegli cosa ti serve: il messaggio si scrive da solo e ci arriva su WhatsApp. Ti rispondiamo noi per la conferma.</p>
+    <div class="pg">
+      <div>
+        <fieldset class="big"><legend>Cosa prenoti</legend><div class="chips" data-g="mode"></div></fieldset>
+        <div id="w-asp" class="hide">
+          <span class="lb">Le tue pizze</span>
+          <div class="asp" id="asp"></div>
+          <div style="height:22px"></div>
+        </div>
+        <fieldset id="w-day"><legend>Che giorno</legend><div class="chips" data-g="day"></div></fieldset>
+        <fieldset id="w-ora"><legend id="l-ora">A che ora</legend><div class="chips" data-g="ora"></div></fieldset>
+        <div id="w-pp" style="margin-bottom:22px"><span class="lb" id="l-pp">Quanti siete</span><div class="stb" role="group" aria-labelledby="l-pp"><button type="button" id="pm" aria-label="Una persona in meno">−</button><output id="pp">2</output><button type="button" id="pl" aria-label="Una persona in più">+</button></div></div>
+        <div style="margin-bottom:18px"><label class="lb" for="nota">Note <span style="font:400 16px var(--b);color:var(--mut)">(seggiolone, intolleranze, un compleanno…)</span></label><input class="inp" id="nota" maxlength="100" placeholder="Per esempio: un seggiolone, una persona celiaca"></div>
+        <div><label class="lb" for="nome">A nome di</label><input class="inp" id="nome" maxlength="40" autocomplete="name" placeholder="Nome e cognome"></div>
+      </div>
+      <div class="tkt" aria-labelledby="h-t">
+        <h3 id="h-t">Il tuo messaggio</h3>
+        <div class="bub" id="msg" aria-live="polite"></div>
+        <a class="btn b-wa" id="send" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Manda su WhatsApp</a>
+        <p class="note" style="margin-top:12px">Preferisci chiamare? <a href="tel:+390119643979" style="color:var(--ink);display:inline-flex;align-items:center;min-height:44px">011 964 3979</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dove" aria-labelledby="h-d">
+  <div class="w dg">
+    <div>
+      <h2 id="h-d">In piazza del Popolo, a Novaretto</h2>
+      <p class="sub" style="color:#2E4A42">Il ristorantino è nella piazza di Novaretto, frazione di Caprie. Per il cenone e per i gruppi meglio prenotare qualche giorno prima.</p>
+      <dl class="dl">
+        <div><dt>Indirizzo</dt><dd>Piazza del Popolo 4, Novaretto di Caprie (TO)</dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/393403507585" target="_blank" rel="noopener">340 350 7585</a></dd></div>
+        <div><dt>Telefono</dt><dd><a href="tel:+390119643979">011 964 3979</a></dd></div>
+        <div><dt>Social</dt><dd><a href="https://www.facebook.com/Ilcappellaimattoristorantino" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/il_cappellaiomattoristorantino/" target="_blank" rel="noopener">Instagram</a></dd></div>
+        <div><dt>Orari</dt><dd>Da martedì a domenica la sera, sabato e domenica anche a pranzo; lunedì chiuso <span style="color:var(--mut)">(orari d'esempio)</span></dd></div>
+      </dl>
+    </div>
+    <div class="fac" aria-hidden="true">
+      <svg viewBox="0 0 520 400">
+        <path d="M0 240C70 150 130 110 190 120S300 60 360 90 470 160 520 170V400H0Z" fill="#A9DAC5"/>
+        <rect x="90" y="150" width="340" height="250" fill="#FAFDFB"/>
+        <path d="M80 150H440L420 120H100Z" fill="#10392F"/>
+        <rect x="110" y="176" width="300" height="56" rx="10" fill="#10392F"/>
+        <text x="260" y="213" text-anchor="middle" font-family="Snig,sans-serif" font-weight="800" font-size="23" fill="#EBC15A">Il Cappellaio Matto</text>
+        <g fill="#C23B22"><path d="M104 262h96v26q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z"/><path d="M320 262h96v26q-12 10-24 0-12 10-24 0-12 10-24 0-12 10-24 0z"/></g>
+        <path d="M128 262h24v26M176 262v26M344 262v26M392 262v26" stroke="#FAFDFB" stroke-width="10" opacity=".5"/>
+        <rect x="116" y="296" width="74" height="104" fill="#CFEBDF" stroke="#10392F" stroke-width="5"/>
+        <rect x="330" y="296" width="74" height="104" fill="#CFEBDF" stroke="#10392F" stroke-width="5"/>
+        <rect x="222" y="262" width="76" height="138" rx="38" ry="38" fill="#10392F"/>
+        <path d="M222 300h76" stroke="#FAFDFB" stroke-width="0"/>
+        <circle cx="286" cy="336" r="5" fill="#EBC15A"/>
+        <g fill="#EBC15A"><circle cx="153" cy="330" r="6"/><circle cx="367" cy="330" r="6"/></g>
+        <text x="500" y="392" text-anchor="end" font-family="Itim,sans-serif" font-size="13" fill="#46605A">insegna d'esempio</text>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del Cappellaio Matto, con le prenotazioni che arrivano già scritte.</h2>
+    <ul>
+      <li><b>Sito su misura</b>Menu, serate speciali e cenoni, con le foto dei vostri piatti e della sala.</li>
+      <li><b>Prenotazioni guidate</b>Tavolo, asporto o cenone: a voi arriva un messaggio completo su WhatsApp.</li>
+      <li><b>Menu aggiornabile</b>Cambiate pizze, piatti e prezzi dal telefono, anche il giorno stesso.</li>
+      <li><b>Logo e insegna</b>Se serve, un'identità tutta vostra per insegna, menu da stampare e cartoni della pizza.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Il Cappellaio Matto. Pizze, piatti, prezzi del menu e orari d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='393403507585';
+  var eur=function(n){return n.toFixed(n%1?2:0).replace('.',',')+' €'};
+  // la pizza della testata: uno spicchio esce dal suo posto
+  (function(){var R=176,a1=12,a2=58,r=function(a){return a*Math.PI/180};
+    function P(a,rr){return (Math.cos(r(a))*rr).toFixed(1)+' '+(Math.sin(r(a))*rr).toFixed(1)}
+    $('pslice').setAttribute('d','M0 0L'+P(a1,R+4)+'A'+(R+4)+' '+(R+4)+' 0 0 1 '+P(a2,R+4)+'Z');
+    $('pmain').setAttribute('d','M0 0L'+P(a2,R+4)+'A'+(R+4)+' '+(R+4)+' 0 1 1 '+P(a1,R+4)+'Z');
+    var s='<g class="dough"><circle r="'+R+'" fill="#E3B062"/><circle r="'+(R-4)+'" fill="#ECC27A"/><circle r="'+(R-20)+'" fill="#F3D9A6"/></g>';
+    var sp='M';for(var i=0;i<=48;i++){var rr=148+Math.sin(i*1.7)*4+Math.cos(i*2.9)*3;sp+=(i?'L':'')+P(i*7.5,rr)}
+    s+='<g class="sauce"><path d="'+sp+'Z" fill="#C23B22"/><path d="'+sp+'Z" fill="none" stroke="#A82F1A" stroke-width="3"/></g>';
+    var M=[[-70,-60,30],[10,-92,26],[78,-40,28],[-100,20,24],[-30,10,32],[54,30,26],[110,70,22],[-50,84,28],[20,104,24],[-118,-20,18],[80,-104,16],[-10,-30,14],[130,0,18]];
+    M.forEach(function(m,i){s+='<g class="mz" style="--i:'+i+'"><path d="M'+(m[0]-m[2])+' '+m[1]+'c0-'+(m[2]*.8)+' '+(m[2]*1.6)+'-'+(m[2]*1.1)+' '+(m[2]*2)+'-'+(m[2]*.2)+'c'+(m[2]*.3)+' '+(m[2]*.9)+'-'+(m[2]*.6)+' '+(m[2]*1.4)+'-'+(m[2]*1.1)+' '+(m[2]*1.2)+'c-'+(m[2]*.6)+'-'+(m[2]*.1)+'-'+(m[2]*.9)+'-'+(m[2]*.4)+'-'+(m[2]*.9)+'-'+(m[2]*1)+'z" fill="#FFF7E8"/></g>'});
+    var B=[[-40,-100,-30],[70,-4,40],[-86,52,120],[30,58,-60],[96,96,10],[-10,-62,80]];
+    B.forEach(function(b,i){s+='<g class="bs" style="--i:'+(i+13)+'"><g transform="translate('+b[0]+' '+b[1]+') rotate('+b[2]+')"><path d="M-20 0C-10-14 10-14 20 0C10 14-10 14-20 0Z" fill="#2F7A3F"/><path d="M-18 0H18" stroke="#1E5A2B" stroke-width="2"/></g></g>'});
+    s+='<g class="ol" style="--i:20"><path d="M-60 -10c30-20 70 0 100-14" fill="none" stroke="#F3C44E" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>';
+    $('gmain').innerHTML=s;$('gslice').innerHTML=s;})();
+
+  // menu d'esempio
+  var MENU={
+    pizze:[['Le classiche',[
+      {n:'Margherita',d:'Pomodoro, fior di latte, basilico',p:6.5},{n:'Marinara',d:'Pomodoro, aglio, origano, olio',p:5.5},
+      {n:'Diavola',d:'Pomodoro, fior di latte, salame piccante',p:8},{n:'Capricciosa',d:'Prosciutto cotto, funghi, carciofini, olive',p:9},
+      {n:'Quattro formaggi',d:'Fior di latte, gorgonzola, toma, grana',p:8.5},{n:'Ortolana',d:'Verdure grigliate e fior di latte',p:8.5}]],
+      ['Le pizze della casa',[
+      {n:'La Matta',d:'Fior di latte, patate al forno, salsiccia e rosmarino',p:9.5},{n:'La Novaretto',d:'Fior di latte, funghi, toma d\'alpeggio, salsiccia',p:10},
+      {n:'La Piazza',d:'Pomodorini, burrata a fine cottura, basilico',p:10.5},{n:'Calzone',d:'Ripieno di ricotta, prosciutto cotto e fior di latte',p:8.5}]]],
+    cucina:[['Antipasti',[{n:'Vitello tonnato',d:'Con salsa tonnata della casa',p:10},{n:'Tagliere di salumi e tome',d:'Con grissini e mostarda',p:13}]],
+      ['Primi',[{n:'Plin al sugo d\'arrosto',d:'Pasta ripiena chiusa a mano',p:12},{n:'Tajarin al ragù',d:'Ragù di carne cotto a lungo',p:11},{n:'Gnocchi alla toma',d:'Gnocchi di patate e fonduta leggera',p:11}]],
+      ['Secondi',[{n:'Brasato al vino rosso',d:'Con polenta',p:16},{n:'Stinco al forno',d:'Con patate al rosmarino',p:16}]]],
+    dolci:[['Dolci',[{n:'Bonet',d:'Il budino piemontese al cacao e amaretti',p:5},{n:'Tiramisù',d:'Fatto in casa',p:5},{n:'Panna cotta',d:'Con caramello o frutti di bosco',p:4.5},{n:'Pizza alla Nutella',d:'Da dividere in due',p:7}]]]};
+  var asp={},tab='pizze',ALLP={};
+  MENU.pizze.forEach(function(g){g[1].forEach(function(p){ALLP[p.n]=p;asp[p.n]=0})});
+  function drawMenu(){$('mg').innerHTML=MENU[tab].map(function(g){return '<div class="mcat">'+g[0]+'</div>'+g[1].map(function(p){
+      var add=tab==='pizze'?'<div class="ad">'+(asp[p.n]?'<button type="button" data-p="'+p.n+'" data-d="-1" aria-label="Togli una '+p.n+'">−</button><output>'+asp[p.n]+'</output>':'')+'<button type="button" class="pl" data-p="'+p.n+'" data-d="1" aria-label="Aggiungi una '+p.n+' all\'asporto">+</button></div>':'';
+      return '<div class="mi"><h3>'+p.n+'</h3><span class="eu">'+eur(p.p)+'</span><p>'+p.d+'</p>'+add+'</div>'}).join('')}).join('')}
+  document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;tab=b.getAttribute('data-t');[].forEach.call(this.children,function(c){c.setAttribute('aria-selected',c===b)});drawMenu()};
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;var n=b.getAttribute('data-p');asp[n]=Math.max(0,Math.min(9,asp[n]+ +b.getAttribute('data-d')));
+    if(+b.getAttribute('data-d')>0&&b.closest('.mi')&&st.mode!==1){st.mode=1;sync('mode')}
+    drawMenu();var f=document.querySelector('[data-p="'+n+'"][data-d="'+b.getAttribute('data-d')+'"]');if(f&&b.closest('.mi'))f.focus();upd()});
+  drawMenu();
+
+  // cenone
+  var C={a:2,b:0,c:0};
+  function cen(){$('ca').textContent=C.a;$('cb').textContent=C.b;$('cc').textContent=C.c;$('ctot').textContent=eur(C.a*68+C.b*33);upd()}
+  document.querySelector('.calc').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var k=b.getAttribute('data-c');C[k]=Math.max(k==='a'?1:0,Math.min(20,C[k]+ +b.getAttribute('data-d')));cen()});
+  (function(){var t=new Date(),n=Math.ceil((new Date(2026,11,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+    if(n>1){$('cdn').textContent=n;$('cdt').textContent='giorni al cenone'}else if(n===1){$('cdn').textContent='1';$('cdt').textContent='giorno al cenone: è domani'}else if(n===0){$('cdn').textContent='Stasera';$('cdt').textContent='è il 31'}else{$('cd').classList.add('hide')}})();
+  $('tocen').addEventListener('click',function(){st.mode=2;sync('mode');upd()});
+
+  // prenotazione
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var days=[],d=new Date();for(var i=0;days.length<7&&i<14;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()===1)continue;
+    days.push({l:i===0?'Oggi':i===1?'Domani':GG[x.getDay()].slice(0,3)+' '+x.getDate(),f:GG[x.getDay()]+' '+x.getDate()+' '+MM[x.getMonth()]})}
+  var ORE={0:['19:30','20:00','20:30','21:00','21:30'],1:['19:00','19:30','20:00','20:30','21:00','21:30']};
+  var MODES=['Un tavolo per cena','Pizze da asporto','Il cenone del 31'];
+  var st={mode:0,day:0,ora:2},pp=2;
+  function chips(g,arr){var el=document.querySelector('[data-g="'+g+'"]');el.innerHTML=arr.map(function(t,i){return '<button type="button" class="chip" aria-pressed="'+(i===st[g])+'" data-i="'+i+'">'+t+'</button>'}).join('');
+    el.onclick=function(e){var b=e.target.closest('button');if(!b)return;st[g]=+b.getAttribute('data-i');sync(g);if(g==='mode'){chips('ora',ORE[st.mode===1?1:0]);}upd()}}
+  function sync(g){[].forEach.call(document.querySelector('[data-g="'+g+'"]').children,function(c,i){c.setAttribute('aria-pressed',i===st[g])})}
+  chips('mode',MODES);chips('day',days.map(function(x){return x.l}));chips('ora',ORE[0]);
+  $('pm').onclick=function(){pp=Math.max(1,pp-1);upd()};$('pl').onclick=function(){pp=Math.min(30,pp+1);upd()};
+  ['nota','nome'].forEach(function(i){$(i).addEventListener('input',upd)});
+  function upd(){var m=st.mode,nm=$('nome').value.trim(),nt=$('nota').value.trim(),t='';
+    $('w-asp').classList.toggle('hide',m!==1);$('w-day').classList.toggle('hide',m===2);$('w-ora').classList.toggle('hide',m===2);$('w-pp').classList.toggle('hide',m!==0);
+    $('l-ora').textContent=m===1?'A che ora passi a ritirarle':'A che ora';
+    var ora=ORE[m===1?1:0][Math.min(st.ora,ORE[m===1?1:0].length-1)];
+    if(m===0){t='Ciao! Vorrei prenotare un tavolo al Cappellaio Matto.\nQuando: '+days[st.day].f+', alle '+ora+'\nPersone: '+pp}
+    if(m===1){var L=Object.keys(asp).filter(function(k){return asp[k]}),tot=0;
+      $('asp').innerHTML=L.length?L.map(function(k){tot+=asp[k]*ALLP[k].p;return '<div class="r"><span>'+asp[k]+' × '+k+'</span><span class="ad"><button type="button" data-p="'+k+'" data-d="-1" aria-label="Togli una '+k+'">−</button><button type="button" class="pl" data-p="'+k+'" data-d="1" aria-label="Aggiungi una '+k+'">+</button></span></div>'}).join(''):'<p class="note" style="margin:8px 0">Nessuna pizza ancora: aggiungile dal <a href="#menu" style="color:var(--ink)">menu</a> con il +.</p>';
+      t='Ciao! Vorrei ordinare pizze da asporto:\n'+(L.length?L.map(function(k){return '• '+asp[k]+' × '+k}).join('\n')+'\nTotale indicativo: '+eur(tot):'(scrivo qui quali pizze)')+'\nRitiro: '+days[st.day].f+' alle '+ora}
+    if(m===2){t='Ciao! Vorrei prenotare il cenone di San Silvestro del 31 dicembre.\nAdulti: '+C.a+(C.b?'\nBambini da 4 a 10 anni: '+C.b:'')+(C.c?'\nBambini fino a 3 anni: '+C.c:'')+'\nTotale: '+eur(C.a*68+C.b*33)}
+    if(nt)t+='\nNote: '+nt;t+='\n'+(nm?'A nome di '+nm+'. ':'')+'Grazie!';
+    $('msg').textContent=t;$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  cen();
+})();
+</script>
+</body>
+</html>
