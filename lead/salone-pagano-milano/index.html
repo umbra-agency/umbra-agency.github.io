@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sedici · parrucchieri in viale San Michele del Carso 16, Milano: listino a tempo e prenotazione (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Geo;src:url(../lib/fonts/georama-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 150%;font-display:swap}
+:root{
+  /* la segnaletica della linea rossa: bianco freddo dei pannelli, asfalto, il rosso della M1, la pietra grigia dei palazzi */
+  --neve:#F2F4F3; --bianco:#FFFFFF; --asf:#1E2225; --asf2:#2E3438; --m1:#D8231C; --m1b:#B81B15; --pietra:#D5D9D8; --pietra2:#B4BAB9; --mut:#525A5F;
+  --f:Geo,system-ui,sans-serif; --pad:clamp(18px,4.5vw,64px); --rail:clamp(18px,4.5vw,64px); --in:clamp(34px,4vw,60px);
+}
+html{scroll-padding-top:70px}
+body{font:400 17.5px/1.58 var(--f);font-stretch:100%;color:var(--asf);background:var(--neve)}
+:focus-visible{outline:3px solid var(--m1);outline-offset:3px}
+h1,h2,h3{font-stretch:68%;font-weight:750;line-height:.98;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,84px)}
+p{text-wrap:pretty}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:27px;border:2px solid transparent;font:650 17px/1 var(--f);text-decoration:none;cursor:pointer}
+.btn.r{background:var(--m1);color:#fff}
+.btn.r:hover{background:var(--m1b)}
+.btn.o{border-color:var(--asf);color:var(--asf)}
+.btn.o:hover{background:var(--asf);color:#fff}
+.btn.wa{background:#1B7F45;color:#fff}
+.btn.wa:hover{background:#156838}
+.small{font-size:15px;color:var(--mut)}
+
+/* ---------- testata ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:16px}
+.brand{display:flex;align-items:baseline;gap:10px;min-height:44px;text-decoration:none;font:800 30px/1 var(--f);font-stretch:68%;letter-spacing:.005em}
+.brand span{font:500 13.5px/1 var(--f);font-stretch:100%;color:var(--mut);border:1px solid var(--pietra2);border-radius:12px;padding:5px 9px;transform:translateY(-4px)}
+.top .wa-l{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:16px;text-decoration:none;border-bottom:2px solid var(--m1)}
+.hero{position:relative;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'num line' 'h1 txt';gap:clamp(18px,2.6vw,36px) clamp(12px,5vw,90px);align-items:end;padding-block:clamp(4px,1.4vw,18px) clamp(48px,6vw,84px)}
+.num{grid-area:num}.hero h1{grid-area:h1}.txt{grid-area:txt}.line{grid-area:line;align-self:center}
+.num{font:800 clamp(230px,29vw,400px)/.8 var(--f);font-stretch:62.5%;letter-spacing:-.04em;margin-left:-.04em;color:var(--asf);padding:0 0 .06em;margin-bottom:0}
+.hero h1{font-size:clamp(34px,4.2vw,60px);font-weight:700;max-width:15ch}
+.hero .lead{font-size:clamp(18px,1.45vw,21px);color:var(--mut);max-width:40ch}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.line{width:100%;height:auto;overflow:visible}
+.line text{font-family:var(--f);fill:var(--asf)}
+.line .st{font-size:13px;font-weight:450}
+.line .stb{font-size:17px;font-weight:750;font-stretch:75%}
+.line .cap{font-size:13.5px;font-weight:450;fill:var(--mut)}
+.line .trk{fill:none;stroke:var(--m1);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.65,0,.2,1) .15s}
+.line .trk.b{transition-delay:1.25s;transition-duration:.7s}
+.line .dot{fill:#fff;stroke:var(--asf);stroke-width:3;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--k)*.33s + .35s)}
+.line .lb{opacity:0;transition:opacity .6s;transition-delay:calc(var(--k)*.33s + .5s)}
+.line .walk{fill:none;stroke:var(--asf);stroke-width:3;stroke-linecap:round;stroke-dasharray:.012 .04;stroke-dashoffset:0;clip-path:inset(0 0 100% 0);transition:clip-path 1s ease 1.9s}
+.line .pin{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.7,.5,1) 2.7s}
+.line .lb.end{transition-delay:3s}
+.is-in .line .trk{stroke-dashoffset:0}
+.is-in .line .dot,.is-in .line .pin{transform:none}
+.is-in .line .lb{opacity:1}
+.is-in .line .walk{clip-path:inset(0)}
+
+/* ---------- la linea della pagina: ogni sezione è una fermata ---------- */
+main{position:relative}
+main::before{content:"";position:absolute;z-index:3;left:max(var(--rail),calc(50vw - 620px + var(--pad)));top:0;bottom:0;width:7px;border-radius:4px;background:var(--m1)}
+.stop{position:relative;padding-block:clamp(60px,8vw,112px)}
+.stop>.w>*{margin-left:var(--in)}
+.stop h2{position:relative}
+.stop h2::before{content:"";position:absolute;z-index:4;left:calc(var(--in)*-1 - 9px);top:.34em;width:25px;height:25px;border-radius:50%;background:#fff;border:4px solid var(--asf);box-sizing:border-box}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:14px 48px;align-items:end;margin-bottom:clamp(26px,3.6vw,48px)}
+.sh p{color:var(--mut);max-width:44ch}
+
+/* ---------- listino + orologio ---------- */
+.mini{position:sticky;top:0;z-index:6;display:none;align-items:center;gap:12px;margin-inline:calc(var(--pad)*-1);padding:8px var(--pad) 8px calc(var(--pad) + var(--in));background:var(--asf);color:#fff;min-height:60px}
+.mini svg{width:40px;height:40px;flex:none}
+.mini b{font:750 22px/1 var(--f);font-stretch:75%}
+.mini span{font-size:15px;color:#C5CDD0}
+.mini a{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--m1);color:#fff;font-weight:650;font-size:15.5px;text-decoration:none}
+.cf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4.5vw,72px);align-items:start}
+.grp+.grp{margin-top:30px}
+.grp h3{font:650 15.5px/1.2 var(--f);font-stretch:100%;color:var(--mut);padding-bottom:10px;border-bottom:2px solid var(--asf)}
+.sv{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:68px;padding:12px 2px;border:0;border-bottom:1px solid var(--pietra2);background:transparent;text-align:left;cursor:pointer}
+.sv i{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--asf);display:grid;place-items:center;transition:background .2s}
+.sv[aria-pressed=true] i{background:var(--m1);border-color:var(--m1)}
+.sv[aria-pressed=true] i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.sv b{font-weight:600;font-size:19px;line-height:1.25}
+.sv small{display:block;font-size:15px;color:var(--mut);font-weight:400}
+.sv .eu{font:750 23px/1 var(--f);font-stretch:75%;text-align:right;white-space:nowrap}
+.sv .eu small{font:450 14px/1.3 var(--f);font-stretch:100%}
+.panel{position:sticky;top:20px;background:var(--asf);color:#EDF0F0;border-radius:28px;padding:clamp(20px,2.6vw,34px);display:grid;gap:22px}
+.dial{position:relative;width:min(100%,300px);margin-inline:auto}
+.dial svg{width:100%;height:auto;overflow:visible}
+.dial .tk{stroke:#5B656A;stroke-width:2}
+.dial .base{fill:none;stroke:#353C41;stroke-width:16}
+.dial .arc{fill:none;stroke-width:16;transition:stroke-dasharray .5s cubic-bezier(.3,.9,.3,1),stroke-dashoffset .5s cubic-bezier(.3,.9,.3,1)}
+.dial text{font-family:var(--f);fill:#9AA5AA;font-size:11.5px;font-weight:500}
+.dial .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .c b{font:800 clamp(44px,6vw,58px)/.9 var(--f);font-stretch:66%;color:#fff}
+.dial .c span{font-size:16px;color:#C5CDD0;margin-top:6px}
+.fit{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;color:#EDF0F0;background:var(--asf2);border-radius:16px;padding:12px 14px}
+.fit i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:#62C48A}
+.fit.no i{background:#F0B33C}
+.panel fieldset{border:0;padding:0;margin:0;min-width:0}
+.panel legend,.panel label{display:block;font-weight:650;font-size:15.5px;margin-bottom:9px;padding:0;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{min-height:46px;padding:0 15px;border-radius:23px;border:1.5px solid #6A757A;background:transparent;color:#EDF0F0;font:500 16px/1 var(--f);cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--asf);font-weight:650}
+.panel input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid #6A757A;background:transparent;color:#fff;padding:0 16px;font-size:17px}
+.panel input::placeholder{color:#9AA5AA}
+.panel :focus-visible{outline-color:#fff}
+.bub{background:#DCF5D2;color:#14251A;border-radius:16px 16px 4px 16px;padding:13px 15px;font-size:15.5px;line-height:1.45;white-space:pre-line}
+.panel .btn{width:100%}
+.panel .small{color:#9AA5AA;text-align:center}
+
+/* ---------- tagli ---------- */
+.cuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.cut{background:var(--pietra);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cut svg{width:100%;height:auto}
+.cut figcaption{background:#fff;padding:11px 13px 13px;font-weight:650;font-size:16.5px;line-height:1.2;flex:1}
+.cut figcaption small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:3px}
+.after{margin-top:20px}
+
+/* ---------- squadra ---------- */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:clamp(10px,1.4vw,18px)}
+.seat{border:2px dashed var(--pietra2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.seat svg{width:54px;height:54px}
+.seat b{font:750 26px/1 var(--f);font-stretch:72%;margin-top:auto}
+.seat span{font-size:15px;color:var(--mut)}
+.join{background:var(--m1);color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.join h3{font-size:clamp(28px,2.6vw,36px)}
+.join p{font-size:16.5px;color:#FFE4E1}
+.join a{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#fff;color:var(--asf);font-weight:650;text-decoration:none}
+.join :focus-visible{outline-color:#fff}
+
+/* ---------- kit apertura ---------- */
+.kit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(12px,1.6vw,20px)}
+.kc{background:#fff;border-radius:22px;padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.kc h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font:650 15.5px/1.2 var(--f);font-stretch:100%;color:var(--mut)}
+.kc h3 em{font-style:normal;font-weight:500;font-size:13.5px;border:1px solid var(--pietra2);border-radius:12px;padding:4px 9px;white-space:nowrap}
+.kc p{font-size:15.5px;color:var(--mut)}
+.logos{display:grid;gap:10px;flex:1}
+.lg{border-radius:14px;display:grid;place-items:center;padding:26px 14px;min-height:150px}
+.lg.a{background:var(--neve)}.lg.b{background:var(--asf)}
+.wm{font:800 clamp(54px,6vw,76px)/.8 var(--f);font-stretch:62.5%;letter-spacing:.01em;text-align:center}
+.wm small{display:block;font:500 14px/1 var(--f);font-stretch:100%;letter-spacing:.3em;margin-top:12px;padding-left:.3em}
+.wm .d{position:relative}
+.wm .d::after{content:"";position:absolute;left:50%;top:.12em;width:.17em;height:.17em;margin-left:-.1em;border-radius:50%;background:var(--m1)}
+.lg.b .wm{color:#fff}
+.fac{width:100%;height:auto;border-radius:14px}
+.kit .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center}
+.prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.card{aspect-ratio:105/148;border-radius:8px;padding:9%;display:flex;flex-direction:column;box-shadow:0 18px 32px -20px #1E222599;transform:rotate(-2.5deg)}
+.card.c1{background:var(--m1);color:#fff}
+.card.c2{background:var(--neve);border:1px solid var(--pietra);transform:rotate(2deg) translateY(10px)}
+.card b{font:800 clamp(46px,7vw,92px)/.78 var(--f);font-stretch:62.5%}
+.card strong{font:750 clamp(17px,1.9vw,25px)/1.02 var(--f);font-stretch:72%;margin-top:10px}
+.card span{margin-top:auto;font-size:clamp(11px,1vw,13.5px);line-height:1.35}
+.card.c2 strong{margin-top:0;font-size:clamp(20px,2.3vw,30px)}
+.card.c2 u{display:block;text-decoration:none;border-bottom:1.5px solid var(--asf);margin-top:22%;font-size:clamp(11px,1vw,13px);padding-bottom:3px;color:var(--mut)}
+
+/* ---------- dove ---------- */
+.end{background:var(--asf);color:#EDF0F0}
+.end.stop h2::before{border-color:#fff;background:var(--asf)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.addr{font:700 clamp(28px,3.2vw,44px)/1.04 var(--f);font-stretch:72%;color:#fff}
+.dg p{color:#C5CDD0;margin-top:12px;max-width:40ch}
+.dg .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.end .btn.o{border-color:#8D989D;color:#fff}
+.end .btn.o:hover{background:#fff;color:var(--asf)}
+.end :focus-visible{outline-color:#fff}
+.hrs{width:100%;border-collapse:collapse;font-size:17px}
+.hrs caption{text-align:left;font-weight:650;font-size:15.5px;color:#fff;padding-bottom:10px}
+.hrs td{padding:11px 0;border-bottom:1px solid #454D52}
+.hrs td:last-child{text-align:right;font-weight:600;color:#fff}
+.hrs tr.off td:last-child{color:#9AA5AA;font-weight:400}
+.end .small{color:#9AA5AA;margin-top:12px}
+
+@media (max-width:980px){
+  .cuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .join{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .hg{grid-template-columns:minmax(0,1fr);grid-template-areas:'num' 'h1' 'txt' 'line';align-items:start}
+  .line{margin-top:14px}
+  .sh,.cf,.dg,.kit,.kit .wide{grid-template-columns:minmax(0,1fr)}
+  .mini{display:flex}
+  .panel{position:static}
+  .top .wa-l{font-size:15px}
+}
+@media (max-width:560px){
+  :root{--in:30px}
+  .cuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .seat{min-height:150px;padding:14px}
+  .seat:nth-child(3){display:none}
+  .mini span{display:none}
+  .brand span{display:none}
+  .prov{display:block}
+}
+.prov{display:none;font-size:14px;color:var(--mut);margin-top:10px}
+@media (prefers-reduced-motion:reduce){
+  .line *{transition:none!important}
+  .line .trk{stroke-dashoffset:0}.line .dot,.line .pin{transform:none}.line .lb{opacity:1}.line .walk{clip-path:none}
+  .dial .arc{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il nuovo salone di viale San Michele del Carso" data-note="Anteprima preparata da Umbra per il nuovo salone di viale San Michele del Carso 16. «Sedici» è un nome provvisorio, preso dal civico: con il nome vero si rifà in poco. Listino, durate, orari e squadra sono d'esempio.">
+
+<header class="hero">
+  <div class="w">
+    <div class="top">
+      <a class="brand" href="#" aria-label="Sedici, nome provvisorio">Sedici <span>nome provvisorio</span></a>
+      <a class="wa-l" href="https://wa.me/393331941463?text=Ciao%2C%20vorrei%20un%20appuntamento%20da%20Sedici.">WhatsApp 333 194 1463</a>
+    </div>
+    <div class="hg">
+      <div class="num ln" aria-hidden="true"><span class="li">16</span></div>
+      <h1><span class="ln"><span class="li" style="--i:2">Parrucchieri al numero 16 di viale San Michele del Carso.</span></span></h1>
+      <div class="txt">
+        <p class="lead fx" style="--i:5">Scendi a Pagano, linea rossa, e sei quasi arrivato. Taglio, piega e colore su appuntamento: scegli i servizi e vedi subito quanto tempo ti serve.</p>
+        <p class="prov fx" style="--i:5">«Sedici» è un nome provvisorio.</p>
+        <div class="btns fx" style="--i:6"><a class="btn r" href="#listino">Componi l'appuntamento</a><a class="btn o" href="#dove">Orari e indirizzo</a></div>
+      </div>
+      <svg class="line" viewBox="0 0 360 214" role="img" aria-label="Schema della linea rossa M1: Cadorna, Conciliazione, Pagano. Da Pagano un breve tratto a piedi porta al salone, al civico 16.">
+        <path class="trk" pathLength="1" d="M22 64 H250"/>
+        <path class="trk b" pathLength="1" d="M250 64 C290 64 296 34 342 34"/>
+        <path class="trk b" pathLength="1" d="M250 64 C290 64 296 94 342 94"/>
+        <path class="walk" pathLength="1" d="M250 80 V140 Q250 162 228 162 H128"/>
+        <circle class="dot" style="--k:0" cx="40" cy="64" r="8"/>
+        <circle class="dot" style="--k:1" cx="140" cy="64" r="8"/>
+        <circle class="dot" style="--k:2" cx="250" cy="64" r="12"/>
+        <text class="st lb" style="--k:0" x="40" y="92" text-anchor="middle">Cadorna</text>
+        <text class="st lb" style="--k:1" x="140" y="92" text-anchor="middle">Conciliazione</text>
+        <text class="stb lb" style="--k:2" x="250" y="40" text-anchor="middle">Pagano</text>
+        <text class="st lb" style="--k:4" x="342" y="18" text-anchor="end">Buonarroti</text>
+        <text class="st lb" style="--k:4" x="342" y="118" text-anchor="end">Wagner</text>
+        <g class="pin"><circle cx="104" cy="162" r="25" fill="#1E2225"/><text x="104" y="171" text-anchor="middle" style="font-size:27px;font-weight:800;font-stretch:66%;fill:#fff">16</text></g>
+        <text class="cap lb end" x="20" y="208">il salone: da Pagano si arriva a piedi</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="stop" id="listino" aria-labelledby="h-l">
+  <div class="w">
+    <div class="sh"><h2 id="h-l">Quanto tempo hai?</h2><p>Tocca i servizi che vuoi. L'orologio somma le durate e ti dice se ci stai in pausa pranzo, poi la richiesta parte su WhatsApp già scritta.</p></div>
+    <div class="mini" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#4A5257" stroke-width="6"/><circle id="mring" cx="20" cy="20" r="15" fill="none" stroke="#D8231C" stroke-width="6" pathLength="120" stroke-dasharray="0 120" transform="rotate(-90 20 20)"/></svg><div><b id="mtot">0 min</b> <span id="meur"></span></div><a href="#invia" tabindex="-1">Prenota</a></div>
+    <div class="cf">
+      <div id="svc"></div>
+      <div class="panel" id="invia">
+        <div class="dial">
+          <svg viewBox="-20 -20 280 280" aria-hidden="true">
+            <g id="ticks"></g>
+            <circle class="base" cx="120" cy="120" r="100"/>
+            <g id="arcs" transform="rotate(-90 120 120)"></g>
+            <text x="120" y="-6" text-anchor="middle">2 h</text><text x="246" y="124" text-anchor="middle">30'</text><text x="120" y="256" text-anchor="middle">1 h</text><text x="-7" y="124" text-anchor="middle">1 h 30</text>
+          </svg>
+          <div class="c" aria-live="polite"><b id="tot">0 min</b><span id="eur">scegli un servizio</span></div>
+        </div>
+        <div class="fit" id="fit"><i></i><span></span></div>
+        <fieldset><legend>Che giorno preferisci?</legend><div class="chips" id="day"><button type="button" aria-pressed="false">Martedì</button><button type="button" aria-pressed="false">Mercoledì</button><button type="button" aria-pressed="true">Giovedì</button><button type="button" aria-pressed="false">Venerdì</button><button type="button" aria-pressed="false">Sabato</button></div></fieldset>
+        <fieldset><legend>In che momento?</legend><div class="chips" id="when"><button type="button" aria-pressed="false">Mattina</button><button type="button" aria-pressed="true">Pausa pranzo</button><button type="button" aria-pressed="false">Pomeriggio</button><button type="button" aria-pressed="false">Dopo l'ufficio</button></div></fieldset>
+        <div><label for="nm">Il tuo nome</label><input id="nm" type="text" autocomplete="given-name" placeholder="Come ti chiami?"></div>
+        <div class="bub" id="msg" aria-live="polite"></div>
+        <a class="btn wa" id="send" href="#">Invia la richiesta su WhatsApp</a>
+        <p class="small">Si apre WhatsApp con il messaggio pronto: lo rileggi e lo invii tu. L'orario esatto te lo conferma il salone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="tagli" aria-labelledby="h-t">
+  <div class="w">
+    <div class="sh"><h2 id="h-t">I tagli che facciamo più volentieri.</h2><p>Sei disegni al posto delle foto: appena ci sono i primi lavori del salone, qui vanno le immagini vere, da aggiornare quando volete.</p></div>
+    <div class="cuts" id="cuts"></div>
+  </div>
+</section>
+
+<section class="stop" id="squadra" aria-labelledby="h-s">
+  <div class="w">
+    <div class="sh"><h2 id="h-s">La squadra si sta formando.</h2><p>Ogni poltrona avrà un nome, un viso e una specialità. Per ora teniamo il posto.</p></div>
+    <div class="team">
+      <div class="seat"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="15" cy="40" r="8" fill="none" stroke="#1E2225" stroke-width="3"/><circle cx="39" cy="40" r="8" fill="none" stroke="#1E2225" stroke-width="3"/><path d="M20 34 40 6M34 34 14 6" stroke="#1E2225" stroke-width="3" stroke-linecap="round"/></svg><b>Taglio</b><span>nome e foto in arrivo</span></div>
+      <div class="seat"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M10 44 C10 30 18 30 27 16 C36 30 44 30 44 44 Z" fill="#D8231C"/><path d="M8 48 H46" stroke="#1E2225" stroke-width="3" stroke-linecap="round"/></svg><b>Colore</b><span>nome e foto in arrivo</span></div>
+      <div class="seat"><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="14" width="42" height="12" rx="3" fill="#1E2225"/><path d="M11 26v16M17 26v16M23 26v16M29 26v16M35 26v16M41 26v16" stroke="#1E2225" stroke-width="3" stroke-linecap="round"/></svg><b>Piega</b><span>nome e foto in arrivo</span></div>
+      <div class="join"><h3>C'è una poltrona anche per te?</h3><p>Se sei parrucchiera o parrucchiere e ti piacerebbe lavorare qui, raccontaci in due righe cosa sai fare.</p><a href="mailto:Galusa73@gmail.com?subject=Candidatura%20per%20il%20nuovo%20salone%20di%20viale%20San%20Michele%20del%20Carso&body=Buongiorno%2C%0Ami%20chiamo%20%E2%80%A6%20e%20lavoro%20come%20%E2%80%A6%20da%20%E2%80%A6%20anni.%0ASono%20disponibile%20(full%20time%20%2F%20part%20time)%20da%20%E2%80%A6%0AAllego%20il%20curriculum.%0A%0AGrazie">Scrivici una mail</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="apertura" aria-labelledby="h-k">
+  <div class="w">
+    <div class="sh"><h2 id="h-k">Il salone, prima ancora di entrarci.</h2><p>Una proposta di nome, logo, vetrina e stampati per l'apertura. Si cambia tutto con il nome vero: l'impianto resta.</p></div>
+    <div class="kit">
+      <div class="kc">
+        <h3>Logo <em>proposta</em></h3>
+        <div class="logos">
+          <div class="lg a"><div class="wm">sed<span class="d">ı</span>c<span class="d">ı</span><small>parrucchieri</small></div></div>
+          <div class="lg b"><div class="wm">sed<span class="d">ı</span>c<span class="d">ı</span><small>parrucchieri</small></div></div>
+        </div>
+        <p>Il civico diventa il nome. I due puntini rossi sono gli anelli delle forbici, e riprendono la linea della metro.</p>
+      </div>
+      <div class="kc">
+        <h3>Vetrina e insegna <em>proposta</em></h3>
+        <svg class="fac" viewBox="0 0 640 400" role="img" aria-label="Disegno della facciata: vetrina con la scritta sedici parrucchieri, targa del civico 16 e insegna a bandiera rossa.">
+          <rect width="640" height="400" fill="#C9CECD"/>
+          <g fill="#BAC0BF"><rect y="0" width="640" height="46"/><rect y="52" width="640" height="4"/></g>
+          <g stroke="#B4BAB9" stroke-width="2"><path d="M0 110H640M0 170H640M0 230H640M0 290H640"/><path d="M60 56V110M200 56V110M470 56V110M580 56V110M30 110V170M130 110V170M30 230V290M130 230V290M60 170V230M60 290V352M560 110V170M610 170V230M560 230V290M610 290V352"/></g>
+          <rect x="0" y="352" width="640" height="48" fill="#8D9594"/>
+          <rect x="0" y="352" width="640" height="6" fill="#737B7A"/>
+          <rect x="160" y="96" width="390" height="256" fill="#1E2225"/>
+          <rect x="170" y="106" width="250" height="246" fill="#2E3438"/>
+          <rect x="430" y="106" width="110" height="246" fill="#353C41"/>
+          <rect x="430" y="106" width="110" height="36" fill="#2E3438"/>
+          <rect x="434" y="230" width="5" height="34" rx="2.5" fill="#D5D9D8"/>
+          <g fill="none" stroke="#5B656A" stroke-width="2"><rect x="188" y="170" width="58" height="96" rx="29"/><rect x="266" y="170" width="58" height="96" rx="29"/><rect x="344" y="170" width="58" height="96" rx="29"/></g>
+          <g fill="#F0B33C"><circle cx="217" cy="142" r="5"/><circle cx="295" cy="142" r="5"/><circle cx="373" cy="142" r="5"/></g>
+          <g stroke="#5B656A" stroke-width="1.5"><path d="M217 106v32M295 106v32M373 106v32"/></g>
+          <g fill="#454D52"><path d="M196 352v-40q0-14 14-14h16q14 0 14 14v40z"/><path d="M274 352v-40q0-14 14-14h16q14 0 14 14v40z"/><path d="M352 352v-40q0-14 14-14h16q14 0 14 14v40z"/></g>
+          <text x="295" y="224" text-anchor="middle" id="ftx" style="font-family:Geo;font-weight:800;font-stretch:62.5%;font-size:66px;fill:#fff">sedıcı</text>
+          <circle id="fd1" cx="291.5" cy="181" r="5.4" fill="#D8231C"/><circle id="fd2" cx="337.5" cy="181" r="5.4" fill="#D8231C"/>
+          <text x="295" y="250" text-anchor="middle" style="font-family:Geo;font-weight:500;font-size:13px;letter-spacing:.3em;fill:#fff">PARRUCCHIERI</text>
+          <rect x="88" y="150" width="46" height="46" rx="4" fill="#fff"/><text x="111" y="183" text-anchor="middle" style="font-family:Geo;font-weight:800;font-stretch:70%;font-size:28px;fill:#1E2225">16</text>
+          <path d="M550 150h34" stroke="#1E2225" stroke-width="5"/><circle cx="604" cy="150" r="27" fill="#D8231C"/><text x="604" y="160" text-anchor="middle" style="font-family:Geo;font-weight:800;font-stretch:66%;font-size:28px;fill:#fff">16</text>
+        </svg>
+        <p>Scritta in vetrofania sul vetro, insegna a bandiera rotonda che si vede arrivando da Pagano, targa del civico in evidenza.</p>
+      </div>
+      <div class="kc wide">
+        <div>
+          <h3>Da stampare <em>proposta</em></h3>
+          <p style="margin-top:14px;font-size:17px;color:var(--asf)">La cartolina da lasciare nei portoni e nei bar del viale la settimana dell'apertura, e il buono regalo da tenere in cassa a dicembre.</p>
+          <p style="margin-top:10px">Stessi caratteri e stessi colori del sito e della vetrina: chi vi vede per strada vi riconosce anche dal telefono.</p>
+        </div>
+        <div class="prints" aria-hidden="true">
+          <div class="card c1"><b>16</b><strong>Abbiamo aperto. Passa a conoscerci.</strong><span>sedici parrucchieri<br>viale San Michele del Carso 16, Milano<br>M1 Pagano</span></div>
+          <div class="card c2"><strong>Buono regalo</strong><u>per</u><u>da parte di</u><u>vale</u><span>sedici parrucchieri · viale San Michele del Carso 16</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop end" id="dove" data-dark aria-labelledby="h-d">
+  <div class="w">
+    <div class="sh"><h2 id="h-d">Capolinea: il numero 16.</h2><p style="color:#C5CDD0">Si riceve su appuntamento, così non aspetti e il tempo è tutto per te.</p></div>
+    <div class="dg">
+      <div>
+        <p class="addr">Viale San Michele del Carso&nbsp;16, Milano</p>
+        <p>Metro M1, fermata Pagano. Per prenotare basta un messaggio: rispondiamo appena posiamo le forbici.</p>
+        <div class="btns"><a class="btn wa" href="https://wa.me/393331941463?text=Ciao%2C%20vorrei%20un%20appuntamento%20da%20Sedici.">Scrivi su WhatsApp</a><a class="btn o" href="tel:+393331941463">Chiama 333 194 1463</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Viale+San+Michele+del+Carso+16+Milano" rel="noopener">Apri la mappa</a></div>
+      </div>
+      <div>
+        <table class="hrs"><caption>Orari d'esempio</caption>
+          <tr class="off"><td>Lunedì</td><td>chiuso</td></tr>
+          <tr><td>Martedì e mercoledì</td><td>9:30 – 19:00</td></tr>
+          <tr><td>Giovedì e venerdì</td><td>10:00 – 20:30</td></tr>
+          <tr><td>Sabato</td><td>9:00 – 18:00</td></tr>
+          <tr class="off"><td>Domenica</td><td>chiuso</td></tr>
+        </table>
+        <p class="small">Giovedì e venerdì fino a tardi, per chi esce dall'ufficio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il salone apre, e online c'è già tutto.</h2>
+    <ul>
+      <li><b>Sito del salone</b>Listino, squadra, lavori, orari e indirizzo in una pagina pensata per il telefono.</li>
+      <li><b>Prenotazione guidata</b>Il cliente sceglie servizi e momento della giornata: a voi arriva su WhatsApp una richiesta completa, con la durata già calcolata.</li>
+      <li><b>Contenuti che cambiate voi</b>Prezzi, orari, foto dei lavori e nomi della squadra si aggiornano senza chiamare nessuno.</li>
+      <li><b>Logo, vetrina e stampati</b>Se serve: nome, logo, vetrofania, cartolina d'apertura e buono regalo coordinati.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il nuovo salone di viale San Michele del Carso 16, Milano. «Sedici» è un nome provvisorio; listino, durate, orari e squadra sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='393331941463';
+  var G=[
+    ['Taglio e piega',[
+      ['Piega','lavaggio e piega, liscia o mossa',30,26,0],
+      ['Taglio e piega','consulenza, taglio, piega',60,52,1],
+      ['Taglio uomo','lavaggio, taglio, rifinitura',30,30,0],
+      ['Ritocco frangia','tra un taglio e l’altro',10,8,0]]],
+    ['Colore',[
+      ['Colore radici','ricrescita, con piega',75,72,0],
+      ['Schiariture','balayage o colpi di sole, con piega',150,130,0,1],
+      ['Tonalizzante','ravviva i riflessi',20,22,0]]],
+    ['Cura',[
+      ['Trattamento ristrutturante','maschera e massaggio al lavatesta',20,20,0],
+      ['Rituale cute','per cute sensibile o stressata',25,24,0]]]
+  ];
+  var S=[];G.forEach(function(g){g[1].forEach(function(s){S.push({n:s[0],d:s[2],p:s[3],on:!!s[4],da:!!s[5]})})});
+  var k=0;
+  $('svc').innerHTML=G.map(function(g){return '<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(function(s){var i=k++;return '<button type="button" class="sv" data-i="'+i+'" aria-pressed="'+(S[i].on?'true':'false')+'"><i></i><span><b>'+s[0]+'</b><small>'+s[1]+'</small></span><span class="eu">'+(s[5]?'<small>da </small>':'')+s[3]+' €<small>'+dur(s[2])+'</small></span></button>'}).join('')+'</div>'}).join('')+'<p class="small" style="margin-top:16px">Listino d’esempio: prezzi e durate sono indicativi.</p>';
+  function dur(m){var h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r:'')):(m+' min')}
+  var tk='';for(var i=0;i<12;i++){if(i%3===0)continue;var a=i*30*Math.PI/180;tk+='<line class="tk" x1="'+(120+118*Math.sin(a)).toFixed(1)+'" y1="'+(120-118*Math.cos(a)).toFixed(1)+'" x2="'+(120+126*Math.sin(a)).toFixed(1)+'" y2="'+(120-126*Math.cos(a)).toFixed(1)+'"/>'}$('ticks').innerHTML=tk;
+  var C=2*Math.PI*100,C2=2*Math.PI*80;
+  function sel(id){var b=$(id).querySelector('[aria-pressed=true]');return b?b.textContent:''}
+  function draw(){
+    var on=S.filter(function(s){return s.on}),tot=0,eur=0,da=false,arcs='',t=0;
+    on.forEach(function(s,j){
+      var a=t,b=t+s.d,col=j%2?'#F28A84':'#D8231C';
+      function seg(x,y,lap){var c=lap?C2:C,r=lap?80:100;if(y-x<=0)return;arcs+='<circle class="arc" cx="120" cy="120" r="'+r+'" stroke="'+(lap?(j%2?'#fff':'#D5D9D8'):col)+'" stroke-dasharray="'+Math.max(1,(y-x)/120*c-3).toFixed(1)+' '+c.toFixed(1)+'" stroke-dashoffset="'+(-(x/120*c)).toFixed(1)+'"'+(lap?' style="stroke-width:10"':'')+'/>'}
+      if(b<=120)seg(a,b,0);else if(a>=120)seg(a-120,Math.min(b,240)-120,1);else{seg(a,120,0);seg(0,b-120,1)}
+      t=b;tot+=s.d;eur+=s.p;if(s.da)da=true});
+    $('arcs').innerHTML=arcs;
+    $('tot').textContent=dur(tot);$('mtot').textContent=dur(tot);
+    var e=on.length?(da?'da ':'')+eur+' €':'scegli un servizio';$('eur').textContent=e;$('meur').textContent=on.length?e:'';
+    $('mring').setAttribute('stroke-dasharray',Math.min(tot,120)+' 120');
+    var f=$('fit'),w=sel('when'),txt;
+    if(!on.length){f.className='fit no';txt='Tocca almeno un servizio nel listino.'}
+    else if(tot<=60){f.className='fit';txt='Ci sta in pausa pranzo: in '+dur(tot)+' sei di nuovo fuori.'}
+    else if(tot<=120){f.className='fit'+(w==='Pausa pranzo'?' no':'');txt=w==='Pausa pranzo'?'In pausa pranzo è stretto: meglio dopo l’ufficio o il sabato.':'Calcola '+dur(tot)+': il tempo di staccare davvero.'}
+    else{f.className='fit'+(w==='Pausa pranzo'||w==='Dopo l’ufficio'?' no':'');txt='Più di due ore: per le schiariture conviene il sabato o una mattina libera.'}
+    f.lastElementChild.textContent=txt;
+    var nm=$('nm').value.trim();
+    var m='Ciao! Vorrei un appuntamento da Sedici.\n'+(on.length?on.map(function(s){return '• '+s.n+' ('+dur(s.d)+')'}).join('\n')+'\nDurata: circa '+dur(tot)+'.':'• (servizi da scegliere)')+'\nQuando: '+sel('day').toLowerCase()+', '+w.toLowerCase()+'.'+(nm?'\nNome: '+nm:'');
+    $('msg').textContent=m;$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  }
+  $('svc').addEventListener('click',function(e){var b=e.target.closest('.sv');if(!b)return;var s=S[+b.getAttribute('data-i')];s.on=!s.on;b.setAttribute('aria-pressed',s.on);draw()});
+  ['day','when'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});draw()})});
+  $('nm').addEventListener('input',draw);draw();
+
+  /* i puntini rossi dell'insegna vanno sopra le due i, misurate a font caricato */
+  function dots(){try{var t=$('ftx');[[3,'fd1'],[5,'fd2']].forEach(function(q){var r=t.getExtentOfChar(q[0]);$(q[1]).setAttribute('cx',(r.x+r.width/2-1.2).toFixed(1));$(q[1]).setAttribute("cy","174")})}catch(e){}}
+  dots();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dots);
+
+  /* i sei tagli, disegnati di spalle */
+  var body='<path d="M14 240Q26 196 82 186h36q56 10 68 54z" fill="#F2F4F3"/><rect x="84" y="150" width="32" height="44" fill="#E3E6E5"/><ellipse cx="100" cy="104" rx="44" ry="54" fill="#E3E6E5"/>';
+  var CU=[
+    ['Caschetto pari','netto, alla mandibola','<path d="M50 104Q48 40 100 40q52 0 50 64l5 62H45z" fill="#1E2225"/><path d="M70 60q-6 50-4 104M100 48v116M130 60q6 50 4 104" stroke="#3B4247" stroke-width="2" fill="none"/>'],
+    ['Corto sfilato','nuca leggera, volume sopra','<path d="M55 100Q52 42 100 42q48 0 45 58 0 26-17 42H72Q55 126 55 100z" fill="#1E2225"/><path d="M72 142l6 14 8-12 7 15 7-14 7 14 7-15 8 12 6-14" fill="#1E2225"/><path d="M78 62q-6 34 0 70M100 50v84M122 62q6 34 0 70" stroke="#3B4247" stroke-width="2" fill="none"/>'],
+    ['Lungo scalato','movimento sulle punte','<path d="M48 104Q46 38 100 38q54 0 52 66l10 112-20-10-18 18-24-14-24 14-18-18-20 10z" fill="#1E2225"/><path d="M70 60q-10 80-8 140M100 46v160M130 60q10 80 8 140" stroke="#3B4247" stroke-width="2" fill="none"/>'],
+    ['Mosso naturale','onde morbide, asciugatura a diffusore','<path d="M50 100Q48 38 100 38q52 0 50 62 12 14 2 30 14 16 2 34 10 16-4 32-22 14-50 4-28 10-50-4-14-16-4-32-12-18 2-34-10-16 2-30z" fill="#1E2225"/><path d="M72 70q-12 22 0 44t0 44 0 30M100 52q-10 26 0 52t0 52 0 34M128 70q12 22 0 44t0 44 0 30" stroke="#3B4247" stroke-width="2" fill="none"/>'],
+    ['Raccolto','per una sera o una cerimonia','<path d="M56 108Q52 46 100 46q48 0 44 62-4 30-44 34-40-4-44-34z" fill="#1E2225"/><circle cx="100" cy="42" r="24" fill="#1E2225"/><path d="M84 36q16-14 32 0M82 48q18 12 36 0M66 110q34 24 68 0" stroke="#3B4247" stroke-width="2" fill="none"/><circle cx="124" cy="52" r="4" fill="#D8231C"/>'],
+    ['Sfumatura uomo','lati corti, sopra da pettinare','<defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#1E2225"/><stop offset="1" stop-color="#1E2225" stop-opacity=".12"/></linearGradient></defs><path d="M57 104Q54 46 100 44q46 2 43 60 0 26-13 44H70Q57 130 57 104z" fill="url(#fd)"/><path d="M60 78Q62 40 100 38q38 2 40 40-40 12-80 0z" fill="#1E2225"/>']
+  ];
+  $('cuts').innerHTML=CU.map(function(c){return '<figure class="cut"><svg viewBox="0 0 200 240" role="img" aria-label="Disegno: '+c[0]+'">'+body+c[2]+'</svg><figcaption>'+c[0]+'<small>'+c[1]+'</small></figcaption></figure>'}).join('');
+})();
+</script>
+</body>
+</html>
