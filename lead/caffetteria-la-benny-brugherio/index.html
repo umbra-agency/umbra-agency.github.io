@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Caffetteria la Benny · bar tabacchi a Brugherio: colazioni, panini, aperitivo</title>
+<meta name="description" content="Caffetteria la Benny, bar tabacchi a Brugherio con nuova gestione: colazioni, panini a pranzo, aperitivo, servizi del tabacchi e colazione per l'ufficio ordinata via email.">
+<meta name="theme-color" content="#3E1A24">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Bask;src:url(../lib/fonts/baskervville-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Bask;src:url(../lib/fonts/baskervville-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Giga;src:url(../lib/fonts/lexend-giga-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* rosa cipria delle tazze, pistacchio, vinaccia del bancone, crema del cappuccino */
+  --vin:#3E1A24; --vin2:#5A2A36; --ros:#F4CFCA; --ros2:#FBE9E6; --pis:#BFD6A6; --pis2:#E6F0DA; --caf:#7A4A32; --cre:#E9C79F;
+  --page:#FFFDFC; --mut:#6A4A52; --rule:#3E1A2422;
+  --s:Bask,"Baskerville","Libre Baskerville",Georgia,serif; --g:Giga,system-ui,sans-serif; --pad:clamp(20px,5vw,64px);
+  scroll-padding-top:74px;
+}
+body{font:400 19px/1.55 var(--s);color:var(--vin);background:var(--page)}
+:focus-visible{outline:3px solid var(--caf);outline-offset:3px;border-radius:6px}
+.w{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-weight:500;line-height:1.05;text-wrap:balance}
+button{cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+.g{font-family:var(--g);letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--g);letter-spacing:-.01em;text-decoration:none;transition:background .2s,transform .2s}
+.btn:active{transform:scale(.98)}
+.btn.v{background:var(--vin);color:#fff}
+.btn.v:hover{background:var(--vin2)}
+.btn.p{background:var(--pis);color:var(--vin)}
+.btn.p:hover{background:#CFE0BB}
+.btn.o{box-shadow:inset 0 0 0 1.5px var(--vin);color:var(--vin)}
+
+/* testata */
+.top{position:sticky;top:0;z-index:40;background:rgba(244,207,202,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.scrolled .top{box-shadow:0 1px 0 var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{font:italic 500 28px/1 var(--s);text-decoration:none;color:var(--vin);min-height:44px;display:flex;align-items:center}
+.top .btn{min-height:44px;padding:0 16px;font-size:13.5px}
+
+/* apertura */
+.hero{background:var(--ros);overflow:hidden;position:relative}
+.hero .w{display:grid;grid-template-columns:1fr;gap:12px;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
+.who{font:500 13.5px/1.4 var(--g);color:var(--vin2)}
+.hero h1{font-size:clamp(54px,11vw,132px);letter-spacing:-.025em;margin-top:14px;line-height:.95}
+.hero h1 i{font-weight:400}
+.hero .sub{margin-top:18px;max-width:34ch;font-size:clamp(19px,2vw,22px);color:var(--vin2)}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--page);border-radius:999px;padding:9px 16px 9px 12px;font:500 13.5px/1.3 var(--g)}
+.open i{width:10px;height:10px;border-radius:50%;background:#5B8A3C;flex:none}
+.open.shut i{background:#B04A3A}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cupwrap{justify-self:center;width:min(100%,440px);margin-top:8px}
+.cupwrap svg{overflow:visible}
+.cupwrap svg{width:100%;height:auto}
+.steam path{fill:none;stroke:var(--page);stroke-width:7;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:0;opacity:.9}
+.js .steam path{stroke-dashoffset:240;transition:stroke-dashoffset 2.2s cubic-bezier(.3,0,.2,1) .6s}
+.js .steam path:nth-child(2){transition-delay:.85s}.js .steam path:nth-child(3){transition-delay:1.1s}
+.is-in .steam path{stroke-dashoffset:0}
+.js .cupwrap .cup{transform:translateY(24px);opacity:0;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .25s,opacity .8s .25s}
+.is-in .cupwrap .cup{transform:none;opacity:1}
+
+.sec{padding-block:clamp(72px,10vw,120px)}
+.sec h2{font-size:clamp(42px,6vw,72px);letter-spacing:-.02em}
+.lead{max-width:50ch;margin-top:14px;color:var(--mut)}
+
+/* la giornata */
+.day3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
+.slot{border-radius:24px;padding:26px 24px 20px}
+.slot.c{background:var(--ros2)}
+.slot.p{background:var(--pis2)}
+.slot.a{background:var(--vin);color:#F8E9E6}
+.slot header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.slot h3{font:italic 500 36px/1 var(--s)}
+.slot header span{font:500 13px/1 var(--g);opacity:.8}
+.slot ul{margin-top:14px}
+.slot li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.slot.a li{border-color:#ffffff22}
+.slot li em{display:block;font-size:16px;color:var(--mut);font-style:normal;line-height:1.35}
+.slot.a li em{color:#D9BCC1}
+.slot li b{font:600 14px/1 var(--g);white-space:nowrap}
+.slot .fine{font-size:16px;margin-top:10px;opacity:.85}
+
+/* colazione per l'ufficio */
+.off{background:var(--pis2)}
+.off .grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,64px);margin-top:34px}
+.grid>*{min-width:0}
+.items li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.items li svg{width:44px;height:44px}
+.items h3{font:500 21px/1.2 var(--s)}
+.items small{display:block;font:400 16px/1.35 var(--s);color:var(--mut);margin-top:2px}
+.stp{display:inline-flex;align-items:center;background:var(--page);border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.stp button{width:44px;height:44px;font:500 22px/1 var(--g);color:var(--vin);border-radius:50%}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp output{min-width:26px;text-align:center;font:600 15px/1 var(--g)}
+fieldset{border:0;margin:26px 0 0;padding:0;min-width:0}
+legend{font:italic 500 24px/1.2 var(--s);margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;min-width:46px;padding:0 14px;border-radius:999px;background:var(--page);box-shadow:inset 0 0 0 1.5px var(--rule);font:500 14.5px/1.15 var(--g);color:var(--vin);text-align:center}
+.chip small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.chip.dd{border-radius:16px;padding:7px 12px}
+.chip[aria-pressed=true]{background:var(--vin);color:#fff;box-shadow:none}
+.chip[aria-pressed=true] small{color:var(--ros)}
+.fl{display:block;margin-top:12px}
+.fl span{font:500 13.5px/1.3 var(--g);color:var(--mut)}
+.fl input,.fl textarea{display:block;width:100%;margin-top:5px;padding:13px 16px;border:0;border-radius:14px;background:var(--page);box-shadow:inset 0 0 0 1.5px var(--rule);font:400 19px/1.35 var(--s);color:var(--vin)}
+.fl textarea{min-height:84px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--caf)}
+.fl.bad input{box-shadow:inset 0 0 0 2px #B3261E}
+.hint{font:500 13px/1.4 var(--g);color:#B3261E;margin-top:8px;min-height:1px}
+.tray{position:sticky;top:84px;align-self:start}
+.plate{position:relative;background:var(--vin);border-radius:28px;padding:22px 22px 24px;color:#F8E9E6}
+.plate h3{font:italic 500 28px/1.1 var(--s);color:#fff}
+.vass{margin-top:16px;background:#C9A06E;border-radius:50% / 22%;padding:22px 26px;min-height:150px;box-shadow:inset 0 -8px 0 #A97F4E,inset 0 0 0 4px #DDB887;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px}
+.vass svg{width:40px;height:40px}
+.vass .pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.vass .more{font:600 13px/34px var(--g);color:var(--vin);background:#ffffffaa;border-radius:999px;padding:0 10px}
+.vass:empty::before{content:"Il vassoio è vuoto: aggiungi qualcosa dalla lista.";font-style:italic;color:#3E1A24;font-size:17px;text-align:center}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font:500 14px/1.3 var(--g);color:#E9CFD3}
+.tot b{font:600 22px/1 var(--g);color:#fff}
+.plate .btn{width:100%;margin-top:16px}
+.plate small{display:block;margin-top:10px;font-size:15.5px;color:#D9BCC1}
+details.mail{margin-top:10px}
+details.mail summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 13px/1 var(--g);color:var(--pis)}
+details.mail pre{white-space:pre-wrap;margin:6px 0 0;padding:14px;border-radius:14px;background:#ffffff12;font:400 16px/1.5 var(--s);color:#F8E9E6}
+
+/* tabacchi */
+.tab .grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.svc{display:grid;grid-template-columns:1fr;gap:0;border-top:1.5px solid var(--vin)}
+.svc li{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-content:start}
+.svc li::before{content:"";grid-row:span 2;width:14px;height:14px;margin-top:8px;border-radius:3px;background:var(--pis);transform:rotate(45deg)}
+.svc b{font:500 22px/1.2 var(--s)}
+.svc span{font-size:16.5px;color:var(--mut)}
+.tab .fine{margin-top:16px;font-size:16px;color:var(--mut)}
+
+/* orari */
+.hrs{background:var(--vin);color:#F8E9E6}
+.hrs h2{color:#fff}
+.hrs .grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,64px)}
+.week div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff22}
+.week div span:last-child{font:500 14px/1.6 var(--g)}
+.week .on{color:#fff}
+.week .on span:first-child{font-style:italic;font-weight:600}
+.week .on span:last-child{color:var(--pis)}
+.hrs .lead{color:#D9BCC1}
+.where{background:#ffffff10;border-radius:22px;padding:22px 24px}
+.where h3{font:italic 500 30px/1.1 var(--s);color:#fff}
+.where p{margin-top:8px;color:#D9BCC1}
+.where a.m{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:20px;word-break:break-all}
+.where .btn{margin-top:14px}
+
+@media (min-width:760px){
+  .day3{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:1fr 1fr;column-gap:40px}
+}
+@media (min-width:960px){
+  .hero .w{grid-template-columns:1.15fr .85fr;align-items:center}
+  .hero h1{font-size:clamp(54px,7.4vw,100px)}
+  .cupwrap{justify-self:end;margin-top:0;width:100%;max-width:520px}
+  .off .grid{grid-template-columns:1.1fr .9fr}
+  .tab .grid{grid-template-columns:.8fr 1.2fr}
+  .hrs .grid{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (max-width:959px){.tray{position:relative;top:0}}
+@media (prefers-reduced-motion:reduce){
+  .js .steam path{stroke-dashoffset:0;transition:none}
+  .js .cupwrap .cup{transform:none;opacity:1;transition:none}
+  .vass .pop{animation:none}
+}
+</style>
+</head>
+<body data-umbra="per la Caffetteria la Benny" data-note="Anteprima preparata da Umbra per la Caffetteria la Benny. Prodotti, prezzi, orari e servizi del tabacchi sono d'esempio: con i vostri diventa il sito vero.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="la Benny, torna su">la Benny</a>
+    <a class="btn v" href="#ufficio">Colazione in ufficio</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div>
+      <p class="who fx" style="--i:0">Bar tabacchi a Brugherio, con la nuova gestione</p>
+      <h1 id="h1"><span class="ln"><span class="li" style="--i:1">Buongiorno,</span></span><span class="ln"><span class="li" style="--i:2"><i>qui è la Benny.</i></span></span></h1>
+      <p class="sub fx" style="--i:3">Il caffè della mattina, il panino di mezzogiorno, l'aperitivo all'uscita dal lavoro. E al banco i servizi del tabacchi, senza fare un altro giro.</p>
+      <p class="open fx" style="--i:4" id="open"><i></i><span></span></p>
+      <div class="cta fx" style="--i:5"><a class="btn v" href="#ufficio">Colazione per l'ufficio</a><a class="btn o" href="#giornata">Cosa c'è</a></div>
+    </div>
+    <div class="cupwrap" aria-hidden="true">
+      <svg viewBox="40 20 360 350">
+        <g class="steam"><path d="M196 150c-18-22 18-40 0-62s14-38 2-56"/><path d="M226 156c-16-24 20-40 2-64s16-36 4-54"/><path d="M256 150c-18-22 16-40-2-60s12-36 0-52"/></g>
+        <g class="cup">
+          <ellipse cx="220" cy="318" rx="170" ry="38" fill="#3E1A24" opacity=".12"/>
+          <ellipse cx="220" cy="302" rx="160" ry="40" fill="#FFFDFC"/>
+          <ellipse cx="220" cy="296" rx="120" ry="26" fill="#FBE9E6"/>
+          <path d="M136 184h168l-14 92c-3 18-18 28-36 28h-68c-18 0-33-10-36-28z" fill="#FFFDFC"/>
+          <path d="M139 206h162l-5 34H144z" fill="#BFD6A6"/>
+          <text x="220" y="232" text-anchor="middle" font-family="Bask,Georgia,serif" font-style="italic" font-size="25" fill="#3E1A24">la Benny</text>
+          <path d="M300 204c40-6 52 18 44 38-8 22-34 26-50 24" fill="none" stroke="#FFFDFC" stroke-width="14" stroke-linecap="round"/>
+          <ellipse cx="220" cy="184" rx="84" ry="18" fill="#FFFDFC"/>
+          <ellipse cx="220" cy="186" rx="74" ry="13" fill="#7A4A32"/>
+          <ellipse cx="220" cy="186" rx="60" ry="9" fill="#E9C79F"/>
+          <path d="M212 183c4-5 12-5 8 2 4-7 12-3 6 3l-10 6z" fill="#7A4A32" opacity=".6"/>
+          <g transform="translate(316 268) rotate(-14)">
+            <path d="M-56 18C-50-14-24-30 0-30S50-14 56 18C40 8 24 4 0 4S-40 8-56 18Z" fill="#D99A4E"/>
+            <path d="M-30-20c6 10 6 18 2 26M-10-28c4 12 4 22 0 32M12-28c-4 12-4 22 0 32M32-20c-6 10-6 18-2 26" stroke="#B9732F" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M-52 16c4-10 10-16 16-18M52 16c-4-10-10-16-16-18" stroke="#B9732F" stroke-width="3" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="giornata" aria-labelledby="h-g">
+  <div class="w">
+    <h2 id="h-g">La giornata al bancone</h2>
+    <p class="lead">Prodotti e prezzi sono un esempio: con la nuova gestione li scrivete voi e li cambiate dal telefono.</p>
+    <div class="day3">
+      <article class="slot c">
+        <header><h3>Colazione</h3><span>dalle 6</span></header>
+        <ul>
+          <li><span>Caffè<em>Al banco, macchiato o corretto</em></span><b>1,20 €</b></li>
+          <li><span>Cappuccino<em>Anche con latte vegetale</em></span><b>1,60 €</b></li>
+          <li><span>Brioche<em>Vuota, crema, albicocca, integrale al miele</em></span><b>1,30 €</b></li>
+          <li><span>Spremuta d'arancia<em>Fatta al momento</em></span><b>3,50 €</b></li>
+          <li><span>Toast<em>Prosciutto cotto e formaggio</em></span><b>3,50 €</b></li>
+        </ul>
+      </article>
+      <article class="slot p">
+        <header><h3>Pranzo</h3><span>12–15</span></header>
+        <ul>
+          <li><span>Panino del giorno<em>Scritto alla lavagna ogni mattina</em></span><b>5 €</b></li>
+          <li><span>Crudo e mozzarella<em>Pomodoro e basilico, pane di pasta dura</em></span><b>5,50 €</b></li>
+          <li><span>Tramezzini<em>Tonno, uovo, verdure grigliate</em></span><b>2,80 €</b></li>
+          <li><span>Insalatona<em>Pollo, mais, pomodorini, grana</em></span><b>7,50 €</b></li>
+          <li><span>Piadina<em>Cotto e fontina, calda</em></span><b>5 €</b></li>
+        </ul>
+      </article>
+      <article class="slot a">
+        <header><h3>Aperitivo</h3><span>dalle 17:30</span></header>
+        <ul>
+          <li><span>Spritz<em>Con il piattino di stuzzichini</em></span><b>6 €</b></li>
+          <li><span>Calice di vino<em>Bianco, rosso o bollicine</em></span><b>5 €</b></li>
+          <li><span>Analcolico della casa<em>Agrumi, soda e menta</em></span><b>5 €</b></li>
+          <li><span>Tagliere per due<em>Salumi, formaggi, focaccia</em></span><b>12 €</b></li>
+        </ul>
+        <p class="fine">Lo stuzzichino cambia ogni sera.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec off" id="ufficio" aria-labelledby="h-u">
+  <div class="w">
+    <h2 id="h-u">La colazione per l'ufficio</h2>
+    <p class="lead">Una riunione alle nove, i colleghi da salutare, un compleanno: componi il vassoio e manda l'ordine via email. Lo prepariamo per l'ora che scegli.</p>
+    <div class="grid">
+      <form id="f" novalidate>
+        <ul class="items" id="items"></ul>
+        <fieldset><legend>Ritiro o consegna?</legend><div class="chips" id="how"></div></fieldset>
+        <fieldset><legend>Che giorno?</legend><div class="chips" id="days"></div></fieldset>
+        <fieldset><legend>Per che ora?</legend><div class="chips" id="hours"></div></fieldset>
+        <fieldset><legend>I tuoi dati</legend>
+          <label class="fl" id="fl-n"><span>Nome e azienda</span><input id="nm" autocomplete="organization"></label>
+          <label class="fl"><span>Telefono</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+          <label class="fl" id="fl-a"><span>Indirizzo dell'ufficio, a Brugherio</span><input id="addr" autocomplete="street-address"></label>
+          <label class="fl"><span>Note</span><textarea id="nt" placeholder="Una brioche senza glutine, i cappuccini senza lattosio…"></textarea></label>
+          <p class="hint" id="hint" role="alert"></p>
+        </fieldset>
+      </form>
+      <aside class="tray" aria-live="polite">
+        <div class="plate">
+          <h3 id="tt">Il tuo vassoio</h3>
+          <div class="vass" id="vass" aria-label="Vassoio"></div>
+          <div class="tot"><span id="cnt">0 pezzi</span><b id="eur">0 €</b></div>
+          <a class="btn p" id="send" href="mailto:caffetteriabrugherio@outlook.it">Manda l'ordine</a>
+          <small>Si apre la tua email con l'ordine già scritto; la Benny ti risponde per confermare. Prezzi d'esempio.</small>
+          <details class="mail"><summary>Vedi l'email che parte</summary><pre id="body"></pre></details>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec tab" id="tabacchi" aria-labelledby="h-t">
+  <div class="w grid">
+    <div>
+      <h2 id="h-t">Al banco del tabacchi</h2>
+      <p class="lead">Le piccole cose da sbrigare, mentre aspetti il caffè.</p>
+    </div>
+    <div>
+      <ul class="svc">
+        <li><b>Marche da bollo</b><span>Per domande, contratti e certificati</span></li>
+        <li><b>Bollettini e avvisi di pagamento</b><span>Utenze, tasse e multe, con ricevuta</span></li>
+        <li><b>Bollo auto</b><span>Con la targa, in un minuto</span></li>
+        <li><b>Ricariche</b><span>Telefono e carte prepagate</span></li>
+        <li><b>Francobolli</b><span>Per lettere e cartoline</span></li>
+        <li><b>Biglietti</b><span>Per bus e mezzi della zona</span></li>
+      </ul>
+      <p class="fine">Elenco d'esempio: i servizi attivi li conferma la nuova gestione.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec hrs dk" id="orari" data-dark aria-labelledby="h-o">
+  <div class="w grid">
+    <div>
+      <h2 id="h-o">Aperti tutti i giorni</h2>
+      <p class="lead">Anche sabato, domenica e festivi. Orari d'esempio.</p>
+      <div class="week" id="week" style="margin-top:22px"></div>
+    </div>
+    <div class="where">
+      <h3>A Brugherio</h3>
+      <p>L'indirizzo esatto va qui, con il link per le mappe.</p>
+      <p style="margin-top:16px">Per ordini, rinfreschi e informazioni:</p>
+      <a class="m" href="mailto:caffetteriabrugherio@outlook.it?subject=Informazioni">caffetteriabrugherio@outlook.it</a>
+      <div><a class="btn p" href="#ufficio">Ordina la colazione</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Una pagina per la Benny: il bar, il tabacchi e gli ordini dagli uffici.</h2>
+    <ul>
+      <li><b>La pagina</b>Colazione, pranzo, aperitivo, servizi e orari di oggi: si legge in un attimo dal telefono.</li>
+      <li><b>Ordine guidato</b>La colazione per l'ufficio arriva via email con pezzi, ora, ritiro o consegna e recapito.</li>
+      <li><b>La aggiornate voi</b>Prezzi, panino del giorno e orari delle feste si cambiano dal telefono.</li>
+      <li><b>Logo se serve</b>Con la nuova gestione, il marchio per insegna, tazze e scontrini.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per la Caffetteria la Benny. Prodotti, prezzi, orari e servizi d'esempio; nessun marchio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var MAIL='caffetteriabrugherio@outlook.it';
+  function $(id){return document.getElementById(id)}
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],GS=['dom','lun','mar','mer','gio','ven','sab'],
+      MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var now=new Date();
+
+  /* orari d'esempio e stato di adesso */
+  var H={1:[6,20],2:[6,20],3:[6,20],4:[6,20],5:[6,20],6:[6.5,20],0:[7,13]};
+  function hh(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+(m?':'+String(m).padStart(2,'0'):':00')}
+  var wk=$('week');[1,2,3,4,5,6,0].forEach(function(d){var on=d===now.getDay();
+    wk.appendChild(el('div',on?'on':'','<span>'+GG[d].charAt(0).toUpperCase()+GG[d].slice(1)+(on?' (oggi)':'')+'</span><span>'+hh(H[d][0])+'–'+hh(H[d][1])+'</span>'))});
+  (function(){var t=now.getHours()+now.getMinutes()/60,h=H[now.getDay()],o=$('open'),s=o.querySelector('span');
+    if(t>=h[0]&&t<h[1])s.textContent='Aperto adesso, fino alle '+hh(h[1]);
+    else{o.classList.add('shut');var nd=t<h[0]?now.getDay():(now.getDay()+1)%7;s.textContent='Chiuso adesso. Riapre '+(nd===now.getDay()?'oggi':'domani')+' alle '+hh(H[nd][0])}
+    s.textContent+=' (orari d\'esempio)'})();
+
+  /* il vassoio */
+  var IC={
+    br:'<svg viewBox="0 0 40 40"><path d="M5 28C7 16 14 10 20 10s13 6 15 18c-5-3-10-4-15-4s-10 1-15 4z" fill="#D99A4E"/><path d="M14 13c2 4 2 8 0 11M20 11v13M26 13c-2 4-2 8 0 11" stroke="#B9732F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+    bs:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="14" ry="9" fill="#E2B36E"/><ellipse cx="20" cy="21" rx="12" ry="7" fill="#EFC98A"/><circle cx="15" cy="19" r="1.4" fill="#3E1A24"/><circle cx="22" cy="18" r="1.4" fill="#3E1A24"/><circle cx="25" cy="22" r="1.4" fill="#3E1A24"/></svg>',
+    ca:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#FFFDFC"/><circle cx="20" cy="20" r="11" fill="#7A4A32"/><circle cx="20" cy="20" r="7" fill="#C38A5E"/></svg>',
+    cp:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#FFFDFC"/><circle cx="20" cy="20" r="13" fill="#B98258"/><circle cx="20" cy="20" r="10" fill="#F3E2CC"/><path d="M15 18c2-4 6-2 5 2 0-4 4-6 5-2-1 4-5 6-5 6s-5-2-5-6z" fill="#B98258"/></svg>',
+    sp:'<svg viewBox="0 0 40 40"><path d="M11 7h18l-2 27a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#FFFDFC" opacity=".9"/><path d="M12.5 14h15l-1.6 19a2 2 0 0 1-2 2h-7.8a2 2 0 0 1-2-2z" fill="#F29A2E"/><circle cx="29" cy="9" r="5" fill="#F6B04A"/></svg>',
+    tr:'<svg viewBox="0 0 40 40"><path d="M5 31L20 7l15 24z" fill="#F7EBD5"/><path d="M8 27h24" stroke="#BFD6A6" stroke-width="4"/><path d="M5 31L20 7l15 24z" fill="none" stroke="#D8BE8F" stroke-width="2" stroke-linejoin="round"/></svg>',
+    to:'<svg viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="22" rx="5" fill="#D9A15C"/><rect x="10" y="12" width="20" height="16" rx="3" fill="#F2CC8C"/><path d="M10 20h20" stroke="#E8A6A0" stroke-width="3"/></svg>'};
+  var IT=[['br','Brioche assortite','vuote, crema, albicocca',1.3],['bs','Brioche salate','prosciutto e formaggio',1.8],['ca','Caffè','in tazzina, con il vassoio',1.2],['cp','Cappuccini','anche senza lattosio',1.6],['sp','Spremute d\'arancia','fatte al momento',3.5],['tr','Mini tramezzini','tonno, uovo, verdure',2.8],['to','Toast','cotto e formaggio',3.5]];
+  var Q={br:6,bs:0,ca:4,cp:4,sp:0,tr:0,to:0};
+  var ul=$('items');
+  IT.forEach(function(it){var li=el('li','',IC[it[0]]+'<div><h3>'+it[1]+'</h3><small>'+it[2]+', '+it[3].toFixed(2).replace('.',',')+' €</small></div>');
+    var s=el('div','stp');var m=el('button','','−'),o=el('output','',Q[it[0]]),p=el('button','','+');m.type=p.type='button';
+    m.setAttribute('aria-label','Togli '+it[1]);p.setAttribute('aria-label','Aggiungi '+it[1]);
+    m.onclick=function(){if(Q[it[0]]>0){Q[it[0]]--;o.textContent=Q[it[0]];m.disabled=!Q[it[0]];paint()}};
+    p.onclick=function(){if(Q[it[0]]<60){Q[it[0]]++;o.textContent=Q[it[0]];m.disabled=false;paint(it[0])}};
+    m.disabled=!Q[it[0]];s.appendChild(m);s.appendChild(o);s.appendChild(p);li.appendChild(s);ul.appendChild(li)});
+
+  function paint(added){var v=$('vass'),n=0,eur=0,shown=0,max=28;v.innerHTML='';
+    IT.forEach(function(it){var q=Q[it[0]];n+=q;eur+=q*it[3]});
+    var lastIdx={};IT.forEach(function(it){for(var i=0;i<Q[it[0]];i++){if(shown<max){var d=el('span','',IC[it[0]]);d.style.display='inline-flex';if(added===it[0]&&i===Q[it[0]]-1)d.className='pop';v.appendChild(d)}shown++}});
+    if(shown>max)v.appendChild(el('span','more','+'+(shown-max)));
+    $('cnt').textContent=n+(n===1?' pezzo':' pezzi');$('eur').textContent=eur.toFixed(2).replace('.',',')+' €';
+    $('tt').textContent=n?'Il tuo vassoio':'Il vassoio';
+    sum()}
+
+  /* ritiro, giorno, ora */
+  var S={how:'Consegna in ufficio',d:null,h:'9:00'};
+  function press(box,b){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)})}
+  function chips(box,arr,key,after){box.innerHTML='';arr.forEach(function(v){var b=el('button','chip',v);b.type='button';b.setAttribute('aria-pressed',S[key]===v);b.onclick=function(){S[key]=v;press(box,b);if(after)after();sum()};box.appendChild(b)})}
+  chips($('how'),['Consegna in ufficio','Ritiro al bar'],'how',function(){$('fl-a').hidden=S.how!=='Consegna in ufficio'});
+  chips($('hours'),['7:30','8:00','8:30','9:00','9:30','10:00','10:30'],'h');
+  var dbox=$('days');
+  for(var k=1,c=0;c<6;k++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);if(d.getDay()===0)continue;c++;
+    (function(d){var b=el('button','chip dd',(k===1?'domani':GS[d.getDay()])+'<small>'+d.getDate()+' '+MM[d.getMonth()].slice(0,3)+'</small>');b.type='button';b.setAttribute('aria-pressed','false');
+      b.onclick=function(){S.d=d;press(dbox,b);sum()};dbox.appendChild(b);if(!S.d){S.d=d;b.setAttribute('aria-pressed','true')}})(d)}
+
+  function sum(){var lines=[],n=0,eur=0;IT.forEach(function(it){var q=Q[it[0]];if(q){lines.push('- '+it[1]+': '+q);n+=q;eur+=q*it[3]}});
+    var d=S.d,nm=$('nm').value.trim(),tel=$('tel').value.trim(),ad=$('addr').value.trim(),nt=$('nt').value.trim();
+    var when=GG[d.getDay()]+' '+d.getDate()+' '+MM[d.getMonth()]+', ore '+S.h;
+    var subj='Colazione per l\'ufficio: '+when+' ('+n+' pezzi)';
+    var body='Buongiorno,\nvorrei ordinare una colazione per l\'ufficio.\n\n'+(lines.length?lines.join('\n'):'- (vassoio da comporre)')+'\n\n'+
+      'Quando: '+when+'\n'+S.how+(S.how==='Consegna in ufficio'?': '+(ad||'indirizzo da scrivere'):'')+'\n'+
+      'Totale indicativo visto sul sito: '+eur.toFixed(2).replace('.',',')+' €\n\n'+
+      'Nome e azienda: '+(nm||'…')+'\n'+(tel?'Telefono: '+tel+'\n':'')+(nt?'Note: '+nt+'\n':'')+'\nMi confermate? Grazie!';
+    $('body').textContent=body;
+    $('send').href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'))}
+  ['nm','tel','addr','nt'].forEach(function(id){$(id).oninput=function(){if(id==='nm'){$('fl-n').classList.remove('bad');$('hint').textContent=''}sum()}});
+  $('send').addEventListener('click',function(e){var n=0;IT.forEach(function(it){n+=Q[it[0]]});
+    if(!n){e.preventDefault();$('hint').textContent='Il vassoio è vuoto: aggiungi almeno un pezzo.';return}
+    if(!$('nm').value.trim()){e.preventDefault();$('fl-n').classList.add('bad');$('hint').textContent='Scrivi nome e azienda, così sappiamo per chi è. Poi premi di nuovo.';$('nm').focus()}});
+  paint();
+})();
+</script>
+</body>
+</html>
