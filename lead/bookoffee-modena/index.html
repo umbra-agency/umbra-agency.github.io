@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bookoffee, Modena · libreria e caffetteria in piazza XX Settembre</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Fau;src:url(../lib/fonts/faustina-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Fau;src:url(../lib/fonts/faustina-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:Cou;src:url(../lib/fonts/courier-prime-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cou;src:url(../lib/fonts/courier-prime-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* glicine della tela dei libri, inchiostro melanzana, pagina, caffè, e il giallo dell'evidenziatore */
+  --gl:#C3B4EE; --gl2:#E8E1FA; --pg:#FBF8F0; --ink:#211A33; --ink2:#3A3052; --caf:#5B3A29; --ev:#F6D44B; --mat:#B2382A; --mut:#544B66; --rule:#211A332b;
+  --h:Fau,Georgia,serif; --d:Cou,"Courier New",monospace; --pad:clamp(18px,4.5vw,56px);
+}
+html{scroll-padding-top:12px}
+body{font:400 18px/1.62 var(--h);color:var(--ink);background:var(--pg)}
+:focus-visible{outline:3px solid var(--mat);outline-offset:3px;border-radius:3px}
+[data-dark] :focus-visible{outline-color:var(--ev)}
+.w{max-width:1120px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:600;font-style:italic;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,70px)}
+.lead{max-width:56ch;margin-top:16px;color:var(--mut);font-size:clamp(18px,1.5vw,20px)}
+mark{background:linear-gradient(transparent 52%,var(--ev) 52%,var(--ev) 92%,transparent 92%);color:inherit;padding:0 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:6px;border:0;font:700 18px/1.2 var(--h);text-decoration:none;cursor:pointer}
+.btn.k{background:var(--ink);color:var(--pg)}
+.btn.y{background:var(--ev);color:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.eg{margin-top:22px;font:400 15px/1.5 var(--d);color:var(--mut);max-width:64ch}
+.sec{padding-block:clamp(64px,9vw,124px)}
+
+/* ---- apertura: lo scaffale ---- */
+.hero{background:var(--gl);overflow:hidden}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:20px 8px}
+.top b{font:700 italic 26px/1 var(--h)}
+.top span{font:400 14.5px/1.2 var(--d);text-align:right}
+.hg{display:grid;gap:36px}
+.hero h1{font-size:clamp(58px,16.4vw,150px);line-height:.92;margin-top:clamp(18px,4vw,50px)}
+.hero p{max-width:46ch;margin-top:22px;color:var(--ink2);font-size:clamp(18px,1.5vw,20px)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.shelf{display:flex;align-items:flex-end;gap:4px;height:262px;padding:0 4px;border-bottom:10px solid var(--ink);margin-bottom:-1px}
+.sp{flex:none;width:52px;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative}
+.sp::before,.sp::after{content:"";position:absolute;left:0;right:0;height:9px;border-block:2px solid currentColor;opacity:.55}
+.sp::before{top:14px}.sp::after{bottom:14px}
+.sp span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 italic 20px/1 var(--h);white-space:nowrap}
+.s1{height:232px;background:var(--ink);color:var(--ev)}
+.s2{height:200px;background:var(--pg);color:var(--ink)}
+.s3{height:246px;background:var(--caf);color:#F5E6D0}
+.s4{height:188px;background:var(--ev);color:var(--ink)}
+.s5{height:218px;background:var(--mat);color:#FBEDE4;rotate:-5deg;transform-origin:0 100%;margin-left:22px}
+.cupw{flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:flex-end}
+.cupw svg{width:min(100%,112px);height:auto;overflow:visible}
+.steam path{animation:vap 7s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:-2.3s}.steam path:nth-child(3){animation-delay:-4.6s}
+@keyframes vap{0%{opacity:0;transform:translateY(6px)}35%{opacity:.6}100%{opacity:0;transform:translateY(-16px)}}
+.js .sp{opacity:0;transform:translateY(-46px)}
+.js.is-in .sp{opacity:1;transform:none;transition:opacity .35s ease,transform .8s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i)*110ms + .5s)}
+@media (min-width:920px){
+  .hg{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:48px;align-items:end}
+  .htx{padding-bottom:clamp(40px,6vw,84px)}
+  .shelf{height:400px;gap:6px}
+  .sp{width:64px}.sp span{font-size:24px}
+  .s1{height:356px}.s2{height:306px}.s3{height:380px}.s4{height:290px}.s5{height:334px;margin-left:32px}
+  .hero h1{font-size:clamp(66px,7.6vw,110px);white-space:nowrap}
+  .cupw svg{width:132px}
+}
+
+/* ---- quanto tempo hai ---- */
+.tm{display:grid;gap:26px;margin-top:30px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:8px 17px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 18px var(--h);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--ev)}
+.res{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 18px;align-items:center;margin-top:24px}
+.res svg{width:96px;height:96px}
+.res #arc{transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1)}
+.res .big{font:600 italic clamp(34px,6vw,54px)/1 var(--h)}
+.pair{display:grid;gap:14px;align-content:start}
+.fc{background:var(--gl2);border-radius:4px;padding:16px 18px 18px;position:relative}
+.fc small{display:block;font:400 14.5px/1.3 var(--d);color:var(--mut);margin-bottom:6px}
+.fc b{display:block;font:600 italic 25px/1.15 var(--h)}
+.fc span{display:block;color:var(--ink2);font-size:17px;line-height:1.45;margin-top:4px}
+.tm .end{font:500 italic 21px/1.35 var(--h);margin-top:6px;max-width:36ch}
+@media (min-width:860px){.tm{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}}
+
+/* ---- agenda: le schede del catalogo ---- */
+.ag{background:var(--ink);color:var(--pg)}
+.ag h2{color:var(--gl)}
+.ag .lead{color:#CFC8E2}
+.ag .seg{margin-top:26px}
+.ag .seg button{border-color:#FBF8F066;color:var(--pg);font-size:17px;min-height:46px;padding:6px 14px}
+.ag .seg button[aria-pressed=true]{background:var(--ev);border-color:var(--ev);color:var(--ink)}
+.cards{display:grid;gap:14px;margin-top:22px}
+.cd{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--pg);color:var(--ink);border-radius:3px;padding:16px 18px 34px;position:relative;font:400 17px/1.5 var(--h);background-image:linear-gradient(#211A3318 1px,transparent 1px);background-size:100% 27px;background-position:0 48px}
+.cd::after{content:"";position:absolute;left:50%;bottom:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)}
+.cd .dt{display:flex;justify-content:space-between;gap:10px;font:700 15.5px/1.3 var(--d)}
+.cd .dt em{font-style:normal;font-weight:400;color:var(--mat)}
+.cd b{display:block;font:600 italic 25px/1.12 var(--h);margin-top:10px}
+.cd p{color:var(--ink2);margin-top:6px}
+.cd[aria-pressed=true]{box-shadow:0 0 0 4px var(--ev)}
+.cd[aria-pressed=true] b{background:linear-gradient(transparent 52%,var(--ev) 52%,var(--ev) 92%,transparent 92%);display:inline}
+.cd[hidden]{display:none}
+.bk{margin-top:26px;background:var(--gl);color:var(--ink);border-radius:3px;padding:20px 18px 22px;display:grid;gap:16px}
+.bk .ch{font:600 italic 23px/1.2 var(--h)}
+.bk .ch small{display:block;font:400 15px/1.4 var(--d);font-style:normal;margin-top:4px}
+.bk label,.bk .lb{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
+.bk input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:6px;padding:8px 14px;background:var(--pg);color:var(--ink);font:400 18px var(--h)}
+.bk .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}
+.qt{display:inline-flex;align-items:center;gap:4px;background:var(--pg);border:2px solid var(--ink);border-radius:6px;padding:2px}
+.qt button{width:44px;height:44px;border:0;border-radius:4px;background:var(--ink);color:var(--pg);font:700 22px/1 var(--h);cursor:pointer}
+.qt output{min-width:34px;text-align:center;font:700 19px var(--d)}
+@media (min-width:760px){.cards{grid-template-columns:1fr 1fr}.bk{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;align-items:end;padding:22px 24px}}
+@media (min-width:1040px){.cards{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---- il bancone ---- */
+.mn{display:grid;gap:34px 64px;margin-top:34px}
+.mn h3{font-size:29px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.mn li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.mn li b{font-weight:600}
+.mn li i{font:400 17px/1.6 var(--d);font-style:normal;white-space:nowrap}
+.mn li small{grid-column:1/-1;color:var(--mut);font-size:16px;line-height:1.4}
+@media (min-width:760px){.mn{grid-template-columns:1fr 1fr}}
+
+/* ---- libro + caffè ---- */
+.gf{background:var(--gl2)}
+.gg{display:grid;gap:28px;margin-top:32px}
+.form{display:grid;gap:20px;align-content:start}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form legend,.form label{display:block;font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.form input,.form textarea{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:6px;padding:10px 14px;background:var(--pg);color:var(--ink);font:400 18px var(--h);resize:vertical}
+.gf .seg button{background:var(--pg);font-weight:500}
+.gf .seg button[aria-pressed=true]{background:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prev{display:grid;gap:18px;justify-items:center;align-content:start}
+.bm{width:min(100%,250px);background:var(--pg);border-radius:4px 4px 0 0;padding:54px 20px 30px;position:relative;text-align:center;box-shadow:0 26px 40px -26px #211A3399;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 22px),0 100%);padding-bottom:52px;rotate:-2deg}
+.bm::before{content:"";position:absolute;left:50%;top:16px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--gl2);box-shadow:inset 0 0 0 2px var(--ink)}
+.bm small{display:block;font:400 14px/1.4 var(--d);color:var(--mut)}
+.bm .to{font:600 italic 34px/1.05 var(--h);margin:8px 0 12px;overflow-wrap:anywhere}
+.bm .wh{font:700 15px/1.45 var(--d);border-block:2px solid var(--ink);padding:10px 0}
+.bm .de{font:400 italic 19px/1.35 var(--h);margin:14px 0;overflow-wrap:anywhere;min-height:2.7em}
+.bm svg{width:54px;height:54px;margin:6px auto 8px}
+.gf .send{width:100%;max-width:420px}
+.gf .pr{font:400 15.5px/1.5 var(--d);text-align:center;color:var(--ink2)}
+@media (min-width:900px){.gg{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}}
+
+/* ---- dove ---- */
+.dv{background:var(--gl)}
+.dg{display:grid;gap:30px;margin-top:28px}
+.dv address{font-style:normal;font-size:20px;line-height:1.5}
+.dv address b{display:block;font:600 italic 32px/1.1 var(--h)}
+.dv .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hrs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #211A3355}
+.hrs div:first-child{border-top:2px solid var(--ink)}
+.hrs dt{font-weight:700}
+.hrs dd{font:400 17px/1.6 var(--d);text-align:right}
+.dv .eg{color:var(--ink2)}
+@media (min-width:860px){.dg{grid-template-columns:1fr 1fr;gap:64px}}
+@media (prefers-reduced-motion:reduce){.js .sp{opacity:1;transform:none;transition:none!important}.steam path{animation:none;opacity:.5}.res #arc{transition:none}}
+</style>
+</head>
+<body data-umbra="per Veronica Veratti" data-note="Anteprima preparata da Umbra per Bookoffee. Nome, indirizzo e contatti sono veri (letti sulla stampa locale); eventi, date, menu, prezzi, orari e formule regalo sono d'esempio e si sostituiscono con i vostri.">
+
+<header class="hero">
+  <div class="w">
+    <div class="top"><b>Bookoffee</b><span>piazza XX Settembre 23, Modena</span></div>
+    <div class="hg">
+      <div class="htx">
+        <h1><span class="ln"><span class="li" style="--i:1">Qui si viene</span></span><span class="ln"><span class="li" style="--i:2">per restare.</span></span></h1>
+        <p class="fx" style="--i:4">Libreria e caffetteria nel centro di Modena, aperta dal 1° dicembre da Veronica Veratti. I libri sono scelti uno a uno, il caffè anche. E nessuno ti chiede di fare in fretta.</p>
+        <div class="btns fx" style="--i:5"><a class="btn k" href="#agenda">Guarda l'agenda</a><a class="btn o" href="#regalo">Regala un libro e un caffè</a></div>
+      </div>
+      <nav class="shelf" aria-label="Sezioni della pagina">
+        <a class="sp s1" style="--i:1" href="#tempo"><span>Quanto tempo hai?</span></a>
+        <a class="sp s2" style="--i:2" href="#agenda"><span>L'agenda</span></a>
+        <a class="sp s3" style="--i:3" href="#bancone"><span>Il bancone</span></a>
+        <a class="sp s4" style="--i:4" href="#regalo"><span>Libro + caffè</span></a>
+        <a class="sp s5" style="--i:5" href="#dove"><span>Dove siamo</span></a>
+        <span class="cupw fx" style="--i:9" aria-hidden="true">
+          <svg viewBox="0 0 120 150">
+            <g class="steam" fill="none" stroke="#211A33" stroke-width="3" stroke-linecap="round"><path d="M46 48q-8-10 0-20t0-20"/><path d="M62 46q-8-10 0-20t0-20"/><path d="M78 48q-8-10 0-20t0-20"/></g>
+            <path d="M34 62h56v20q0 18-28 18t-28-18z" fill="#FBF8F0" stroke="#211A33" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M90 68q16 0 16 10t-18 12" fill="none" stroke="#211A33" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="62" cy="63" rx="24" ry="4" fill="#5B3A29"/>
+            <ellipse cx="62" cy="104" rx="40" ry="5" fill="#FBF8F0" stroke="#211A33" stroke-width="4"/>
+            <rect x="8" y="110" width="104" height="20" rx="3" fill="#F6D44B" stroke="#211A33" stroke-width="4"/><path d="M96 114v12M102 114v12" stroke="#211A33" stroke-width="2"/>
+            <rect x="2" y="130" width="112" height="20" rx="3" fill="#FBF8F0" stroke="#211A33" stroke-width="4"/><path d="M14 136h60M14 143h44" stroke="#211A33" stroke-width="2" opacity=".5"/>
+          </svg>
+        </span>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="tempo">
+  <div class="w">
+    <h2>Quanto tempo hai?</h2>
+    <p class="lead">Dillo senza barare. Per ogni risposta c'è una tazza al bancone e una pagina sullo scaffale che ci stanno dentro giuste.</p>
+    <div class="tm">
+      <div>
+        <div class="seg" id="tsel" role="group" aria-label="Quanto tempo hai"></div>
+        <div class="res" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#E8E1FA" stroke="#211A33" stroke-width="3"/><circle id="arc" cx="50" cy="50" r="22" fill="none" stroke="#F6D44B" stroke-width="44" stroke-dasharray="138.230" stroke-dashoffset="115.200" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="44" fill="none" stroke="#211A33" stroke-width="3"/><path d="M50 10v8M90 50h-8M50 90v-8M10 50h8" stroke="#211A33" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#211A33"/></svg>
+          <span class="big" id="tbig"></span>
+        </div>
+      </div>
+      <div class="pair" aria-live="polite">
+        <div class="fc"><small>dal bancone</small><b id="tb1"></b><span id="tb2"></span></div>
+        <div class="fc"><small>dallo scaffale</small><b id="tl1"></b><span id="tl2"></span></div>
+        <p class="end" id="tend"></p>
+      </div>
+    </div>
+    <p class="eg">Abbinamenti d'esempio, con classici che tutti conoscono. Sul sito vero li scrive Veronica, e cambiano quando vuole lei.</p>
+  </div>
+</section>
+
+<section class="sec ag" id="agenda" data-dark>
+  <div class="w">
+    <h2>L'agenda di dicembre</h2>
+    <p class="lead">Presentazioni, bookclub, aperitivi letterari e letture a voce alta. Tocca una scheda per tenere un posto.</p>
+    <div class="seg" id="flt" role="group" aria-label="Tipo di incontro"></div>
+    <div class="cards" id="cards"></div>
+    <div class="bk">
+      <p class="ch" id="ch" aria-live="polite"></p>
+      <div class="row">
+        <div><span class="lb" id="lp">Posti</span><div class="qt" role="group" aria-labelledby="lp"><button type="button" id="pm" aria-label="Un posto in meno">−</button><output id="pn">2</output><button type="button" id="pp" aria-label="Un posto in più">+</button></div></div>
+        <div><label for="bn">A nome di</label><input id="bn" maxlength="30" autocomplete="name" placeholder="Chiara Ferrari"></div>
+      </div>
+      <a class="btn y" id="bsend" href="mailto:info@bookoffee.it">Chiedi i posti per email</a>
+    </div>
+    <p class="eg" style="color:#CFC8E2">Incontri, date e posti sono d'esempio. La richiesta parte dalla tua email, già scritta: qui non si invia nulla da solo.</p>
+  </div>
+</section>
+
+<section class="sec" id="bancone">
+  <div class="w">
+    <h2>Il bancone</h2>
+    <p class="lead">La libreria e la caffetteria si tengono per mano: quello che ordini lo puoi portare tra gli scaffali.</p>
+    <div class="mn">
+      <div><h3>Caffè</h3><ul>
+        <li><b>Espresso</b><i>1,40</i><small>la miscela della torrefazione del mese</small></li>
+        <li><b>Cappuccino</b><i>1,90</i></li>
+        <li><b>Caffè filtro</b><i>3,50</i><small>monorigine, tazza grande</small></li>
+        <li><b>Orzo o ginseng</b><i>1,80</i></li>
+      </ul></div>
+      <div><h3>Per chi si ferma</h3><ul>
+        <li><b>Tè e infusi in teiera</b><i>4,50</i><small>per una o due tazze</small></li>
+        <li><b>Cioccolata calda</b><i>4,00</i></li>
+        <li><b>Spremuta d'arancia</b><i>4,00</i></li>
+        <li><b>Calice di lambrusco</b><i>5,00</i><small>dal tardo pomeriggio</small></li>
+      </ul></div>
+      <div><h3>Da mangiare</h3><ul>
+        <li><b>Brioche del mattino</b><i>1,60</i></li>
+        <li><b>Torta della casa, la fetta</b><i>4,50</i></li>
+        <li><b>Biscotti da inzuppo</b><i>3,00</i></li>
+        <li><b>Toast di pane a lievitazione lenta</b><i>6,00</i></li>
+      </ul></div>
+      <div><h3>Aperitivo letterario</h3><ul>
+        <li><b>Calice e tagliere piccolo</b><i>10,00</i><small>le sere degli incontri</small></li>
+        <li><b>Analcolico della casa</b><i>6,00</i></li>
+        <li><b>Libro + calice</b><i>da 20,00</i><small>il libro della serata e un calice per brindare</small></li>
+      </ul></div>
+    </div>
+    <p class="eg">Menu e prezzi d'esempio.</p>
+  </div>
+</section>
+
+<section class="sec gf" id="regalo">
+  <div class="w">
+    <h2>Regala un libro e un caffè</h2>
+    <p class="lead">Scegli il genere e cosa bere insieme: il libro giusto lo trova Veronica. In libreria ti aspetta un segnalibro con la tua dedica, da mettere sotto l'albero.</p>
+    <div class="gg">
+      <div class="form">
+        <fieldset><legend>Che libro</legend><div class="seg" id="g1"><button type="button" aria-pressed="true">Un classico</button><button type="button" aria-pressed="false">Un giallo</button><button type="button" aria-pressed="false">Un albo per bambini</button><button type="button" aria-pressed="false">A sorpresa</button></div></fieldset>
+        <fieldset><legend>Insieme a</legend><div class="seg" id="g2"><button type="button" aria-pressed="true">Un caffè</button><button type="button" aria-pressed="false">Una colazione</button><button type="button" aria-pressed="false">Un aperitivo letterario per due</button></div></fieldset>
+        <div class="two">
+          <div><label for="gto">Per</label><input id="gto" maxlength="18" placeholder="Marta" autocomplete="off"></div>
+          <div><label for="gfr">Da parte di</label><input id="gfr" maxlength="18" placeholder="Luca" autocomplete="given-name"></div>
+        </div>
+        <div><label for="gde">Dedica sul segnalibro</label><textarea id="gde" rows="2" maxlength="90" placeholder="Per i pomeriggi lenti."></textarea></div>
+      </div>
+      <div class="prev">
+        <div class="bm" aria-live="polite">
+          <small>Bookoffee, Modena</small>
+          <p class="to" id="bto"></p>
+          <p class="wh" id="bwh"></p>
+          <p class="de" id="bde"></p>
+          <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M15 14h22v9q0 9-11 9t-11-9z" fill="#C3B4EE" stroke="#211A33" stroke-width="2.500" stroke-linejoin="round"/><path d="M37 17q7 0 7 5t-8 5" fill="none" stroke="#211A33" stroke-width="2.500"/><rect x="6" y="36" width="42" height="8" rx="2" fill="#F6D44B" stroke="#211A33" stroke-width="2.500"/><rect x="3" y="44" width="46" height="8" rx="2" fill="#FBF8F0" stroke="#211A33" stroke-width="2.500"/></svg>
+          <small id="bfr"></small>
+        </div>
+        <p class="pr" id="gpr"></p>
+        <a class="btn k send" id="gsend" href="mailto:info@bookoffee.it">Prenota il regalo per email</a>
+      </div>
+    </div>
+    <p class="eg">Formule e prezzi d'esempio. Il pagamento si fa in libreria al ritiro: da qui parte solo un'email già scritta.</p>
+  </div>
+</section>
+
+<section class="sec dv" id="dove">
+  <div class="w">
+    <h2>In piazza XX Settembre</h2>
+    <div class="dg">
+      <div>
+        <address><b>Bookoffee</b>Piazza XX Settembre 23, 41121 Modena</address>
+        <div class="btns"><a class="btn k" href="mailto:info@bookoffee.it?subject=Informazione%20dal%20sito&body=Buongiorno%2C%0Avorrei%20un%27informazione%20su%20">info@bookoffee.it</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Piazza+XX+Settembre+23+Modena" target="_blank" rel="noopener">Apri la mappa</a></div>
+      </div>
+      <div>
+        <dl class="hrs">
+          <div><dt>Da martedì a giovedì</dt><dd>8.00 – 20.00</dd></div>
+          <div><dt>Venerdì e sabato</dt><dd>8.00 – 23.00</dd></div>
+          <div><dt>Domenica</dt><dd>9.30 – 20.00</dd></div>
+          <div><dt>Lunedì</dt><dd>chiuso</dd></div>
+        </dl>
+        <p class="eg">Orari d'esempio, da sostituire con quelli veri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un sito che invita a restare, come il locale.</h2>
+    <ul>
+      <li><b>Sito del caffè letterario</b>La libreria, il bancone, gli orari e come arrivare, in una pagina pensata per il telefono.</li>
+      <li><b>Agenda con i posti</b>Presentazioni, bookclub e letture con la richiesta dei posti che arriva già scritta, incontro per incontro.</li>
+      <li><b>Libro + caffè da regalare</b>Buoni e formule regalo con dedica; se serve, anche un piccolo negozio online per libri e buoni.</li>
+      <li><b>Lo aggiornate voi</b>Incontri, menu e consigli di lettura si cambiano in pochi minuti, senza chiamarci.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Bookoffee, Modena. Incontri, date, menu, prezzi, orari e formule regalo sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function press(box,b){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)})}
+  function ix(box){return [].indexOf.call(box.children,box.querySelector('[aria-pressed=true]'))}
+  var TO='info@bookoffee.it';
+
+  /* ---- quanto tempo hai ---- */
+  var T=[
+    ['10 minuti','Dieci minuti',1/6,'Un espresso','Al banco o seduto, come ti viene.','«L\'infinito»','Giacomo Leopardi. Quindici versi: li finisci con il caffè ancora caldo.','Dieci minuti fatti bene valgono più di un\'ora di corsa.'],
+    ['Mezz\'ora','Mezz\'ora',1/2,'Un cappuccino e una fetta di torta','Il tempo giusto per non lasciare le briciole.','«La giara»','Luigi Pirandello. Una novella intera, dall\'inizio alla fine.','Mezz\'ora è già una piccola vacanza.'],
+    ['Un\'ora','Un\'ora',1,'Un caffè filtro, tazza grande','Si beve piano e resta buono anche tiepido.','«La coscienza di Zeno»','Italo Svevo. Il capitolo dell\'ultima sigaretta, che non è mai l\'ultima.','In un\'ora si fa in tempo a cambiare umore.'],
+    ['Un pomeriggio','Un pomeriggio intero',1,'Una teiera e i biscotti','Poi magari un calice, quando fuori fa buio.','«Orgoglio e pregiudizio»','Jane Austen. Fin dove arrivi: il segno te lo teniamo noi.','Resta finché vuoi: il conto del tempo qui non lo fa nessuno.']
+  ];
+  var ts=$('tsel');ts.innerHTML=T.map(function(t,i){return '<button type="button" aria-pressed="'+(i===1)+'">'+t[0]+'</button>'}).join('');
+  function tempo(i){var t=T[i];$('tbig').textContent=t[1];$('arc').setAttribute('stroke-dashoffset',(138.23*(1-t[2])).toFixed(2));$('tb1').textContent=t[3];$('tb2').textContent=t[4];$('tl1').textContent=t[5];$('tl2').textContent=t[6];$('tend').textContent=t[7]}
+  ts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(ts,b);tempo(ix(ts))});
+  tempo(1);
+
+  /* ---- agenda ---- */
+  var E=[
+    ['2026-12-10','18.30','Presentazione','Un esordio modenese','Un primo romanzo raccontato da chi l\'ha scritto, con le domande di chi l\'ha già letto.',30],
+    ['2026-12-12','17.00','Bookclub','«Canto di Natale» di Charles Dickens','Si legge a casa, se ne parla qui. Chi non l\'ha finito è il benvenuto lo stesso.',14],
+    ['2026-12-16','19.00','Aperitivo letterario','Gialli sotto l\'albero','Sei gialli da regalare, raccontati in dieci minuti l\'uno. Calice incluso.',24],
+    ['2026-12-18','18.30','Lettura','Leopardi a voce alta','Venti minuti di «Canti» letti piano. Si può anche solo ascoltare.',30],
+    ['2026-12-20','10.30','Lettura','Pinocchio per i piccoli','I primi capitoli di Collodi, per bambini dai 5 anni e per chi li accompagna.',20],
+    ['2026-12-22','20.30','Aperitivo letterario','Scambio di libri','Porti un libro che hai amato, ne porti a casa uno che non conosci.',24]
+  ];
+  var K=['Tutti','Presentazione','Bookclub','Aperitivo letterario','Lettura'],KL=['Tutti','Presentazioni','Bookclub','Aperitivi','Letture'];
+  function dd(s,long){var d=new Date(s+'T12:00:00');return d.toLocaleDateString('it-IT',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')}
+  var cards=$('cards'),flt=$('flt'),cur=1,seats=2;
+  flt.innerHTML=KL.map(function(k,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+k+'</button>'}).join('');
+  cards.innerHTML=E.map(function(e,i){return '<button type="button" class="cd" data-k="'+e[2]+'" aria-pressed="'+(i===cur)+'"><span class="dt"><span>'+dd(e[0])+', '+e[1]+'</span><em>'+e[2].toLowerCase().split(' ')[0]+'</em></span><b>'+e[3]+'</b><p>'+e[4]+'</p></button>'}).join('');
+  function book(){var e=E[cur],nm=$('bn').value.trim();
+    $('ch').innerHTML='';$('ch').appendChild(document.createTextNode(e[3]));var s=document.createElement('small');s.textContent=dd(e[0],1)+', ore '+e[1]+' ('+e[5]+' posti in sala)';$('ch').appendChild(s);
+    $('pn').textContent=seats;
+    var sj='Posti per '+e[3]+', '+dd(e[0],1);
+    var bd='Buongiorno,\nvorrei tenere '+seats+(seats===1?' posto':' posti')+' per:\n'+e[2]+': '+e[3]+'\n'+dd(e[0],1)+', ore '+e[1]+'\nA nome di: '+(nm||'(il tuo nome)')+'\n\nGrazie, a presto!';
+    $('bsend').href='mailto:'+TO+'?subject='+encodeURIComponent(sj)+'&body='+encodeURIComponent(bd)}
+  cards.addEventListener('click',function(e){var b=e.target.closest('.cd');if(!b)return;press(cards,b);cur=[].indexOf.call(cards.children,b);book()});
+  flt.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(flt,b);var k=K[ix(flt)];[].forEach.call(cards.children,function(c){c.hidden=k!=='Tutti'&&c.getAttribute('data-k')!==k})});
+  $('pm').onclick=function(){seats=Math.max(1,seats-1);book()};$('pp').onclick=function(){seats=Math.min(6,seats+1);book()};
+  $('bn').addEventListener('input',book);book();
+
+  /* ---- libro + caffè ---- */
+  var G1=['un classico','un giallo','un albo per bambini','un libro a sorpresa'],G2=['un caffè','una colazione','un aperitivo letterario per due'],GP=['18,00','22,00','35,00'];
+  function gift(){var a=ix($('g1')),b=ix($('g2')),to=$('gto').value.trim(),fr=$('gfr').value.trim(),de=$('gde').value.trim();
+    $('bto').textContent='Per '+(to||'Marta');$('bwh').textContent='vale '+G1[a]+' e '+G2[b];$('bde').textContent='«'+(de||'Per i pomeriggi lenti.')+'»';$('bfr').textContent=fr?'da '+fr:'da chi ti vuole bene';
+    $('gpr').textContent='Libro + '+G2[b].replace(/^un[a]? /,'')+': '+GP[b]+' € (prezzo d\'esempio)';
+    var sj='Regalo Libro + caffè'+(to?' per '+to:'');
+    var bd='Buongiorno,\nvorrei prenotare un regalo:\n'+G1[a].charAt(0).toUpperCase()+G1[a].slice(1)+' e '+G2[b]+'\nPer: '+(to||'(nome)')+'\nDa parte di: '+(fr||'(il tuo nome)')+(de?'\nDedica sul segnalibro: «'+de+'»':'')+'\n\nPasso a ritirarlo e pagarlo in libreria. Mi dite quando è pronto? Grazie!';
+    $('gsend').href='mailto:'+TO+'?subject='+encodeURIComponent(sj)+'&body='+encodeURIComponent(bd)}
+  ['g1','g2'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);gift()})});
+  ['gto','gfr','gde'].forEach(function(id){$(id).addEventListener('input',gift)});gift();
+})();
+</script>
+</body>
+</html>
