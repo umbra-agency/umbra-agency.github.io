@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Dolceria, pasticceria a Ragusa e Marina di Ragusa · componi il vassoio e ritiralo nella sede che preferisci</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Sim;src:url(../lib/fonts/simonetta-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sim;src:url(../lib/fonts/simonetta-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Sim;src:url(../lib/fonts/simonetta-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Cin;src:url(../lib/fonts/cormorant-infant-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cin;src:url(../lib/fonts/cormorant-infant-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Cin;src:url(../lib/fonts/cormorant-infant-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pfs;src:url(../lib/fonts/petit-formal-script-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* la pasta reale verde della cassata (è anche il verde della loro barra), il carrubo ibleo, la ciliegia candita, la glassa, la scorza d'arancia.
+     A Marina di Ragusa il fondo diventa mare. */
+  --bg:#D8EEB0; --bg2:#C6E293; --ink:#2B1710; --ink2:#55392C; --cil:#B8153A; --gla:#FFFDF8; --ara:#EE8A22;
+  --rule:#2B171030;
+  --h:Sim,Georgia,serif; --b:Cin,Georgia,serif; --s:Pfs,cursive; --pad:clamp(20px,5vw,64px);
+}
+body[data-sede=marina]{--bg:#C9E8EE; --bg2:#A9D9E3; --ink:#0F2F4D; --ink2:#34526C; --rule:#0F2F4D30}
+html{scroll-padding-top:84px}
+body{font:500 20px/1.45 var(--b);color:var(--ink);background:var(--bg);transition:background-color .7s ease,color .7s ease}
+:focus-visible{outline:3px solid var(--cil);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:900;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,76px)}
+.lead{font-size:clamp(20px,1.7vw,23px);max-width:52ch;margin-top:16px;color:var(--ink2);transition:color .7s}
+.sec{padding-block:clamp(56px,8vw,112px)}
+.eg{font-style:italic;font-size:18px;color:var(--ink2);margin-top:10px}
+
+/* ——— barra con le due sedi, sempre in vista ——— */
+.bar{position:sticky;top:0;z-index:60;background:var(--bg);transition:background-color .7s;border-bottom:1.5px solid var(--ink)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.mark{font:900 26px/1 var(--h);text-decoration:none;display:flex;flex-direction:column;justify-content:center;min-height:44px;white-space:nowrap}
+.mark small{font:400 13px/1 var(--s);margin-top:3px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;background:var(--gla)}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:transparent;font:700 17.5px/1.05 var(--b);color:var(--ink);cursor:pointer;transition:background-color .4s,color .4s}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* ——— testata ——— */
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(26px,5vw,70px) clamp(30px,5vw,70px)}
+.hero h1{font-size:clamp(47px,7.6vw,112px)}
+.where{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:20px}
+.where b{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:999px;font:700 19px/1.1 var(--b);text-decoration:none;border:2px solid var(--ink);cursor:pointer;text-align:center;transition:background-color .5s,border-color .5s,color .5s}
+.btn.a{background:var(--ink);color:#fff}
+.btn.b{background:transparent;color:var(--ink)}
+.btn.c{background:var(--cil);border-color:var(--cil);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tray{position:relative}
+.tray svg{width:100%;height:auto;overflow:visible}
+/* la frutta di pasta reale arriva sul vassoio, un frutto alla volta */
+.js .tray .fr{transform:scale(0);transform-box:fill-box;transform-origin:50% 90%;transition:transform .7s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--k)*140ms + .5s)}
+.js.is-in .tray .fr{transform:none}
+.sky g{transition:opacity .7s}
+body[data-sede=ragusa] .sky .ma,body[data-sede=marina] .sky .ra{opacity:0}
+
+/* ——— vetrine ——— */
+.vt{background:var(--gla);border-block:1.5px solid var(--ink)}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(22px,3vw,38px) clamp(12px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
+.it{position:relative;text-align:center}
+.it .add{display:block;width:100%;border:0;background:transparent;padding:0;cursor:pointer;color:inherit;font:inherit;border-radius:14px}
+.it .pl{display:block;width:min(100%,150px);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:var(--bg);transition:background-color .7s,transform .25s;position:relative}
+.it .add:active .pl{transform:scale(.95)}
+.it .pl svg{width:100%;height:100%}
+.it b{display:block;font:900 21px/1.1 var(--h);margin-top:10px}
+.it small{display:block;font-size:17.5px;color:var(--ink2);line-height:1.25;margin-top:3px}
+.it .n{position:absolute;top:0;left:50%;margin-left:26px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--cil);color:#fff;font:700 19px/34px var(--b);display:none}
+.it.on .n{display:block}
+.it .rm{display:none;margin:6px auto 0;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--cil);font:700 17px/1 var(--b);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.it.on .rm{display:block}
+
+/* ——— il vassoio ——— */
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.sum{background:var(--gla);border:1.5px solid var(--ink);border-radius:26px;padding:clamp(18px,2.6vw,30px)}
+.sum h3{font-size:30px}
+.sum ul{margin:14px 0 0;border-top:1.5px solid var(--ink)}
+.sum li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.sum .tot{display:flex;justify-content:space-between;font-weight:700;font-size:22px;margin:12px 0 4px}
+.sum p{color:var(--ink2);font-size:18px}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend,.lab{display:block;font:700 19px/1.3 var(--b);margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--gla);font:500 19px/1.1 var(--b);cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:14px;background:var(--gla);padding:10px 14px;font:500 20px/1.3 var(--b);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.send{width:100%;margin-top:6px}
+.fine{font-size:17.5px;color:var(--ink2);margin-top:12px}
+
+/* ——— cerimonie ——— */
+.ce{background:var(--ink);color:#fff;transition:background-color .7s}
+.ce h2{color:#fff}
+.ce .lead{color:#ffffffd9}
+.ce legend,.ce .lab{color:#fff}
+.ce .chips button{background:transparent;border-color:#ffffff99;color:#fff}
+.ce .chips button[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.ce input{border-color:#fff}
+.ce :focus-visible{outline-color:#fff}
+.ce .btn{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.ce .fine{color:#ffffffcc}
+.cg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+
+/* ——— le due sedi ——— */
+.sd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:clamp(26px,4vw,44px)}
+.sede{border:1.5px solid var(--ink);border-radius:26px;padding:clamp(18px,2.6vw,30px);background:var(--gla);position:relative}
+.sede.cur{box-shadow:8px 8px 0 var(--ink)}
+.sede h3{font-size:clamp(30px,3.4vw,44px)}
+.sede address{font-style:normal;margin-top:8px}
+.sede .cta{display:grid;gap:9px;margin-top:18px}
+.sede .tag{display:none;position:absolute;top:-15px;right:20px;background:var(--cil);color:#fff;font:700 16px/30px var(--b);padding:0 12px;border-radius:15px}
+.sede.cur .tag{display:block}
+.foot{padding:26px 0 44px;font-size:17px;color:var(--ink2);border-top:1px solid var(--rule)}
+
+@media (max-width:900px){
+  .hg,.og,.cg,.sd{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tray{order:-1;max-width:430px;margin-inline:auto;width:100%}
+  .hg{padding-top:8px}
+  .mark{font-size:22px}
+  .mark small{font-size:11.5px}
+  .seg button{padding:0 12px;font-size:16.5px}
+}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.js .tray .fr{transform:none;transition:none}body,.bar,.it .pl,.ce,.sky g{transition:none}}
+</style>
+</head>
+<body data-sede="ragusa" data-umbra="per La Dolceria" data-note="Anteprima preparata da Umbra per La Dolceria. Veri: nome, motto, le due sedi con indirizzi e telefoni, l'email e i sei nomi delle vostre Vetrine. Descrizioni, altri dolci, prezzi e orari sono d'esempio: con i vostri diventa il sito vero.">
+
+<div class="bar">
+  <div class="w">
+    <a class="mark" href="#top">La Dolceria<small>Oltre la pasticceria</small></a>
+    <div class="seg" role="group" aria-label="Sede in cui ritiri"><button type="button" data-s="ragusa" aria-pressed="true">Ragusa</button><button type="button" data-s="marina" aria-pressed="false">Marina di Ragusa</button></div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="w hg">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:1">Dolci siciliani</span></span><span class="ln"><span class="li" style="--i:2">da ritirare</span></span><span class="ln"><span class="li" style="--i:3" id="h1c">in città.</span></span></h1>
+      <p class="lead fx" style="--i:4">La Dolceria ha due pasticcerie, a Ragusa e a Marina di Ragusa. Scegli qui sopra dove passi, componi il vassoio e l'ordine arriva alla sede giusta, già scritto.</p>
+      <p class="where fx" style="--i:5"><span>Ritiri in <b id="w-addr">via Mongibello 14, Ragusa</b></span></p>
+      <div class="btns fx" style="--i:6"><a class="btn a" href="#vetrine">Componi il vassoio</a><a class="btn b" href="#cerimonie">Per una cerimonia</a></div>
+    </div>
+    <div class="tray fx" style="--i:2" aria-hidden="true">
+      <svg viewBox="0 0 480 400">
+        <g class="sky">
+          <g class="ra" fill="#2B1710" opacity=".14"><path d="M20 250v-52h34v-22h30v-26h26v38h30v-58h18c0-22 16-38 34-38s34 16 34 38h18v52h30v-30h30v-22h28v40h30v-28h34v30h36v78z"/><path d="M186 132h24v-14h-24zM192 94c0-9 3-16 6-16s6 7 6 16z"/></g>
+          <g class="ma"><circle cx="372" cy="150" r="42" fill="#FFFDF8" opacity=".85"/><g fill="none" stroke="#0F2F4D" stroke-opacity=".26" stroke-width="3" stroke-linecap="round"><path d="M10 222c22-14 44-14 66 0s44 14 66 0 44-14 66 0 44 14 66 0 44-14 66 0 44 14 66 0 44-14 64 0"/><path d="M10 246c22-14 44-14 66 0s44 14 66 0 44-14 66 0 44 14 66 0 44-14 66 0 44 14 66 0 44-14 64 0"/></g><path d="M112 204l34-74v74zM150 204v-58l30 58zM96 210h96l-12 16h-72z" fill="#0F2F4D" opacity=".26"/></g>
+        </g>
+        <ellipse cx="240" cy="332" rx="226" ry="50" fill="#2B1710" opacity=".12"/>
+        <ellipse cx="240" cy="322" rx="226" ry="50" fill="#D9A93C"/>
+        <ellipse cx="240" cy="318" rx="212" ry="43" fill="#F3CF6E"/>
+        <ellipse cx="240" cy="318" rx="182" ry="34" fill="#FFFDF8"/>
+        <ellipse cx="240" cy="318" rx="182" ry="34" fill="none" stroke="#E6DCC6" stroke-width="7" stroke-dasharray="2 9"/>
+        <!-- arancia -->
+        <g class="fr" style="--k:0"><circle cx="108" cy="276" r="40" fill="#EE8A22"/><circle cx="94" cy="262" r="10" fill="#fff" opacity=".28"/><path d="M106 238c2-10 10-14 18-12-2 8-8 13-18 12z" fill="#4E8B3A"/><circle cx="108" cy="240" r="3" fill="#5A3A1E"/></g>
+        <!-- fico d'India -->
+        <g class="fr" style="--k:1"><ellipse cx="186" cy="282" rx="27" ry="38" fill="#D63B6B"/><ellipse cx="186" cy="282" rx="27" ry="38" fill="#EEB021" opacity=".35"/><g fill="#7A1634"><circle cx="176" cy="262" r="2"/><circle cx="194" cy="270" r="2"/><circle cx="180" cy="286" r="2"/><circle cx="196" cy="296" r="2"/><circle cx="178" cy="306" r="2"/></g><ellipse cx="186" cy="246" rx="9" ry="4" fill="#7A1634"/></g>
+        <!-- limone -->
+        <g class="fr" style="--k:2"><path d="M218 282c0-22 20-38 46-38s46 16 46 38c8 2 8 8 0 10-4 16-22 26-46 26s-46-14-46-36z" fill="#F4D531"/><ellipse cx="248" cy="264" rx="14" ry="7" fill="#fff" opacity=".35"/><path d="M258 246c4-10 14-12 22-8-4 8-12 11-22 8z" fill="#4E8B3A"/></g>
+        <!-- pera -->
+        <g class="fr" style="--k:3"><path d="M352 232c12 0 16 12 18 24 4 18 14 22 14 40 0 16-14 24-32 24s-32-8-32-24c0-18 10-22 14-40 2-12 6-24 18-24z" fill="#B9CB52"/><path d="M362 284c8 4 12 14 8 24" fill="none" stroke="#E0503A" stroke-width="10" stroke-linecap="round" opacity=".5"/><path d="M352 232c0-8 2-12 6-16" stroke="#5A3A1E" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <!-- ciliegie -->
+        <g class="fr" style="--k:4"><path d="M406 296c-4-30 2-44 14-54M430 300c2-28-2-42-10-58" stroke="#4E6B2A" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="404" cy="304" r="17" fill="#B8153A"/><circle cx="432" cy="308" r="16" fill="#9E0F30"/><circle cx="398" cy="298" r="4.5" fill="#fff" opacity=".45"/><circle cx="427" cy="302" r="4" fill="#fff" opacity=".4"/></g>
+        <!-- fragola -->
+        <g class="fr" style="--k:5"><path d="M262 300c0-10 10-16 22-16s22 6 22 16c0 14-12 30-22 30s-22-16-22-30z" fill="#D7263D"/><g fill="#FCE9A8"><circle cx="276" cy="300" r="1.6"/><circle cx="290" cy="298" r="1.6"/><circle cx="284" cy="310" r="1.6"/><circle cx="274" cy="312" r="1.6"/><circle cx="294" cy="310" r="1.6"/></g><path d="M270 286l14 4 14-4-6-6h-16z" fill="#4E8B3A"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec vt" id="vetrine" aria-labelledby="h-v">
+  <div class="w">
+    <div class="vh"><div><h2 id="h-v">Le vetrine.</h2><p class="lead">Tocca un dolce per metterlo nel vassoio. Tocca ancora per aggiungerne un altro.</p></div><p class="eg">Descrizioni e prezzi d'esempio.</p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="vassoio" aria-labelledby="h-o">
+  <div class="w og">
+    <div>
+      <h2 id="h-o">Il tuo vassoio.</h2>
+      <div class="sum" style="margin-top:24px" aria-live="polite">
+        <h3 id="s-where">Da ritirare a Ragusa</h3>
+        <ul id="s-list"></ul>
+        <div class="tot"><span>Totale indicativo</span><span id="s-tot">€ 0</span></div>
+        <p>Paghi al ritiro. Il prezzo definitivo te lo conferma la pasticceria.</p>
+      </div>
+    </div>
+    <form onsubmit="return false">
+      <fieldset><legend>Dove ritiri</legend><div class="chips" id="o-sede"><button type="button" data-s="ragusa" aria-pressed="true">Ragusa, via Mongibello</button><button type="button" data-s="marina" aria-pressed="false">Marina di Ragusa, via del Mare</button></div></fieldset>
+      <div class="two" style="margin-bottom:8px">
+        <div><label class="lab" for="dt">Giorno</label><input type="date" id="dt"></div>
+        <fieldset style="margin:0"><legend>Quando passi</legend><div class="chips" id="o-when"><button type="button" aria-pressed="true">Mattina</button><button type="button" aria-pressed="false">Pomeriggio</button></div></fieldset>
+      </div>
+      <div class="two" style="margin-top:20px">
+        <div><label class="lab" for="nm">Il tuo nome</label><input type="text" id="nm" autocomplete="name"></div>
+        <div><label class="lab" for="ph">Telefono</label><input type="tel" id="ph" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <a class="btn c send" id="send" href="mailto:ladolceria.ragusa@gmail.com">Manda l'ordine per email</a>
+      <p class="fine">Si apre la tua posta con l'ordine già scritto e la sede nell'oggetto. Per fare prima a voce: <a id="o-tel" href="tel:+3909321913886">0932 1913886</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec ce" id="cerimonie" aria-labelledby="h-c" data-dark>
+  <div class="w cg">
+    <div>
+      <h2 id="h-c">Per le feste che contano.</h2>
+      <p class="lead">Matrimoni, battesimi, lauree: tre risposte e in pasticceria sanno già da dove partire. Vi richiamano loro per assaggi e preventivo.</p>
+    </div>
+    <form onsubmit="return false">
+      <fieldset><legend>Che festa è</legend><div class="chips" id="c-what"><button type="button" aria-pressed="true">Matrimonio</button><button type="button" aria-pressed="false">Battesimo</button><button type="button" aria-pressed="false">Comunione o cresima</button><button type="button" aria-pressed="false">Laurea</button><button type="button" aria-pressed="false">Compleanno</button><button type="button" aria-pressed="false">Evento aziendale</button></div></fieldset>
+      <fieldset><legend>Quanti invitati</legend><div class="chips" id="c-many"><button type="button" aria-pressed="false">fino a 30</button><button type="button" aria-pressed="true">30-80</button><button type="button" aria-pressed="false">80-150</button><button type="button" aria-pressed="false">più di 150</button></div></fieldset>
+      <fieldset><legend>Cosa vi serve (anche più di una)</legend><div class="chips" id="c-need" data-multi><button type="button" aria-pressed="true">Torta</button><button type="button" aria-pressed="false">Pasticceria mignon</button><button type="button" aria-pressed="false">Tavolo dei dolci</button><button type="button" aria-pressed="false">Confetti e bomboniere dolci</button></div></fieldset>
+      <div class="two"><div><label class="lab" for="c-dt">Data della festa</label><input type="date" id="c-dt"></div><div><label class="lab" for="c-nm">Nome e telefono</label><input type="text" id="c-nm" autocomplete="name"></div></div>
+      <a class="btn send" id="c-send" href="mailto:ladolceria.ragusa@gmail.com">Chiedi il preventivo per email</a>
+      <p class="fine">Nessun prezzo qui: ogni festa ha il suo, ve lo dà la pasticceria.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="sedi" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Due pasticcerie, la stessa mano.</h2>
+    <div class="sd">
+      <div class="sede cur" data-s="ragusa"><span class="tag">ritiri qui</span><h3>Ragusa</h3><address>Via Mongibello 14, 97100 Ragusa</address><p class="eg">Tutti i giorni 7:00-13:30 e 15:30-20:30 (orario d'esempio)</p><div class="cta"><a class="btn a" href="tel:+3909321913886">Chiama lo 0932 1913886</a><a class="btn b" href="https://www.google.com/maps/search/?api=1&query=La+Dolceria+Via+Mongibello+14+Ragusa" target="_blank" rel="noopener">Apri sulla mappa</a></div></div>
+      <div class="sede" data-s="marina"><span class="tag">ritiri qui</span><h3>Marina di Ragusa</h3><address>Via del Mare 9, 97100 Marina di Ragusa</address><p class="eg">Tutti i giorni 7:00-13:30 e 16:00-21:00 (orario d'esempio)</p><div class="cta"><a class="btn a" href="tel:+390932080141">Chiama lo 0932 080141</a><a class="btn b" href="https://www.google.com/maps/search/?api=1&query=La+Dolceria+Via+del+Mare+9+Marina+di+Ragusa" target="_blank" rel="noopener">Apri sulla mappa</a></div></div>
+    </div>
+  </div>
+</section>
+<div class="w foot">La Dolceria · Dolci Pensieri di Cavallo Gianluca e C. s.a.s. · Ragusa e Marina di Ragusa · <a href="mailto:ladolceria.ragusa@gmail.com">ladolceria.ragusa@gmail.com</a></div>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un sito per due sedi, con gli ordini che arrivano a quella giusta.</h2>
+    <ul>
+      <li><b>Sito completo</b>Vetrine, le due sedi con orari e contatti, la vostra storia: tutto leggibile dal telefono, in città e al mare.</li>
+      <li><b>Ordini e cerimonie guidati</b>Il cliente compone il vassoio o racconta la festa in tre tocchi: vi arriva un'email ordinata, con la sede nell'oggetto.</li>
+      <li><b>Contenuti che cambiate voi</b>Dolci, prezzi, orari estivi e invernali di ogni sede si aggiornano in un minuto, senza chiamare nessuno.</li>
+      <li><b>Con il vostro marchio</b>Logo, motto e colori restano i vostri: noi li portiamo su ogni pagina, comprese le fotografie delle vetrine.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per La Dolceria. Descrizioni, dolci aggiunti, prezzi e orari sono d'esempio; nome, motto, sedi, telefoni e i sei nomi delle Vetrine sono i vostri.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},MAIL='ladolceria.ragusa@gmail.com',b=document.body;
+  var SE={ragusa:{n:'Ragusa',a:'via Mongibello 14, Ragusa',t:'0932 1913886',h:'+3909321913886',c:'in città.'},marina:{n:'Marina di Ragusa',a:'via del Mare 9, Marina di Ragusa',t:'0932 080141',h:'+390932080141',c:'al mare.'}};
+  var sede='ragusa';
+  function eur(v){return '€ '+(v%1?v.toFixed(2).replace('.',','):v)}
+
+  /* ——— i dolci: i primi sei nomi sono quelli delle loro Vetrine ——— */
+  var G={
+    cannolo:'<g transform="rotate(-18 50 52)"><rect x="20" y="38" width="60" height="26" rx="12" fill="#A9652B"/><path d="M30 40c6 6 6 16 0 22M44 39c6 6 6 18 0 24M58 39c6 6 6 18 0 24" stroke="#7C4619" stroke-width="2" fill="none"/><ellipse cx="21" cy="51" rx="6" ry="11" fill="#FFFDF8"/><ellipse cx="79" cy="51" rx="6" ry="11" fill="#FFFDF8"/><circle cx="19" cy="48" r="2.4" fill="#6FA13C"/><circle cx="21" cy="55" r="2" fill="#6FA13C"/><rect x="77" y="46" width="5" height="9" rx="2" fill="#EE8A22"/></g>',
+    mignon:'<circle cx="34" cy="42" r="14" fill="#E3B15A"/><path d="M22 40c4-10 20-10 24 0-6 4-18 4-24 0z" fill="#4A2A1C"/><circle cx="66" cy="42" r="14" fill="#F3D9A0"/><circle cx="66" cy="42" r="8" fill="#F6E27A"/><circle cx="63" cy="40" r="3.4" fill="#B8153A"/><circle cx="69" cy="44" r="3" fill="#3C2A66"/><circle cx="50" cy="66" r="14" fill="#E3B15A"/><path d="M40 62c4-8 16-8 20 0-2 6-18 6-20 0z" fill="#FFFDF8"/>',
+    frutta:'<path d="M22 56c0-13 11-22 25-22s25 9 25 22c5 1 5 5 0 6-2 9-12 14-25 14s-25-8-25-20z" fill="#F4D531"/><path d="M46 35c2-6 8-8 13-5-2 5-7 7-13 5z" fill="#4E8B3A"/><circle cx="72" cy="38" r="10" fill="#B8153A"/><path d="M72 28c0-6 2-9 5-11" stroke="#4E6B2A" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+    regina:'<rect x="22" y="48" width="56" height="28" rx="5" fill="#FFFDF8" stroke="#2B1710" stroke-opacity=".2"/><path d="M22 60h56" stroke="#F1C9D2" stroke-width="5"/><path d="M26 48l6-14 9 10 9-16 9 16 9-10 6 14z" fill="#F3CF6E"/><circle cx="50" cy="30" r="3.4" fill="#B8153A"/><circle cx="32" cy="35" r="2.6" fill="#B8153A"/><circle cx="68" cy="35" r="2.6" fill="#B8153A"/>',
+    isola:'<circle cx="50" cy="52" r="30" fill="#D9A04A"/><circle cx="50" cy="52" r="23" fill="#F6E7A6"/><circle cx="42" cy="44" r="7" fill="#D7263D"/><circle cx="58" cy="46" r="6" fill="#EE8A22"/><circle cx="48" cy="60" r="6" fill="#6FA13C"/><circle cx="62" cy="60" r="5" fill="#3C2A66"/><circle cx="36" cy="58" r="4" fill="#3C2A66"/><circle cx="52" cy="50" r="3" fill="#B8153A"/>',
+    panettone:'<path d="M26 50c0-14 10-24 24-24s24 10 24 24z" fill="#B8762C"/><path d="M36 34c4-3 8-4 14-4" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 50h52l-4 28H28z" fill="#E7CF8E"/><path d="M34 50l2 28M46 50l1 28M56 50l-1 28M67 50l-2 28" stroke="#C9A85A" stroke-width="2"/><circle cx="40" cy="42" r="2.2" fill="#4A2A1C"/><circle cx="58" cy="40" r="2.2" fill="#EE8A22"/>',
+    cassatina:'<path d="M24 70c0-22 10-36 26-36s26 14 26 36z" fill="#FFFDF8" stroke="#2B1710" stroke-opacity=".2"/><path d="M24 70c0-5 1-9 2-13h48c1 4 2 8 2 13z" fill="#A9D36A"/><circle cx="50" cy="32" r="7" fill="#B8153A"/><circle cx="48" cy="30" r="2" fill="#fff" opacity=".5"/>',
+    mandorla:'<circle cx="34" cy="44" r="16" fill="#EBCB8A"/><circle cx="34" cy="44" r="10.5" fill="none" stroke="#D2AA62" stroke-width="7" stroke-dasharray="6.2 4.8"/><circle cx="34" cy="44" r="4.6" fill="#B8153A"/><circle cx="66" cy="60" r="16" fill="#EBCB8A"/><circle cx="66" cy="60" r="10.5" fill="none" stroke="#D2AA62" stroke-width="7" stroke-dasharray="6.2 4.8"/><circle cx="66" cy="60" r="4.6" fill="#6FA13C"/>',
+    mpana:'<path d="M20 56c0-17 13-28 30-28s30 11 30 28z" fill="#D9A04A"/><path d="M20 56h60" stroke="#A9652B" stroke-width="5" stroke-dasharray="5 4"/><path d="M40 38l4 8M50 36v9M60 38l-4 8" stroke="#A9652B" stroke-width="2.4" stroke-linecap="round"/>',
+    cuccia:'<path d="M20 46h60c0 20-12 32-30 32s-30-12-30-32z" fill="#FFFDF8" stroke="#2B1710" stroke-opacity=".25" stroke-width="1.5"/><ellipse cx="50" cy="46" rx="30" ry="9" fill="#F3E3B8"/><circle cx="40" cy="45" r="2.4" fill="#4A2A1C"/><circle cx="52" cy="48" r="2.4" fill="#4A2A1C"/><circle cx="60" cy="44" r="2.2" fill="#EE8A22"/><circle cx="46" cy="42" r="2" fill="#B8153A"/><path d="M36 30c-3-5 3-7 0-12M50 28c-3-5 3-7 0-12M64 30c-3-5 3-7 0-12" stroke="#2B1710" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  };
+  var P=[
+    {k:'cannolo',n:'Cannolo siciliano',u:'al pezzo, riempito al momento',p:3},
+    {k:'mignon',n:'Pasticceria mignon',u:'vassoio da 500 g',p:16},
+    {k:'frutta',n:'Frutta realistica',u:'scatola da 6 frutti di pasta reale',p:15},
+    {k:'regina',n:'Torta Regina',u:'per 8 persone, su ordinazione',p:38},
+    {k:'isola',n:'Isola del Tesoro',u:'crostata alla frutta, per 8',p:32},
+    {k:'panettone',n:'Panettone artigianale',u:'1 kg, per Natale',p:34},
+    {k:'cassatina',n:'Cassatine',u:'scatola da 6',p:14},
+    {k:'mandorla',n:'Biscotti di mandorla',u:'vassoio da 300 g',p:12},
+    {k:'mpana',n:'\'Mpanatigghi',u:'sacchetto da 8',p:9},
+    {k:'cuccia',n:'Cuccìa di Santa Lucia',u:'coppetta, solo il 13 dicembre',p:4}
+  ];
+  P.forEach(function(x){x.q=0});
+  $('grid').innerHTML=P.map(function(x,i){return '<div class="it" id="it'+i+'"><button type="button" class="add" data-i="'+i+'" aria-label="Aggiungi al vassoio: '+x.n+'"><span class="pl"><svg viewBox="0 0 100 100" aria-hidden="true">'+G[x.k]+'</svg></span><b>'+x.n+'</b><small>'+x.u+'<br>'+eur(x.p)+'</small></button><span class="n" aria-hidden="true">0</span><button type="button" class="rm" data-i="'+i+'">togline uno</button></div>'}).join('');
+  $('grid').addEventListener('click',function(e){var a=e.target.closest('button');if(!a)return;var i=+a.getAttribute('data-i'),x=P[i];x.q=Math.max(0,Math.min(30,x.q+(a.classList.contains('rm')?-1:1)));
+    var el=$('it'+i);el.classList.toggle('on',x.q>0);el.querySelector('.n').textContent=x.q;if(!x.q&&a.classList.contains('rm'))el.querySelector('.add').focus();order()});
+
+  /* ——— sede: cambia il fondo, i contatti e dove arriva l'ordine ——— */
+  function setSede(s){sede=s;b.setAttribute('data-sede',s);var d=SE[s];
+    document.querySelectorAll('[data-s]').forEach(function(x){if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x.getAttribute('data-s')===s);else x.classList.toggle('cur',x.getAttribute('data-s')===s)});
+    $('h1c').textContent=d.c;$('w-addr').textContent=d.a;$('s-where').textContent='Da ritirare a '+d.n;
+    $('o-tel').textContent=d.t;$('o-tel').href='tel:'+d.h;order();party()}
+  document.addEventListener('click',function(e){var x=e.target.closest('button[data-s]');if(x)setSede(x.getAttribute('data-s'))});
+
+  function pressed(id){return [].filter.call($(id).children,function(x){return x.getAttribute('aria-pressed')==='true'}).map(function(x){return x.textContent})}
+  ['o-when','c-what','c-many','c-need'].forEach(function(id){$(id).addEventListener('click',function(e){var a=e.target.closest('button');if(!a)return;
+    if(this.hasAttribute('data-multi'))a.setAttribute('aria-pressed',a.getAttribute('aria-pressed')!=='true');else [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===a)});order();party()})});
+
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function dv(id){var v=$(id).value;if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function dl(d){return d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+  var t1=new Date();t1.setDate(t1.getDate()+1);$('dt').min=iso(t1);$('c-dt').min=iso(t1);
+
+  function order(){
+    var it=P.filter(function(x){return x.q>0}),tot=it.reduce(function(a,x){return a+x.q*x.p},0),d=dv('dt'),se=SE[sede];
+    $('s-list').innerHTML=it.length?it.map(function(x){return '<li><span>'+x.q+' × '+x.n+'</span><span>'+eur(x.q*x.p)+'</span></li>'}).join(''):'<li><span>Il vassoio è vuoto: <a href="#vetrine">scegli il primo dolce</a>.</span></li>';
+    $('s-tot').textContent=eur(tot);
+    var nm=$('nm').value.trim(),ph=$('ph').value.trim(),when=(d?dl(d):'giorno da concordare')+', '+pressed('o-when')[0].toLowerCase();
+    var body='Buongiorno, vorrei ordinare da ritirare nella sede di '+se.n+' ('+se.a.split(',')[0]+'):\n\n'+(it.length?it.map(function(x){return '• '+x.q+' × '+x.n+' ('+x.u.split(',')[0]+')'}).join('\n'):'• (nessun dolce scelto)')+'\n\nTotale indicativo: '+eur(tot)+'\nRitiro: '+when+'\n\nNome: '+(nm||'…')+'\nTelefono: '+(ph||'…')+'\n\nPago al ritiro. Attendo conferma, grazie!';
+    $('send').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Ordine da ritirare a '+se.n+(d?', '+dl(d):'')+(nm?' · '+nm:''))+'&body='+encodeURIComponent(body)}
+  function party(){
+    var d=dv('c-dt'),nm=$('c-nm').value.trim(),need=pressed('c-need');
+    var body='Buongiorno, vorrei un preventivo per una festa.\n\nOccasione: '+pressed('c-what')[0]+'\nInvitati: '+pressed('c-many')[0]+'\nCi serve: '+(need.length?need.join(', ').toLowerCase():'da decidere insieme')+'\nData: '+(d?dl(d)+' '+d.getFullYear():'da definire')+'\nSede più comoda: '+SE[sede].n+'\n\nNome e telefono: '+(nm||'…')+'\n\nGrazie, attendo di essere ricontattato.';
+    $('c-send').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Preventivo '+pressed('c-what')[0].toLowerCase()+(d?', '+d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):''))+'&body='+encodeURIComponent(body)}
+  ['dt','nm','ph'].forEach(function(i){$(i).addEventListener('input',order)});
+  ['c-dt','c-nm'].forEach(function(i){$(i).addEventListener('input',party)});
+  order();party();
+})();
+</script>
+</body>
+</html>
