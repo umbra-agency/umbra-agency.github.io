@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bar Daccapo (nome provvisorio) · il bar di Ciampino con la nuova gestione: listino, orari e insegna</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Suez;src:url(../lib/fonts/suez-one-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Telex;src:url(../lib/fonts/telex-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* il bar sotto casa: rosso insegna, bianco del cassonetto acceso, piastrelle menta, feltro del listino, giallo del bollino */
+  --ros:#D5261C; --ros2:#A91910; --bia:#FFFFFF; --men:#BFE6D3; --men2:#8FCFB2; --fel:#1D1C22; --gia:#FFD23F; --ink:#1D1C22; --mut:#55525E; --rule:#1D1C2224;
+  --h:Suez,Georgia,serif; --b:Telex,system-ui,sans-serif; --pad:clamp(18px,5vw,64px);
+}
+html{scroll-padding-top:16px}
+body{font:400 17.5px/1.6 var(--b);color:var(--ink);background:var(--bia)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,70px)}
+.sub{font-size:clamp(17.5px,1.6vw,20px);max-width:52ch;color:var(--mut);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:400 18px/1 var(--h);text-decoration:none;cursor:pointer}
+.btn.r{background:var(--ros)}
+.btn.w2{background:#fff;color:var(--ink)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* apertura: il cassonetto appeso che si accende */
+.hero{background:var(--ros);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hang{position:relative;width:min(100% - 2*var(--pad),760px);margin:0 auto;padding-top:clamp(54px,9vw,96px);transform-origin:50% 0}
+.hang::before,.hang::after{content:"";position:absolute;top:0;width:4px;height:clamp(54px,9vw,96px);background:repeating-linear-gradient(#1D1C22 0 7px,#55525E 7px 11px)}
+.hang::before{left:14%}.hang::after{right:14%}
+.js .hang{transform:rotate(-2.6deg)}
+.js.is-in .hang{animation:sw 2.4s cubic-bezier(.3,0,.2,1) both}
+@keyframes sw{0%{transform:rotate(-2.6deg)}30%{transform:rotate(1.5deg)}55%{transform:rotate(-.8deg)}78%{transform:rotate(.3deg)}100%{transform:none}}
+.sign{position:relative;background:#FFFDF7;color:var(--ros);border-radius:14px;border:6px solid var(--ink);padding:clamp(26px,4vw,40px) clamp(16px,3vw,36px) clamp(20px,3.6vw,36px);text-align:center;box-shadow:0 0 0 3px #ffffff40,0 0 70px 10px #FFF3C866,0 24px 40px -20px #5a0a06}
+.js .sign{background:#D9D2CA;color:#8F2A22;box-shadow:0 24px 40px -20px #5a0a06}
+.js.is-in .sign{animation:on 1.5s steps(1) .5s both}
+@keyframes on{0%{background:#D9D2CA;color:#8F2A22;box-shadow:0 24px 40px -20px #5a0a06}8%{background:#FFFDF7;color:#D5261C;box-shadow:0 0 70px 10px #FFF3C866,0 24px 40px -20px #5a0a06}14%{background:#D9D2CA;color:#8F2A22;box-shadow:0 24px 40px -20px #5a0a06}30%{background:#FFFDF7;color:#D5261C;box-shadow:0 0 70px 10px #FFF3C866,0 24px 40px -20px #5a0a06}36%{background:#E6DFD6;color:#A92C22;box-shadow:0 24px 40px -20px #5a0a06}46%,100%{background:#FFFDF7;color:#D5261C;box-shadow:0 0 0 3px #ffffff40,0 0 70px 10px #FFF3C866,0 24px 40px -20px #5a0a06}}
+.sign h1{font-size:120px;line-height:1.05;white-space:nowrap;display:inline-block}
+.sign small{display:block;font:400 clamp(15px,2vw,19px)/1.2 var(--b);letter-spacing:.04em;color:var(--ink);margin-top:4px}
+.bol{position:absolute;right:-30px;top:-72px;width:clamp(92px,13vw,128px);aspect-ratio:1;border-radius:50%;background:var(--gia);color:var(--ink);display:grid;place-items:center;text-align:center;font:400 clamp(16px,2.1vw,21px)/1.02 var(--h);transform:rotate(12deg);box-shadow:0 6px 0 #C79E12}
+.hero__t{text-align:center;max-width:620px;margin:clamp(26px,4vw,44px) auto 0;padding-inline:var(--pad)}
+.hero__t p{font-size:clamp(18px,1.8vw,21.5px);line-height:1.5}
+.st{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px 8px 12px;border-radius:999px;background:#00000026;font-size:16.5px}
+.st i{width:12px;height:12px;border-radius:50%;background:#7CF0A4;box-shadow:0 0 0 4px #7CF0A433}
+.st.off i{background:#FFD23F;box-shadow:0 0 0 4px #FFD23F33}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.prov{display:inline-block;margin-top:14px;font-size:14.5px;opacity:.9;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:8px}
+.til{height:clamp(56px,8vw,88px);margin-top:clamp(34px,5vw,60px);background:linear-gradient(#00000030,#0000 10px),conic-gradient(from 90deg at 3px 3px,#0000 25%,#fff 0) 0 0/44px 44px,var(--men)}
+
+/* cosa cambia */
+.nov{padding:clamp(56px,8vw,110px) 0}
+.nov ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:36px}
+.nov li{border-top:4px solid var(--ros);padding-top:16px}
+.nov li b{display:block;font:400 clamp(24px,2.6vw,31px)/1.1 var(--h);margin-bottom:8px}
+.nov li span{color:var(--mut)}
+.nov .n,.lis .n{margin-top:22px;color:var(--mut);font-size:15px}
+
+/* listino: la bacheca di feltro con le lettere bianche */
+.lis{background:var(--men);padding:clamp(56px,8vw,110px) 0}
+.bac{margin-top:36px;background:var(--fel);background-image:repeating-linear-gradient(#0000 0 13px,#ffffff0d 13px 14px);color:#fff;border:12px solid #fff;border-radius:6px;box-shadow:0 0 0 3px var(--ink),0 30px 40px -28px #0009;padding:clamp(20px,3.4vw,44px);columns:2;column-gap:clamp(28px,5vw,70px)}
+.bac section{break-inside:avoid;margin-bottom:28px}
+.bac h3{font:400 15px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--gia);padding-bottom:10px}
+.bac li{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:16px;letter-spacing:.07em;text-transform:uppercase;line-height:1.4}
+.bac li::after{content:"";flex:1;order:1;border-bottom:2px dotted #ffffff55;transform:translateY(-4px);min-width:16px}
+.bac li span:last-child{order:2;white-space:nowrap}
+
+/* il nome sull'insegna */
+.nome{padding:clamp(56px,8vw,110px) 0}
+.nome__g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,5vw,64px);align-items:start;margin-top:8px}
+.nome label{display:block;font:400 22px/1.2 var(--h);margin:28px 0 10px}
+.nome input{width:100%;min-height:58px;border:3px solid var(--ink);border-radius:12px;padding:0 16px;background:#fff;font:400 24px var(--h);color:var(--ros)}
+.nome .hint{font-size:15px;color:var(--mut);margin-top:10px}
+.nome .lgs{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.lgo{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;min-width:0;flex:1 1 200px}
+.lgo i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 28px/1 var(--h);font-style:normal}
+.lgo b{font:400 22px/1.05 var(--h);overflow-wrap:anywhere;min-width:0}
+.pp{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--gia);font-size:13.5px;line-height:1.4;vertical-align:middle;margin-left:6px;font-family:var(--b)}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kit figure{border-radius:14px;overflow:hidden;background:#F4F2EE;display:flex;flex-direction:column}
+.kit figure.wd{grid-column:1/-1}
+.kit svg{width:100%;height:auto;display:block}
+.kit figcaption{padding:12px 16px 16px;font-size:15.5px;line-height:1.45;color:var(--mut)}
+.kit figcaption b{display:block;font:400 21px/1.15 var(--h);color:var(--ink);margin-bottom:2px}
+.tes{flex:1;display:grid;place-items:center;padding:24px 14px;background:var(--men)}
+.tes>div{width:min(100%,250px);background:#fff;border-radius:12px;padding:16px;transform:rotate(-3deg);box-shadow:0 14px 22px -14px #0008}
+.tes b{display:block;font:400 21px/1.05 var(--h);color:var(--ros);overflow-wrap:anywhere}
+.tes span{display:block;font-size:13.5px;line-height:1.3;margin:4px 0 10px;color:var(--mut)}
+.tes ol{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tes li{aspect-ratio:1;border-radius:50%;border:2px dashed #1D1C2255}
+.tes li.on{border:0;background:var(--ros)}
+.tes li:last-child{border:2px solid var(--ros);background:var(--gia)}
+
+/* per l'ufficio */
+.uff{background:var(--ink);color:#fff;padding:clamp(56px,8vw,110px) 0}
+.uff .sub{color:#CFCBD6}
+.uff__g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,5vw,64px);align-items:start;margin-top:34px}
+.q{border:0;padding:0;margin:0 0 24px;min-width:0}
+.q legend,.q>label{display:block;padding:0;font:400 22px/1.2 var(--h);margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:48px;padding:6px 16px;border-radius:999px;border:2px solid #ffffff66;background:transparent;font:400 16px/1.2 var(--b);cursor:pointer;color:#fff}
+.ch button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.stp{display:inline-flex;align-items:center;gap:8px}
+.stp button{width:50px;height:50px;border-radius:50%;border:2px solid #ffffff66;background:transparent;font:400 26px/1 var(--b);cursor:pointer;color:#fff}
+.stp output{min-width:150px;text-align:center;font:400 34px/1 var(--h)}
+.q input{width:100%;max-width:380px;min-height:52px;border:2px solid #ffffff66;border-radius:12px;padding:0 14px;background:transparent;color:#fff;font:400 17px var(--b)}
+.q input::placeholder{color:#B9B5C2}
+.uff :focus-visible{outline-color:var(--gia)}
+.sco{background:#fff;color:var(--ink);padding:24px 22px 26px;position:sticky;top:20px;--z:linear-gradient(135deg,#1D1C22 25%,#0000 25%) -8px 0/16px 12px,linear-gradient(225deg,#1D1C22 25%,#0000 25%) -8px 0/16px 12px}
+.sco::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:linear-gradient(135deg,#fff 33%,#0000 33%) 0 0/16px 12px,linear-gradient(225deg,#fff 33%,#0000 33%) 0 0/16px 12px}
+.sco h3{font-size:26px;text-align:center;padding-bottom:12px;border-bottom:2px dashed var(--rule)}
+.sco dl{font-size:15px;margin-top:12px}
+.sco dt{float:left;margin-right:8px;color:var(--mut)}
+.sco p{white-space:pre-line;font-size:16.5px;line-height:1.5;margin:10px 0 18px}
+.sco .btn{width:100%}
+.sco small{display:block;margin-top:12px;font-size:14.5px;color:var(--mut)}
+
+/* dove */
+.dove{padding:clamp(56px,8vw,110px) 0}
+.dove__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);margin-top:28px}
+.dove h3{font-size:28px;margin-bottom:8px}
+.dove p{color:var(--mut);max-width:42ch}
+.dove .btn{margin-top:18px}
+.dove li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1.5px solid var(--rule)}
+
+@media (max-width:900px){
+  .nov ol{grid-template-columns:1fr}
+  .bac{columns:1;border-width:9px}
+  .nome__g,.uff__g,.dove__g{grid-template-columns:1fr}
+  .sco{position:relative;top:auto}
+  .bol{right:-10px;top:-54px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .hang,.js.is-in .hang{transform:none;animation:none}
+  .js .sign,.js.is-in .sign{animation:none;background:#FFFDF7;color:var(--ros);box-shadow:0 0 0 3px #ffffff40,0 0 70px 10px #FFF3C866,0 24px 40px -20px #5a0a06}
+}
+</style>
+</head>
+<body data-umbra="per il bar di Ciampino, nuova gestione" data-note="Anteprima preparata da Umbra per il bar di Ciampino con la nuova gestione. «Bar Daccapo» è un nome provvisorio: nella pagina c'è una casella per scrivere quello vero e vederlo sull'insegna. Listino, prezzi, orari e novità sono d'esempio; logo e insegna sono una proposta.">
+
+<header class="hero" data-dark>
+  <div class="hang">
+    <div class="sign" id="sign">
+      <h1 data-nm id="h1">Bar Daccapo</h1>
+      <small>Ciampino, caffetteria dalle 6 del mattino</small>
+      <span class="bol" aria-label="Nuova gestione">nuova<br>gestione</span>
+    </div>
+  </div>
+  <div class="hero__t">
+    <p class="fx" style="--i:8">Stesso angolo di Ciampino, tutto da capo: banco nuovo, cornetti del mattino, pranzo veloce e la sera aperti fino alle 22.</p>
+    <div class="st fx" style="--i:10" id="st"><i></i><span id="stt">Aperto adesso</span></div>
+    <div class="cta fx" style="--i:12"><a class="btn w2" href="#listino">Guarda il listino</a><a class="btn o" href="#ufficio">Cornetti per l'ufficio</a></div>
+    <a class="prov fx" style="--i:14" href="#nome">Il nome è provvisorio: scrivi quello vero</a>
+  </div>
+  <div class="til" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="nov" aria-labelledby="t-nov">
+  <div class="w">
+    <h2 id="t-nov">Cosa c'è di nuovo</h2>
+    <ol>
+      <li><b>Si apre alle 6</b><span>Per chi prende il treno o parte presto: caffè e cornetto caldo prima di tutti.</span></li>
+      <li><b>Si mangia a pranzo</b><span>Tramezzini, panini e un piatto del giorno, pronti in dieci minuti.</span></li>
+      <li><b>Si chiude alle 22</b><span>L'aperitivo dopo il lavoro e l'ultimo caffè della sera, tutti i giorni.</span></li>
+    </ol>
+    <p class="n">Tre frasi d'esempio: qui raccontiamo con parole tue cosa cambia davvero con la nuova gestione.</p>
+  </div>
+</section>
+
+<section class="lis" id="listino" aria-labelledby="t-lis">
+  <div class="w">
+    <h2 id="t-lis">Il listino, come al muro</h2>
+    <p class="sub">La bacheca con le lettere bianche c'è in ogni bar. Qui è la stessa, ma si legge dal telefono e i prezzi si cambiano in un minuto.</p>
+    <div class="bac" id="bac"></div>
+    <p class="n" style="color:#33503F">Listino d'esempio: voci e prezzi li sostituiamo con i tuoi. Prezzi al banco.</p>
+  </div>
+</section>
+
+<section class="nome" id="nome" aria-labelledby="t-nome">
+  <div class="w">
+    <div class="nome__g">
+      <div>
+        <h2 id="t-nome">Come si chiama il bar?</h2>
+        <p class="sub">Non sappiamo ancora il nome che avete scelto. Scrivilo qui: insegna, porta, tessera e logo cambiano subito.</p>
+        <label for="nm">Il nome sull'insegna</label>
+        <input id="nm" value="Bar Daccapo" maxlength="22" autocomplete="off" spellcheck="false">
+        <p class="hint">Fino a 22 lettere. «Daccapo» è solo un'idea nostra, per la nuova gestione.</p>
+        <div class="lgs" aria-label="Proposta di logo">
+          <div class="lgo" style="background:var(--ros);color:#fff"><i style="background:#fff;color:var(--ros)" data-in>D</i><b data-nm>Bar Daccapo</b></div>
+          <div class="lgo" style="background:#F4F2EE;color:var(--ros)"><i style="background:var(--ros);color:#fff" data-in>D</i><b data-nm>Bar Daccapo</b></div>
+        </div>
+        <p class="hint">Il logo <span class="pp">proposta</span> nome in rosso e l'iniziale nel tondo, per tazzine, grembiuli e profili.</p>
+      </div>
+      <div class="kit">
+        <figure class="wd">
+          <svg viewBox="0 0 720 400" role="img" aria-label="La facciata con l'insegna luminosa proposta e la bandiera rotonda">
+            <rect width="720" height="400" fill="#E9E4DC"/><path d="M0 70H720M0 140H720" stroke="#D7D1C7" stroke-width="2"/>
+            <rect y="350" width="720" height="50" fill="#A9A49B"/>
+            <rect x="60" y="64" width="520" height="96" rx="10" fill="#1D1C22"/><rect x="68" y="72" width="504" height="80" rx="6" fill="#FFFDF7"/>
+            <text id="s1" x="320" y="130" text-anchor="middle" font-family="Suez,serif" font-size="56" fill="#D5261C">Bar Daccapo</text>
+            <rect x="60" y="176" width="330" height="174" fill="#1D1C22"/><rect x="70" y="186" width="310" height="164" fill="#F7E7B4"/>
+            <rect x="70" y="300" width="310" height="50" fill="#D5261C"/><rect x="70" y="292" width="310" height="10" fill="#fff"/>
+            <g fill="#1D1C22"><circle cx="120" cy="280" r="9"/><rect x="117" y="286" width="6" height="16"/><circle cx="180" cy="280" r="9"/><rect x="177" y="286" width="6" height="16"/><circle cx="240" cy="280" r="9"/><rect x="237" y="286" width="6" height="16"/></g>
+            <rect x="410" y="176" width="170" height="174" fill="#1D1C22"/><rect x="420" y="186" width="150" height="164" fill="#F7E7B4"/><rect x="556" y="262" width="6" height="30" rx="3" fill="#1D1C22"/>
+            <text id="s2" x="495" y="232" text-anchor="middle" font-family="Suez,serif" font-size="20" fill="#D5261C">Bar Daccapo</text>
+            <text x="495" y="258" text-anchor="middle" font-family="Telex,sans-serif" font-size="13" fill="#1D1C22">tutti i giorni</text><text x="495" y="278" text-anchor="middle" font-family="Telex,sans-serif" font-size="15" fill="#1D1C22">6:00 – 22:00</text>
+            <path d="M580 110h46" stroke="#1D1C22" stroke-width="6"/><circle cx="650" cy="110" r="40" fill="#D5261C" stroke="#1D1C22" stroke-width="5"/><text id="s3" x="650" y="128" text-anchor="middle" font-family="Suez,serif" font-size="50" fill="#fff">D</text>
+            <g><path d="M610 350v-70" stroke="#1D1C22" stroke-width="5"/><circle cx="610" cy="262" r="22" fill="#8FCFB2"/><circle cx="596" cy="280" r="16" fill="#8FCFB2"/><circle cx="626" cy="282" r="15" fill="#BFE6D3"/><rect x="594" y="326" width="32" height="26" fill="#D5261C"/></g>
+          </svg>
+          <figcaption><b>L'insegna <span class="pp">proposta</span></b>Cassonetto luminoso bianco con le lettere rosse, bandiera tonda con l'iniziale e la vetrofania con gli orari sulla porta. La facciata è disegnata: la rifacciamo sulla foto della tua.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 250" role="img" aria-label="Tazzina vista dall'alto con il nome sul piattino">
+            <rect width="300" height="250" fill="#D5261C"/>
+            <defs><path id="arc" d="M62 132a88 88 0 0 0 176 0"/></defs>
+            <circle cx="150" cy="128" r="106" fill="#A91910" opacity=".5"/><circle cx="150" cy="122" r="106" fill="#fff"/>
+            <path d="M196 84c28-18 56 4 42 30c-8 14-26 14-38 8" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M196 84c28-18 56 4 42 30c-8 14-26 14-38 8" fill="none" stroke="#E6E1DA" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="150" cy="118" r="60" fill="#fff" stroke="#E6E1DA" stroke-width="3"/><circle cx="150" cy="118" r="49" fill="#3D2216"/><path d="M122 110c14-16 42-16 56 0" fill="none" stroke="#C99A6B" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+            <text font-family="Suez,serif" font-size="19" fill="#D5261C" letter-spacing="1"><textPath href="#arc" startOffset="50%" text-anchor="middle" id="s4">Bar Daccapo</textPath></text>
+          </svg>
+          <figcaption><b>La tazzina <span class="pp">proposta</span></b>Il nome sul piattino, a un colore.</figcaption>
+        </figure>
+        <figure>
+          <div class="tes"><div><b data-nm>Bar Daccapo</b><span>Dieci caffè, l'undicesimo lo offriamo noi.</span><ol aria-label="Tessera con tre timbri su dieci"><li class="on"></li><li class="on"></li><li class="on"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div></div>
+          <figcaption><b>La tessera <span class="pp">proposta</span></b>Per far tornare chi passa la prima settimana.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="uff" id="ufficio" aria-labelledby="t-uff" data-dark>
+  <div class="w">
+    <h2 id="t-uff">I cornetti per l'ufficio</h2>
+    <p class="sub">Riunione alle nove, compleanno di un collega, cantiere che parte presto. Dici quanti e a che ora: li trovi pronti nel vassoio.</p>
+    <div class="uff__g">
+      <form onsubmit="return false">
+        <fieldset class="q"><legend>Quanti cornetti?</legend><div class="stp"><button type="button" id="me" aria-label="Sei in meno">−</button><output id="qo" aria-live="polite">12 cornetti</output><button type="button" id="pi" aria-label="Sei in più">+</button></div></fieldset>
+        <fieldset class="q"><legend>Come li vuoi?</legend><div class="ch" id="gu"><button type="button" aria-pressed="true">Misti</button><button type="button" aria-pressed="false">Tutti vuoti</button><button type="button" aria-pressed="false">Crema e cioccolato</button><button type="button" aria-pressed="false">Anche integrali e vegani</button></div></fieldset>
+        <fieldset class="q"><legend>Aggiungiamo i caffè?</legend><div class="ch" id="ca"><button type="button" aria-pressed="true">No, solo cornetti</button><button type="button" aria-pressed="false">Sì, caffè da asporto</button><button type="button" aria-pressed="false">Sì, cappuccini</button></div></fieldset>
+        <fieldset class="q"><legend>Quando passi?</legend><div class="ch" id="gg"></div><div class="ch" id="hh" style="margin-top:8px"><button type="button" aria-pressed="false">6:30</button><button type="button" aria-pressed="false">7:30</button><button type="button" aria-pressed="true">8:30</button><button type="button" aria-pressed="false">9:30</button><button type="button" aria-pressed="false">10:30</button></div></fieldset>
+        <div class="q"><label for="chi">Per chi?</label><input id="chi" autocomplete="organization" placeholder="Il tuo nome o quello dell'ufficio" maxlength="40"></div>
+      </form>
+      <aside class="sco" aria-label="La richiesta pronta">
+        <h3 data-nm>Bar Daccapo</h3>
+        <dl><dt>Oggetto:</dt><dd id="sog"></dd></dl>
+        <p id="msg"></p>
+        <a class="btn r" id="send" href="#">Apri l'email già scritta</a>
+        <small>Si apre la tua posta con tutto compilato. Nel sito vero la richiesta può arrivare anche su WhatsApp.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="dove" aria-labelledby="t-dove">
+  <div class="w">
+    <h2 id="t-dove">Dove e quando</h2>
+    <div class="dove__g">
+      <div>
+        <h3>Ciampino, Roma</h3>
+        <p>Qui mettiamo l'indirizzo, la mappa che apre il navigatore, dove si parcheggia e il telefono del bar.</p>
+        <a class="btn" href="#ufficio">Scrivi al bar</a>
+      </div>
+      <ul aria-label="Orari d'esempio">
+        <li><span>Da lunedì a sabato</span><span>6:00 – 22:00</span></li>
+        <li><span>Domenica e festivi</span><span>7:00 – 21:00</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>La nuova gestione si vede da fuori, e dal telefono.</h2>
+    <ul>
+      <li><b>Il sito</b>Listino, orari, mappa e «aperto adesso» in una pagina che si apre in un secondo.</li>
+      <li><b>Richieste già scritte</b>Vassoi e prenotazioni arrivano completi di quantità, giorno e ora, per email o su WhatsApp.</li>
+      <li><b>Lo aggiorni tu</b>Prezzi, orari delle feste e novità si cambiano dal telefono.</li>
+      <li><b>Logo e insegna</b>Con il nome vero rifiniamo il segno e prepariamo i file per l'insegnista e la tipografia.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il bar di Ciampino con la nuova gestione. «Bar Daccapo» è un nome provvisorio; listino, prezzi e orari sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},d=document;
+  /* listino */
+  var L=[['Caffetteria',[['Caffè','1,20'],['Caffè macchiato','1,30'],['Cappuccino','1,60'],['Latte macchiato','1,80'],['Caffè d\'orzo o ginseng','1,60'],['Spremuta d\'arancia','3,50']]],
+         ['Dal forno',[['Cornetto','1,20'],['Cornetto farcito','1,50'],['Maritozzo con la panna','2,50'],['Ciambella','1,30']]],
+         ['A pranzo',[['Tramezzino','2,50'],['Panino','4,50'],['Pizzetta','2,00'],['Piatto del giorno','8,00'],['Insalata grande','7,50']]],
+         ['La sera',[['Analcolico della casa','4,00'],['Aperitivo con tagliere','8,00'],['Bibite','3,00'],['Birra piccola','3,50']]]];
+  $('bac').innerHTML=L.map(function(g){return '<section><h3>'+g[0]+'</h3><ul>'+g[1].map(function(v){return '<li><span>'+v[0]+'</span><span>'+v[1]+'</span></li>'}).join('')+'</ul></section>'}).join('');
+
+  /* aperto adesso (orari d'esempio) */
+  (function(){var n=new Date(),h=n.getHours()+n.getMinutes()/60,dom=n.getDay()===0,a=dom?7:6,z=dom?21:22,open=h>=a&&h<z;
+    $('st').classList.toggle('off',!open);
+    $('stt').textContent=open?'Aperto adesso, fino alle '+z+':00':(h<a?'Chiuso adesso, apriamo alle '+a+':00':'Chiuso adesso, riapriamo domattina')})();
+
+  /* il nome vero, ovunque */
+  var h1=$('h1'),sign=$('sign'),name='Bar Daccapo';
+  function fit(){h1.style.fontSize='120px';var cs=getComputedStyle(sign),w=sign.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),sw=h1.scrollWidth;h1.style.fontSize=Math.max(28,Math.min(120,Math.floor(120*w*.9/sw)))+'px'}
+  function setName(v){name=v.trim()||'Bar';
+    d.querySelectorAll('[data-nm]').forEach(function(e){e.textContent=name});
+    var ini=(name.replace(/^(bar|caff[eè]|caffetteria)\s+/i,'').charAt(0)||name.charAt(0)).toUpperCase();
+    d.querySelectorAll('[data-in]').forEach(function(e){e.textContent=ini});
+    var n=Math.max(name.length,1);
+    $('s1').textContent=name;$('s1').setAttribute('font-size',Math.min(58,Math.round(58*13/Math.max(n,13))));
+    $('s2').textContent=name;$('s2').setAttribute('font-size',Math.min(20,Math.round(20*12/Math.max(n,12))));
+    $('s3').textContent=ini;$('s4').textContent=name;
+    fit();msg()}
+  $('nm').addEventListener('input',function(){setName(this.value)});
+  addEventListener('resize',fit);addEventListener('load',fit);if(d.fonts&&d.fonts.load)d.fonts.load('400 120px Suez','Bar').then(fit,function(){});setTimeout(fit,900);
+
+  /* cornetti per l'ufficio */
+  var GN=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MN=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var days=[],x=new Date();x.setHours(12,0,0,0);for(var i=0;i<4;i++){x.setDate(x.getDate()+1);days.push(new Date(x))}
+  $('gg').innerHTML=days.map(function(y,i){var g=GN[y.getDay()];return '<button type="button" aria-pressed="'+(i===0)+'" data-i="'+i+'">'+(i===0?'Domani':g.charAt(0).toUpperCase()+g.slice(1)+' '+y.getDate())+'</button>'}).join('');
+  var st={q:12,g:0};
+  function press(box,b){[].forEach.call(box.children,function(e){e.setAttribute('aria-pressed',e===b)})}
+  function val(id){return $(id).querySelector('[aria-pressed=true]').textContent}
+  function msg(){
+    var y=days[st.g],dl=GN[y.getDay()]+' '+y.getDate()+' '+MN[y.getMonth()],o=val('hh'),gu=val('gu').toLowerCase(),ca=val('ca'),chi=$('chi').value.trim();
+    $('qo').textContent=st.q+' cornetti';
+    var s='Vassoio di '+st.q+' cornetti per '+dl+', ore '+o;
+    var t='Buongiorno,\nvorrei prenotare '+st.q+' cornetti ('+gu+')'+(ca.indexOf('Sì')===0?' e '+st.q+' '+(ca.indexOf('cappuccini')>0?'cappuccini':'caffè')+' da asporto':'')+'.\nPasso a ritirare '+dl+' alle '+o+'.\nMi confermate per risposta?\n\nGrazie'+(chi?',\n'+chi:'');
+    $('sog').textContent=s;$('msg').textContent=t;
+    $('send').href='mailto:argentinabolocan@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(t);
+  }
+  ['gu','ca','hh'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);msg()})});
+  $('gg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);st.g=+b.getAttribute('data-i');msg()});
+  $('me').onclick=function(){st.q=Math.max(6,st.q-6);msg()};
+  $('pi').onclick=function(){st.q=Math.min(96,st.q+6);msg()};
+  $('chi').addEventListener('input',msg);
+  setName('Bar Daccapo');
+})();
+</script>
+</body>
+</html>
