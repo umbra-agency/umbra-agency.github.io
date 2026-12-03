@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Salotto · parrucchieri, barbieri ed estetica in centro a Bologna: scegli la poltrona sulla pianta (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Frank;src:url(../lib/fonts/frank-ruhl-libre-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Farro;src:url(../lib/fonts/farro-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Farro;src:url(../lib/fonts/farro-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Farro;src:url(../lib/fonts/farro-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Farro;src:url(../lib/fonts/farro-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* la pianta del negozio su carta da cianografia: blu cobalto, righe bianche, il giallo dell'evidenziatore per le poltrone libere */
+  --cob:#2440C4; --cob2:#1C33A3; --navy:#0E1747; --carta:#EEF1FA; --cel:#C6D0F7; --sen:#F4B728; --sen2:#FFD466; --mut:#48507A;
+  --h:Frank,Georgia,serif; --b:Farro,system-ui,sans-serif; --pad:clamp(18px,4.5vw,64px);
+}
+html{scroll-padding-top:16px}
+body{font:400 17.5px/1.58 var(--b);color:var(--navy);background:var(--carta)}
+:focus-visible{outline:3px solid var(--sen);outline-offset:3px}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,70px)}
+p{text-wrap:pretty}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:6px 24px;border-radius:12px;border:2px solid transparent;font:700 16.5px/1.2 var(--b);text-decoration:none;cursor:pointer;text-align:center}
+.btn.y{background:var(--sen);color:var(--navy)}
+.btn.y:hover{background:var(--sen2)}
+.btn.n{background:var(--navy);color:#fff}
+.btn.wa{background:#1B7F45;color:#fff}
+.btn.wa:hover{background:#156838}
+.btn.l{border-color:currentColor;color:inherit}
+.small{font-size:15px;color:var(--mut)}
+
+/* ---------- la pianta ---------- */
+.hero{background:var(--cob);color:#fff;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:28px 28px;background-position:center top}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:800 28px/1 var(--h);letter-spacing:-.02em}
+.brand svg{width:34px;height:30px}
+.brand span{font:400 13.5px/1 var(--b);letter-spacing:0;border:1px solid #ffffff70;border-radius:6px;padding:5px 8px}
+.top>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-underline-offset:5px}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:'txt plan' 'card plan';gap:clamp(18px,2.4vw,30px) clamp(24px,5vw,80px);align-items:start;padding-block:clamp(10px,2.4vw,34px) clamp(48px,7vw,90px)}
+.txt{grid-area:txt}.planw{grid-area:plan}.cardw{grid-area:card}
+.hero h1{font-size:clamp(40px,5.2vw,78px)}
+.hero .lead{margin-top:18px;font-size:clamp(18px,1.4vw,20.5px);color:#DCE3FF;max-width:42ch}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:26px;padding:4px;border-radius:14px;background:var(--cob2);max-width:460px}
+.mode button{min-height:50px;border-radius:10px;border:0;background:transparent;color:#DCE3FF;font:500 16px/1.15 var(--b);cursor:pointer;padding:6px 8px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+.planw{position:sticky;top:16px}
+.plan{position:relative;width:min(100%,470px);margin-inline:auto;aspect-ratio:360/450}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.plan .wall{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:square;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.6,0,.2,1) .1s}
+.plan .wall.in{stroke-width:3.5;transition-delay:.9s;transition-duration:.9s}
+.plan .thin{fill:none;stroke:#ffffffb0;stroke-width:1.5}
+.plan .dash{fill:none;stroke:#ffffff90;stroke-width:1.3;stroke-dasharray:4 4}
+.plan .win{stroke:var(--cel);stroke-width:9}
+.plan text{font:500 12.5px var(--b);fill:#DCE3FF}
+.plan .fur{opacity:0;transition:opacity .9s ease 1.3s}
+.is-in .plan .wall{stroke-dashoffset:0}
+.is-in .plan .fur{opacity:1}
+.seat{position:absolute;width:12.8%;aspect-ratio:1;padding:0;border:2.5px solid #fff;border-radius:30%;background:#fff;color:var(--navy);font:700 clamp(15px,1.5vw,19px)/1 var(--b);cursor:pointer;display:grid;place-items:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1),background .25s,color .25s,opacity .25s,box-shadow .2s;transition-delay:calc(var(--k)*70ms + 1.5s),0s,0s,0s,0s}
+.is-in .seat{transform:none}
+.seat.done{transition-delay:0s}
+.seat::before{content:"";position:absolute;inset:-9px;border-radius:34%}
+.seat.fr{background:var(--sen);border-color:var(--sen)}
+.plan.c .seat.fr,.plan.p .seat.oc{background:transparent;color:#fff;border-color:#ffffff8c;border-style:dashed}
+.seat[aria-pressed=true]{box-shadow:0 0 0 4px var(--cob),0 0 0 7px #fff}
+.seat.bed{border-radius:22%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;margin-top:16px;font-size:14.5px;color:#DCE3FF}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:#fff;margin-right:7px;vertical-align:-2px}
+.leg i.f{background:var(--sen)}
+.leg i.d{background:transparent;border:1.5px dashed #fff}
+
+/* ---------- la scheda della poltrona ---------- */
+.card{background:#fff;color:var(--navy);border-radius:20px;padding:clamp(18px,2.2vw,28px);display:grid;gap:16px}
+.card :focus-visible{outline-color:var(--cob)}
+.card .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
+.card .hd b{font-weight:700;font-size:13.5px;padding:5px 10px;border-radius:6px;background:var(--cel);color:var(--navy);white-space:nowrap}
+.card .hd b.f{background:var(--sen)}
+.card h2{font-size:clamp(30px,3vw,40px)}
+.card p{font-size:16.5px;color:var(--mut)}
+.card fieldset{border:0;padding:0;margin:0;min-width:0}
+.card legend,.card label{display:block;font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{min-height:46px;padding:6px 14px;border-radius:10px;border:1.5px solid #0E174740;background:#fff;color:var(--navy);font:400 16px/1.15 var(--b);cursor:pointer;text-align:left}
+.chips button b{font-weight:700;margin-left:6px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.card input{width:100%;min-height:50px;border-radius:10px;border:1.5px solid #0E174740;padding:0 14px;font-size:17px;background:#fff}
+.bub{background:#E4F6DC;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:15.5px;line-height:1.45;white-space:pre-line;color:#14251A}
+.card .btn{width:100%}
+.card ul{display:grid;gap:6px;font-size:16.5px}
+.card ul li{padding-left:22px;position:relative}
+.card ul li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:3px;background:var(--sen)}
+
+/* ---------- tre mestieri ---------- */
+.sec{padding-block:clamp(64px,8.5vw,120px)}
+.sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px 48px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.sh p{color:var(--mut);max-width:46ch}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2.5px solid var(--navy)}
+.tri>div{padding:22px clamp(14px,2vw,28px) 6px 0}
+.tri>div+div{padding-left:clamp(14px,2vw,28px);border-left:1.5px solid #0E174726}
+.tri h3{font-size:clamp(28px,2.8vw,38px)}
+.tri p{font-size:16px;color:var(--mut);margin:8px 0 14px;min-height:3.1em}
+.tri dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;font-size:17px}
+.tri dt,.tri dd{padding:11px 0;border-top:1px solid #0E174726}
+.tri dd{font-weight:700;text-align:right;white-space:nowrap}
+.tri a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--cob);text-underline-offset:5px}
+
+/* ---------- per chi è del mestiere ---------- */
+.pro{background:var(--sen);color:var(--navy)}
+.pro :focus-visible{outline-color:var(--navy)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.pro h2{max-width:13ch}
+.pro .lead{margin-top:18px;font-size:clamp(18px,1.4vw,20.5px);max-width:42ch}
+.pro .btn{margin-top:26px}
+.steps{counter-reset:s;display:grid;gap:0;border-top:2.5px solid var(--navy)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 10px;padding:18px 0;border-bottom:1.5px solid #0E174738}
+.steps li::before{content:counter(s);font:800 44px/.9 var(--h);grid-row:span 2}
+.steps b{font-weight:700;font-size:19px}
+.steps span{font-size:16.5px;color:#3A3413}
+.incl{margin-top:22px;font-size:15.5px;color:#3A3413}
+
+/* ---------- kit apertura ---------- */
+.kit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(12px,1.6vw,20px)}
+.kc{background:#fff;border-radius:20px;padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.kc h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px/1.2 var(--b);letter-spacing:0;color:var(--mut)}
+.kc h3 em{font-style:normal;font-weight:500;font-size:13.5px;border:1px solid #0E174750;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.kc p{font-size:15.5px;color:var(--mut)}
+.lgs{display:grid;gap:10px;flex:1}
+.lg{border-radius:12px;display:flex;align-items:center;justify-content:center;gap:14px;padding:26px 14px;min-height:140px}
+.lg.a{background:var(--carta);color:var(--cob)}.lg.b{background:var(--cob);color:#fff}
+.lg svg{width:clamp(50px,5vw,66px);height:auto;flex:none}
+.lg b{display:block;font:900 clamp(40px,4.6vw,58px)/.9 var(--h);letter-spacing:-.03em}
+.lg small{display:block;font:500 12.5px/1.2 var(--b);margin-top:6px}
+.kc svg.el{width:100%;height:auto;border-radius:12px}
+.kc .wide{grid-column:1/-1}
+.kit>.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,44px);align-items:center}
+.bc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:10px 4px 18px}
+.bc div{aspect-ratio:85/55;border-radius:6px;padding:9% 10%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 26px -18px #0E1747aa;font-size:clamp(9px,.85vw,11.5px);line-height:1.3;min-width:0}
+.bc div:nth-child(1){background:var(--cob);color:#fff;transform:rotate(-3deg)}
+.bc div:nth-child(2){background:#fff;border:1px solid var(--cel);transform:translateY(8px)}
+.bc div:nth-child(3){background:var(--sen);transform:rotate(3deg)}
+.bc b{font:900 clamp(15px,1.9vw,25px)/1 var(--h);letter-spacing:-.02em}
+.bc strong{font:800 clamp(11px,1.15vw,15px)/1.1 var(--h)}
+
+/* ---------- contatti ---------- */
+.end{background:var(--navy);color:#DCE3FF}
+.end h2{color:#fff}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.dg p{margin-top:16px;max-width:42ch}
+.dg .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hrs{width:100%;border-collapse:collapse;font-size:17px}
+.hrs caption{text-align:left;font-weight:700;font-size:15px;color:#fff;padding-bottom:10px}
+.hrs td{padding:11px 0;border-bottom:1px solid #ffffff2e}
+.hrs td:last-child{text-align:right;color:#fff;font-weight:500}
+.end .small{color:#A9B3E6;margin-top:12px}
+
+@media (max-width:860px){
+  .hg{grid-template-columns:minmax(0,1fr);grid-template-areas:'txt' 'plan' 'card'}
+  .planw{position:static}
+  .sh,.pg,.dg,.kit,.kit>.wide{grid-template-columns:minmax(0,1fr)}
+  .tri{grid-template-columns:minmax(0,1fr);border-top:0}
+  .tri>div,.tri>div+div{padding:22px 0 10px;border-left:0;border-top:2.5px solid var(--navy)}
+  .tri p{min-height:0}
+}
+@media (max-width:520px){
+  .brand span{display:none}
+  .top>a:last-child{font-size:15px}
+  .bc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bc div:nth-child(3){display:none}
+  .bc div{font-size:10px}
+}
+.prov{display:none;font-size:14px;color:#DCE3FF;margin-top:12px}
+@media (max-width:520px){.prov{display:block}}
+@media (prefers-reduced-motion:reduce){
+  .plan .wall{stroke-dashoffset:0;transition:none}.plan .fur{opacity:1;transition:none}.seat{transform:none;transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il nuovo negozio in centro a Bologna" data-note="Anteprima preparata da Umbra per il nuovo negozio di parrucchieri, barbieri ed estetica in centro a Bologna. «Salotto» è un nome provvisorio: con il nome vero si rifà in poco. Pianta, poltrone, profili, listini e orari sono d'esempio.">
+
+<header class="hero" data-dark>
+  <div class="w">
+    <div class="top">
+      <a class="brand" href="#" aria-label="Salotto, nome provvisorio"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="14" y="3" width="36" height="32" rx="11" fill="#fff"/><rect x="3" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="46" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="15" y="30" width="34" height="15" rx="4" fill="#F4B728"/><path d="M17 47l-2 7M47 47l2 7" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>Salotto <span>nome provvisorio</span></a>
+      <a href="https://wa.me/393385984644?text=Buongiorno%2C%20vorrei%20informazioni%20sul%20nuovo%20negozio%20in%20centro.">WhatsApp 338 598 4644</a>
+    </div>
+    <div class="hg">
+      <div class="txt">
+        <h1><span class="ln"><span class="li">Tre mestieri, un negozio solo,</span></span> <span class="ln"><span class="li" style="--i:1">in pieno centro a Bologna.</span></span></h1>
+        <p class="lead fx" style="--i:3">Parrucchieri, barbieri ed estetica sotto lo stesso tetto. Ogni poltrona ha il suo professionista: tocca la pianta e scegli da chi andare, oppure quale poltrona prendere.</p>
+        <p class="prov fx" style="--i:3">«Salotto» è un nome provvisorio.</p>
+        <div class="mode fx" style="--i:4" id="mode" role="group" aria-label="Chi sei"><button type="button" aria-pressed="true" data-m="c">Voglio prenotare</button><button type="button" aria-pressed="false" data-m="p">Cerco una poltrona</button></div>
+      </div>
+      <div class="planw">
+        <div class="plan c" id="plan">
+          <svg viewBox="0 0 360 450" role="img" aria-label="Pianta d'esempio del negozio: quattro poltrone da parrucchiere a sinistra, tre da barbiere a destra, tavolo unghie e cabina estetica in fondo, lavatesta e salotto d'attesa al centro.">
+            <path class="wall" pathLength="1" d="M150 438H12V12H348V438H210"/>
+            <path class="wall in" pathLength="1" d="M348 300H228V326M228 372V438"/>
+            <g class="fur">
+              <path class="win" d="M30 438H130M230 438H330"/>
+              <path class="dash" d="M150 438V378A60 60 0 0 1 210 438M228 326H264A38 38 0 0 1 228 364"/>
+              <path class="thin" d="M17 46V80M17 118V152M17 190V224M17 262V296M343 46V80M343 118V152M343 190V224" style="stroke-width:5;stroke:#C6D0F7"/>
+              <g class="thin"><rect x="134" y="22" width="34" height="46" rx="8"/><circle cx="151" cy="40" r="10"/><rect x="192" y="22" width="34" height="46" rx="8"/><circle cx="209" cy="40" r="10"/>
+              <rect x="138" y="170" width="84" height="34" rx="12"/><path d="M180 172V202"/><circle cx="180" cy="238" r="15"/><circle cx="130" cy="150" r="9"/>
+              <rect x="30" y="392" width="76" height="24" rx="5"/><rect x="196" y="304" width="22" height="40" rx="4"/></g>
+              <text x="180" y="84" text-anchor="middle">lavatesta</text>
+              <text x="180" y="272" text-anchor="middle">salotto</text>
+              <text x="68" y="384" text-anchor="middle">reception</text>
+              <text x="28" y="330">parrucchieri</text>
+              <text x="332" y="254" text-anchor="end">barberia</text>
+              <text x="288" y="426" text-anchor="middle">cabina estetica</text>
+              <text x="166" y="368" text-anchor="middle">unghie</text>
+              <text x="180" y="432" text-anchor="middle">ingresso</text>
+            </g>
+          </svg>
+        </div>
+        <div class="leg fx" style="--i:8" id="leg"></div>
+      </div>
+      <div class="cardw fx" style="--i:6"><div class="card" id="card" aria-live="polite"></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" aria-labelledby="h-m">
+  <div class="w">
+    <div class="sh"><h2 id="h-m">Entri per una cosa, ne trovi tre.</h2><p>Ogni professionista lavora con il suo listino e i suoi orari. Questi sono prezzi d'esempio, per dare l'idea.</p></div>
+    <div class="tri">
+      <div><h3>Parrucchieri</h3><p>Taglio, piega, colore e schiariture, donna e uomo.</p><dl><dt>Piega</dt><dd>da 22 €</dd><dt>Taglio e piega</dt><dd>da 42 €</dd><dt>Colore radici</dt><dd>da 45 €</dd><dt>Schiariture</dt><dd>da 90 €</dd></dl><a href="#plan" data-go="0">Vedi chi c'è sulla pianta</a></div>
+      <div><h3>Barberia</h3><p>Taglio a forbice o a macchinetta, barba a rasoio.</p><dl><dt>Taglio</dt><dd>da 22 €</dd><dt>Barba</dt><dd>da 12 €</dd><dt>Taglio e barba</dt><dd>da 30 €</dd><dt>Rasatura completa</dt><dd>da 18 €</dd></dl><a href="#plan" data-go="4">Vedi chi c'è sulla pianta</a></div>
+      <div><h3>Estetica</h3><p>Viso, corpo, epilazione e unghie, in cabina riservata.</p><dl><dt>Pulizia viso</dt><dd>da 45 €</dd><dt>Epilazione gamba intera</dt><dd>da 25 €</dd><dt>Massaggio 30 minuti</dt><dd>da 30 €</dd><dt>Semipermanente mani</dt><dd>da 25 €</dd></dl><a href="#plan" data-go="8">Vedi chi c'è sulla pianta</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pro" id="mestiere" aria-labelledby="h-p">
+  <div class="w pg">
+    <div>
+      <h2 id="h-p">Sei del mestiere? Qui c'è posto.</h2>
+      <p class="lead">Il negozio è grande, in pieno centro e ha già tutto. Tu porti le mani, il tuo modo di lavorare e, se li hai, i tuoi clienti: la poltrona si prende in affitto.</p>
+      <a class="btn n" href="#plan" data-pro>Guarda le poltrone libere</a>
+      <p class="incl">Parrucchiere, barbieri, estetiste e onicotecniche con esperienza. Condizioni e canone si definiscono di persona con il titolare.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Scegli la poltrona sulla pianta</b><span>Quelle gialle sono libere: toccane una per vedere in che zona è.</span></li>
+      <li><b>Raccontaci chi sei in un minuto</b><span>Mestiere, anni di esperienza, giorni che ti servono: il messaggio su WhatsApp si scrive da solo.</span></li>
+      <li><b>Vieni a vedere il negozio</b><span>Ti richiamiamo per fissare una visita e parlare delle condizioni.</span></li>
+      <li><b>Hai la tua pagina</b><span>Nome, foto, listino e prenotazioni tue, dentro il sito del negozio.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-k">
+  <div class="w">
+    <div class="sh"><h2 id="h-k">Un nome e una faccia, prima di aprire.</h2><p>Proposta di nome, logo, insegna e biglietti. Con il nome vero del negozio si rifà in poco: l'impianto resta lo stesso.</p></div>
+    <div class="kit">
+      <div class="kc">
+        <h3>Logo <em>proposta</em></h3>
+        <div class="lgs">
+          <div class="lg a"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="14" y="3" width="36" height="32" rx="11" fill="#2440C4"/><rect x="3" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="46" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="15" y="30" width="34" height="15" rx="4" fill="#F4B728"/><path d="M17 47l-2 7M47 47l2 7" stroke="#2440C4" stroke-width="3.5" stroke-linecap="round"/></svg><div><b>Salotto</b><small>parrucchieri, barbieri, estetica</small></div></div>
+          <div class="lg b"><svg viewBox="0 0 64 56" aria-hidden="true"><rect x="14" y="3" width="36" height="32" rx="11" fill="#fff"/><rect x="3" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="46" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="15" y="30" width="34" height="15" rx="4" fill="#F4B728"/><path d="M17 47l-2 7M47 47l2 7" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div><b>Salotto</b><small>parrucchieri, barbieri, estetica</small></div></div>
+        </div>
+        <p>Una poltrona sola per tre mestieri: il posto dove ci si siede e ci si fa belli, come nel salotto di casa.</p>
+      </div>
+      <div class="kc">
+        <h3>Insegna sulla facciata <em>proposta</em></h3>
+        <svg class="el" viewBox="0 0 640 400" role="img" aria-label="Prospetto disegnato della vetrina: insegna gialla con la scritta Salotto sopra due vetrine e la porta, insegna a bandiera con la poltrona.">
+          <rect width="640" height="400" fill="#2440C4"/>
+          <g stroke="#ffffff14" stroke-width="1"><path d="M0 40H640M0 80H640M0 120H640M0 160H640M0 200H640M0 240H640M0 280H640M0 320H640M0 360H640M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M440 0V400M480 0V400M520 0V400M560 0V400M600 0V400"/></g>
+          <g fill="none" stroke="#fff" stroke-width="2.5"><path d="M40 344H600"/><rect x="90" y="150" width="150" height="194"/><rect x="400" y="150" width="150" height="194"/><rect x="262" y="150" width="116" height="194"/><path d="M320 150V344"/><path d="M70 110V344M570 110V344"/></g>
+          <g fill="none" stroke="#ffffffa0" stroke-width="1.5"><path d="M110 300q20-50 0-110M130 300q20-50 0-110M440 190h70v90h-70zM304 240v22M336 240v22"/><path d="M70 60H570M70 54V66M570 54V66" /></g>
+          <rect x="70" y="84" width="500" height="56" fill="#F4B728"/>
+          <text x="320" y="125" text-anchor="middle" style="font-family:Frank;font-weight:900;font-size:40px;letter-spacing:-.02em;fill:#0E1747">Salotto</text>
+          <text x="92" y="118" style="font-family:Farro;font-weight:500;font-size:12px;fill:#0E1747">parrucchieri</text><text x="548" y="118" text-anchor="end" style="font-family:Farro;font-weight:500;font-size:12px;fill:#0E1747">barbieri, estetica</text>
+          <text x="320" y="50" text-anchor="middle" style="font-family:Farro;font-size:12.5px;fill:#DCE3FF">insegna, larghezza d'esempio 4 m</text>
+          <path d="M570 176h26" stroke="#fff" stroke-width="3"/>
+          <g transform="translate(588 160) scale(.72)"><rect x="-6" y="-6" width="76" height="68" rx="10" fill="#0E1747" stroke="#fff" stroke-width="2.5"/><rect x="14" y="3" width="36" height="32" rx="11" fill="#fff"/><rect x="3" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="46" y="21" width="15" height="26" rx="7.5" fill="#F4B728"/><rect x="15" y="30" width="34" height="15" rx="4" fill="#F4B728"/></g>
+          <text x="165" y="372" text-anchor="middle" style="font-family:Farro;font-size:12.5px;fill:#DCE3FF">vetrina</text><text x="320" y="372" text-anchor="middle" style="font-family:Farro;font-size:12.5px;fill:#DCE3FF">ingresso</text><text x="475" y="372" text-anchor="middle" style="font-family:Farro;font-size:12.5px;fill:#DCE3FF">vetrina</text>
+        </svg>
+        <p>Fascia gialla che si legge da lontano, con i tre mestieri scritti in chiaro, e una bandiera con la poltrona per chi arriva di lato.</p>
+      </div>
+      <div class="kc wide">
+        <div>
+          <h3>Da stampare <em>proposta</em></h3>
+          <p style="margin-top:14px;font-size:17px;color:var(--navy)">Un biglietto per tutti, uno per ciascuno: davanti il negozio, dietro il nome, il mestiere e il numero di chi lavora a quella poltrona.</p>
+          <p style="margin-top:10px">Chi entra da un professionista esce sapendo che ci sono anche gli altri due mestieri.</p>
+        </div>
+        <div class="bc" aria-hidden="true">
+          <div><b>Salotto</b><span>parrucchieri, barbieri, estetica<br>centro di Bologna</span></div>
+          <div><strong>Nome Cognome<br>parrucchiera</strong><span>poltrona 3<br>prenota su WhatsApp</span></div>
+          <div><strong>Nome Cognome<br>barbiere</strong><span>poltrona 6<br>prenota su WhatsApp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec end" data-dark aria-labelledby="h-d">
+  <div class="w dg">
+    <div>
+      <h2 id="h-d">In pieno centro, a Bologna.</h2>
+      <p>Via e numero civico vanno qui, con la mappa, appena il negozio li comunica. Per prenotare o per chiedere di una poltrona, intanto basta un messaggio.</p>
+      <div class="btns"><a class="btn wa" href="https://wa.me/393385984644?text=Buongiorno%2C%20vorrei%20informazioni%20sul%20nuovo%20negozio%20in%20centro.">Scrivi su WhatsApp</a><a class="btn l" href="tel:+393385984644">Chiama 338 598 4644</a><a class="btn l" href="mailto:linobailo@libero.it?subject=Informazioni%20sul%20nuovo%20negozio%20in%20centro%20a%20Bologna">Scrivi una mail</a></div>
+    </div>
+    <div>
+      <table class="hrs"><caption>Orari d'esempio del negozio</caption>
+        <tr><td>Lunedì</td><td>chiuso</td></tr>
+        <tr><td>Da martedì a venerdì</td><td>9:00 – 19:30</td></tr>
+        <tr><td>Sabato</td><td>8:30 – 18:30</td></tr>
+        <tr><td>Domenica</td><td>chiuso</td></tr>
+      </table>
+      <p class="small">Ogni professionista può avere giorni e orari suoi: li trovi toccando la sua poltrona.</p>
+    </div>
+  </div>
+</section>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un sito che riempie le poltrone, da tutte e due le parti.</h2>
+    <ul>
+      <li><b>Sito del negozio</b>I tre mestieri, la pianta, i listini, orari e indirizzo, pensato per chi guarda dal telefono.</li>
+      <li><b>Richieste guidate</b>Il cliente sceglie professionista e servizio, chi cerca una poltrona si presenta in un minuto: su WhatsApp arriva un messaggio completo.</li>
+      <li><b>Una pagina per ogni professionista</b>Nome, foto, listino e giorni si aggiungono e si cambiano man mano che le poltrone si riempiono.</li>
+      <li><b>Logo, insegna e biglietti</b>Se serve: nome, logo, insegna e biglietti da visita coordinati per l'apertura.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per il nuovo negozio in centro a Bologna. «Salotto» è un nome provvisorio; pianta, poltrone, profili, listini e orari sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},WA='393385984644';
+  /* x, y sulla pianta (360x450), etichetta, zona, mestiere, profilo (null = libera) */
+  var Z={h:'zona parrucchieri',b:'zona barberia',u:'tavolo unghie',c:'cabina estetica'};
+  var P=[
+    {x:28,y:40,l:'1',z:'h',t:'La colorista',a:'con la colorista',d:'Da martedì a sabato',s:[['Colore radici','45 €'],['Schiariture','da 90 €'],['Tonalizzante e piega','35 €']]},
+    {x:28,y:112,l:'2',z:'h',t:'Taglio donna',a:'per il taglio donna',d:'Lunedì, mercoledì e venerdì',s:[['Taglio e piega','42 €'],['Piega','22 €'],['Trattamento ristrutturante','15 €']]},
+    {x:28,y:184,l:'3',z:'h'},
+    {x:28,y:256,l:'4',z:'h'},
+    {x:286,y:40,l:'5',z:'b',t:'Il barbiere',a:'con il barbiere',d:'Da martedì a sabato',s:[['Taglio','22 €'],['Barba a rasoio','12 €'],['Taglio e barba','30 €']]},
+    {x:286,y:112,l:'6',z:'b'},
+    {x:286,y:184,l:'7',z:'b'},
+    {x:143,y:306,l:'8',z:'u'},
+    {x:266,y:356,l:'9',z:'c',t:'L’estetista',a:'con l’estetista',d:'Da martedì a sabato, su appuntamento',s:[['Pulizia viso','45 €'],['Epilazione gamba intera','25 €'],['Massaggio 30 minuti','30 €']]}
+  ];
+  var JOB={h:['Parrucchiera','Parrucchiere'],b:['Barbiere'],u:['Onicotecnica'],c:['Estetista']};
+  var st={m:'c',i:0,svc:0,day:'In settimana',part:'Pomeriggio',job:0,exp:'Da 3 a 10 anni',days:'Tutta la settimana',cli:'Sì, ho già i miei clienti',nm:''};
+  var plan=$('plan'),card=$('card');
+  P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='seat '+(p.t?'oc':'fr')+(p.z==='c'?' bed':'');b.style.cssText='left:'+(p.x/3.6).toFixed(2)+'%;top:'+(p.y/4.5).toFixed(2)+'%;--k:'+i;b.textContent=p.l;b.setAttribute('data-i',i);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Poltrona '+p.l+', '+Z[p.z]+': '+(p.t?p.t:'libera'));plan.appendChild(b);p.el=b});
+  setTimeout(function(){P.forEach(function(p){p.el.classList.add('done')})},4200);
+  function chips(id,arr,cur){return '<div class="chips" data-k="'+id+'">'+arr.map(function(a,j){var lab=typeof a==='string'?a:a[0]+'<b>'+a[1]+'</b>',val=typeof a==='string'?a:j;return '<button type="button" aria-pressed="'+(cur===val?'true':'false')+'" data-v="'+val+'">'+lab+'</button>'}).join('')+'</div>'}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+  function text(){var p=P[st.i],n=st.nm.trim();
+    if(st.m==='c')return 'Buongiorno! Vorrei prenotare da Salotto '+p.a+' (poltrona '+p.l+').\nServizio: '+p.s[st.svc][0]+'\nQuando: '+st.day.toLowerCase()+', '+st.part.toLowerCase()+(n?'\nNome: '+n:'');
+    return 'Buongiorno, mi interessa la poltrona '+p.l+' ('+Z[p.z]+') del nuovo negozio in centro.\nMestiere: '+JOB[p.z][st.job].toLowerCase()+'\nEsperienza: '+st.exp.toLowerCase()+'\nGiorni: '+st.days.toLowerCase()+'\nClientela: '+st.cli.toLowerCase()+(n?'\nNome: '+n:'')+'\nPosso passare a vedere il negozio?'}
+  function msg(){var b=card.querySelector('.bub');if(!b)return;var t=text();b.textContent=t;card.querySelector('.btn.wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  function draw(){
+    var p=P[st.i],h='<div class="hd"><span>Poltrona '+p.l+', '+Z[p.z]+'</span><b class="'+(p.t?'':'f')+'">'+(p.t?'occupata':'libera')+'</b></div>';
+    plan.className='plan '+st.m;$('leg').innerHTML=st.m==='c'?'<span><i></i>qui puoi prenotare</span><span><i class="d"></i>poltrona ancora libera</span>':'<span><i class="f"></i>poltrona libera</span><span><i class="d"></i>già occupata</span>';P.forEach(function(q,j){q.el.setAttribute('aria-pressed',j===st.i)});
+    var name='<div><label for="nm">Il tuo nome</label><input id="nm" type="text" autocomplete="name" placeholder="Nome e cognome" value="'+esc(st.nm)+'"></div>';
+    if(st.m==='c'&&p.t){
+      h+='<h2>'+p.t+'</h2><p>Profilo d’esempio: qui vanno nome, foto e due righe di chi lavora a questa poltrona. '+p.d+'.</p>'
+       +'<fieldset><legend>Cosa vuoi fare?</legend>'+chips('svc',p.s,st.svc)+'</fieldset>'
+       +'<fieldset><legend>Quando ti è comodo?</legend>'+chips('day',['In settimana','Sabato'],st.day)+'<div style="height:7px"></div>'+chips('part',['Mattina','Pomeriggio','Dopo le 18'],st.part)+'</fieldset>'
+       +name+'<div class="bub"></div><a class="btn wa" href="#">Prenota su WhatsApp</a><p class="small">Si apre WhatsApp con il messaggio già scritto: lo rileggi e lo invii tu.</p>';
+    }else if(st.m==='c'){
+      h+='<h2>Questa poltrona aspetta qualcuno.</h2><p>Qui non lavora ancora nessuno. Per prenotare tocca una poltrona bianca: c’è già un professionista.</p><p>Sei del mestiere? Potrebbe essere la tua.</p><button type="button" class="btn y" data-sw="p">Vedi come si prende una poltrona</button>';
+    }else if(!p.t){
+      if(st.job>=JOB[p.z].length)st.job=0;
+      h+='<h2>Questa può essere la tua.</h2><ul><li>Postazione attrezzata, '+(p.z==='c'?'cabina riservata con lettino':p.z==='u'?'tavolo unghie con aspirazione':'specchio e lavatesta in comune')+'</li><li>Reception e sala d’attesa condivise</li><li>La tua pagina sul sito, con listino e prenotazioni</li></ul><p class="small">Dotazioni d’esempio: quelle vere le conferma il titolare.</p>'
+       +'<fieldset><legend>Il tuo mestiere</legend>'+chips('job',JOB[p.z],JOB[p.z][st.job])+'</fieldset>'
+       +'<fieldset><legend>Da quanto lo fai?</legend>'+chips('exp',['Meno di 3 anni','Da 3 a 10 anni','Più di 10 anni'],st.exp)+'</fieldset>'
+       +'<fieldset><legend>Quanti giorni ti servono?</legend>'+chips('days',['Tutta la settimana','Alcuni giorni','Da decidere insieme'],st.days)+'</fieldset>'
+       +'<fieldset><legend>Hai già una tua clientela?</legend>'+chips('cli',['Sì, ho già i miei clienti','In parte','No, parto da qui'],st.cli)+'</fieldset>'
+       +name+'<div class="bub"></div><a class="btn wa" href="#">Presentati su WhatsApp</a><p class="small">Si apre WhatsApp con il messaggio già scritto: lo rileggi e lo invii tu. Se hai un curriculum, lo mandi subito dopo nella stessa chat.</p>';
+    }else{
+      h+='<h2>Questa è già presa.</h2><p>Alla poltrona '+p.l+' lavora già qualcuno (profilo d’esempio). Quelle libere sono gialle: toccane una per presentarti.</p><button type="button" class="btn n" data-free>Mostrami una poltrona libera</button>';
+    }
+    card.innerHTML=h;msg();
+  }
+  function pick(i){st.i=i;st.svc=0;draw()}
+  function mode(m){st.m=m;[].forEach.call($('mode').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m)});
+    var p=P[st.i];if(m==='p'&&p.t)st.i=2;if(m==='c'&&!p.t)st.i=0;st.svc=0;draw()}
+  plan.addEventListener('click',function(e){var b=e.target.closest('.seat');if(b)pick(+b.getAttribute('data-i'))});
+  $('mode').addEventListener('click',function(e){var b=e.target.closest('button');if(b)mode(b.getAttribute('data-m'))});
+  card.addEventListener('click',function(e){
+    var c=e.target.closest('.chips button');
+    if(c){var k=c.parentNode.getAttribute('data-k'),v=c.getAttribute('data-v');
+      if(k==='svc')st.svc=+v;else if(k==='job')st.job=JOB[P[st.i].z].indexOf(v);else st[k]=v;
+      [].forEach.call(c.parentNode.children,function(x){x.setAttribute('aria-pressed',x===c)});msg();return}
+    if(e.target.closest('[data-sw]')){mode('p');return}
+    if(e.target.closest('[data-free]')){for(var j=0;j<P.length;j++)if(!P[j].t){pick(j);P[j].el.focus();break}}
+  });
+  card.addEventListener('input',function(e){if(e.target.id==='nm'){st.nm=e.target.value;msg()}});
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-go]');if(g){st.m='p';mode('c');pick(+g.getAttribute('data-go'))}
+    if(e.target.closest('[data-pro]')){mode('p')}
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
