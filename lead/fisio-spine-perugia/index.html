@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il Fisio Spine Center · fisioterapia e riabilitazione della colonna a Villa Pitignano, Perugia</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Plat;src:url(../lib/fonts/platypi-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Plat;src:url(../lib/fonts/platypi-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:Ruda;src:url(../lib/fonts/ruda-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  /* Umbria senza cartolina: la pietra rosa del Subasio, l'argento e il verde scuro dell'olivo, la calce */
+  --calce:#FAF7F4; --rosa:#EFE2DA; --rosa2:#E2CFC4; --rosa3:#C9AE9F;
+  --olivo:#2C361E; --olivo2:#3B4829; --foglia:#55642F; --arg:#A4AF94; --arg2:#DDE3D4; --arg3:#EEF1E8;
+  --ink:#21261A; --mut:#575D4A; --rule:#21261A24;
+  --h:Plat,Georgia,serif; --b:Ruda,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pl:30px; --pr:20px;
+}
+@media (min-width:760px){:root{--pl:clamp(64px,8vw,132px);--pr:clamp(32px,5vw,80px)}}
+html{scroll-padding-top:24px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--calce)}
+:focus-visible{outline:3px solid var(--foglia);outline-offset:3px}
+[data-dark] :focus-visible{outline-color:#fff}
+.w{max-width:1320px;margin-inline:auto;padding-left:var(--pl);padding-right:var(--pr)}
+h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(31px,4.3vw,54px);line-height:1.06}
+.lead{color:var(--mut);max-width:56ch;margin-top:14px}
+.sec{padding-block:clamp(60px,8vw,118px)}
+
+/* la colonna come filo della pagina */
+.rail{position:fixed;z-index:60;left:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;padding:8px 4px;border-radius:10px;background:#FAF7F4d9;opacity:0;transition:opacity .5s;pointer-events:none}
+.scrolled .rail{opacity:1}
+.rail.off{opacity:0!important}
+.rail i{display:block;height:calc((min(64vh,520px) - 69px)/24);border-radius:2px;background:var(--rosa3);transition:background .35s}
+.rail i.on{background:var(--foglia)}
+@media (min-width:760px){.rail{left:calc(var(--pl)/2 - 14px);gap:4px}.rail i{height:calc((min(66vh,560px) - 92px)/24)}}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:500 19px/1.05 var(--h);color:var(--olivo)}
+.brand svg{flex:none}
+.brand small{display:block;font:500 12.5px/1.3 var(--b);color:var(--mut);margin-top:3px}
+.top a.call{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--olivo);font-weight:700;font-size:15px;text-decoration:none;color:var(--olivo);white-space:nowrap}
+
+.hero{display:grid;gap:34px;padding-block:clamp(18px,3vw,40px) clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(44px,5vw,72px);line-height:1.01;color:var(--olivo)}
+.hero p.sub{font-size:clamp(17.5px,1.5vw,20px);color:var(--mut);max-width:50ch;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;font:800 16px var(--b);text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:var(--olivo);color:#fff}
+.btn.s{background:transparent;color:var(--olivo);box-shadow:inset 0 0 0 1.5px var(--olivo)}
+.facts{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--rule);font-size:15.5px}
+.facts div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mut)}
+.facts dd{font-weight:700}
+
+/* esploratore dei tratti */
+.ex{background:var(--rosa);border-radius:18px;padding:18px 16px 20px}
+.ex h2{font-size:clamp(25px,2.6vw,34px)}
+.ex .hint{font-size:15px;color:var(--mut);margin-top:4px}
+.exg{display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;height:452px;margin-top:16px}
+.exg svg{width:100%;height:100%;overflow:visible}
+.v{fill:var(--calce);stroke:var(--rosa3);stroke-width:1.4;transition:fill .35s,stroke .35s}
+.disc{fill:var(--rosa3);opacity:.55}
+g.on .v{fill:var(--olivo);stroke:var(--olivo)}
+.js .ex g .v,.js .ex g .disc{opacity:0;transform:translateY(-16px);transition:opacity .5s,transform .7s cubic-bezier(.16,1,.3,1),fill .35s,stroke .35s;transition-delay:calc(var(--d)*30ms + .35s),calc(var(--d)*30ms + .35s),0s,0s}
+.js.is-in .ex g .v{opacity:1;transform:none}
+.js.is-in .ex g .disc{opacity:.55;transform:none}
+.tr{display:grid;grid-template-rows:112fr 228fr 125fr 62fr;gap:6px}
+.tr button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:44px;padding:4px 14px;border:0;border-left:3px solid var(--rosa3);border-radius:0 10px 10px 0;background:#FAF7F499;cursor:pointer;font:700 17px/1.2 var(--b);color:var(--ink);transition:background .25s,border-color .25s,color .25s}
+.tr button small{font:500 13.5px/1.3 var(--b);color:var(--mut)}
+.tr button[aria-pressed=true]{background:var(--olivo);border-color:var(--olivo);color:#fff}
+.tr button[aria-pressed=true] small{color:#D7DEC8}
+.pan{margin-top:16px;background:var(--calce);border-radius:12px;padding:18px 18px 20px}
+.pan h3{font-size:25px;line-height:1.1;color:var(--olivo)}
+.pan p{margin-top:10px}
+.pan p.k{font-weight:800;font-size:14.5px;color:var(--foglia);margin-top:14px}
+.pan ul{margin-top:6px}
+.pan li{padding:5px 0 5px 20px;position:relative}
+.pan li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:4px;border-radius:2px;background:var(--arg)}
+.pan .go{margin-top:14px;width:100%;min-height:48px}
+.eg{font-size:13.5px;color:var(--mut);margin-top:12px}
+
+@media (min-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(34px,5vw,84px);align-items:start}
+  .ex{padding:26px 26px 28px}
+  .exg{grid-template-columns:138px minmax(0,1fr);gap:18px;height:502px}
+  .facts div{grid-template-columns:150px 1fr}
+}
+
+/* percorsi */
+.per ol{margin-top:34px;border-top:1.5px solid var(--olivo)}
+.per li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px 16px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.per li svg{grid-row:span 2;margin-top:4px}
+.per h3{font-size:clamp(24px,2.6vw,33px);line-height:1.12;color:var(--olivo)}
+.per li p{color:var(--mut);max-width:60ch}
+@media (min-width:860px){.per li{grid-template-columns:70px minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start;padding:30px 0}.per li svg{grid-row:auto}}
+
+/* tre tempi */
+.tempi{background:var(--rosa)}
+.tg{display:grid;gap:26px;margin-top:36px}
+.tg div{border-top:1.5px solid var(--olivo);padding-top:14px}
+.tg b.n{display:block;font:300 62px/1 var(--h);color:var(--foglia)}
+.tg h3{font-size:25px;margin-top:8px;color:var(--olivo)}
+.tg p{margin-top:8px;color:#474C3B}
+@media (min-width:860px){.tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}.tg b.n{font-size:84px}}
+.warn{margin-top:38px;padding:16px 18px;border-radius:12px;background:var(--calce);font-size:15.5px;max-width:74ch}
+.warn b{color:var(--olivo)}
+
+/* équipe */
+.eqg{display:grid;gap:14px;margin-top:34px}
+.ds{background:var(--olivo);color:#EEF1E8;border-radius:14px;padding:22px}
+.ds small{display:block;font-weight:700;font-size:14px;color:#C6CFB4}
+.ds b{display:block;font:500 clamp(27px,3vw,36px)/1.1 var(--h);color:#fff;margin-top:10px}
+.ds span{display:block;margin-top:6px}
+.ds p{margin-top:16px;font-size:15.5px;color:#D7DEC8;max-width:44ch}
+.slot{border:1.5px dashed var(--rosa3);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.slot svg{opacity:.8}
+.slot b{display:block;font-weight:800}
+.slot span{font-size:15px;color:var(--mut)}
+@media (min-width:860px){.eqg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}.ds{grid-row:span 3;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;min-height:330px}}
+
+/* richiesta */
+.rq{background:var(--olivo);color:#EEF1E8}
+.rq h2{color:#fff}
+.rq .lead{color:#CBD3BB}
+.rqg{display:grid;gap:26px;margin-top:34px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:800;font-size:15.5px;color:#fff;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:0 15px;border-radius:8px;border:1.5px solid #ffffff4d;background:transparent;color:#fff;font:600 15.5px var(--b);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:var(--olivo);font-weight:800}
+.rq label{display:block;font-weight:800;font-size:15.5px;color:#fff;margin-bottom:10px}
+.rq input{width:100%;max-width:400px;min-height:50px;border-radius:8px;border:1.5px solid #ffffff4d;background:#ffffff12;padding:0 14px;color:#fff;font-size:17px}
+.rq input::placeholder{color:#B6BEA6}
+.out{background:var(--calce);color:var(--ink);border-radius:16px;padding:20px;align-self:start}
+.out small{font-weight:800;font-size:14px;color:var(--foglia)}
+.out pre{margin:10px 0 0;font:400 16.5px/1.55 var(--b);white-space:pre-wrap;word-break:break-word}
+.out .btn{width:100%;margin-top:18px;background:#1F7A43;color:#fff}
+.out p{font-size:13.5px;color:var(--mut);margin-top:12px}
+@media (min-width:900px){.rqg{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}.out{position:sticky;top:28px;padding:28px}}
+
+/* dove */
+.dg{display:grid;gap:30px;margin-top:30px}
+.map{background:var(--arg3);border-radius:16px;overflow:hidden}
+.map svg{width:100%;height:auto}
+.map text{font:700 13px var(--b);fill:var(--ink)}
+.map text.s{font-weight:500;font-size:12px;fill:var(--mut)}
+.hrs{border-top:1.5px solid var(--olivo)}
+.hrs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.hrs dd{font-weight:700;text-align:right}
+.ct{margin-top:22px;display:grid;gap:10px}
+.ct a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 18px;border-radius:8px;background:var(--rosa);text-decoration:none;font-weight:800;color:var(--olivo)}
+.ct a span{font-weight:500;color:var(--mut);font-size:15px}
+@media (min-width:900px){.dg{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}}
+
+.ft{border-top:1px solid var(--rule);padding-block:26px 34px;font-size:14px;color:var(--mut)}
+.ft p{max-width:86ch}
+.ft p+p{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.js .ex g .v,.js .ex g .disc{opacity:1;transform:none;transition:none}.js .ex g .disc{opacity:.55}.rail,.rail i{transition:none}}
+</style>
+</head>
+<body data-umbra="per Il Fisio Spine Center" data-note="Anteprima preparata da Umbra per Il Fisio Spine Center. Nome del centro, Villa Pitignano, direzione sanitaria e cellulare sono quelli pubblicati; percorsi, tratti, tempi, orari e tutti i testi sono d'esempio, da riscrivere con voi e con la direzione sanitaria. La pagina non invia nulla: il messaggio si apre su WhatsApp.">
+
+<div class="rail" id="rail" aria-hidden="true"></div>
+
+<header class="top w">
+  <a class="brand" href="#" aria-label="Il Fisio Spine Center, inizio pagina">
+    <svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><rect x="6" y="1" width="16" height="8" rx="3" fill="#55642F"/><rect x="3" y="12" width="22" height="9" rx="3.4" fill="#2C361E"/><rect x="7" y="24" width="20" height="10" rx="3.6" fill="#55642F"/></svg>
+    <span>Il Fisio Spine Center<small>Villa Pitignano, Perugia</small></span>
+  </a>
+  <a class="call" href="tel:+393289270913">Chiama</a>
+</header>
+
+<main>
+<section class="hero w" aria-labelledby="h1">
+  <div>
+    <h1 id="h1"><span class="ln"><span class="li" style="--i:1">La schiena,</span></span><span class="ln"><span class="li" style="--i:2">seguita da</span></span><span class="ln"><span class="li" style="--i:3">un’équipe sola.</span></span></h1>
+    <p class="sub fx" style="--i:5">Centro di fisioterapia e riabilitazione a Villa Pitignano. Fisioterapisti e direzione medica specialistica lavorano sullo stesso piano di cura: si valuta, si tratta, si verifica.</p>
+    <div class="btns fx" style="--i:6"><a class="btn p" href="#valutazione">Chiedi la prima valutazione</a><a class="btn s" href="#percorsi">I percorsi</a></div>
+    <dl class="facts fx" style="--i:7">
+      <div><dt>Dove</dt><dd>Villa Pitignano, Perugia</dd></div>
+      <div><dt>Direzione sanitaria</dt><dd>Dott.ssa Giulia Fiorucci, specialista in Neurochirurgia</dd></div>
+      <div><dt>Per chi</dt><dd>Chi ha un problema alla schiena o al collo, prima o dopo un intervento, o vuole prevenirlo</dd></div>
+    </dl>
+  </div>
+
+  <div class="ex" id="colonna">
+    <h2 id="h-ex">Tratto per tratto</h2>
+    <p class="hint">Tocca il tratto che ti riguarda: ti diciamo come lo seguiamo.</p>
+    <div class="exg">
+      <svg id="spine" viewBox="0 0 150 546" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="tr" id="tr" role="group" aria-labelledby="h-ex">
+        <button type="button" data-t="c" aria-pressed="false">Cervicale<small>il collo, C1–C7</small></button>
+        <button type="button" data-t="d" aria-pressed="false">Dorsale<small>la parte alta e centrale, T1–T12</small></button>
+        <button type="button" data-t="l" aria-pressed="true">Lombare<small>la parte bassa, L1–L5</small></button>
+        <button type="button" data-t="s" aria-pressed="false">Sacro e bacino</button>
+      </div>
+    </div>
+    <div class="pan" id="pan" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec per w" id="percorsi" aria-labelledby="h-p">
+  <h2 id="h-p">Tre modi di arrivare al centro</h2>
+  <p class="lead">Ognuno comincia dalla valutazione. Cambia quello che viene dopo.</p>
+  <ol>
+    <li>
+      <svg width="54" height="62" viewBox="0 0 54 62" aria-hidden="true"><rect x="12" y="2" width="30" height="12" rx="4" fill="#DDE3D4"/><rect x="9" y="18" width="36" height="12" rx="4" fill="#2C361E"/><rect x="9" y="34" width="36" height="12" rx="4" fill="#DDE3D4"/><rect x="12" y="50" width="30" height="10" rx="4" fill="#DDE3D4"/></svg>
+      <h3>Dolore che arriva, o che ritorna</h3>
+      <p>Mal di schiena, cervicale, dolore che scende lungo un braccio o una gamba. Si parte da cosa lo scatena e da cosa lo calma, poi terapia manuale ed esercizio dosati sulla persona.</p>
+    </li>
+    <li>
+      <svg width="54" height="62" viewBox="0 0 54 62" aria-hidden="true"><rect x="12" y="2" width="30" height="12" rx="4" fill="#DDE3D4"/><rect x="9" y="18" width="36" height="12" rx="4" fill="#A4AF94"/><rect x="9" y="34" width="36" height="12" rx="4" fill="#A4AF94"/><rect x="12" y="50" width="30" height="10" rx="4" fill="#DDE3D4"/><path d="M4 22v20M50 22v20" stroke="#2C361E" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Prima e dopo un intervento</h3>
+      <p>Preparazione all’operazione e ripresa dopo, con tempi e carichi concordati con lo specialista che ti segue. La direzione medica del centro è neurochirurgica: il linguaggio è lo stesso.</p>
+    </li>
+    <li>
+      <svg width="54" height="62" viewBox="0 0 54 62" aria-hidden="true"><rect x="14" y="2" width="26" height="12" rx="4" fill="#DDE3D4"/><rect x="12" y="18" width="30" height="12" rx="4" fill="#DDE3D4"/><rect x="10" y="34" width="34" height="12" rx="4" fill="#DDE3D4"/><rect x="12" y="50" width="30" height="10" rx="4" fill="#DDE3D4"/><path d="M27 0v62" stroke="#55642F" stroke-width="2" stroke-dasharray="3 4"/></svg>
+      <h3>Postura e prevenzione</h3>
+      <p>Per chi sta seduto molte ore, guida, solleva pesi o fa sport. Una valutazione del movimento e un programma breve di esercizi da portare a casa o in ufficio.</p>
+    </li>
+  </ol>
+  <p class="eg">Percorsi d’esempio: nel sito vero ci sono i vostri, con le parole che usate in studio.</p>
+</section>
+
+<section class="sec tempi" aria-labelledby="h-t">
+  <div class="w">
+    <h2 id="h-t">Come si lavora, in tre tempi</h2>
+    <div class="tg">
+      <div><b class="n" aria-hidden="true">1</b><h3>Si valuta</h3><p>Un colloquio e alcuni test di movimento. Se hai referti o immagini, li guardiamo insieme. Quando serve, il caso viene condiviso con la direzione medica.</p></div>
+      <div><b class="n" aria-hidden="true">2</b><h3>Si mette per iscritto</h3><p>Sedute in centro, esercizi a casa, tempi indicativi. Il piano è scritto, così sai cosa ti aspetta e cosa dipende da te.</p></div>
+      <div><b class="n" aria-hidden="true">3</b><h3>Si rimisura</h3><p>A scadenze concordate si ripetono i test dell’inizio. Se il piano non va nella direzione attesa, si cambia: non si procede per abitudine.</p></div>
+    </div>
+    <p class="warn"><b>Quando non aspettare l’appuntamento.</b> Dolore dopo una caduta o un incidente, febbre, perdita di forza o di sensibilità, difficoltà a trattenere o a urinare: contatta subito il tuo medico o il 112. Le informazioni di questa pagina non sostituiscono una visita.</p>
+  </div>
+</section>
+
+<section class="sec w" id="equipe" aria-labelledby="h-e">
+  <h2 id="h-e">Chi trovi al centro</h2>
+  <p class="lead">Una direzione medica specialistica e i fisioterapisti che lavorano con lei.</p>
+  <div class="eqg">
+    <div class="ds">
+      <small>Direzione sanitaria</small>
+      <b>Dott.ssa Giulia Fiorucci</b>
+      <span>Specialista in Neurochirurgia</span>
+      <p>Qui vanno poche righe scritte da lei: formazione, di cosa si occupa, come collabora con i fisioterapisti del centro.</p>
+    </div>
+    <div class="slot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="5" width="24" height="9" rx="3.5" fill="#A4AF94"/><rect x="7" y="17.5" width="30" height="9" rx="3.5" fill="#A4AF94"/><rect x="10" y="30" width="24" height="9" rx="3.5" fill="#A4AF94"/></svg><div><b>Fisioterapista</b><span>Nome, titolo e iscrizione all’Ordine: da inserire</span></div></div>
+    <div class="slot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="5" width="24" height="9" rx="3.5" fill="#A4AF94"/><rect x="7" y="17.5" width="30" height="9" rx="3.5" fill="#A4AF94"/><rect x="10" y="30" width="24" height="9" rx="3.5" fill="#A4AF94"/></svg><div><b>Fisioterapista</b><span>Nome, titolo e iscrizione all’Ordine: da inserire</span></div></div>
+    <div class="slot"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="5" width="24" height="9" rx="3.5" fill="#A4AF94"/><rect x="7" y="17.5" width="30" height="9" rx="3.5" fill="#A4AF94"/><rect x="10" y="30" width="24" height="9" rx="3.5" fill="#A4AF94"/></svg><div><b>Accoglienza</b><span>Chi risponde al telefono e fissa gli appuntamenti: da inserire</span></div></div>
+  </div>
+  <p class="eg">Non abbiamo inventato nomi: i riquadri tratteggiati aspettano i vostri, con una foto dello studio se vi fa piacere.</p>
+</section>
+
+<section class="sec rq" id="valutazione" data-dark aria-labelledby="h-r">
+  <div class="w">
+    <h2 id="h-r">Chiedi la prima valutazione</h2>
+    <p class="lead">Quattro tocchi e il messaggio è scritto. Parte dal tuo WhatsApp: chi ti risponde sa già da dove cominciare.</p>
+    <div class="rqg">
+      <form id="f" onsubmit="return false">
+        <fieldset><legend>Quale tratto ti dà problemi?</legend><div class="chips" data-k="zona">
+          <button type="button" aria-pressed="false" data-t="c">Cervicale</button><button type="button" aria-pressed="false" data-t="d">Dorsale</button><button type="button" aria-pressed="true" data-t="l">Lombare</button><button type="button" aria-pressed="false" data-t="s">Sacro e bacino</button><button type="button" aria-pressed="false" data-t="x">Non saprei dirlo</button></div></fieldset>
+        <fieldset><legend>Da quanto tempo?</legend><div class="chips" data-k="tempo">
+          <button type="button" aria-pressed="false">Pochi giorni</button><button type="button" aria-pressed="true">Qualche settimana</button><button type="button" aria-pressed="false">Più di tre mesi</button><button type="button" aria-pressed="false">Devo operarmi o sono stato operato</button></div></fieldset>
+        <fieldset><legend>Hai già dei documenti?</legend><div class="chips" data-k="doc">
+          <button type="button" aria-pressed="false">Referti o immagini (RX, RM, TAC)</button><button type="button" aria-pressed="false">Una prescrizione del medico</button><button type="button" aria-pressed="true">Ancora nulla</button></div></fieldset>
+        <fieldset><legend>Quando ti è più comodo?</legend><div class="chips" data-k="quando">
+          <button type="button" aria-pressed="false">Mattina</button><button type="button" aria-pressed="false">Pausa pranzo</button><button type="button" aria-pressed="true">Pomeriggio</button><button type="button" aria-pressed="false">Dopo le 18</button></div></fieldset>
+        <label for="nm">Come ti chiami?</label>
+        <input id="nm" autocomplete="name" placeholder="Nome e cognome" maxlength="50">
+      </form>
+      <div class="out">
+        <small>Il messaggio che parte</small>
+        <pre id="msg"></pre>
+        <a class="btn" id="send" href="https://wa.me/393289270913" target="_blank" rel="noopener">Apri WhatsApp con il messaggio</a>
+        <p>Il sito non salva e non invia nulla: decidi tu se mandarlo. Niente dati clinici oltre a quelli che scegli di scrivere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="dove" aria-labelledby="h-d">
+  <h2 id="h-d">A Villa Pitignano, a nord di Perugia</h2>
+  <p class="lead">Lungo il Tevere, a pochi minuti dalla E45. Via e numero civico li inseriamo con voi, insieme alle indicazioni per il parcheggio.</p>
+  <div class="dg">
+    <div class="map">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Schema della zona: Perugia in basso a sinistra, il Tevere e la E45 che salgono verso nord, Villa Pitignano segnata lungo il fiume dopo Ponte Felcino.">
+        <rect width="640" height="400" fill="#EEF1E8"/>
+        <path d="M0 300C90 280 150 330 240 300S400 210 470 150 590 60 640 40V0H0z" fill="#E3E9DA"/>
+        <path d="M250 400C262 340 300 316 330 270S380 190 420 150 470 80 480 0" fill="none" stroke="#B9CBD2" stroke-width="12" stroke-linecap="round"/>
+        <path d="M330 400C338 350 366 318 392 280S440 196 476 160 540 70 548 0" fill="none" stroke="#fff" stroke-width="7"/>
+        <path d="M330 400C338 350 366 318 392 280S440 196 476 160 540 70 548 0" fill="none" stroke="#C9AE9F" stroke-width="1.6" stroke-dasharray="8 7"/>
+        <path d="M120 330C180 322 250 318 372 304" fill="none" stroke="#fff" stroke-width="5"/>
+        <circle cx="118" cy="330" r="26" fill="#DDE3D4"/><circle cx="118" cy="330" r="6" fill="#575D4A"/>
+        <text x="60" y="380">Perugia centro</text>
+        <circle cx="352" cy="296" r="5" fill="#575D4A"/><text x="250" y="282" class="s">Ponte Felcino</text>
+        <g transform="translate(424 150)"><rect x="-13" y="-34" width="26" height="9" rx="3.5" fill="#55642F"/><rect x="-16" y="-22" width="32" height="10" rx="3.8" fill="#2C361E"/><rect x="-13" y="-9" width="26" height="9" rx="3.5" fill="#55642F"/><circle r="5" cy="10" fill="#2C361E"/></g>
+        <text x="190" y="140">Villa Pitignano</text><text x="190" y="158" class="s">Il Fisio Spine Center</text>
+        <text x="496" y="196" class="s">E45</text><text x="398" y="92" class="s">Tevere</text>
+      </svg>
+    </div>
+    <div>
+      <dl class="hrs">
+        <div><dt>Lunedì – venerdì</dt><dd>8:00 – 20:00</dd></div>
+        <div><dt>Sabato</dt><dd>8:30 – 12:30</dd></div>
+        <div><dt>Domenica</dt><dd>chiuso</dd></div>
+      </dl>
+      <p class="eg">Orari d’esempio. Lo schema della zona è indicativo: nel sito vero c’è la mappa con il percorso.</p>
+      <div class="ct">
+        <a href="tel:+393289270913">328 927 0913 <span>chiama</span></a>
+        <a href="https://wa.me/393289270913?text=Buongiorno%2C%20vorrei%20un%27informazione%20sul%20Fisio%20Spine%20Center." target="_blank" rel="noopener">WhatsApp <span>scrivi</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft w">
+  <p><b>Il Fisio Spine Center</b> · centro di fisioterapia e riabilitazione · Villa Pitignano, Perugia. Direttore sanitario: Dott.ssa Giulia Fiorucci, specialista in Neurochirurgia.</p>
+  <p>Informazione sanitaria: i contenuti hanno solo scopo informativo, non descrivono risultati attesi e non sostituiscono la visita. Ragione sociale, partita IVA e autorizzazione sanitaria: da inserire.</p>
+</footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del centro, con le richieste che arrivano già ordinate.</h2>
+    <ul>
+      <li><b>Sito del centro</b>Percorsi, équipe, direzione sanitaria, dove siete: scritto insieme a voi, nel rispetto delle regole sull’informazione sanitaria.</li>
+      <li><b>Richiesta guidata</b>Chi scrive ha già detto tratto, da quanto e che documenti ha. Su WhatsApp o per email, come preferite.</li>
+      <li><b>Contenuti aggiornabili</b>Nuovi fisioterapisti, orari, percorsi: li cambiate voi in due minuti, vi mostriamo come.</li>
+      <li><b>Il vostro segno</b>Se il logo c’è lo usiamo; se manca, ve ne proponiamo uno coerente con il nome.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Il Fisio Spine Center. Percorsi, tempi, orari e testi d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},NS='http://www.w3.org/2000/svg';
+  var T={
+    c:{n:'Tratto cervicale',z:'tratto cervicale',a:0,b:6,
+       rac:['collo rigido al risveglio o dopo ore al computer','mal di testa che parte dalla nuca','formicolii che scendono verso il braccio'],
+       cen:'Valutazione della mobilità del collo e delle spalle, terapia manuale, esercizi brevi da ripetere durante la giornata di lavoro.'},
+    d:{n:'Tratto dorsale',z:'tratto dorsale',a:7,b:18,
+       rac:['dolore tra le scapole','fatica a stare seduti o in piedi a lungo','sensazione di schiena chiusa in avanti'],
+       cen:'Lavoro sulla mobilità del torace e sul respiro, rinforzo dei muscoli che sostengono la schiena, indicazioni per la postazione di lavoro.'},
+    l:{n:'Tratto lombare',z:'tratto lombare',a:19,b:23,
+       rac:['mal di schiena che torna più volte l’anno','dolore che scende lungo la gamba','blocco dopo uno sforzo o un movimento brusco'],
+       cen:'Test di movimento, terapia manuale ed esercizio progressivo. Per chi deve operarsi o è stato operato, il percorso si concorda con lo specialista.'},
+    s:{n:'Sacro e bacino',z:'sacro e bacino',a:24,b:24,
+       rac:['dolore da seduti o alzandosi dalla sedia','fastidio al bacino o all’anca che cambia il passo','ripresa del movimento dopo la gravidanza'],
+       cen:'Valutazione del bacino e delle anche insieme alla colonna, esercizi di stabilità, ritorno graduale alle attività di tutti i giorni.'}
+  };
+  /* la colonna: 24 vertebre e il sacro, in una curva appena accennata */
+  var sv=$('spine'),y=4,G={},html='';
+  function grp(k){if(!G[k]){G[k]=d.createElementNS(NS,'g');G[k].setAttribute('data-t',k);G[k].style.cursor='pointer';sv.appendChild(G[k])}return G[k]}
+  for(var i=0;i<24;i++){
+    var k=i<7?'c':i<19?'d':'l',t,off,w,h;
+    if(k==='c'){t=i/6;off=11*Math.sin(Math.PI*t);w=40+i*2.2;h=12}
+    else if(k==='d'){t=(i-7)/11;off=-17*Math.sin(Math.PI*t);w=55+(i-7)*1.6;h=15}
+    else{t=(i-19)/4;off=15*Math.sin(Math.PI*t);w=78+(i-19)*3;h=20}
+    var cx=75+off,r=d.createElementNS(NS,'rect');
+    r.setAttribute('x',(cx-w/2).toFixed(1));r.setAttribute('y',y);r.setAttribute('width',w.toFixed(1));r.setAttribute('height',h);r.setAttribute('rx',h*.36);r.setAttribute('class','v');r.style.setProperty('--d',24-i);
+    grp(k).appendChild(r);
+    var dc=d.createElementNS(NS,'rect');dc.setAttribute('x',(cx-w*.34).toFixed(1));dc.setAttribute('y',y+h+.8);dc.setAttribute('width',(w*.68).toFixed(1));dc.setAttribute('height',k==='l'?3.4:2.4);dc.setAttribute('rx',1.2);dc.setAttribute('class','disc');dc.style.setProperty('--d',24-i);
+    grp(k).appendChild(dc);
+    y+=h+(k==='l'?5:4);
+  }
+  var sp=d.createElementNS(NS,'path');sp.setAttribute('d','M30 '+y+'h90q4 0 2 5l-22 44q-5 9 -13 9t-13 -9l-22 -44q-2 -5 2 -5z'.replace(/^/,''));sp.setAttribute('class','v');sp.style.setProperty('--d',0);grp('s').appendChild(sp);
+
+  var cur='l',btns=[].slice.call($('tr').children),zc=d.querySelector('[data-k=zona]');
+  function pick(k,from){
+    cur=k;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===k)});
+    for(var g in G)G[g].setAttribute('class',g===k?'on':'');
+    var o=T[k];
+    $('pan').innerHTML='<h3>'+o.n+'</h3><p class="k">Chi arriva racconta spesso</p><ul>'+o.rac.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="k">Al centro</p><p style="margin-top:6px">'+o.cen+'</p><a class="btn p go" href="#valutazione">Chiedi la valutazione per questo tratto</a><p class="eg">Testi d’esempio, da rivedere con la direzione sanitaria.</p>';
+    if(from!=='form'){[].forEach.call(zc.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===k)});msg()}
+  }
+  $('tr').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.getAttribute('data-t'))});
+  sv.addEventListener('click',function(e){var g=e.target.closest('g');if(g)pick(g.getAttribute('data-t'))});
+
+  function val(k){var b=d.querySelector('[data-k='+k+'] [aria-pressed=true]');return b?b.textContent:''}
+  function msg(){
+    var zb=zc.querySelector('[aria-pressed=true]'),zt=zb?zb.getAttribute('data-t'):'x',z=zt==='x'?'non saprei indicare il tratto':T[zt].z;
+    var n=$('nm').value.trim();
+    var m='Buongiorno, vorrei prenotare una prima valutazione al Fisio Spine Center.\n• Zona: '+z+'\n• Da quanto: '+val('tempo').toLowerCase()+'\n• Documenti: '+val('doc').toLowerCase()+'\n• Preferenza: '+val('quando').toLowerCase()+(n?'\nMi chiamo '+n+'.':'')+'\nGrazie.';
+    $('msg').textContent=m;$('send').href='https://wa.me/393289270913?text='+encodeURIComponent(m);
+  }
+  $('f').addEventListener('click',function(e){var b=e.target.closest('.chips button');if(!b)return;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)});
+    var t=b.getAttribute('data-t');if(t&&t!=='x')pick(t,'form');msg()});
+  $('nm').addEventListener('input',msg);
+  pick('l');
+
+  /* il filo: 24 tacche che si riempiono scendendo */
+  var rail=$('rail'),rs=[];for(i=0;i<24;i++){var s=d.createElement('i');s.style.width=(6+Math.round(i/23*4))+'px';s.style.marginLeft=Math.round(2.5*Math.sin(i/23*Math.PI*3))+2+'px';rail.appendChild(s);rs.push(s)}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){rail.classList.toggle('off',e[0].isIntersecting)},{rootMargin:'0px 0px -35% 0px'}).observe(d.querySelector('.u-end'));
+  U.onScroll(function(sy){var p=sy/Math.max(1,d.documentElement.scrollHeight-innerHeight),n=Math.round(p*24);for(var j=0;j<24;j++)rs[j].classList.toggle('on',j<n)});
+})();
+</script>
+</body>
+</html>
