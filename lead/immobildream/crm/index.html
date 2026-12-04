@@ -2,953 +2,577 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>CRM Immobildream con intelligenza artificiale · demo</title>
-<meta name="description" content="Demo del CRM Immobildream: le richieste di proprietari e candidati arrivano da sole, già controllate, con punteggio, priorità, agente e promemoria. Dati dimostrativi.">
-<meta name="theme-color" content="#14161A">
+<title>CRM Immobildream · demo</title>
+<meta name="theme-color" content="#1A1C1F">
 <link rel="icon" href="data:,">
-<link rel="preload" href="../../lib/fonts/libre-caslon-display-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../lib/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Caslon;src:url(../../lib/fonts/libre-caslon-display-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Manrope;src:url(../../lib/fonts/manrope-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--carta:#F7F3EC;--trav:#E8E1D3;--ink:#14161A;--ink2:#1F2228;--t2:#14161ab8;--t3:#14161a8f;--oro:#A8844F;--oro2:#C9A56B;--orob:#7A5B2A;--riga:#14161a1f;--rigab:#ffffff24;--verde:#2F5A43;--rosso:#B3261E;--s1:#2E5E9E;--s2:#B8862B;--c:Caslon,Georgia,serif;--m:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(14px,2.6vw,34px)}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{font:400 15px/1.55 var(--m);color:var(--ink);background:var(--carta);min-height:100vh;padding-bottom:0}
-button,select,textarea,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
-h1,h2,h3{font-family:var(--c);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+:root{--carta:#F7F3EC;--trav:#EDE7DA;--ink:#1A1C1F;--sera:#1E2C44;--ott:#A8844F;--ottb:#82622F;--ott2:#C9A56B;--verde:#2F5A43;--rosso:#B3261E;--riga:#1a1c1f1f;--mut:#5d5f64;--c:Caslon,Georgia,serif;--m:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--r:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.5 var(--m);color:var(--ink);background:var(--carta)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:var(--c);font-weight:400;line-height:1.08;margin:0}
 [hidden]{display:none!important}
-.wrap{max-width:1480px;margin:auto;padding-inline:var(--pad)}
-/* barra in alto */
-.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
-.top .in{display:flex;align-items:center;gap:16px;padding:10px var(--pad);max-width:1480px;margin:auto}
-.top img{height:38px;width:auto;display:block}
-.top .tt{font:400 21px/1 var(--c);letter-spacing:.01em;padding-left:16px;border-left:1px solid var(--rigab)}
-.top .tt small{display:block;font:600 11px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--oro2);margin-top:4px}
-.demo{margin-left:auto;font:600 12px/1.3 var(--m);letter-spacing:.03em;color:var(--oro2);border:1px solid #c9a56b66;padding:7px 12px;border-radius:99px;white-space:nowrap}
-.nav{background:var(--ink2);color:#fff;position:sticky;top:58px;z-index:29;border-top:1px solid var(--rigab)}
-.nav .in{display:flex;gap:2px;max-width:1480px;margin:auto;padding-inline:var(--pad)}
-.nav button{background:none;border:0;color:#ffffffb8;padding:13px 16px;font-weight:600;font-size:14.5px;border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px;min-height:46px}
-.nav button svg{width:18px;height:18px;flex:none}
-.nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--oro2)}
-.nav button b{font:700 11.5px/1 var(--m);background:var(--oro);color:#fff;border-radius:99px;padding:4px 7px;min-width:22px;text-align:center}
-/* intestazioni di vista */
-.vh{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap;padding:26px 0 6px}
-.vh h1{font-size:clamp(30px,3.8vw,48px);max-width:22ch}
-.vh p{max-width:62ch;color:var(--t2);margin-top:10px}
-.k{font:700 11.5px/1.3 var(--m);letter-spacing:.09em;text-transform:uppercase;color:var(--orob)}
-.btn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:12px 18px;border-radius:2px;font-weight:700;font-size:14.5px;min-height:46px}
-.btn.g{background:var(--oro);border-color:var(--oro)}
-.btn.o{background:none;color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:default}
-/* il percorso di una richiesta */
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:18px;background:#fff;border:1px solid var(--riga);border-radius:3px;overflow:hidden}
-.flow div{padding:13px 16px 14px;border-right:1px solid var(--riga);position:relative;transition:background .35s}
-.flow div:last-child{border-right:0}
-.flow i{font:400 20px/1 var(--c);font-style:normal;color:var(--oro)}
-.flow b{display:block;font-size:14px;margin-top:5px}
-.flow span{display:block;font-size:12.5px;color:var(--t3);line-height:1.4;margin-top:2px}
-.flow div.on{background:#f3e9d6}
-.flow div.ok::after{content:"✓";position:absolute;top:11px;right:13px;font-weight:800;color:var(--verde)}
-.arr{margin-top:10px;background:var(--ink);color:#fff;border-radius:3px;padding:13px 16px;font-size:14.5px;line-height:1.5}
-.arr b{color:var(--oro2)}
-.arr .x{color:#ffb4ab;font-weight:700}
-/* numeri */
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.kpi div{background:#fff;border:1px solid var(--riga);padding:14px 16px;border-radius:3px}
-.kpi b{display:block;font:400 38px/1 var(--c)}
-.kpi span{display:block;margin-top:6px;font-size:13px;color:var(--t2);line-height:1.35}
-.kpi small{display:block;font-size:12px;color:var(--t3);margin-top:3px}
-/* filtri */
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 0 12px}
-.seg,.fil{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{border:1px solid var(--ink);background:none;padding:9px 14px;border-radius:2px;font-weight:700;font-size:14px;min-height:42px}
+:focus-visible{outline:2px solid var(--ott);outline-offset:2px}
+.k{font:700 12px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--ottb)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid transparent;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px #000a}
+.btn.o{background:var(--ottb)}.btn.l{background:#fff;color:var(--ink);border-color:#1a1c1f33}.btn.v{background:var(--verde)}
+.btn.s{min-height:38px;padding:0 13px;font-size:14px;border-radius:8px}
+.btn em,.sec>h3 em,.aib em{font-style:normal;background:var(--sera);color:#fff;border-radius:4px;padding:2px 6px;font:700 10.5px/1.3 var(--m);letter-spacing:.06em}
+.btn.l em{background:var(--sera)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:99px;background:var(--trav);font:700 12px/1 var(--m);white-space:nowrap}
+.chip.a{background:#dfeee5;color:#1d4a33}.chip.b{background:#f3e7cf;color:#6a4d1c}.chip.c{background:#e8e8e8;color:#4a4c50}.chip.w{background:#fde4e1;color:#8c1d16}.chip.n{background:#e5ecf7;color:#1e3a66}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--m);background:var(--ottb);color:#fff}
+.av.dz{background:var(--sera)}
+
+/* ingresso */
+.login{min-height:100svh;display:grid;place-items:center;padding:28px 18px;background:linear-gradient(180deg,#14161ad1,#14161af5),url(../s4/img/vr-tramonto-1600.webp) center/cover;color:#fff}
+.login__in{width:min(900px,100%)}
+.login img{height:66px;width:auto;display:block;margin-bottom:24px}
+.login h1{font-size:clamp(36px,5.4vw,60px)}
+.login p{color:#d6d9e0;max-width:62ch;margin:12px 0 26px;font-size:17px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who button{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;transition:background .25s,transform .25s}
+.who button:hover{background:#ffffff26;transform:translateY(-2px)}
+.who button.dir{grid-column:1/-1;background:#fff;color:var(--ink);border-color:#fff;padding:20px}
+.who b{display:block;font-size:18px}.who small{display:block;font-size:13.5px;opacity:.82;line-height:1.4}
+.who i{margin-left:auto;font-style:normal;font-size:20px;opacity:.7}
+.login .nota{font-size:13.5px;color:#b9bdc6;margin:20px 0 0;max-width:none}
+@media(max-width:620px){.who{grid-template-columns:1fr}}
+
+/* testata */
+.top{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
+.top .in{display:flex;align-items:center;gap:14px;max-width:1500px;margin:auto;padding:10px clamp(14px,2.4vw,28px);min-height:58px}
+.top img{height:38px;width:auto}
+.top .tt{font:400 22px/1 var(--c)}.top .tt small{display:block;font:600 11px/1.3 var(--m);letter-spacing:.06em;color:var(--ott2);margin-top:3px}
+.lv{display:inline-flex;align-items:center;gap:7px;font:700 12px/1 var(--m);color:#c9ccd3;margin-left:6px}
+.lv i{width:8px;height:8px;border-radius:50%;background:#7b7f88}.lv.on i{background:#3ecf7a;animation:pl 1.8s infinite}
+@keyframes pl{from{box-shadow:0 0 0 0 #3ecf7a88}to{box-shadow:0 0 0 9px #3ecf7a00}}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.me .av{width:36px;height:36px;font-size:13px}
+.me b{display:block;font-size:14px;line-height:1.2}.me small{display:block;font-size:12px;color:#b9bdc6}
+.me button{border:1px solid #ffffff4d;background:none;color:#fff;border-radius:8px;min-height:36px;padding:0 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.me .sm{display:none}
+.tabs{background:#fff;border-bottom:1px solid var(--riga);position:sticky;top:58px;z-index:40}
+.tabs .in{display:flex;gap:4px;max-width:1500px;margin:auto;padding:0 clamp(14px,2.4vw,28px)}
+.tabs button{position:relative;border:0;background:none;min-height:50px;padding:0 16px;font-weight:700;font-size:15px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;background:var(--ottb);border-radius:3px 3px 0 0}
+.tabs b{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--trav);font-size:12px;display:grid;place-items:center}
+.tabs b.w{background:var(--rosso);color:#fff}
+main{max-width:1500px;margin:auto;padding:clamp(16px,2.4vw,28px)}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}
+.hd h1{font-size:clamp(30px,3.4vw,46px)}.hd p{margin:8px 0 0;color:var(--mut);max-width:70ch;font-size:15.5px}
+.hd .bb{display:flex;gap:8px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{display:block;text-align:left;border:1px solid var(--riga);background:#fff;border-radius:var(--r);padding:14px 16px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile b{display:block;font:400 36px/1 var(--c)}.tile span{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin-top:6px}
+.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile.w b{color:var(--rosso)}
+
+/* elenco e scheda */
+.grid{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:16px;align-items:start}
+.lst{background:#fff;border:1px solid var(--riga);border-radius:var(--r);overflow:hidden}
+.lst__h{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--riga);align-items:center}
+.seg{display:inline-flex;border:1px solid #1a1c1f33;border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;min-height:38px;padding:0 12px;font-weight:700;font-size:13.5px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.seg small{font-weight:600;opacity:.7;margin-left:5px}
-.fil{margin-left:auto}
-.fil select{border:1px solid var(--riga);background:#fff;padding:9px 30px 9px 12px;border-radius:99px;font-size:13.5px;font-weight:600;min-height:42px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#14161a 50%),linear-gradient(135deg,#14161a 50%,transparent 50%);background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat}
-/* elenco + scheda */
-.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:14px;align-items:start;padding-bottom:34px}
-.list{background:#fff;border:1px solid var(--riga);border-radius:3px;overflow:hidden}
-.row{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--riga);padding:13px 16px;transition:background .2s}
+.lst__h input,.lst__h select{min-height:38px;border:1px solid #1a1c1f33;border-radius:8px;padding:0 10px;background:#fff;font-size:15px}
+.lst__h input{flex:1;min-width:130px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--riga);background:#fff;padding:12px 14px}
 .row:last-child{border-bottom:0}
-.row:hover{background:var(--carta)}
-.row[aria-current=true]{background:#f3e9d6;box-shadow:inset 3px 0 0 var(--oro)}
-.row.new{animation:in .9s cubic-bezier(.16,1,.3,1)}
-@keyframes in{from{background:#e9d3a6;transform:translateY(-8px);opacity:0}}
-.ring{--v:50;--col:var(--oro);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--col) calc(var(--v)*1%),#14161a17 0);position:relative;flex:none}
-.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
-.row[aria-current=true] .ring::before{background:#f3e9d6}
-.ring b{position:relative;font:800 14.5px/1 var(--m)}
-.pa{--col:var(--verde)}.pb{--col:var(--oro)}.pc{--col:#8b8f96}
-.row strong{display:block;font-size:15.5px;font-weight:700}
-.row .sub{display:block;font-size:13.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .meta{display:block;font-size:12.5px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .r{display:grid;gap:6px;justify-items:end}
-.chip{display:inline-flex;align-items:center;gap:5px;font:700 11.5px/1 var(--m);letter-spacing:.02em;padding:6px 9px;border-radius:99px;background:#14161a12;white-space:nowrap}
-.chip.a{background:var(--verde);color:#fff}.chip.b{background:#ecdfc6;color:#5a4318}.chip.c{background:#14161a14;color:var(--t2)}
-.chip.new{background:#b3261e17;color:#8c1d18}
-.chip.src{background:none;border:1px solid var(--riga);color:var(--t2)}
-.empty{padding:30px 18px;color:var(--t3);text-align:center}
-.det{background:var(--ink);color:#fff;border-radius:3px;padding:22px clamp(16px,2vw,26px) 88px;position:sticky;top:118px;max-height:calc(100vh - 130px);overflow:auto}
-.det .back{display:none}
-.det .h{display:flex;gap:16px;align-items:center}
-.det .ring{width:72px;height:72px;background:conic-gradient(var(--oro2) calc(var(--v)*1%),#ffffff22 0)}
-.det .ring::before{background:var(--ink);inset:6px}
-.det .ring b{font-size:22px}
-.det h2{font-size:31px}
-.det .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.det .chip{background:#ffffff1a;color:#fff}
-.det .chip.a{background:var(--verde)}.det .chip.b{background:var(--oro);color:#fff}
-.det .cont{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.det .cont button{border:1px solid #ffffff40;background:none;color:#fff;padding:9px 13px;border-radius:2px;font-weight:600;font-size:13.5px;min-height:42px}
-.det .cont button.p{background:var(--oro);border-color:var(--oro)}
-.det .cont button.ai{border-color:var(--oro2);color:var(--oro2)}
-.det .cont button.ai[aria-expanded=true]{background:#ffffff14}
-.det h3 .ia{vertical-align:1px}
-.aichip .ia{vertical-align:0}
-.det h3{font:700 11.5px/1.3 var(--m);letter-spacing:.08em;color:var(--oro2);margin:22px 0 9px;text-transform:uppercase}
-.det p{color:#ffffffd9}
-.now{border-left:2px solid var(--oro2);padding:2px 0 2px 12px;color:#fff!important;font-weight:600}
-.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.pipe button{background:#ffffff12;border:1px solid transparent;color:#ffffffb3;padding:9px 4px 8px;font-size:12px;font-weight:700;border-radius:2px;line-height:1.2;min-height:46px;position:relative}
-.pipe button i{display:block;font-style:normal;font-weight:500;font-size:10.5px;opacity:.7;margin-bottom:2px}
-.pipe button.done{background:#c9a56b33;color:#fff}
-.pipe button.cur{background:var(--oro);color:#fff}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.det select,.det textarea{width:100%;background:#ffffff12;border:1px solid #ffffff33;color:#fff;padding:10px 11px;border-radius:2px;min-height:44px}
-.det select option{color:#111}
-.det textarea{min-height:60px;resize:vertical;display:block}
-.det label{display:block;font-size:12.5px;color:#ffffffa6;margin-bottom:5px}
-.rem{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
-.crit div{display:grid;grid-template-columns:118px 1fr 48px;gap:10px;align-items:center;font-size:13.5px;padding:3px 0}
-.crit i{height:6px;background:#ffffff1f;border-radius:9px;overflow:hidden;display:block}
-.crit s{display:block;height:100%;background:var(--oro2);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.crit span:last-child{text-align:right;color:#ffffffb3}
-.addn{margin-top:8px;border:1px solid #ffffff40;background:none;color:#fff;padding:9px 13px;border-radius:2px;font-weight:600;font-size:13.5px;min-height:42px}
-.tl{list-style:none;padding:0;font-size:13.5px;color:#ffffffcc}
-.tl li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff12}
-.tl li:last-child{border:0}
-.tl time{color:var(--oro2);font-weight:600}
-.tl .n{color:#fff}
-/* oggi */
-.og{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:16px 0 34px;align-items:start}
-.card{background:#fff;border:1px solid var(--riga);border-radius:3px;padding:18px 20px}
-.card>h2{font-size:25px;margin-bottom:4px}
-.card>.nota{font-size:13px;color:var(--t3);margin-bottom:12px}
-.call{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--riga)}
-.call time{font:400 24px/1 var(--c)}
-.call time small{display:block;font:700 10.5px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--rosso);margin-top:4px}
-.call strong{display:block;font-size:15.5px}
-.call span{display:block;font-size:13.5px;color:var(--t2)}
+.row:hover{background:#faf8f3}.row.on{background:#f3ede0;box-shadow:inset 3px 0 0 var(--ottb)}
+.row.new{animation:nw 3s ease}
+@keyframes nw{0%,70%{background:#dfeee5}}
+.sc{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 16px/1 var(--m);background:var(--trav)}
+.sc.a{background:var(--verde);color:#fff}.sc.b{background:var(--ott2);color:#3b2a0c}.sc.c{background:#e3e3e3;color:#4a4c50}.sc.x{background:#fde4e1;color:#8c1d16;font-size:18px}.sc.m{background:var(--sera);color:#fff;font-size:13px}
+.row b{display:block;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .rr{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.row .rr small{font-size:12px}
+.empty{padding:30px 18px;text-align:center;color:var(--mut);font-size:15px}
+.det{background:#fff;border:1px solid var(--riga);border-radius:var(--r);padding:clamp(16px,2vw,28px);position:sticky;top:124px;max-height:calc(100vh - 140px);overflow:auto}
+.det__h{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.det h2{font-size:clamp(30px,2.8vw,40px)}
+.det .sub{color:var(--mut);font-size:14.5px;margin:4px 0 0}
+.det .bd{display:flex;gap:6px;flex-wrap:wrap}
+.det .bk{display:none;margin-bottom:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.sec{border-top:1px solid var(--riga);padding:16px 0 2px;margin-top:18px}
+.sec>h3{font:700 12.5px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--ottb);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.mossa{background:#f3ede0;border-left:4px solid var(--ottb);border-radius:0 10px 10px 0;padding:13px 15px;font-size:16px;font-weight:600}
+.mossa .btn{margin-top:10px}
+.es{display:flex;flex-wrap:wrap;gap:7px}
+.es button{border:1px solid #1a1c1f33;background:#fff;border-radius:99px;min-height:42px;padding:0 15px;font-weight:700;font-size:14.5px}
+.es button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ff{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ff label,.fl{display:block;font-size:13px;font-weight:700}
+.ff input,.ff select,.fl input,.fl select,.fl textarea,.asg select{display:block;width:100%;margin-top:5px;min-height:46px;border:1px solid #1a1c1f40;border-radius:8px;padding:0 12px;background:#fff;font-size:16px;font-weight:500}
+.fl textarea{padding:10px 12px;min-height:74px;resize:vertical}
+.ain{display:flex;gap:8px;margin-top:14px}
+.ain input{flex:1;min-width:0;min-height:46px;border:1px solid #1a1c1f40;border-radius:8px;padding:0 12px;font-size:16px}
+.cap{font-size:13.5px;color:var(--mut);margin:8px 0 0}.cap b{color:var(--verde)}.cap.w{color:var(--rosso);font-weight:700}
+.sv{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 22px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--ott)}
+.tl li::after{content:"";position:absolute;left:7px;top:17px;bottom:0;width:1px;background:var(--riga)}
+.tl li:last-child::after{display:none}.tl li:last-child{padding-bottom:4px}
+.tl time{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.tl li.sys::before{background:#cfc9bb}
+.tl q{display:block;color:#3d3f44;font-style:italic;margin-top:2px;quotes:"«" "»"}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:600}
+.val{font:400 clamp(26px,2.4vw,34px)/1.1 var(--c);margin:0 0 4px}
+.cr{display:grid;gap:6px;font-size:13.5px;margin-top:12px;max-width:420px}
+.cr div{display:grid;grid-template-columns:80px 1fr 46px;gap:10px;align-items:center}
+.cr i{height:6px;border-radius:3px;background:var(--trav);overflow:hidden}.cr i s{display:block;height:100%;background:var(--ottb)}
+.cr span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ql{margin:0;padding-left:20px;font-size:15px}.ql li{margin-bottom:6px}
+.asg{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.asg label{flex:1;min-width:200px;font-size:13px;font-weight:700}
 
-.call strong .chip{display:inline-flex;vertical-align:2px}
-.app2 .chip{flex:none;align-self:start}
-a.btn{text-decoration:none}
-.call .why{font-size:13px;color:var(--t3);margin-top:2px}
-.call .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
-.call .acts button{border:1px solid var(--ink);background:none;padding:8px 12px;border-radius:2px;font-weight:700;font-size:13px;min-height:42px}
-.call .acts .ok{background:var(--ink);color:#fff}
-.call.done{opacity:.45}
-.agsel{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.agsel select{border:1px solid var(--ink);background:#fff;padding:10px 12px;border-radius:2px;font-weight:700;min-height:46px}
-.app2 li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--riga);font-size:14px}
-.app2{list-style:none;padding:0}
-.app2 b{white-space:nowrap}
-/* direttore */
-.dg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding:16px 0 34px}
-.dg .card{grid-column:span 6}
-.dg .card.w{grid-column:span 12}
-.dg .card.s{grid-column:span 5}.dg .card.l{grid-column:span 7}
-.leg{display:flex;gap:16px;font-size:13px;color:var(--t2);margin:6px 0 2px;flex-wrap:wrap}
-.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:end;height:220px;border-bottom:1px solid var(--riga);margin-top:16px;position:relative;background:linear-gradient(#14161a0f 1px,transparent 1px) 0 0/100% 25%}
-.wk .col{display:flex;gap:2px;align-items:end;height:100%;justify-content:center;position:relative}
-.wk .col span{width:min(22px,38%);border-radius:4px 4px 0 0;display:block;position:relative;outline-offset:2px}
-.wk .col span em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 11.5px/1 var(--m);font-style:normal;color:var(--t2);padding-bottom:4px}
-.wkl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;font-size:12px;color:var(--t3);text-align:center;margin-top:7px}
-.hb{display:grid;gap:9px;margin-top:14px}
-.hb div{display:grid;grid-template-columns:minmax(0,170px) 1fr 30px;gap:12px;align-items:center;font-size:13.5px}
-.hb i{display:block;height:14px;background:#14161a0d;border-radius:0 4px 4px 0;overflow:hidden}
-.hb s{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
-.hb b{text-align:right}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--riga)}
-th{font:700 11.5px/1.3 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto}
-details.tab{margin-top:12px;font-size:13.5px}
-details.tab summary{cursor:pointer;font-weight:700;color:var(--orob);min-height:32px}
-.tip{position:fixed;z-index:60;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:3px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
-.tip.on{opacity:1}
-/* come funziona */
-.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0 14px}
-.road{background:#fff;border:1px solid var(--riga);border-radius:3px;padding:24px clamp(18px,2.2vw,30px) 26px;display:flex;flex-direction:column}
-.road.b{background:var(--ink);color:#fff;border-color:var(--ink)}
-.road .l{font:400 54px/1 var(--c);color:var(--oro)}
-.road h2{font-size:30px;margin:6px 0 8px}
-.road p{color:var(--t2)}
-.road.b p{color:#ffffffcc}
-.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--riga);font-size:14.5px}
-.road.b .steps li{border-color:var(--rigab)}
-.steps li::before{content:counter(s);font:400 20px/1.1 var(--c);color:var(--oro)}
-.steps b{display:block}
-.steps span{color:var(--t2);font-size:13.5px}
-.road.b .steps span{color:#ffffffb3}
-.pn{margin-top:18px;padding-top:14px;border-top:1px solid var(--riga);font-size:13.5px;display:grid;gap:6px}
-.road.b .pn{border-color:var(--rigab)}
-.pn b{color:var(--orob)}.road.b .pn b{color:var(--oro2)}
-.cmp{padding-bottom:34px}
-.yes{color:var(--verde);font-weight:800}.no{color:var(--t3)}
-.foot{background:var(--ink);color:#ffffffb3;padding:22px var(--pad) 26px;font-size:13.5px}
-.foot b{color:#fff;font:400 22px/1 var(--c);letter-spacing:.02em;margin-right:12px}
-.foot a{color:var(--oro2)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:70;max-width:92vw;text-align:center;box-shadow:0 8px 30px #0005}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+/* squadra, oggi */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.tc{background:#fff;border:1px solid var(--riga);border-radius:var(--r);padding:18px}
+.tc__h{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.tc__h b{display:block;font-size:17px}.tc__h small{color:var(--mut);font-size:13px;display:block;line-height:1.35}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:12px}
+.nums div{background:var(--carta);border-radius:8px;padding:9px 4px}
+.nums b{display:block;font:400 26px/1 var(--c)}.nums span{font-size:11.5px;font-weight:600;color:var(--mut)}
+.nums .w b{color:var(--rosso)}
+.lnk{display:flex;gap:6px;align-items:center;background:var(--carta);border-radius:8px;padding:6px 6px 6px 10px;font-size:12.5px;margin-bottom:10px}
+.lnk code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+.tc .last{font-size:13.5px;color:var(--mut);margin:0 0 12px}
+.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
+.card{background:#fff;border:1px solid var(--riga);border-radius:var(--r);overflow:hidden}
+.og .row{grid-template-columns:44px minmax(0,1fr);row-gap:6px}.og .row .rr{grid-column:2;flex-direction:row;align-items:center;gap:8px}.og .row .rr small{font-size:13px;font-weight:700;color:var(--ink)}
+.card>h2{font-size:26px;padding:16px 16px 4px}.card>p{margin:0;padding:0 16px 12px;color:var(--mut);font-size:13.5px;border-bottom:1px solid var(--riga)}
+.vero{margin-top:18px;background:#fff;border:1px solid var(--riga);border-radius:var(--r);padding:16px 18px;font-size:14.5px;color:#3d3f44}
+.vero b{color:var(--ink)}
 
-/* assistente AI */
-.ia{display:inline-block;font:800 9.5px/1 var(--m);letter-spacing:.08em;background:var(--oro);color:#fff;padding:3px 5px;border-radius:3px;vertical-align:2px;margin-left:6px}
-.fab{position:fixed;right:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:1px solid var(--oro2);border-radius:99px;padding:13px 18px 13px 14px;font-weight:700;font-size:14.5px;box-shadow:0 10px 34px #0006;min-height:52px}
-.fab svg{width:22px;height:22px;color:var(--oro2)}
-.fab b{font-weight:800;color:var(--oro2);margin-left:-4px}
-.foot{padding-bottom:92px}
-.fab[aria-expanded=true]{display:none}
-.chat{position:fixed;right:22px;bottom:22px;z-index:55;width:min(400px,calc(100vw - 28px));height:min(600px,calc(100vh - 110px));background:#fff;border:1px solid var(--riga);border-radius:6px;box-shadow:0 18px 60px #0007;display:flex;flex-direction:column;overflow:hidden}
-.chat header{background:var(--ink);color:#fff;padding:13px 14px 12px 16px;display:flex;gap:10px;align-items:flex-start}
-.chat header b{font:400 21px/1.1 var(--c);display:block}
-.chat header small{display:block;font-size:12px;line-height:1.4;color:#ffffffb3;margin-top:4px}
-.chat header button{margin-left:auto;background:none;border:1px solid #ffffff40;color:#fff;width:40px;height:40px;border-radius:50%;font-size:17px;flex:none}
-.msgs{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:9px;background:var(--carta)}
-.m{max-width:90%;padding:10px 13px;border-radius:12px;font-size:14.5px;line-height:1.5}
-.m.u{align-self:flex-end;background:var(--oro);color:#fff;border-bottom-right-radius:3px}
-.m.a{align-self:flex-start;background:#fff;border:1px solid var(--riga);border-bottom-left-radius:3px}
-.m.a b{font-weight:700}
-.m .res{display:grid;gap:5px;margin-top:8px}
-.m .res button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--carta);border:1px solid var(--riga);border-radius:4px;padding:8px 10px;font-size:13.5px;min-height:42px;width:100%}
-.m .res button:hover{border-color:var(--oro)}
-.m .res button span{color:var(--t3);font-size:12.5px;white-space:nowrap}
-.m pre{white-space:pre-wrap;font:inherit;background:var(--carta);border-left:3px solid var(--oro);padding:9px 11px;margin-top:8px;border-radius:0 4px 4px 0}
-.m .mini{display:inline-flex;margin-top:8px;border:1px solid var(--ink);background:none;border-radius:2px;padding:7px 11px;font-weight:700;font-size:13px;min-height:40px;margin-right:6px}
-.typing{align-self:flex-start;font-size:13px;color:var(--t3);padding:2px 4px}
-.sug{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 2px;background:var(--carta);scrollbar-width:none}
-.sug::-webkit-scrollbar{display:none}
-.sug button{flex:none;border:1px solid var(--riga);background:#fff;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600;min-height:40px}
-.sug button:hover{border-color:var(--oro)}
-.ask{display:flex;gap:8px;padding:10px 12px 12px;background:var(--carta);border-top:1px solid var(--riga)}
-.ask input{flex:1;min-width:0;border:1px solid #14161a47;border-radius:99px;padding:11px 15px;font-size:16px;background:#fff;min-height:46px}
-.ask button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px}
-.aichip{border:1px solid var(--oro);background:#f3e9d6;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:700;min-height:42px;display:inline-flex;gap:8px;align-items:center}
-.draft{margin-top:14px;background:#ffffff12;border:1px solid #ffffff33;border-radius:3px;padding:12px}
-.draft textarea{min-height:150px;font-size:14.5px;line-height:1.5}
-.draft .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.draft .row2 button{border:1px solid #ffffff40;background:none;color:#fff;padding:9px 13px;border-radius:2px;font-weight:600;font-size:13.5px;min-height:42px}
-.draft small{display:block;font-size:12px;color:#ffffffa6;margin-top:8px}
-.punto{border-left:3px solid var(--oro);padding:4px 0 4px 16px;font-size:15.5px;line-height:1.6;max-width:86ch}
-.punto+small{display:block;margin-top:10px;font-size:12.5px;color:var(--t3)}
-.iag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-.iag div{background:var(--carta);border-radius:3px;padding:16px 16px 18px}
-.iag i{font:400 26px/1 var(--c);font-style:normal;color:var(--oro)}
-.iag b{display:block;margin:8px 0 4px;font-size:15.5px}
-.iag span{font-size:14px;color:var(--t2);line-height:1.5;display:block}
-.nonfa{margin-top:14px;font-size:14.5px;color:var(--t2);max-width:90ch}
-.nonfa b{color:var(--ink)}
-@media(max-width:1020px){
-  .iag{grid-template-columns:1fr 1fr}
-  .app{grid-template-columns:1fr}
-  .det{position:fixed;inset:0;z-index:50;border-radius:0;max-height:none;transform:translateY(102%);transition:transform .4s cubic-bezier(.16,1,.3,1);padding-bottom:110px;visibility:hidden}
-  .det.open{transform:none;visibility:visible}
-  .det .back{display:inline-flex;align-items:center;border:1px solid #ffffff40;background:none;color:#fff;padding:9px 13px;border-radius:2px;font-weight:700;margin-bottom:16px;min-height:44px}
-  .og,.cf{grid-template-columns:1fr}
-  .dg .card,.dg .card.s,.dg .card.l{grid-column:span 12}
-  .flow{grid-template-columns:1fr 1fr}
-  .flow div{border-bottom:1px solid var(--riga)}
+/* finestre, avvisi, assistente */
+.ov{position:fixed;inset:0;z-index:90;background:#14161a99;display:grid;place-items:center;padding:16px}
+.sh{width:min(580px,100%);max-height:92svh;overflow:auto;background:#fff;border-radius:16px;padding:24px}
+.sh h2{font-size:32px;margin-bottom:6px}.sh>p{color:var(--mut);font-size:14.5px;margin:0 0 6px}
+.sh .fl{margin-top:12px}.sh .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+#toast{position:fixed;right:18px;top:74px;z-index:95;display:grid;gap:8px;width:min(390px,calc(100vw - 36px))}
+.to{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 22px 44px -18px #000b;animation:ti .5s ease}
+.to b{display:block;font-size:15px}.to span{display:block;font-size:13.5px;color:#d6d9e0;margin-top:2px}
+.to .bb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.to .btn{min-height:36px;font-size:13.5px;padding:0 12px;border-radius:8px}.to .btn.l{background:#ffffff1f;color:#fff;border-color:#ffffff40}
+@keyframes ti{from{transform:translateY(-10px);opacity:0}}
+@keyframes sl{from{transform:translateX(100%)}}
+.aib{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:99px;background:var(--sera);color:#fff;min-height:52px;padding:0 20px;font-weight:700;box-shadow:0 14px 34px -14px #000a;display:flex;align-items:center;gap:8px}
+.aib em{background:var(--ott2);color:#1a1c1f}
+.aip{position:fixed;right:18px;bottom:80px;z-index:61;width:min(410px,calc(100vw - 24px));max-height:min(580px,calc(100svh - 150px));display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 30px 70px -30px #000c;border:1px solid var(--riga);overflow:hidden}
+.aip header{background:var(--sera);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.aip header b{font-size:15px}.aip header small{display:block;font-size:12px;color:#c9ccd3;font-weight:500}.aip header button{border:0;background:none;color:#fff;font-size:22px;line-height:1}
+.aim{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.aim div{max-width:90%;padding:9px 12px;border-radius:12px;font-size:14.5px;white-space:pre-line}
+.aim .u{align-self:flex-end;background:var(--ink);color:#fff}.aim .b{background:var(--carta)}
+.aiq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.aiq button{border:1px solid #1a1c1f33;background:#fff;border-radius:99px;padding:7px 11px;font-size:12.5px;font-weight:700}
+.aif{display:flex;gap:6px;padding:10px;border-top:1px solid var(--riga)}
+.aif input{flex:1;min-width:0;min-height:44px;border:1px solid #1a1c1f40;border-radius:8px;padding:0 12px;font-size:16px}
+
+@media(max-width:980px){
+  .grid{grid-template-columns:1fr}
+  .det{position:fixed;inset:0;z-index:70;max-height:none;border-radius:0;border:0;padding:16px 16px 120px;transform:translateX(102%);transition:transform .3s ease;visibility:hidden}
+  .det.open{transform:none;visibility:visible}.det .bk{display:inline-flex}
+  .det.sl{animation:sl .28s ease}
 }
 @media(max-width:760px){
-  body{padding-bottom:70px}
-  .nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--rigab);padding-bottom:env(safe-area-inset-bottom)}
-  .nav .in{padding:0;gap:0}
-  .nav button{flex:1;flex-direction:column;gap:4px;font-size:11.5px;padding:9px 2px 8px;border-bottom:0;border-top:2px solid transparent;min-height:58px;position:relative}
-  .nav button[aria-selected=true]{border-top-color:var(--oro2)}
-  .nav button b{position:absolute;top:5px;left:calc(50% + 6px);font-size:10px;padding:3px 5px;min-width:18px}
-  .top .tt{font-size:18px;padding-left:12px}
-  .top img{height:32px}
-  .demo{font-size:11px;padding:6px 9px}
-  .demo span{display:none}
-  .kpi{grid-template-columns:1fr 1fr}
-  .kpi b{font-size:32px}
-  .fil{margin-left:0;width:100%}
-  .fil select{flex:1 1 calc(50% - 6px);min-width:0}
-  .fil .aichip{flex:1 1 100%;justify-content:space-between}
-  .pipe{display:flex}
-  .pipe button{flex:1 1 auto;font-size:11px;padding:9px 5px 8px}
-  .row{grid-template-columns:44px minmax(0,1fr);gap:12px}
-  .row .r{grid-column:2;justify-items:start;grid-auto-flow:column;justify-content:start}
-  .ring{width:44px;height:44px}
-  .two{grid-template-columns:1fr}
-  .crit div{grid-template-columns:96px 1fr 44px}
-  .call{grid-template-columns:54px minmax(0,1fr)}
-  .call .acts{grid-column:1/-1;justify-content:start}
-  .call .acts button{flex:1}
-  .wk{gap:5px;height:190px}.wkl{gap:5px;font-size:10.5px}
-  .hb div{grid-template-columns:minmax(0,112px) 1fr 26px;gap:8px;font-size:12.5px}
-  .toast{bottom:84px}
-  .fab{right:12px;bottom:72px;padding:12px 15px 12px 12px}
-  .fab .l1{display:none}
-  .fab b{margin-left:-2px}
-  .foot{padding-bottom:150px}
-  .chat{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:10px 10px 0 0;z-index:65}
-  .iag{grid-template-columns:1fr}
-  .vh .btn{width:100%;justify-content:center}
-  .tl li{grid-template-columns:80px 1fr}
+  .tabs{position:fixed;inset:auto 0 0 0;top:auto;border-top:1px solid var(--riga);border-bottom:0;padding-bottom:env(safe-area-inset-bottom);z-index:80}
+  .tabs .in{padding:0}.tabs button{flex:1;justify-content:center;min-height:58px;font-size:12.5px;flex-direction:column-reverse;gap:3px;padding:0 4px}
+  .tabs button[aria-selected=true]::after{top:0;bottom:auto;border-radius:0 0 3px 3px}
+  main{padding-bottom:140px}.me b,.me small,.top .tt small,.lv span,.me .lg{display:none}.me .sm{display:inline}#toast{top:64px;right:10px;width:calc(100vw - 20px)}
+  .tiles{grid-template-columns:1fr 1fr}.tile b{font-size:30px}
+  .aib{bottom:72px;right:12px;min-height:46px;padding:0 16px;font-size:14px}.aip{bottom:126px;right:12px}
+  .sh .r2{grid-template-columns:1fr}.hd .bb{width:100%}.hd .bb .btn{flex:1}
+  .det{z-index:85}
 }
-.live{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 2px;padding:10px 14px;border:1px solid var(--riga);border-radius:3px;background:#fff;font-size:14px;line-height:1.45}
-.live i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--verde);animation:pl 1.8s infinite}
-.live.off i{background:#8b8f96;animation:none}
-@keyframes pl{0%{box-shadow:0 0 0 0 #2f5a4366}100%{box-shadow:0 0 0 9px #2f5a4300}}
-.live a{font-weight:700;text-decoration:underline;color:inherit}
-.live>span{flex:1;min-width:220px;color:var(--t2)}
-.live button{border:1px solid #14161a47;background:none;padding:7px 11px;border-radius:2px;font-size:13px;font-weight:600;min-height:38px}
-.lv{display:inline-block;font:700 10.5px/1 var(--m);letter-spacing:.04em;background:var(--verde);color:#fff!important;padding:4px 6px;border-radius:3px;vertical-align:1px;border:0!important}
-.sp{margin:0;padding-left:18px;list-style:disc;color:#ffffffd9}
-.sp li{margin:5px 0;line-height:1.45}
-.opp{margin-top:10px;border-left:2px solid var(--oro2);padding-left:12px;font-size:14px;line-height:1.5}
-.nt2{font-size:12.5px!important;color:#ffffff99!important;margin-top:8px;line-height:1.45}
-.nt2 b{color:#fff}
-.lk{background:none;border:0;color:var(--oro2);font-weight:700;text-decoration:underline;padding:6px 4px;font-size:12.5px}
-.addn .ia{margin-left:4px}
-.addn+.addn{margin-left:6px}
-.ask .mic{background:#fff;color:var(--ink);border:1px solid #14161a47;display:inline-flex;align-items:center;justify-content:center}
-.ask .mic[hidden]{display:none}
-.ask .mic.on{background:var(--rosso);color:#fff;border-color:var(--rosso)}
-.ask .mic svg{width:20px;height:20px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <img src="../s4/logo-re-bianco.png" srcset="../s4/logo-re-bianco@2x.png 2x, ../s4/logo-re-bianco@3x.png 3x" alt="Immobildream RE Srl" width="236" height="77">
-  <div class="tt">CRM<small>con intelligenza artificiale</small></div>
-  <span class="demo">Demo<span> · dati dimostrativi, nomi inventati</span></span>
-</div></header>
-<nav class="nav" aria-label="Viste"><div class="in" role="tablist">
-  <button type="button" role="tab" data-v="rich" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2.5h4l1-2.5h5"/></svg>Richieste<b id="nNew">0</b></button>
-  <button type="button" role="tab" data-v="oggi" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h3l1.5 4.5-2 1.5a12 12 0 006 6l1.5-2 4.5 1.5v3a2 2 0 01-2 2A16 16 0 014 5.5a2 2 0 012-2z"/></svg>Oggi<b id="nOggi">0</b></button>
-</div></nav>
 
-<!-- ============ RICHIESTE ============ -->
-<main id="v-rich" class="wrap">
-  <div class="vh">
-    <div><span class="k">Le richieste</span><h1>Arrivano da sole. Già lette, già in ordine.</h1>
-    <p>Ogni richiesta delle due pagine e del valutometro entra qui. Il CRM scarta i contatti finti e dà il punteggio con i vostri criteri; l'intelligenza artificiale scrive il profilo, suggerisce la prossima mossa e prepara il messaggio. L'agente trova tutto pronto. Provi: prema il pulsante, oppure compili una delle pagine di prova e guardi la richiesta entrare qui. Poi scriva all'assistente in basso a destra.</p></div>
-    <button type="button" class="btn g" id="sim">Simula una nuova richiesta <span aria-hidden="true">→</span></button>
+<div class="login" id="login">
+  <div class="login__in">
+    <img src="../s4/logo-re-bianco.png" srcset="../s4/logo-re-bianco@2x.png 2x, ../s4/logo-re-bianco@3x.png 3x" alt="Immobildream RE Srl" width="236" height="77">
+    <span class="k" style="color:var(--ott2)">CRM · con intelligenza artificiale</span>
+    <h1>Chi sta entrando?</h1>
+    <p>Ognuno entra con il suo accesso e vede solo quello che gli spetta: la Direzione vede tutto e assegna, ogni agente vede soltanto i suoi contatti.</p>
+    <div class="who" id="who"></div>
+    <p class="nota">Demo con nomi inventati: qui si entra con un tocco. Nella versione vera ogni persona riceve il suo link personale e il suo codice, e un agente non può aprire le schede degli altri.</p>
   </div>
-  <div class="live" id="live" hidden><i aria-hidden="true"></i><b id="liveS">In ascolto</b><span>Le richieste compilate nelle <a href="../prova/">pagine di prova</a> arrivano qui in pochi secondi: <span id="liveC">nessuna, per ora</span>.</span><button type="button" id="liveR" hidden>Svuota le prove</button></div>
-  <div class="flow" id="flow" aria-label="Il percorso di una richiesta">
-    <div><i>1</i><b>Arriva</b><span>Vendere, Lavora con noi, valutometro</span></div>
-    <div><i>2</i><b>Controllo</b><span>Nome, telefono, email, doppioni</span></div>
-    <div><i>3</i><b>Punteggio</b><span>Da 0 a 100, con i criteri decisi da voi</span></div>
-    <div><i>4</i><b>Profilo e agente</b><span>Scheda scritta dall'AI, assegnata per zona</span></div>
-    <div><i>5</i><b>Promemoria</b><span>Chi richiamare, e quando</span></div>
-  </div>
-  <div class="arr" id="arr" hidden aria-live="polite"></div>
-  <section class="kpi" id="kpi" aria-label="Riepilogo"></section>
-  <div class="bar">
-    <div class="seg" id="seg" role="group" aria-label="Elenco"></div>
-    <div class="fil" id="fil"></div>
-  </div>
-  <div class="app">
-    <div class="list" id="list"></div>
-    <aside class="det" id="det" aria-live="polite"></aside>
-  </div>
-</main>
+</div>
 
-<!-- ============ OGGI (AGENTE) ============ -->
-<main id="v-oggi" class="wrap" hidden>
-  <div class="vh">
-    <div><span class="k">Vista agente</span><h1>Chi devo richiamare oggi.</h1>
-    <p>L'agente apre questa pagina la mattina, dal telefono, e trova l'elenco in ordine di orario. Una telefonata, un tocco su «Fatto», e la richiesta va avanti da sola.</p></div>
-    <div class="agsel"><label for="agS" class="k">Agente</label><select id="agS"></select></div>
-  </div>
-  <div class="og">
-    <section class="card"><h2>Da richiamare</h2><p class="nota" id="ogN"></p><div id="calls"></div></section>
-    <section class="card"><h2>Appuntamenti di oggi</h2><p class="nota">Sopralluoghi e colloqui già fissati.</p><ul class="app2" id="apps"></ul>
-      <h2 style="margin-top:22px">Senza promemoria</h2><p class="nota">Richieste assegnate, ancora senza una data di richiamo.</p><ul class="app2" id="norem"></ul></section>
-  </div>
-</main>
+<div id="app" hidden>
+  <header class="top"><div class="in">
+    <img src="../s4/logo-re-bianco.png" srcset="../s4/logo-re-bianco@2x.png 2x, ../s4/logo-re-bianco@3x.png 3x" alt="Immobildream RE Srl" width="236" height="77">
+    <div class="tt">CRM<small>con intelligenza artificiale · demo</small></div>
+    <span class="lv" id="lv" title="Canale della demo"><i></i><span>Collegamento…</span></span>
+    <div class="me" id="me"></div>
+  </div></header>
+  <nav class="tabs" aria-label="Sezioni"><div class="in" id="tabs" role="tablist"></div></nav>
+  <main id="view"></main>
+  <button type="button" class="aib" id="aib" data-a="ai">Assistente <em>AI</em></button>
+  <aside class="aip" id="aip" hidden aria-label="Assistente AI">
+    <header><div><b>Assistente AI</b><small id="aiw"></small></div><button type="button" data-a="ai" aria-label="Chiudi">×</button></header>
+    <div class="aim" id="aim"></div>
+    <div class="aiq" id="aiq"></div>
+    <form class="aif" id="aif"><input id="aii" autocomplete="off" placeholder="Scriva una domanda" aria-label="Domanda per l'assistente"><button class="btn s" type="submit">Chieda</button></form>
+  </aside>
+  <div id="toast" aria-live="polite"></div>
+  <div id="ov"></div>
+</div>
 
-<!-- ============ DIRETTORE ============ -->
-<main id="v-dir" class="wrap" hidden>
-  <div class="vh">
-    <div><span class="k">Vista Direttore</span><h1>L'ufficio in una pagina.</h1>
-    <p>Quante richieste arrivano, da dove, a chi, in quanto tempo vengono richiamate e quanti incarichi diventano. I numeri di questa pagina sono d'esempio: servono a mostrare cosa vedrà, non sono previsioni.</p></div>
-    <span class="chip src">Ultime 8 settimane · numeri d'esempio</span>
-  </div>
-  <section class="kpi" aria-label="Indicatori d'esempio">
-    <div><b>77</b><span>richieste di proprietari</span><small>più 38 candidature</small></div>
-    <div><b>47 min</b><span>tempo medio della prima telefonata</span><small>18 minuti per le priorità A</small></div>
-    <div><b>23</b><span>appuntamenti fissati</span><small>sopralluoghi e colloqui</small></div>
-    <div><b>9</b><span>incarichi acquisiti</span><small>da richieste arrivate dal sito</small></div>
-  </section>
-  <div class="dg">
-    <section class="card w"><span class="k">Scritto dall'AI</span><h2>Il punto della settimana</h2>
-      <p class="punto">Nell'ultima settimana sono arrivate <b>21 richieste</b>, 4 in più della precedente: 14 proprietari e 7 candidati. La zona che scrive di più resta Parioli e Pinciano. Le priorità A sono state richiamate in media in 18 minuti. <b>Un punto da guardare:</b> le richieste di Vigna Clara, Camilluccia e Balduina aspettano la prima telefonata 1 ora e 35 minuti, il doppio della media dell'ufficio. In otto settimane, 9 incarichi da 77 richieste di proprietari: circa uno ogni nove.</p>
-      <small>È un esempio, scritto sui numeri d'esempio di questa pagina. Nel CRM vero l'AI lo scrive ogni lunedì mattina sui numeri della settimana e lo manda al Direttore per email.</small></section>
-    <section class="card l"><span class="k">Per settimana</span><h2>Richieste arrivate</h2>
-      <div class="leg"><span><i style="background:var(--s1)"></i>Proprietari</span><span><i style="background:var(--s2)"></i>Candidati</span></div>
-      <div class="wk" id="wk" role="img" aria-label="Richieste per settimana: proprietari e candidati. I valori sono nella tabella qui sotto."></div><div class="wkl" id="wkl"></div>
-      <details class="tab"><summary>Vedi i numeri in tabella</summary><div class="tw"><table id="wkt"></table></div></details></section>
-    <section class="card s"><span class="k">Per zona</span><h2>Da dove scrivono i proprietari</h2><div class="hb" id="zn"></div></section>
-    <section class="card w"><span class="k">Per agente</span><h2>Chi segue cosa, e in quanto tempo</h2>
-      <div class="tw"><table><thead><tr><th>Agente</th><th>Zone</th><th class="n">Assegnate</th><th class="n">Prima telefonata</th><th class="n">Appuntamenti</th><th class="n">Incarichi</th></tr></thead><tbody id="agt"></tbody></table></div></section>
-    <section class="card"><span class="k">Contatti scartati</span><h2>31 rimasti fuori, senza far perdere tempo</h2>
-      <div class="hb" id="sc2"></div></section>
-    <section class="card"><span class="k">Da dove arrivano</span><h2>Le tre porte d'ingresso</h2>
-      <div class="hb" id="src2"></div></section>
-  </div>
-</main>
-
-<!-- ============ COME FUNZIONA ============ -->
-<main id="v-come" class="wrap" hidden>
-  <div class="vh">
-    <div><span class="k">Come funziona dietro</span><h1>Due strade. Stesso risultato per l'ufficio.</h1>
-    <p>In tutti e due i casi le richieste arrivano controllate, con punteggio, profilo, agente e promemoria. Cambia dove vivono i dati e quanto lo strumento è cucito su di voi.</p></div>
-  </div>
-  <div class="cf">
-    <section class="road"><span class="l">A</span><h2>Tutto pronto</h2>
-      <p>Usiamo un CRM che esiste già ed è collaudato (Attio o HubSpot) e lo impostiamo su Immobildream: i vostri stati, i vostri criteri, i vostri agenti.</p>
-      <ol class="steps">
-        <li><div><b>La richiesta parte dalla landing</b><span>Stima o primo colloquio, con il filtro dei contatti finti.</span></div></li>
-        <li><div><b>Entra nel CRM, già con punteggio e profilo</b><span>Nessuno ricopia niente a mano.</span></div></li>
-        <li><div><b>L'agente la trova nel suo elenco</b><span>Da computer e da telefono, con il suo utente.</span></div></li>
-        <li><div><b>La direzione vede stati e assegnazioni</b><span>Con i filtri e i rapporti che il CRM mette a disposizione.</span></div></li>
-      </ol>
-      <div class="pn"><span><b>Perché sceglierla:</b> si parte in fretta, lo strumento è già rodato, costa meno.</span><span><b>Il limite:</b> l'aspetto è quello del CRM, non quello di questa demo. Valutometro, portali e messaggi automatici non sono compresi.</span></div>
-    </section>
-    <section class="road b"><span class="l">B</span><h2>Su misura</h2>
-      <p>Il pannello di questa demo, vero: costruito per Immobildream, con il vostro logo e un database vostro. Fa quello che serve al vostro ufficio, niente di più.</p>
-      <ol class="steps">
-        <li><div><b>Entrano da sole le richieste di landing, valutometro e portali</b><span>Un posto solo, invece di email sparse.</span></div></li>
-        <li><div><b>Al cliente parte subito un messaggio, WhatsApp o email</b><span>«Abbiamo ricevuto la sua richiesta, la richiamiamo oggi».</span></div></li>
-        <li><div><b>L'agente ha la vista «Chi devo richiamare oggi»</b><span>Quella che ha appena visto, dal telefono.</span></div></li>
-        <li><div><b>Il Direttore ha la sua pagina</b><span>Richieste, zone, agenti, tempi di risposta, incarichi.</span></div></li>
-      </ol>
-      <div class="pn"><span><b>Perché sceglierla:</b> è vostro, parla la vostra lingua, e si modifica quando cambia il vostro modo di lavorare.</span><span><b>Il limite:</b> richiede qualche giorno in più e un canone più alto, perché lo teniamo in piedi noi.</span></div>
-    </section>
-  </div>
-  <section class="card" style="margin-bottom:22px"><span class="k">Intelligenza artificiale</span><h2>Cosa fa, e cosa non fa</h2>
-    <div class="iag">
-      <div><i>1</i><b>Legge e riassume</b><span>Appena arriva una richiesta ne scrive il profilo in tre righe: cosa vende, dove, in che tempi, perché.</span></div>
-      <div><i>2</i><b>Suggerisce la prossima mossa</b><span>Chi richiamare per primo, quando, e cosa proporre: sopralluogo, colloquio o una risposta per email.</span></div>
-      <div><i>3</i><b>Prepara i messaggi</b><span>WhatsApp ed email già scritti, con il Lei per i proprietari. L'agente li rilegge, li corregge e li manda.</span></div>
-      <div><i>4</i><b>Risponde alle domande</b><span>L'assistente in basso a destra: gli scrivete in italiano e cerca, ordina, riassume, assegna, mette i promemoria.</span></div>
-      <div><i>5</i><b>Prepara la telefonata</b><span>Le domande giuste per quel proprietario e le cose da tenere presenti: una successione, un acquisto da incastrare, altri immobili.</span></div>
-      <div><i>6</i><b>Scrive la traccia dell'annuncio</b><span>Dai dati della scheda, per i portali e per i social. L'agente la completa dopo il sopralluogo e la pubblica lui.</span></div>
-      <div><i>7</i><b>Aggiorna la scheda dalle note</b><span>L'agente scrive com'è andata la telefonata: stato, appuntamento e promemoria si sistemano da soli.</span></div>
-      <div><i>8</i><b>Capisce la voce</b><span>All'assistente si può anche parlare, dal telefono: comodo tra un sopralluogo e l'altro.</span></div>
-    </div>
-    <p class="nonfa"><b>Cosa non fa.</b> Non telefona, non manda messaggi da sola e non decide: prepara il lavoro, le decisioni restano alle persone. Il punteggio non lo inventa l'AI: è una tabella di punti decisa da voi, uguale per tutti e visibile in ogni scheda; sui candidati la scelta resta sempre alla direzione. I dati restano vostri: usiamo servizi di intelligenza artificiale professionali che, da contratto, non li riutilizzano per addestrare i modelli.</p>
-  </section>
-  <section class="card cmp" style="margin-bottom:34px"><span class="k">A confronto</span><h2>Cosa c'è in ognuna</h2>
-    <div class="tw"><table><thead><tr><th>Cosa</th><th>A · Tutto pronto</th><th>B · Su misura</th></tr></thead><tbody>
-      <tr><td>Richieste dalle due landing, senza contatti finti</td><td class="yes">Sì</td><td class="yes">Sì</td></tr>
-      <tr><td>Punteggio 0-100, priorità A/B/C, profilo già scritto</td><td class="yes">Sì</td><td class="yes">Sì</td></tr>
-      <tr><td>Stati, agente assegnato, promemoria, note e cronologia</td><td class="yes">Sì, nel CRM scelto</td><td class="yes">Sì, in questo pannello</td></tr>
-      <tr><td>Profilo, prossima mossa e messaggi preparati dall'AI</td><td>Con le funzioni AI del CRM scelto, se il suo piano le comprende</td><td class="yes">Sì, sulle vostre richieste</td></tr>
-      <tr><td>Assistente AI a cui scrivere in italiano</td><td>Quello del CRM scelto, se il suo piano lo comprende</td><td class="yes">Sì, quello di questa demo</td></tr>
-      <tr><td>Domande per la telefonata, traccia dell'annuncio, scheda aggiornata dalle note</td><td class="no">Non comprese</td><td class="yes">Sì</td></tr>
-      <tr><td>Il punto della settimana per il Direttore, scritto dall'AI</td><td class="no">Non compreso</td><td class="yes">Sì, ogni lunedì per email</td></tr>
-      <tr><td>Richieste dal valutometro e dai portali</td><td class="no">Non comprese</td><td class="yes">Sì</td></tr>
-      <tr><td>Messaggio automatico al cliente, WhatsApp o email</td><td class="no">Non compreso</td><td class="yes">Sì</td></tr>
-      <tr><td>Vista Direttore su misura</td><td class="no">Rapporti standard del CRM</td><td class="yes">Sì</td></tr>
-      <tr><td>Formazione agli agenti</td><td>1 ora</td><td>2 sessioni</td></tr>
-      <tr><td>Assistenza</td><td>Nel canone</td><td>Nel canone, prioritaria per 3 mesi</td></tr>
-    </tbody></table></div>
-    <p style="margin-top:16px"><a class="btn" href="../preventivo/">Vedi il preventivo A / B <span aria-hidden="true">→</span></a></p>
-  </section>
-</main>
-
-<footer class="foot"><b>umbra</b>Demo preparata da Umbra per Immobildream RE S.r.l. Nomi, numeri e richieste sono inventati; stati, assegnazioni e note cambiano solo in questa pagina e tornano come prima ricaricandola. Da qui non parte nessun messaggio. Le richieste compilate nelle pagine di prova arrivano qui dal vivo su un canale di prova, che le cancella da solo dopo 12 ore: usate dati di fantasia. In questa demo profili, mosse suggerite, messaggi e risposte dell'assistente sono preparati con regole d'esempio: nel CRM vero li scrive l'intelligenza artificiale, e una persona li rilegge prima di usarli. <a href="../?nointro">Torna alle pagine</a> · <a href="../sito/">Sito</a> · <a href="../trovare/">Canali</a> · <a href="../preventivo/">Preventivo</a></footer>
-<button type="button" class="fab" id="fab" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7zM18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="l1">Assistente</span><b>AI</b></button>
-<section class="chat" id="chat" hidden aria-label="Assistente AI">
-  <header><div><b>Assistente <span class="ia">AI</span></b><small>Gli scriva in italiano, come a un collega. In demo capisce le richieste d'esempio; nel CRM vero risponde l'intelligenza artificiale, sui vostri dati.</small></div><button type="button" id="chatX" aria-label="Chiudi l'assistente">✕</button></header>
-  <div class="msgs" id="msgs" aria-live="polite"></div>
-  <div class="sug" id="sug" role="group" aria-label="Richieste d'esempio"></div>
-  <form class="ask" id="ask" autocomplete="off"><label for="q" style="position:absolute;left:-9999px">Scriva all'assistente</label><input id="q" type="text" placeholder="Per esempio: attici sopra 1,5 milioni" enterkeyhint="send"><button type="button" class="mic" id="mic" aria-label="Parli all'assistente" title="Parli all'assistente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></button><button type="submit" aria-label="Invia">↑</button></form>
-</section>
-<div class="toast" id="toast" role="status"></div>
-<div class="tip" id="tip"></div>
-
-<script src="../assets/live.js?v=2"></script>
+<script src="../assets/live.js?v=3"></script>
 <script>
-(function(){
-'use strict';
-const $=i=>document.getElementById(i);
-const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* ---- dati dimostrativi ---- */
-const AG=[{n:'Da assegnare',z:''},{n:'Marta B.',z:'Parioli, Pinciano, Trieste e Coppedè'},{n:'Luca R.',z:'Prati, Flaminio, Centro storico'},{n:'Giorgio P.',z:'Vigna Clara, Camilluccia, Balduina'},{n:'Elena S.',z:'Aventino, Trastevere, fuori Roma'},{n:'Direzione di via Dora',z:'Candidature e immobili oltre i 2 milioni'}];
-const ZA={'Parioli':1,'Pinciano':1,'Trieste e Coppedè':1,'Salario':1,'Prati':2,'Flaminio':2,'Centro storico':2,'Vigna Clara':3,'Camilluccia':3,'Balduina':3,'Aventino':4,'Trastevere':4,'Porto Ercole':4,'Altra zona di Roma':2};
-const STP=['Nuovo','Contattato','Appuntamento','Incarico','Chiuso'],STC=['Nuovo','Contattato','Appuntamento','Colloquio','Chiuso'];
-const CP=['Zona','Valore','Tempi','La casa','Motivo'],MP=[25,25,25,10,15];
-const GG=['dom','lun','mar','mer','gio','ven','sab'];
-const now=new Date();
-const hm=d=>('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-function dayLabel(o){if(o===0)return 'oggi';if(o===1)return 'domani';if(o===-1)return 'ieri';const d=new Date(now);d.setDate(d.getDate()+o);return GG[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)}
-function ago(min){const d=new Date(now.getTime()-min*60000);const dd=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return{l:dayLabel(-dd)+', '+hm(d),h:hm(d),d:-dd}}
-/* proprietari: [nome, tipologia, zona, mq, dettagli, stima, tempi, motivo, quando, minuti fa, criteri, fonte, stato, agente, promemoria[giorno,ora], appuntamento] */
-const RAW_P=[
- ['Giulia F.','Attico','Parioli',180,'Ristrutturato, ultimo piano, terrazzo e vista','1,65 – 1,85 milioni di euro','Entro 3 mesi',"Deve comprare un'altra casa",'la mattina',38,[25,25,25,10,13],'Landing Vendere',0,1,[0,'11:30']],
- ['Paolo C.','Appartamento','Prati',140,'Buono stato, piano intermedio, portiere','1,02 – 1,14 milioni di euro','Entro 6 mesi','Vuole vendere','il pomeriggio',125,[25,22,18,6,15],'Valutometro',0,2,[0,'15:00']],
- ['Andrea R.','Casa indipendente','Porto Ercole',210,'Di pregio, giardino e vista','1,70 – 1,90 milioni di euro','Entro un anno','Vuole vendere','la sera',1010,[25,25,10,6,15],'Landing Vendere',1,4,[0,'18:30']],
- ['Stefano G.','Appartamento','Trieste e Coppedè',110,'Ristrutturato, ascensore','700.000 – 780.000 €','Entro 3 mesi','Vuole vendere','la mattina',1390,[16,18,25,6,15],'Landing Vendere',2,1,null,[0,'16:00','Sopralluogo']],
- ['Beatrice M.','Villa','Camilluccia',320,'Buono stato, giardino e box auto','1,95 – 2,20 milioni di euro','Entro un anno','Una successione','il pomeriggio',2700,[16,25,10,10,11],'Valutometro',1,3,[1,'10:00']],
- ['Chiara D.','Attico','Aventino',160,'Di pregio, terrazzo','1,50 – 1,70 milioni di euro','Non ha fretta','Desidera conoscerne il valore','la mattina',3050,[25,25,6,10,4],'Landing Vendere',1,4,[-1,'17:00']],
- ['Roberto N.','Appartamento','Pinciano',125,'Ristrutturato, piano alto, doppio affaccio','1,10 – 1,25 milioni di euro','Entro 3 mesi','Vuole vendere','la mattina',4300,[25,22,25,8,15],'Landing Vendere',3,1,null],
- ['Lorenzo M.','Appartamento','Balduina',85,'Buono stato, piano intermedio','410.000 – 460.000 €','Entro 6 mesi',"Deve comprare un'altra casa",'la sera',5500,[16,9,18,3,13],'Valutometro',1,3,[1,'19:00']],
- ['Francesca V.','Appartamento','Altra zona di Roma',70,'Da ristrutturare','da valutare di persona','Non ha fretta','Desidera conoscerne il valore','il pomeriggio',5800,[10,12,6,3,4],'Valutometro',0,0,null]
-];
-const RAW_C=[
- ['Riccardo T.','Agente immobiliare','15 anni','18 incarichi e 12 vendite negli ultimi 12 mesi','Parioli e Pinciano; Trieste, Salario e Coppedè',80,[['Abilitazione',20,20],['Esperienza',20,20],['Acquisizioni',15,15],['Vendite',12,15],['Partita IVA',10,10],['Zone',5,5],['Cosa porta',15,15]],'sì','sì',0,5,[0,'12:00']],
- ['Marco R.','Team manager','12 anni','14 incarichi e 9 vendite; porta con sé 4 persone','Parioli e Pinciano; Prati e Flaminio',230,[['Abilitazione',20,20],['Esperienza',20,20],['Acquisizioni',14,15],['Vendite',9,15],['Partita IVA',10,10],['Zone',5,5],['Squadra',12,15]],'sì','sì',1,5,[1,'11:00']],
- ['Sara B.','Agente immobiliare','7 anni','11 incarichi e 6 vendite negli ultimi 12 mesi','Prati e Flaminio',1380,[['Abilitazione',20,20],['Esperienza',14,20],['Acquisizioni',11,15],['Vendite',6,15],['Partita IVA',10,10],['Zone',3,5],['Cosa porta',15,15]],'sì','sì',2,5,null,[0,'17:30','Colloquio in via Dora']],
- ['Martina P.','Consulente immobiliare','6 anni nella vendita','Viene da un altro settore','Vigna Clara, Vigna Stelluti e Corso Francia',1700,[['Abilitazione',0,20],['Esperienza',12,20],['Partita IVA',4,10],['Zone',3,5],['Cosa porta',15,15]],'no','no, ma è pronta',0,5,[1,'16:30']],
- ['Alessia N.','Consulente immobiliare','2 anni nella vendita','Abilitazione in corso','Aventino e San Saba; Trastevere e Testaccio',3000,[['Abilitazione',10,20],['Esperienza',4,20],['Partita IVA',10,10],['Zone',5,5],['Cosa porta',8,15]],'in corso','sì',1,5,[2,'10:30']],
- ['Davide L.','Agente immobiliare','3 anni','5 incarichi e 3 vendite negli ultimi 12 mesi','EUR',5700,[['Abilitazione',10,20],['Esperienza',6,20],['Acquisizioni',5,15],['Vendite',3,15],['Partita IVA',4,10],['Zone',3,5],['Cosa porta',8,15]],'in corso','no, ma è pronto',0,0,null]
-];
-let SC=[
- {n:'«Topolino»',t:'Stima · Parioli',src:'Valutometro',why:'Nome di fantasia',m:22},
- {n:'Senza nome',t:'Stima · Prati',src:'Landing Vendere',why:'Telefono incompleto: 7 cifre',m:109},
- {n:'Giulia F.',t:'Stima · Parioli',src:'Landing Vendere',why:'Doppione della richiesta arrivata 5 minuti prima',m:33},
- {n:'«asdf»',t:'Colloquio · Agente immobiliare',src:'Landing Lavora con noi',why:'Email non valida',m:1040},
- {n:'Mario Rossi',t:'Stima · Centro storico',src:'Valutometro',why:'Telefono inesistente: 333 333 3333',m:2950}
-];
-let uid=0;
-function score(k){let s=0,m=0;k.forEach(x=>{s+=x[1];m+=x[2]});return Math.round(s*100/m)}
-function mk(o){o.id='r'+(++uid);o.s=score(o.k);o.pr=o.s>=75?'A':o.s>=50?'B':'C';o.notes=[];const a=ago(o.min);o.w=a.l;
- o.log=[[a.l,'Richiesta arrivata da: '+o.src],[a.l,'Controllo di nome, telefono ed email: superato'],[a.l,'Punteggio '+o.s+'/100, priorità '+o.pr+'. Profilo scritto.']];
- if(o.ag)o.log.push([a.l,'Assegnata a '+AG[o.ag].n+(o.kind==='p'?' (zona '+o.zona+')':'')]);
- if(o.st>=1)o.log.push([dayLabel(Math.min(0,a.d+ (a.d<0?1:0))),'Prima telefonata fatta']);
- if(o.st>=2&&o.app)o.log.push(['—',o.app[2]+' fissato: '+dayLabel(o.app[0])+' alle '+o.app[1]]);
- if(o.st>=3)o.log.push(['—',o.kind==='p'?'Incarico di vendita firmato':'Colloquio fatto']);
- return o}
-let L=[];
-RAW_P.forEach((r,i)=>L.push(mk({kind:'p',n:r[0],tip:r[1],zona:r[2],mq:r[3],x:r[4],v:r[5],tm:r[6],mo:r[7],q:r[8],min:r[9],k:CP.map((l,j)=>[l,r[10][j],MP[j]]),src:r[11],st:r[12],ag:r[13],rem:r[14]?{d:r[14][0],t:r[14][1]}:null,app:r[15]||null,tel:'333 000 01'+('0'+(i+1)).slice(-2),t:r[1]+' · '+r[2]+' · '+r[3]+' m²'})));
-RAW_C.forEach((r,i)=>L.push(mk({kind:'c',n:r[0],tip:r[1],zona:r[4],x:r[3],anni:r[2],min:r[5],k:r[6],ab:r[7],iva:r[8],src:'Landing Lavora con noi',st:r[9],ag:r[10],rem:r[11]?{d:r[11][0],t:r[11][1]}:null,app:r[12]||null,tel:'333 000 02'+('0'+(i+1)).slice(-2),t:r[1]+' · '+r[2]})));
-/* richieste in arrivo per la simulazione */
-const QUEUE=[
- {ok:1,kind:'p',n:'Valentina S.',tip:'Attico',zona:'Parioli',mq:210,x:'Di pregio, ultimo piano, terrazzo panoramico e box auto',v:'2,10 – 2,35 milioni di euro',tm:'Entro 3 mesi',mo:'Vuole vendere',q:'la mattina',k:[25,25,25,8,15],src:'Landing Vendere'},
- {ok:0,n:'«Pippo Pluto»',t:'Stima · Prati',src:'Valutometro',why:'Nome di fantasia e telefono inesistente'},
- {ok:1,kind:'c',n:'Federica L.',tip:'Agente immobiliare',zona:'Prati e Flaminio; Centro storico',x:'13 incarichi e 8 vendite negli ultimi 12 mesi',anni:'9 anni',k:[['Abilitazione',20,20],['Esperienza',18,20],['Acquisizioni',13,15],['Vendite',8,15],['Partita IVA',10,10],['Zone',5,5],['Cosa porta',15,15]],ab:'sì',iva:'sì',src:'Landing Lavora con noi'},
- {ok:1,kind:'p',n:'Giovanni A.',tip:'Appartamento',zona:'Vigna Clara',mq:150,x:'Buono stato, piano alto, balconi',v:'880.000 – 980.000 €',tm:'Entro 6 mesi',mo:'Una successione',q:'il pomeriggio',k:[25,20,18,6,11],src:'Valutometro'},
- {ok:0,n:'Paolo C.',t:'Stima · Prati',src:'Landing Vendere',why:'Doppione: stessa casa e stesso telefono di una richiesta già aperta'}
-];let qi=0;
-/* ---- stato della pagina ---- */
-let tab='p',fPr='T',fSrc='T',cur=null,view='rich',agSel=-1,sortBy='score',sortAsc=false,aiSet=null,aiLabel='',drFor=null,drV=0,drTxt='',drK='msg';
-const stages=x=>x.kind==='p'?STP:STC;
-const profilo=x=>x.kind==='p'
- ?`${x.tip} di ${x.mq} m², zona ${x.zona}. ${x.x}. Stima online: ${x.v}. Tempi: ${x.tm.toLowerCase()}. Motivo: ${x.mo.toLowerCase()}. Preferisce essere richiamata ${x.q}.`
- :`${x.tip}, ${x.anni}. ${x.x}. Abilitazione: ${x.ab}; partita IVA: ${x.iva}. Dove lavora meglio: ${x.zona}.`;
-function adesso(x){const s=stages(x)[x.st];
- if(x.st===0)return x.pr==='A'?(x.kind==='p'?`Richiamare oggi, ${x.q}, e fissare il sopralluogo.`:'Richiamare oggi e fissare il colloquio in via Dora.'):x.pr==='B'?'Richiamare entro domani.':(x.kind==='p'?'Mandare la stima per email; richiamare solo se risponde.':'Risposta per email; colloquio solo se completa il profilo.');
- if(x.st===1)return x.kind==='p'?'Già sentita: fissare il sopralluogo.':'Già sentito: fissare il colloquio in via Dora.';
- if(x.st===2)return x.app?`${x.app[2]} ${dayLabel(x.app[0])} alle ${x.app[1]}: confermare il giorno prima.`:'Appuntamento da confermare.';
- if(x.st===3)return x.kind==='p'?'Incarico acquisito: passare a fotografie e pubblicazione.':'Colloquio fatto: decidere con la direzione.';
- return 'Chiusa. Resta in archivio, con tutta la cronologia.'}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
-const nowL=()=>'oggi, '+hm(new Date());
-/* ---- richieste ---- */
-function data(){const k=tab==='c'&&sortBy==='val'?'score':sortBy,z=x=>x.zona.split(/[;,]/)[0];
- return L.filter(x=>x.kind===tab&&(fPr==='T'||x.pr===fPr)&&(fSrc==='T'||x.src===fSrc)&&(!aiSet||aiSet.has(x.id))).sort({
-  score:(a,b)=>(a.st>=3)-(b.st>=3)||b.s-a.s,
-  val:(a,b)=>(!valOf(a))-(!valOf(b))||(sortAsc?valOf(a)-valOf(b):valOf(b)-valOf(a)),
-  new:(a,b)=>sortAsc?b.min-a.min:a.min-b.min,
-  zona:(a,b)=>z(a).localeCompare(z(b),'it')||b.s-a.s,
-  nome:(a,b)=>a.n.localeCompare(b.n,'it')}[k])}
-function kpi(){const nu=L.filter(x=>x.st===0).length,a=L.filter(x=>x.pr==='A'&&x.st<3).length,og=L.filter(x=>x.rem&&x.rem.d<=0&&x.st<4).length;
- $('kpi').innerHTML=`<div><b>${nu}</b><span>nuove, ancora da chiamare</span></div><div><b>${a}</b><span>con priorità A, aperte</span></div><div><b>${og}</b><span>da richiamare oggi</span></div><div><b>${SC.length}</b><span>contatti finti, rimasti fuori</span></div>`;
- $('nNew').textContent=nu;$('nNew').hidden=!nu;$('nOggi').textContent=og;$('nOggi').hidden=!og}
-function bar(){const c=k=>L.filter(x=>x.kind===k&&(!aiSet||aiSet.has(x.id))).length;
- $('seg').innerHTML=[['p','Proprietari',c('p')],['c','Candidati',c('c')],['s','Scartate',SC.length]].map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}<small>${t[2]}</small></button>`).join('');
- $('fil').innerHTML=tab==='s'?'':(aiSet?`<button type="button" class="aichip" id="aiX" title="Togli il filtro dell'assistente"><span class="ia" style="margin:0">AI</span>${E(aiLabel)} <span aria-hidden="true">✕</span></button>`:'')+`<select id="fO" aria-label="Ordine">${[['score','Ordina: punteggio'],['val','Ordina: valore della casa'],['new','Ordina: più recenti'],['zona','Ordina: zona'],['nome','Ordina: nome']].filter(o=>tab==='p'||o[0]!=='val').map(o=>`<option value="${o[0]}"${sortBy===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><select id="fP" aria-label="Priorità">${[['T','Tutte le priorità'],['A','Priorità A'],['B','Priorità B'],['C','Priorità C']].map(o=>`<option value="${o[0]}"${fPr===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`+(tab==='p'?`<select id="fS" aria-label="Da dove arriva">${[['T','Tutte le fonti'],['Landing Vendere','Landing Vendere'],['Valutometro','Valutometro']].map(o=>`<option value="${o[0]}"${fSrc===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`:'')}
-function list(newId){
- if(tab==='s'){$('list').innerHTML=SC.map(x=>`<div class="row${x.isNew?' new':''}" style="grid-template-columns:50px minmax(0,1fr)"><span class="ring pc" style="--v:0"><b>✕</b></span><span><strong>${E(x.n)}</strong><span class="sub">${E(x.t)} · ${E(x.src)}</span><span class="meta">${E(x.why)} · ${ago(x.m).l}${x.live?' · <b class="lv">dal vivo</b>':''}</span></span></div>`).join('');return}
- const d=data();
- $('list').innerHTML=d.length?d.map(x=>`<button type="button" class="row${x.id===newId?' new':''}" data-id="${x.id}" aria-current="${!!cur&&cur.id===x.id}"><span class="ring p${x.pr.toLowerCase()}" style="--v:${x.s}"><b>${x.s}</b></span><span><strong>${E(x.n)}</strong><span class="sub">${E(x.t)}</span><span class="meta">${E(x.src)} · ${E(x.w)} · ${E(AG[x.ag].n)}${x.rem?' · richiamo '+dayLabel(x.rem.d)+' '+x.rem.t:''}${x.live?' · <b class="lv">dal vivo</b>':''}</span></span><span class="r"><span class="chip ${x.pr.toLowerCase()}">Priorità ${x.pr}</span><span class="chip${x.st===0?' new':''}">${stages(x)[x.st]}</span></span></button>`).join(''):'<p class="empty">Nessuna richiesta con questi filtri.</p>'}
-function det(){const x=cur,D=$('det');
- if(tab==='s'||!x){D.innerHTML=`<button type="button" class="back">← Elenco</button><h3 style="margin-top:0">Scartate in automatico</h3><p>Queste richieste non arrivano agli agenti: nome di fantasia, telefono incompleto o inesistente, doppione, email non valida. Restano qui, se volete controllarle o ripescarne una.</p><h3>Cosa controlliamo</h3><p>Nome e cognome plausibili, telefono italiano o estero completo, email scritta bene, stessa casa o stesso numero già presenti. Le regole le decidete voi.</p>`;return}
- const S=stages(x),sp=spunti(x),sg=agenteDi(x),carico=i=>L.filter(y=>y.ag===i&&y.st<3).length;
- const days=[[0,'oggi'],[1,'domani'],[2,dayLabel(2)],[3,dayLabel(3)],[7,'tra una settimana']];if(x.rem&&x.rem.d<0)days.unshift([x.rem.d,dayLabel(x.rem.d)+' (in ritardo)']);
- const hours=['09:00','10:00','10:30','11:00','11:30','12:00','15:00','16:00','16:30','17:00','18:30','19:00'];
- if(x.rem&&hours.indexOf(x.rem.t)<0)hours.push(x.rem.t);hours.sort();
- D.innerHTML=`<button type="button" class="back">← Elenco</button>
- <div class="h"><span class="ring" style="--v:${x.s}"><b>${x.s}</b></span><div><h2>${E(x.n)}</h2><div class="chips"><span class="chip ${x.pr.toLowerCase()}">Priorità ${x.pr}</span><span class="chip">${E(x.src)}</span><span class="chip">${E(x.kind==='p'?x.zona:x.tip)}</span><span class="chip">${E(x.w)}</span>${x.live?'<span class="chip lv">Arrivata dal vivo</span>':''}</div></div></div>
- <div class="cont"><button type="button" class="p" data-x="call">Chiama ${E(x.tel)}</button><button type="button" data-x="wa">WhatsApp</button><button type="button" data-x="mail">Email</button>${x.kind==='c'?'<button type="button" data-x="cv">Apri il curriculum</button>':''}<button type="button" class="ai" data-x="draft" aria-expanded="${drFor===x.id&&drK==='msg'}">Prepara il messaggio <span class="ia">AI</span></button>${x.kind==='p'?`<button type="button" class="ai" data-x="ann" aria-expanded="${drFor===x.id&&drK==='ann'}">Scrivi l'annuncio <span class="ia">AI</span></button>`:''}</div>
- ${drFor===x.id?(drK==='ann'?`<div class="draft"><label for="dr">Traccia dell'annuncio, preparata dall'AI con i dati della scheda. Va completata dopo il sopralluogo.</label><textarea id="dr" style="min-height:230px">${E(drTxt)}</textarea><div class="row2"><button type="button" data-x="copy">Copia</button><button type="button" data-x="redo">Un'altra versione</button></div><small>È una traccia: ambienti, finiture e prezzo si aggiungono dopo aver visto la casa. La pubblica l'agente, non l'AI.</small></div>`:`<div class="draft"><label for="dr">Bozza preparata dall'AI, ${x.kind==='p'?'con il Lei':'con il tu'}. La rilegga e la corregga prima di mandarla.</label><textarea id="dr">${E(drTxt)}</textarea><div class="row2"><button type="button" data-x="copy">Copia</button><button type="button" data-x="wa">Apri in WhatsApp</button><button type="button" data-x="mail">Apri nell'email</button><button type="button" data-x="redo">Un'altra versione</button></div><small>Parte solo quando lo decide l'agente: l'AI prepara, non manda niente da sola.</small></div>`):''}
- <h3>Stato</h3><div class="pipe" role="group" aria-label="Stato della richiesta">${S.map((s,i)=>`<button type="button" data-st="${i}" class="${i<x.st?'done':i===x.st?'cur':''}" aria-pressed="${i===x.st}"><i>${i+1}</i>${s}</button>`).join('')}</div>
- <h3>Cosa fare adesso <span class="ia">AI</span></h3><p class="now">${E(adesso(x))}</p>
- ${x.st<3?`<h3>${x.kind==='p'?'Per la telefonata':'Da chiedere al colloquio'} <span class="ia">AI</span></h3><ul class="sp">${sp.d.map(q=>'<li>'+E(q)+'</li>').join('')}</ul>${sp.o.length?'<p class="opp">'+sp.o.map(E).join('<br>')+'</p>':''}${x.kind==='c'?'<p class="nt2">Sono domande per prepararsi. La valutazione resta alla direzione.</p>':''}`:''}
- <h3>Chi la segue, e quando richiama</h3><div class="two"><div><label for="ag">Agente assegnato</label><select id="ag">${AG.map((a,i)=>`<option value="${i}"${i===x.ag?' selected':''}>${a.n}</option>`).join('')}</select></div>
- <div><label for="rd">Promemoria di richiamo</label><div class="rem"><select id="rd" aria-label="Giorno del richiamo"><option value="">Nessuno</option>${days.map(d=>`<option value="${d[0]}"${x.rem&&x.rem.d===d[0]?' selected':''}>${d[1]}</option>`).join('')}</select><select id="rt" aria-label="Ora del richiamo"${x.rem?'':' disabled'}>${hours.map(h=>`<option${x.rem&&x.rem.t===h?' selected':''}>${h}</option>`).join('')}</select></div></div></div>
- <p class="nt2">${x.ag?E(AG[x.ag].n)+' ha '+carico(x.ag)+(carico(x.ag)===1?' richiesta aperta.':' richieste aperte.'):'Agente consigliato dall\'AI: <b>'+E(AG[sg].n)+'</b>'+(x.kind==='p'?', che segue '+E(AG[sg].z):'')+', con '+carico(sg)+' richieste aperte. <button type="button" class="lk" data-x="sugg">Assegna</button>'}</p>
- <h3>Il profilo, già scritto <span class="ia">AI</span></h3><p>${E(profilo(x))}</p>
- <h3>Perché questo punteggio</h3><div class="crit">${x.k.map(k=>`<div><span>${k[0]}</span><i><s style="transform:scaleX(${k[1]/k[2]})"></s></i><span>${k[1]}/${k[2]}</span></div>`).join('')}</div>
- <h3>Note</h3><label for="nt" style="position:absolute;left:-9999px">Nuova nota</label><textarea id="nt" placeholder="Scriva com'è andata la telefonata. Per esempio: sentita, sopralluogo sabato alle 10."></textarea><button type="button" class="addn" id="addn">Aggiungi la nota</button><button type="button" class="addn" id="ain">Salva e aggiorna la scheda <span class="ia">AI</span></button>
- <p class="nt2">Con il secondo pulsante l'AI legge la nota e sistema stato, appuntamento e promemoria.</p>
- <h3>Cronologia</h3><ul class="tl">${x.log.slice().reverse().map(l=>`<li><time>${E(l[0])}</time><span${l[2]?' class="n"':''}>${E(l[1])}</span></li>`).join('')}</ul>`}
-function openDet(){const D=$('det');D.classList.add('open');D.scrollTop=0}
-function all(newId){kpi();bar();list(newId);det();oggi()}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;fPr='T';fSrc='T';cur=tab==='s'?null:data()[0]||null;SC.forEach(x=>x.isNew=0);all()});
-$('fil').addEventListener('click',e=>{if(e.target.closest('#aiX')){aiSet=null;aiLabel='';cur=data()[0]||null;all();toast('Filtro dell\'assistente tolto')}});
-$('fil').addEventListener('change',e=>{if(e.target.id==='fP')fPr=e.target.value;if(e.target.id==='fS')fSrc=e.target.value;if(e.target.id==='fO'){sortBy=e.target.value;sortAsc=false}const d=data();if(!cur||d.indexOf(cur)<0)cur=d[0]||null;list();det()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button.row');if(!b)return;cur=L.find(x=>x.id===b.dataset.id);drFor=null;list();det();openDet()});
-$('det').addEventListener('click',e=>{const x=cur;
- if(e.target.closest('.back')){$('det').classList.remove('open');return}
- const c=e.target.closest('[data-x]');
- if(c&&x&&c.dataset.x==='draft'){if(drFor===x.id&&drK==='msg'){drFor=null}else{drFor=x.id;drK='msg';drV=0;drTxt=bozza(x,0)}det();if(drFor){const d=$('dr');d.scrollIntoView({block:'nearest'})}return}
- if(c&&x&&c.dataset.x==='ann'){if(drFor===x.id&&drK==='ann'){drFor=null}else{drFor=x.id;drK='ann';drV=0;drTxt=annuncio(x,0)}det();if(drFor){const d=$('dr');d.scrollIntoView({block:'nearest'})}return}
- if(c&&x&&c.dataset.x==='redo'){drV=drV?0:1;drTxt=(drK==='ann'?annuncio:bozza)(x,drV);det();toast(drK==='ann'?(drV?'Versione breve, per i social':'Versione per i portali'):(drV?'Versione breve, da WhatsApp':'Versione completa'));return}
- if(c&&x&&c.dataset.x==='sugg'){x.ag=agenteDi(x);x.log.push([nowL(),'Assegnata a '+AG[x.ag].n+', come consigliato dall\'AI']);all();toast('Assegnata a '+AG[x.ag].n);return}
- if(c&&c.dataset.x==='copy'){copia($('dr').value);return}
- if(c){toast({call:'In demo non parte la telefonata. Dal vero: un tocco e chiama.',wa:'In demo non parte nessun messaggio.',mail:'In demo non parte nessuna email.',cv:'In demo non ci sono allegati.'}[c.dataset.x]);return}
- const s=e.target.closest('[data-st]');if(s&&x){const i=+s.dataset.st;if(i===x.st)return;x.st=i;x.log.push([nowL(),'Stato: '+stages(x)[i]]);if(i>=3)x.rem=null;all();toast('Stato aggiornato: '+stages(x)[i]);return}
- if(e.target.closest('#ain')&&x){const v=$('nt').value.trim();if(!v){$('nt').focus();return}x.log.push([nowL(),'Nota: '+v,1]);const r=leggiNota(x,v);x.log.push([nowL(),'AI, dalla nota: '+r]);all();toast('Scheda aggiornata dalla nota');return}
- if(e.target.id==='addn'&&x){const v=$('nt').value.trim();if(!v){$('nt').focus();return}x.log.push([nowL(),'Nota: '+v,1]);det();toast('Nota salvata nella cronologia')}});
-$('det').addEventListener('input',e=>{if(e.target.id==='dr')drTxt=e.target.value});
-$('det').addEventListener('change',e=>{const x=cur;if(!x)return;
- if(e.target.id==='ag'){x.ag=+e.target.value;x.log.push([nowL(),x.ag?'Assegnata a '+AG[x.ag].n:'Tolta l\'assegnazione']);all();toast(x.ag?'Assegnata a '+AG[x.ag].n:'Assegnazione tolta')}
- if(e.target.id==='rd'||e.target.id==='rt'){const d=$('rd').value;if(d===''){x.rem=null;x.log.push([nowL(),'Promemoria tolto'])}else{x.rem={d:+d,t:$('rt').disabled?'10:00':$('rt').value};x.log.push([nowL(),'Promemoria di richiamo: '+dayLabel(x.rem.d)+' alle '+x.rem.t])}all();toast(x.rem?'Promemoria: '+dayLabel(x.rem.d)+' alle '+x.rem.t:'Promemoria tolto')}});
-/* ---- arrivo di una richiesta: simulata, oppure vera dalle pagine di prova ---- */
-let busy=false;const WAIT=[];
-const ZL={'Piazza di Spagna':2,'Piazza del Popolo':2,'Vigna Stelluti':3,'Corso Francia':3,'Monte Mario':3,'San Saba':4,'Testaccio':4,'EUR':4,'San Giovanni':4,'Appio Latino':4,'Appio Claudio':4,"Cortina d'Ampezzo":4,'Capri':4,'Porto Cervo':4,'Milano centro':4,'Firenze centro':4,'Fuori Roma':4};
-function agenteDi(x){return x.kind==='p'?(ZA[x.zona]||ZL[x.zona]||2):5}
-function remNow(){const t=new Date(Date.now()+45*60000);return('0'+Math.min(19,Math.max(9,t.getHours()))).slice(-2)+':'+(t.getMinutes()<30?'00':'30')}
-function build(q,min){const tel=q.tel||'333 000 03'+('0'+qi).slice(-2);
- const x=q.kind==='p'
-  ?mk({kind:'p',n:q.n,tip:q.tip,zona:q.zona,mq:q.mq,x:q.x,v:q.v,tm:q.tm,mo:q.mo,q:q.q,min:min||0,k:CP.map((l,j)=>[l,q.k[j],MP[j]]),src:q.src,st:0,ag:0,rem:null,tel:tel,t:q.tip+' · '+q.zona+' · '+q.mq+' m²'})
-  :mk({kind:'c',n:q.n,tip:q.tip,zona:q.zona,x:q.x,anni:q.anni,min:min||0,k:q.k,ab:q.ab,iva:q.iva,src:q.src,st:0,ag:0,rem:null,tel:tel,t:q.tip+' · '+q.anni});
- if(q.live){x.live=1;x.lid=q.lid;x.email=q.email||'';x.altri=q.altri||0;(q.extra||[]).forEach(e=>x.log.push([x.w,e,1]))}
- return x}
-function arrive(q){if(busy){WAIT.push(q);return}busy=true;$('sim').disabled=true;
- if(q.live){if(view!=='rich')go('rich');else scrollTo(0,0)}
- const F=[].slice.call($('flow').children),A=$('arr');F.forEach(f=>f.className='');A.hidden=false;
- const tipo=q.ok?(q.kind==='p'?'stima':'candidatura'):'richiesta',dv=q.live?' <span class="lv">dal vivo</span>':'';
- const step=(i,txt,cls)=>new Promise(r=>setTimeout(()=>{if(i>0)F[i-1].className=cls||'ok';if(F[i])F[i].className='on';A.innerHTML=txt;r()},i?750:0));
- let x;
- step(0,`<b>È arrivata una ${tipo}</b>${dv} da ${E(q.src)}: ${E(q.n)}.`)
- .then(()=>step(1,'Controllo di nome, telefono, email e doppioni…'))
- .then(()=>{if(!q.ok){F[1].className='';return step(1,`<span class="x">Scartata.</span> ${E(q.why)}. Non arriva a nessun agente: la trovate tra le «Scartate».`).then(()=>{SC.unshift({n:q.n,t:q.t,src:q.src,why:q.why,m:0,isNew:1,live:q.live});tab='s';aiSet=null;aiLabel='';cur=null;all()})}
-  x=build(q,0);
-  return step(2,`Controllo superato. Punteggio <b>${x.s}/100</b>, priorità <b>${x.pr}</b>.`)
-  .then(()=>{x.ag=agenteDi(x);x.log.push([nowL(),'Assegnata in automatico a '+AG[x.ag].n+(x.kind==='p'?' (zona '+x.zona+')':'')]);return step(3,`Profilo scritto. Assegnata a <b>${AG[x.ag].n}</b>${x.kind==='p'?', che segue '+E(x.zona):''}.`)})
-  .then(()=>{const h=remNow();x.rem={d:0,t:h};x.log.push([nowL(),'Promemoria di richiamo: oggi alle '+h]);return step(4,`Promemoria a ${AG[x.ag].n}: <b>richiamare oggi alle ${h}</b>.`)})
-  .then(()=>step(5,`<b>Fatto, in meno di 5 secondi.</b> La richiesta di ${E(x.n)} è nell'elenco, al posto che le spetta per punteggio, pronta per la prima telefonata.`))
-  .then(()=>{L.push(x);tab=x.kind;fPr='T';fSrc='T';aiSet=null;aiLabel='';sortBy='score';sortAsc=false;drFor=null;cur=x;all(x.id);const r=$('list').querySelector('.row.new');if(r&&innerWidth>1020)r.scrollIntoView({block:'nearest'})})})
- .then(()=>{busy=false;$('sim').disabled=false;$('sim').firstChild.textContent='Simula un\'altra richiesta ';liveN();if(WAIT.length)arrive(WAIT.shift())})}
-$('sim').addEventListener('click',()=>{if(busy)return;const q=QUEUE[qi%QUEUE.length];qi++;arrive(q)});
-/* ---- dal vivo: le richieste compilate nelle pagine di prova ----
-   Quello che arriva da fuori non è mai fidato: testi ripuliti e accorciati, numeri controllati, etichette solo da elenchi nostri. */
-const SN=(v,n)=>String(v==null?'':v).replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n||80);
-const NN=(v,lo,hi)=>{v=Number(v);return isFinite(v)?Math.max(lo,Math.min(hi,Math.round(v*10)/10)):lo};
-const TMm={'Entro 3 mesi':'Entro 3 mesi','Entro 6 mesi':'Entro 6 mesi','Entro un anno':'Entro un anno','Non ho fretta':'Non ha fretta'};
-const MOm={'Voglio vendere':'Vuole vendere',"Devo comprare un'altra casa":"Deve comprare un'altra casa",'Una successione o una divisione':'Una successione','Desidero conoscerne il valore':'Desidera conoscerne il valore'};
-const QQm={'Mattina':'la mattina','Pomeriggio':'il pomeriggio','Sera':'la sera'};
-const KC=['Abilitazione','Esperienza','Acquisizioni','Vendite','Partita IVA','Zone','Squadra','Cosa porta'],RN={a:'Agente immobiliare',c:'Consulente immobiliare',t:'Team manager'};
-const digits=t=>String(t||'').replace(/\D/g,'').replace(/^(0039|39)(?=3\d{8,9}$)/,'');
-function controllo(q){const w=IDRLive.check(q.n,q.tel,q.email);if(w)return w;const dg=digits(q.tel);
- if(L.some(x=>x.live&&x.kind===q.kind&&digits(x.tel)===dg))return 'Doppione: stesso telefono di una richiesta già aperta';
- return ''}
-function fromLive(ev){const d=ev.d||{},q={ok:1,live:1,lid:ev.id,ts:+ev.ts||Date.now(),n:SN(d.nome,40),tel:SN(d.tel,20),email:SN(d.email,60),extra:[]};
- if(ev.kind==='p'){const v=SN(d.v,60),zona=SN(d.zona,40)||'Altra zona di Roma',pl=(Array.isArray(d.plus)?d.plus:[]).slice(0,8).map(z=>SN(z,24).toLowerCase()).filter(Boolean);
-  Object.assign(q,{kind:'p',tip:SN(d.tipo,30)||'Appartamento',zona:zona,mq:Math.round(NN(d.mq,20,2000)),
-   x:[SN(d.stato,30),SN(d.piano,30).toLowerCase()].filter(Boolean).join(', ')+(pl.length?', '+pl.join(', '):''),
-   v:/^[\d.,–\- €a-z]+$/i.test(v)&&/\d/.test(v)?v:'da valutare di persona',tm:TMm[d.tempi]||'Non ha fretta',mo:MOm[d.motivo]||'Vuole vendere',q:QQm[d.quando]||'la mattina',
-   k:MP.map((m,j)=>NN(d.k&&d.k[j]&&d.k[j][1],0,m)),src:'Landing Vendere',altri:d.altri==='Sì'?1:0,t:'Stima · '+zona});
-  if(q.altri)q.extra.push('Ha dichiarato di avere altri immobili')}
- else{const rc={'Agente immobiliare':'a','Consulente immobiliare':'c','Team manager':'t'}[d.ruolo]||'a',a=Math.round(NN(d.anni,0,60)),ac=Math.round(NN(d.acq,0,999)),ve=Math.round(NN(d.vend,0,999)),sq=Math.round(NN(d.sq,0,99)),tx=SN(d.porta,400),zz=(Array.isArray(d.zone)?d.zone:[]).slice(0,6).map(z=>SN(z,60)).filter(Boolean);
-  Object.assign(q,{kind:'c',tip:RN[rc],zona:zz.join('; ')||'da chiedere',anni:a+(a===1?' anno':' anni')+(rc==='c'?' nella vendita':''),
-   x:rc==='c'?(tx?'Si presenta così: «'+tx.slice(0,120)+(tx.length>120?'…':'')+'»':'Primo colloquio online compilato'):ac+' incarichi e '+ve+' vendite negli ultimi 12 mesi'+(rc==='t'?'; porta con sé '+sq+(sq===1?' persona':' persone'):''),
-   ab:{'Sì':'sì','In corso':'in corso','No':'no'}[d.abil]||'no',iva:d.iva==='Sì'?'sì':'no, ma è pronto',
-   k:(Array.isArray(d.k)?d.k:[]).slice(0,8).filter(c=>Array.isArray(c)&&KC.indexOf(c[0])>=0).map(c=>{const m=NN(c[2],1,20);return[c[0],NN(c[1],0,m),m]}),src:'Landing Lavora con noi',t:'Colloquio · '+RN[rc]});
-  if(!q.k.length)q.k=[['Esperienza',Math.min(a,10)*2,20]];
-  if(d.giorno)q.extra.push('Colloquio in via Dora chiesto per '+SN(d.giorno,20));
-  if(tx&&rc!=='c')q.extra.push('Cosa porta: «'+tx+'»')}
- const why=controllo(q);if(why){q.ok=0;q.why=why;q.n=q.n?'«'+q.n+'»':'Senza nome'}
- return q}
-function ingest(q){const min=Math.max(0,Math.round((Date.now()-q.ts)/60000));
- if(!q.ok){SC.unshift({n:q.n,t:q.t,src:q.src,why:q.why,m:min,live:1});return}
- const x=build(q,min);x.ag=agenteDi(x);x.log.push([x.w,'Assegnata in automatico a '+AG[x.ag].n+(x.kind==='p'?' (zona '+x.zona+')':'')]);const h=remNow();x.rem={d:0,t:h};x.log.push([x.w,'Promemoria di richiamo: oggi alle '+h]);L.push(x)}
-function liveN(){const n=L.filter(x=>x.live).length+SC.filter(x=>x.live).length;$('liveC').textContent=n?(n===1?'una arrivata finora':n+' arrivate finora'):'nessuna, per ora';$('liveR').hidden=!n}
-function svuota(){L=L.filter(x=>!x.live);SC=SC.filter(x=>!x.live);if(cur&&cur.live)cur=null;aiSet=null;aiLabel='';drFor=null;if(!cur&&tab!=='s')cur=data()[0]||null;all();liveN()}
-/* ---- oggi ---- */
-function oggi(){const S=$('agS');
- S.innerHTML=`<option value="-1"${agSel<0?' selected':''}>Tutti gli agenti</option>`+AG.slice(1).map((a,i)=>`<option value="${i+1}"${agSel===i+1?' selected':''}>${a.n}</option>`).join('');
- const mine=x=>agSel<0||x.ag===agSel;
- const c=L.filter(x=>x.rem&&x.rem.d<=0&&x.st<4&&mine(x)).sort((a,b)=>a.rem.d-b.rem.d||a.rem.t.localeCompare(b.rem.t));
- $('ogN').textContent=c.length?c.length+(c.length===1?' telefonata':' telefonate')+', in ordine di orario. Le priorità A per prime, a parità di ora.':'';
- $('calls').innerHTML=c.length?c.map(x=>`<div class="call" data-id="${x.id}"><time>${x.rem.t}${x.rem.d<0?'<small>in ritardo, da '+dayLabel(x.rem.d)+'</small>':''}</time><div><strong>${E(x.n)} <span class="chip ${x.pr.toLowerCase()}" style="margin-left:4px">${x.pr}</span></strong><span>${E(x.t)}</span><span class="why">${E(adesso(x))}${agSel<0?' · '+E(AG[x.ag].n):''}</span></div><div class="acts"><button type="button" data-a="open">Scheda</button><button type="button" data-a="dom">A domani</button><button type="button" class="ok" data-a="ok">Fatto ✓</button></div></div>`).join(''):'<p class="empty">Nessuna telefonata in programma per oggi. Bel lavoro.</p>';
- const ap=L.filter(x=>x.app&&x.app[0]===0&&x.st===2&&mine(x));
- $('apps').innerHTML=ap.length?ap.map(x=>`<li><span><b>${x.app[1]}</b> · ${E(x.app[2])}<br>${E(x.n)}, ${E(x.kind==='p'?x.zona:x.tip)}</span><span class="chip">${E(AG[x.ag].n)}</span></li>`).join(''):'<li>Nessun appuntamento oggi.</li>';
- const nr=L.filter(x=>!x.rem&&x.st<2&&mine(x));
- $('norem').innerHTML=nr.length?nr.map(x=>`<li><span>${E(x.n)} · ${E(x.t)}</span><span class="chip ${x.pr.toLowerCase()}">${x.pr}</span></li>`).join(''):'<li>Tutte le richieste aperte hanno una data.</li>'}
-$('agS').addEventListener('change',e=>{agSel=+e.target.value;oggi()});
-$('calls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=L.find(y=>y.id===b.closest('.call').dataset.id);if(!x)return;
- if(b.dataset.a==='open'){tab=x.kind;fPr='T';fSrc='T';cur=x;go('rich');all();openDet();return}
- if(b.dataset.a==='dom'){x.rem={d:1,t:x.rem.t};x.log.push([nowL(),'Richiamo spostato a domani alle '+x.rem.t]);all();toast('Spostata a domani alle '+x.rem.t);return}
- if(b.dataset.a==='ok'){x.rem=null;if(x.st===0)x.st=1;x.log.push([nowL(),'Telefonata fatta. Stato: '+stages(x)[x.st]]);all();toast(x.n+': telefonata fatta, stato aggiornato')}});
-/* ---- direttore (numeri d'esempio) ---- */
-(function(){const P=[6,8,7,9,11,10,12,14],C=[3,4,4,5,4,6,5,7],mx=16,lab=[];
- for(let i=7;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-d.getDay()+1-7*i);lab.push(d.getDate()+'/'+(d.getMonth()+1))}
- $('wk').innerHTML=P.map((p,i)=>`<div class="col"><span tabindex="0" data-tip="Settimana del ${lab[i]} · ${p} proprietari" style="height:${p/mx*100}%;background:var(--s1)">${i===7?'<em>'+p+'</em>':''}</span><span tabindex="0" data-tip="Settimana del ${lab[i]} · ${C[i]} candidati" style="height:${C[i]/mx*100}%;background:var(--s2)">${i===7?'<em>'+C[i]+'</em>':''}</span></div>`).join('');
- $('wkl').innerHTML=lab.map(l=>`<span>${l}</span>`).join('');
- $('wkt').innerHTML='<thead><tr><th>Settimana del</th><th class="n">Proprietari</th><th class="n">Candidati</th></tr></thead><tbody>'+P.map((p,i)=>`<tr><td>${lab[i]}</td><td class="n">${p}</td><td class="n">${C[i]}</td></tr>`).join('')+'</tbody>';
- const hb=(id,rows,col)=>{const m=Math.max.apply(0,rows.map(r=>r[1]));$(id).innerHTML=rows.map(r=>`<div><span>${r[0]}</span><i><s tabindex="0" data-tip="${r[0]} · ${r[1]}" style="width:${r[1]/m*100}%${col?';background:'+col:''}"></s></i><b>${r[1]}</b></div>`).join('')};
- hb('zn',[['Parioli e Pinciano',18],['Prati e Flaminio',14],['Trieste e Coppedè',12],['Centro storico',11],['Vigna Clara e Corso Francia',9],['Aventino e Trastevere',7],['Fuori Roma',6]]);
- hb('sc2',[['Telefono incompleto o inesistente',12],['Nome di fantasia',8],['Doppione',7],['Email non valida',4]],'#8b8f96');
- hb('src2',[['Landing Vendere',46],['Landing Lavora con noi',38],['Valutometro',31]]);
- $('agt').innerHTML=[['Marta B.','Parioli, Pinciano, Trieste e Coppedè',30,'22 min',8,4],['Luca R.','Prati, Flaminio, Centro storico',25,'41 min',6,2],['Giorgio P.','Vigna Clara, Camilluccia, Balduina',13,'1 h 35 min',4,2],['Elena S.','Aventino, Trastevere, fuori Roma',9,'38 min',3,1],['Direzione di via Dora','Candidature',38,'55 min',2,'—']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td></tr>`).join('')+'<tr><td><b>Totale</b></td><td></td><td class="n"><b>115</b></td><td class="n"><b>47 min</b></td><td class="n"><b>23</b></td><td class="n"><b>9</b></td></tr>';
- const tip=$('tip');const show=e=>{const t=e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}tip.textContent=t.dataset.tip;const r=t.getBoundingClientRect();tip.classList.add('on');const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=Math.max(8,r.top-38)+'px'};
- $('v-dir').addEventListener('mouseover',show);$('v-dir').addEventListener('focusin',show);$('v-dir').addEventListener('mouseleave',()=>tip.classList.remove('on'));$('v-dir').addEventListener('focusout',()=>tip.classList.remove('on'));addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true})})();
-/* ---- assistente AI ----
-   In questa demo le richieste sono capite con regole d'esempio, sui dati dimostrativi.
-   Nel CRM vero la stessa finestra parla con un modello linguistico, che lavora sui dati dell'ufficio. */
-const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[«»"“”!?;()'’]/g,' ').replace(/\s+/g,' ').trim();
-const low=s=>String(s).toLowerCase().replace(/[«»"“”!?;:()'’.]/g,' ').replace(/\s+/g,' ').trim();
-function valOf(x){if(x.kind!=='p')return 0;const m=x.v.match(/\d[\d.,]*/g);if(!m)return 0;const k=/milion/.test(x.v)?1e6:1,f=s=>parseFloat(k>1?s.replace(',','.'):s.replace(/\./g,'').replace(',','.'))*k;return (f(m[0])+f(m[m.length-1]))/2}
-const eur=v=>v>=1e6?(v/1e6).toLocaleString('it-IT',{maximumFractionDigits:2})+(v===1e6?' milione':' milioni'):Math.round(v/1e3)+' mila euro';
-const AGK=[['marta',1],['luca',2],['giorgio',3],['elena',4],['direzione',5],['direttore',5]];
-function findAgent(t){for(const a of AGK)if(new RegExp('\\b'+a[0]+'\\b').test(t))return a[1];return 0}
-function findLead(q){const u=low(q);let best=null;
- L.forEach(x=>{const full=low(x.n),first=full.split(' ')[0];
-  if(new RegExp('(^| )'+full+'( |$)').test(u)){if(!best||best.w<2)best={x:x,w:2}}
-  else if(!best&&new RegExp('(^| )'+first+'( |$)').test(u))best={x:x,w:1}});
- return best}
-function soglie(t){const out=[],re=/\b(sopra|oltre|piu di|almeno|maggior[ei] di|superior[ei] a|sotto|meno di|fino a|entro|inferior[ei] a|al massimo|massimo) (?:i |il |gli |le |un |una |l )?(\d[\d.,]*) ?([a-z0-9]+)?/g;let m;
- while((m=re.exec(t))){const up=/^(sopra|oltre|piu|almeno|maggior|superior)/.test(m[1]),u=m[3]||'';
-  let v=parseFloat(m[2].replace(/[.,]+$/,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));if(!isFinite(v))continue;
-  if(/^ann/.test(u))out.push({k:'anni',up:up,v:v});
-  else if(/^(mq|m2|metr)/.test(u))out.push({k:'mq',up:up,v:v});
-  else if(/^(giorn|or[ae]$|person|incaric|vendit|minut|mes[ei]|settiman|punt)/.test(u))continue;
-  else{if(/^(milion|mln)/.test(u))v*=1e6;else if(/^(mila|k$)/.test(u))v*=1e3;else if(v<100)v*=1e6;else if(v<10000)v*=1e3;out.push({k:'val',up:up,v:v})}}
- return out}
-const ZONE=[['parioli','Parioli'],['pinciano','Pinciano'],['prati','Prati'],['trieste','Trieste'],['coppede','Coppedè'],['salario','Salario'],['flaminio','Flaminio'],['centro storico','Centro storico'],['vigna clara','Vigna Clara'],['vigna stelluti','Vigna Stelluti'],['camilluccia','Camilluccia'],['balduina','Balduina'],['aventino','Aventino'],['san saba','San Saba'],['trastevere','Trastevere'],['testaccio','Testaccio'],['porto ercole','Porto Ercole'],['eur','EUR'],['corso francia','Corso Francia']];
-function parseFilter(t){const fs=[],lab=[];let kind=null,m;
- const add=(f,l)=>{fs.push(f);lab.push(l)};
- if(/\b(candidat|curricul|colloqui|team manager|consulent|agent[ei] immobiliar|chi si candida)/.test(t))kind='c';
- if(/\b(proprietar|venditor|case\b|casa\b|stim[ae]\b|immobil[ei]\b)/.test(t))kind=kind||'p';
- ZONE.forEach(z=>{if(new RegExp('\\b'+z[0]+'\\b').test(t))add(x=>new RegExp('\\b'+z[0]+'\\b').test(nrm(x.zona)),'zona '+z[1])});
- if(/fuori roma/.test(t)){add(x=>x.kind==='p'&&/porto ercole/i.test(x.zona),'fuori Roma');kind='p'}
- [['attic','Attico','attici'],['vill[ae]\\b','Villa','ville'],['appartament','Appartamento','appartamenti'],['cas[ae] indipendent','Casa indipendente','case indipendenti']].forEach(a=>{if(new RegExp('\\b'+a[0]).test(t)){add(x=>x.tip===a[1],a[2]);kind='p'}});
- [['team manager','Team manager','team manager'],['consulent','Consulente immobiliare','consulenti immobiliari'],['agent[ei] immobiliar','Agente immobiliare','agenti immobiliari']].forEach(a=>{if(new RegExp(a[0]).test(t)){add(x=>x.tip===a[1],a[2]);kind='c'}});
- m=t.match(/priorita ([abc])\b/)||t.match(/\b(?:solo le|solo i|tutte le|tutti i|le|gli|i) ([abc])\b/);
- if(m){const P=m[1].toUpperCase();add(x=>x.pr===P,'priorità '+P)}
- else if(/priorita alt|piu important|piu urgent|urgent/.test(t))add(x=>x.pr==='A','priorità A');
- if(/valutometro/.test(t)){add(x=>x.src==='Valutometro','dal valutometro');kind='p'}
- if(/landing vendere|pagina vendere/.test(t)){add(x=>x.src==='Landing Vendere','dalla landing Vendere');kind='p'}
- if(/lavora con noi/.test(t))kind='c';
- if(/senza abilitazione|non abilitat/.test(t)){add(x=>x.kind==='c'&&x.ab==='no','senza abilitazione');kind='c'}
- else if(/abilitazione in corso/.test(t)){add(x=>x.kind==='c'&&x.ab==='in corso','con abilitazione in corso');kind='c'}
- else if(/abilitazion|abilitat/.test(t)){add(x=>x.kind==='c'&&x.ab==='sì','con abilitazione');kind='c'}
- if(/senza partita iva/.test(t)){add(x=>x.kind==='c'&&x.iva!=='sì','senza partita IVA');kind='c'}
- else if(/partita iva/.test(t)){add(x=>x.kind==='c'&&x.iva==='sì','con partita IVA');kind='c'}
- if(/\b(nuov[eio]\b|da chiamare|ancora da (chiamare|sentire|richiamare)|non .{0,22}(chiamat|richiamat|sentit)|mai (chiamat|richiamat|sentit))/.test(t))add(x=>x.st===0,'ancora da chiamare');
- else if(/contattat/.test(t))add(x=>x.st===1,'già contattate');
- else if(/appuntament|sopralluog|colloqui[oa]? (fissat|di oggi|in programma|oggi)/.test(t)){if(/\boggi\b/.test(t))add(x=>x.st===2&&x.app&&x.app[0]===0,'con appuntamento oggi');else add(x=>x.st===2,'con appuntamento');if(/sopralluog/.test(t))kind='p'}
- else if(/incaric/.test(t)){add(x=>x.kind==='p'&&x.st===3,'con incarico');kind='p'}
- else if(/\bchius[eio]\b/.test(t))add(x=>x.st===4,'chiuse');
- if(/entro (3|tre) mesi|ha fretta|subito|il prima possibile/.test(t)&&!/non ha fretta|senza fretta/.test(t)){add(x=>x.tm==='Entro 3 mesi','che vendono entro 3 mesi');kind='p'}
- else if(/entro (6|sei) mesi/.test(t)){add(x=>x.tm==='Entro 3 mesi'||x.tm==='Entro 6 mesi','che vendono entro 6 mesi');kind='p'}
- else if(/non ha fretta|senza fretta/.test(t)){add(x=>x.tm==='Non ha fretta','senza fretta');kind='p'}
- if(/succession/.test(t)){add(x=>x.mo==='Una successione','per una successione');kind='p'}
- m=t.match(/\b(?:tra|fra|da) (?:i |gli |un |l )?(\d[\d.,]*) ?(milion[ei]|mln|mila)? (?:e|ed|a|ai) (?:i |gli |un |l )?(\d[\d.,]*) ?(milion[ei]|mln|mila)?/);
- if(m&&!/^ ?(ann|mq|metr)/.test(t.slice(m.index+m[0].length))){const u=m[4]||m[2]||'',f=(n,w)=>{let v=parseFloat(n.replace(/[.,]+$/,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));if(/^(milion|mln)/.test(w))v*=1e6;else if(/^mila/.test(w))v*=1e3;else if(v<100)v*=1e6;else if(v<10000)v*=1e3;return v},lo=f(m[1],m[2]||u),hi=f(m[3],u);
-  if(lo&&hi&&hi>lo){add(x=>{const v=valOf(x);return v>=lo&&v<=hi},'tra '+eur(lo)+' e '+eur(hi));kind='p'}}
- else soglie(t).forEach(s=>{
-  if(s.k==='val'){add(x=>{const v=valOf(x);return v>0&&(s.up?v>=s.v:v<=s.v)},(s.up?'sopra ':'sotto ')+eur(s.v));kind='p'}
-  else if(s.k==='mq'){add(x=>x.kind==='p'&&(s.up?x.mq>=s.v:x.mq<=s.v),(s.up?'da ':'fino a ')+s.v+' m²');kind='p'}
-  else if(s.k==='anni'){add(x=>x.kind==='c'&&(s.up?parseInt(x.anni)>=s.v:parseInt(x.anni)<=s.v),(s.up?'con almeno ':'con al massimo ')+s.v+' anni di esperienza');kind='c'}});
- m=t.match(/\b(?:di|da|a|ad|ha|segue|gestisce|per|con) (marta|giorgio|luca|elena)\b/)||t.match(/(?:assegnat\w* (?:a|alla)|seguit\w* da(?:lla)?|in carico a(?:lla)?|in mano a(?:lla)?|richieste del(?:la)?|quelle del(?:la)?) (direzione)/);
- if(m){const i=findAgent(m[1]);add(x=>x.ag===i,'seguite da '+AG[i].n)}
- if(/senza agente|da assegnare|non assegnat|ancora senza/.test(t))add(x=>x.ag===0,'senza agente');
- if(/senza promemoria|senza richiamo/.test(t))add(x=>!x.rem&&x.st<2,'senza promemoria');
- if(/\boggi\b/.test(t)&&/arrivat|ricevut|entrat/.test(t))add(x=>ago(x.min).d===0,'arrivate oggi');
- else if(/\bieri\b/.test(t)&&/arrivat|ricevut|entrat/.test(t))add(x=>ago(x.min).d===-1,'arrivate ieri');
- else if(/settimana/.test(t))add(x=>x.min<7*1440,'degli ultimi 7 giorni');
- return{fs:fs,lab:lab,kind:kind}}
-function pick(pf){return L.filter(x=>(!pf.kind||x.kind===pf.kind)&&pf.fs.every(f=>f(x)))}
-/* giorni lavorativi (lunedì-sabato) per proporre un orario */
-function wd(k){let d=0,c=0;while(c<k){d++;const g=new Date(now);g.setDate(g.getDate()+d);if(g.getDay()!==0)c++}return d}
-const ORE={'la mattina':['10:00','11:30'],'il pomeriggio':['15:30','17:00'],'la sera':['18:30','19:00']};
-function slots(x){const o=ORE[x.q]||['10:00','16:00'];return dayLabel(wd(1))+' alle '+o[0]+' oppure '+dayLabel(wd(2))+' alle '+o[1]}
-function bozza(x,v){const nome=x.n.split(' ')[0],ag=x.ag&&x.ag<5?AG[x.ag].n.split(' ')[0]:'',F='Immobildream RE Srl · via Dora 2, Roma · 06 3200007';
- if(x.kind==='p'){
-  const cosa={Attico:'il suo attico',Villa:'la sua villa',Appartamento:'il suo appartamento','Casa indipendente':'la sua casa'}[x.tip]||'il suo immobile',dove=/^Altra/.test(x.zona)?'':' in zona '+x.zona;
-  const chi=ag?'sono '+ag+', agente immobiliare di Immobildream':x.ag===5?'le scrivo dalla direzione di Immobildream':'le scrivo da Immobildream';
-  const mot={"Deve comprare un'altra casa":'So che deve anche comprare: durante la visita ragioniamo insieme sui tempi delle due operazioni.\n','Una successione':'So che si tratta di una successione: ci prendiamo il tempo che serve, senza fretta.\n','Desidera conoscerne il valore':'Nessun impegno a vendere: la visita serve solo a darle un valore preciso.\n'}[x.mo]||'';
-  if(x.st===2&&x.app)return 'Gentile '+nome+', le confermo il sopralluogo di '+dayLabel(x.app[0])+' alle '+x.app[1]+' per '+cosa+dove+'.\nSe ha la planimetria la tenga a portata di mano: non è indispensabile, ma aiuta.\nPer un cambio di orario mi scriva qui, oppure chiami lo 06 3200007.\n\n'+(ag?ag+' · ':'')+'Immobildream RE Srl';
-  if(x.st===3)return 'Gentile '+nome+', grazie per la fiducia.\nNei prossimi giorni la chiamerà il nostro fotografo per fissare il servizio: fotografie, video e virtual tour sono a nostro carico.\nLa tengo aggiornata io su ogni visita.\n\n'+(ag?ag+' · ':'')+'Immobildream RE Srl';
-  if(x.st===4)return 'Gentile '+nome+', grazie ancora per aver scelto Immobildream.\nPer qualsiasi esigenza resto a disposizione.\n\n'+(ag?ag+' · ':'')+'Immobildream RE Srl';
-  if(x.pr==='C')return 'Gentile '+nome+', '+chi+'.\nGrazie per la sua richiesta'+(dove?' per '+cosa+dove:'')+'. In questo caso la stima online non basta: per darle un valore serio serve vedere la casa di persona.\nQuando le fa comodo ci scriva qui o chiami lo 06 3200007: il sopralluogo è gratuito e senza impegno.\n\n'+F;
-  if(v)return 'Gentile '+nome+', '+chi+'. Ho letto la richiesta di stima per '+cosa+dove+': posso passare a vedere la casa '+dayLabel(wd(1))+' alle '+(ORE[x.q]||['10:00'])[0]+'? Il sopralluogo è gratuito e senza impegno. Se preferisce un altro momento me lo scriva qui.';
-  return 'Gentile '+nome+', '+chi+'.\n'+(x.st===1?'Grazie per la telefonata. Come d\'accordo, le scrivo per fissare il sopralluogo per '+cosa+dove+'.':'Abbiamo ricevuto la richiesta di stima per '+cosa+dove+'.\nLa stima online è un punto di partenza: per darle un valore preciso serve vedere la casa di persona. Il sopralluogo è gratuito e senza impegno.')+'\n'+mot+'Le andrebbe bene '+slots(x)+'? Altrimenti mi indichi lei il momento più comodo.\n\n'+F}
- const D='Direzione Immobildream RE Srl · 06 3200007',ruolo=x.tip.toLowerCase();
- if(x.st===2&&x.app)return 'Buongiorno '+nome+', ti confermo il colloquio di '+dayLabel(x.app[0])+' alle '+x.app[1]+' in via Dora 2, nel quartiere Coppedè.\nTi aspetta la direzione. Porta con te il curriculum aggiornato.\n\n'+D;
- if(x.st>=3)return 'Buongiorno '+nome+', grazie per il colloquio in via Dora.\nTi facciamo sapere entro pochi giorni.\n\n'+D;
- if(x.pr==='C'){const manca=[];if(x.ab!=='sì')manca.push('l\'abilitazione: a che punto sei?');if(x.iva!=='sì')manca.push('la partita IVA: quando pensi di aprirla?');
-  return 'Buongiorno '+nome+', grazie per esserti candidato come '+ruolo+'.\nPer valutare bene il tuo profilo ci serve sapere ancora:\n'+(manca.length?manca.map(s=>'· '+s).join('\n'):'· qualche numero in più sul tuo ultimo anno di lavoro')+'\nScrivici quando hai novità: ti richiamiamo noi.\n\n'+D}
- if(v)return 'Buongiorno '+nome+', ti scrivo dalla direzione di Immobildream. Il tuo profilo ci interessa: riesci a passare in via Dora 2 '+dayLabel(wd(1))+' alle 11:00 per un colloquio? Se preferisci un altro giorno scrivimelo qui.';
- return 'Buongiorno '+nome+', ti scrivo dalla direzione di Immobildream.\nAbbiamo letto il tuo primo colloquio online come '+ruolo+': il tuo profilo ci interessa.\nTi proponiamo un colloquio in sede, in via Dora 2, con la direzione: ti andrebbe bene '+dayLabel(wd(1))+' alle 11:00 oppure '+dayLabel(wd(2))+' alle 16:00?\nPorta con te il curriculum aggiornato.\n\n'+D}
-/* ---- preparare la telefonata, la traccia dell'annuncio, leggere una nota ---- */
-function spunti(x){const d=[],o=[];
- if(x.kind==='p'){
-  d.push({"Deve comprare un'altra casa":'Ha già individuato la casa da comprare, o sta ancora cercando?','Una successione':'Quanti sono gli eredi, e sono tutti d\'accordo sulla vendita?','Desidera conoscerne il valore':'Che cosa la porterebbe a vendere, se il valore fosse quello giusto?'}[x.mo]||'L\'ha già fatta valutare da altri? A che cifra?');
-  d.push(x.tm==='Entro 3 mesi'?'C\'è una data entro cui deve aver venduto?':x.tm==='Non ha fretta'?'Che cosa potrebbe anticipare i tempi?':'Da cosa dipendono i tempi che ha indicato?');
-  d.push(/da ristrutturare/i.test(x.x)?'La venderebbe com\'è, o pensa a dei lavori prima?':'Oggi la casa è libera, abitata o affittata?');
-  d.push('Planimetria e atto di provenienza sono a portata di mano?');
-  if(x.mo==="Deve comprare un'altra casa")o.push('Vende e compra: sono due operazioni. Portare al sopralluogo le case in portafoglio adatte.');
-  if(x.altri)o.push('Ha altri immobili: chiederlo al sopralluogo.');
-  if(valOf(x)>=2e6)o.push('Sopra i 2 milioni: avvisare la direzione prima del sopralluogo.');
-  if(x.mo==='Una successione')o.push('Successione: verificare chi firma l\'incarico.');
-  if(x.tm==='Non ha fretta')o.push('Nessuna fretta: se oggi non fissa, un richiamo leggero tra 30 giorni.');
- }else{
-  if(x.ab!=='sì')d.push('A che punto è l\'abilitazione, e quando conta di averla?');
-  if(x.iva!=='sì')d.push('Quando pensa di aprire la partita IVA?');
-  if(x.tip==='Team manager')d.push('Chi sono le persone che porta con sé, e con quale ruolo?');
-  d.push('Su quali zone lavora oggi, e da quanto tempo?');d.push('Di quale incarico va più fiero, e perché?')}
- return{d:d.slice(0,4),o:o}}
-function annuncio(x,v){const tipo=x.tip.toLowerCase(),dett=x.x.replace(/\.$/,''),z=/^(Altra|Fuori)/.test(x.zona)?'Roma':x.zona,F='Immobildream RE Srl · via Dora 2, Roma · 06 3200007';
- if(v)return 'Nuovo in vendita, '+z+': '+tipo+' di '+x.mq+' m². '+dett+'.\nVisite su appuntamento con un nostro agente immobiliare: 06 3200007.';
- return z.toUpperCase()+' · '+x.tip+' di '+x.mq+' m²\n\n'+(z==='Roma'?'Proponiamo':'In zona '+z+' proponiamo')+' in vendita '+({Attico:'un attico',Villa:'una villa',Appartamento:'un appartamento','Casa indipendente':'una casa indipendente'}[x.tip]||'un immobile')+' di '+x.mq+' m². '+dett+'.\n\n[Da completare dopo il sopralluogo: ambienti, esposizione, finiture, piano, spese.]\n\nFotografie, video e virtual tour sono realizzati da un fotografo professionista. Per riservatezza pubblichiamo la via senza il numero civico: l\'indirizzo lo diamo a chi viene a vederla con noi.\n\nPrezzo e planimetria su richiesta. Visite su appuntamento.\n\n'+F}
-const GS=['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato'];
-function quando(t){let d=null;if(/dopodomani/.test(t))d=2;else if(/\bdomani\b/.test(t))d=1;else if(/\b(oggi|stasera|stamattina)\b/.test(t))d=0;else{const i=GS.findIndex(g=>t.indexOf(g)>=0);if(i>=0)d=(i-now.getDay()+7)%7||7}
- const m=t.match(/\b(?:alle|all|ore|h)\s*(\d{1,2})(?:[:.,](\d{2}))?/),h=m&&+m[1]>=7&&+m[1]<=21?('0'+m[1]).slice(-2)+':'+(m[2]||'00'):null;return{d:d,h:h}}
-function leggiNota(x,v){const t=nrm(v),w=quando(t);
- if(/non (e |sono |sembra )?(piu )?interessat|ha gia venduto|non vend[eo]\b|ha cambiato idea|lascia(mo)? perdere|ha rinunciat|non (gli|le) interessa/.test(t)){x.st=4;x.rem=null;return 'non interessata. Stato: Chiuso, promemoria tolto.'}
- if(/\b(sopralluogo|appuntamento|colloquio|visita|passo io|passiamo|ci vediamo|viene in sede|fissat)/.test(t)&&w.d!=null){const h=w.h||'10:00',cosa=x.kind==='p'?'Sopralluogo':'Colloquio in via Dora';x.st=2;x.app=[w.d,h,cosa];x.rem=w.d>0?{d:w.d-1,t:'17:00'}:null;return cosa+' '+dayLabel(w.d)+' alle '+h+'. Stato: Appuntamento.'+(x.rem?' Promemoria di conferma '+dayLabel(x.rem.d)+' alle 17:00.':'')}
- if(/non rispond|non ha rispost|segreteria|occupat|irraggiungibil|squilla a vuoto|staccat/.test(t)){const d=w.d!=null?w.d:1,h=w.h||(x.rem?x.rem.t:'10:00');x.rem={d:d,t:h};return 'nessuna risposta. Nuovo tentativo '+dayLabel(d)+' alle '+h+'.'}
- if(/richiam|risent|ricontatt|ci pensa|deve pensarci|ne parla con/.test(t)){const d=w.d!=null?w.d:2,h=w.h||'10:00';if(x.st===0)x.st=1;x.rem={d:d,t:h};return 'da risentire. Stato: '+stages(x)[x.st]+'. Promemoria '+dayLabel(d)+' alle '+h+'.'}
- if(x.st===0){x.st=1;return 'prima telefonata fatta. Stato: Contattato.'}
- return 'nota salvata, nessun cambio di stato.'}
-const SUG=['Chi devo richiamare oggi?','Cosa chiedo a Beatrice M.?','Scrivi l\'annuncio per Giulia F.','Attici sopra 1,5 milioni','Ordina i proprietari per valore','Scrivi un messaggio per Giulia F.','Fammi il punto di oggi','Assegna Francesca V. a Luca','Candidati con abilitazione','Riassumi Beatrice M.'];
-const SL={score:'punteggio',val:'valore della casa',new:'data di arrivo',zona:'zona',nome:'nome'};
-function bubble(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;return d}
-function say(html,leads,extra,dove){let h=html;const mx=dove?8:6;
- if(leads&&leads.length){h+='<div class="res">'+leads.slice(0,mx).map(x=>'<button type="button" data-open="'+x.id+'"><b>'+E(x.n)+'</b><span>'+E(extra?extra(x):(x.kind==='p'?x.tip+' · '+x.zona.split(';')[0]:x.tip)+' · '+x.pr+' '+x.s)+'</span></button>').join('')+'</div>';
-  if(leads.length>mx)h+='<div style="margin-top:6px;font-size:13px">'+(leads.length-mx===1?'e un\'altra':'e altre '+(leads.length-mx))+': '+(dove||'le trova tutte nell\'elenco')+'.</div>'}
- bubble('a',h)}
-function help(){say('Posso <b>cercare</b> («attici sopra 1,5 milioni», «priorità A ai Parioli»), <b>ordinare</b> («ordina per valore»), dirle <b>chi richiamare oggi</b>, fare <b>il punto della giornata</b>, <b>riassumere</b> una richiesta, <b>preparare un messaggio</b>, <b>le domande per una telefonata</b> («cosa chiedo a Beatrice M.?»), <b>la traccia di un annuncio</b>, e fare piccole azioni: «assegna Francesca V. a Luca», «ricordami di richiamare Beatrice M. domani alle 10».')}
-function applySet(set,label,kind){aiSet=new Set(set.map(x=>x.id));aiLabel=label;fPr='T';fSrc='T';tab=kind||(set.some(x=>x.kind==='p')?'p':'c');const d=data();cur=d[0]||null;go2();all()}
-function go2(){if(view!=='rich')go('rich')}
-function show(x){cur=x;tab=x.kind;fPr='T';fSrc='T';if(aiSet&&!aiSet.has(x.id)){aiSet=null;aiLabel=''}go2();all()}
-function reply(q){const t=nrm(q).replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim().replace(/\bun milione e mezzo\b/g,'1,5 milioni').replace(/\bmezzo milione\b/g,'500 mila').replace(/\bun milione\b/g,'1 milione').replace(/\bdue milioni\b/g,'2 milioni').replace(/\btre milioni\b/g,'3 milioni');let m;const lf=findLead(q),lead=lf?lf.x:null;
- if(/^(ciao|buongiorno|buonasera|salve|grazie)\b/.test(t)&&t.length<24)return say(/grazie/.test(t)?'Di niente. Quando vuole, sono qui.':'Buongiorno. Mi chieda di cercare, ordinare, riassumere una richiesta o preparare un messaggio.');
- if(/cosa (sai|puoi|sa|puo) fare|\baiut|come funzion|\besempi\b/.test(t))return help();
- if(/\b(togli|rimuovi|azzera|cancella|leva)\b.*\b(filtr|ordin|ricerca)|mostra(mi)? tutt|tutte le richieste$|torna (all |a )?(elenco|tutte)/.test(t)){aiSet=null;aiLabel='';sortBy='score';sortAsc=false;fPr='T';fSrc='T';if(tab==='s')tab='p';cur=data()[0]||null;go2();all();return say('Fatto: l\'elenco è tornato completo, in ordine di punteggio.')}
- /* azioni */
- m=t.match(/assegn\w* (.+?) (?:a|ad|al|alla) (.+)$/);
- if(m){const f=findLead(m[1]),x=f&&f.x,i=findAgent(m[2]);
-  if(x&&i){x.ag=i;x.log.push([nowL(),'Assegnata a '+AG[i].n+', su richiesta all\'assistente']);show(x);return say('Fatto: ho assegnato <b>'+E(x.n)+'</b> a <b>'+AG[i].n+'</b> e l\'ho scritto nella cronologia.',[x])}
-  return say('Mi dica chi assegnare e a chi. Per esempio: «assegna Francesca V. a Luca».')}
- if(lead&&/\b(ricordami|ricorda\w*|promemoria|richiamo per|fissa\w* (un |il )?richiamo)\b|^(richiama|da richiamare)\b/.test(t)){
-  const d=/dopodomani/.test(t)?2:/domani/.test(t)?1:0,hh=t.match(/\ball[ea]? (\d{1,2})(?:[:.,](\d{2}))?/),h=hh?('0'+hh[1]).slice(-2)+':'+(hh[2]||'00'):'10:00';
-  lead.rem={d:d,t:h};lead.log.push([nowL(),'Promemoria di richiamo: '+dayLabel(d)+' alle '+h+', su richiesta all\'assistente']);show(lead);
-  return say('Fatto: promemoria per <b>'+E(lead.n)+'</b>, '+dayLabel(d)+' alle '+h+'.',[lead],x=>'richiamo '+dayLabel(x.rem.d)+' '+x.rem.t)}
- m=t.match(/\b(sposta|segna|metti|porta|passa|aggiorna)\b.*\b(nuov|contattat|appuntament|incaric|colloqui|chius)/);
- if(m&&lead){const i={nuov:0,contattat:1,appuntament:2,incaric:3,colloqui:3,chius:4}[m[2]];lead.st=i;if(i>=3)lead.rem=null;lead.log.push([nowL(),'Stato: '+stages(lead)[i]+', su richiesta all\'assistente']);show(lead);
-  return say('Fatto: <b>'+E(lead.n)+'</b> ora è «'+stages(lead)[i]+'».',[lead],x=>stages(x)[x.st])}
- /* traccia dell'annuncio */
- if(/\bannunci/.test(t)){const x=lead||(view==='rich'&&tab==='p'?cur:null);
-  if(!x||x.kind!=='p')return say('Di quale casa scrivo l\'annuncio? Mi dica il nome del proprietario: per esempio «scrivi l\'annuncio per Giulia F.».');
-  return say('Ecco una traccia dell\'annuncio per la casa di <b>'+E(x.n)+'</b>, da completare dopo il sopralluogo:<pre>'+E(annuncio(x,/brev|cort|social|instagram|facebook/.test(t)?1:0))+'</pre><button type="button" class="mini" data-copy>Copia</button><button type="button" class="mini" data-open="'+x.id+'">Apri la scheda</button>')}
- /* domande per la telefonata */
- if(lead&&(/\b(cosa|quali|che)\b.*\b(chied\w*|domand\w*|dico|dire)\b/.test(t)||/\bprepara\w* la (telefonata|chiamata|visita)|\bdomande per\b/.test(t))){const sp=spunti(lead);show(lead);
-  return say((lead.kind==='p'?'A ':'Al colloquio con ')+'<b>'+E(lead.n)+'</b> chiederei:<br>'+sp.d.map(q=>'· '+E(q)).join('<br>')+(sp.o.length?'<br><b>Da tenere presente:</b><br>'+sp.o.map(q=>'· '+E(q)).join('<br>'):''),[lead],x=>'Apri la scheda')}
- /* arrivate dalle pagine di prova */
- if(/dal vivo|in diretta|di prova|dalle pagine/.test(t)){const set=L.filter(x=>x.live);
-  if(!set.length)return say('Dalle pagine di prova non è ancora arrivato niente. Ne compili una: la richiesta compare qui in pochi secondi.');
-  applySet(set,'arrivate dal vivo');return say('Dalle pagine di prova '+(set.length===1?'è arrivata <b>una</b> richiesta:':'sono arrivate <b>'+set.length+'</b> richieste:'),set)}
- /* bozza del messaggio */
- if(/\b(scriv\w*|prepar\w*|bozza|messaggio|whatsapp|email|mail|rispond\w*)\b/.test(t)&&!/^(quant|chi|qual)/.test(t)){const x=lead||(view==='rich'&&tab!=='s'?cur:null);
-  if(!x)return say('Per chi preparo il messaggio? Mi scriva il nome: per esempio «scrivi un messaggio per Giulia F.».');
-  return say('Ecco una bozza per <b>'+E(x.n)+'</b>, '+(x.kind==='p'?'con il Lei':'con il tu')+'. La rilegga e la corregga prima di mandarla:<pre>'+E(bozza(x,/brev|cort|whatsapp/.test(t)?1:0))+'</pre><button type="button" class="mini" data-copy>Copia</button><button type="button" class="mini" data-open="'+x.id+'">Apri la scheda</button>')}
- /* il punto della giornata */
- if(/\b(il punto|punto della (giornata|situazione)|com e messa|come siamo messi|come va|riepilog|riassumi (la giornata|oggi|tutto))/.test(t)&&!lead){
-  const nu=L.filter(x=>x.st===0),a=nu.filter(x=>x.pr==='A'),og=L.filter(x=>x.rem&&x.rem.d<=0&&x.st<4),rit=og.filter(x=>x.rem.d<0),ap=L.filter(x=>x.app&&x.app[0]===0&&x.st===2),sa=L.filter(x=>x.ag===0&&x.st<4);
-  return say('<b>Il punto di oggi.</b><br>· '+nu.length+' richieste nuove ancora da chiamare, '+a.length+' con priorità A.<br>· '+og.length+' telefonate in programma'+(rit.length?', '+rit.length+' in ritardo da ieri':'')+'.<br>· '+ap.length+(ap.length===1?' appuntamento':' appuntamenti')+' oggi'+(ap.length?': '+ap.map(x=>E(x.n)+' alle '+x.app[1]).join(', '):'')+'.<br>· '+sa.length+' senza agente.'+(a.length?'<br><b>Da dove partire:</b>':''),a.sort((p,c)=>c.s-p.s))}
- /* chi segue */
- if(/chi (la |lo |li |le )?segue|di chi e|a chi e assegnat/.test(t)){
-  if(lead)return say(lead.ag?'Di <b>'+E(lead.n)+'</b> si occupa <b>'+AG[lead.ag].n+'</b>'+(AG[lead.ag].z?', che segue '+AG[lead.ag].z.replace(/^C/,'c')+'.':''):'<b>'+E(lead.n)+'</b> non ha ancora un agente.',[lead]);
-  const z=ZONE.find(z=>new RegExp('\\b'+z[0]+'\\b').test(t));
-  if(z){const k=Object.keys(ZA).find(k=>nrm(k).indexOf(z[0])>=0);return say(k?'La zona '+z[1]+' è di <b>'+AG[ZA[k]].n+'</b>, che segue '+AG[ZA[k]].z+'.':'Per '+z[1]+' non c\'è un agente fisso: le zone di Roma fuori elenco vanno a <b>'+AG[2].n+'</b>, che segue anche '+AG[2].z+'.')}}
- /* chi richiamare oggi */
- if(/(richiam|chiamare|telefonat|sentire)/.test(t)&&(/\b(oggi|adesso|ora|stamattina|stasera|subito|per prim[ao])\b/.test(t)||/^chi\b/.test(t))&&!/^quant/.test(t)){
-  const ai=findAgent(t),c=L.filter(x=>x.rem&&x.rem.d<=0&&x.st<4&&(!ai||x.ag===ai)).sort((a,b)=>a.rem.d-b.rem.d||a.rem.t.localeCompare(b.rem.t));
-  if(!c.length)return say('Oggi'+(ai?' per '+AG[ai].n:'')+' non ci sono telefonate in programma.');
-  return say((ai?AG[ai].n+' oggi ha ':'Oggi ci sono ')+'<b>'+c.length+(c.length===1?' telefonata':' telefonate')+'</b>, in ordine di orario:',c,x=>(x.rem.d<0?'in ritardo · ':'')+x.rem.t+' · '+x.pr,'le trova tutte nella vista «Oggi»')}
- /* ordina */
- if(/(ordin\w*|dal piu|dalla piu|dai piu|dalle piu|in ordine|classifica)/.test(t)){
-  const k=/valor|prezz|stim|costos|\bcar[ei]\b|grand|milion/.test(t)?'val':/recent|arriv|\bdata\b|ultim|vecchi/.test(t)?'new':/zona|quartier/.test(t)?'zona':/nome|alfabet/.test(t)?'nome':'score';
-  sortBy=k;sortAsc=/piu bass|crescent|dal meno|economic|piu vecchi|meno recent/.test(t);const pf=parseFilter(t);
-  if(k==='val')pf.kind='p';if(pf.kind)tab=pf.kind;if(tab==='s')tab='p';fPr='T';fSrc='T';
-  if(pf.fs.length){const set=pick(pf);aiSet=new Set(set.map(x=>x.id));aiLabel=pf.lab.join(', ')}else if(/proprietar|candidat|tutt/.test(t)){aiSet=null;aiLabel=''}
-  const d=data();cur=d[0]||null;go2();all();
-  return say('Fatto: '+(tab==='p'?'i proprietari':'i candidati')+' sono in ordine di <b>'+SL[k]+'</b>'+(k==='val'?(sortAsc?', dal più basso':', dal più alto'):k==='new'?(sortAsc?', dalle più vecchie':', dalle più recenti'):'')+'. In cima:',d.slice(0,3),k==='val'?x=>x.v.replace(' di euro',''):k==='new'?x=>x.w:null)}
- /* numeri */
- if(/\b(quant[ei]|numero|totale)\b/.test(t)&&!lead){
-  if(/scartat|finti|fals|spam/.test(t))return say('I contatti scartati in automatico sono <b>'+SC.length+'</b>: nomi di fantasia, telefoni incompleti o inesistenti, doppioni, email non valide. Li trova nella scheda «Scartate».');
-  if(/tempo|rispost|ci mett|veloc/.test(t))return say('Il tempo medio della prima telefonata è <b>47 minuti</b>, 18 per le priorità A. Sono numeri d\'esempio.');
-  const pf=parseFilter(t),set=pick(pf).sort((a,b)=>b.s-a.s),n=set.length,np=set.filter(x=>x.kind==='p').length,nc=n-np,cosa=E(pf.lab.join(', ').replace(/\.$/,''));
-  return say('<b>'+n+'</b> '+(pf.kind==='c'?(n===1?'candidato':'candidati'):pf.kind==='p'?(n===1?'proprietario':'proprietari'):(n===1?'richiesta':'richieste'))+(cosa?': '+cosa:pf.kind?'':' in tutto')+(!pf.kind&&np&&nc?' ('+np+' di proprietari, '+nc+' di candidati)':'')+'.',pf.fs.length&&n<=4?set:null)}
- if(/scartat|finti|fals|spam/.test(t)){tab='s';cur=null;aiSet=null;aiLabel='';go2();all();return say('Le scartate sono <b>'+SC.length+'</b>: le ho aperte nell\'elenco. Per ognuna c\'è scritto il motivo.')}
- /* la migliore */
- if(/\b(miglior|piu promettent|piu interessant|piu alt[oa]|da non perdere)/.test(t)&&!lead){const pf=parseFilter(t),set=pick(pf).filter(x=>x.st<3).sort((a,b)=>b.s-a.s).slice(0,3);
-  if(set.length)return say('Per punteggio, '+(pf.kind==='c'?'i candidati più forti tra quelli ancora aperti sono:':pf.kind==='p'?'le case più interessanti tra le richieste ancora aperte sono:':'le richieste più forti ancora aperte sono:'),set)}
- /* riassunto di una richiesta */
- if(lead&&(lf.w===2||!parseFilter(t).fs.length)){show(lead);
-  return say('<b>'+E(lead.n)+'</b> · priorità '+lead.pr+', '+lead.s+'/100 · '+stages(lead)[lead.st]+(lead.ag?' · '+AG[lead.ag].n:' · senza agente')+'<br>'+E(profilo(lead))+'<br><b>Da fare:</b> '+E(adesso(lead)),[lead],x=>'Apri la scheda')}
- /* ricerca */
- const pf=parseFilter(t);
- if(pf.fs.length||pf.kind){const set=pick(pf).sort((a,b)=>b.s-a.s),label=pf.lab.join(', ')||(pf.kind==='p'?'proprietari':'candidati');
-  if(!set.length)return say('Non trovo richieste così: '+E(((pf.kind==='c'&&pf.lab.length?'candidati ':pf.kind==='p'&&pf.lab.length?'proprietari ':'')+label).replace(/\.$/,''))+'. Provi ad allargare la ricerca.');
-  if(!pf.fs.length){aiSet=null;aiLabel='';tab=pf.kind;fPr='T';fSrc='T';cur=data()[0]||null;go2();all();return say('Ecco '+(pf.kind==='p'?'i proprietari':'i candidati')+': sono <b>'+set.length+'</b>, in ordine di '+SL[tab==='c'&&sortBy==='val'?'score':sortBy]+'. In cima:',data().slice(0,3))}
-  applySet(set,label,pf.kind);const np=set.filter(x=>x.kind==='p').length,nc=set.length-np;
-  return say('Ne ho '+(set.length===1?'trovata <b>una</b>':'trovate <b>'+set.length+'</b>')+': '+E(label.replace(/\.$/,''))+'. '+(set.length===1?'La trova anche':'Le ho filtrate anche')+' nell\'elenco'+(np&&nc?': '+np+(np===1?' proprietario':' proprietari')+' e '+nc+(nc===1?' candidato':' candidati')+', nelle due schede':'')+'.',set,pf.lab.some(l=>/sopra|sotto|tra /.test(l))?x=>x.v.replace(' di euro','')+' · '+x.pr:null)}
- say('Questa non l\'ho capita. In questa demo rispondo alle richieste d\'esempio, come quelle qui sotto; nel CRM vero l\'assistente capisce anche le frasi libere.')}
-let chatInit=false;
-function openChat(){$('chat').hidden=false;$('fab').setAttribute('aria-expanded','true');document.body.classList.add('chat-on');
- if(!chatInit){chatInit=true;$('sug').innerHTML=SUG.map(s=>'<button type="button">'+s+'</button>').join('');say('Buongiorno. Sono l\'assistente del CRM: mi scriva cosa le serve, in italiano. Qui sotto trova qualche esempio da toccare.')}
- if(innerWidth>760)$('q').focus()}
-function closeChat(){$('chat').hidden=true;$('fab').setAttribute('aria-expanded','false');document.body.classList.remove('chat-on');$('fab').focus()}
-function ask(q){q=q.trim();if(!q)return;bubble('u',E(q));const ty=document.createElement('div');ty.className='typing';ty.textContent='L\'assistente sta scrivendo…';$('msgs').appendChild(ty);$('msgs').scrollTop=$('msgs').scrollHeight;
- setTimeout(()=>{ty.remove();try{reply(q)}catch(e){say('Qualcosa è andato storto con questa richiesta. Riprovi con parole diverse.')}},520)}
-$('fab').addEventListener('click',openChat);$('chatX').addEventListener('click',closeChat);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chat').hidden)closeChat()});
-$('ask').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;$('q').value='';ask(v)});
-$('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
-$('msgs').addEventListener('click',e=>{const o=e.target.closest('[data-open]');
- if(o){const x=L.find(y=>y.id===o.dataset.open);if(!x)return;show(x);openDet();closeChat();return}
- const c=e.target.closest('[data-copy]');if(c){const p=c.parentNode.querySelector('pre');copia(p?p.textContent:'')}});
-function copia(txt){const ok=()=>toast('Testo copiato'),ko=()=>toast('Selezioni il testo e lo copi a mano');
- try{navigator.clipboard.writeText(txt).then(ok,ko)}catch(e){try{const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy')?ok():ko();a.remove()}catch(e2){ko()}}}
-/* ---- viste ---- */
-function go(v){view=v;['rich','oggi','dir','come'].forEach(k=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('det').classList.remove('open');scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
-document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
-cur=data()[0];all();
-/* voce: dove il browser la offre */
-(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('mic');if(!SR||!b)return;b.hidden=false;let r=null,on=false;const ph=$('q').placeholder;
- b.addEventListener('click',()=>{if(on){try{r.stop()}catch(e){}return}try{r=new SR()}catch(e){return}r.lang='it-IT';r.interimResults=false;r.maxAlternatives=1;on=true;b.classList.add('on');$('q').placeholder='La ascolto…';
-  r.onresult=e=>{const t=e.results[0][0].transcript;if(t)ask(t)};r.onerror=()=>toast('Non ho sentito. Controlli il permesso del microfono, oppure scriva.');r.onend=()=>{on=false;b.classList.remove('on');$('q').placeholder=ph};
-  try{r.start()}catch(e){on=false;b.classList.remove('on');$('q').placeholder=ph}})})();
-/* canale di prova */
-if(window.IDRLive){$('live').hidden=false;liveN();
- IDRLive.listen({
-  history:list=>{list.forEach(ev=>{try{ingest(fromLive(ev))}catch(e){}});if(list.length){const d=data();if(d.indexOf(cur)<0)cur=d[0]||null;all()}liveN()},
-  live:ev=>{if(ev.t==='reset'){svuota();toast('Prove svuotate');return}if(ev.t!=='lead')return;let q;try{q=fromLive(ev)}catch(e){return}toast('È arrivata una richiesta dalle pagine di prova');arrive(q)},
-  status:ok=>{$('live').classList.toggle('off',!ok);$('liveS').textContent=ok?'In ascolto':'Canale non raggiungibile'}});
- $('liveR').addEventListener('click',()=>{IDRLive.forget();IDRLive.send({t:'reset'});svuota();toast('Prove svuotate')})}
-const h=location.hash.slice(1);if(h==='oggi')go(h);
+(()=>{'use strict';
+const $=(s,r)=>(r||document).querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n||80),N=(v,a,b)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):a};
+const LV=window.IDRLive,DAY=864e5;
+
+/* ---------- persone e zone ---------- */
+const AG={dir:{n:'Direzione',s:'DZ',r:'Direzione di via Dora',z:'Vede tutti i contatti, li assegna agli agenti e controlla il lavoro.'},
+  marta:{n:'Marta B.',s:'MB',r:'Agente immobiliare',z:'Parioli · Pinciano · Trieste · Coppedè'},
+  luca:{n:'Luca R.',s:'LR',r:'Agente immobiliare',z:'Centro storico · Prati · Flaminio'},
+  giorgio:{n:'Giorgio P.',s:'GP',r:'Agente immobiliare',z:'Vigna Clara · Camilluccia · Balduina · fuori Roma'},
+  elena:{n:'Elena S.',s:'ES',r:'Consulente immobiliare',z:'Trastevere · Aventino · Testaccio · EUR'}},AK=['marta','luca','giorgio','elena'];
+const CAPAG={marta:'00197 00198 00199 00161 00162',luca:'00186 00187 00184 00185 00192 00193 00195 00196',giorgio:'00191 00135 00136 00189 00141',elena:'00153 00152 00144 00183 00179 00181 00178 00154 00165'};
+const ZKW={marta:/pariol|pincian|triest|salari|copped|nomentan|bologna/i,luca:/centro|spagna|popolo|trident|navona|pantheon|trevi|prati|flamini|monti|borgo/i,giorgio:/vigna|francia|fleming|camilluc|balduin|monte mario|cassia|cortina|capri|ercole|cervo|milano|firenze|fuori/i,elena:/trastev|aventin|saba|testacc|eur|giovanni|appi|ostiens|garbatel|monteverd/i};
+function sugg(c){const cap=c.casa&&c.casa.cap||'',z=(c.casa&&c.casa.zona||'')+' '+(c.zona||'');for(const k of AK)if(cap&&CAPAG[k].indexOf(cap)>=0)return k;for(const k of AK)if(ZKW[k].test(z))return k;return cap&&!/^001/.test(cap)?'giorgio':'marta'}
+
+/* ---------- date ---------- */
+const d0=t=>{const d=new Date(t==null?Date.now():t);d.setHours(0,0,0,0);return d.getTime()},at=(g,h,m)=>d0()+g*DAY+(h==null?10:h)*36e5+(m||0)*6e4;
+const GS=['dom','lun','mar','mer','gio','ven','sab'],MS=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const hm=t=>{const d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
+function dl(t){const n=Math.round((d0(t)-d0())/DAY),d=new Date(t);return n===0?'oggi':n===1?'domani':n===-1?'ieri':GS[d.getDay()]+' '+d.getDate()+' '+MS[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')}
+const dt=t=>dl(t)+' alle '+hm(t),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+const ts=(ds,hs)=>{const a=String(ds||'').split('-'),b=String(hs||'10:00').split(':');const d=new Date(+a[0],+a[1]-1,+a[2],+b[0]||0,+b[1]||0);return isNaN(d)?null:d.getTime()};
+
+/* ---------- esiti ---------- */
+const ES={nr:{l:'Non risponde',st:'Da richiamare'},ri:{l:'Da richiamare',st:'Da richiamare',q:1},ap:{l:'Appuntamento fissato',st:'Appuntamento',q:1},so:{l:'Sopralluogo fatto',st:'Sopralluogo fatto'},aa:{l:'Ha un incarico con un\'altra agenzia',st:'Con altra agenzia',sc:1},in:{l:'Incarico acquisito',st:'Incarico acquisito'},ni:{l:'Non interessato',st:'Non interessato'},
+  co:{l:'Colloquio fissato',st:'Colloquio fissato',q:1},cf:{l:'Colloquio fatto',st:'Colloquio fatto'},ok:{l:'Inserito in squadra',st:'Inserito'}};
+const ESP=['nr','ri','ap','so','aa','in','ni'],ESC=['nr','ri','co','cf','ok','ni'];
+
+/* ---------- dati d'esempio ---------- */
+function seed(){
+  const y=new Date().getFullYear(),jy=Date.now()<new Date(y,6,1).getTime()?y-1:y,J=(g,h)=>new Date(jy,5,g,h,15).getTime();
+  const K=(z,v,t,c,m)=>[['Zona',z,25],['Valore',v,25],['Tempi',t,25],['La casa',c,10],['Motivo',m,15]];
+  const em=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').trim().replace(/ +/g,'.')+'@email.it';
+  const casa=(tipo,mq,loc,piano,piani,eta,stato,bagni,plus,via,civ,cap,zona,citta)=>({tipo,mq,loc,piano,piani,eta,stato,bagni,plus,note:'',via,civ,cap,citta:citta||'Roma',zona});
+  const p=(id,nome,tel,ag,ca,o,log)=>Object.assign({id,kind:'p',nome,tel,email:em(nome),src:'vendere',ag,casa:ca,log:log||[],fake:'',can:'Email',quando:'Mattina'},o);
+  const x=(id,nome,tel,ag,tipo,fonte,zona,nota,t,log)=>({id,kind:tipo==='Proprietario'?'p':'x',tipo,nome,tel,email:'',src:'agente',srcBy:ag,fonte,zona,nota,ag,ts:t,log:log||[],fake:''});
+  const c=(id,nome,tel,o,cand,log)=>Object.assign({id,kind:'c',nome,tel,email:em(nome),src:'carriere',ag:null,cand,log:log||[],fake:''},o);
+  const A=(t,ag)=>({ts:t,by:'dir',es:'as',ag}),L=(t,by,es,o)=>Object.assign({ts:t,by,es},o||{});
+  const nw=Date.now(),og=(h,m)=>{const t=at(0,h,m||0);if(t>nw+12e5)return t;if(new Date(nw).getHours()<19)return Math.ceil((nw+(h-8)*15*6e4)/3e5)*3e5;return at(1,h,m||0)};
+  return [
+   p('S01','Giulia Ferri','339 480 1122',null,casa('Appartamento',180,'5','4','5','Oltre 50 anni','Ristrutturato','2',['Ascensore','Terrazzo','Box auto'],'Viale Parioli','12','00197','Parioli · Pinciano'),{ts:at(0,9,12),tempi:'Appena possibile',motivo:'Voglio vendere',val:'1,72 – 1,98 milioni di euro',k:K(25,25,25,7,13)}),
+   p('S02','Valentina Sartori','347 221 9080',null,casa('Appartamento',120,'4','2','6','Da 31 a 50 anni','Buono','2',['Ascensore','Balcone'],'Via Cola di Rienzo','48','00192','Prati'),{ts:at(0,8,40),tempi:'Nei prossimi 6 mesi',motivo:'Devo comprare un\'altra casa',quando:'Pomeriggio',val:'860.000 – 990.000 €',k:K(25,22,20,7,13)}),
+   p('S03','Alberto Conti','335 610 4471','marta',casa('Appartamento',210,'Più di 5','6','6','Oltre 50 anni','Ristrutturato','3',['Ascensore','Terrazzo','Posto auto'],'Via Archimede','91','00197','Parioli · Pinciano'),{ts:at(-10,11,5),tempi:'Nei prossimi 6 mesi',motivo:'Voglio vendere',val:'2,05 – 2,36 milioni di euro',k:K(25,25,20,10,15)},
+     [A(at(-10,11,20),'marta'),L(at(-10,15,0),'marta','ap',{q:at(-7,10,30),nota:'Gentile, vuole capire il valore prima di decidere.'}),L(at(-7,12,0),'marta','so',{nota:'Casa molto bella, ultimo piano con terrazzo. Chiede 2,3.'}),L(at(-6,17,30),'marta','ri',{q:og(11),nota:'Ne parla con la moglie, risentirci la prossima settimana.'})]),
+   p('S04','Marco De Santis','328 770 1456','marta',casa('Appartamento',95,'3','1','5','Da 31 a 50 anni','Da ristrutturare','1',['Balcone'],'Corso Trieste','150','00198','Trieste · Salario · Coppedè'),{ts:at(-5,18,2),tempi:'Entro 1 anno',motivo:'Una successione o una divisione',quando:'Sera',val:'490.000 – 565.000 €',k:K(25,9,12,4,11)},
+     [A(at(-5,18,30),'marta'),L(at(-4,10,10),'marta','nr'),L(at(-3,18,40),'marta','nr'),L(at(-2,19,5),'marta','ri',{q:at(-1,17,0),nota:'Risponde la sorella: richiamare lui dopo le 17.'})]),
+   p('S05','Federica Gallo','349 115 6230','marta',casa('Appartamento',140,'5','3','4','Oltre 50 anni','Buono','2',['Ascensore','Balcone','Box auto'],'Via Po','25','00198','Trieste · Salario · Coppedè'),{ts:at(-4,9,30),tempi:'Appena possibile',motivo:'Devo comprare un\'altra casa',val:'910.000 – 1,05 milioni di euro',k:K(25,22,25,7,13)},
+     [A(at(-4,9,45),'marta'),L(at(-3,11,0),'marta','ap',{q:at(0,16,30),nota:'Sopralluogo: ci sarà anche il marito.'})]),
+   x('S06','Paola Rinaldi','338 902 7715','marta','Proprietario','Cartello','Via Salaria 280','Ha chiamato dal cartello di via Salaria: ha un attico nello stesso palazzo.',at(-20,12,0),
+     [L(at(-20,12,10),'marta','ri',{q:at(-15,10,0)}),L(at(-15,10,20),'marta','aa',{sc:d0()+38*DAY,ag2:'un\'agenzia di zona',nota:'Incarico in esclusiva fino a gennaio. Non è contenta: poche visite.'})]),
+   p('S07','Stefano Moretti','333 418 2209','luca',casa('Appartamento',160,'5','2','4','Oltre 50 anni','Buono','2',['Ascensore'],'Via Giulia','80','00186','Centro storico'),{ts:J(12,16),tempi:'Nei prossimi 2 anni',motivo:'Desidero conoscerne il valore',val:'1,71 – 1,97 milioni di euro',k:K(25,25,7,7,4)},
+     [A(J(12,17),'luca'),L(J(15,10),'luca','ni',{nota:'Per ora non è interessato a vendere: voleva solo conoscere il valore.'}),L(J(30,11),'luca','ri',{q:og(10),nota:'Risentito: dice di richiamarlo a fine anno, forse vende nel nuovo anno.'})]),
+   p('S08','Chiara Bassi','340 556 1187','luca',casa('Appartamento',110,'4','5','5','Da 16 a 30 anni','Ristrutturato','2',['Ascensore','Terrazzo'],'Via Crescenzio','19','00193','Prati · Borgo'),{ts:at(-16,10,0),tempi:'Appena possibile',motivo:'Voglio vendere',val:'940.000 – 1,08 milioni di euro',k:K(25,22,25,10,15)},
+     [A(at(-16,10,20),'luca'),L(at(-15,9,30),'luca','ap',{q:at(-13,15,0)}),L(at(-13,16,30),'luca','so',{nota:'Attico curato, terrazzo a livello.'}),L(at(-8,12,0),'luca','in',{nota:'Incarico in esclusiva firmato, 6 mesi.'})]),
+   x('S09','Roberto Fabbri','366 230 9954','luca','Acquirente','Visita a una casa','Cerca in Prati','Ha visto l\'attico di via Crescenzio: cerca 120 m² in Prati, fino a 1,1 milioni. Ha una casa da vendere a Monteverde.',at(-6,17,0),
+     [L(at(-6,17,10),'luca','ri',{q:at(2,10,0),nota:'Richiamarlo quando entra un altro attico in Prati.'})]),
+   p('S10','Anna Marchetti','329 874 3301','giorgio',casa('Appartamento',150,'5','1','3','Da 31 a 50 anni','Buono','2',['Giardino privato','Box auto'],'Via di Vigna Stelluti','200','00191','Vigna Clara · Fleming'),{ts:at(-3,15,10),tempi:'Nei prossimi 6 mesi',motivo:'Voglio vendere',val:'1,01 – 1,16 milioni di euro',k:K(25,22,20,10,15)},
+     [A(at(-3,15,30),'giorgio'),L(at(-2,10,0),'giorgio','ap',{q:at(1,10,0),nota:'Sopralluogo domani mattina.'})]),
+   p('S11','Lorenzo Orsini','348 660 0127','giorgio',casa('Villa',320,'Più di 5','','3','Da 16 a 30 anni','Ristrutturato','Più di 3',['Giardino privato','Box auto','Terrazzo'],'Via del Castello','7','32043','Cortina d\'Ampezzo','Cortina d\'Ampezzo'),{ts:at(-2,20,15),tempi:'Entro 1 anno',motivo:'Voglio vendere',quando:'Pomeriggio',val:'4,26 – 4,90 milioni di euro',k:K(25,25,12,10,15)},
+     [A(at(-1,9,0),'giorgio'),L(at(-1,15,30),'giorgio','nr',{q:og(15)})]),
+   p('S12','Luigi Pace','331 209 4478','giorgio',casa('Appartamento',85,'3','2','7','Da 31 a 50 anni','Buono','1',['Ascensore','Balcone'],'Via della Balduina','96','00136','Balduina'),{ts:at(-18,11,0),tempi:'Tra oltre 2 anni',motivo:'Desidero conoscerne il valore',val:'395.000 – 455.000 €',k:K(16,9,4,7,4)},
+     [A(at(-18,11,30),'giorgio'),L(at(-17,10,0),'giorgio','ni',{nota:'Solo curiosità, non vende.'})]),
+   p('S13','Silvia Greco','345 778 2016','elena',casa('Appartamento',75,'3','3','4','Oltre 50 anni','Ristrutturato','1',['Balcone'],'Via della Scala','33','00153','Trastevere · Aventino · Testaccio'),{ts:at(-6,9,0),tempi:'Appena possibile',motivo:'Voglio vendere',val:'610.000 – 700.000 €',k:K(25,18,25,7,15)},
+     [A(at(-6,9,20),'elena'),L(at(-5,12,0),'elena','ap',{q:at(-2,11,0)}),L(at(-2,12,30),'elena','so',{q:og(12),nota:'Da preparare la valutazione scritta: la aspetta per oggi.'})]),
+   p('S14','Davide Riva','339 004 5562','elena',casa('Appartamento',130,'4','6','8','Da 16 a 30 anni','Buono','2',['Ascensore','Terrazzo','Posto auto'],'Viale Europa','140','00144','EUR'),{ts:at(-30,10,0),tempi:'Nei prossimi 6 mesi',motivo:'Voglio vendere',val:'625.000 – 720.000 €',k:K(25,18,20,10,15)},
+     [A(at(-30,10,30),'elena'),L(at(-29,16,0),'elena','aa',{sc:d0()+20*DAY,ag2:'un\'altra agenzia dell\'EUR',nota:'Incarico non in esclusiva, scade tra poco. Disponibile a parlarne alla scadenza.'})]),
+   x('S15','Teresa Lombardi','320 441 7789','elena','Proprietario','Passaparola','Testaccio, via Marmorata','Me l\'ha segnalata la signora Greco: ha un trilocale a Testaccio, forse vende in primavera.',at(-1,18,30),[]),
+   c('S20','Carla Bianchi','339 480 2211',{ts:at(-2,10,0),k:[['Abilitazione',20,20],['Esperienza',16,20],['Acquisizioni',14,15],['Vendite',9,15],['Partita IVA',10,10],['Zone',5,5],['Cosa porta',15,15]]},{ruolo:'Agente immobiliare',anni:8,acq:14,vend:9,sq:0,abil:'Sì',iva:'Sì',zone:['Parioli e Pinciano','Trieste, Salario e Coppedè'],porta:'Seguo una ventina di proprietari tra Parioli e Coppedè, tre incarichi in corso.',cv:'CV-Carla-Bianchi.pdf',giorno:'gio 10 dic'},
+     [L(at(-1,11,0),'dir','co',{q:at(6,11,0),nota:'Colloquio in via Dora con la direzione.'})]),
+   c('S21','Simone Vitale','347 905 6612',{ts:at(0,7,50),k:[['Abilitazione',20,20],['Esperienza',20,20],['Acquisizioni',15,15],['Vendite',12,15],['Partita IVA',10,10],['Zone',5,5],['Squadra',12,15]]},{ruolo:'Team manager',anni:12,acq:22,vend:12,sq:4,abil:'Sì',iva:'Sì',zone:['Prati e Flaminio','Centro storico, Piazza di Spagna e Piazza Navona'],porta:'Porto quattro consulenti con cui lavoro da tre anni.',cv:'',giorno:'ven 11 dic'},[]),
+   c('S22','Martina Leone','333 118 4420',{ts:at(-3,21,0),k:[['Abilitazione',10,20],['Esperienza',4,20],['Partita IVA',4,10],['Zone',2.5,5],['Cosa porta',8,15]]},{ruolo:'Consulente immobiliare',anni:2,acq:0,vend:0,sq:0,abil:'In corso',iva:'No, ma sono disponibile ad aprirla',zone:['EUR'],porta:'Vengo dalla vendita di auto.',cv:'',giorno:'lun 14 dic'},
+     [L(at(-1,10,30),'dir','nr')]),
+   Object.assign(p('S30','Pippo Pluto','333 1234567',null,casa('Appartamento',100,'3','2','4','Oltre 50 anni','Buono','1',[],'Via Roma','1','00100','Roma'),{ts:at(-1,23,10),tempi:'Appena possibile',motivo:'',val:'',k:K(16,9,25,4,8)}),{fake:'Nome di fantasia'}),
+   Object.assign(p('S31','Mario Rossi','333 3333333',null,casa('Villa',400,'Più di 5','','2','Nuovo / fino a 5 anni','Ristrutturato','3',['Giardino privato'],'Via Appia','10','00178','Appio Claudio'),{ts:at(-2,2,40),tempi:'Appena possibile',motivo:'',val:'',k:K(16,25,25,10,8)}),{fake:'Telefono inesistente: 333 3333333'})
+  ]}
+
+/* ---------- stato ---------- */
+let C=[],EV=[],IDS={},ME=null,tab='cont',cur=null,fK='p',fQ='',fA='',fS='',LF={},aiOpen=false,fresh={},online=null;
+const by=id=>C.find(c=>c.id===id);
+function fromLead(ev){const d=ev.d||{};
+  const c={id:ev.id,ts:ev.ts,nome:S(d.nome,40),tel:S(d.tel,24),email:S(d.email,60),log:[],ag:null,fake:'',live:1};
+  c.k=(Array.isArray(d.k)?d.k:[]).slice(0,8).map(r=>[S(r&&r[0],16),N(r&&r[1],0,25),N(r&&r[2],1,25)]);
+  if(ev.kind==='c'){c.kind='c';c.src='carriere';c.cand={ruolo:S(d.ruolo,30),anni:N(d.anni,0,60),acq:N(d.acq,0,999),vend:N(d.vend,0,999),sq:N(d.sq,0,99),abil:S(d.abil,12),iva:S(d.iva,40),zone:(Array.isArray(d.zone)?d.zone:[]).slice(0,8).map(z=>S(z,50)),porta:S(d.porta,400),cv:S(d.cv,60),giorno:S(d.giorno,16)}}
+  else{c.kind='p';c.src='vendere';c.casa={tipo:S(d.tipo,24),mq:N(d.mq,0,5000),loc:S(d.loc,10),piano:S(d.piano,16),piani:S(d.piani,12),eta:S(d.eta,24),stato:S(d.stato,24),bagni:S(d.bagni,10),plus:(Array.isArray(d.plus)?d.plus:[]).slice(0,8).map(z=>S(z,20)),note:S(d.note,300),via:S(d.via,60),civ:S(d.civ,8),cap:S(d.cap,5).replace(/\D/g,''),citta:S(d.citta,40),zona:S(d.zona,50)};
+    c.tempi=S(d.tempi,30);c.motivo=S(d.motivo,40);c.quando=S(d.quando,12);c.val=S(d.v,60);c.can=d.can==='SMS'?'SMS':'Email'}
+  if(!c.nome)return null;
+  let why=LV?LV.check(c.nome,c.tel,c.email):'';
+  if(!why&&LV){const g=LV.digits(c.tel),o=C.find(x=>!x.fake&&x.kind===c.kind&&LV.digits(x.tel)===g);if(o)why='Doppione: stesso telefono di '+o.nome}
+  c.fake=why;return c}
+function fromAdd(ev){const d=ev.d||{},tipo=['Proprietario','Acquirente','Altro'].indexOf(d.tipo)>=0?d.tipo:'Proprietario',b=AG[ev.by]?ev.by:'dir';
+  const c={id:ev.id,ts:ev.ts,kind:tipo==='Proprietario'?'p':'x',tipo,nome:S(d.nome,40),tel:S(d.tel,24),email:S(d.email,60),src:'agente',srcBy:b,fonte:S(d.fonte,30),zona:S(d.zona,80),nota:S(d.nota,400),ag:b!=='dir'?b:(AK.indexOf(d.ag)>=0?d.ag:null),log:[],fake:'',live:1};
+  return c.nome?c:null}
+function derive(c){c.st=c.kind==='c'?'Nuova candidatura':c.ag?'Nuovo':'Da assegnare';c.rem=null;c.app=null;c.scad=null;c.ag2='';c.tent=0;c.last=null;
+  c.log.forEach(l=>{if(!ES[l.es])return;c.last=l;c.st=ES[l.es].st;c.rem=null;
+    if(l.es==='nr'){c.tent++;c.rem=l.q||d0(l.ts)+DAY+10*36e5}
+    else if(l.es==='ri')c.rem=l.q||null;
+    else if(l.es==='ap'||l.es==='co')c.app=l.q||null;
+    else if(l.es==='so'||l.es==='cf'){c.app=null;c.rem=l.q||d0(l.ts)+DAY+10*36e5}
+    else if(l.es==='aa'){c.app=null;c.scad=l.sc||null;c.ag2=l.ag2||'';c.rem=l.sc?Math.max(d0(l.sc)-30*DAY,d0(l.ts)+DAY)+10*36e5:null}
+    else c.app=null});
+  const k=c.k||[];c.score=k.length?Math.round(k.reduce((a,r)=>a+r[1],0)*100/Math.max(1,k.reduce((a,r)=>a+r[2],0))):null;
+  c.prio=c.score==null?'':c.score>=75?'a':c.score>=50?'b':'c';
+  if(c.fake)c.st='Scartata'}
+function build(){C=seed();const m={};C.forEach(c=>m[c.id]=c);
+  EV.sort((a,b)=>a.ts-b.ts).forEach(ev=>{let c;
+    if(ev.t==='lead'||ev.t==='add'){c=ev.t==='lead'?fromLead(ev):fromAdd(ev);if(c&&!m[c.id]){C.push(c);m[c.id]=c}}
+    else if(ev.t==='assign'){c=m[ev.c];if(c&&c.kind!=='c'&&(AK.indexOf(ev.ag)>=0||ev.ag===null)){c.ag=ev.ag;c.log.push({ts:ev.ts,by:AG[ev.by]?ev.by:'dir',es:'as',ag:ev.ag})}}
+    else if(ev.t==='log'){c=m[ev.c];if(c&&ES[ev.es])c.log.push({ts:ev.ts,by:AG[ev.by]?ev.by:'dir',es:ev.es,q:ev.q?N(ev.q,0,4e12):null,sc:ev.sc?N(ev.sc,0,4e12):null,ag2:S(ev.ag2,50),nota:S(ev.nota,400)})}});
+  C.forEach(derive)}
+function send(ev){const p=LV?LV.send(ev):Promise.resolve(false);if(!ev.id){ev.id='X'+Date.now();ev.ts=Date.now()}IDS[ev.id]=1;EV.push(ev);build();return p}
+const mine=()=>C.filter(c=>ME==='dir'?true:(c.ag===ME&&!c.fake&&c.kind!=='c'));
+const due=c=>!c.fake&&c.rem&&c.rem<d0()+DAY,late=c=>due(c)&&c.rem<Date.now()-36e5,isInc=c=>c.last&&c.last.es==='in';
+const sub=c=>c.kind==='c'?(c.cand.ruolo+' · '+c.cand.anni+' anni di esperienza'):c.casa?(c.casa.via+' '+c.casa.civ+' · '+(c.casa.zona||c.casa.citta)):((c.tipo||'Contatto')+' · '+(c.zona||c.fonte||''));
+const src=c=>c.src==='vendere'?'Dalla pagina Vendere':c.src==='carriere'?'Dalla pagina Lavora con noi':'Aggiunto da '+(AG[c.srcBy]||AG.dir).n+(c.fonte?' · '+c.fonte:'');
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+/* ---------- la prossima mossa (AI) ---------- */
+function mossa(c){const e=c.last&&c.last.es,pa=c.app&&c.app<Date.now()-2*36e5;
+  if(c.fake)return{t:'Scartata dal controllo automatico: '+c.fake+'. Non ha ricevuto la valutazione e non va richiamata.'};
+  if(c.kind==='c'){
+    if(!e)return{t:'Candidatura nuova: la legge la Direzione. Chiamare e fissare il colloquio in via Dora'+(c.cand.giorno?' (ha scelto '+c.cand.giorno+')':'')+'.'};
+    if(e==='co')return{t:pa?'Il colloquio era '+dt(c.app)+': registri com\'è andato.':'Colloquio in via Dora '+dt(c.app)+'.'};
+    if(e==='cf')return{t:'Colloquio fatto: decidere l\'inserimento e il tutor dell\'Academy.'};
+    if(e==='ok')return{t:'Inserito in squadra: creare il suo accesso al CRM.'}}
+  if(!c.ag&&!e)return{t:'Da assegnare a un agente. Il più adatto per zona: '+AG[sugg(c)].n,a:sugg(c)};
+  if(!e)return{t:'Prima telefonata '+(c.prio==='a'?'entro un\'ora: è una priorità A':c.prio==='b'?'in giornata':'entro domani')+'.'+(c.quando?' Preferisce essere richiamata di '+c.quando.toLowerCase()+'.':'')};
+  if(e==='nr')return{t:'Non ha risposto '+(c.tent>1?c.tent+' volte':'una volta')+'. Riprovare '+dt(c.rem)+(c.tent>=2?' e, intanto, mandare un messaggio WhatsApp.':'.')};
+  if(e==='ri')return{t:c.rem?(late(c)?'In ritardo: andava richiamato '+dt(c.rem)+'.':'Da richiamare '+dt(c.rem)+'.'):'Da richiamare: manca la data.'};
+  if(e==='ap')return{t:pa?'L\'appuntamento era '+dt(c.app)+': registri com\'è andata.':'Appuntamento '+dt(c.app)+'. Portare la valutazione e le compravendite della zona.'};
+  if(e==='so')return{t:'Sopralluogo fatto. Presentare la valutazione e proporre l\'incarico'+(c.rem?' ('+dt(c.rem)+')':'')+'.'};
+  if(e==='aa')return{t:'Ha un incarico con '+(c.ag2||'un\'altra agenzia')+(c.scad?' fino a '+dl(c.scad):'')+'.'+(c.rem?' Richiamare '+dl(c.rem)+', prima della scadenza.':'')};
+  if(e==='in')return{t:'Incarico acquisito. Prossimo passo: fotografie, video e pubblicazione.'};
+  return{t:'Non interessato: nessuna azione. Resta in archivio, con tutta la cronologia.'}}
+function spunti(c){const d=[],o=[];
+  if(c.kind==='c'){if(!/^s/i.test(c.cand.abil))d.push('A che punto è l\'abilitazione, e quando conta di averla?');if(!/^s/i.test(c.cand.iva))d.push('Quando pensa di aprire la partita IVA?');if(c.cand.ruolo==='Team manager')d.push('Chi sono le persone che porta con sé, e con quale ruolo?');d.push('Su quali zone lavora oggi, e da quanto tempo?');d.push('Di quale incarico va più fiero, e perché?');if(!c.cand.cv)o.push('Non ha allegato il curriculum: chiederlo prima del colloquio.')}
+  else if(c.kind==='x'){d.push('Che cosa cerca esattamente: zona, metratura, piano?');d.push('Ha una casa da vendere per comprare?');d.push('Entro quando vorrebbe concludere?');o.push('Un acquirente con una casa da vendere è anche un possibile incarico.')}
+  else{d.push({"Devo comprare un'altra casa":'Ha già individuato la casa da comprare, o sta ancora cercando?','Una successione o una divisione':'Quanti sono gli eredi, e sono tutti d\'accordo sulla vendita?','Desidero conoscerne il valore':'Che cosa la porterebbe a vendere, se il valore fosse quello giusto?'}[c.motivo]||'L\'ha già fatta valutare da altri? A che cifra?');
+    d.push(c.tempi==='Appena possibile'?'C\'è una data entro cui deve aver venduto?':/2 anni/.test(c.tempi||'')?'Che cosa potrebbe anticipare i tempi?':'Da cosa dipendono i tempi che ha indicato?');
+    d.push(c.casa&&/ristrutturare/i.test(c.casa.stato)?'La venderebbe com\'è, o pensa a dei lavori prima?':'Oggi la casa è libera, abitata o affittata?');
+    d.push('C\'è già un incarico con un\'altra agenzia? Quando scade?');
+    if(c.motivo==="Devo comprare un'altra casa")o.push('Vende e compra: sono due operazioni. Portare al sopralluogo le case in portafoglio adatte.');
+    if(c.motivo==='Una successione o una divisione')o.push('Successione: verificare chi firma l\'incarico.');
+    if(/milioni/.test(c.val||'')&&parseFloat((c.val||'').replace(',','.'))>=2)o.push('Sopra i 2 milioni: avvisare la Direzione prima del sopralluogo.');
+    if(c.scad)o.push('Incarico con un\'altra agenzia fino a '+dl(c.scad)+': non proporre l\'incarico prima.')}
+  return{d:d.slice(0,4),o}}
+const wa=c=>'https://wa.me/39'+(LV?LV.digits(c.tel):c.tel.replace(/\D/g,''))+'?text='+encodeURIComponent('Buongiorno '+c.nome.split(' ')[0]+', sono '+(ME==='dir'?'la Direzione':AG[ME].n.split(' ')[0])+' di Immobildream. '+(c.kind==='c'?'La contatto per la sua candidatura: quando possiamo sentirci per fissare il colloquio in via Dora?':c.casa?'La contatto per la valutazione della sua casa in '+c.casa.via+': quando preferisce che la richiami?':'Quando preferisce che la richiami?'));
+
+/* ---------- note scritte a parole: l'AI capisce esito e data ---------- */
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),MSL=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],GSL=['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato'];
+function gg(day,mon){const n=new Date();let t=new Date(n.getFullYear(),mon==null?n.getMonth():mon,day);if(t.getTime()<d0())t=mon==null?new Date(n.getFullYear(),n.getMonth()+1,day):new Date(n.getFullYear()+1,mon,day);return Math.round((d0(t.getTime())-d0())/DAY)}
+function quando(t){let d=null,m;const MR='(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)';
+  if(/dopodomani/.test(t))d=2;else if(/\bdomani\b/.test(t))d=1;else if(/\b(oggi|stasera|stamattina|piu tardi)\b/.test(t))d=0;
+  else if(m=t.match(/tra (\d+|un|una|due|tre|quattro) (giorn|settiman|mes)/))d=({un:1,una:1,due:2,tre:3,quattro:4}[m[1]]||+m[1])*(m[2]==='giorn'?1:m[2]==='settiman'?7:30);
+  else if(m=t.match(new RegExp('\\b(\\d{1,2}) (?:di )?'+MR)))d=gg(+m[1],MSL.indexOf(m[2]));
+  else if(m=t.match(new RegExp('\\b(fine|meta|inizio|a|ad|in|entro|dopo|fino a) '+MR)))d=gg(m[1]==='fine'?28:m[1]==='meta'?15:1,MSL.indexOf(m[2]));
+  else if(m=t.match(/\b(?:il|al|per il|fino al) (\d{1,2})\b/))d=gg(+m[1],null);
+  else if(/fine anno|dopo le feste|anno nuovo|nuovo anno/.test(t))d=gg(8,0);
+  else{const i=GSL.findIndex(g=>t.indexOf(g)>=0);if(i>=0)d=(i-new Date().getDay()+7)%7||7}
+  const h=t.match(/\b(?:alle|all'|ore|h)\s*(\d{1,2})(?:[:.,](\d{2}))?/);return{d,h:h&&+h[1]>=7&&+h[1]<=21?[+h[1],+(h[2]||0)]:null}}
+function leggi(c,v){const t=nrm(v),w=quando(t),T=g=>at(g,w.h?w.h[0]:10,w.h?w.h[1]:0),cand=c.kind==='c';
+  if(!cand&&/altra agenzia|altre agenzie|incarico (con|a|ad|all) |esclusiva (con|a|ad) |gia (dato|affidat)/.test(t))return{es:'aa',sc:w.d!=null?at(w.d,0):null};
+  if(!cand&&/incarico (firmat|pres|acquisit|nostro)|ci (da|ha dato) l.?incarico|ha firmato|firma l.?incarico/.test(t))return{es:'in'};
+  if(/non (e |sono |sembra )?(piu )?interessat|ha gia venduto|non vende\b|ha cambiato idea|lascia(mo)? perdere|ha rinunciat/.test(t))return{es:'ni'};
+  if(cand&&/inserit|parte con noi|comincia|entra in squadra/.test(t))return{es:'ok'};
+  if(/(sopralluogo|colloquio|visita) fatt|ho visto la casa|visto l.?appartamento|sono stat[oa] (a|da|in)/.test(t))return{es:cand?'cf':'so',q:w.d!=null?T(w.d):null};
+  if(/(sopralluogo|appuntamento|colloquio|visita|ci vediamo|passo io|fissat)/.test(t)&&w.d!=null)return{es:cand?'co':'ap',q:T(w.d)};
+  if(/non rispond|non ha rispost|segreteria|occupat|irraggiungibil|squilla|staccat/.test(t))return{es:'nr',q:w.d!=null?T(w.d):null};
+  if(/richiam|risent|ricontatt|ci pensa|deve pensarci|ne parla|piu avanti|dopo le feste|fine anno/.test(t)||w.d!=null)return{es:'ri',q:T(w.d!=null?w.d:2)};
+  return null}
+
+/* ---------- disegno ---------- */
+function head(){const a=AG[ME];$('#me').innerHTML='<span class="av'+(ME==='dir'?' dz':'')+'">'+a.s+'</span><div><b>'+E(a.n)+'</b><small>'+E(a.r)+'</small></div><button type="button" data-a="out"><span class="lg">Cambia accesso</span><span class="sm">Esci</span></button>';
+  $('#aiw').textContent=ME==='dir'?'Vede tutti i contatti dell\'ufficio':'Vede solo i contatti di '+a.n}
+function tabs(){const m=mine(),nd=m.filter(due).length,na=C.filter(c=>!c.ag&&!c.fake&&c.kind!=='c'&&!c.last).length;
+  const T=ME==='dir'?[['cont','Contatti',na,'w'],['oggi','Oggi',nd,''],['team','Agenti',AK.length,'']]:[['cont','I miei contatti',m.length,''],['oggi','Oggi',nd,nd?'w':'']];
+  $('#tabs').innerHTML=T.map(t=>'<button type="button" role="tab" data-a="tab" data-v="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+(t[2]?'<b class="'+(t[3]&&t[2]?t[3]:'')+'">'+t[2]+'</b>':'')+'</button>').join('')}
+function render(){if(!ME){$('#login').hidden=false;$('#app').hidden=true;return}
+  $('#login').hidden=true;$('#app').hidden=false;head();tabs();({cont:vCont,oggi:vOggi,team:vTeam}[tab]||vCont)();aiq()}
+function chips(c){let h='';if(c.fake)return'<i class="chip w">Scartata</i>';
+  const w=c.st==='Da assegnare'||late(c);h+='<i class="chip '+(w?'w':isInc(c)?'a':c.st==='Non interessato'?'c':'n')+'">'+E(late(c)?'In ritardo':c.st)+'</i>';return h}
+function row(c,extra){const sc=c.fake?'<span class="sc x">!</span>':c.score!=null?'<span class="sc '+c.prio+'">'+c.score+'</span>':'<span class="sc m">'+E(ini(c.nome))+'</span>';
+  const when=extra||(c.app&&c.app>d0()?dt(c.app):c.rem?dt(c.rem):c.last?dl(c.last.ts):dl(c.ts));
+  return'<button type="button" class="row'+(c.id===cur?' on':'')+(fresh[c.id]?' new':'')+'" data-a="open" data-id="'+E(c.id)+'">'+sc+'<span><b>'+E(c.nome)+'</b><small>'+E(sub(c))+'</small>'+(ME==='dir'&&c.kind!=='c'&&!c.fake?'<small>'+(c.ag?'Seguito da '+E(AG[c.ag].n):'Nessun agente')+'</small>':'')+'</span><span class="rr">'+chips(c)+'<small>'+E(when)+'</small></span></button>'}
+function listed(){let a=mine();
+  if(ME==='dir')a=a.filter(c=>fK==='s'?c.fake:fK==='c'?(c.kind==='c'&&!c.fake):(c.kind!=='c'&&!c.fake));
+  if(fA)a=a.filter(c=>fA==='-'?!c.ag:c.ag===fA);
+  if(fS==='da')a=a.filter(c=>!c.ag&&!c.last);else if(fS==='og')a=a.filter(due);else if(fS==='ap')a=a.filter(c=>c.app&&c.app>d0());else if(fS==='in')a=a.filter(isInc);else if(fS==='sc')a=a.filter(c=>c.scad&&c.scad<d0()+45*DAY);
+  const q=nrm(fQ.trim());if(q)a=a.filter(c=>nrm(c.nome+' '+sub(c)+' '+c.tel).indexOf(q)>=0);
+  const w=c=>(!c.ag&&!c.last&&c.kind!=='c'?0:late(c)?1:due(c)?2:c.app&&c.app>d0()&&c.app<d0()+2*DAY?3:c.st==='Non interessato'?9:5);
+  return a.sort((x,y)=>w(x)-w(y)||(y.score||0)-(x.score||0)||y.ts-x.ts)}
+function rList(){const a=listed(),el=$('#lst');if(!el)return;
+  if(matchMedia('(min-width:981px)').matches&&(!cur||!a.some(c=>c.id===cur)))cur=a[0]?a[0].id:null;
+  el.innerHTML=a.length?a.map(c=>row(c)).join(''):'<p class="empty">'+(fQ||fS||fA?'Nessun contatto con questi filtri.':ME==='dir'?'Nessun contatto in questo elenco.':'Ancora nessun contatto. Li riceve dalla Direzione, oppure ne aggiunge uno lei con «Nuovo contatto».')+'</p>'}
+function rTiles(){const m=mine().filter(c=>!c.fake&&(ME!=='dir'||fK==='c'?true:c.kind!=='c')),el=$('#tiles');if(!el)return;
+  const T=ME==='dir'?[['da','Da assegnare',C.filter(c=>!c.ag&&!c.fake&&c.kind!=='c'&&!c.last).length,1],['og','Da richiamare oggi',m.filter(due).length],['ap','Appuntamenti fissati',m.filter(c=>c.app&&c.app>d0()).length],['in','Incarichi acquisiti',m.filter(isInc).length]]
+    :[['og','Da richiamare oggi',m.filter(due).length,1],['ap','Appuntamenti fissati',m.filter(c=>c.app&&c.app>d0()).length],['sc','Incarichi altrui in scadenza',m.filter(c=>c.scad&&c.scad<d0()+45*DAY).length],['in','Incarichi acquisiti',m.filter(isInc).length]];
+  el.innerHTML=T.map(t=>'<button type="button" class="tile'+(t[3]&&t[2]?' w':'')+'" data-a="tile" data-v="'+t[0]+'" aria-pressed="'+(fS===t[0])+'"><b>'+t[2]+'</b><span>'+t[1]+'</span></button>').join('')}
+function vCont(){const d=ME==='dir';
+  $('#view').innerHTML='<div class="hd"><div><span class="k">'+(d?'Direzione':'Il suo accesso personale')+'</span><h1>'+(d?'Tutti i contatti dell\'ufficio.':'I suoi contatti, '+E(AG[ME].n.split(' ')[0])+'.')+'</h1><p>'+(d?'Le richieste delle due pagine arrivano qui da sole, già controllate e con il punteggio. Lei le assegna con un tocco: da quel momento l\'agente le trova nel suo accesso, e lei vede ogni telefonata che registra.':'Qui trova solo i suoi: quelli che le assegna la Direzione e quelli che aggiunge lei, da un cartello, da una visita, dal passaparola. Dopo ogni telefonata tocchi com\'è andata: il resto lo scrive il CRM.')+'</p></div><div class="bb"><button type="button" class="btn o" data-a="new">＋ Nuovo contatto</button>'+(d?'<button type="button" class="btn l" data-a="sim">Simula una richiesta</button>':'')+'</div></div>'+
+   '<div class="tiles" id="tiles"></div><div class="grid"><section class="lst"><div class="lst__h">'+(d?'<div class="seg" role="group" aria-label="Elenco">'+[['p','Proprietari'],['c','Candidati'],['s','Scartate']].map(s=>'<button type="button" data-a="seg" data-v="'+s[0]+'" aria-pressed="'+(fK===s[0])+'">'+s[1]+'</button>').join('')+'</div><select id="fA" aria-label="Agente"><option value="">Tutti gli agenti</option><option value="-"'+(fA==='-'?' selected':'')+'>Senza agente</option>'+AK.map(k=>'<option value="'+k+'"'+(fA===k?' selected':'')+'>'+AG[k].n+'</option>').join('')+'</select>':'')+'<input id="fQ" type="search" placeholder="Cerca per nome, via, telefono" value="'+E(fQ)+'" aria-label="Cerca"></div><div id="lst"></div></section><aside class="det" id="det"></aside></div>';
+  rTiles();rList();rDet()}
+function tl(c){const a=[];
+  a.push({ts:c.ts,sys:1,h:c.src==='agente'?'Aggiunto da '+E((AG[c.srcBy]||AG.dir).n)+(c.fonte?' · '+E(c.fonte):''):'Arrivato dalla pagina '+(c.src==='carriere'?'Lavora con noi':'Vendere')+(c.score!=null?' · punteggio '+c.score+', priorità '+c.prio.toUpperCase():'')+(c.fake?' · scartato':''),n:c.src==='agente'?c.nota:''});
+  c.log.forEach(l=>{if(l.es==='as'){a.push({ts:l.ts,sys:1,h:l.ag?'Assegnato a '+E(AG[l.ag].n)+' dalla Direzione':'Tolto l\'agente: torna da assegnare'});return}
+    let h='<b>'+E(ES[l.es].l)+'</b>';if(l.q&&(l.es==='ri'||l.es==='nr'))h+=' · da risentire '+E(dt(l.q));else if(l.q&&(l.es==='ap'||l.es==='co'))h+=' · '+E(dt(l.q));else if(l.es==='aa')h+=(l.ag2?' ('+E(l.ag2)+')':'')+(l.sc?' · scade '+E(dl(l.sc)):'');
+    a.push({ts:l.ts,h:h+' <span style="color:var(--mut)">· '+E((AG[l.by]||AG.dir).n)+'</span>',n:l.nota})});
+  return'<ol class="tl">'+a.reverse().map(x=>{const d=new Date(x.ts);return'<li'+(x.sys?' class="sys"':'')+'><time>'+d.getDate()+' '+MS[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')+', '+hm(x.ts)+'</time>'+x.h+(x.n?'<q>'+E(x.n)+'</q>':'')+'</li>'}).join('')+'</ol>'}
+function rDet(){const el=$('#det');if(!el)return;const c=cur&&mine().find(x=>x.id===cur);
+  if(!c){el.classList.remove('open');el.innerHTML='<p class="empty">Tocchi un contatto dell\'elenco per aprire la sua scheda.</p>';return}
+  const m=mossa(c),sp=spunti(c),d=ME==='dir',es=c.kind==='c'?ESC:ESP,F=LF.id===c.id?LF:(LF={id:c.id,es:'',d:'',o:'10:00',sc:'',ag2:'',nota:'',ai:''});
+  let h='<button type="button" class="btn l s bk" data-a="back">← Torna all\'elenco</button><div class="det__h"><div><span class="k">'+E(src(c))+'</span><h2>'+E(c.nome)+'</h2><p class="sub">'+E(sub(c))+'</p></div><div class="bd">'+(c.score!=null&&!c.fake?'<i class="chip '+c.prio+'">Priorità '+c.prio.toUpperCase()+' · '+c.score+'/100</i>':'')+chips(c)+'</div></div>';
+  if(!c.fake)h+='<div class="acts"><a class="btn" href="tel:'+E(c.tel.replace(/\s/g,''))+'">Chiama '+E(c.tel)+'</a><a class="btn l" href="'+E(wa(c))+'" target="_blank" rel="noopener">WhatsApp, messaggio pronto <em>AI</em></a>'+(c.email?'<a class="btn l" href="mailto:'+E(c.email)+'">Email</a>':'')+'</div>';
+  h+='<div class="sec"><h3>Cosa fare adesso <em>AI</em></h3><div class="mossa">'+E(m.t)+(m.a&&d?'<br><button type="button" class="btn v s" data-a="asg1" data-ag="'+m.a+'">Assegna a '+E(AG[m.a].n)+'</button>':'')+'</div></div>';
+  if(d&&c.kind!=='c'&&!c.fake)h+='<div class="sec"><h3>Chi lo segue</h3><div class="asg"><label>Agente<select id="asg"><option value="">Nessuno: da assegnare</option>'+AK.map(k=>'<option value="'+k+'"'+(c.ag===k?' selected':'')+'>'+AG[k].n+' · '+AG[k].z+'</option>').join('')+'</select></label></div><p class="cap">Solo la Direzione assegna: l\'agente vede il contatto nel suo accesso appena glielo dà lei.</p></div>';
+  if(!c.fake){h+='<div class="sec"><h3>Registra com\'è andata</h3><div class="es" role="group" aria-label="Esito">'+es.map(k=>'<button type="button" data-a="es" data-v="'+k+'" aria-pressed="'+(F.es===k)+'">'+E(ES[k].l)+'</button>').join('')+'</div>';
+    if(F.es){const e=ES[F.es];h+='<div class="ff">'+(e.q?'<label>'+(F.es==='ri'?'Quando richiamare':'Giorno')+'<input type="date" id="lfd" value="'+E(F.d)+'"></label><label>Ora<input type="time" id="lfo" value="'+E(F.o)+'"></label>':'')+(e.sc?'<label>Scadenza dell\'incarico<input type="date" id="lfs" value="'+E(F.sc)+'"></label><label>Con quale agenzia (se lo sa)<input id="lfa" value="'+E(F.ag2)+'" placeholder="Es. un\'agenzia di zona"></label>':'')+'</div>'}
+    h+='<div class="ain"><input id="lfn" value="'+E(F.nota)+'" placeholder="Oppure lo scriva a parole: «non risponde, riprovo giovedì alle 10»" aria-label="Nota"><button type="button" class="btn l s" data-a="mic" title="Detta" aria-label="Detta la nota">🎙</button><button type="button" class="btn l s" data-a="ai1">Compila <em>AI</em></button></div>'+
+     (F.ai?'<p class="cap">'+F.ai+'</p>':'<p class="cap">Tocchi un esito, oppure scriva o detti com\'è andata: l\'AI capisce l\'esito e la data e li mette in cronologia.</p>')+
+     '<div class="sv"><button type="button" class="btn o" data-a="save"'+(F.es?'':' disabled')+'>Salva in cronologia</button><span class="cap w" id="lfe" style="margin:0"></span></div></div>'}
+  h+='<div class="sec"><h3>Cronologia</h3>'+tl(c)+'</div>';
+  if(c.kind==='c'){const k=c.cand;h+='<div class="sec"><h3>La candidatura</h3><dl class="dl"><dt>Ruolo</dt><dd>'+E(k.ruolo)+'</dd><dt>Esperienza</dt><dd>'+k.anni+' anni'+(k.ruolo!=='Consulente immobiliare'?' · '+k.acq+' incarichi e '+k.vend+' vendite negli ultimi 12 mesi':'')+(k.sq?' · porta '+k.sq+' persone':'')+'</dd><dt>Abilitazione</dt><dd>'+E(k.abil)+'</dd><dt>Partita IVA</dt><dd>'+E(k.iva)+'</dd><dt>Zone</dt><dd>'+E(k.zone.join(', ')||'da chiedere')+'</dd><dt>Curriculum</dt><dd>'+(k.cv?E(k.cv):'non allegato')+'</dd><dt>Giorno scelto</dt><dd>'+E(k.giorno||'da concordare')+'</dd>'+(k.porta?'<dt>Cosa porta</dt><dd>«'+E(k.porta)+'»</dd>':'')+'</dl></div>'}
+  else if(c.casa){const a=c.casa,app=a.tipo==='Appartamento';h+='<div class="sec"><h3>La casa</h3>'+(c.val&&!c.fake?'<p class="val">'+E(c.val)+'</p><p class="cap" style="margin:0 0 12px">Valutazione online vista dal proprietario dopo il codice'+(c.can?' ('+(c.can==='SMS'?'telefono verificato':'email verificata')+')':'')+'. Nella demo i numeri sono d\'esempio: online li dà il valutometro.</p>':'')+'<dl class="dl"><dt>Indirizzo</dt><dd>'+E(a.via+' '+a.civ+', '+a.cap+' '+a.citta)+(a.zona&&a.zona!==a.citta?' · '+E(a.zona):'')+'</dd><dt>Immobile</dt><dd>'+E(a.tipo)+', '+a.mq+' m², '+E(a.loc)+' locali, '+E(a.bagni)+' bagni</dd><dt>'+(app?'Piano':'Livelli')+'</dt><dd>'+(app?E(a.piano)+' di '+E(a.piani):E(a.piani))+'</dd><dt>Stato</dt><dd>'+E(a.stato)+' · '+E(a.eta)+'</dd><dt>Ha</dt><dd>'+E(a.plus.join(', ')||'nessuna dotazione indicata')+'</dd>'+(a.note?'<dt>Note</dt><dd>«'+E(a.note)+'»</dd>':'')+'<dt>Tempi</dt><dd>'+E(c.tempi||'non indicati')+'</dd><dt>Motivo</dt><dd>'+E(c.motivo||'non indicato')+'</dd></dl></div>'}
+  else h+='<div class="sec"><h3>Il contatto</h3><dl class="dl"><dt>Tipo</dt><dd>'+E(c.tipo||'Contatto')+'</dd><dt>Conosciuto</dt><dd>'+E(c.fonte||'non indicato')+'</dd><dt>Zona</dt><dd>'+E(c.zona||'non indicata')+'</dd>'+(c.nota?'<dt>Nota</dt><dd>«'+E(c.nota)+'»</dd>':'')+'</dl></div>';
+  if(c.scad)h+='<div class="sec"><h3>Incarico con un\'altra agenzia</h3><dl class="dl"><dt>Agenzia</dt><dd>'+E(c.ag2||'non indicata')+'</dd><dt>Scadenza</dt><dd>'+E(dl(c.scad))+'</dd><dt>Promemoria</dt><dd>'+(c.rem?E(dl(c.rem))+', messo dal CRM':'nessuno')+'</dd></dl></div>';
+  if(c.k&&c.k.length&&!c.fake)h+='<div class="sec"><h3>Il punteggio <em>AI</em></h3><div class="cr">'+c.k.map(r=>'<div><span>'+E(r[0])+'</span><i><s style="width:'+Math.round(r[1]*100/r[2])+'%"></s></i><span>'+r[1]+'/'+r[2]+'</span></div>').join('')+'</div><p class="cap">Criteri e pesi li decidete voi.</p></div>';
+  if(!c.fake)h+='<div class="sec"><h3>Per la telefonata <em>AI</em></h3><ol class="ql">'+sp.d.map(x=>'<li>'+E(x)+'</li>').join('')+'</ol>'+(sp.o.length?'<p class="cap" style="font-weight:700;color:var(--ink)">Da tenere presente</p><ul class="ql">'+sp.o.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'')+'</div>';
+  const sc=el.scrollTop,same=el.getAttribute('data-id')===c.id;el.setAttribute('data-id',c.id);el.innerHTML=h;el.scrollTop=same?sc:0}
+function vOggi(){const m=mine().filter(c=>!c.fake),d=ME==='dir';
+  const a=m.filter(due).sort((x,y)=>x.rem-y.rem),b=m.filter(c=>c.app&&c.app>d0()&&c.app<d0()+3*DAY).sort((x,y)=>x.app-y.app),s=m.filter(c=>c.scad&&c.scad<d0()+45*DAY).sort((x,y)=>x.scad-y.scad),n=m.filter(c=>c.kind!=='c'&&c.ag&&!c.last);
+  const box=(t,p,l,f,e)=>'<section class="card"><h2>'+t+'</h2><p>'+p+'</p>'+(l.length?l.map(c=>row(c,f(c))).join(''):'<p class="empty">'+e+'</p>')+'</section>';
+  $('#view').innerHTML='<div class="hd"><div><span class="k">'+(d?'Tutto l\'ufficio':'La sua giornata')+'</span><h1>Oggi.</h1><p>'+(d?'Chi va richiamato, gli appuntamenti e gli incarichi con altre agenzie che stanno per scadere, per tutti gli agenti.':'Apra questa pagina la mattina, dal telefono: trova in ordine chi richiamare e dove andare.')+'</p></div></div><div class="og">'+
+   box('Da richiamare','In ordine di orario. In rosso chi è in ritardo.',a,c=>(late(c)?'in ritardo · ':'')+dt(c.rem),'Nessuno da richiamare oggi.')+
+   box('Appuntamenti','Sopralluoghi e colloqui di oggi e dei prossimi due giorni.',b,c=>dt(c.app),'Nessun appuntamento nei prossimi giorni.')+
+   box('Incarichi altrui in scadenza','Proprietari che hanno un incarico con un\'altra agenzia: il CRM le ricorda di richiamarli un mese prima.',s,c=>'scade '+dl(c.scad),'Nessuna scadenza nei prossimi 45 giorni.')+
+   (n.length?box('Mai chiamati','Assegnati, ma senza ancora una telefonata registrata.',n,c=>'assegnato '+dl((c.log.filter(l=>l.es==='as').pop()||{ts:c.ts}).ts),''):'')+'</div>'}
+function vTeam(){const base=location.origin+location.pathname;
+  $('#view').innerHTML='<div class="hd"><div><span class="k">Direzione</span><h1>Gli agenti, uno per uno.</h1><p>Ogni agente ha il suo accesso personale: vede solo i suoi contatti, ne aggiunge di suoi e registra telefonate e appuntamenti. Lei da qui vede tutto e tiene il lavoro sotto controllo.</p></div><div class="bb"><button type="button" class="btn l" data-a="reset">Ripristina la demo</button></div></div><div class="team">'+AK.map(k=>{const a=AG[k],m=C.filter(c=>c.ag===k&&!c.fake),lg=[];m.forEach(c=>c.log.forEach(l=>{if(ES[l.es]&&l.by===k)lg.push([l.ts,c,l])}));lg.sort((x,y)=>y[0]-x[0]);const u=lg[0];
+    return'<article class="tc"><div class="tc__h"><span class="av">'+a.s+'</span><div><b>'+E(a.n)+'</b><small>'+E(a.r)+'<br>'+E(a.z)+'</small></div></div><div class="nums"><div><b>'+m.length+'</b><span>contatti</span></div><div class="'+(m.some(late)?'w':'')+'"><b>'+m.filter(due).length+'</b><span>da richiamare</span></div><div><b>'+m.filter(c=>c.app&&c.app>d0()).length+'</b><span>appuntamenti</span></div><div><b>'+m.filter(isInc).length+'</b><span>incarichi</span></div></div><p class="last">'+(u?'Ultima registrazione: '+E(dl(u[0]))+', '+E(u[1].nome)+' · '+E(ES[u[2].es].l.toLowerCase())+'.':'Nessuna telefonata registrata.')+(m.some(late)?' <b style="color:var(--rosso)">Ha richiami in ritardo.</b>':'')+'</p><div class="lnk"><code>'+E(base+'?come='+k)+'</code><button type="button" class="btn l s" data-a="copy" data-v="'+E(base+'?come='+k)+'">Copia link</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn s" data-a="seeag" data-v="'+k+'">Vedi i suoi contatti</button><button type="button" class="btn l s" data-a="as" data-v="'+k+'">Entra come '+E(a.n.split(' ')[0])+'</button></div></article>'}).join('')+'</div>'+
+   '<div class="vero"><b>Dal vero funziona così.</b> Ogni agente riceve il suo link personale e il suo codice: entra dal telefono o dal computer e trova solo le sue schede. I contatti delle due pagine arrivano alla Direzione, che li assegna; quelli che l\'agente trova da solo (un cartello, una visita, il passaparola) li aggiunge lui e restano suoi. La Direzione vede tutto, sempre. In questa demo l\'accesso è un tocco e i dati sono d\'esempio.</div>'}
+
+/* ---------- finestre ---------- */
+function sheetNew(){const d=ME==='dir';$('#ov').innerHTML='<div class="ov" data-a="close"><form class="sh" id="fn"><span class="k">'+(d?'Direzione':E(AG[ME].n))+'</span><h2>Nuovo contatto</h2><p>'+(d?'Un contatto arrivato per telefono o in ufficio: lo assegna subito, o dopo.':'Un proprietario trovato da un cartello, chi ha visitato una casa, una segnalazione: resta tra i suoi contatti.')+'</p>'+
+  '<div class="r2"><label class="fl">Nome e cognome<input id="nn" maxlength="40" autocomplete="off" placeholder="Es. Paola Rinaldi"></label><label class="fl">Telefono<input id="nt" inputmode="tel" maxlength="24" autocomplete="off" placeholder="Es. 338 902 7715"></label></div>'+
+  '<div class="r2"><label class="fl">Chi è<select id="nk"><option>Proprietario</option><option>Acquirente</option><option>Altro</option></select></label><label class="fl">Come l\'ha conosciuto<select id="nf"><option>Cartello</option><option>Visita a una casa</option><option>Passaparola</option><option>Portale immobiliare</option><option>Zona</option><option>Telefonata in ufficio</option><option>Altro</option></select></label></div>'+
+  '<label class="fl">Zona o indirizzo<input id="nz" maxlength="80" autocomplete="off" placeholder="Es. Via Salaria 280"></label><label class="fl">Email (se c\'è)<input id="ne" inputmode="email" maxlength="60" autocomplete="off"></label>'+
+  (d?'<label class="fl">Assegna a<select id="na"><option value="">Dopo: resta da assegnare</option>'+AK.map(k=>'<option value="'+k+'">'+AG[k].n+'</option>').join('')+'</select></label>':'')+
+  '<label class="fl">Nota<textarea id="no" maxlength="400" placeholder="Es. ha chiamato dal cartello: ha un attico nello stesso palazzo."></textarea></label><p class="cap w" id="ner"></p><div class="ft"><button type="button" class="btn l" data-a="close">Annulla</button><button type="submit" class="btn o">Salva il contatto</button></div></form></div>';
+  setTimeout(()=>{const n=$('#nn');if(n)n.focus()},50)}
+function toast(t,s,btn){const bx=$('#toast');while(bx.children.length>1)bx.firstChild.remove();const d=document.createElement('div');d.className='to';d.innerHTML='<b>'+E(t)+'</b><span>'+E(s)+'</span>'+(btn?'<div class="bb">'+btn+'</div>':'');$('#toast').appendChild(d);setTimeout(()=>d.remove(),btn?12000:3800);return d}
+
+/* ---------- assistente ---------- */
+function aiq(){const d=ME==='dir';$('#aiq').innerHTML=(d?['Chi va richiamato oggi?','Cosa c\'è da assegnare?','Quali incarichi scadono?','Come va Marta?']:['Chi devo richiamare oggi?','Che appuntamenti ho?','Quali incarichi scadono?','Chi sono i più caldi?']).map(q=>'<button type="button" data-a="q">'+q+'</button>').join('')}
+function say(c,t){const d=document.createElement('div');d.className=c;d.textContent=t;$('#aim').appendChild(d);$('#aim').scrollTop=1e6}
+function reply(q){const t=nrm(q),m=mine().filter(c=>!c.fake),d=ME==='dir',nm=c=>c.nome+(d&&c.ag?' ('+AG[c.ag].n+')':'');
+  const qw=t.split(/[^a-z]+/),who=m.find(c=>nrm(c.nome).split(' ').some(w=>w.length>2&&qw.indexOf(w)>=0)),ak=AK.find(k=>qw.indexOf(nrm(AG[k].n.split(' ')[0]))>=0);
+  if(who&&/chied|dico|dire|domand|telefonat/.test(t)){const s=spunti(who);return'Per la telefonata con '+who.nome+':\n'+s.d.map((x,i)=>(i+1)+'. '+x).join('\n')+(s.o.length?'\n\nDa tenere presente: '+s.o.join(' '):'')}
+  if(who)return who.nome+' · '+sub(who)+'.\nStato: '+who.st+(who.ag?', seguito da '+AG[who.ag].n:'')+'.\n'+(who.last?'Ultimo contatto: '+dl(who.last.ts)+', '+ES[who.last.es].l.toLowerCase()+(who.last.nota?' («'+who.last.nota+'»)':'')+'.\n':'')+'Cosa fare: '+mossa(who).t;
+  if(d&&ak){const a=C.filter(c=>c.ag===ak&&!c.fake);return AG[ak].n+' segue '+a.length+' contatti: '+a.filter(due).length+' da richiamare oggi'+(a.some(late)?' (di cui '+a.filter(late).length+' in ritardo)':'')+', '+a.filter(c=>c.app&&c.app>d0()).length+' appuntamenti fissati, '+a.filter(isInc).length+' incarichi acquisiti.'}
+  if(/assegn|nuov/.test(t)&&d){const a=C.filter(c=>!c.ag&&!c.fake&&c.kind!=='c'&&!c.last);return a.length?'Da assegnare ce ne sono '+a.length+':\n'+a.map(c=>'· '+c.nome+', '+sub(c)+' → consiglio '+AG[sugg(c)].n).join('\n'):'Niente da assegnare: ogni richiesta ha il suo agente.'}
+  if(/scad|altra agenzia|altre agenzie/.test(t)){const a=m.filter(c=>c.scad).sort((x,y)=>x.scad-y.scad);return a.length?'Incarichi con altre agenzie:\n'+a.map(c=>'· '+nm(c)+': scade '+dl(c.scad)+', da richiamare '+(c.rem?dl(c.rem):'da decidere')).join('\n'):'Nessun incarico con altre agenzie in elenco.'}
+  if(/appuntament|sopralluog|colloqui/.test(t)){const a=m.filter(c=>c.app&&c.app>d0()).sort((x,y)=>x.app-y.app);return a.length?'Appuntamenti fissati:\n'+a.map(c=>'· '+dt(c.app)+': '+nm(c)+', '+sub(c)).join('\n'):'Nessun appuntamento fissato.'}
+  if(/cald|priorit|miglior|important/.test(t)){const a=m.filter(c=>c.prio==='a'&&c.st!=='Non interessato'&&!isInc(c)).sort((x,y)=>y.score-x.score).slice(0,5);return a.length?'I più caldi adesso:\n'+a.map(c=>'· '+nm(c)+' ('+c.score+'/100): '+mossa(c).t).join('\n'):'Nessuna priorità A aperta.'}
+  if(/chiam|richiam|oggi|fare/.test(t)){const a=m.filter(due).sort((x,y)=>x.rem-y.rem);return a.length?'Oggi '+(d?'vanno richiamati':'deve richiamare')+':\n'+a.map(c=>'· '+dt(c.rem)+(late(c)?' (in ritardo)':'')+': '+nm(c)+', '+sub(c)).join('\n'):'Oggi non c\'è nessuno da richiamare.'}
+  if(/incaric/.test(t)){const a=m.filter(isInc);return a.length?'Incarichi acquisiti: '+a.map(nm).join(', ')+'.':'Ancora nessun incarico acquisito in elenco.'}
+  return'Posso dirle chi richiamare oggi, gli appuntamenti, gli incarichi in scadenza, i contatti più caldi'+(d?', cosa c\'è da assegnare e come va ogni agente':'')+'. Oppure scriva il nome di un contatto: le riassumo la scheda e le dico cosa chiedere al telefono.'}
+function ask(q){q=S(q,160);if(!q)return;say('u',q);setTimeout(()=>say('b',reply(q)),350)}
+
+/* ---------- azioni ---------- */
+function rer(){const d=$('#det'),o=d&&d.classList.contains('open');render();if(o&&$('#det'))$('#det').classList.add('open')}
+function open(id,keep){const c=by(id);if(!c)return;if(!keep){tab='cont';if(ME==='dir'){fK=c.fake?'s':c.kind==='c'?'c':'p';fA='';fS='';fQ=''}}cur=id;render();const el=$('#det');if(el)el.classList.add('open','sl')}
+function login(k){if(!AG[k])return;ME=k;try{sessionStorage.setItem('idr-crm-me',k)}catch(e){}tab='cont';cur=null;fK='p';fQ=fA=fS='';LF={};$('#aim').innerHTML='';say('b','Buongiorno. '+(k==='dir'?'Vedo tutti i contatti dell\'ufficio.':'Vedo solo i contatti di '+AG[k].n+'.')+' Mi chieda, per esempio, chi va richiamato oggi.');render();scrollTo(0,0)}
+function logout(){ME=null;try{sessionStorage.removeItem('idr-crm-me')}catch(e){}history.replaceState(null,'',location.pathname);$('#aip').hidden=true;render()}
+function saveLog(){const c=by(cur),F=LF,e=ES[F.es],er=$('#lfe');if(!c||!e)return;const ev={t:'log',c:c.id,by:ME,es:F.es,nota:S(F.nota,400)};
+  if(e.q){const q=ts(F.d,F.o);if(!q){er.textContent='Manca il giorno.';return}ev.q=q}
+  if(e.sc){const s=ts(F.sc,'00:00');if(!s){er.textContent='Manca la scadenza dell\'incarico.';return}ev.sc=s;ev.ag2=S(F.ag2,50)}
+  LF={};send(ev);render();const el=$('#det');if(el)el.classList.add('open');toast('Salvato in cronologia',c.nome+' · '+e.l+(ev.q?' · '+dt(ev.q):ev.sc?' · scade '+dl(ev.sc):''))}
+function aiFill(){const c=by(cur),F=LF,v=($('#lfn')||{}).value||'';F.nota=v;if(!v.trim()){F.ai='Scriva prima due parole su com\'è andata.';rDet();return}const r=leggi(c,v);
+  if(!r){F.ai='Non ho riconosciuto un esito: lo tocchi lei qui sopra. La nota resta scritta.';rDet();return}
+  F.es=r.es;if(r.q){F.d=iso(r.q);F.o=hm(r.q)}else if(ES[r.es].q){F.d=iso(at(2));F.o='10:00'}if(r.sc)F.sc=iso(r.sc);
+  F.ai='<b>L\'AI ha capito:</b> '+E(ES[r.es].l)+(r.q&&(ES[r.es].q||r.es==='nr')?' · '+E(dt(r.q)):'')+(r.sc?' · scade '+E(dl(r.sc)):'')+'. Controlli e prema «Salva in cronologia».';rDet()}
+let rec=null;function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){LF.ai='Su questo browser la dettatura non c\'è: scriva la nota, oppure usi il microfono della tastiera del telefono.';rDet();return}
+  if(rec){rec.stop();return}rec=new R();rec.lang='it-IT';rec.interimResults=false;rec.onresult=e=>{const i=$('#lfn');if(i){i.value=(i.value?i.value+' ':'')+e.results[0][0].transcript;LF.nota=i.value;aiFill()}};rec.onend=()=>{rec=null};rec.onerror=()=>{rec=null};try{rec.start();LF.ai='La ascolto: dica com\'è andata.';const p=$('#det .cap');if(p)p.textContent=LF.ai}catch(e){rec=null}}
+const SIM=[{kind:'p',d:{nome:'Elisabetta Carli',tel:'338 771 2090',email:'elisabetta.carli@email.it',can:'Email',tipo:'Appartamento',citta:'Roma',cap:'00186',via:'Via dei Coronari',civ:'44',zona:'Centro storico',mq:135,loc:'4',piano:'3',piani:'4',eta:'Oltre 50 anni',stato:'Ristrutturato',bagni:'2',plus:['Ascensore','Balcone'],note:'',tempi:'Appena possibile',motivo:'Voglio vendere',quando:'Mattina',v:'1,62 – 1,86 milioni di euro',k:[['Zona',25,25],['Valore',25,25],['Tempi',25,25],['La casa',10,10],['Motivo',15,15]]}},
+  {kind:'p',d:{nome:'Topolino Bianchi',tel:'333 0000000',email:'topolino@email.it',can:'SMS',tipo:'Villa',citta:'Roma',cap:'00191',via:'Via Cassia',civ:'900',zona:'Vigna Clara · Fleming',mq:300,loc:'Più di 5',piano:'',piani:'2',eta:'Da 16 a 30 anni',stato:'Buono',bagni:'3',plus:['Giardino privato'],note:'',tempi:'Appena possibile',motivo:'',quando:'Sera',v:'',k:[['Zona',25,25],['Valore',25,25],['Tempi',25,25],['La casa',10,10],['Motivo',8,15]]}},
+  {kind:'p',d:{nome:'Riccardo Fontana',tel:'347 600 9912',email:'r.fontana@email.it',can:'Email',tipo:'Appartamento',citta:'Roma',cap:'00153',via:'Viale Aventino',civ:'61',zona:'Trastevere · Aventino · Testaccio',mq:98,loc:'3',piano:'2',piani:'5',eta:'Da 31 a 50 anni',stato:'Buono',bagni:'1',plus:['Ascensore','Balcone','Posto auto'],note:'Affittata fino a giugno',tempi:'Nei prossimi 6 mesi',motivo:'Una successione o una divisione',quando:'Pomeriggio',v:'725.000 – 835.000 €',k:[['Zona',25,25],['Valore',18,25],['Tempi',20,25],['La casa',7,10],['Motivo',11,15]]}},
+  {kind:'c',d:{nome:'Paolo Serra',tel:'340 221 7765',email:'paolo.serra@email.it',ruolo:'Agente immobiliare',anni:6,acq:11,vend:7,sq:0,abil:'Sì',iva:'Sì',zone:['Prati e Flaminio'],porta:'Dieci anni a Prati, conosco i palazzi uno per uno.',cv:'CV-Paolo-Serra.pdf',giorno:'gio 10 dic',k:[['Abilitazione',20,20],['Esperienza',12,20],['Acquisizioni',11,15],['Vendite',7,15],['Partita IVA',10,10],['Zone',2.5,5],['Cosa porta',15,15]]}}];
+function act(a,b,ev){const v=b.getAttribute('data-v'),id=b.getAttribute('data-id');
+  if(a==='as')login(v);else if(a==='out')logout();
+  else if(a==='tab'){tab=v;render();scrollTo(0,0)}
+  else if(a==='tile'){fS=fS===v?'':v;rTiles();rList();rDet()}
+  else if(a==='seg'){fK=v;fS='';cur=null;render()}
+  else if(a==='open')open(id,tab==='cont');
+  else if(a==='back'){const el=$('#det');if(el)el.classList.remove('open')}
+  else if(a==='es'){LF.es=LF.es===v?'':v;const e=ES[v];if(e.q&&!LF.d){LF.d=iso(at(v==='ri'?2:1));LF.o='10:00'}if(e.sc&&!LF.sc)LF.sc=iso(at(90));LF.nota=($('#lfn')||{}).value||LF.nota;LF.ai='';rDet()}
+  else if(a==='save')saveLog();else if(a==='ai1')aiFill();else if(a==='mic')mic();
+  else if(a==='asg1'){const c=by(cur);send({t:'assign',c:cur,ag:b.getAttribute('data-ag'),by:ME});rer();toast('Assegnato',c.nome+' → '+AG[b.getAttribute('data-ag')].n+' Lo trova già nel suo accesso.')}
+  else if(a==='new')sheetNew();
+  else if(a==='close'){if(ev.target===b||b.tagName==='BUTTON')$('#ov').innerHTML=''}
+  else if(a==='copy'){const ok=()=>toast('Link copiato','Lo mandi all\'agente: entra solo nei suoi contatti.');if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,ok);else ok()}
+  else if(a==='seeag'){tab='cont';fK='p';fA=v;fS='';fQ='';cur=null;render();scrollTo(0,0)}
+  else if(a==='sim'){let i=0;try{i=+sessionStorage.getItem('idr-sim')||0;sessionStorage.setItem('idr-sim',i+1)}catch(e){}const s=SIM[i%SIM.length];send({t:'lead',kind:s.kind,d:Object.assign({},s.d)});const c=C[C.length-1];arrivo(c);render()}
+  else if(a==='reset'){if(LV){LV.forget();LV.send({t:'reset'})}EV=[];IDS={};build();cur=null;render();toast('Demo ripristinata','Tornati i dati d\'esempio di partenza.')}
+  else if(a==='ai'){aiOpen=!aiOpen;$('#aip').hidden=!aiOpen;if(aiOpen)setTimeout(()=>$('#aii').focus(),50)}
+  else if(a==='q')ask(b.textContent);
+  else if(a==='go'){b.closest('.to').remove();open(id)}
+  else if(a==='goasg'){b.closest('.to').remove();const c=by(id);if(c&&!c.ag){send({t:'assign',c:id,ag:v,by:ME});cur=id;tab='cont';fK='p';render();toast('Assegnato',c.nome+' → '+AG[v].n+' Lo trova già nel suo accesso.')}}}
+function arrivo(c){if(!c||!ME)return;fresh[c.id]=1;setTimeout(()=>{delete fresh[c.id]},3200);
+  if(ME==='dir'){if(c.fake)toast('Richiesta scartata dal controllo',c.nome+' · '+c.fake+'. Non riceve la valutazione.','<button type="button" class="btn l" data-a="go" data-id="'+E(c.id)+'">Vedi</button>');
+    else if(c.kind==='c')toast('Nuova candidatura',c.nome+' · '+c.cand.ruolo+(c.score!=null?' · '+c.score+'/100':''),'<button type="button" class="btn o" data-a="go" data-id="'+E(c.id)+'">Apri</button>');
+    else if(c.src==='agente')toast('Nuovo contatto aggiunto da '+(AG[c.srcBy]||AG.dir).n,c.nome+' · '+sub(c),'<button type="button" class="btn l" data-a="go" data-id="'+E(c.id)+'">Apri</button>');
+    else{const k=sugg(c);toast('Nuova richiesta dalla pagina Vendere',c.nome+' · '+sub(c)+(c.score!=null?' · priorità '+c.prio.toUpperCase()+', '+c.score+'/100':''),'<button type="button" class="btn v" data-a="goasg" data-id="'+E(c.id)+'" data-v="'+k+'">Assegna a '+E(AG[k].n)+'</button><button type="button" class="btn l" data-a="go" data-id="'+E(c.id)+'">Apri</button>')}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.getAttribute('data-a'),b,e)});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;
+  if(i==='fQ'){fQ=t.value;rList();rDet()}else if(i==='lfn')LF.nota=t.value;else if(i==='lfd')LF.d=t.value;else if(i==='lfo')LF.o=t.value;else if(i==='lfs')LF.sc=t.value;else if(i==='lfa')LF.ag2=t.value});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='fA'){fA=t.value;cur=null;rList();rDet()}
+  else if(t.id==='asg'){const c=by(cur);send({t:'assign',c:cur,ag:t.value||null,by:ME});rer();toast(t.value?'Assegnato':'Tolto l\'agente',c.nome+(t.value?' → '+AG[t.value].n+' Lo trova già nel suo accesso.':' torna da assegnare.'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lfn'){e.preventDefault();aiFill()}if(e.key==='Escape')$('#ov').innerHTML=''});
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='aif'){const i=$('#aii');ask(i.value);i.value=''}
+  else if(e.target.id==='fn'){const g=i=>($('#'+i)||{}).value||'',n=S(g('nn'),40),t=S(g('nt'),24),er=$('#ner');
+    if(n.split(' ').filter(Boolean).length<2){er.textContent='Scriva nome e cognome.';$('#nn').focus();return}
+    if(t.replace(/\D/g,'').length<9){er.textContent='Scriva un numero di telefono completo.';$('#nt').focus();return}
+    send({t:'add',by:ME,d:{nome:n,tel:t,email:S(g('ne'),60),tipo:g('nk'),fonte:g('nf'),zona:S(g('nz'),80),nota:S(g('no'),400),ag:g('na')}});const c=C[C.length-1];$('#ov').innerHTML='';tab='cont';fK='p';fA=fS=fQ='';cur=c.id;render();const el=$('#det');if(el)el.classList.add('open');toast('Contatto salvato',c.nome+(c.ag?' · seguito da '+AG[c.ag].n:' · da assegnare'))}});
+
+/* ---------- avvio ---------- */
+$('#who').innerHTML='<button type="button" class="dir" data-a="as" data-v="dir"><span class="av dz">DZ</span><span><b>Direzione</b><small>'+AG.dir.z+'</small></span><i>→</i></button>'+AK.map(k=>'<button type="button" data-a="as" data-v="'+k+'"><span class="av">'+AG[k].s+'</span><span><b>'+AG[k].n+'</b><small>'+AG[k].r+' · vede solo i suoi contatti<br>'+AG[k].z+'</small></span><i>→</i></button>').join('');
+build();
+{const m=location.search.match(/[?&]come=([a-z]+)/),k=m&&(m[1]==='direzione'?'dir':m[1]);let s=null;try{s=sessionStorage.getItem('idr-crm-me')}catch(e){}if(k&&AG[k])login(k);else if(s&&AG[s])login(s);else render()}
+if(LV)LV.listen({
+  history(list){EV=list.filter(e=>e&&!IDS[e.id]).concat(EV);EV.forEach(e=>IDS[e.id]=1);build();render()},
+  live(ev){if(!ev||IDS[ev.id])return;if(ev.t==='reset'){EV=[];IDS={};build();cur=null;render();if(ME)toast('Demo ripristinata','Qualcuno ha svuotato le prove.');return}
+    IDS[ev.id]=1;EV.push(ev);const n=C.length,was=cur&&by(cur)?by(cur).log.length:0;build();
+    if(ev.t==='lead'||ev.t==='add'){const c=by(ev.id);if(c&&C.length>n)arrivo(c)}
+    else if(ev.t==='assign'&&ME===ev.ag){const c=by(ev.c);if(c){fresh[c.id]=1;toast('La Direzione le ha assegnato un contatto',c.nome+' · '+sub(c),'<button type="button" class="btn o" data-a="go" data-id="'+E(c.id)+'">Apri</button>')}}
+    if(!ME)return;tabs();if(tab==='cont'){rTiles();rList();const c=cur&&by(cur);if(!c||c.log.length!==was||ev.c===cur)rDet()}else render()},
+  status(ok){online=ok;const l=$('#lv');l.classList.toggle('on',!!ok);l.lastElementChild.textContent=ok?'In diretta':'Solo su questo dispositivo'}});
 })();
 </script>
 </body>

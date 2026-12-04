@@ -1,6 +1,7 @@
 /* Immobildream · prova dal vivo.
    Le pagine di prova (prova/vendere, prova/carriere) mandano qui la richiesta compilata;
-   il CRM dimostrativo (crm/) la riceve in diretta.
+   il CRM dimostrativo (crm/) la riceve in diretta. Sullo stesso canale passano anche le azioni fatte nel CRM
+   (assegnazioni, contatti aggiunti dagli agenti, esiti delle telefonate), così due dispositivi vedono le stesse cose.
    Canale: un argomento privato su ntfy.sh (servizio di messaggi aperto), che tiene i messaggi 12 ore e poi li cancella.
    È un canale di prova, non un database: nella versione vera al suo posto c'è il database dell'agenzia.
    Riserva: se il canale non risponde, la richiesta resta nel browser e arriva al CRM aperto sullo stesso computer. */
@@ -9,10 +10,10 @@
   var bc = null; try { bc = new BroadcastChannel(LS); } catch (e) {}
   function rid() { return 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function local() { try { return JSON.parse(localStorage.getItem(LS) || '[]') || []; } catch (e) { return []; } }
-  function keep(ev) { try { var a = local(); a.push(ev); localStorage.setItem(LS, JSON.stringify(a.slice(-80))); } catch (e) {} }
+  function keep(ev) { try { var a = local(); a.push(ev); localStorage.setItem(LS, JSON.stringify(a.slice(-300))); } catch (e) {} }
   function parse(s) { try { var o = JSON.parse(s); return o && typeof o === 'object' && o.id && o.t ? o : null; } catch (e) { return null; } }
 
-  /* manda un evento: {t:'lead',kind:'p'|'c',d:{...}} oppure {t:'reset'} */
+  /* manda un evento: {t:'lead',kind:'p'|'c',d:{...}} dalle pagine di prova; {t:'add'|'assign'|'log',...} dal CRM; {t:'reset'} per svuotare */
   function send(ev) {
     ev.id = ev.id || rid(); ev.ts = Date.now();
     keep(ev); if (bc) try { bc.postMessage(ev); } catch (e) {}
@@ -37,7 +38,7 @@
       .then(function () {
         var out = [], reset = 0;
         hist.forEach(function (e) { if (e && e.t === 'reset' && e.ts > reset) reset = e.ts; });
-        hist.sort(function (a, b) { return a.ts - b.ts; }).forEach(function (e) { if (!e || seen[e.id]) return; seen[e.id] = 1; if (e.t === 'lead' && e.ts > reset) out.push(e); });
+        hist.sort(function (a, b) { return a.ts - b.ts; }).forEach(function (e) { if (!e || seen[e.id]) return; seen[e.id] = 1; if (e.t !== 'reset' && e.ts > reset) out.push(e); });
         h.history(out); started = true;
         try { var es = new EventSource(BASE + '/sse'); es.onmessage = function (m) { try { var o = JSON.parse(m.data); if (o.event === 'message') { st(true); live(parse(o.message)); } } catch (e) {} }; } catch (e) {}
         setInterval(poll, 9000);

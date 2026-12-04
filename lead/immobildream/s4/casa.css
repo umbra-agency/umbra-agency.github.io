@@ -511,3 +511,61 @@ body{overflow-x:visible}
   .voci-g,.zb .targhe,.gal{overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:auto}
   .voci-g .voce,.zb .targhe .targa,.gal .ph{scroll-snap-align:start;scroll-margin-left:var(--pad)}
 }
+
+/* ===== v20 (4/12): nastri che girano da soli ===== */
+.reel{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.reel.drag{cursor:grabbing}
+.reel__t{display:flex;gap:14px;width:max-content;will-change:transform}
+.reel figure{flex:none;position:relative;overflow:hidden;margin:0;border-radius:2px;background:var(--trav2)}
+.reel img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transition:transform 1.4s var(--e)}
+.reel figure:hover img{transform:scale(1.05)}
+.reel figcaption{position:absolute;left:18px;right:18px;bottom:15px;z-index:2;color:#fff;font:400 clamp(21px,1.9vw,28px)/1.08 var(--c);text-shadow:0 2px 16px #000c}
+.reel figcaption small{display:block;font:700 11px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--ott2);margin-bottom:8px;text-shadow:0 1px 8px #000c}
+.reel figure.cap::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b0d10c7);z-index:1;pointer-events:none}
+.reel-nav{display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:18px var(--pad) 0}
+.reel-nav span{margin-right:auto;font:600 13px/1.4 var(--m);opacity:.72}
+.reel-nav button{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-size:18px;transition:background .3s,color .3s}
+.reel-nav button:hover{background:var(--ink);color:#fff}
+[data-dark] .reel-nav button:hover,.zb .reel-nav button:hover{background:#fff;color:var(--ink)}
+/* zone in fotografia */
+.reel.zr{margin:clamp(30px,4vw,50px) calc(-1*var(--pad)) 0}
+.reel.zr figure{height:clamp(240px,29vw,430px);aspect-ratio:3/2}
+/* le case che cerchiamo */
+.reel.gr figure{height:clamp(300px,52vh,560px)}
+.reel.gr figure.w{aspect-ratio:3/2}
+.reel.gr figure.t{aspect-ratio:3/4}
+.reel.gr figcaption{font-size:clamp(18px,1.5vw,22px)}
+/* squadra e merito: foto che si danno il cambio */
+.rot{position:relative;overflow:hidden;background:var(--trav2)}
+.rot picture,.rot>img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.rot picture.on,.rot>img.on{opacity:1}
+.rot img{width:100%;height:100%;object-fit:cover;display:block}
+.rot .rdots{position:absolute;left:16px;bottom:14px;z-index:2;display:flex;gap:6px}
+.rot .rdots i{width:22px;height:2px;background:#ffffff66;transition:background .4s}
+.rot .rdots i.on{background:#fff}
+/* fascia delle zone: scorre da sola */
+.mq--auto .t{animation:mqa var(--dur,70s) linear infinite}
+.mq--auto.off .t{animation-play-state:paused}
+.mq--auto.mq--rev .t{animation-direction:reverse}
+@keyframes mqa{to{translate:-50% 0}}
+/* virtual tour: frecce e istruzione chiara */
+.tour .ar{position:absolute;top:50%;z-index:3;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:1px solid #ffffffb3;background:#1a1c1f73;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tour .ar:hover{background:#fff;color:var(--ink)}
+.tour .ar--p{left:18px}.tour .ar--n{right:18px}
+.tour .tip{position:absolute;left:20px;top:18px;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:2px;background:#1a1c1fa6;color:#fff;font:700 13.5px/1.2 var(--m);pointer-events:none;transition:opacity .8s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tour .tip b{font-size:17px;font-weight:400}
+.tour.used .tip{opacity:0}
+.tour .cnt{font-variant-numeric:tabular-nums;font-weight:700;opacity:.9}
+@media(max-width:700px){
+  .reel__t{gap:10px}
+  .reel.zr figure{height:min(52vw,46svh);aspect-ratio:3/2}
+  .reel.gr figure{height:54svh}
+  .reel.gr figure.w{aspect-ratio:auto;width:82vw}
+  .reel.gr figure.t{aspect-ratio:auto;width:64vw}
+  .reel-nav{padding-top:12px}
+  .reel-nav button{width:46px;height:46px}
+  .tour .ar{width:46px;height:46px;margin-top:-50px}
+  .tour .ar--p{left:10px}.tour .ar--n{right:10px}
+  .tour .tip{left:12px;top:12px;font-size:12.5px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){.mq--auto .t{animation:none}.reel img,.rot picture{transition:none}}
