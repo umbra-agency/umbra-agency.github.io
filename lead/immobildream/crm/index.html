@@ -337,8 +337,6 @@ details.tab summary{cursor:pointer;font-weight:700;color:var(--orob);min-height:
 <nav class="nav" aria-label="Viste"><div class="in" role="tablist">
   <button type="button" role="tab" data-v="rich" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2.5h4l1-2.5h5"/></svg>Richieste<b id="nNew">0</b></button>
   <button type="button" role="tab" data-v="oggi" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h3l1.5 4.5-2 1.5a12 12 0 006 6l1.5-2 4.5 1.5v3a2 2 0 01-2 2A16 16 0 014 5.5a2 2 0 012-2z"/></svg>Oggi<b id="nOggi">0</b></button>
-  <button type="button" role="tab" data-v="dir" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Direttore</button>
-  <button type="button" role="tab" data-v="come" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.2-1.5 2.3M12 17h.01"/></svg>Come funziona</button>
 </div></nav>
 
 <!-- ============ RICHIESTE ============ -->
@@ -900,7 +898,7 @@ function reply(q){const t=nrm(q).replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').tr
  /* numeri */
  if(/\b(quant[ei]|numero|totale)\b/.test(t)&&!lead){
   if(/scartat|finti|fals|spam/.test(t))return say('I contatti scartati in automatico sono <b>'+SC.length+'</b>: nomi di fantasia, telefoni incompleti o inesistenti, doppioni, email non valide. Li trova nella scheda «Scartate».');
-  if(/tempo|rispost|ci mett|veloc/.test(t))return say('Nella vista Direttore il tempo medio della prima telefonata è <b>47 minuti</b>, 18 per le priorità A. Sono numeri d\'esempio.');
+  if(/tempo|rispost|ci mett|veloc/.test(t))return say('Il tempo medio della prima telefonata è <b>47 minuti</b>, 18 per le priorità A. Sono numeri d\'esempio.');
   const pf=parseFilter(t),set=pick(pf).sort((a,b)=>b.s-a.s),n=set.length,np=set.filter(x=>x.kind==='p').length,nc=n-np,cosa=E(pf.lab.join(', ').replace(/\.$/,''));
   return say('<b>'+n+'</b> '+(pf.kind==='c'?(n===1?'candidato':'candidati'):pf.kind==='p'?(n===1?'proprietario':'proprietari'):(n===1?'richiesta':'richieste'))+(cosa?': '+cosa:pf.kind?'':' in tutto')+(!pf.kind&&np&&nc?' ('+np+' di proprietari, '+nc+' di candidati)':'')+'.',pf.fs.length&&n<=4?set:null)}
  if(/scartat|finti|fals|spam/.test(t)){tab='s';cur=null;aiSet=null;aiLabel='';go2();all();return say('Le scartate sono <b>'+SC.length+'</b>: le ho aperte nell\'elenco. Per ognuna c\'è scritto il motivo.')}
@@ -950,7 +948,7 @@ if(window.IDRLive){$('live').hidden=false;liveN();
   live:ev=>{if(ev.t==='reset'){svuota();toast('Prove svuotate');return}if(ev.t!=='lead')return;let q;try{q=fromLive(ev)}catch(e){return}toast('È arrivata una richiesta dalle pagine di prova');arrive(q)},
   status:ok=>{$('live').classList.toggle('off',!ok);$('liveS').textContent=ok?'In ascolto':'Canale non raggiungibile'}});
  $('liveR').addEventListener('click',()=>{IDRLive.forget();IDRLive.send({t:'reset'});svuota();toast('Prove svuotate')})}
-const h=location.hash.slice(1);if(['oggi','dir','come'].indexOf(h)>=0)go(h);
+const h=location.hash.slice(1);if(h==='oggi')go(h);
 })();
 </script>
 </body>
