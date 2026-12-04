@@ -205,7 +205,8 @@ body:not(.scrolled) .nav{color:var(--ink)}
 .pc{display:grid;gap:10px;margin:16px 0 14px}
 .pc label{display:block;font-size:13px;font-weight:700}
 .pc input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;border:1px solid #1a1c1f40;background:#fff;color:#14161a;border-radius:2px;font:500 16px/1.2 inherit}
-.per{font-size:13.5px;font-weight:700;min-height:1.2em;margin:0}
+.per{font-size:14px;font-weight:700;min-height:1.2em;margin:0;color:#ffb4ab}
+.per:not(:empty){border-left:3px solid #ffb4ab;padding-left:10px}
 .lvs{font-size:13.5px;font-weight:700;margin-top:10px}
 .lvs a{text-decoration:underline}
 </style>
@@ -430,8 +431,9 @@ body:not(.scrolled) .nav{color:var(--ink)}
         <ul id="pL"></ul>
         <span class="h3t" style="margin-bottom:10px">Il colloquio in via Dora</span>
         <div class="giorni" id="gg" role="group" aria-label="Giorno del colloquio"></div>
+        <span class="h3t" style="margin:18px 0 0">Per inviare: i tuoi contatti</span>
         <div class="pc"><label>Nome e cognome<input id="pnm" maxlength="34" autocomplete="off" placeholder="Es. Carla Bianchi"></label><label>Telefono<input id="ptl" inputmode="tel" autocomplete="off" placeholder="Es. 339 480 1122"></label><label>Email<input id="pem" inputmode="email" autocomplete="off" placeholder="Es. carla.bianchi@email.it"></label><p class="per" id="per" role="alert"></p></div>
-        <button class="btn btn--o" id="pB" type="button">Prenota il colloquio <i>→</i></button>
+        <button class="btn btn--o" id="pB" type="button">Invia e prenota il colloquio <i>→</i></button>
         <p class="lvs" id="lvW" hidden><span id="lvS">Invio al CRM dimostrativo…</span> <a href="../../crm/" target="_blank" rel="noopener">Apri il CRM →</a></p>
         <div id="pQ"></div>
       </aside>
@@ -541,7 +543,7 @@ body:not(.scrolled) .nav{color:var(--ink)}
   function upd(){var r=calc();
     document.querySelectorAll('#colloquio .sl[data-r]').forEach(function(x){x.hidden=x.getAttribute('data-r').split(' ').indexOf(r.rc)<0});
     $('pT').textContent=r.t;$('pP').textContent=r.p;$('pL').innerHTML=r.l.map(function(x){return '<li>'+E(x)+'</li>'}).join('');
-    if(!sent)$('pB').innerHTML='Prenota il colloquio · '+G[g]+' <i>→</i>';else show()}
+    if(!sent)$('pB').innerHTML='Invia e prenota il colloquio · '+G[g]+' <i>→</i>';else show()}
   function show(){var r=calc(),nm=nome.value.trim()||'Marco Rinaldi';
     var prof=(r.rc=='c'?r.a+' anni nella vendita.':r.a+' anni tra acquisizioni e vendite; negli ultimi 12 mesi '+r.q+' incarichi acquisiti e '+r.v+' vendite chiuse.')+' Abilitazione: '+s.abil.toLowerCase()+'; partita IVA: '+s.iva.toLowerCase()+'.'+(r.rc=='t'?' Porta con sé '+r.n+' persone.':'')+(r.rc=='a'&&s.cant=='Sì'?' Esperienza con i cantieri.':'')+' Zone: '+(s.zone.join(', ')||'da chiedere')+'.'+(r.tx?' Dice di portare: «'+r.tx+'»':'')+' Colloquio in via Dora '+G[g]+'.';
     $('pQ').innerHTML='<div class="bq"><div class="bq__h"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="36"/><circle class="fg" cx="40" cy="40" r="36" id="rg"/></svg><b>'+r.s+'</b></div><div><small>Così arriva a voi</small><strong>'+E(nm)+'</strong><span class="prio '+r.pr.toLowerCase()+'">Priorità '+r.pr+' · '+E(r.t)+'</span></div></div><div class="crit">'+r.c.map(function(c){return '<div><span style="text-align:left;font-weight:500">'+c[0]+'</span><i><s data-w="'+(c[1]/c[2])+'"></s></i><span>'+c[1]+'/'+c[2]+'</span></div>'}).join('')+'</div><p class="txt">'+E(prof)+'</p><p class="foot">Anteprima: domande, criteri e punti sono d\'esempio, li decidete voi.</p></div>';
@@ -549,7 +551,8 @@ body:not(.scrolled) .nav{color:var(--ink)}
   var inviato='';
   nome.addEventListener('input',function(){$('pnm').value=nome.value});
   $('pB').addEventListener('click',function(){var nm=$('pnm').value.trim(),tl=$('ptl').value.trim(),em=$('pem').value.trim(),er=$('per');
-    if(nm.length<3||tl.replace(/\D/g,'').length<8||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){er.textContent='Ci servono nome e cognome, un telefono e un\'email per confermarti il colloquio.';return}
+    var ko=nm.length<3?['pnm','Scrivi nome e cognome qui sopra, poi premi di nuovo.']:tl.replace(/\D/g,'').length<8?['ptl','Manca il telefono, o è incompleto.']:!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)?['pem','Manca l\'email, o non è scritta bene.']:null;
+    if(ko){er.textContent=ko[1];$(ko[0]).focus();return}
     er.textContent='';nome.value=nm.slice(0,34);cn.textContent=nome.value;sent=true;show();this.innerHTML='Fatto: ti richiamiamo per confermare';
     var sig=nm+'|'+tl;if(sig==inviato||!window.IDRLive)return;inviato=sig;var r=calc();$('lvW').hidden=false;$('lvS').textContent='Invio al CRM dimostrativo…';
     IDRLive.send({t:'lead',kind:'c',d:{nome:nm,tel:tl,email:em,ruolo:s.ruolo,anni:r.a,acq:r.q,vend:r.v,sq:r.n,abil:s.abil,iva:s.iva,zone:s.zone.slice(),porta:r.tx,giorno:G[g],k:r.c}}).then(function(ok){var f=document.getElementById('lvS');if(f)f.textContent=ok?'Arrivata nel CRM dimostrativo.':'Canale di prova non raggiungibile: la richiesta arriva solo al CRM aperto su questo computer.'})});
