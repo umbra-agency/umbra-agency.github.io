@@ -7,9 +7,11 @@
    Riserva: se il canale non risponde, la richiesta resta nel browser e arriva al CRM aperto sullo stesso computer. */
 (function () {
   var TOPIC = 'idr-prova-dcf7dd4e09c2808e52', BASE = 'https://ntfy.sh/' + TOPIC, LS = 'idr-live-v1';
+  /* le prove fatte prima della versione del 4 dicembre sera (ore 21:06) non si rileggono più, nemmeno quelle rimaste nel browser di chi le ha compilate */
+  var FLOOR = 1796414809837;
   var bc = null; try { bc = new BroadcastChannel(LS); } catch (e) {}
   function rid() { return 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-  function local() { try { return JSON.parse(localStorage.getItem(LS) || '[]') || []; } catch (e) { return []; } }
+  function local() { try { return (JSON.parse(localStorage.getItem(LS) || '[]') || []).filter(function (e) { return e && e.ts > FLOOR; }); } catch (e) { return []; } }
   function keep(ev) { try { var a = local(); a.push(ev); localStorage.setItem(LS, JSON.stringify(a.slice(-300))); } catch (e) {} }
   function parse(s) { try { var o = JSON.parse(s); return o && typeof o === 'object' && o.id && o.t ? o : null; } catch (e) { return null; } }
 
@@ -36,7 +38,7 @@
     fetch(BASE + '/json?poll=1&since=12h').then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (t) { st(true); hist = hist.concat(lines(t)); }).catch(function () { st(false); })
       .then(function () {
-        var out = [], reset = 0;
+        var out = [], reset = FLOOR;
         hist.forEach(function (e) { if (e && e.t === 'reset' && e.ts > reset) reset = e.ts; });
         hist.sort(function (a, b) { return a.ts - b.ts; }).forEach(function (e) { if (!e || seen[e.id]) return; seen[e.id] = 1; if (e.t !== 'reset' && e.ts > reset) out.push(e); });
         h.history(out); started = true;
