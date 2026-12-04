@@ -349,7 +349,7 @@
 
 <script src="../../../lib/u2.js"></script>
 <script src="../../s4/casa.js?v=19"></script>
-<script src="../../assets/live.js?v=1"></script>
+<script src="../../assets/live.js?v=2"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},E=IM.esc;
@@ -399,8 +399,11 @@
       '<div class="crit">'+sc.c.map(function(c){return '<div><span style="text-align:left;font-weight:500">'+c[0]+'</span><i><s style="--w:'+(c[1]/c[2])+'"></s></i><span>'+c[1]+'/'+c[2]+'</span></div>'}).join('')+'</div>'+
       '<p class="txt">'+E(prof)+'</p><p class="foot">Anteprima: domande, criteri e punti sono d\'esempio, li decidete voi.</p><p class="lvs"><span id="lvS">Invio al CRM dimostrativo…</span> <a href="../../crm/" target="_blank" rel="noopener">Apri il CRM →</a></p></div></div>'}
   ];
-  function manda(){if(!window.IDRLive)return;var v=val(),sc=score(v);
-    IDRLive.send({t:'lead',kind:'p',d:{nome:d.nome.trim(),tel:d.tel.trim(),email:d.email.trim(),zona:d.zona,tipo:d.tipo,mq:d.mq,stato:d.stato,piano:d.piano,plus:d.plus.slice(),tempi:d.tempi,altri:d.altri,motivo:d.motivo,quando:d.quando,v:v?fmt(v*.93,v*1.07):'',k:sc.c}}).then(function(ok){var f=document.getElementById('lvS');if(f)f.textContent=ok?'Arrivata nel CRM dimostrativo.':'Canale di prova non raggiungibile: la richiesta arriva solo al CRM aperto su questo computer.'})}
+  var ultimo='';
+  function carico(){var v=val(),sc=score(v);return {t:'lead',kind:'p',d:{nome:d.nome.trim(),tel:d.tel.trim(),email:d.email.trim(),zona:d.zona,tipo:d.tipo,mq:d.mq,stato:d.stato,piano:d.piano,plus:d.plus.slice(),tempi:d.tempi,altri:d.altri,motivo:d.motivo,quando:d.quando,v:v?fmt(v*.93,v*1.07):'',k:sc.c}}}
+  function scarto(){var sig=d.nome.trim()+'|'+d.tel.trim();if(sig==ultimo)return;ultimo=sig;IDRLive.send(carico())}
+  function manda(){if(!window.IDRLive)return;
+    IDRLive.send(carico()).then(function(ok){var f=document.getElementById('lvS');if(f)f.textContent=ok?'Arrivata nel CRM dimostrativo.':'Canale di prova non raggiungibile: la richiesta arriva solo al CRM aperto su questo computer.'})}
   function draw(){var last=S.length-1;
     $('fin').innerHTML=(st<last?'<div class="st">':'')+S[st]()+(st<last?'</div>':'')+'<div class="fun__nav">'+(st>0&&st<last?'<button type="button" class="btn btn--l" id="bk">Indietro</button>':'<span></span>')+(st<6?'<button type="button" class="btn btn--o" id="nx">Avanti <i>→</i></button>':st==6?'<button type="button" class="btn btn--o" id="nx">Mi mandi il codice <i>→</i></button>':st==7?'<button type="button" class="btn btn--o" id="nx">Veda la stima <i>→</i></button>':st==8?'<button type="button" class="btn btn--o" id="nx">Mi richiami <i>→</i></button>':'<button type="button" class="btn btn--l" id="rs">Ripeta la stima</button>')+'</div>';
     [].forEach.call($('bar').children,function(i,n){i.classList.toggle('on',n<=Math.min(st,6))});
@@ -409,7 +412,7 @@
     if(st==last)requestAnimationFrame(function(){requestAnimationFrame(function(){var sc=score(val());var rg=$('rg');if(rg)rg.style.strokeDashoffset=226-226*sc.s/100;document.querySelectorAll('#bq .crit s').forEach(function(s){s.style.transform='scaleX('+s.style.getPropertyValue('--w')+')'})})});
   }
   $('fin').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    if(b.id=='nx'){var er=$('er');if(st==6){if(d.nome.trim().length<3||d.tel.replace(/\D/g,'').length<8||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email.trim())){er.textContent='Ci servono nome, un telefono vero e un\'email: la stima arriva lì.';return}}if(st==7&&d.cod.length!=4){er.textContent='Scriva le quattro cifre del codice.';return}st++;if(st==S.length-1)manda();draw();return}if(b.id=='bk'){st--;draw();return}if(b.id=='rs'){st=0;d.cod='';draw();return}
+    if(b.id=='nx'){var er=$('er');if(st==6){if(d.nome.trim().length<3||d.tel.replace(/\D/g,'').length<8||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email.trim())){er.textContent='Ci servono nome, un telefono vero e un\'email: la stima arriva lì.';return}}if(st==6&&window.IDRLive){var why=IDRLive.check(d.nome,d.tel,d.email);if(why){er.textContent=/^Nome/.test(why)?'Per mandarle la stima ci servono il suo nome e cognome veri: rispondiamo solo ai proprietari.':/^Email/.test(why)?'Controlli la sua email: non è scritta bene.':'Questo numero non risulta valido. Controlli il telefono: il codice arriva lì.';scarto();return}}if(st==7&&d.cod.length!=4){er.textContent='Scriva le quattro cifre del codice.';return}st++;if(st==S.length-1)manda();draw();return}if(b.id=='bk'){st--;draw();return}if(b.id=='rs'){st=0;d.cod='';draw();return}
     var g=b.parentNode,key=g.getAttribute('data-k'),v=b.getAttribute('data-v');if(!key)return;
     if(key=='plus'){var i=d.plus.indexOf(v);if(i>=0)d.plus.splice(i,1);else d.plus.push(v);b.setAttribute('aria-pressed',d.plus.indexOf(v)>=0)}
     else{d[key]=v;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x==b)});

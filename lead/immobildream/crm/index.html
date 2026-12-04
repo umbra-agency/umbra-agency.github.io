@@ -484,7 +484,7 @@ details.tab summary{cursor:pointer;font-weight:700;color:var(--orob);min-height:
 <div class="toast" id="toast" role="status"></div>
 <div class="tip" id="tip"></div>
 
-<script src="../assets/live.js?v=1"></script>
+<script src="../assets/live.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -659,12 +659,7 @@ const MOm={'Voglio vendere':'Vuole vendere',"Devo comprare un'altra casa":"Deve 
 const QQm={'Mattina':'la mattina','Pomeriggio':'il pomeriggio','Sera':'la sera'};
 const KC=['Abilitazione','Esperienza','Acquisizioni','Vendite','Partita IVA','Zone','Squadra','Cosa porta'],RN={a:'Agente immobiliare',c:'Consulente immobiliare',t:'Team manager'};
 const digits=t=>String(t||'').replace(/\D/g,'').replace(/^(0039|39)(?=3\d{8,9}$)/,'');
-function controllo(q){const nm=q.n,w=nm.split(' ').filter(Boolean),dg=digits(q.tel);
- if(/\b(pinco|pallino|pippo|pluto|paperino|paperone|topolino|minnie|asdf|qwerty|test|prova|xxx|nessuno|anonimo|tizio|caio|sempronio)\b/i.test(nm)||/\d/.test(nm)||/(.)\1{3}/.test(nm.replace(/\s/g,'')))return 'Nome di fantasia';
- if(w.length<2||w.some(p=>p.replace(/[^a-zà-ÿ]/gi,'').length<2))return 'Nome incompleto: servono nome e cognome';
- if(dg.length<9)return 'Telefono incompleto: '+dg.length+' cifre';
- if(dg.length>11||new Set(dg).size<3||'01234567890123456789'.indexOf(dg)>=0)return 'Telefono inesistente: '+q.tel;
- if(q.email&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(q.email))return 'Email non valida';
+function controllo(q){const w=IDRLive.check(q.n,q.tel,q.email);if(w)return w;const dg=digits(q.tel);
  if(L.some(x=>x.live&&x.kind===q.kind&&digits(x.tel)===dg))return 'Doppione: stesso telefono di una richiesta già aperta';
  return ''}
 function fromLive(ev){const d=ev.d||{},q={ok:1,live:1,lid:ev.id,ts:+ev.ts||Date.now(),n:SN(d.nome,40),tel:SN(d.tel,20),email:SN(d.email,60),extra:[]};

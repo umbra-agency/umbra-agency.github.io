@@ -486,7 +486,7 @@ body:not(.scrolled) .nav{color:var(--ink)}
 
 <script src="../../../lib/u2.js"></script>
 <script src="../../s4/casa.js?v=19"></script>
-<script src="../../assets/live.js?v=1"></script>
+<script src="../../assets/live.js?v=2"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},E=IM.esc;
@@ -553,9 +553,12 @@ body:not(.scrolled) .nav{color:var(--ink)}
   $('pB').addEventListener('click',function(){var nm=$('pnm').value.trim(),tl=$('ptl').value.trim(),em=$('pem').value.trim(),er=$('per');
     var ko=nm.length<3?['pnm','Scrivi nome e cognome qui sopra, poi premi di nuovo.']:tl.replace(/\D/g,'').length<8?['ptl','Manca il telefono, o è incompleto.']:!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)?['pem','Manca l\'email, o non è scritta bene.']:null;
     if(ko){er.textContent=ko[1];$(ko[0]).focus();return}
+    var r=calc(),sig=nm+'|'+tl,ev={t:'lead',kind:'c',d:{nome:nm,tel:tl,email:em,ruolo:s.ruolo,anni:r.a,acq:r.q,vend:r.v,sq:r.n,abil:s.abil,iva:s.iva,zone:s.zone.slice(),porta:r.tx,giorno:G[g],k:r.c}};
+    var why=window.IDRLive?IDRLive.check(nm,tl,em):'';
+    if(why){er.textContent=/^Nome/.test(why)?'Scrivi il tuo nome e cognome veri: la candidatura la legge la direzione.':/^Email/.test(why)?'Controlla la tua email: non è scritta bene.':'Questo numero non risulta valido: controlla il telefono.';$(/^Nome/.test(why)?'pnm':/^Email/.test(why)?'pem':'ptl').focus();if(sig!=inviato){inviato=sig;IDRLive.send(ev)}return}
     er.textContent='';nome.value=nm.slice(0,34);cn.textContent=nome.value;sent=true;show();this.innerHTML='Fatto: ti richiamiamo per confermare';
-    var sig=nm+'|'+tl;if(sig==inviato||!window.IDRLive)return;inviato=sig;var r=calc();$('lvW').hidden=false;$('lvS').textContent='Invio al CRM dimostrativo…';
-    IDRLive.send({t:'lead',kind:'c',d:{nome:nm,tel:tl,email:em,ruolo:s.ruolo,anni:r.a,acq:r.q,vend:r.v,sq:r.n,abil:s.abil,iva:s.iva,zone:s.zone.slice(),porta:r.tx,giorno:G[g],k:r.c}}).then(function(ok){var f=document.getElementById('lvS');if(f)f.textContent=ok?'Arrivata nel CRM dimostrativo.':'Canale di prova non raggiungibile: la richiesta arriva solo al CRM aperto su questo computer.'})});
+    if(sig==inviato||!window.IDRLive)return;inviato=sig;$('lvW').hidden=false;$('lvS').textContent='Invio al CRM dimostrativo…';
+    IDRLive.send(ev).then(function(ok){var f=document.getElementById('lvS');if(f)f.textContent=ok?'Arrivata nel CRM dimostrativo.':'Canale di prova non raggiungibile: la richiesta arriva solo al CRM aperto su questo computer.'})});
   upd();
 
   /* percorso: la linea si riempie */

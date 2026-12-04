@@ -45,6 +45,18 @@
     if (bc) bc.onmessage = function (m) { live(m.data); };
     addEventListener('storage', function (e) { if (e.key === LS) local().forEach(live); });
   }
+  /* controllo dei contatti finti: lo stesso nelle pagine di prova e nel CRM */
+  function digits(t) { return String(t || '').replace(/\D/g, '').replace(/^(0039|39)(?=3\d{8,9}$)/, ''); }
+  function check(n, tel, email) {
+    var nm = String(n || '').replace(/\s+/g, ' ').trim(), w = nm.split(' ').filter(Boolean), dg = digits(tel), u = {}, k = 0;
+    dg.split('').forEach(function (c) { if (!u[c]) { u[c] = 1; k++; } });
+    if (/(^|[^a-zà-ÿ])(pinco|pallino|pippo|pluto|paperino|paperone|topolino|minnie|asdf|qwerty|test|prova|xxx|nessuno|anonimo|tizio|caio|sempronio)(?![a-zà-ÿ])/i.test(nm) || /\d/.test(nm) || /(.)\1{3}/.test(nm.replace(/\s/g, ''))) return 'Nome di fantasia';
+    if (w.length < 2 || w.some(function (p) { return p.replace(/[^a-zà-ÿ]/gi, '').length < 2; })) return 'Nome incompleto: servono nome e cognome';
+    if (dg.length < 9) return 'Telefono incompleto: ' + dg.length + ' cifre';
+    if (dg.length > 11 || k < 3 || '01234567890123456789'.indexOf(dg) >= 0) return 'Telefono inesistente: ' + String(tel || '').trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(email).trim())) return 'Email non valida';
+    return '';
+  }
   function forget() { try { localStorage.removeItem(LS); } catch (e) {} }
-  window.IDRLive = { send: send, listen: listen, forget: forget };
+  window.IDRLive = { send: send, listen: listen, forget: forget, check: check, digits: digits };
 })();
