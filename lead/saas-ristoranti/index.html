@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E3E6E8">
+<title>Binario · il gestionale per ristoranti: la comanda si scrive una volta sola (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Plex;src:url(../lib/fonts/ibm-plex-sans-normal.woff2) format("woff2");font-weight:100 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Kalam;src:url(../lib/fonts/kalam-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Kalam;src:url(../lib/fonts/kalam-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  /* il passe in acciaio, la carta delle comande, il tabellone delle partenze, il giallo degli orari ferroviari */
+  --acc:#E3E6E8; --acc2:#D2D8DC; --carta:#fff; --ink:#161A1E; --mut:#4D5760; --line:#C3CAD0; --line2:#DCE1E5;
+  --tab:#0A0B0C; --flap:#1E2124; --lett:#F1EEE4;
+  --gia:#FFD200; --gia2:#FFE680; --ver:#0B7A49; --verL:#45DA8E; --ros:#BE3522; --rosL:#FF7360; --amb:#FFB23F; --biro:#22409F; --obl:#5A2C9C;
+  --f:Plex,system-ui,-apple-system,"Segoe UI",sans-serif; --hand:Kalam,"Comic Sans MS",cursive;
+  --pad:clamp(20px,4vw,56px); --w:1240px;
+}
+html{scroll-padding-top:84px}
+body{font:400 17px/1.55 var(--f);color:var(--ink);background:var(--acc)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.u-end :focus-visible{outline-color:#fff}
+.wrap{width:min(var(--w),100% - 2*var(--pad));margin-inline:auto}
+h2{font-weight:600;font-stretch:76%;font-size:clamp(38px,5.4vw,72px);line-height:.98;letter-spacing:-.012em;text-wrap:balance;max-width:17ch}
+h3{font-weight:600;font-stretch:82%;font-size:clamp(23px,2.2vw,29px);line-height:1.1;letter-spacing:-.005em;text-wrap:balance}
+.lede{margin-top:18px;max-width:56ch;font-size:clamp(17px,1.45vw,20px);color:var(--mut)}
+section{padding-block:clamp(76px,10vw,140px)}
+.carta{background:var(--carta)}
+
+/* bottoni */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:10px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn--y{background:var(--gia);border-color:var(--gia)}
+.btn--y:hover{background:#FFDD3A}
+.btn--k{background:var(--ink);color:#fff}
+.btn--k:hover{background:#2A3036}
+.btn:not(.btn--y):not(.btn--k):hover{background:#fff}
+.btn svg{flex:none}
+.lnk{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--gia)}
+.lnk:hover{text-decoration-color:var(--ink)}
+
+/* testata */
+.top{position:sticky;top:0;z-index:50;background:rgba(227,230,232,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.scrolled .top{box-shadow:0 1px 0 var(--line)}
+.going-down .top{transform:translateY(-100%)}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-stretch:78%;font-size:27px;letter-spacing:-.01em;min-height:44px}
+.mk{position:relative;display:inline-grid;place-items:center;width:26px;height:32px;border-radius:5px;background:linear-gradient(#2A2D31 0 50%,#1D2023 50%);color:var(--lett);font-size:21px;line-height:1;overflow:hidden}
+.mk::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--tab)}
+.mk b{font-weight:600;transform:translateY(-1px)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{font-size:16px;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.7)}
+.top .btn{min-height:44px;padding:0 16px;font-size:16px}
+.top__cta{display:flex;gap:8px}
+@media (max-width:1020px){.nav{display:none}}
+@media (max-width:560px){.top__try{display:none}}
+
+/* hero e tabellone */
+.hero{padding-block:clamp(10px,2vw,26px) clamp(64px,8vw,110px)}
+.kick{font-size:clamp(16px,1.3vw,18px);color:var(--mut);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.kick b{font-weight:600;color:var(--ink)}
+.board{background:var(--tab);border-radius:18px;padding:clamp(14px,2.1vw,28px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 50px 90px -55px rgba(10,11,12,.75),0 2px 0 #000}
+.bd-h{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#A6ADB3;font-weight:600;font-stretch:75%;letter-spacing:.08em;font-size:clamp(13px,1.1vw,15px);margin-bottom:clamp(10px,1.4vw,18px)}
+.bd-h .ck{display:flex;gap:2px}
+.flaps{display:block;container-type:inline-size}
+.fr{--g:3px;display:flex;gap:var(--g)}
+.fr+.fr{margin-top:calc(var(--g)*2.2)}
+.f{position:relative;flex:none;font-style:normal;display:grid;place-items:center;width:var(--cw);height:calc(var(--cw)*1.36);border-radius:max(2px,calc(var(--cw)*.07));background:linear-gradient(#272A2E 0 50%,#1E2124 50%);color:var(--lett);font-weight:600;font-stretch:75%;font-size:calc(var(--cw)*1.08);line-height:1;overflow:hidden}
+.f::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:#08090A;box-shadow:0 1px 0 rgba(255,255,255,.04)}
+.f b{display:block;font-weight:inherit;transform-origin:50% 50%}
+.f.fa b{animation:flA .085s linear}
+.f.fb b{animation:flB .085s linear}
+@keyframes flA{50%{transform:scaleY(.08)}}
+@keyframes flB{50%{transform:scaleY(.08)}}
+.big .fr{--n:20;--g:4px}
+.big .f{--cw:calc((100cqi - (var(--n) - 1)*var(--g))/var(--n))}
+.live{margin-top:clamp(14px,2vw,24px);padding-top:clamp(12px,1.6vw,20px);border-top:1px solid #23262A}
+.live .fr{--n:41;--g:2px}
+.live .f{--cw:calc((100cqi - (var(--n) - 1)*var(--g))/var(--n));height:calc(var(--cw)*1.34);font-size:calc(var(--cw)*.98)}
+.live .hd{display:flex;gap:var(--g);color:#8E969D;font-size:clamp(11px,.95vw,13px);font-weight:600;font-stretch:75%;letter-spacing:.06em;margin-bottom:8px}
+.live .hd span{flex:none;width:calc(var(--c)*var(--cw) + (var(--c) - 1)*var(--g))}
+.live .fr.hd{--cw:calc((100cqi - (var(--n) - 1)*var(--g))/var(--n))}
+.f.s1{color:var(--amb)}.f.s2{color:var(--verL)}.f.s3{color:#7D858C}
+.ck .f{--cw:clamp(12px,1.35vw,17px);font-size:calc(var(--cw)*1.02);color:var(--gia)}
+.no-flaps{display:none;color:var(--lett);font-weight:600;font-stretch:76%;font-size:clamp(40px,7vw,96px);line-height:.95;text-transform:uppercase}
+html:not(.js) .no-flaps{display:block}
+html:not(.js) .flaps{display:none}
+.hero__b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-top:clamp(24px,3vw,40px)}
+.hero__b>p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta small{flex-basis:100%;font-size:15px;color:var(--mut)}
+.bd-cap{margin-top:10px;font-size:14px;color:var(--mut)}
+@media (max-width:760px){.hero__b{grid-template-columns:1fr}}
+@media (max-width:639px){.big .fr{--n:10;--g:3px}.live .fr{--n:22}.cta .btn{flex:1 1 100%}}
+
+/* oggi: la comanda riscritta */
+.slips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:clamp(40px,5vw,64px);align-items:start;counter-reset:sl}
+.sl{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.sl figcaption{align-self:start;margin-top:18px;font-size:16px;line-height:1.4;color:var(--mut)}
+.sl figcaption b{display:block;color:var(--ink);font-weight:600;font-size:17px}
+.sl figcaption b::before{counter-increment:sl;content:counter(sl) ". "}
+.pad{position:relative;background:#FBFAF6;padding:30px 22px 22px;border-radius:3px;box-shadow:0 1px 0 var(--line),0 18px 30px -22px rgba(22,26,30,.45);transform:rotate(-1.4deg);font:400 22px/1.3 var(--hand);color:var(--biro);min-height:232px}
+.pad::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:6px;background:radial-gradient(circle,#D9DDE0 2.4px,transparent 2.8px) 0 0/13px 6px repeat-x}
+.pad small{display:block;font-size:15px;color:#6C7680;font-family:var(--f);margin-bottom:6px}
+.shout{position:relative;background:var(--ink);color:#fff;border-radius:18px 18px 18px 4px;padding:22px 22px 24px;font:700 25px/1.2 var(--hand);transform:rotate(.8deg);min-height:150px}
+.shout em{display:block;margin-top:14px;font:400 19px/1.25 var(--hand);color:var(--gia2);font-style:normal}
+.rc{background:#fff;padding:20px 18px 26px;font:500 15px/1.6 var(--f);font-stretch:80%;letter-spacing:.02em;text-transform:uppercase;color:#30363C;transform:rotate(-.6deg);box-shadow:0 18px 30px -22px rgba(22,26,30,.45);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x}
+.rc div{display:flex;justify-content:space-between;gap:10px}
+.rc .tt{margin-top:8px;padding-top:8px;border-top:1px dashed #9AA2A9;font-weight:700}
+.rc .hw{position:relative;font:400 20px/1.2 var(--hand);text-transform:none;letter-spacing:0;color:var(--ros);margin-top:12px;display:block}
+.chat{background:#fff;border-radius:16px;padding:16px 18px 12px;box-shadow:0 18px 30px -22px rgba(22,26,30,.45);transform:rotate(1.2deg)}
+.chat .who{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.chat p{background:#E6F0E8;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:17px;line-height:1.4}
+.chat time{display:block;text-align:right;font-size:13px;color:var(--mut);margin-top:6px}
+.oggi__end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(44px,5vw,70px);padding-top:28px;border-top:2px solid var(--ink)}
+.oggi__end p{font-size:clamp(20px,2vw,27px);line-height:1.3;font-weight:500;max-width:44ch;flex:1 1 380px}
+@media (max-width:1020px){.slips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.slips{grid-template-columns:1fr;gap:34px}.pad,.shout,.rc,.chat{max-width:340px}.pad{min-height:0}.sl:nth-child(even) .pad,.sl:nth-child(even)>div{margin-left:auto}}
+
+/* il viaggio */
+.line{position:relative;margin-top:clamp(44px,6vw,80px);padding-left:66px}
+.line ol{display:block}
+.line::before,.line::after{content:"";position:absolute;top:6px;bottom:6px;width:3px;background:var(--ink);border-radius:2px}
+.line::before{left:16px}.line::after{left:30px}
+.rail-tk{position:absolute;left:5px;top:0;z-index:2;display:grid;place-items:center;width:39px;height:26px;border-radius:5px;background:var(--gia);color:var(--ink);font:600 14px/1 var(--f);font-stretch:78%;box-shadow:0 0 0 3px var(--acc);transform:translateY(calc(var(--m,0px) - 13px));will-change:transform}
+.stn{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px clamp(28px,5vw,80px);padding-block:clamp(26px,3.4vw,46px);align-items:start}
+.stn::before{content:"";position:absolute;left:-52px;top:calc(clamp(26px,3.4vw,46px) + 6px);width:21px;height:21px;border-radius:50%;background:var(--acc);border:3px solid var(--ink);transition:background .25s}
+.stn.on::before{background:var(--ink)}
+.stn time{display:block;font-weight:600;font-stretch:78%;font-size:17px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stn h3{margin-top:2px}
+.stn p{margin-top:10px;max-width:46ch;color:#2F363C}
+@media (max-width:860px){.stn{grid-template-columns:1fr}}
+@media (max-width:560px){.line{padding-left:52px}.line::before{left:10px}.line::after{left:22px}.rail-tk{left:0;width:35px}.stn::before{left:-45px}}
+
+/* pezzi di interfaccia */
+.ui{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15.5px;line-height:1.45;max-width:470px;box-shadow:0 22px 40px -34px rgba(22,26,30,.5)}
+.ui__h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line2)}
+.ui__h b{font-weight:600;font-stretch:82%;font-size:19px}
+.ui__h span{font-size:14px;color:var(--mut)}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;padding:5px 0}
+.it i{font-style:normal;font-weight:600;color:var(--mut)}
+.it em{font-style:normal;color:var(--mut);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--acc);color:var(--ink)}
+.chip--y{background:var(--gia)}
+.chip--g{background:#D7F2E2;color:#0A5C37}
+.chip--r{background:#FBE0DB;color:#8E2414}
+.ui__f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);font-size:14px;color:var(--mut)}
+.kd{background:#15181B;color:#EDEFF1;border-radius:12px;overflow:hidden;max-width:400px;font-size:15.5px;box-shadow:0 22px 40px -30px rgba(22,26,30,.7)}
+.kd__h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1F7A4D;font-weight:600}
+.kd__h b{font-stretch:78%;font-size:22px}
+.kd__h span{font-variant-numeric:tabular-nums;font-size:19px;font-stretch:85%}
+.kd.am .kd__h{background:#B46A00}.kd.rd .kd__h{background:#B3301F}
+.kd ul{padding:10px 14px 4px}
+.kd li{padding:5px 0;border-bottom:1px solid #2A2F34}
+.kd li:last-child{border:0}
+.kd li.hold{color:#8D969E}
+.kd li small{display:block;color:var(--gia);font-size:13.5px}
+.kd__a{margin:8px 14px 14px;display:flex;justify-content:center;min-height:42px;align-items:center;border-radius:8px;background:#2C3237;font-weight:600}
+.ntf{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:400px;box-shadow:0 22px 40px -34px rgba(22,26,30,.5)}
+.ntf .mk{flex:none}
+.ntf b{display:block;font-weight:600}
+.ntf span{font-size:15px;color:var(--mut)}
+.stack{display:grid;gap:12px;max-width:470px}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+.prog i{height:6px;border-radius:3px;background:var(--line2)}
+.prog i.on{background:var(--ver)}
+.prog+div{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin-top:6px}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:19px;padding-top:8px;margin-top:6px;border-top:1px solid var(--line2)}
+.split{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-top:12px;background:var(--acc);border-radius:10px;padding:10px 12px;font-size:15px}
+.split span,.split b{white-space:nowrap}
+.split b{font-size:18px}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.dl dt{color:#2F363C}
+.dl dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.warn{display:flex;gap:10px;margin-top:12px;padding:10px 12px;border-radius:10px;background:#FFF3B8;font-size:15px}
+.warn b{font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;background:#fff;max-width:470px;overflow:hidden}
+.kpi div{padding:14px 16px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kpi div:nth-child(2n){border-right:0}
+.kpi div:nth-last-child(-n+2){border-bottom:0}
+.kpi b{display:block;font-weight:600;font-stretch:78%;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mut)}
+
+/* moduli */
+.tabs{display:flex;gap:8px;margin-top:clamp(36px,4vw,52px);overflow-x:auto;padding:4px;margin-inline:-4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:11px;min-height:52px;padding:6px 16px 6px 6px;border-radius:10px;background:var(--acc);border:0;color:var(--ink);font-size:16.5px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.tab .n{display:grid;place-items:center;width:40px;height:40px;border-radius:7px;background:var(--ink);color:#fff;font-weight:600;font-stretch:78%;font-size:22px}
+.tab:hover{background:var(--acc2)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab[aria-selected="true"] .n{background:var(--gia);color:var(--ink)}
+.pnl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px clamp(32px,5vw,80px);margin-top:28px;padding:clamp(22px,3.4vw,48px);border-radius:16px;background:var(--acc);align-items:center}
+.pnl[hidden]{display:none}
+.pnl p{margin-top:14px;max-width:48ch;color:#2F363C}
+.pnl ul{margin-top:20px;display:grid;gap:10px}
+.pnl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.pnl li svg{margin-top:3px}
+.pnl .lnk{display:inline-flex;margin-top:24px;min-height:44px;align-items:center}
+@media (max-width:900px){.pnl{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;max-width:500px}
+.plan b{display:grid;place-items:center;align-content:center;gap:2px;min-height:68px;border-radius:9px;border:2px solid var(--line);font-weight:600;font-stretch:80%;font-size:20px;line-height:1}
+.plan b small{font-size:12.5px;font-weight:500;font-stretch:90%;color:var(--mut)}
+.plan b.r{border-color:var(--gia);background:#FFF6C4}
+.plan b.s{background:var(--ink);border-color:var(--ink);color:#fff}.plan b.s small{color:#C9CFD4}
+.plan b.p{border-color:var(--ver);box-shadow:inset 0 0 0 2px var(--ver)}
+.plan b.c{border-color:var(--ros);background:#FCE7E3}
+.plan b.l{border-style:dashed;color:var(--mut)}
+.phone{width:min(300px,100%);margin-inline:auto;background:var(--tab);border-radius:34px;padding:10px;box-shadow:0 30px 50px -36px rgba(22,26,30,.8)}
+.phone__s{background:#fff;border-radius:26px;overflow:hidden;font-size:14.5px}
+.phone__h{padding:16px 16px 10px;border-bottom:1px solid var(--line2)}
+.phone__h b{display:block;font-weight:600;font-stretch:82%;font-size:19px}
+.phone__h span{font-size:13px;color:var(--mut)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 16px;border-bottom:1px solid var(--line2)}
+.dish b{font-weight:600}
+.dish small{grid-column:1;color:var(--mut);font-size:12.5px}
+.dish .pls{grid-row:1/3;grid-column:2;align-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;line-height:1}
+.al{display:inline-flex;gap:3px;margin-left:4px;vertical-align:1px}
+.al i{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 3px;border-radius:4px;border:1px solid #9BA4AB;font-style:normal;font-size:10.5px;font-weight:600;color:#3B434A}
+.cart{margin:12px;padding:12px 14px;border-radius:12px;background:var(--gia);display:flex;justify-content:space-between;font-weight:600}
+.kds2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#0E1013;padding:12px;border-radius:14px;max-width:520px}
+.kds2 .kd{font-size:14px}
+.kds2 .kd__h b{font-size:19px}.kds2 .kd__h span{font-size:16px}
+.stk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;max-width:500px}
+.stk>div{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line2);align-items:center}
+.stk>div:last-child{border:0}
+.stk b{font-weight:600}
+.stk small{grid-column:1/3;color:var(--mut);font-size:13.5px}
+.stk small.r{color:var(--ros);font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.bar i.lo{background:var(--ros)}
+.ch{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;max-width:520px}
+.ch__k{display:flex;flex-wrap:wrap;gap:6px 26px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.ch__k b{display:block;font-weight:600;font-stretch:78%;font-size:28px;line-height:1.05}
+.ch__k span{font-size:13.5px;color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;height:130px;margin-top:16px}
+.bars div{position:relative;display:flex;gap:4px;align-items:end;height:100%}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:var(--ink)}
+.bars i+i{background:var(--acc2)}
+.bars span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--mut)}
+.ch__l{display:flex;gap:16px;margin-top:30px;font-size:13.5px;color:var(--mut)}
+.ch__l i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ink);margin-right:6px}
+.ch__l i.lw{background:var(--acc2)}
+
+/* prezzi */
+.pz-t{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:clamp(32px,4vw,48px)}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:#fff;border:1px solid var(--line);flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;font-size:16px;font-weight:500;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:16px;color:var(--mut)}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pl{position:relative;display:flex;flex-direction:column;padding:clamp(24px,2.6vw,36px);border-left:1px solid var(--line2);transition:background .25s}
+.pl:first-child{border-left:0}
+.pl::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:transparent;transition:background .25s}
+.pl.rec{background:#FFFBE6}
+.pl.rec::before{background:var(--gia)}
+.pl .tag{position:absolute;top:18px;right:18px;font-size:13.5px;font-weight:600;background:var(--gia);border-radius:99px;padding:3px 10px;opacity:0;transition:opacity .25s}
+.pl.rec .tag{opacity:1}
+.pl h3{font-size:clamp(26px,2.4vw,32px)}
+.pl>p{color:var(--mut);margin-top:4px;font-size:16px;min-height:3em}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:22px}
+.pr b{font-weight:600;font-stretch:76%;font-size:clamp(54px,5.4vw,72px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr span{color:var(--mut);font-size:15.5px;line-height:1.3}
+.pl .yr{font-size:14.5px;color:var(--mut);min-height:1.5em;margin-top:6px}
+.pl ul{margin:22px 0 26px;display:grid;gap:9px;font-size:16px}
+.pl li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px}
+.pl li svg{margin-top:4px}
+.pl .btn{margin-top:auto}
+.pz-n{margin-top:16px;font-size:15px;color:var(--mut)}
+.pz-m{display:none}
+@media (max-width:900px){.pz-m{display:inline}}
+@media (max-width:900px){.sheet{grid-template-columns:1fr}.pl{border-left:0}.pl:not(.rec){display:none}.pl>p{min-height:0}.pz-t{flex-direction:column;align-items:stretch}.seg-l{flex-direction:column;align-items:stretch}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.seg button{padding:0 8px}}
+
+/* domande */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px clamp(30px,6vw,100px);align-items:start}
+.faq>div:first-child{position:sticky;top:110px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-child{border-top:1px solid var(--line)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding:16px 0;cursor:pointer;list-style:none;font-weight:600;font-size:clamp(18px,1.5vw,20px)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:var(--acc)}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:var(--ink);transition:transform .25s}
+.qa summary i::after{transform:rotate(90deg)}
+.qa details[open] summary i::after{transform:none}
+.qa details p{padding:0 0 22px;max-width:60ch;color:#2F363C}
+@media (max-width:860px){.faq{grid-template-columns:1fr}.faq>div:first-child{position:static}}
+
+/* demo e biglietto */
+.demo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px clamp(32px,5vw,80px);margin-top:clamp(36px,4vw,56px);align-items:start}
+.fm{display:grid;gap:20px}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl label,.fl legend{display:block;font-weight:600;font-size:16px;margin-bottom:8px;padding:0}
+.fl input,.fl select{width:100%;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:17px}
+.fl input:focus,.fl select:focus{outline:3px solid var(--gia);outline-offset:0;border-color:var(--ink)}
+.fl[aria-invalid="true"] input{border-color:var(--ros)}
+.fl .er{display:none;margin-top:6px;color:var(--ros);font-size:15px;font-weight:500}
+.fl[aria-invalid="true"] .er{display:block}
+fieldset.fl{border:0;margin:0;padding:0;min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:46px;padding:0 15px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:16px;cursor:pointer;color:var(--ink)}
+.pick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fm .hint{font-size:15px;color:var(--mut);margin-top:6px}
+.fm .btn{justify-self:start}
+.tk{position:sticky;top:100px;filter:drop-shadow(0 26px 34px rgba(22,26,30,.22))}
+.tk__in{position:relative;background:#FFFDF4;border-radius:14px;padding:26px 26px 24px;-webkit-mask:radial-gradient(circle 13px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk__h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.tk__h b{font-weight:600;font-stretch:78%;font-size:24px}
+.tk__h span{font-size:14px;color:var(--mut)}
+.tk dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin-top:16px}
+.tk dt{font-size:14px;color:var(--mut);padding-top:2px}
+.tk dd{font-weight:600;font-size:17px;min-height:1.4em;overflow-wrap:anywhere}
+.tk dd.e{color:#9AA2A9;font-weight:400}
+.tk__cut{margin:20px -26px 0;border-top:2px dashed var(--line)}
+.tk__f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;font-size:14.5px;color:var(--mut)}
+.tk__f .bc{display:flex;gap:2px;height:30px}
+.tk__f .bc i{width:2px;background:var(--ink)}
+.tk__f .bc i:nth-child(3n){width:4px}.tk__f .bc i:nth-child(4n){width:1px}
+.stamp{position:absolute;right:22px;top:92px;padding:10px 14px;border:3px solid var(--obl);border-radius:8px;color:var(--obl);font-weight:700;font-stretch:78%;font-size:20px;line-height:1.1;text-align:center;transform:rotate(-9deg);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp small{display:block;font-size:14px;font-weight:600}
+.tk.ok .stamp{opacity:.88;animation:stp .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stp{from{opacity:0;transform:rotate(-9deg) scale(1.7)}}
+.done{display:none;margin-top:18px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:16px}
+.done b{display:block;font-weight:600;margin-bottom:4px}
+.tk.ok+.done{display:block}
+.wl{margin-top:clamp(56px,7vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 40px;align-items:center;padding:clamp(22px,3vw,36px);border-radius:16px;background:var(--carta)}
+.wl h3{font-size:clamp(22px,2vw,27px)}
+.wl p{margin-top:6px;color:var(--mut)}
+.wl form{display:flex;gap:10px;flex-wrap:wrap}
+.wl input{flex:1 1 220px;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:17px}
+.wl input:focus{outline:3px solid var(--gia);border-color:var(--ink)}
+.wl output{display:block;flex-basis:100%;font-size:15.5px;color:var(--ver);font-weight:500;min-height:1.5em}
+@media (max-width:900px){.demo,.wl{grid-template-columns:1fr}.tk{position:relative;top:0}}
+@media (max-width:520px){.fm .two{grid-template-columns:1fr}}
+
+/* piede */
+.foot{padding-block:52px 46px;background:var(--carta);border-top:1px solid var(--line)}
+.foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px}
+.foot p{color:var(--mut);font-size:15.5px;max-width:42ch;margin-top:10px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+.foot nav a{color:var(--ink);text-decoration:none;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+.foot nav a:hover{text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){
+  .f.fa b,.f.fb b,.tk.ok .stamp{animation:none}
+  .top,.rail-tk,.pl,.pl::before,.btn{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per la vostra startup della ristorazione" data-note="Anteprima preparata da Umbra per la vostra startup. «Binario» è un nome di fantasia (non risulta un SaaS italiano con questo nome); posizionamento, testi, prezzi e il ristorante della prova sono d’esempio. Il prototipo funziona nel browser, senza server.">
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#" aria-label="Binario, inizio pagina"><span class="mk" aria-hidden="true"><b>b</b></span>binario</a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#come">Come funziona</a>
+      <a href="#moduli">Moduli</a>
+      <a href="#prezzi">Prezzi</a>
+      <a href="#domande">Domande</a>
+    </nav>
+    <div class="top__cta">
+      <a class="btn top__try" href="prova/?nointro">Prova Binario</a>
+      <a class="btn btn--k" href="#demo">Prenota una demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="kick"><b>Il gestionale per trattorie, osterie e pizzerie.</b><span>Sala, ordini dal tavolo, cucina, magazzino e numeri in un solo sistema.</span></p>
+    <div class="board" id="board">
+      <div class="bd-h" aria-hidden="true"><span>PARTENZE DALLA CUCINA</span><span class="ck" id="ck"></span></div>
+      <h1 id="h1"><span class="sr">La comanda si scrive una volta sola.</span><span class="flaps big" id="big" aria-hidden="true"></span><span class="no-flaps" aria-hidden="true">La comanda si scrive una volta sola.</span></h1>
+      <div class="flaps live" id="live" aria-hidden="true"></div>
+    </div>
+    <p class="bd-cap">Esempio: la cucina di un’osteria il venerdì sera, comanda per comanda.</p>
+    <div class="hero__b">
+      <p>Binario porta ogni ordine dal tavolo alla cucina, al conto e al magazzino, senza che nessuno lo riscriva. Tu guardi la serata mentre succede, anche dal telefono.</p>
+      <div class="cta">
+        <a class="btn btn--y" href="prova/?nointro">Prova Binario</a>
+        <a class="btn" href="#demo">Prenota una demo</a>
+        <small>La prova apre un’osteria d’esempio a metà servizio. Senza registrazione.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carta" id="oggi" aria-labelledby="h-oggi">
+  <div class="wrap">
+    <h2 id="h-oggi">Oggi la stessa comanda si scrive quattro volte.</h2>
+    <p class="lede">E a ogni passaggio cambia un po’. Così nascono i piatti dimenticati, i conti da rifare e il guanciale che finisce alle nove e mezza.</p>
+    <div class="slips">
+      <figure class="sl">
+        <div class="pad"><small>Tavolo 7, 4 coperti</small>2 carbonara<br>1 cacio e pepe<br>1 tagliata media<br>2 acqua frizz.</div>
+        <figcaption><b>Sul blocchetto</b>Il cameriere scrive tutto giusto. Per ora.</figcaption>
+      </figure>
+      <figure class="sl">
+        <div class="shout">«Due carbo e una tagliata!»<em>Media o al sangue? E la cacio e pepe?</em></div>
+        <figcaption><b>Gridata in cucina</b>Nel rumore del passe un piatto si perde, la cottura pure.</figcaption>
+      </figure>
+      <figure class="sl">
+        <div class="rc"><div><span>Tavolo 7</span><span>20:41</span></div><div><span>Carbonara ×2</span><span>28,00</span></div><div><span>Cacio e pepe</span><span>13,00</span></div><div><span>Tagliata</span><span>22,00</span></div><div><span>Acqua frizz.</span><span>3,00</span></div><div><span>Coperto ×3</span><span>7,50</span></div><div class="tt"><span>Totale</span><span>73,50</span></div><span class="hw">Erano 4 coperti e 2 acque: mancano 5,50 €</span></div>
+        <figcaption><b>Ribattuta in cassa</b>A fine pasto il conto si rifà a memoria, e a sbagliare è quasi sempre a tuo sfavore.</figcaption>
+      </figure>
+      <figure class="sl">
+        <div class="chat"><div class="who">A: Macelleria Ferri</div><p>Franco, domattina mi porti del guanciale? Non so quanto ne resta, fai tu.</p><time>23:52</time></div>
+        <figcaption><b>Al fornitore, a mezzanotte</b>Le scorte si contano a occhio, dopo la chiusura.</figcaption>
+      </figure>
+    </div>
+    <div class="oggi__end">
+      <p>Con Binario la comanda si scrive una volta, al tavolo. Cucina, cassa e magazzino ricevono la stessa, parola per parola.</p>
+      <a class="lnk" href="#come">Segui il tavolo 7</a>
+    </div>
+  </div>
+</section>
+
+<section id="come" aria-labelledby="h-come">
+  <div class="wrap">
+    <h2 id="h-come">Il viaggio di una comanda.</h2>
+    <p class="lede">Tavolo 7, venerdì sera, quattro coperti. Ecco le fermate dell’ordine e cosa fa Binario a ognuna, senza che qualcuno lo copi a mano.</p>
+    <div class="line" id="line">
+      <span class="rail-tk" aria-hidden="true">T7</span>
+      <ol>
+      <li class="stn">
+        <div><time>20:41</time><h3>Al tavolo</h3><p>Il cliente ordina dal QR sul tavolo, oppure il cameriere dal telefono. Note e allergie restano attaccate al piatto, fino in cucina.</p></div>
+        <div class="ui">
+          <div class="ui__h"><b>Tavolo 7</b><span>4 coperti</span></div>
+          <div class="it"><i>2</i><span>Spaghetti alla carbonara</span><em>28,00</em></div>
+          <div class="it"><i>1</i><span>Tonnarelli cacio e pepe</span><em>13,00</em></div>
+          <div class="it"><i>1</i><span>Tagliata di manzo <em>media</em></span><em>22,00</em></div>
+          <div class="it"><i>2</i><span>Acqua frizzante</span><em>6,00</em></div>
+          <div class="ui__f"><span class="chip chip--y">Ordinato dal QR</span><span>inviato alle 20:41</span></div>
+        </div>
+      </li>
+      <li class="stn">
+        <div><time>20:41</time><h3>In cucina</h3><p>La comanda compare sullo schermo della partita giusta, con il tempo che corre. La tagliata aspetta: partirà quando la sala la fa marciare.</p></div>
+        <div class="kd">
+          <div class="kd__h"><b>T7 · 4</b><span>00:42</span></div>
+          <ul><li>2 Spaghetti alla carbonara</li><li>1 Tonnarelli cacio e pepe</li><li class="hold">1 Tagliata di manzo<small>media · attende la marcia</small></li></ul>
+          <div class="kd__a">Pronto</div>
+        </div>
+      </li>
+      <li class="stn">
+        <div><time>20:53</time><h3>Pronto</h3><p>Lo chef tocca «Pronto»: il cameriere lo sa dal telefono, il cliente lo vede sul suo. Nessuno urla al passe.</p></div>
+        <div class="stack">
+          <div class="ntf"><span class="mk" aria-hidden="true"><b>b</b></span><div><b>Tavolo 7, primi pronti</b><span>2 carbonara e 1 cacio e pepe al passe</span></div></div>
+          <div class="ui"><div class="ui__h"><b>Il tuo ordine</b><span>tavolo 7</span></div>Sta arrivando al tavolo.<div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div><div><span>Ricevuto</span><span>In cucina</span><span>In arrivo</span></div></div>
+        </div>
+      </li>
+      <li class="stn">
+        <div><time>21:38</time><h3>Conto</h3><p>Il conto è già fatto, coperti compresi, perché nessuno l’ha ricopiato. Si divide alla romana con un tocco.</p></div>
+        <div class="ui">
+          <div class="ui__h"><b>Conto, tavolo 7</b><span>21:38</span></div>
+          <dl class="dl"><dt>Spaghetti alla carbonara ×2</dt><dd>28,00</dd><dt>Tonnarelli cacio e pepe</dt><dd>13,00</dd><dt>Tagliata di manzo</dt><dd>22,00</dd><dt>Acqua frizzante ×2</dt><dd>6,00</dd><dt>Coperto ×4</dt><dd>10,00</dd></dl>
+          <div class="tot"><span>Totale</span><span>79,00 €</span></div>
+          <div class="split"><span>Alla romana, in 4</span><b>19,75 € a testa</b></div>
+        </div>
+      </li>
+      <li class="stn">
+        <div><time>21:38</time><h3>Magazzino</h3><p>Le scorte scendono da sole, piatto per piatto. Se il guanciale non basta per domani, l’ordine al fornitore è già scritto.</p></div>
+        <div class="ui">
+          <div class="ui__h"><b>Scaricato dal tavolo 7</b><span>ricette</span></div>
+          <dl class="dl"><dt>Guanciale</dt><dd>−100 g</dd><dt>Uova</dt><dd>−4</dd><dt>Pecorino romano</dt><dd>−120 g</dd><dt>Controfiletto di manzo</dt><dd>−250 g</dd></dl>
+          <div class="warn"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1z" fill="#161A1E"/><path d="M10 8v4.5M10 14.6v.4" stroke="#FFD200" stroke-width="2" stroke-linecap="round"/></svg><span><b>Guanciale sotto scorta.</b> Ordine per Macelleria Ferri pronto da mandare.</span></div>
+        </div>
+      </li>
+      <li class="stn">
+        <div><time>23:30</time><h3>Fine serata</h3><p>Incasso, coperti, piatti più venduti e food cost mentre spegni le luci. Senza aprire un foglio di calcolo.</p></div>
+        <div class="kpi">
+          <div><b>3.184 €</b><span>incasso della serata</span></div>
+          <div><b>71</b><span>coperti</span></div>
+          <div><b>44,80 €</b><span>scontrino medio a coperto</span></div>
+          <div><b>29%</b><span>food cost stimato</span></div>
+        </div>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="carta" id="moduli" aria-labelledby="h-mod">
+  <div class="wrap">
+    <h2 id="h-mod">Cinque binari, un solo sistema.</h2>
+    <p class="lede">Ogni modulo è un binario su cui viaggia la stessa comanda. Si parte da quelli che servono, gli altri si accendono quando vuoi.</p>
+    <div class="tabs" role="tablist" aria-label="Moduli di Binario">
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="n">1</span>Sala e prenotazioni</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n">2</span>Ordini dal QR</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n">3</span>Cucina</button>
+      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="n">4</span>Magazzino</button>
+      <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span class="n">5</span>Cruscotto</button>
+    </div>
+
+    <div class="pnl" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div>
+        <h3>La pianta del locale, viva.</h3>
+        <p>Ogni tavolo dice a che punto è: libero, prenotato, seduto da quanti minuti, piatti pronti, conto chiesto. Le prenotazioni della sera hanno già il tavolo giusto, con note e allergie.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Sale, dehors e tavoli disegnati come sono davvero</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Prenotazioni con allergie, seggiolini e ricorrenze</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>La marcia dei secondi con un tocco</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Conto alla romana o per piatto</li>
+        </ul>
+        <a class="lnk" href="prova/?nointro#sala">Apri la sala nel prototipo</a>
+      </div>
+      <div class="plan" aria-hidden="true">
+        <b class="s">1<small>48 min</small></b><b class="l">2<small>libero</small></b><b class="r">3<small>21:00</small></b><b class="s">4<small>12 min</small></b>
+        <b class="p">5<small>pronti</small></b><b class="s">6<small>31 min</small></b><b class="c">7<small>conto</small></b><b class="r">8<small>21:15</small></b>
+        <b class="s">9<small>5 min</small></b><b class="l">10<small>libero</small></b><b class="s">11<small>22 min</small></b><b class="r">12<small>21:30</small></b>
+      </div>
+    </div>
+
+    <div class="pnl" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div>
+        <h3>Il menu sul tavolo che ordina davvero.</h3>
+        <p>Il cliente inquadra il QR e ordina dal suo telefono, senza scaricare app. La comanda arriva in cucina già divisa per partita, e il cameriere ha tempo per consigliare il vino.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Allergeni sempre visibili, piatto per piatto</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Chiama il cameriere e chiedi il conto dallo stesso schermo</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Lo stato dell’ordine sul telefono del cliente</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Il tavolo si apre da solo al primo ordine</li>
+        </ul>
+        <a class="lnk" href="prova/?nointro#ordini">Ordina dal QR nel prototipo</a>
+      </div>
+      <div class="phone" aria-hidden="true"><div class="phone__s">
+        <div class="phone__h"><b>Osteria Corte Nova</b><span>Tavolo 7 · Primi</span></div>
+        <div class="dish"><b>Spaghetti alla carbonara</b><small>14,00 € <span class="al"><i>G</i><i>U</i><i>L</i></span></small><span class="pls">+</span></div>
+        <div class="dish"><b>Tonnarelli cacio e pepe</b><small>13,00 € <span class="al"><i>G</i><i>U</i><i>L</i></span></small><span class="pls">+</span></div>
+        <div class="dish"><b>Risotto zucca e salsiccia</b><small>15,00 € <span class="al"><i>L</i></span></small><span class="pls">+</span></div>
+        <div class="cart"><span>Vedi l’ordine, 3 piatti</span><span>41,00 €</span></div>
+      </div></div>
+    </div>
+
+    <div class="pnl" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div>
+        <h3>Lo schermo che prende il posto delle comande di carta.</h3>
+        <p>Ogni partita vede solo le sue comande, in ordine di arrivo, con il tempo che corre. Quando lo chef tocca «Pronto», la sala lo sa subito.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Tempi in verde, giallo e rosso, portata per portata</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>I secondi aspettano la marcia, poi partono da soli</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Note e allergie in evidenza sul piatto</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Basta il browser di un tablet che avete già</li>
+        </ul>
+        <a class="lnk" href="prova/?nointro#cucina">Apri la cucina nel prototipo</a>
+      </div>
+      <div class="kds2" aria-hidden="true">
+        <div class="kd"><div class="kd__h"><b>T7 · 4</b><span data-tick="42">00:42</span></div><ul><li>2 Carbonara</li><li>1 Cacio e pepe</li></ul><div class="kd__a">Pronto</div></div>
+        <div class="kd am"><div class="kd__h"><b>T3 · 4</b><span data-tick="574">09:34</span></div><ul><li>2 Cacio e pepe</li><li>1 Tagliatelle al ragù<small>senza sedano</small></li></ul><div class="kd__a">Pronto</div></div>
+        <div class="kd rd"><div class="kd__h"><b>T11 · 4</b><span data-tick="968">16:08</span></div><ul><li>2 Polpo e patate</li><li>1 Baccalà in umido</li></ul><div class="kd__a">Pronto</div></div>
+        <div class="kd"><div class="kd__h"><b>T1 · 2</b><span data-tick="65">01:05</span></div><ul><li>1 Tiramisù<small>candelina: compleanno</small></li><li>1 Panna cotta</li></ul><div class="kd__a">Pronto</div></div>
+      </div>
+    </div>
+
+    <div class="pnl" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div>
+        <h3>Le scorte scendono da sole.</h3>
+        <p>Ogni piatto venduto scala i suoi ingredienti. Prima del servizio sai cosa rischia di finire con le prenotazioni della sera, e l’ordine al fornitore è già scritto.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Ricette con grammature e costi</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Avvisi di scorta bassa prima del servizio, non durante</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Previsione sulle prenotazioni della sera</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Ordini ai fornitori su WhatsApp o per email</li>
+        </ul>
+        <a class="lnk" href="prova/?nointro#magazzino">Apri il magazzino nel prototipo</a>
+      </div>
+      <div class="stk" aria-hidden="true">
+        <div><b>Guanciale</b><div class="bar"><i class="lo" style="width:12%"></i></div><small class="r">0,42 kg: sotto scorta, ordina per domani</small></div>
+        <div><b>Tonnarelli freschi</b><div class="bar"><i class="lo" style="width:16%"></i></div><small class="r">finiscono stasera verso le 22:40</small></div>
+        <div><b>Pecorino romano</b><div class="bar"><i style="width:58%"></i></div><small>2,3 kg: basta fino a giovedì</small></div>
+        <div><b>Controfiletto di manzo</b><div class="bar"><i style="width:62%"></i></div><small>4,8 kg: −0,75 kg stasera</small></div>
+      </div>
+    </div>
+
+    <div class="pnl" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div>
+        <h3>La serata in numeri, dal telefono.</h3>
+        <p>Incasso, coperti, scontrino medio e food cost mentre il servizio è in corso. E a fine mese, il margine vero di ogni piatto.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Confronto con lo stesso giorno della settimana prima</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Food cost e margine di ogni piatto</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Più locali in un’unica vista</li>
+          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Esportazione pronta per il commercialista</li>
+        </ul>
+        <a class="lnk" href="prova/?nointro#cruscotto">Apri il cruscotto nel prototipo</a>
+      </div>
+      <div class="ch" aria-hidden="true">
+        <div class="ch__k"><div><b>1.486 €</b><span>incassati alle 21:30</span></div><div><b>+9%</b><span>sul venerdì scorso</span></div><div><b>27%</b><span>food cost</span></div></div>
+        <div class="bars"><div><i style="height:20%"></i><i style="height:14%"></i><span>19</span></div><div><i style="height:78%"></i><i style="height:70%"></i><span>20</span></div><div><i style="height:96%"></i><i style="height:100%"></i><span>21</span></div><div><i style="height:30%"></i><i style="height:64%"></i><span>22</span></div><div><i style="height:0%"></i><i style="height:18%"></i><span>23</span></div></div>
+        <div class="ch__l"><span><i></i>stasera</span><span><i class="lw"></i>venerdì scorso</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prezzi" aria-labelledby="h-pz">
+  <div class="wrap">
+    <h2 id="h-pz">Un prezzo al mese, senza vincoli.</h2>
+    <div class="pz-t">
+      <div class="seg-l"><span id="l-tav">Quanti tavoli hai?</span>
+        <div class="seg" role="group" aria-labelledby="l-tav" id="tav">
+          <button type="button" aria-pressed="false" data-p="0">Fino a 15</button>
+          <button type="button" aria-pressed="true" data-p="1">Da 16 a 40</button>
+          <button type="button" aria-pressed="false" data-p="2">Più locali</button>
+        </div>
+      </div>
+      <div class="seg" role="group" aria-label="Fatturazione" id="per">
+        <button type="button" aria-pressed="true" data-y="0">Mensile</button>
+        <button type="button" aria-pressed="false" data-y="1">Annuale, 2 mesi in regalo</button>
+      </div>
+    </div>
+    <div class="sheet" id="sheet">
+      <div class="pl" data-i="0">
+        <span class="tag">Fa per te</span>
+        <h3>Banco</h3>
+        <p>Per bar, pizzerie e locali piccoli.</p>
+        <div class="pr"><b data-m="29" data-a="24">29 €</b><span>al mese<br>per locale</span></div>
+        <div class="yr" data-yr="290"></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Sala e prenotazioni, fino a 15 tavoli</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Ordini dal QR</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Uno schermo per la cucina</li>
+        </ul>
+        <a class="btn" href="#demo" data-plan="Banco">Prova un mese gratis</a>
+      </div>
+      <div class="pl rec" data-i="1">
+        <span class="tag">Fa per te</span>
+        <h3>Sala</h3>
+        <p>Per trattorie, osterie e ristoranti.</p>
+        <div class="pr"><b data-m="69" data-a="57,50">69 €</b><span>al mese<br>per locale</span></div>
+        <div class="yr" data-yr="690"></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Tutto quello che c’è in Banco, con tavoli illimitati</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Magazzino, ricette e ordini ai fornitori</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Cruscotto con food cost e margini</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Schermi cucina per ogni partita</li>
+        </ul>
+        <a class="btn btn--y" href="#demo" data-plan="Sala">Prova un mese gratis</a>
+      </div>
+      <div class="pl" data-i="2">
+        <span class="tag">Fa per te</span>
+        <h3>Gruppo</h3>
+        <p>Per chi ha due o più locali.</p>
+        <div class="pr"><b data-m="59" data-a="49">59 €</b><span>al mese<br>per locale</span></div>
+        <div class="yr" data-yr="590"></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Tutto quello che c’è in Sala</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Tutti i locali in un solo cruscotto</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Ruoli e permessi per il personale</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="#161A1E" stroke-width="2.4"/></svg>Esportazione per il commercialista</li>
+        </ul>
+        <a class="btn" href="#demo" data-plan="Gruppo">Parla con noi</a>
+      </div>
+    </div>
+    <p class="pz-n">Prezzi d’esempio per questa anteprima, IVA esclusa. Il primo mese è gratis e si disdice quando vuoi. <span class="pz-m">Al telefono vedi il piano adatto ai tuoi tavoli: cambia la risposta qui sopra per vedere gli altri.</span></p>
+  </div>
+</section>
+
+<section class="carta" id="domande" aria-labelledby="h-fq">
+  <div class="wrap faq">
+    <div>
+      <h2 id="h-fq">Le domande di chi sta in sala.</h2>
+      <p class="lede">Se la tua non c’è, la facciamo durante la demo.</p>
+    </div>
+    <div class="qa">
+      <details><summary>Devo comprare tablet o stampanti nuove?<i aria-hidden="true"></i></summary><p>No. Binario funziona nel browser dei telefoni, dei tablet e dei computer che avete già. In cucina basta uno schermo con un browser; se volete tenere le stampanti di comanda, restano.</p></details>
+      <details><summary>Cosa succede se cade il Wi-Fi durante il servizio?<i aria-hidden="true"></i></summary><p>I telefoni continuano a prendere le comande e le mandano appena torna la linea. In cucina resta visibile tutto quello che era già arrivato.</p></details>
+      <details><summary>E il registratore telematico?<i aria-hidden="true"></i></summary><p>Binario prepara il conto e lo passa al registratore telematico o alla cassa che usate già: lo scontrino resta quello di sempre.</p></details>
+      <details><summary>Quanto ci vuole per partire?<i aria-hidden="true"></i></summary><p>Una sera. Carichi il menu, anche da una foto della carta, stampi i QR dei tavoli e apri il servizio. La prima settimana ti seguiamo noi.</p></details>
+      <details><summary>I dati di chi sono?<i aria-hidden="true"></i></summary><p>Vostri. Si esportano quando volete in un file per il foglio di calcolo, anche il giorno in cui decideste di andarvene.</p></details>
+      <details><summary>C’è un vincolo di durata?<i aria-hidden="true"></i></summary><p>No. Si paga mese per mese e si disdice dalle impostazioni, senza telefonate.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="h-demo">
+  <div class="wrap">
+    <h2 id="h-demo">Vedi Binario sul tuo menu.</h2>
+    <p class="lede">Venti minuti in videochiamata, mai durante il servizio. Mandaci la carta prima: te la mostriamo già caricata, con i tuoi piatti e i tuoi tavoli.</p>
+    <div class="demo">
+      <form class="fm" id="fm" novalidate>
+        <div class="two">
+          <div class="fl" id="f-nome"><label for="i-nome">Il tuo nome</label><input id="i-nome" name="nome" autocomplete="given-name" required><span class="er">Scrivi il tuo nome.</span></div>
+          <div class="fl" id="f-loc"><label for="i-loc">Nome del locale</label><input id="i-loc" name="locale" autocomplete="organization" required><span class="er">Scrivi il nome del locale.</span></div>
+        </div>
+        <div class="two">
+          <div class="fl"><label for="i-citta">Città</label><input id="i-citta" name="citta" autocomplete="address-level2"></div>
+          <div class="fl"><label for="i-cop">Coperti</label><select id="i-cop" name="coperti"><option>fino a 40</option><option selected>da 40 a 80</option><option>più di 80</option><option>più locali</option></select></div>
+        </div>
+        <fieldset class="fl"><legend>Oggi come prendete le comande?</legend>
+          <div class="pick" id="pk-com"><button type="button" aria-pressed="false">Blocchetto</button><button type="button" aria-pressed="false">A voce</button><button type="button" aria-pressed="false">Palmari</button><button type="button" aria-pressed="false">Un altro gestionale</button></div>
+        </fieldset>
+        <fieldset class="fl" id="f-day"><legend>Che giorno ti chiamiamo?</legend>
+          <div class="pick" id="pk-day"></div><span class="er">Scegli un giorno.</span>
+        </fieldset>
+        <fieldset class="fl" id="f-ora"><legend>A che ora?</legend>
+          <div class="pick" id="pk-ora"><button type="button" aria-pressed="false">10:00</button><button type="button" aria-pressed="false">11:00</button><button type="button" aria-pressed="false">15:30</button><button type="button" aria-pressed="false">16:30</button></div>
+          <p class="hint">Solo orari fuori dal servizio di pranzo e di cena.</p><span class="er">Scegli un orario.</span>
+        </fieldset>
+        <div class="fl" id="f-cont"><label for="i-cont">Email o cellulare</label><input id="i-cont" name="contatto" autocomplete="email" inputmode="email" required><span class="er">Ci serve un’email o un cellulare per mandarti il link.</span></div>
+        <button class="btn btn--y" type="submit">Prenota la demo</button>
+      </form>
+      <div>
+        <div class="tk" id="tk">
+          <div class="tk__in">
+            <div class="tk__h"><b>Biglietto per una demo</b><span>20 minuti, in videochiamata</span></div>
+            <dl>
+              <dt>Da</dt><dd id="o-da" class="e">il tuo locale</dd>
+              <dt>Per</dt><dd id="o-per" class="e">il tuo nome</dd>
+              <dt>Partenza</dt><dd id="o-par" class="e">scegli giorno e ora</dd>
+              <dt>Coperti</dt><dd id="o-cop">da 40 a 80</dd>
+              <dt>Piano</dt><dd id="o-pl">Sala</dd>
+            </dl>
+            <div class="tk__cut"></div>
+            <div class="tk__f"><span>Binario, gestionale per ristoranti</span><span class="bc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="stamp" id="stamp" aria-hidden="true">CONVALIDATO<small id="stamp-t"></small></div>
+          </div>
+        </div>
+        <div class="done" id="done" role="status"><b>Demo prenotata.</b><span id="done-t"></span> In questa anteprima la richiesta resta nel tuo browser: nel sito vero arriva a voi con l’invito in calendario, e a chi la chiede parte la conferma.</div>
+      </div>
+    </div>
+    <div class="wl">
+      <div><h3>Non è ancora il momento?</h3><p>Binario apre una città alla volta, a partire dai ristoranti pilota. Lascia l’email e ti scriviamo quando arriva vicino a te.</p></div>
+      <form id="wl" novalidate><label class="sr" for="i-wl">La tua email</label><input id="i-wl" type="email" autocomplete="email" placeholder="nome@locale.it"><button class="btn btn--k" type="submit">Avvisami</button><output id="wl-o" aria-live="polite"></output></form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><a class="logo" href="#"><span class="mk" aria-hidden="true"><b>b</b></span>binario</a><p>Il gestionale per ristoranti, dal tavolo al magazzino. Binario è un nome di fantasia per questa anteprima.</p></div>
+    <nav aria-label="Piede"><a href="#come">Come funziona</a><a href="#moduli">Moduli</a><a href="#prezzi">Prezzi</a><a href="#domande">Domande</a><a href="prova/?nointro">Prova Binario</a></nav>
+  </div>
+</footer>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di lancio e il design del prodotto, dallo stesso tavolo.</h2>
+    <ul>
+      <li><b>Sito di lancio</b>Posizionamento, moduli, prezzi, richiesta di demo e lista d’attesa collegate al vostro CRM e alla vostra email.</li>
+      <li><b>Design del prodotto</b>I flussi che contano (sala, QR, cucina, magazzino, cruscotto) in un prototipo da far provare a ristoratori e investitori.</li>
+      <li><b>Sistema di design</b>Colori, caratteri, componenti e stati documentati, pronti per chi sviluppa.</li>
+      <li><b>Fase 2, se serve</b>Le schermate vere in codice, collegate alle vostre API.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra. Nome, testi, prezzi e dati del ristorante d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},U=window.U||{},reduce=U.reduce;
+
+  /* ---------- tabellone a palette ---------- */
+  var CH='ABCDEFGHILMNOPRSTUVZ0123456789';
+  var flips=[],timer=null,boardVis=true;
+  function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+  function cell(){var c=d.createElement('i');c.className='f';c.innerHTML='<b></b>';c._v='';c._x=0;return c}
+  function put(c,ch){c.firstChild.textContent=ch===' '?'':ch;c._v=ch;if(!reduce){c._x^=1;c.classList.remove(c._x?'fb':'fa');c.classList.add(c._x?'fa':'fb')}}
+  function want(c,ch,n,cls){if(cls!==undefined)c._cls=cls;if(c._v===ch&&!c._pend){if(cls!==undefined)setCls(c);return}
+    if(reduce||!n){put(c,ch);setCls(c);return}
+    c._t=ch;c._n=n;if(!c._pend){c._pend=1;flips.push(c)}run()}
+  function setCls(c){c.classList.remove('s1','s2','s3');if(c._cls)c.classList.add(c._cls)}
+  function run(){if(timer)return;timer=setInterval(function(){
+    for(var k=flips.length-1;k>=0;k--){var c=flips[k];if(c._n>0){c._n--;put(c,rnd(CH))}else{put(c,c._t);setCls(c);c._pend=0;flips.splice(k,1)}}
+    if(!flips.length){clearInterval(timer);timer=null}},58)}
+  function rowOf(n){var r=d.createElement('div');r.className='fr';r._c=[];for(var i=0;i<n;i++){var c=cell();r.appendChild(c);r._c.push(c)}return r}
+  function pad(s,n){s=s.slice(0,n);while(s.length<n)s+=' ';return s}
+
+  var big=$('big'),live=$('live'),ck=$('ck'),wide=matchMedia('(min-width:640px)'),mode='';
+  var HEAD={d:['LA COMANDA SI SCRIVE','UNA VOLTA SOLA.'],m:['LA COMANDA','SI SCRIVE','UNA VOLTA','SOLA.']};
+  var ST=['IN CODA','COTTURA','PRONTO','USCITO'],SC=['', 's1','s2','s3'];
+  var POOL=[['2 CARBONARA','CARBONARA','CALDA'],['TAGLIATA MEDIA','TAGLIATA','CALDA'],['CACIO E PEPE','CACIO PEPE','CALDA'],['2 TIRAMISÙ','TIRAMISÙ','FREDDA'],['TAGLIERE MISTO','TAGLIERE','FREDDA'],['RISOTTO ZUCCA','RISOTTO','CALDA'],['POLPO E PATATE','POLPO','CALDA'],['3 CAFFÈ','3 CAFFÈ','BAR'],['2 BURRATA','2 BURRATA','FREDDA'],['BACCALÀ','BACCALÀ','CALDA'],['PANNA COTTA','PANNACOTTA','FREDDA'],['MONTEPULCIANO','VINO ROSSO','BAR'],['CARCIOFI','CARCIOFI','CALDA']];
+  var rows=[{t:'20:36',v:'T5',k:4,s:2},{t:'20:38',v:'T11',k:6,s:1},{t:'20:41',v:'T7',k:0,s:1},{t:'20:43',v:'T3',k:3,s:0}];
+  var pi=7,clock=20*60+44,TV=['T1','T2','T4','T6','T8','T9','T10','T12','T13','T14','T3','T7'];
+  function fmt(m){var h=Math.floor(m/60)%24,mm=m%60;return(h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
+  function lineOf(r){var p=POOL[r.k];return mode==='d'?pad(r.t,5)+' '+pad(r.v,3)+' '+pad(p[0],16)+' '+pad(p[2],6)+' '+pad(ST[r.s],7):pad(r.v,3)+' '+pad(p[1],10)+' '+pad(ST[r.s],7)}
+  function stFrom(){return mode==='d'?34:15}
+  var liveRows=[];
+  function build(){var m=wide.matches?'d':'m';if(m===mode)return;mode=m;
+    big.innerHTML='';HEAD[m].forEach(function(t,ri){var r=rowOf(m==='d'?20:10);big.appendChild(r);
+      for(var i=0;i<r._c.length;i++){var ch=t[i]||' ';want(r._c[i],ch,ch===' '?0:4+i+ri*3)}});
+    live.innerHTML='';var hd=d.createElement('div');hd.className='fr hd';
+    hd.innerHTML=m==='d'?'<span style="--c:6">ORA</span><span style="--c:4">TAV.</span><span style="--c:17">COMANDA</span><span style="--c:7">PARTITA</span><span style="--c:7">STATO</span>':'<span style="--c:4">TAV.</span><span style="--c:11">COMANDA</span><span style="--c:7">STATO</span>';
+    live.appendChild(hd);liveRows=[];for(var j=0;j<4;j++){var r=rowOf(m==='d'?41:22);live.appendChild(r);liveRows.push(r)}
+    paint(true);
+    ck.innerHTML='';var cr=rowOf(9);ck.appendChild(cr);ck._r=cr;tickClock(true)}
+  function paint(first){rows.forEach(function(r,j){var s=lineOf(r),cs=liveRows[j]._c,from=stFrom();
+    for(var i=0;i<cs.length;i++){var ch=s[i]||' ';want(cs[i],ch,first?(ch===' '?0:8+i/2+j*2|0):3+(i%4),i>=from?SC[r.s]:'')}})}
+  function tickClock(first){var s='VEN '+fmt(clock),cs=ck._r._c;for(var i=0;i<cs.length;i++)want(cs[i],s[i]||' ',first?6+i:3)}
+  function step(){if(!boardVis||d.hidden)return;
+    var cand=rows.filter(function(r){return r.s<3});
+    if(rows[0].s===3){rows.shift();clock+=1+Math.floor(Math.random()*2);pi=(pi+1)%POOL.length;var v=TV[Math.floor(Math.random()*TV.length)];
+      rows.push({t:fmt(clock),v:v,k:pi,s:0});tickClock();paint();return}
+    var r=Math.random()<.55?rows[0]:rnd(cand);r.s=Math.min(3,r.s+1);
+    if(rows[0].s<2&&Math.random()<.4)rows[0].s++;
+    paint()}
+  function whenIn(f){var de=d.documentElement;if(de.classList.contains('is-in'))return f();
+    var mo=new MutationObserver(function(){if(de.classList.contains('is-in')){mo.disconnect();f()}});mo.observe(de,{attributes:true,attributeFilter:['class']})}
+  if(big){whenIn(function(){build();wide.addEventListener?wide.addEventListener('change',build):wide.addListener(build);
+    if(!reduce){setTimeout(function(){setInterval(step,3400)},1800);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){boardVis=e[0].isIntersecting}).observe($('board'))}})}
+
+  /* ---------- il viaggio: la comanda scende sul binario ---------- */
+  var line=$('line');
+  if(line&&U.onScroll){var sts=[].slice.call(line.querySelectorAll('.stn'));
+    U.onScroll(function(){var r=line.getBoundingClientRect(),y=innerHeight*.52-r.top;y=Math.max(0,Math.min(r.height-12,y));
+      line.style.setProperty('--m',y.toFixed(1)+'px');sts.forEach(function(s){s.classList.toggle('on',s.offsetTop+30<=y)})})}
+
+  /* ---------- moduli ---------- */
+  var tabs=[].slice.call(d.querySelectorAll('[role="tab"]'));
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();
+    t.scrollIntoView&&t.parentNode.scrollWidth>t.parentNode.clientWidth&&t.parentNode.scrollTo({left:t.offsetLeft-20,behavior:reduce?'auto':'smooth'})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){var k=e.key,j=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;if(j===null)return;e.preventDefault();sel(tabs[(j+tabs.length)%tabs.length],true)})});
+  /* i tempi della cucina nel riquadro dei moduli */
+  var ticks=[].slice.call(d.querySelectorAll('[data-tick]'));
+  setInterval(function(){if($('p3').hidden||d.hidden)return;ticks.forEach(function(e){var s=+e.getAttribute('data-tick')+1;e.setAttribute('data-tick',s);e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')})},1000);
+
+  /* ---------- prezzi ---------- */
+  var yr=0,rec=1,pls=[].slice.call(d.querySelectorAll('.pl'));
+  function prices(){pls.forEach(function(p,i){var b=p.querySelector('.pr b'),y=p.querySelector('.yr');b.textContent=(yr?b.getAttribute('data-a'):b.getAttribute('data-m'))+' €';
+      y.textContent=yr?'fatturati '+y.getAttribute('data-yr')+' € all’anno':'';p.classList.toggle('rec',i===rec)})}
+  function seg(id,fn){var g=$(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});fn(b);prices()})}
+  seg('tav',function(b){rec=+b.getAttribute('data-p')});seg('per',function(b){yr=+b.getAttribute('data-y')});prices();
+  var plan='Sala';
+  d.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){plan=a.getAttribute('data-plan');$('o-pl').textContent=plan})});
+
+  /* ---------- demo: il biglietto ---------- */
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var days=[],t0=new Date();t0.setHours(12,0,0,0);
+  for(var k=1;days.length<5&&k<14;k++){var dd=new Date(t0.getTime()+k*864e5);if(dd.getDay()!==0)days.push(dd)}
+  $('pk-day').innerHTML=days.map(function(x,i){return'<button type="button" aria-pressed="false" data-i="'+i+'">'+GG[x.getDay()].replace(/^./,function(c){return c.toUpperCase()})+' '+x.getDate()+'</button>'}).join('');
+  function single(id){var g=$(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});g.closest('.fl').setAttribute('aria-invalid','false');tkt()})}
+  single('pk-day');single('pk-ora');
+  $('pk-com').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+  function on(id){var b=$(id).querySelector('[aria-pressed="true"]');return b}
+  function setDD(id,v,ph){var e=$(id);e.textContent=v||ph;e.classList.toggle('e',!v)}
+  function tkt(){var n=$('i-nome').value.trim(),l=$('i-loc').value.trim(),c=$('i-citta').value.trim(),db=on('pk-day'),ob=on('pk-ora');
+    setDD('o-da',l?l+(c?', '+c:''):'','il tuo locale');setDD('o-per',n,'il tuo nome');
+    var dy=db?days[+db.getAttribute('data-i')]:null;setDD('o-par',dy||ob?(dy?GG[dy.getDay()]+' '+dy.getDate()+' '+MM[dy.getMonth()]:'giorno da scegliere')+(ob?', ore '+ob.textContent:''):'','scegli giorno e ora');
+    $('o-cop').textContent=$('i-cop').value;if(!$('tk').classList.contains('ok'))return}
+  ['i-nome','i-loc','i-citta','i-cop','i-cont'].forEach(function(id){var x=$(id);x.addEventListener('input',function(){x.closest('.fl').setAttribute('aria-invalid','false');tkt()});x.addEventListener('change',tkt)});
+  function bad(id,b){$(id).setAttribute('aria-invalid',b?'true':'false');return b}
+  $('fm').addEventListener('submit',function(e){e.preventDefault();
+    var c=$('i-cont').value.trim(),okc=/^\S+@\S+\.\S+$/.test(c)||/^\+?[\d\s]{9,}$/.test(c);
+    var errs=[bad('f-nome',!$('i-nome').value.trim()),bad('f-loc',!$('i-loc').value.trim()),bad('f-day',!on('pk-day')),bad('f-ora',!on('pk-ora')),bad('f-cont',!okc)];
+    var first=d.querySelector('.fm [aria-invalid="true"]');if(first){var f=first.querySelector('input,button');f&&f.focus();return}
+    tkt();var now=new Date();$('stamp-t').textContent=String(now.getDate()).padStart(2,'0')+'.'+String(now.getMonth()+1).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    var tk=$('tk');tk.classList.remove('ok');void tk.offsetWidth;tk.classList.add('ok');
+    $('done-t').textContent=' Ti scriviamo a '+c+' con il link della videochiamata, '+$('o-par').textContent+'.';
+    if(innerWidth<900)U.scrollTo?U.scrollTo(tk):tk.scrollIntoView()});
+  $('wl').addEventListener('submit',function(e){e.preventDefault();var v=$('i-wl').value.trim(),o=$('wl-o');
+    if(!/^\S+@\S+\.\S+$/.test(v)){o.style.color='var(--ros)';o.textContent='Controlla l’email: manca qualcosa.';$('i-wl').focus();return}
+    o.style.color='';o.textContent='Segnato: ti scriveremo a '+v+'. In questa anteprima l’email resta nel tuo browser.'});
+})();
+</script>
+</body>
+</html>
