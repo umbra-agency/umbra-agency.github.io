@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mirabella (nome provvisorio) · il bar nuovo di Mirabello, Terre del Reno: colazioni, aperitivo e tavolo da prenotare</title>
+<meta name="description" content="Il bar nuovo di Mirabello, Terre del Reno (FE): colazioni dalla mattina presto, aperitivo la sera e il tavolo da prenotare dal telefono.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:San;src:url(../lib/fonts/sanchez-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:San;src:url(../lib/fonts/sanchez-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Ret;src:url(../lib/fonts/rethink-sans-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  /* la pianura: nebbia, mattone ferrarese, pioppi, la susina gialla */
+  --neb:#E9ECE8; --neb2:#DCE2DA; --white:#FBFCFA; --mat:#A3402B; --mat2:#86321F; --pio:#3F5B45; --pio2:#2F4534; --sus:#E7B32E; --sus2:#F4D98A;
+  --ink:#2A2522; --mut:#5A5450; --rule:rgba(42,37,34,.15);
+  --h:San,"Sanchez",Rockwell,serif; --b:Ret,"Rethink Sans",system-ui,sans-serif;
+  --pad:clamp(18px,4.6vw,52px);
+}
+html{scroll-padding-top:74px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--neb)}
+:focus-visible{outline:3px solid var(--mat);outline-offset:3px}
+.w{width:min(1160px,100%);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:rgba(233,236,232,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{display:block;font:400 23px/1 var(--h)}
+.brand small{display:block;margin-top:2px;font-size:12.5px;line-height:1;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--mat);background:var(--mat);color:#fff;font:600 16px/1.2 var(--b);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--mat2);border-color:var(--mat2)}
+.btn--o{background:transparent;color:var(--mat)}
+.btn--o:hover{background:rgba(163,64,43,.08);color:var(--mat2)}
+.btn--s{min-height:44px;padding:0 16px;font-size:15px}
+
+/* apertura */
+.hero{padding:30px 0 48px}
+.hero__in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.hero h1{font-size:clamp(46px,12.4vw,98px);color:var(--ink)}
+.hero .sub{margin-top:16px;max-width:40ch;font-size:18px;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.scene{position:relative;border-radius:22px;overflow:hidden;background:#F1EFE7;box-shadow:inset 0 0 0 1px var(--rule)}
+.scene svg{width:100%;height:auto}
+.scene figcaption{padding:9px 14px 11px;font-size:14px;color:var(--mut);background:#EEF0EA;border-top:1px solid var(--rule)}
+.sun{transform:translateY(0)}
+.js .sun{transform:translateY(70px);transition:transform 2.2s cubic-bezier(.16,1,.3,1) .35s}
+.js.is-in .sun{transform:none}
+
+/* il banco */
+.sec{padding:64px 0;border-top:1px solid var(--rule)}
+.sec h2{font-size:clamp(36px,8.6vw,64px)}
+.lead{margin-top:12px;max-width:52ch;color:var(--mut)}
+.tabs{display:inline-flex;margin-top:24px;padding:4px;border-radius:14px;background:var(--neb2)}
+.tabs button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:transparent;font:600 16px var(--b);color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(42,37,34,.15)}
+.menus{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.panel{display:none}
+.panel.on{display:block}
+.panel h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:32px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.panel h3 small{font:500 15px var(--b);color:var(--mut)}
+.mn li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.mn b{font-weight:600}
+.mn span{grid-column:1;font-size:15.5px;color:var(--mut)}
+.mn i{grid-row:1;grid-column:2;font:400 19px/1.3 var(--h);font-style:normal;color:var(--mat)}
+.fine{margin-top:22px;font-size:14.5px;color:var(--mut)}
+
+/* il tavolo */
+.tav{background:var(--white)}
+.tav__in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:28px}
+.top-view{position:relative;max-width:420px;width:100%;margin-inline:auto}
+.top-view svg{width:100%;height:auto}
+.top-view .cnt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
+.top-view .cnt b{display:block;font:400 54px/1 var(--h);color:var(--white);text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.top-view .cnt span{font-size:15px;color:#FCEFE2}
+.chair,.glass{transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.chair.off,.glass.off{transform:scale(0);opacity:0}
+.step{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.step button{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--white);cursor:pointer;color:var(--ink)}
+.step button:hover{background:var(--neb)}
+.step button:disabled{opacity:.3;cursor:not-allowed}
+.step output{min-width:120px;text-align:center;font-weight:600}
+form fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+form legend{padding:0;margin-bottom:10px;font:400 24px/1.1 var(--h)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(42,37,34,.3);background:var(--white);font-weight:600;font-size:15.5px;transition:background .15s,color .15s,border-color .15s}
+.opt input:checked+span{background:var(--pio);border-color:var(--pio);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--mat);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+.days .opt{flex:none}
+.days .opt span{flex-direction:column;width:66px;height:72px;padding:0;gap:2px}
+.days small{font-weight:400;font-size:13px;line-height:1}
+.days b{font:400 26px/1 var(--h)}
+.fld{display:grid;gap:12px}
+.fld label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.in{height:50px;width:100%;border:1.5px solid rgba(42,37,34,.3);border-radius:12px;background:var(--white);padding:0 14px;font:400 17px var(--b);color:var(--ink)}
+.recap{margin:20px 0 14px;padding:14px 16px;border-radius:12px;background:var(--neb);border-left:4px solid var(--sus);font-size:15.5px;white-space:pre-line}
+.send .btn{width:100%}
+.err{margin-top:10px;padding:12px 14px;border-radius:12px;background:#F5DDD6;color:var(--mat2);font-weight:600}
+.err[hidden]{display:none}
+.alt{margin-top:10px;font-size:14.5px;color:var(--mut)}
+
+/* orari e dove */
+.info{display:grid;gap:34px;margin-top:28px}
+.info h3{font-size:27px;margin-bottom:10px}
+.hrs{width:100%;border-collapse:collapse;font-size:16.5px}
+.hrs th,.hrs td{text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:400;vertical-align:top}
+.hrs th{width:46%;font-weight:600}
+.hrs em{font-style:normal;font-weight:600;font-size:12.5px;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--sus);color:var(--ink);vertical-align:2px}
+.small{margin-top:8px;font-size:14.5px;color:var(--mut)}
+.map{position:relative;border-radius:18px;overflow:hidden;background:#E3E8DF;box-shadow:inset 0 0 0 1px var(--rule)}
+.map svg{width:100%;height:auto}
+.where p{margin-top:12px}
+.where .btn{margin-top:14px}
+
+@media (min-width:760px){
+  .tabs{display:none}
+  .menus{grid-template-columns:1fr 1fr;gap:56px}
+  .panel{display:block}
+  .info{grid-template-columns:1fr 1.15fr;gap:56px}
+  .fld{grid-template-columns:1fr 1fr}
+  .days{flex-wrap:wrap;overflow:visible}
+}
+@media (min-width:980px){
+  .hero{padding:56px 0 80px}
+  .hero__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .hero h1{font-size:clamp(56px,5vw,74px)}
+  .sec{padding:96px 0}
+  .tav__in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+  .tav__in>.top-wrap{position:sticky;top:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .sun{transform:none;transition:none}
+  .chair,.glass,.opt span{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il vostro bar a Mirabello" data-note="Anteprima preparata da Umbra per il bar nuovo di Mirabello. «Mirabella» è un nome provvisorio, come la susina gialla che gli somiglia: con il nome vero si rifà in poco. Prodotti, prezzi, orari e indirizzo sono d’esempio; la prenotazione qui parte via email, con il numero del bar diventa un messaggio WhatsApp.">
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="Mirabella, nome provvisorio: torna all’inizio">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 9c1-4 4-6.5 8-6.5-.6 3.6-3.4 6-8 6.5z" fill="#3F5B45"/><path d="M17 9.5v3" stroke="#3F5B45" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="21" r="10.5" fill="#E7B32E"/><circle cx="21.5" cy="18" r="1.3" fill="#C8483A" opacity=".75"/><circle cx="19" cy="24.5" r="1" fill="#C8483A" opacity=".6"/><path d="M11.5 17.5a7 7 0 0 1 4-4" stroke="#FFF6D8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span><b>Mirabella</b><small>nome provvisorio</small></span>
+    </a>
+    <a class="btn btn--s" href="#tavolo">Prenota il tavolo</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t1">
+  <div class="w hero__in">
+    <div>
+      <h1 id="t1"><span class="ln"><span class="li" style="--i:1">Il bar nuovo</span></span><span class="ln"><span class="li" style="--i:2">di Mirabello.</span></span></h1>
+      <p class="sub fx" style="--i:3">La mattina presto cappuccino e brioche, la sera spritz, Pignoletto e pinzini. Il tavolo per l’aperitivo lo prenoti da qui.</p>
+      <div class="btns fx" style="--i:4"><a class="btn" href="#tavolo">Prenota il tavolo</a><a class="btn btn--o" href="#banco">Cosa c’è al banco</a></div>
+    </div>
+    <figure class="scene fx" style="--i:2">
+      <svg viewBox="0 64 600 316" role="img" aria-label="Il bar: una casa di mattoni con il portico e l’insegna Mirabella, una bicicletta davanti, i pioppi e il sole sulla pianura">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EFE2"/><stop offset="1" stop-color="#E6E9E2"/></linearGradient>
+          <clipPath id="above"><rect x="0" y="0" width="600" height="262"/></clipPath>
+        </defs>
+        <rect width="600" height="380" fill="url(#sky)"/>
+        <g clip-path="url(#above)"><circle class="sun" cx="52" cy="208" r="44" fill="#E7B32E"/></g>
+        <g fill="#5E7A62" opacity=".5"><ellipse cx="14" cy="224" rx="8" ry="38"/><ellipse cx="70" cy="228" rx="8" ry="34"/><ellipse cx="560" cy="226" rx="9" ry="36"/><ellipse cx="588" cy="222" rx="8" ry="40"/></g>
+        <g fill="#3F5B45"><ellipse cx="96" cy="206" rx="11" ry="56"/><ellipse cx="128" cy="210" rx="10" ry="52"/><ellipse cx="160" cy="204" rx="11" ry="58"/><ellipse cx="192" cy="210" rx="10" ry="52"/><ellipse cx="224" cy="206" rx="11" ry="56"/><ellipse cx="256" cy="212" rx="10" ry="50"/></g>
+        <g stroke="#2F4534" stroke-width="3"><path d="M96 258v-12M128 258v-12M160 258v-12M192 258v-12M224 258v-12M256 258v-12"/></g>
+        <rect x="0" y="150" width="600" height="18" fill="#fff" opacity=".35"/><rect x="0" y="196" width="600" height="12" fill="#fff" opacity=".3"/>
+        <rect x="0" y="258" width="600" height="122" fill="#CBD5C3"/>
+        <path d="M0 290 Q300 278 600 290M0 326 Q300 312 600 326M0 364 Q300 348 600 364" stroke="#B5C2AC" stroke-width="2" fill="none"/>
+        <g>
+          <path d="M296 130 L412 96 L528 130 Z" fill="#7E2E1F"/>
+          <rect x="304" y="128" width="216" height="134" fill="#B5533C"/>
+          <g stroke="#9A4330" stroke-width="1.4" opacity=".7"><path d="M304 146H520M304 164H520M304 182H520M304 200H520M304 218H520M304 236H520"/></g>
+          <g fill="#F1EFE7"><rect x="324" y="140" width="26" height="30" rx="2"/><rect x="399" y="140" width="26" height="30" rx="2"/><rect x="474" y="140" width="26" height="30" rx="2"/></g>
+          <g fill="#3F5B45"><rect x="314" y="140" width="9" height="30"/><rect x="351" y="140" width="9" height="30"/><rect x="389" y="140" width="9" height="30"/><rect x="426" y="140" width="9" height="30"/><rect x="464" y="140" width="9" height="30"/><rect x="501" y="140" width="9" height="30"/></g>
+          <rect x="342" y="180" width="140" height="26" rx="3" fill="#2A2522"/>
+          <circle cx="358" cy="193" r="7.5" fill="#E7B32E"/><path d="M358 186c.5-2.5 2.5-4 5-4-.4 2.4-2.2 3.8-5 4z" fill="#7FA37F"/>
+          <text x="420" y="199.5" text-anchor="middle" font-family="San, Sanchez, serif" font-size="19" fill="#F6E7B4">Mirabella</text>
+          <g fill="#4A2219"><path d="M318 262V232a20 20 0 0 1 40 0V262Z"/><path d="M392 262V232a20 20 0 0 1 40 0V262Z"/><path d="M466 262V232a20 20 0 0 1 40 0V262Z"/></g>
+          <g fill="#F4D98A" opacity=".85"><rect x="328" y="236" width="20" height="14" rx="2"/><rect x="476" y="236" width="20" height="14" rx="2"/></g>
+          <rect x="402" y="232" width="20" height="30" fill="#6B3A2A"/>
+        </g>
+        <g stroke="#2A2522" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="196" cy="312" r="24"/><circle cx="272" cy="312" r="24"/>
+          <path d="M196 312 L222 276 H258 L272 312 M222 276 L238 312 H196 M238 312 L258 276 M252 266 H266 M222 276 L216 264 M208 264 H224"/>
+        </g>
+        <circle cx="238" cy="312" r="4" fill="#2A2522"/>
+      </svg>
+      <figcaption>L’insegna con il nome provvisorio</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="banco" aria-labelledby="t2">
+  <div class="w">
+    <h2 id="t2">Cosa c’è al banco</h2>
+    <p class="lead">Dalla prima tazzina all’ultimo calice. Prodotti e prezzi d’esempio: il listino vero lo cambiate voi quando volete.</p>
+    <div class="tabs" role="tablist" aria-label="Momento della giornata">
+      <button type="button" role="tab" id="tb1" aria-controls="p1" aria-selected="true">La mattina</button>
+      <button type="button" role="tab" id="tb2" aria-controls="p2" aria-selected="false" tabindex="-1">La sera</button>
+    </div>
+    <div class="menus">
+      <div class="panel on" id="p1" role="tabpanel" aria-labelledby="tb1">
+        <h3>La mattina <small>dalle 6:30</small></h3>
+        <ul class="mn">
+          <li><b>Caffè</b><i>1,20 €</i><span>Espresso, macchiato o lungo.</span></li>
+          <li><b>Cappuccino</b><i>1,60 €</i><span>Anche con latte di avena o senza lattosio.</span></li>
+          <li><b>Brioche</b><i>1,40 €</i><span>Vuota, alla crema, all’albicocca o integrale.</span></li>
+          <li><b>Fetta di tenerina</b><i>2,80 €</i><span>La torta al cioccolato di Ferrara, bassa e morbida dentro.</span></li>
+          <li><b>Brazadèla</b><i>2,00 €</i><span>La ciambella ferrarese, da inzuppare nel cappuccino.</span></li>
+          <li><b>Spremuta d’arancia</b><i>3,50 €</i><span>Spremuta al momento.</span></li>
+        </ul>
+      </div>
+      <div class="panel" id="p2" role="tabpanel" aria-labelledby="tb2">
+        <h3>La sera <small>dalle 18</small></h3>
+        <ul class="mn">
+          <li><b>Spritz</b><i>5,00 €</i><span>Con l’aperitivo amaro o al bitter.</span></li>
+          <li><b>Calice di Pignoletto</b><i>4,00 €</i><span>Il bianco frizzante dei colli bolognesi.</span></li>
+          <li><b>Calice di Fortana del Bosco Eliceo</b><i>4,00 €</i><span>Il rosso vivace delle sabbie ferraresi, con i salumi.</span></li>
+          <li><b>Analcolico della casa</b><i>4,50 €</i><span>Agrumi, rosmarino e acqua tonica.</span></li>
+          <li><b>Pinzini e salumi</b><i>8,00 €</i><span>Gnocco fritto alla ferrarese con salame e mortadella, per due.</span></li>
+          <li><b>Tagliere con la coppia</b><i>12,00 €</i><span>Salumi, formaggi e coppia ferrarese, per due o tre.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Prezzi d’esempio. Allergeni e alternative senza glutine: chiedete al banco.</p>
+  </div>
+</section>
+
+<section class="sec tav" id="tavolo" aria-labelledby="t3">
+  <div class="w">
+    <h2 id="t3">Prenota il tavolo per l’aperitivo</h2>
+    <p class="lead">Quanti siete, che giorno e a che ora: la richiesta parte già scritta e ti rispondiamo per confermare.</p>
+    <div class="tav__in">
+      <div class="top-wrap">
+        <div class="top-view">
+          <svg id="tv" viewBox="0 0 320 320" aria-hidden="true"></svg>
+          <div class="cnt" aria-hidden="true"><b id="cntN">4</b><span id="cntL">persone</span></div>
+        </div>
+        <div class="step" role="group" aria-label="Quante persone">
+          <button type="button" id="minus" aria-label="Una persona in meno"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <output id="pp" aria-live="polite">4 persone</output>
+          <button type="button" id="plus" aria-label="Una persona in più"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <form id="bk" novalidate>
+        <fieldset>
+          <legend>Che giorno</legend>
+          <div class="days" id="days" data-native></div>
+        </fieldset>
+        <fieldset>
+          <legend>A che ora</legend>
+          <div class="chips" id="times"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Dove</legend>
+          <div class="chips" id="where">
+            <label class="opt"><input type="radio" name="dove" value="dentro" checked><span>Dentro</span></label>
+            <label class="opt"><input type="radio" name="dove" value="fuori"><span>Fuori</span></label>
+            <label class="opt"><input type="radio" name="dove" value="al banco"><span>Al banco</span></label>
+          </div>
+        </fieldset>
+        <div class="fld">
+          <label>Nome<input class="in" id="nm" autocomplete="name" placeholder="Nome e cognome"></label>
+          <label>Telefono<input class="in" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="333 123 4567"></label>
+        </div>
+        <p class="recap" id="recap" aria-live="polite"></p>
+        <div class="send">
+          <a class="btn" id="go" href="mailto:maurizio.fasulo.mf@gmail.com">Manda la prenotazione</a>
+          <p class="err" id="err" hidden></p>
+          <p class="alt">In questa anteprima la richiesta parte via email. Con il numero del bar diventa un messaggio WhatsApp.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dove" aria-labelledby="t4">
+  <div class="w">
+    <h2 id="t4">Orari e dove siamo</h2>
+    <div class="info">
+      <div>
+        <h3>Orari</h3>
+        <table class="hrs" id="hrs">
+          <caption class="sr">Orari d’esempio</caption>
+          <tbody>
+            <tr data-d="1"><th scope="row">Lunedì</th><td>Chiuso</td></tr>
+            <tr data-d="2,3,4,5"><th scope="row">Martedì–venerdì</th><td>6:30–20:30</td></tr>
+            <tr data-d="6"><th scope="row">Sabato</th><td>7:00–21:30</td></tr>
+            <tr data-d="0"><th scope="row">Domenica</th><td>7:30–13:00<br>17:00–20:30</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Orari d’esempio, da sistemare con quelli dell’apertura.</p>
+      </div>
+      <div class="where">
+        <h3>Dove</h3>
+        <div class="map">
+          <svg viewBox="0 0 520 250" role="img" aria-label="Mirabello, nel comune di Terre del Reno, tra Cento e Ferrara">
+            <rect width="520" height="250" fill="#E3E8DF"/>
+            <path d="M-10 182 C90 166 160 196 250 176 S420 150 530 168" stroke="#A9C3CF" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M30 124 H490" stroke="#FBFCFA" stroke-width="9" stroke-linecap="round"/>
+            <path d="M30 124 H490" stroke="#D5DBD0" stroke-width="1.5" stroke-dasharray="10 8"/>
+            <g font-family="Ret, sans-serif" font-size="15" fill="#5A5450"><text x="34" y="106">Cento</text><text x="488" y="106" text-anchor="end">Ferrara</text><text x="66" y="214" font-style="italic" fill="#6B8B98">fiume Reno</text></g>
+            <circle cx="260" cy="124" r="26" fill="#E7B32E" opacity=".25"/>
+            <path d="M260 124c-14-18-20-26-20-36a20 20 0 0 1 40 0c0 10-6 18-20 36z" fill="#A3402B"/>
+            <circle cx="260" cy="88" r="7" fill="#FBFCFA"/>
+            <text x="260" y="156" text-anchor="middle" font-family="San, Sanchez, serif" font-size="20" fill="#2A2522">Mirabello</text><text x="500" y="236" text-anchor="end" font-family="Ret, sans-serif" font-size="13" fill="#5A5450">schema, non in scala</text>
+          </svg>
+        </div>
+        <p>Mirabello, Terre del Reno (FE), tra Cento e Ferrara. L’indirizzo preciso arriva con l’apertura: qui ci sarà la mappa con il punto esatto.</p>
+        <a class="btn btn--o" href="https://www.google.com/maps/search/?api=1&amp;query=Mirabello%2C%20Terre%20del%20Reno%20FE">Apri Mirabello in Mappe</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Una pagina per il vostro bar: il banco, gli orari e il tavolo da prenotare.</h2>
+    <ul>
+      <li><b>Sito su misura</b>Una pagina sola, veloce da aprire dal telefono, con listino, orari e mappa.</li>
+      <li><b>Prenotazioni del tavolo</b>Giorno, ora, persone e nome arrivano già scritti, su WhatsApp o via email.</li>
+      <li><b>Contenuti aggiornabili</b>Listino, prezzi e orari li cambiate voi, anche per una chiusura o una serata speciale.</li>
+      <li><b>Nome e logo</b>Con il nome vero la pagina si rifà in poco; il logo e l’insegna, se servono, li disegniamo noi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra. «Mirabella» è un nome provvisorio; prodotti, prezzi, orari e indirizzo sono d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var MAIL='maurizio.fasulo.mf@gmail.com';
+  var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],GB=['dom','lun','mar','mer','gio','ven','sab'];
+  function pad(n){return (n<10?'0':'')+n}
+  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+  /* --- schede mattina / sera (solo al telefono) --- */
+  var tabs=[$('tb1'),$('tb2')],panels=[$('p1'),$('p2')];
+  function sel(i,focus){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].classList.toggle('on',k===i)});if(focus)tabs[i].focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sel(i?0:1,true)}})});
+  sel(now.getHours()>=15?1:0);
+
+  /* --- il tavolo visto dall'alto --- */
+  var N=4,MAX=10;
+  (function(){var h='<circle cx="160" cy="160" r="150" fill="#EEF1EC"/>';
+    for(var i=0;i<MAX;i++){h+='<g class="chair" id="c'+i+'"><rect x="-17" y="-15" width="34" height="30" rx="9" fill="#3F5B45"/><rect x="-17" y="-15" width="34" height="9" rx="4.5" fill="#2F4534"/></g>'}
+    h+='<circle cx="160" cy="160" r="86" fill="#B5703F"/><circle cx="160" cy="160" r="86" fill="none" stroke="#8E5530" stroke-width="5"/><circle cx="160" cy="160" r="62" fill="none" stroke="#C8844F" stroke-width="2" opacity=".6"/>';
+    for(i=0;i<MAX;i++){h+='<g class="glass" id="g'+i+'"><circle r="10.5" fill="#FBFCFA" opacity=".9"/><circle r="7.5" fill="#E8762D"/><path d="M-4 -3 a5 5 0 0 1 8 0" stroke="#F6C38F" stroke-width="2" fill="none"/></g>'}
+    $('tv').innerHTML=h})();
+  function place(){
+    for(var i=0;i<MAX;i++){var c=$('c'+i),g=$('g'+i),on=i<N;
+      var a=-Math.PI/2+(i/(N))*Math.PI*2,cx=160+Math.cos(a)*118,cy=160+Math.sin(a)*118,gx=160+Math.cos(a)*64,gy=160+Math.sin(a)*64,deg=a*180/Math.PI+90;
+      if(on){c.setAttribute('transform','translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+deg.toFixed(1)+')');g.setAttribute('transform','translate('+gx.toFixed(1)+' '+gy.toFixed(1)+')')}
+      c.classList.toggle('off',!on);g.classList.toggle('off',!on)}
+    $('cntN').textContent=N;$('cntL').textContent=N===1?'persona':'persone';$('pp').textContent=N+(N===1?' persona':' persone');
+    $('minus').disabled=N<=1;$('plus').disabled=N>=MAX;
+  }
+  $('minus').addEventListener('click',function(){if(N>1){N--;place();upd()}});
+  $('plus').addEventListener('click',function(){if(N<MAX){N++;place();upd()}});
+  place();
+
+  /* --- giorni e orari (orari d'esempio, chiuso il lunedì) --- */
+  function holiday(d){return ['01-01','12-25'].indexOf(pad(d.getMonth()+1)+'-'+pad(d.getDate()))>=0}
+  function slots(d){var w=d.getDay();return w===6?['18:00','18:30','19:00','19:30','20:00','20:30']:['18:00','18:30','19:00','19:30']}
+  var days=[];(function(){var d=new Date(today);for(var i=0;days.length<8&&i<20;i++){if(d.getDay()!==1&&!holiday(d)){var last=slots(d).slice(-1)[0].split(':');if(i>0||now.getHours()*60+now.getMinutes()+60<=+last[0]*60+ +last[1])days.push(new Date(d))}d.setDate(d.getDate()+1)}})();
+  function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  $('days').innerHTML=days.map(function(d,i){return '<label class="opt"><input type="radio" name="day" value="'+key(d)+'"'+(i===0?' checked':'')+'><span><small>'+(key(d)===key(today)?'oggi':GB[d.getDay()])+'</small><b>'+d.getDate()+'</b><small>'+MESI[d.getMonth()].slice(0,3)+'</small></span></label>'}).join('');
+  function curDay(){var v=(document.querySelector('input[name=day]:checked')||{}).value;for(var i=0;i<days.length;i++)if(key(days[i])===v)return days[i];return days[0]}
+  function renderTimes(){var d=curDay(),prev=(document.querySelector('input[name=tm]:checked')||{}).value,isT=key(d)===key(today),lim=now.getHours()*60+now.getMinutes()+30;
+    $('times').innerHTML=slots(d).map(function(t){var p=t.split(':'),off=isT&&(+p[0]*60+ +p[1])<lim;return '<label class="opt"><input type="radio" name="tm" value="'+t+'"'+(off?' disabled':'')+(t===prev&&!off?' checked':'')+'><span>'+t+'</span></label>'}).join('')}
+  renderTimes();
+  $('days').addEventListener('change',function(){renderTimes();upd()});
+
+  function val(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''}
+  function fmt(d){return GG[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]}
+  function msg(){var d=curDay(),t=val('tm'),w=val('dove'),n=$('nm').value.trim(),ph=$('ph').value.trim();
+    var L=['Buongiorno,','vorrei prenotare un tavolo per l’aperitivo.','','Giorno: '+fmt(d)+(t?', alle '+t:''),'Persone: '+N,'Dove: '+w];
+    if(n||ph)L.push('');if(n)L.push('Nome: '+n);if(ph)L.push('Telefono: '+ph);L.push('','Grazie!');
+    return {text:L.join('\n'),subj:'Tavolo per l’aperitivo: '+fmt(d)+(t?', '+t:'')+', '+N+(N===1?' persona':' persone'),t:t,n:n}}
+  function upd(){var m=msg();$('recap').textContent=m.text;$('go').href='mailto:'+MAIL+'?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.text);$('err').hidden=true}
+  $('bk').addEventListener('change',upd);$('nm').addEventListener('input',upd);$('ph').addEventListener('input',upd);
+  $('go').addEventListener('click',function(e){var m=msg(),miss=[];if(!m.t)miss.push('l’ora');if(!m.n)miss.push('il tuo nome');
+    if(miss.length){e.preventDefault();$('err').hidden=false;$('err').textContent=(miss.length>1?'Mancano ':'Manca ')+miss.join(' e ')+': completa e riprova.';var f=!m.t?document.querySelector('input[name=tm]:not(:disabled)'):$('nm');if(f)f.focus()}});
+
+  /* orari: oggi */
+  [].forEach.call(document.querySelectorAll('#hrs tr'),function(tr){if(tr.getAttribute('data-d').split(',').indexOf(String(now.getDay()))>=0)tr.querySelector('th').insertAdjacentHTML('beforeend',' <em>oggi</em>')});
+
+  upd();
+})();
+</script>
+</body>
+</html>
