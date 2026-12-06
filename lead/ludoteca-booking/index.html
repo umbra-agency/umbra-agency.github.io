@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B2140">
+<title>Trottola, ludoteca d'esempio · prenotazioni online, gestionale e app per le famiglie</title>
+<link rel="icon" href="app/icon-192.png">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Erica;src:url(../lib/fonts/erica-one-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;src:url(../lib/fonts/figtree-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  /* blocchi da costruzione: ogni forma ha un colore e un significato in tutte e tre le facce */
+  --ink:#1B2140;--ink2:#2A3157;--paper:#F2F4F9;--sun:#FFC43D;--tom:#E8432E;--cob:#2B59E0;--aqua:#14A38F;--mut:#B8BFDA;
+  --d:Erica,Georgia,serif;--f:Fig,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{height:100%}
+body{margin:0;font:500 16px/1.4 var(--f);color:#fff;background:var(--ink);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{cursor:pointer}
+
+/* barra delle tre facce */
+.bar{display:flex;align-items:center;gap:20px;height:68px;padding:0 196px 0 22px;flex:none;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none;border-radius:10px}
+.brand svg{width:30px;height:34px}
+.brand b{font:400 23px/1 var(--d);letter-spacing:.005em}
+.brand span{font:500 13px/1.2 var(--f);color:var(--mut);max-width:9ch}
+.faces{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--ink2);margin-inline:auto}
+.faces button{position:relative;display:flex;align-items:center;gap:11px;min-height:52px;padding:6px 16px 6px 12px;border:0;border-radius:12px;background:none;color:#fff;text-align:left;transition:background .2s,color .2s}
+.faces button:hover{background:#ffffff14}
+.faces button[aria-selected="true"]{background:#fff;color:var(--ink)}
+.faces b{display:block;font:700 15px/1.15 var(--f)}
+.faces small{display:block;font:500 12.5px/1.25 var(--f);color:var(--mut);margin-top:2px}
+.faces button[aria-selected="true"] small{color:#555C7A}
+.sh{flex:none;width:18px;height:18px;display:block}
+.badge{position:absolute;top:3px;left:24px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--tom);color:#fff;font:800 12px/19px var(--f);text-align:center;box-shadow:0 0 0 2px var(--ink2)}
+.faces button[aria-selected="true"] .badge{box-shadow:0 0 0 2px #fff}
+.badge[hidden]{display:none}
+.badge.pop{animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:none}}
+.tourbtn{flex:none;height:40px;padding:0 14px;border:1.5px solid #ffffff38;border-radius:20px;background:none;color:#fff;font:600 14px var(--f)}
+.tourbtn[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+
+/* l'etichetta Umbra sta nella barra, così non copre nessuna faccia */
+.u-tag{left:auto;right:20px;top:17px;bottom:auto}
+.u-tag button{background:#ffffff18}
+.u-tag p{bottom:auto;top:42px;left:auto;right:0}
+
+/* giro guidato */
+.coach{flex:none;display:flex;align-items:center;gap:18px;min-height:50px;padding:6px 22px;background:var(--sun);color:var(--ink);position:relative;z-index:4}
+.coach[hidden]{display:none}
+.coach h2{font:800 15px/1.2 var(--f);flex:none;margin:0}
+.coach ol{display:flex;gap:6px;margin:0;padding:0;list-style:none;flex:1;min-width:0}
+.coach li{display:flex;align-items:center;gap:9px;min-height:38px;padding:4px 14px 4px 5px;border-radius:20px;font:500 15px/1.2 var(--f);color:#3A3F58}
+.coach li i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #1B214055;font:800 13px/1 var(--f);font-style:normal}
+.coach li b{font-weight:700;color:var(--ink)}
+.coach li.now{background:var(--ink);color:#fff}
+.coach li.now b{color:#fff}
+.coach li.now i{border-color:#fff;background:#fff;color:var(--ink)}
+.coach li.ok i{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.coach li.ok i::before{content:"";width:11px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
+.coach li.ok i span{display:none}
+.coach .done{display:none;font:700 15px/1.3 var(--f)}
+.coach.fin ol{display:none}.coach.fin .done{display:block;flex:1}
+.coach .act{display:flex;gap:6px;flex:none}
+.coach .act button{min-height:40px;padding:0 14px;border:1.5px solid #1B214040;border-radius:20px;background:none;color:var(--ink);font:700 14px var(--f)}
+.coach .act .go{background:var(--ink);border-color:var(--ink);color:#fff}
+.coach .x{width:40px;padding:0!important;font-size:22px!important;line-height:1}
+
+/* palco */
+.stage{position:relative;flex:1;min-height:0;background:var(--paper)}
+.face{position:absolute;inset:0;visibility:hidden;opacity:0}
+.face.is-on{visibility:visible;opacity:1;animation:faceIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes faceIn{from{opacity:0;transform:translateY(10px)}}
+.face>iframe,.phone iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+
+/* la faccia app: un telefono e due righe che spiegano cosa fa */
+.face--app{display:grid;grid-template-columns:minmax(0,430px) auto;justify-content:center;align-items:center;gap:clamp(40px,6vw,96px);padding:20px 40px;background:var(--paper);color:var(--ink);overflow-y:auto}
+.appside h2{font:400 clamp(32px,3vw,42px)/1.02 var(--d);letter-spacing:.005em;margin:0;text-wrap:balance}
+.appside>p{margin:12px 0 0;font:500 17px/1.5 var(--f);color:#454C6B;max-width:42ch}
+.feat{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{padding-top:10px;border-top:1px solid #1B21401f;font:500 15.5px/1.42 var(--f);color:#454C6B}
+.feat li b{display:block;color:var(--ink);font-weight:700}
+.qr{display:flex;align-items:center;gap:16px;margin-top:20px;padding:12px 16px 12px 12px;border-radius:18px;background:#fff;border:1px solid #1B21401a}
+.qr svg{width:96px;height:96px;flex:none}
+.qr p{margin:0;font:500 15px/1.45 var(--f);color:#454C6B}
+.qr b{display:block;color:var(--ink);font-weight:700;font-size:16px;margin-bottom:2px}
+.qr a{color:var(--cob);font-weight:700;text-underline-offset:3px}
+.phone{width:390px;height:min(820px,calc(100dvh - 160px));min-height:540px;border-radius:46px;padding:11px;background:var(--ink);box-shadow:0 30px 60px -28px #1B214099,0 0 0 1px #1B214022}
+.phone iframe{border-radius:36px}
+
+@media (max-width:1180px){
+  .coach h2{display:none}
+  .faces small{display:none}
+  .faces button{min-height:46px}
+  .brand span{display:none}
+}
+@media (max-width:1023px){
+  .appside{display:none}
+  .face--app{grid-template-columns:auto}
+}
+@media (max-width:760px){
+  .bar{height:58px;padding:0 50px 0 8px;gap:0}
+  .brand,.tourbtn{display:none}
+  .faces{flex:1;margin:0;gap:2px;padding:3px;border-radius:13px}
+  .faces button{flex:1;justify-content:center;gap:7px;min-height:44px;padding:0 6px;border-radius:10px}
+  .faces b{font-size:14px}
+  .faces .long{display:none}
+  .badge{top:2px;left:auto;right:4px}
+  .u-tag{right:8px;top:12px}
+  .u-tag button{width:34px;padding:0;justify-content:center;font-size:0;gap:0;box-shadow:inset 0 0 0 1.5px #ffffff40}
+  .coach{min-height:44px;padding:4px 6px 4px 12px;gap:8px}
+  .coach h2{display:none}
+  .coach li{display:none;padding:0;font-size:14.5px;background:none!important;color:var(--ink)!important}
+  .coach li.now{display:flex}
+  .coach li.now b{color:var(--ink)}
+  .coach li.now i{background:var(--ink);border-color:var(--ink);color:#fff}
+  .coach .act .rs{display:none}
+  .coach.fin .act .rs{display:inline-block}
+  .coach .x{display:none}
+  .face--app{display:block;padding:0}
+  .phone{width:100%;height:100%;min-height:0;border-radius:0;padding:0;box-shadow:none}
+  .phone iframe{border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){.face.is-on{animation:none}.badge.pop{animation:none}}
+</style>
+</head>
+<body data-umbra="per la vostra ludoteca" data-note="Anteprima di Umbra per la vostra ludoteca. «Trottola» è un nome d'esempio: pacchetti, prezzi e prenotazioni sono dati di prova che restano in questo browser, e il pagamento è simulato.">
+
+<header class="bar">
+  <a class="brand" href="#sito" data-face="sito" aria-label="Trottola, ludoteca d'esempio: torna al sito">
+    <svg viewBox="0 0 40 46" aria-hidden="true"><rect x="17.5" y="0" width="5" height="9" rx="2.5" fill="#fff"/><path d="M3 24a17 17 0 0 1 34 0z" fill="#FFC43D"/><path d="M3 24h34L20 45z" fill="#E8432E"/><rect x="3" y="22" width="34" height="4" fill="#2B59E0"/></svg>
+    <b>Trottola</b><span>ludoteca d'esempio</span>
+  </a>
+  <nav class="faces" role="tablist" aria-label="Le tre facce della piattaforma">
+    <button role="tab" id="t-sito" aria-controls="f-sito" aria-selected="true" data-face="sito">
+      <svg class="sh" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.9" y="3.4" width="16.2" height="13.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 7.6h16" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span><b>Sito<span class="long"> famiglie</span></b><small>prenotano feste e laboratori</small></span><em class="badge" hidden></em></button>
+    <button role="tab" id="t-gest" aria-controls="f-gest" aria-selected="false" tabindex="-1" data-face="gest">
+      <svg class="sh" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.9" y="3.4" width="16.2" height="14.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 8h16M7.4 8v9.4M12.6 8v9.4M6 1.6v3.4M14 1.6v3.4" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span><b>Gestionale</b><small>lo usa lo staff</small></span><em class="badge" hidden></em></button>
+    <button role="tab" id="t-app" aria-controls="f-app" aria-selected="false" tabindex="-1" data-face="app">
+      <svg class="sh" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.6" y="1.4" width="10.8" height="17.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 15.4h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span><b>App<span class="long"> famiglie</span></b><small>si installa sul telefono</small></span><em class="badge" hidden></em></button>
+  </nav>
+  <button class="tourbtn" type="button" aria-pressed="true" aria-controls="coach">Giro guidato</button>
+</header>
+
+<section class="coach" id="coach" aria-label="Giro guidato in tre passi" aria-live="polite">
+  <h2>Prova il giro:</h2>
+  <ol>
+    <li data-s="1"><i><span>1</span></i><span><b>Prenota una festa</b> nel sito</span></li>
+    <li data-s="2"><i><span>2</span></i><span><b>Trovala nel gestionale</b> e confermala</span></li>
+    <li data-s="3"><i><span>3</span></i><span><b>Apri l'invito</b> nell'app famiglie</span></li>
+  </ol>
+  <p class="done">Fatto: una prenotazione, tre facce che si parlano.</p>
+  <div class="act"><button type="button" class="go" id="cgo">Vai</button><button type="button" class="rs" id="crs">Ricomincia</button><button type="button" class="x" id="cx" aria-label="Nascondi il giro guidato">×</button></div>
+</section>
+
+<main class="stage">
+  <section class="face is-on" id="f-sito" role="tabpanel" aria-labelledby="t-sito"><iframe title="Sito per le famiglie, con la prenotazione" src="sito/?nointro"></iframe></section>
+  <section class="face" id="f-gest" role="tabpanel" aria-labelledby="t-gest"><iframe title="Gestionale dello staff" data-src="gestionale/"></iframe></section>
+  <section class="face face--app" id="f-app" role="tabpanel" aria-labelledby="t-app">
+    <div class="appside">
+      <h2>L'app delle famiglie</h2>
+      <p>Si installa dal sito, senza passare dagli store, e si aggiorna da sola. È la stessa prenotazione, vista da casa.</p>
+      <ul class="feat">
+        <li><span><b>Le feste e i laboratori di casa</b>Stato della prenotazione, saldo, sala e orario.</span></li>
+        <li><span><b>L'invito da girare nel gruppo della classe</b>Gli altri genitori rispondono con un tocco e segnalano le allergie: lo staff le vede subito.</span></li>
+        <li><span><b>La tessera ingressi nel telefono</b>Lo staff la timbra dal gestionale e il conto si aggiorna da solo.</span></li>
+        <li><span><b>Promemoria e avvisi</b>Conferme, il giorno prima della festa, i laboratori.</span></li>
+      </ul>
+      <div class="qr"><svg id="qr" viewBox="0 0 10 10" role="img" aria-label="Codice QR per aprire l'app sul telefono"></svg>
+        <p><b>Provala sul tuo telefono</b>Inquadra il codice, poi «Aggiungi alla schermata Home». Sul telefono parte con i dati d'esempio. <a href="app/" target="_blank" rel="noopener">Apri a tutto schermo</a></p></div>
+    </div>
+    <div class="phone"><iframe title="App delle famiglie" data-src="app/?embed"></iframe></div>
+  </section>
+</main>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script src="core.js"></script>
+<script>
+(function(){
+  var d=document,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+  var F={sito:{tab:$('#t-sito'),panel:$('#f-sito')},gest:{tab:$('#t-gest'),panel:$('#f-gest')},app:{tab:$('#t-app'),panel:$('#f-app')}};
+  var NAMES={sito:'sito',gest:'gestionale',app:'app'},cur='sito',ready={},queue={};
+  Object.keys(F).forEach(function(k){var f=F[k];f.frame=$('iframe',f.panel);f.badge=$('.badge',f.tab);
+    f.frame.addEventListener('load',function(){if(!f.frame.src)return;ready[k]=true;flush(k)})});
+  function load(k){var fr=F[k].frame;if(!fr.getAttribute('src')&&fr.dataset.src)fr.setAttribute('src',fr.dataset.src)}
+  function post(k,m){var w=F[k].frame.contentWindow;if(!w)return;try{w.postMessage(m,location.origin)}catch(e){}}
+  function send(k,m){if(ready[k])post(k,m);else{(queue[k]=queue[k]||[]).push(m);load(k)}}
+  function flush(k){(queue[k]||[]).forEach(function(m){post(k,m)});queue[k]=[];post(k,{t:'trottola:face',face:cur})}
+  function show(k,opts){if(!F[k])k='sito';load(k);
+    Object.keys(F).forEach(function(n){var on=n===k;F[n].tab.setAttribute('aria-selected',on);F[n].tab.tabIndex=on?0:-1;F[n].panel.classList.toggle('is-on',on)});
+    if(cur!==k){cur=k;Object.keys(F).forEach(function(n){if(ready[n])post(n,{t:'trottola:face',face:k})})}
+    if(opts&&opts.focus)send(k,{t:'trottola:focus',id:opts.focus,what:opts.what||''});
+    if(!opts||!opts.silent)history.replaceState(null,'','#'+NAMES[k]);coach()}
+  $$('[data-face]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();show(b.dataset.face)})});
+  /* tastiera, come nelle schede vere */
+  $('.faces').addEventListener('keydown',function(e){var ks=['sito','gest','app'],i=ks.indexOf(cur);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){i=(i+(e.key==='ArrowRight'?1:2))%3;show(ks[i]);F[ks[i]].tab.focus();e.preventDefault()}});
+
+  /* messaggi tra le facce: chi scrive avvisa, la barra gira la notizia alle altre */
+  addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.t)return;var m=e.data,src=null;
+    Object.keys(F).forEach(function(k){if(F[k].frame.contentWindow===e.source)src=k});
+    if(m.t==='trottola:changed'){Object.keys(F).forEach(function(k){if(k!==src&&ready[k])post(k,m)});coach(m.why)}
+    else if(m.t==='trottola:switch'){show(m.face,{focus:m.id,what:m.what})}
+    else if(m.t==='trottola:hello'&&src){ready[src]=true;flush(src)}});
+  addEventListener('storage',function(){coach()});
+
+  /* giro guidato: i passi si spuntano leggendo l'archivio, non con dei clic finti */
+  var cEl=$('#coach'),tb=$('.tourbtn'),lastBadges={};
+  function coach(why){var s=T.load(),last=s.flags.last?T.find(s,s.flags.last):null;
+    var step=!last?1:last.state!=='confermata'?2:s.flags.inviteSeen!==last.id?3:4;
+    $$('li',cEl).forEach(function(li){var n=+li.dataset.s;li.classList.toggle('ok',n<step);li.classList.toggle('now',n===step);if(n===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+    cEl.classList.toggle('fin',step===4);
+    var go=$('#cgo');go.hidden=step===4||(step===1&&cur==='sito')||(step===2&&cur==='gest')||(step===3&&cur==='app');
+    go.textContent=step===1?'Vai al sito':step===2?'Apri il gestionale':'Apri l\'app';go.dataset.go=step===1?'sito':step===2?'gest':'app';go.dataset.id=last?last.id:'';
+    var b={gest:s.bookings.filter(function(x){return x.src==='sito'&&!x.seen}).length,app:s.notices.filter(function(n){return!n.seen}).length};
+    ['gest','app'].forEach(function(k){var el=F[k].badge,n=b[k];el.hidden=!n;el.textContent=n||'';
+      F[k].tab.setAttribute('aria-label',$('b',F[k].tab).textContent+(n?', '+n+(n>1?' novità':' novità'):''));
+      if(n>(lastBadges[k]||0)){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}lastBadges[k]=n})}
+  $('#cgo').addEventListener('click',function(){var g=this.dataset.go;show(g,this.dataset.id?{focus:this.dataset.id,what:g==='app'?'invito':'festa'}:null)});
+  $('#crs').addEventListener('click',function(){T.reset();Object.keys(F).forEach(function(k){if(ready[k])post(k,{t:'trottola:reset'})});show('sito');coach()});
+  $('#cx').addEventListener('click',function(){cEl.hidden=true;tb.setAttribute('aria-pressed','false')});
+  tb.addEventListener('click',function(){var on=cEl.hidden;cEl.hidden=!on;tb.setAttribute('aria-pressed',on)});
+
+  /* QR per aprire l'app sul telefono */
+  try{var url=new URL('app/',location.href).href,q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),p='';
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+c+' '+r+'h1v1h-1z';
+    var sv=$('#qr');sv.setAttribute('viewBox','-2 -2 '+(n+4)+' '+(n+4));sv.innerHTML='<rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="#1B2140"/>'}catch(e){}
+
+  /* apertura: la regia del sito parte quando si alza il sipario Umbra */
+  (function wait(){if(d.documentElement.classList.contains('is-in')){send('sito',{t:'trottola:go'});setTimeout(function(){load('gest');load('app')},900)}else requestAnimationFrame(wait)})();
+  var h=(location.hash||'').slice(1),start=h==='gestionale'?'gest':h==='app'?'app':'sito';
+  T.load();show(start,{silent:true});
+})();
+</script>
+</body>
+</html>

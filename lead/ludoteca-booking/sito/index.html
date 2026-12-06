@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<title>Trottola, ludoteca d'esempio · feste di compleanno e laboratori, prenota online</title>
+<link rel="icon" href="../app/icon-192.png">
+<link rel="stylesheet" href="../../lib/u2.css">
+<style>
+@font-face{font-family:Erica;src:url(../../lib/fonts/erica-one-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;src:url(../../lib/fonts/figtree-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --ink:#1B2140;--ink2:#3A4160;--mut:#5A6178;--paper:#F2F4F9;--line:#1B21401f;--line2:#1B214033;
+  --sun:#FFC43D;--sun2:#FFE7A6;--tom:#E8432E;--tomD:#CC3A25;--tom2:#FFD9D1;--cob:#2B59E0;--cobD:#1E45BD;--cob2:#DCE5FB;--aqua:#14A38F;--aquaD:#0B7A6B;--aqua2:#CBEEE7;
+  --d:Erica,Georgia,serif;--f:Fig,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(18px,4.4vw,64px);--max:1240px;
+}
+html{scroll-padding-top:76px}
+body{font:450 17px/1.55 var(--f);color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+.pane h3:focus,#dh:focus{outline:none}
+[hidden]{display:none!important}
+.w{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2{font-family:var(--d);font-weight:400;letter-spacing:.004em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02}
+h3{font:750 20px/1.25 var(--f)}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--ink2);max-width:56ch}
+button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--cob);color:#fff;font:750 17px/1 var(--f);text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--cobD)}
+.btn:active{transform:translateY(1px)}
+.btn--line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn--line:hover{background:var(--paper)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.blk{display:block;flex:none}
+
+/* intestazione */
+.top{position:sticky;top:0;z-index:30;background:#fffffff2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .3s}
+.scrolled .top{box-shadow:0 1px 0 var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 26px/1 var(--d)}
+.logo svg{width:28px;height:32px}
+.nav{display:none;gap:4px}
+.nav a{padding:10px 14px;border-radius:10px;text-decoration:none;font:650 16px var(--f);color:var(--ink2)}
+.nav a:hover{background:var(--paper);color:var(--ink)}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px;border-radius:12px}
+
+/* hero */
+.hero{padding-top:clamp(18px,3vw,40px);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hero h1{font-size:clamp(44px,6.3vw,92px);line-height:.98}
+.hero h1 span{display:block}
+.hero .lead{margin-top:18px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.scene{width:calc(100% + 24px);margin:10px -12px 0;max-width:640px;justify-self:center;touch-action:manipulation}
+.scene svg{width:100%;height:auto;overflow:hidden}
+#kite{display:none}
+.tall #kite{display:inline}
+#top{cursor:pointer;outline:none}
+#top:focus-visible .ring{opacity:1}
+.ring{opacity:0}
+.next{margin-top:6px;padding:18px 0 30px}
+.next h2{font:750 16px/1.3 var(--f);color:var(--ink2);margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:56px;padding:9px 16px;border:0;border-radius:14px;background:var(--paper);color:var(--ink);text-align:left;font:450 14px/1.25 var(--f);transition:background .2s}
+.chip b{font:750 16px/1.2 var(--f)}
+.chip:hover{background:var(--cob2)}
+.chips .empty{color:var(--mut);font-size:15px;padding:8px 0}
+
+/* scenografia: stato iniziale nascosto solo se c'è il JS e il movimento è ammesso */
+.anim .scene .pc{opacity:0}
+
+/* prenotazione */
+.book{background:var(--paper);padding:clamp(56px,8vw,110px) 0 clamp(64px,8vw,120px)}
+.book__head{display:grid;gap:12px;margin-bottom:clamp(26px,4vw,44px)}
+.book__grid{display:grid;gap:22px;align-items:start}
+.wiz{background:#fff;border-radius:22px;padding:clamp(18px,2.6vw,34px);box-shadow:0 1px 0 var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 26px;padding:0;list-style:none}
+.steps button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:52px;padding:0;border:0;background:none;color:var(--mut);font:650 14px/1.2 var(--f);text-align:left}
+.steps button::before{content:"";display:block;width:100%;height:5px;border-radius:3px;background:var(--paper);transition:background .3s}
+.steps button.ok{color:var(--ink2)}
+.steps button.ok::before{background:var(--ink2)}
+.steps button[aria-current="step"]{color:var(--ink)}
+.steps button[aria-current="step"]::before{background:var(--cob)}
+.steps button[disabled]{cursor:default}
+.steps span{font-weight:800}
+.pane[hidden]{display:none}
+.pane h3{margin-bottom:6px}
+.pane .hint{color:var(--mut);font-size:16px;margin-bottom:18px}
+
+.pk{display:grid;gap:12px}
+.pk button{display:grid;grid-template-columns:48px 1fr;gap:4px 16px;align-items:start;padding:18px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);text-align:left;font:inherit;transition:border-color .2s,background .2s}
+.pk button:hover{border-color:var(--line2)}
+.pk button[aria-checked="true"]{border-color:var(--ink);background:#FAFBFD;box-shadow:inset 0 0 0 1px var(--ink)}
+.pk .blk{grid-row:span 3;width:48px;height:48px}
+.pk b{font:750 19px/1.25 var(--f);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pk b em{font-style:normal;font-weight:750;color:var(--ink)}
+.pk span{color:var(--ink2);font-size:16px;line-height:1.45}
+.pk small{color:var(--mut);font:600 14.5px/1.3 var(--f)}
+
+.cal{border:1px solid var(--line);border-radius:18px;padding:12px}
+.cal__h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal__h b{font:800 18px/1 var(--f);text-transform:none}
+.cal__h button{width:44px;height:44px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:700 20px/1 var(--f)}
+.cal__h button[disabled]{opacity:.3;cursor:default}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow span{font:700 13px/2 var(--f);color:var(--mut);text-align:center}
+.days button{position:relative;aspect-ratio:1/1;min-height:44px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:750 16px/1 var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.days button i{width:7px;height:7px;border-radius:50%}
+.days .libero{background:#EDF7F4}.days .libero i{background:var(--aquaD)}
+.days .ultimi{background:#FFF3D3}.days .ultimi i{background:#B07A00;border-radius:1px;transform:rotate(45deg)}
+.days .pieno{color:#9AA0B4;text-decoration:line-through;text-decoration-thickness:1.5px}
+.days .chiuso,.days .presto{color:#B9BECE}
+.days button:not([disabled]):hover{box-shadow:inset 0 0 0 2px var(--ink2)}
+.days button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.days button[aria-pressed="true"] i{background:#fff}
+.days button[disabled]{cursor:default}
+.days .pad{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 4px 2px;font:550 14px/1.4 var(--f);color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:50%}
+.slots{display:grid;gap:8px;margin-top:16px}
+.slots p{color:var(--mut);font-size:16px}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;text-align:left}
+.slot b{font:800 18px/1.2 var(--f);font-variant-numeric:tabular-nums}
+.slot span{color:var(--ink2);font-size:15.5px;text-align:right}
+.slot[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.slot[disabled]{background:var(--paper);border-color:transparent;color:#9AA0B4;cursor:default}
+.slot[disabled] b{text-decoration:line-through}
+.slot[disabled] span{color:#8A90A6}
+
+.kids{display:flex;align-items:center;gap:14px;margin:4px 0 6px}
+.kids button{width:52px;height:52px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);font:500 28px/1 var(--f)}
+.kids button[disabled]{opacity:.35;cursor:default}
+.kids output{min-width:3ch;text-align:center;font:400 44px/1 var(--d);font-variant-numeric:tabular-nums}
+.kids small{color:var(--mut);font:550 15px/1.35 var(--f)}
+.ages{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 26px}
+.ages button{width:48px;height:48px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font:750 17px/1 var(--f)}
+.ages button[aria-checked="true"]{background:var(--ink);color:#fff}
+.lbl{display:block;font:750 17px/1.3 var(--f);margin:18px 0 8px}
+.lbl:first-child{margin-top:0}
+.ex{display:grid;gap:8px}
+.ex label{display:grid;grid-template-columns:1fr auto 52px;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 16px;border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s}
+.ex label:has(input:checked){border-color:var(--ink)}
+.ex b{display:block;font:700 16.5px/1.3 var(--f)}
+.ex small{display:block;color:var(--mut);font:500 14.5px/1.35 var(--f)}
+.ex em{font:700 15.5px/1.2 var(--f);font-style:normal;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.ex input{position:absolute;opacity:0;pointer-events:none}
+.sw{position:relative;width:52px;height:32px;border-radius:16px;background:#D5D9E6;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #1B214040;transition:transform .2s}
+.ex input:checked+.sw{background:var(--cob)}
+.ex input:checked+.sw::after{transform:translateX(20px)}
+.ex input:focus-visible+.sw{outline:3px solid var(--cob);outline-offset:3px}
+.warn{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFF0EC;color:#8E2414;font:600 15.5px/1.45 var(--f)}
+.warn.on{display:block}
+
+.fields{display:grid;gap:14px}
+.field label{display:block;font:700 16px/1.3 var(--f);margin-bottom:6px}
+.field label small{font-weight:500;color:var(--mut)}
+.field input{width:100%;min-height:52px;padding:0 14px;border:2px solid var(--line2);border-radius:12px;background:#fff;font:500 17px var(--f);color:var(--ink)}
+.field input:focus{border-color:var(--cob);outline:none;box-shadow:0 0 0 3px #2B59E033}
+.field input[aria-invalid="true"]{border-color:var(--tomD)}
+.field .err{display:none;color:#A82B19;font:650 14.5px/1.3 var(--f);margin-top:6px}
+.field input[aria-invalid="true"]~.err{display:block}
+.two{display:grid;gap:14px}
+.cons{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--paper);font:500 15.5px/1.45 var(--f);color:var(--ink2);cursor:pointer}
+.cons input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--cob)}
+.cons.bad{box-shadow:inset 0 0 0 2px var(--tomD)}
+.example{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--cob);font:700 16px var(--f);text-decoration:underline;text-underline-offset:4px}
+
+.wiz__nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.wiz__nav .back{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line2)}
+.wiz__nav .back:hover{background:var(--paper)}
+
+/* ricevuta */
+.ticket{position:relative;background:#fff;border-radius:22px;padding:22px 22px 24px;box-shadow:0 1px 0 var(--line);display:none}
+.ticket.show{display:block}
+.ticket::before,.ticket::after{content:"";position:absolute;top:calc(var(--cut,178px) - 11px);width:22px;height:22px;border-radius:50%;background:var(--paper)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.tk__h{display:flex;gap:12px;align-items:center}
+.tk__h .blk{width:40px;height:40px}
+.tk__h b{display:block;font:800 19px/1.2 var(--f)}
+.tk__h span{color:var(--mut);font-size:15px}
+.tk__when{margin-top:16px;display:grid;gap:2px}
+.tk__when b{font:400 24px/1.12 var(--d)}
+.tk__when span{color:var(--ink2);font-size:16px}
+.tk__when .none{font:600 16px/1.4 var(--f);color:var(--mut)}
+.perf{margin:18px -22px;border:0;border-top:2px dashed var(--line2)}
+.tk__l{display:grid;gap:8px;font-size:15.5px}
+.tk__l div{display:flex;justify-content:space-between;gap:12px}
+.tk__l span{color:var(--ink2)}
+.tk__l small{display:block;color:var(--mut);font-size:13.5px}
+.tk__l b,.tk__t b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk__t{display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
+.tk__t div{display:flex;justify-content:space-between;gap:12px}
+.tk__t .tot{font:800 19px/1.3 var(--f)}
+.tk__t .dep{color:var(--cob);font-weight:750}
+.tk__t .dep b{font-weight:800}
+.tk__t .bal{color:var(--mut)}
+.tick{animation:tick .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes tick{from{transform:translateY(-6px);opacity:.2}}
+.ticket .btn{width:100%;margin-top:18px}
+.tk__pol{margin-top:12px;color:var(--mut);font-size:14px;line-height:1.45}
+
+/* barra in basso sul telefono */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dock.on{transform:none}
+.dock div{font:500 14px/1.3 var(--f);color:#C9CEE4}
+.dock b{display:block;color:#fff;font:800 18px/1.2 var(--f);font-variant-numeric:tabular-nums}
+.dock .btn{min-height:48px;padding:0 20px;background:var(--sun);color:var(--ink)}
+.dock .btn:hover{background:#FFD266}
+
+/* fatto */
+.done{text-align:left}
+.done h3{font:400 clamp(34px,4.4vw,52px)/1.02 var(--d);margin:6px 0 10px}
+.done .stamp{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:var(--aqua2);color:#0A5E52;font:750 14.5px/1 var(--f)}
+.done .stamp i{width:20px;height:20px;border-radius:50%;background:var(--aquaD);display:grid;place-items:center}
+.done .stamp i::before{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.done>p{color:var(--ink2);max-width:52ch}
+.bridge{display:grid;gap:12px;margin-top:24px}
+.bridge div{padding:18px;border-radius:18px;background:var(--paper)}
+.bridge b{display:block;font:800 18px/1.25 var(--f);margin-bottom:4px}
+.bridge p{color:var(--ink2);font-size:16px;margin-bottom:14px}
+.bridge .btn{min-height:48px;font-size:16px}
+.again{margin-top:18px;min-height:44px;padding:0;border:0;background:none;color:var(--cob);font:700 16px var(--f);text-decoration:underline;text-underline-offset:4px}
+
+/* finestra pagamento */
+.pay{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:0;background:#1B21408c}
+.pay[hidden]{display:none}
+.pay__box{width:min(480px,100%);background:#fff;border-radius:24px 24px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pay h3{font:400 30px/1.05 var(--d)}
+.pay .amt{margin:16px 0 4px;font:400 46px/1 var(--d);font-variant-numeric:tabular-nums}
+.pay .for{color:var(--ink2)}
+.pay .sim{margin:16px 0 18px;padding:14px;border-radius:14px;background:var(--paper);color:var(--ink2);font:500 15px/1.5 var(--f)}
+.pay .sim b{color:var(--ink)}
+.pay__act{display:grid;gap:8px}
+.pay .btn--line{box-shadow:inset 0 0 0 2px var(--line2)}
+
+/* laboratori */
+.labs{padding:clamp(64px,9vw,120px) 0}
+.labs__head{display:grid;gap:12px;margin-bottom:30px}
+.lablist{display:grid;gap:14px}
+@media (max-width:719px){.lablist{grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:2px var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:thin}.lab{scroll-snap-align:start;align-content:start}}
+.lab{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:18px;border-radius:20px;border:1px solid var(--line)}
+.lab__d{grid-row:span 2;width:64px;text-align:center;padding:8px 0;border-radius:14px;background:var(--aqua2);color:#0A5148}
+.lab__d b{display:block;font:400 30px/1 var(--d)}
+.lab__d span{display:block;font:750 13.5px/1.2 var(--f);margin-top:4px}
+.lab h3{font-size:19px}
+.lab .meta{color:var(--ink2);font-size:15.5px}
+.lab .bl{grid-column:1/-1;color:var(--ink2);font-size:16px;margin-top:6px}
+.seats{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px}
+.seats i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--aquaD)}
+.seats i.t{background:var(--aquaD)}
+.seats i.me{background:var(--sun);box-shadow:inset 0 0 0 2px #B07A00}
+.seats span{margin-left:8px;font:650 15px/1.3 var(--f);color:var(--ink2)}
+.lab__f{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.lab__f em{font:800 18px/1 var(--f);font-style:normal}
+.lab__f .btn{min-height:46px;padding:0 18px;font-size:16px}
+.lab form{grid-column:1/-1;display:grid;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.lab form[hidden]{display:none}
+.lab form .two{grid-template-columns:1fr 104px}
+.lab select{width:100%;min-height:52px;padding:0 10px;border:2px solid var(--line2);border-radius:12px;background:#fff;font:500 17px var(--f);color:var(--ink)}
+.lab .okm{grid-column:1/-1;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sun2);font:600 15.5px/1.45 var(--f)}
+.lab.full .lab__d{background:var(--paper);color:var(--mut)}
+
+/* la festa in 150 minuti */
+.flow{padding:clamp(60px,8vw,110px) 0;background:var(--ink);color:#fff}
+.flow h2{color:#fff}
+.flow .lead{color:#C9CEE4;margin-top:12px}
+.bar150{display:flex;gap:3px;margin:34px 0 10px;height:64px}
+.bar150 div{display:flex;align-items:flex-end;padding:8px 10px;border-radius:10px;color:var(--ink);font:800 15px/1 var(--f);min-width:0}
+.bar150 div:nth-child(1){flex:15;background:var(--sun)}
+.bar150 div:nth-child(2){flex:75;background:var(--aqua)}
+.bar150 div:nth-child(3){flex:40;background:#FFFFFF}
+.bar150 div:nth-child(4){flex:20;background:var(--tom2)}
+.scale{position:relative;height:16px;color:#9EA5C4;font:600 13.5px/1 var(--f);font-variant-numeric:tabular-nums}
+.scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}
+.scale span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:5px;background:#9EA5C4}
+.scale span:first-child::before{left:0}.scale span:last-child::before{left:auto;right:0}
+@media (max-width:719px){.scale span:last-child{display:none}}
+.fsteps{display:grid;gap:18px;margin-top:34px;counter-reset:s;padding:0;list-style:none}
+.fsteps li{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;counter-increment:s}
+.fsteps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--f);color:var(--ink);background:var(--c,#fff)}
+.fsteps b{font:750 18px/1.3 var(--f)}
+.fsteps b small{font-weight:600;color:#9EA5C4;font-size:15px;margin-left:6px}
+.fsteps p{color:#C9CEE4;font-size:16px}
+
+/* gioco libero */
+.free{padding:clamp(64px,9vw,120px) 0}
+.free .w{display:grid;gap:30px}
+.price{border-top:2px solid var(--ink)}
+.price div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.price b{font:750 18px/1.3 var(--f)}
+.price small{display:block;color:var(--mut);font:500 15px/1.4 var(--f);margin-top:2px}
+.price em{font:400 26px/1 var(--d);font-style:normal;white-space:nowrap}
+
+/* domande */
+.faq{padding:0 0 clamp(64px,9vw,120px)}
+.faq h2{margin-bottom:22px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font:700 18px/1.35 var(--f);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq details p{padding:0 0 18px;color:var(--ink2);max-width:64ch}
+
+/* orari */
+.info{background:var(--paper);padding:clamp(60px,8vw,100px) 0}
+.info .w{display:grid;gap:34px}
+.hours{display:grid;gap:0;border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2);font-size:17px}
+.hours b{font-weight:700}
+.hours span{text-align:right;font-variant-numeric:tabular-nums}
+.where p{color:var(--ink2);margin-top:10px;max-width:46ch}
+.where .ph{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:12px;border:2px dashed var(--line2);color:var(--mut);font:600 15.5px/1.45 var(--f)}
+.foot{padding:34px 0 40px;color:var(--mut);font-size:15px}
+.foot .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot b{color:var(--ink);font:400 22px/1 var(--d)}
+
+@media (min-width:720px){
+  .two{grid-template-columns:1fr 1fr}
+  .pk{grid-template-columns:repeat(3,1fr)}
+  .pk button{grid-template-columns:1fr;gap:8px;padding:22px}
+  .pk .blk{grid-row:auto;margin-bottom:6px}
+  .bridge{grid-template-columns:1fr 1fr}
+  .days button{aspect-ratio:auto;height:54px}
+  .lablist{grid-template-columns:1fr 1fr}
+  .fsteps{grid-template-columns:repeat(4,1fr)}
+  .fsteps li{grid-template-columns:1fr;gap:10px}
+  .fsteps li::before{grid-row:auto}
+  .pay{place-items:center;padding:20px}
+  .pay__box{border-radius:24px}
+  .pay__act{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){
+  .nav{display:flex}
+  .hero .w{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;column-gap:30px}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .chips .chip:nth-child(n+4){display:none}
+  .hero__txt{padding-bottom:30px}
+  .scene{margin:0;grid-row:span 2;align-self:end;width:100%}
+  .next{grid-column:1;padding-top:6px}
+  .book__grid{grid-template-columns:minmax(0,1fr) 380px}
+  .book__grid.fin{grid-template-columns:minmax(0,880px)}
+  .ticket{display:block;position:sticky;top:92px}
+  .dock{display:none}
+  #tk4{display:none!important}
+  .lablist{grid-template-columns:repeat(3,1fr)}
+  .free .w{grid-template-columns:1fr 1fr;align-items:start;gap:60px}
+  .info .w{grid-template-columns:1fr 1fr;gap:60px}
+}
+@media (max-width:999px){.book{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){
+  .tick,.pay__box{animation:none}
+  .dock,.steps button::before,.sw,.sw::after{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#" aria-label="Trottola, torna all'inizio">
+      <svg viewBox="0 0 40 46" aria-hidden="true"><rect x="17.5" y="0" width="5" height="9" rx="2.5" fill="#1B2140"/><path d="M3 24a17 17 0 0 1 34 0z" fill="#FFC43D"/><path d="M3 24h34L20 45z" fill="#E8432E"/><rect x="3" y="22" width="34" height="4" fill="#2B59E0"/></svg>Trottola</a>
+    <nav class="nav" aria-label="Sezioni"><a href="#prenota">Feste</a><a href="#laboratori">Laboratori</a><a href="#gioco">Gioco libero</a><a href="#orari">Orari</a></nav>
+    <a class="btn" href="#prenota">Prenota</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div class="hero__txt">
+      <h1 id="h1"><span>La festa</span> <span>si prenota</span> <span>da qui.</span></h1>
+      <p class="lead">Scegli il pacchetto, guarda i turni ancora liberi e blocca la data con l'acconto. Gli inviti per gli amici partono dall'app.</p>
+      <div class="hero__cta"><a class="btn" href="#prenota">Prenota la festa</a><a class="btn btn--line" href="#laboratori">Laboratori</a></div>
+    </div>
+    <div class="scene" aria-hidden="false">
+      <svg viewBox="0 0 640 470" role="img" aria-labelledby="sc-t" id="scene">
+        <title id="sc-t">Un tappeto a incastro con blocchi da costruzione e una trottola: arco giallo, quadrato blu, triangolo rosso e palla verde acqua; in alto vola un aquilone.</title>
+        <defs>
+          <clipPath id="body"><path d="M214 238a106 60 0 0 1 212 0z"/><path d="M214 238h212l-106 112z"/></clipPath>
+        </defs>
+        <g class="pc" id="kite">
+          <path id="kstr" d="M541 -112C560 -40 600 10 660 60" fill="none" stroke="#1B2140" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M540 -8c-14 18 14 30 0 48s14 30 -4 46" fill="none" stroke="#1B2140" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M531 24l18 -8v16zM531 64l18 -8v16z" fill="#E8432E"/><path d="M549 24l-18 -8v16zM549 64l-18 -8v16z" fill="#FFC43D"/>
+          <path d="M540 -164 494 -118h46z" fill="#FFC43D"/><path d="M540 -164 586 -118h-46z" fill="#2B59E0"/>
+          <path d="M586 -118 540 -8v-110z" fill="#E8432E"/><path d="M494 -118 540 -8v-110z" fill="#14A38F"/>
+        </g>
+        <g class="pc" id="mat">
+          <g class="tile"><rect x="0" y="352" width="128" height="118" fill="#FFE7A6"/></g>
+          <g class="tile"><rect x="128" y="352" width="128" height="118" fill="#DCE5FB"/><rect x="118" y="364" width="10" height="16" fill="#DCE5FB"/><rect x="128" y="398" width="10" height="16" fill="#FFE7A6"/><rect x="118" y="432" width="10" height="16" fill="#DCE5FB"/></g>
+          <g class="tile"><rect x="256" y="352" width="128" height="118" fill="#CBEEE7"/><rect x="246" y="364" width="10" height="16" fill="#CBEEE7"/><rect x="256" y="398" width="10" height="16" fill="#DCE5FB"/><rect x="246" y="432" width="10" height="16" fill="#CBEEE7"/></g>
+          <g class="tile"><rect x="384" y="352" width="128" height="118" fill="#FFD9D1"/><rect x="374" y="364" width="10" height="16" fill="#FFD9D1"/><rect x="384" y="398" width="10" height="16" fill="#CBEEE7"/><rect x="374" y="432" width="10" height="16" fill="#FFD9D1"/></g>
+          <g class="tile"><rect x="512" y="352" width="128" height="118" fill="#FFE7A6"/><rect x="502" y="364" width="10" height="16" fill="#FFE7A6"/><rect x="512" y="398" width="10" height="16" fill="#FFD9D1"/><rect x="502" y="432" width="10" height="16" fill="#FFE7A6"/></g>
+        </g>
+        <g class="pc" id="arch"><path d="M40 352V262h144v90h-36a36 36 0 0 0-72 0z" fill="#FFC43D"/></g>
+        <g class="pc" id="cube"><rect x="70" y="180" width="84" height="82" rx="3" fill="#2B59E0"/></g>
+        <g class="pc" id="tri"><path d="M446 352 520 236l74 116z" fill="#E8432E"/></g>
+        <g class="pc" id="ball" transform="translate(392 410)"><circle cx="0" cy="0" r="31" fill="#14A38F"/><path d="M-31 0a31 31 0 0 0 62 0" fill="#0B7A6B" opacity=".35"/></g>
+        <g class="pc" id="top" tabindex="0" role="button" aria-label="Fai girare la trottola">
+          <ellipse class="ring" cx="320" cy="262" rx="132" ry="118" fill="none" stroke="#2B59E0" stroke-width="3" stroke-dasharray="6 7"/>
+          <ellipse cx="320" cy="352" rx="34" ry="6" fill="#1B2140" opacity=".14"/>
+          <g id="wob">
+            <path class="whirl" d="M196 214q-22 26 -2 56M444 214q22 26 2 56M180 232q-12 16 -1 34M460 232q12 16 1 34" fill="none" stroke="#1B2140" stroke-width="5" stroke-linecap="round" opacity="0"/>
+            <rect x="312" y="140" width="16" height="44" rx="8" fill="#1B2140"/>
+            <g clip-path="url(#body)" id="bands"></g>
+            <rect x="210" y="233" width="220" height="10" fill="#1B2140" clip-path="url(#body)"/>
+            <path d="M311 336h18l-9 16z" fill="#1B2140"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="next" aria-labelledby="h-next">
+      <h2 id="h-next">Primi turni liberi per una festa animata</h2>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="prenota" aria-labelledby="h-book">
+  <div class="w">
+    <div class="book__head">
+      <h2 id="h-book">Prenota la festa</h2>
+      <p class="lead">Quattro passi, un paio di minuti. Paghi solo l'acconto: il resto alla cassa, il giorno della festa.</p>
+    </div>
+    <div class="book__grid">
+      <div class="wiz" id="wiz">
+        <ol class="steps" id="steps">
+          <li><button type="button" data-step="1"><span>1</span> Pacchetto</button></li>
+          <li><button type="button" data-step="2"><span>2</span> Giorno</button></li>
+          <li><button type="button" data-step="3"><span>3</span> Bambini</button></li>
+          <li><button type="button" data-step="4"><span>4</span> Conferma</button></li>
+        </ol>
+
+        <div class="pane" data-pane="1">
+          <h3>Che festa volete?</h3>
+          <p class="hint">Tutte durano due ore e mezza, in una sala solo per voi.</p>
+          <div class="pk" id="pk" role="radiogroup" aria-label="Pacchetto"></div>
+        </div>
+
+        <div class="pane" data-pane="2" hidden>
+          <h3>Scegli il giorno e il turno</h3>
+          <p class="hint" id="h2hint">Si prenota con almeno due giorni di anticipo. Il lunedì siamo chiusi.</p>
+          <div class="cal">
+            <div class="cal__h"><button type="button" id="mprev" aria-label="Mese precedente">‹</button><b id="mname" aria-live="polite"></b><button type="button" id="mnext" aria-label="Mese successivo">›</button></div>
+            <div class="dow" aria-hidden="true"><span>lun</span><span>mar</span><span>mer</span><span>gio</span><span>ven</span><span>sab</span><span>dom</span></div>
+            <div class="days" id="days"></div>
+            <div class="legend"><span><i style="background:#0B7A6B"></i>libero</span><span><i style="background:#B07A00;border-radius:1px;transform:rotate(45deg)"></i>ultimi turni</span><span>barrato: pieno</span></div>
+          </div>
+          <div class="slots" id="slots" role="radiogroup" aria-label="Turno"></div>
+        </div>
+
+        <div class="pane" data-pane="3" hidden>
+          <h3>Quanti bambini?</h3>
+          <div class="kids"><button type="button" id="kminus" aria-label="Un bambino in meno">−</button><output id="kn" aria-live="polite">15</output><button type="button" id="kplus" aria-label="Un bambino in più">+</button><small id="krange"></small></div>
+          <span class="lbl" id="agel">Quanti anni compie?</span>
+          <div class="ages" id="ages" role="radiogroup" aria-labelledby="agel"></div>
+          <span class="lbl">Extra, se vi servono</span>
+          <div class="ex" id="ex"></div>
+          <p class="warn" id="kwarn" role="alert"></p>
+        </div>
+
+        <div class="pane" data-pane="4" hidden>
+          <h3>Gli ultimi dati</h3>
+          <p class="hint">Servono allo staff per preparare la sala e il cartellone con il nome.</p>
+          <div class="fields">
+            <div class="two">
+              <div class="field"><label for="fc">Chi compie gli anni?</label><input id="fc" autocomplete="off" placeholder="Nome del bambino o della bambina"><p class="err">Scrivi il nome di chi festeggia.</p></div>
+              <div class="field"><label for="fp">Il tuo nome e cognome</label><input id="fp" autocomplete="name" placeholder="Nome e cognome"><p class="err">Scrivi il nome di chi prenota.</p></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="ft">Telefono <small>per i promemoria, facoltativo</small></label><input id="ft" type="tel" autocomplete="tel" inputmode="tel" placeholder="Il tuo cellulare"></div>
+              <div class="field"><label for="fa">Allergie o intolleranze <small>del festeggiato</small></label><input id="fa" autocomplete="off" placeholder="Per esempio: latte, arachidi"></div>
+            </div>
+            <label class="cons" id="consl"><input type="checkbox" id="fok"><span>L'acconto blocca la data e non si rimborsa; la festa si sposta gratis fino a 7 giorni prima.</span></label>
+            <button type="button" class="example" id="fill">Compila con un esempio</button>
+          </div>
+          <div class="ticket show" id="tk4" style="margin-top:22px;box-shadow:inset 0 0 0 1px var(--line);--cut:0px"></div>
+        </div>
+
+        <div class="pane done" data-pane="5" hidden>
+          <span class="stamp"><i></i>Acconto pagato</span>
+          <h3 id="dh" tabindex="-1">La data è vostra!</h3>
+          <p id="dtxt"></p>
+          <div class="bridge">
+            <div><b>Lo staff la vede già</b><p>È appena arrivata nel gestionale, nella colonna del giorno, con extra e allergie.</p><a class="btn" id="toGest" href="../gestionale/">Guarda nel gestionale</a></div>
+            <div><b>L'invito è pronto</b><p>Nell'app c'è l'invito da girare nel gruppo della classe: i genitori rispondono con un tocco.</p><a class="btn btn--line" id="toApp" href="../app/">Apri l'app</a></div>
+          </div>
+          <button type="button" class="again" id="again">Prenota un'altra festa</button>
+        </div>
+
+        <div class="wiz__nav" id="wnav"><button type="button" class="btn back" id="back">Indietro</button><button type="button" class="btn" id="fwd">Avanti</button></div>
+      </div>
+      <aside class="ticket" id="tk" aria-label="Riepilogo della prenotazione" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="labs" id="laboratori" aria-labelledby="h-labs">
+  <div class="w">
+    <div class="labs__head"><h2 id="h-labs">Laboratori a posti limitati</h2><p class="lead">Ogni settimana in Atelier, divisi per età. Iscrivi tuo figlio e il posto è suo: si paga all'ingresso.</p></div>
+    <div class="lablist" id="labs"></div>
+  </div>
+</section>
+
+<section class="flow" aria-labelledby="h-flow">
+  <div class="w">
+    <h2 id="h-flow">Due ore e mezza, così.</h2>
+    <p class="lead">La festa ha un ritmo: lo conoscete prima, e lo staff lo tiene per voi.</p>
+    <div class="bar150" aria-hidden="true"><div>15'</div><div>75'</div><div>40'</div><div>20'</div></div>
+    <div class="scale" aria-hidden="true"><span style="left:0">0</span><span style="left:40%">1 ora</span><span style="left:80%">2 ore</span><span style="left:100%">2 ore e mezza</span></div>
+    <ol class="fsteps">
+      <li style="--c:#FFC43D"><b>Accoglienza<small>15 minuti</small></b><p>Calze antiscivolo, giacche in sala, e via a giocare.</p></li>
+      <li style="--c:#14A38F"><b>Gioco e animazione<small>75 minuti</small></b><p>L'area gioco tutta per voi; con la festa animata, giochi a squadre e baby dance.</p></li>
+      <li style="--c:#FFFFFF"><b>Merenda e torta<small>40 minuti</small></b><p>Tavola apparecchiata in sala, candeline e foto con la torta.</p></li>
+      <li style="--c:#FFD9D1"><b>Saluti<small>20 minuti</small></b><p>Sacchetti regalo, se li avete scelti, e il saldo alla cassa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="free" id="gioco" aria-labelledby="h-free">
+  <div class="w">
+    <div><h2 id="h-free">Gioco libero, anche senza festa</h2><p class="lead" style="margin-top:14px">Area morbida, costruzioni, angolo lettura e giochi da tavolo, negli orari di apertura. Gli adulti accompagnano gratis.</p></div>
+    <div class="price">
+      <div><span><b>Ingresso</b><small>un bambino, due ore</small></span><em>8 €</em></div>
+      <div><span><b>Tessera 10 ingressi</b><small>vive nell'app di famiglia: lo staff la timbra all'ingresso</small></span><em>70 €</em></div>
+      <div><span><b>Calze antiscivolo</b><small>obbligatorie, anche per gli adulti in area gioco</small></span><em>2 €</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="h-faq">
+  <div class="w">
+    <h2 id="h-faq">Domande di chi prenota</h2>
+    <details><summary>Mio figlio ha un'allergia: come fate?</summary><p>Scrivetelo nella prenotazione. Gli invitati lo segnalano quando confermano dall'invito, così lo staff vede tutte le allergie della festa nel gestionale e avvisa chi prepara merenda e torta.</p></details>
+    <details><summary>Si può spostare la festa?</summary><p>Sì, gratis fino a 7 giorni prima, dall'app o scrivendoci. L'acconto non si rimborsa, ma vale per la nuova data.</p></details>
+    <details><summary>Quanti adulti possono entrare?</summary><p>In sala fino a due adulti per bambino invitato. L'area gioco è riservata ai bambini, con lo staff sempre presente.</p></details>
+    <details><summary>Come arrivano gli inviti agli amici?</summary><p>Dall'app Trottola: un link da girare nel gruppo della classe. I genitori rispondono con un tocco, dicono se vengono e segnalano allergie o intolleranze.</p></details>
+    <details><summary>Cosa dobbiamo portare?</summary><p>Solo le calze antiscivolo. Merenda e torta le pensiamo noi, se le avete scelte; se portate una vostra torta serve lo scontrino della pasticceria.</p></details>
+  </div>
+</section>
+
+<section class="info" id="orari" aria-labelledby="h-info">
+  <div class="w">
+    <div>
+      <h2 id="h-info">Orari</h2>
+      <div class="hours" style="margin-top:22px">
+        <div><b>Lunedì</b><span>chiuso</span></div>
+        <div><b>Da martedì a venerdì</b><span>16:00 – 19:30</span></div>
+        <div><b>Sabato, domenica e festivi</b><span>9:30 – 13:00<br>14:30 – 20:30</span></div>
+        <div><b>24, 25, 31 dicembre e 1 gennaio</b><span>chiuso</span></div>
+      </div>
+    </div>
+    <div class="where">
+      <h2>Dove siamo</h2>
+      <p>Qui vanno indirizzo, parcheggio e come arrivare, con la mappa e i pulsanti per chiamare, scrivere su WhatsApp o mandare un'email.</p>
+      <span class="ph">Indirizzo, telefono, WhatsApp ed email della ludoteca</span>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="w"><b>Trottola</b><span>Nome, pacchetti, prezzi e orari d'esempio. Anteprima preparata da Umbra.</span></div></footer>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Una prenotazione, tre facce che si parlano.</h2>
+    <ul>
+      <li><b>Sito con prenotazione e acconto</b>Feste e laboratori prenotabili a qualsiasi ora, con l'acconto pagato online tramite Stripe.</li>
+      <li><b>Gestionale per lo staff</b>Calendario per sala, stati delle prenotazioni, presenze, allergie, incassi ed esportazione per il commercialista.</li>
+      <li><b>App per le famiglie</b>Inviti con risposta, promemoria e tessera ingressi. Si installa dal sito, senza passare dagli store.</li>
+      <li><b>Dati in regola</b>Database in Europa, consensi per i dati dei bambini, accessi separati per lo staff, copie di sicurezza ogni notte.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per la richiesta pubblicata su AddLance. Nome, pacchetti, prezzi, orari e prenotazioni sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<div class="dock" id="dock" aria-hidden="true"><div>Totale <b id="dkt">0 €</b><span id="dkd"></span></div><button type="button" class="btn" id="dkb" tabindex="-1">Avanti</button></div>
+
+<div class="pay" id="pay" hidden>
+  <div class="pay__box" role="dialog" aria-modal="true" aria-labelledby="pay-h">
+    <h3 id="pay-h">Paga l'acconto</h3>
+    <p class="amt" id="pay-a"></p>
+    <p class="for" id="pay-f"></p>
+    <p class="sim"><b>Qui il pagamento è simulato:</b> nessun dato di carta, nessun addebito. Nella versione vera si apre il pagamento sicuro di Stripe, con carta, Apple Pay o Google Pay, e la ricevuta arriva per email.</p>
+    <div class="pay__act"><button type="button" class="btn" id="pay-ok">Simula il pagamento</button><button type="button" class="btn btn--line" id="pay-no">Torna indietro</button></div>
+  </div>
+</div>
+
+<script>
+(function(){if(window.parent===window)document.body.setAttribute('data-note',"Anteprima di Umbra: «Trottola» è una ludoteca d'esempio. Pacchetti, prezzi, orari e prenotazioni sono dati di prova che restano in questo browser; il pagamento è simulato.");
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')})();
+</script>
+<script src="../../lib/u2.js"></script>
+<script src="../core.js"></script>
+<script>
+(function(){
+'use strict';
+var d=document,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))},E=T.esc,F=T.fmt;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=matchMedia('(min-width:1000px)');
+var SH={arco:'<path d="M2 46V20a22 22 0 0 1 44 0v26H33V31a9 9 0 0 0-18 0v15z" fill="#FFC43D"/>',tri:'<path d="M24 3 46 45H2z" fill="#E8432E"/>',quad:'<rect x="4" y="4" width="40" height="40" rx="3" fill="#2B59E0"/>',cerchio:'<circle cx="24" cy="24" r="21" fill="#14A38F"/>'};
+function blk(sh,cls){return'<svg class="blk '+(cls||'')+'" viewBox="0 0 48 48" aria-hidden="true">'+SH[sh]+'</svg>'}
+var st=T.load();
+var B={step:1,pkg:'animata',date:null,start:null,end:null,room:null,kids:15,age:6,extras:[],mo:0,done:null};
+
+/* ---------- regia d'apertura: tappeto, blocchi, poi la trottola che gira ---------- */
+var bands=$('#bands'),topG=$('#top'),wobG=$('#wob'),COL=['#FFC43D','#E8432E','#2B59E0','#14A38F','#FFC43D','#E8432E','#2B59E0','#14A38F'];
+var CX=320,EQ=238,R=106,RY=60,TIP=350,phase=.35,spin=0,wob=0,wobT=0,raf=0,whirl=$('.whirl');
+function drawTop(){var h='';for(var i=0;i<8;i++){var a1=i*Math.PI/4+phase,a2=a1+Math.PI/4;
+    a1=((a1+Math.PI)%(2*Math.PI))-Math.PI;a2=a1+Math.PI/4;
+    var s1=Math.max(a1,-Math.PI/2),s2=Math.min(a2,Math.PI/2);if(s2<=s1)continue;
+    var x1=R*Math.sin(s1),x2=R*Math.sin(s2);
+    h+='<path fill="'+COL[i]+'" d="M'+(CX+x1).toFixed(2)+' '+EQ+'A'+Math.abs(x1).toFixed(2)+' '+RY+' 0 0 '+(x1>0?0:1)+' '+CX+' '+(EQ-RY)+'A'+Math.abs(x2).toFixed(2)+' '+RY+' 0 0 '+(x2>0?1:0)+' '+(CX+x2).toFixed(2)+' '+EQ+'L'+CX+' '+TIP+'Z"/>'}
+  bands.innerHTML=h}
+var scSvg=$('#scene'),mqTall=matchMedia('(min-width:1000px)');
+function vb(){var t=mqTall.matches;scSvg.setAttribute('viewBox',t?'0 -178 640 648':'0 0 640 470');scSvg.classList.toggle('tall',t)}
+vb();(mqTall.addEventListener?mqTall.addEventListener('change',vb):mqTall.addListener(vb));
+drawTop();
+function easeBack(t){var c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+function bounce(t){var n=7.5625,k=2.75;if(t<1/k)return n*t*t;if(t<2/k)return n*(t-=1.5/k)*t+.75;if(t<2.5/k)return n*(t-=2.25/k)*t+.9375;return n*(t-=2.625/k)*t+.984375}
+function set(el,tr,op){el.setAttribute('transform',tr);if(op!=null)el.style.opacity=op}
+var started=false;
+function go(){if(started)return;started=true;
+  var pcs={mat:$('#mat'),arch:$('#arch'),cube:$('#cube'),tri:$('#tri'),ball:$('#ball'),top:topG,kite:$('#kite')},tiles=$$('#mat .tile'),spun=false;
+  if(reduce)return;
+  var t0=performance.now();
+  function f(now){var t=now-t0,p;
+    tiles.forEach(function(el,i){p=U.clamp((t-i*70)/520,0,1);set(el,'translate(0 '+((1-U.out(p))*60).toFixed(1)+')',p)});
+    p=U.clamp((t-380)/700,0,1);set(pcs.arch,'translate(0 '+(-(1-bounce(p))*380).toFixed(1)+')',p>0?1:0);
+    p=U.clamp((t-760)/700,0,1);set(pcs.cube,'translate(0 '+(-(1-bounce(p))*420).toFixed(1)+')',p>0?1:0);
+    p=U.clamp((t-560)/700,0,1);set(pcs.tri,'translate(0 '+(-(1-bounce(p))*400).toFixed(1)+')',p>0?1:0);
+    p=U.clamp((t-1000)/900,0,1);var bx=392+(1-U.out(p))*300;set(pcs.ball,'translate('+bx.toFixed(1)+' 410) rotate('+(-(1-U.out(p))*340).toFixed(1)+')',p>0?1:0);
+    p=U.clamp((t-1150)/620,0,1);set(pcs.top,'translate(0 '+(-(1-easeBack(p))*330).toFixed(1)+')',p>0?1:0);
+    p=U.clamp((t-1500)/1100,0,1);var kp=U.out(p);set(pcs.kite,'translate('+((1-kp)*90).toFixed(1)+' '+((1-kp)*260).toFixed(1)+') rotate('+((1-kp)*-18).toFixed(1)+' 540 -100)',p>0?1:0);
+    if(t>1650&&!spun){spun=true;spin=26;wob=7;wobT=now;loop()}
+    if(t<2700)requestAnimationFrame(f)}
+  pcs.mat.style.opacity=1;f(t0);requestAnimationFrame(f)}
+function loop(){if(raf)return;var last=performance.now();
+  raf=requestAnimationFrame(function k(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+    phase+=spin*dt;spin*=Math.pow(.42,dt);if(spin<.25)spin=0;
+    var w=wob*Math.exp(-(now-wobT)/900)*Math.sin((now-wobT)/95);
+    drawTop();wobG.setAttribute('transform','rotate('+w.toFixed(2)+' '+CX+' '+TIP+')');whirl.setAttribute('opacity',Math.min(.85,spin/22).toFixed(2));
+    if(spin||Math.abs(w)>.05)raf=requestAnimationFrame(k);else{raf=0;wobG.removeAttribute('transform');whirl.setAttribute('opacity',0)}})}
+function twirl(){if(reduce){phase+=Math.PI/4;drawTop();return}spin=30;wob=6;wobT=performance.now();loop()}
+topG.addEventListener('click',twirl);topG.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();twirl()}});
+if(!T.embedded)setTimeout(go,250);else setTimeout(go,2600);
+
+/* ---------- turni liberi nell'hero ---------- */
+function nextFree(n){var out=[],t=T.today();for(var k=T.LEAD;k<45&&out.length<n;k++){var ds=T.iso(T.add(t,k)),inf=T.dayInfo(st,ds,'animata',15);
+    inf.slots.forEach(function(s){if(s.room&&out.length<n)out.push({date:ds,start:s.start,end:s.end,room:s.room})})}return out}
+function renderChips(){var c=$('#chips'),l=nextFree(5);
+  c.innerHTML=l.length?l.map(function(x){return'<button type="button" class="chip" data-d="'+x.date+'" data-s="'+x.start+'" aria-label="'+E(F.day(x.date)+' alle '+x.start+', '+T.ROOMS[x.room].name)+'"><b>'+E(F.short(x.date))+'</b>'+x.start+' – '+x.end+'</button>'}).join(''):'<p class="empty">Nessun turno libero nelle prossime settimane.</p>';
+  $$('.chip',c).forEach(function(b){b.addEventListener('click',function(){B.pkg='animata';B.kids=Math.max(B.kids,T.PKG.animata.min);pickDay(b.dataset.d);var s=T.slots(b.dataset.d).filter(function(x){return x[0]===b.dataset.s})[0];if(s)pickSlot(s);
+    B.mo=monthOffset(b.dataset.d);goStep(2);U.scrollTo($('#prenota'))})})}
+
+/* ---------- prenotazione ---------- */
+function monthOffset(ds){var t=T.today(),x=T.date(ds);return(x.getFullYear()-t.getFullYear())*12+x.getMonth()-t.getMonth()}
+function renderPk(){$('#pk').innerHTML=Object.keys(T.PKG).map(function(k){var p=T.PKG[k];
+  return'<button type="button" role="radio" aria-checked="'+(B.pkg===k)+'" data-pkg="'+k+'" tabindex="'+(B.pkg===k?0:-1)+'">'+blk(p.shape)+'<b>'+p.name+'<em>'+F.eur(p.per)+' a bambino</em></b><span>'+E(p.blurb)+'</span><small>Da '+p.min+' a '+p.max+' bambini</small></button>'}).join('');
+  $$('#pk button').forEach(function(b){b.addEventListener('click',function(){setPkg(b.dataset.pkg)})})}
+$('#pk').addEventListener('keydown',function(e){if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].indexOf(e.key)<0)return;e.preventDefault();var ks=Object.keys(T.PKG),i=ks.indexOf(B.pkg);i=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:ks.length-1))%ks.length;setPkg(ks[i]);$('#pk [data-pkg="'+ks[i]+'"]').focus()});
+function setPkg(k){B.pkg=k;var p=T.PKG[k];B.kids=Math.min(p.max,Math.max(p.min,B.kids));revalidate();renderPk();renderKids();renderCal();sum()}
+function revalidate(){if(!B.date||!B.start)return true;var s=[B.start,B.end];
+  if(B.room&&T.roomsFor(B.pkg,B.kids).indexOf(B.room)>=0&&!T.busy(st,B.date,B.room,B.start,B.end))return true;
+  var r=T.freeRoom(st,B.date,s,B.pkg,B.kids);if(r){B.room=r;return true}B.start=B.end=B.room=null;return false}
+function renderCal(){var t=T.today(),base=new Date(t.getFullYear(),t.getMonth()+B.mo,1,12),y=base.getFullYear(),m=base.getMonth();
+  $('#mname').textContent=T.MM[m]+' '+y;$('#mprev').disabled=B.mo<=0;$('#mnext').disabled=B.mo>=2;
+  var first=(base.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),h='';
+  for(var i=0;i<first;i++)h+='<button type="button" class="pad" tabindex="-1" aria-hidden="true" disabled></button>';
+  for(i=1;i<=n;i++){var ds=y+'-'+T.pad(m+1)+'-'+T.pad(i),inf=T.dayInfo(st,ds,B.pkg,B.kids),cls=inf.state,dis=cls!=='libero'&&cls!=='ultimi';
+    var lab={libero:'turni liberi',ultimi:'ultimi turni',pieno:'pieno',chiuso:'chiuso',presto:'non prenotabile'}[cls];
+    h+='<button type="button" class="'+cls+'" data-d="'+ds+'"'+(dis?' disabled':'')+' aria-pressed="'+(B.date===ds)+'" aria-label="'+E(F.day(ds)+', '+lab)+'">'+i+(dis?'':'<i></i>')+'</button>'}
+  $('#days').innerHTML=h;$$('#days button[data-d]').forEach(function(b){b.addEventListener('click',function(){pickDay(b.dataset.d);renderCal();renderSlots();var f=$('#slots .slot:not([disabled])');if(f&&!wide.matches)f.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})})});
+  renderSlots()}
+function pickDay(ds){if(B.date!==ds){B.date=ds;B.start=B.end=B.room=null}sum()}
+function pickSlot(s){B.start=s[0];B.end=s[1];B.room=T.freeRoom(st,B.date,s,B.pkg,B.kids);sum()}
+function renderSlots(){var el=$('#slots');if(!B.date){el.innerHTML='<p>Scegli un giorno per vedere i turni.</p>';return}
+  var inf=T.dayInfo(st,B.date,B.pkg,B.kids);
+  el.innerHTML='<p style="color:var(--ink);font-weight:700">'+E(F.day(B.date).replace(/^./,function(c){return c.toUpperCase()}))+'</p>'+inf.slots.map(function(s){var on=B.start===s.start;
+    return'<button type="button" role="radio" class="slot" aria-checked="'+on+'" data-s="'+s.start+'"'+(s.room?'':' disabled')+'><b>'+s.start+' – '+s.end+'</b><span>'+(s.room?E(T.ROOMS[on&&B.room?B.room:s.room].name)+', libera':'occupato')+'</span></button>'}).join('');
+  $$('#slots .slot').forEach(function(b){b.addEventListener('click',function(){var s=T.slots(B.date).filter(function(x){return x[0]===b.dataset.s})[0];pickSlot(s);renderSlots()})})}
+$('#mprev').addEventListener('click',function(){if(B.mo>0){B.mo--;renderCal()}});
+$('#mnext').addEventListener('click',function(){if(B.mo<2){B.mo++;renderCal()}});
+function renderKids(){var p=T.PKG[B.pkg];$('#kn').value=B.kids;$('#kn').textContent=B.kids;$('#kminus').disabled=B.kids<=p.min;$('#kplus').disabled=B.kids>=p.max;
+  $('#krange').textContent='da '+p.min+' a '+p.max+(B.pkg==='laboratorio'?', in Atelier':B.kids>16?': serve la Sala Aquilone':'');
+  $('#ages').innerHTML=[3,4,5,6,7,8,9,10,11].map(function(a){return'<button type="button" role="radio" aria-checked="'+(B.age===a)+'" tabindex="'+(B.age===a?0:-1)+'" data-a="'+a+'" aria-label="'+a+' anni">'+a+'</button>'}).join('');
+  $$('#ages button').forEach(function(b){b.addEventListener('click',function(){B.age=+b.dataset.a;renderKids();sum()})});
+  $('#ex').innerHTML=T.EXTRAS.map(function(e){var on=B.extras.indexOf(e.id)>=0;return'<label><span><b>'+E(e.name)+'</b><small>'+E(e.note)+'</small></span><em>'+(e.per?F.eur(e.per)+'<br>a bambino':F.eur(e.flat))+'</em><input type="checkbox" data-x="'+e.id+'"'+(on?' checked':'')+'><span class="sw" aria-hidden="true"></span></label>'}).join('');
+  $$('#ex input').forEach(function(i){i.addEventListener('change',function(){var k=i.dataset.x,at=B.extras.indexOf(k);if(i.checked&&at<0)B.extras.push(k);if(!i.checked&&at>=0)B.extras.splice(at,1);sum()})})}
+$('#ages').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();B.age=U.clamp(B.age+(e.key==='ArrowRight'?1:-1),3,11);renderKids();sum();$('#ages [data-a="'+B.age+'"]').focus()});
+function kids(dlt){var p=T.PKG[B.pkg],was=B.start;B.kids=U.clamp(B.kids+dlt,p.min,p.max);var ok=revalidate();
+  var w=$('#kwarn');if(was&&!ok){w.textContent='Con '+B.kids+' bambini il turno scelto non ha più una sala libera della misura giusta: scegline un altro al passo 2.';w.classList.add('on')}else if(ok)w.classList.remove('on');
+  renderKids();renderCal();sum()}
+$('#kminus').addEventListener('click',function(){kids(-1)});$('#kplus').addEventListener('click',function(){kids(1)});
+
+/* ricevuta, sempre aggiornata */
+var lastTot=null;
+function ticketHTML(withBtn){var p=T.PKG[B.pkg],pr=T.price(B.pkg,B.kids,B.extras);
+  var when=B.date&&B.start?'<b>'+E(F.day(B.date))+'</b><span>'+B.start+' – '+B.end+', '+E(T.ROOMS[B.room].name)+'</span>':B.date?'<b>'+E(F.day(B.date))+'</b><span class="none">Manca il turno</span>':'<span class="none">Giorno e turno: al passo 2</span>';
+  return'<div class="tk__h">'+blk(p.shape)+'<div><b>'+p.name+'</b><span>'+B.kids+' bambini, compie '+B.age+' anni</span></div></div>'+
+    '<div class="tk__when">'+when+'</div><hr class="perf">'+
+    '<div class="tk__l">'+pr.lines.map(function(l){return'<div><span>'+E(l.l)+(l.q?'<small>'+E(l.q)+'</small>':'')+'</span><b>'+F.eur(l.v)+'</b></div>'}).join('')+'</div>'+
+    '<div class="tk__t"><div class="tot"><span>Totale</span><b>'+F.eur(pr.total)+'</b></div><div class="dep"><span>Acconto oggi</span><b>'+F.eur(pr.deposit)+'</b></div><div class="bal"><span>Il giorno della festa</span><b>'+F.eur(pr.balance)+'</b></div></div>'+
+    (withBtn?'<button type="button" class="btn" data-pay>'+(B.step===4?'Paga l\'acconto di '+F.eur(pr.deposit):'Avanti')+'</button><p class="tk__pol">La festa si sposta gratis fino a 7 giorni prima.</p>':'')}
+function sum(){var pr=T.price(B.pkg,B.kids,B.extras),tk=$('#tk');
+  tk.innerHTML=ticketHTML(true);$('#tk4').innerHTML=ticketHTML(false);
+  var perf=$('.perf',tk);if(perf)tk.style.setProperty('--cut',(perf.offsetTop+1)+'px');
+  $('[data-pay]',tk).addEventListener('click',fwd);
+  $('#dkt').textContent=F.eur(pr.total);$('#dkd').textContent='acconto '+F.eur(pr.deposit);
+  if(lastTot!==null&&lastTot!==pr.total&&!reduce){[$('.tk__t .tot b',tk),$('#dkt')].forEach(function(el){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')})}
+  lastTot=pr.total;navs()}
+
+/* passi */
+function canGo(n){return n<=1||(n===2)||(n>=3&&B.date&&B.start)}
+function goStep(n){if(n>=3&&!(B.date&&B.start))n=2;B.step=n;
+  $$('.pane').forEach(function(p){p.hidden=+p.dataset.pane!==n});
+  $$('#steps button').forEach(function(b){var k=+b.dataset.step;b.classList.toggle('ok',k<n&&n<5);if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.disabled=n===5||!canGo(k)});
+  $('#steps').hidden=n===5;$('#wnav').hidden=n===5;$('#tk').hidden=n===5;$('.book__grid').classList.toggle('fin',n===5);
+  if(n===2)renderCal();if(n===3)renderKids();navs()}
+function navs(){var pr=T.price(B.pkg,B.kids,B.extras),f=$('#fwd'),lab=B.step===4?'Paga l\'acconto di '+F.eur(pr.deposit):'Avanti';
+  f.textContent=lab;$('#dkb').textContent=B.step===4?'Paga '+F.eur(pr.deposit):'Avanti';$('#back').style.visibility=B.step>1?'visible':'hidden';
+  var tb=$('[data-pay]',$('#tk'));if(tb)tb.textContent=lab;
+  $('#h2hint').textContent=B.step===2&&B.date&&!B.start?'Ora scegli il turno: la sala si assegna da sola in base ai bambini.':'Si prenota con almeno due giorni di anticipo. Il lunedì siamo chiusi.'}
+function fwd(){if(B.step===2&&!(B.date&&B.start)){var h=$('#h2hint');h.textContent=B.date?'Scegli uno dei turni liberi qui sotto.':'Scegli prima un giorno libero nel calendario.';h.style.color='#A82B19';setTimeout(function(){h.style.color=''},2200);return}
+  if(B.step<4){goStep(B.step+1);focusPane();return}
+  if(validate())openPay()}
+function focusPane(){var h=$('.pane:not([hidden]) h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}if(!wide.matches||$('#wiz').getBoundingClientRect().top<0)U.scrollTo($('#wiz'))}
+$('#fwd').addEventListener('click',fwd);$('#dkb').addEventListener('click',fwd);
+$('#back').addEventListener('click',function(){if(B.step>1){goStep(B.step-1);focusPane()}});
+$$('#steps button').forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.step;if(canGo(n))goStep(n)})});
+function validate(){var ok=true,first=null;[['#fc'],['#fp']].forEach(function(x){var i=$(x[0]),bad=!i.value.trim();i.setAttribute('aria-invalid',bad);if(bad){ok=false;first=first||i}});
+  var c=$('#fok');$('#consl').classList.toggle('bad',!c.checked);if(!c.checked){ok=false;first=first||c}
+  if(first)first.focus();return ok}
+['#fc','#fp'].forEach(function(s){$(s).addEventListener('input',function(){this.setAttribute('aria-invalid','false')})});
+$('#fok').addEventListener('change',function(){$('#consl').classList.toggle('bad',!this.checked)});
+$('#fill').addEventListener('click',function(){$('#fc').value='Leo';$('#fp').value='Chiara Ferri';$('#fa').value='';$('#ft').value='';['#fc','#fp'].forEach(function(s){$(s).setAttribute('aria-invalid','false')});$('#fok').focus()});
+
+/* pagamento simulato e conferma */
+var pay=$('#pay'),lastFocus=null;
+function openPay(){var pr=T.price(B.pkg,B.kids,B.extras);$('#pay-a').textContent=F.eur(pr.deposit);
+  $('#pay-f').textContent='Festa di '+$('#fc').value.trim()+', '+F.day(B.date)+' alle '+B.start+'.';
+  lastFocus=d.activeElement;pay.hidden=false;$('#pay-ok').disabled=false;$('#pay-ok').textContent='Simula il pagamento';$('#pay-ok').focus()}
+function closePay(){pay.hidden=true;if(lastFocus)lastFocus.focus()}
+$('#pay-no').addEventListener('click',closePay);
+pay.addEventListener('click',function(e){if(e.target===pay)closePay()});
+pay.addEventListener('keydown',function(e){if(e.key==='Escape')closePay();if(e.key==='Tab'){var f=$$('button',pay),a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&d.activeElement===z){a.focus();e.preventDefault()}}});
+$('#pay-ok').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Pagamento in corso…';
+  setTimeout(function(){st=T.load();if(!revalidate()){pay.hidden=true;goStep(2);var h=$('#h2hint');h.textContent='Nel frattempo quel turno è stato preso: scegline un altro.';return}
+    var bk=T.book(st,{pkg:B.pkg,date:B.date,start:B.start,end:B.end,room:B.room,kids:B.kids,age:B.age,extras:B.extras,child:$('#fc').value.trim(),parent:$('#fp').value.trim(),phone:$('#ft').value.trim(),allergy:$('#fa').value.trim()});
+    T.save(st,'booked');B.done=bk.id;pay.hidden=true;
+    $('#dtxt').textContent='Acconto di '+F.eur(bk.deposit)+' ricevuto. Festa di '+bk.child+', '+F.day(bk.date)+' alle '+bk.start+' in '+T.ROOMS[bk.room].name+'. Il saldo di '+F.eur(bk.total-bk.deposit)+' si paga il giorno della festa.';
+    goStep(5);renderChips();renderLabs();$('#dh').focus({preventScroll:true});U.scrollTo($('#wiz'));dockOff()},reduce?150:900)});
+function bridge(a,face,what){a.addEventListener('click',function(e){if(!T.embedded)return;e.preventDefault();T.tell({t:'trottola:switch',face:face,id:B.done,what:what})})}
+bridge($('#toGest'),'gest','festa');bridge($('#toApp'),'app','invito');
+$('#again').addEventListener('click',function(){B.date=B.start=B.end=B.room=null;B.done=null;['#fc','#fp','#ft','#fa'].forEach(function(s){$(s).value=''});$('#fok').checked=false;goStep(1);sum();focusPane()});
+
+/* barra in basso, solo mentre si prenota */
+var dock=$('#dock'),inBook=false;
+function dockOff(){dock.classList.remove('on')}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){inBook=es[0].isIntersecting;dock.classList.toggle('on',inBook&&B.step<5);$('#dkb').tabIndex=inBook&&B.step<5?0:-1;dock.setAttribute('aria-hidden',!(inBook&&B.step<5))},{rootMargin:'-30% 0px -25% 0px'}).observe($('#wiz'));
+
+/* ---------- laboratori ---------- */
+var openLab=null,doneLab={};
+function renderLabs(){var t=T.iso(T.today()),list=st.labs.filter(function(l){return T.days(t,l.date)>=1}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).slice(0,6);
+  $('#labs').innerHTML=list.map(function(l){var n=l.enrolled.length,free=l.seats-n,full=free<=0,mine=l.enrolled.filter(function(e){return e.fam==='me'});
+    var dots='';l.enrolled.forEach(function(e){dots+='<i class="'+(e.fam==='me'?'me':'t')+'"></i>'});for(var i=n;i<l.seats;i++)dots+='<i></i>';
+    var dt=T.date(l.date);
+    return'<article class="lab'+(full?' full':'')+'" data-id="'+l.id+'"><div class="lab__d"><b>'+dt.getDate()+'</b><span>'+T.G3[dt.getDay()]+' '+T.M3[dt.getMonth()]+'</span></div>'+
+      '<h3>'+E(l.title)+'</h3><p class="meta">'+l.start+' – '+l.end+', '+E(l.ages)+'</p><p class="bl">'+E(l.blurb)+'</p>'+
+      '<div class="seats" role="img" aria-label="'+(full?'Completo: '+l.seats+' posti su '+l.seats:free+' posti liberi su '+l.seats)+'">'+dots+'<span>'+(full?'completo':free===1?'1 posto libero':free+' posti liberi')+'</span></div>'+
+      (mine.length?'<p class="okm">Iscritt'+(mine.length>1?'i':'o')+': '+E(mine.map(function(e){return e.child}).join(', '))+'. Lo trovi nell\'app, con il promemoria.</p>':'')+
+      '<div class="lab__f"><em>'+F.eur(l.price)+'</em>'+(full?(doneLab[l.id]?'<span style="font:650 15px var(--f);color:var(--ink2)">Ti avvisiamo nell\'app</span>':'<button type="button" class="btn btn--line" data-wait="'+l.id+'">Avvisami se si libera</button>'):'<button type="button" class="btn" data-open="'+l.id+'" aria-expanded="'+(openLab===l.id)+'">Iscrivi</button>')+'</div>'+
+      (full?'':'<form data-f="'+l.id+'"'+(openLab===l.id?'':' hidden')+'><div class="two"><div class="field"><label for="ln-'+l.id+'">Nome del bambino</label><input id="ln-'+l.id+'" autocomplete="off"><p class="err">Scrivi il nome.</p></div><div class="field"><label for="la-'+l.id+'">Età</label><select id="la-'+l.id+'">'+[3,4,5,6,7,8,9,10,11].map(function(a){return'<option'+(a===6?' selected':'')+'>'+a+'</option>'}).join('')+'</select></div></div><button class="btn" type="submit">Conferma l\'iscrizione</button></form>')+'</article>'}).join('');
+  $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){openLab=openLab===b.dataset.open?null:b.dataset.open;renderLabs();var i=$('#ln-'+b.dataset.open);if(i&&openLab)i.focus()})});
+  $$('[data-wait]').forEach(function(b){b.addEventListener('click',function(){var l=T.findLab(st,b.dataset.wait);st=T.load();st.notices.unshift({id:'n'+Date.now(),ts:new Date().toISOString(),kind:'lab',text:'Sei in lista d\'attesa per '+l.title+' ('+F.day(l.date)+'): se si libera un posto ti avvisiamo qui.',seen:false});T.save(st,'wait');doneLab[l.id]=1;renderLabs()})});
+  $$('#labs form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var id=f.dataset.f,i=$('#ln-'+id);if(!i.value.trim()){i.setAttribute('aria-invalid','true');i.focus();return}
+    st=T.load();if(T.enroll(st,id,{child:i.value.trim(),age:+$('#la-'+id).value,parent:st.family?st.family.full:''})){T.save(st,'enroll')}openLab=null;renderLabs()})})}
+
+/* ---------- archivio condiviso ---------- */
+T.on(function(s,why){st=s;revalidate();renderChips();renderLabs();if(B.step===2)renderCal();sum()});
+addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;var m=e.data;
+  if(m.t==='trottola:go')go();
+  if(m.t==='trottola:reset'){st=T.load();B={step:1,pkg:'animata',date:null,start:null,end:null,room:null,kids:15,age:6,extras:[],mo:0,done:null};['#fc','#fp','#ft','#fa'].forEach(function(s){$(s).value=''});$('#fok').checked=false;renderPk();goStep(1);sum();renderChips();renderLabs();scrollTo(0,0)}});
+renderPk();renderKids();renderChips();renderLabs();goStep(1);sum();
+T.tell({t:'trottola:hello'});
+})();
+</script>
+</body>
+</html>
