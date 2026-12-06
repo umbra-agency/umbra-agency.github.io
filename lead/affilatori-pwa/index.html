@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Filo Vivo: web app per artigiani affilatori, con ritiri, stato del lavoro ed etichette QR</title>
+<meta name="description" content="Anteprima di Umbra: una web app installabile per affilatori. Il cliente chiede il ritiro e segue ogni lama, la bottega ha giro, etichette QR e incassi. Marchio e dati d'esempio.">
+<meta name="theme-color" content="#EDF0F2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Filo Vivo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="../lib/fonts/geologica-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../lib/u2.css">
+<script>
+(function(){var de=document.documentElement,q=location.search,sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var stage=!sa&&!/[?&]app=1/.test(q)&&matchMedia('(min-width:1100px)').matches;de.classList.add(stage?'is-stage':'is-solo');if(sa)de.classList.add('is-standalone');
+var r='cliente';try{var p=JSON.parse(localStorage.getItem('filovivo-demo-1')||'{}');if(p.pref&&p.pref.role==='bottega')r='bottega'}catch(e){}if(/[?&]ruolo=bottega/.test(q))r='bottega';de.setAttribute('data-role',r)})();
+</script>
+<style>
+@font-face{font-family:Geo;src:url(../lib/fonts/geologica-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@property --sh{syntax:"<number>";inherits:true;initial-value:30}
+:root{
+  /* acciaio, pietra bagnata, cartellino di carta e i colori di rinvenimento dell'acciaio per gli stati */
+  --lama:#EDF0F2;--lama2:#E1E6E9;--ink:#161C21;--ink2:#36414A;--mut:#5C6770;--rule:#D3DADF;
+  --pietra:#1E2427;--pietra2:#283034;--pietra3:#323C41;--pink:#ECEFF1;--pmut:#9EA9B0;--prule:#3A444A;
+  --manila:#E8D49E;--manila2:#D6BE7E;--tagink:#2B2412;
+  --t0:#8C979E;--t1:#D3A94A;--t2:#A9652F;--t3:#6A52BE;--t4:#2F5BAA;
+  --f:Geo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --tabh:64px;
+}
+*{font-variation-settings:"SHRP" var(--sh),"CRSV" var(--cr,0),"slnt" var(--sl,0)}
+html{background:var(--lama)}
+body{font:400 17px/1.55 var(--f);color:var(--ink);background:var(--lama)}
+html.is-solo[data-role=bottega],html.is-solo[data-role=bottega] body{background:var(--pietra)}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--t4);outline-offset:2px}
+.vh-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mk{width:28px;height:28px;flex:none}
+noscript p{padding:40px 24px;font-size:18px}
+
+/* ====== titolo che si affila ====== */
+.sharp{position:relative}
+.sharp .w{white-space:nowrap;display:inline-block}
+.sharp .ch{--sh:0;color:#848F97;transition:--sh .7s ease var(--d,0ms),color .45s ease var(--d,0ms)}
+.is-in .sharp.go .ch{--sh:100;color:inherit}
+.sharp::after{content:"";position:absolute;top:-6%;bottom:-2%;left:0;width:3px;border-radius:2px;background:linear-gradient(var(--t1),var(--t2),var(--t3),var(--t4));box-shadow:0 0 22px 6px rgba(211,169,74,.38);opacity:0;pointer-events:none}
+.is-in .sharp.go::after{animation:sweep 1.1s linear .15s both}
+@keyframes sweep{0%{opacity:0;transform:translateX(-6px)}6%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translateX(var(--w,600px))}}
+.edge{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--t1),var(--t2) 38%,var(--t3) 70%,var(--t4));transform-origin:left;transform:scaleX(0)}
+.is-in .sharp.go+.edge{animation:grow 1.1s linear .15s forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+
+/* ====== scena: due telefoni, un filo ====== */
+.pg{display:block}
+html.is-solo .pg{display:none}
+html.is-solo body>.u-end{display:none}
+html.is-solo .u-tag{display:none}
+.st{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 420px 470px;grid-template-areas:"p c b";min-height:max(100vh,760px)}
+.st-p{grid-area:p;display:flex;flex-direction:column;justify-content:flex-start;gap:24px;padding:28px 24px 30px clamp(32px,4vw,80px)}
+.st-p>*{width:100%;max-width:560px;margin-left:auto}
+.st-top{display:flex;align-items:center;gap:12px}
+.st-m{margin-top:auto}
+.st-r{margin-bottom:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:760;letter-spacing:-.01em;--sh:100;--cr:1;--sl:-10}
+.st-what{font-size:15px;color:var(--mut);margin-left:auto;text-align:right;line-height:1.3}
+.st-h{font-size:clamp(38px,3.15vw,52px);line-height:.99;font-weight:860;letter-spacing:-.032em;color:var(--ink);text-wrap:balance}
+.st-p .edge{margin-top:20px;max-width:none}
+.st-lead{font-size:18px;line-height:1.5;color:var(--ink2);margin-top:20px;max-width:36em}
+.st-steps{display:grid;gap:0;counter-reset:s}
+.st-steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
+.st-steps li:last-child{border-bottom:1px solid var(--rule)}
+.st-steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pietra);color:var(--pink);font-size:14px;font-weight:700;margin-top:-2px}
+.st-steps b{font-weight:650}
+.st-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--pietra);color:#fff;font:650 16px/1 var(--f);text-decoration:none}
+.sbtn svg{width:20px;height:20px}
+.sbtn--q{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sbtn .i1{display:none}.can-install .sbtn .i1{display:inline}.can-install .sbtn .i0{display:none}
+.st-qr{display:flex;align-items:center;gap:16px}
+.st-qr .qrb{width:84px;height:84px;flex:none;padding:6px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--rule)}
+.st-qr p{font-size:15px;line-height:1.4;color:var(--mut)}
+.st-qr b{display:block;color:var(--ink);font-size:16px}
+.st-c,.st-b{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 0 24px}
+.st-c{grid-area:c}
+.st-b{grid-area:b;background:var(--pietra)}
+.dev{--devh:clamp(600px,calc(100vh - 140px),790px);position:relative;width:380px;height:var(--devh);padding:10px;border-radius:52px;background:#0C0F11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 70px -30px rgba(12,16,18,.55),0 14px 28px -14px rgba(12,16,18,.4)}
+.st-b .dev{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.05),0 40px 80px -30px rgba(0,0,0,.7)}
+.dev>.app{border-radius:42px;overflow:hidden;height:100%}
+.dev.ping::after{content:"";position:absolute;inset:-6px;border-radius:58px;box-shadow:0 0 0 2px var(--pc,var(--t1));opacity:0;animation:ping 1s ease-out;pointer-events:none}
+@keyframes ping{0%{opacity:.9;transform:scale(.985)}100%{opacity:0;transform:scale(1.02)}}
+.dev-cap{margin-top:14px;text-align:center;font-size:15px;line-height:1.35;color:var(--mut)}
+.dev-cap b{display:block;font-size:17px;font-weight:680;color:var(--ink)}
+.st-b .dev-cap{color:var(--pmut)}.st-b .dev-cap b{color:var(--pink)}
+.st-wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.st-wire .wr{fill:none;stroke:var(--t0);stroke-width:1.6;stroke-linecap:round}
+.st-wire .we{fill:var(--lama);stroke:var(--t0);stroke-width:1.6}
+.st-wire #wtag{opacity:0;transition:opacity .25s}
+.st-wire #wtag.on{opacity:1}
+.st-wire #wtagR{fill:var(--wc,var(--manila))}
+.st-wire #wtagT{font:700 12.5px var(--f);fill:var(--wi,var(--tagink));text-anchor:middle;--sh:100}
+.st-wire #wtagS{stroke:var(--t0);stroke-width:1.2}
+
+/* ====== sezioni sotto la scena ====== */
+.pg-s{padding:clamp(64px,8vw,112px) 0}
+.pg-in{width:min(1180px,100% - 2*clamp(20px,5vw,64px));margin:0 auto}
+.pg-h{font-size:clamp(32px,3.8vw,56px);line-height:1.02;font-weight:820;letter-spacing:-.028em;max-width:17ch;--sh:100;text-wrap:balance}
+.pg-l{font-size:18px;color:var(--ink2);margin-top:16px;max-width:44em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);margin-top:44px}
+.two h3{font-size:21px;font-weight:720;padding-bottom:14px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:10px}
+.two h3 i{width:12px;height:12px;border-radius:50%}
+.feat li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.45}
+.feat li b{font-weight:640}
+#pwa{background:var(--pietra);color:var(--pink)}
+#pwa .pg-l{color:var(--pmut)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:44px}
+.four h3{font-size:19px;font-weight:700;padding-top:16px;border-top:3px solid var(--c);line-height:1.25}
+.four p{margin-top:10px;color:var(--pmut);font-size:16px;line-height:1.5}
+.four .swok{display:none;color:var(--manila);margin-top:12px;font-weight:600}
+.sw-ok .four .swok{display:block}
+.pwa-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px}
+.pwa-act .sbtn{background:var(--manila);color:var(--tagink)}
+.pwa-act p{color:var(--pmut);font-size:15px;max-width:44em}
+.tmp span{white-space:nowrap}
+.tmp i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 2px;vertical-align:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px;counter-reset:f}
+.flow li{counter-increment:f;padding-top:18px;border-top:2px solid var(--ink)}
+.flow li::before{content:counter(f);display:block;font-size:46px;line-height:1;font-weight:860;--sh:100;margin-bottom:14px}
+.flow b{display:block;font-size:19px;font-weight:700;line-height:1.3}
+.flow p{margin-top:8px;color:var(--ink2);font-size:16.5px;line-height:1.5}
+
+/* ====== app: struttura ====== */
+.app{--bg:var(--lama);--sf:#fff;--sf2:var(--lama2);--tx:var(--ink);--mt:var(--mut);--ln:var(--rule);--btn:var(--pietra);--btx:#fff;
+  position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:400 16px/1.45 var(--f);isolation:isolate}
+.app[data-role=bottega]{--bg:var(--pietra);--sf:var(--pietra2);--sf2:var(--pietra3);--tx:var(--pink);--mt:var(--pmut);--ln:var(--prule);--btn:var(--manila);--btx:var(--tagink)}
+.app.is-frame{height:100%}
+.app.is-solo{min-height:100vh;min-height:100dvh;max-width:560px;margin:0 auto;overflow-x:clip}
+.ap-sb{display:flex;justify-content:space-between;align-items:center;height:34px;padding:6px 30px 0;font-size:14px;font-weight:650;flex:none;font-feature-settings:"tnum"}
+.ap-sb::after{content:"";position:absolute;left:50%;top:9px;width:86px;height:24px;margin-left:-43px;border-radius:12px;background:#0C0F11}
+.ap-sbi{display:flex;gap:3px;align-items:flex-end}
+.ap-sbi i{width:4px;border-radius:1px;background:currentColor}
+.ap-sbi i:nth-child(1){height:6px}.ap-sbi i:nth-child(2){height:9px}.ap-sbi i:nth-child(3){height:12px}
+.ap-sbi b{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;margin-left:6px;position:relative;opacity:.9}
+.ap-sbi b::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1px}
+.ap-top{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 10px 0 16px;background:var(--bg);border-bottom:1px solid var(--ln);flex:none}
+.app.is-solo .ap-top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
+.ap-brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:760;letter-spacing:-.01em;margin-right:auto;--sh:100;--cr:1;--sl:-10;white-space:nowrap}
+.ap-brand .mk{width:26px;height:26px}
+.ap-who{font-size:13px;font-weight:600;color:var(--mt);border:1px solid var(--ln);border-radius:8px;padding:3px 8px}
+.ap-role{display:flex;height:44px;padding:0;border-radius:13px;background:var(--sf2)}
+.ap-role button{position:relative;height:44px;padding:0 13px;border:0;background:none;color:var(--mt);font:600 15px/1 var(--f);z-index:0}
+.ap-role button::before{content:"";position:absolute;inset:4px;border-radius:10px;z-index:-1;transition:background .2s}
+.ap-role button[aria-pressed=true]{color:var(--tx)}
+.ap-role button[aria-pressed=true]::before{background:var(--sf);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.app[data-role=bottega] .ap-role button[aria-pressed=true]::before{background:var(--pietra);box-shadow:none}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--tx);text-decoration:none}
+.ib svg{width:22px;height:22px}
+.ap-top .ib{border:0}
+.ap-off{display:none;margin:0;padding:8px 16px;font-size:14px;font-weight:600;background:var(--manila);color:var(--tagink)}
+.is-off .ap-off{display:block}
+.ap-main{position:relative;flex:1}
+.app.is-frame .ap-main{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.app.is-frame .ap-main::-webkit-scrollbar{display:none}
+.app.is-solo .ap-main{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
+.ap-tabs{display:flex;height:var(--tabh);background:var(--bg);border-top:1px solid var(--ln);flex:none;z-index:30}
+.app.is-solo .ap-tabs{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;height:calc(var(--tabh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+.app.is-frame .ap-tabs{height:76px;padding-bottom:12px}
+.ap-tabs button{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--mt);font:550 13px/1.1 var(--f)}
+.ap-tabs button svg{width:24px;height:24px}
+.ap-tabs button[aria-current]{color:var(--tx)}
+.ap-tabs button[aria-current]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--t1),var(--t2),var(--t3),var(--t4))}
+.ap-tabs em{position:absolute;top:5px;left:calc(50% + 5px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--t3);color:#fff;font:700 12px/19px var(--f);font-style:normal;text-align:center}
+.ap-toasts{position:absolute;left:12px;right:12px;bottom:calc(var(--tabh) + 22px);z-index:45;display:grid;gap:8px;pointer-events:none}
+.app.is-solo .ap-toasts{position:fixed;left:max(12px,50% - 268px);right:max(12px,50% - 268px);bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px)}
+.toast{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px 11px 14px;border-radius:14px;background:#0F1416;color:#F1F3F4;font-size:15px;line-height:1.35;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);animation:tin .35s cubic-bezier(.2,.8,.2,1)}
+.app[data-role=bottega] .toast{background:#F1F3F4;color:#161C21}
+.toast b{font-weight:700}
+.toast--2{flex-direction:column;align-items:stretch}
+.toast-a{display:flex;gap:6px;flex:none}
+.toast--2 .toast-a{justify-content:flex-end}
+.toast-a button{min-height:40px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:inherit;font:650 14.5px/1 var(--f)}
+.app[data-role=bottega] .toast-a button{background:rgba(22,28,33,.09)}
+.toast.out{opacity:0;transform:translateY(8px);transition:.3s}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.ap-layer{position:absolute;inset:0;z-index:50;display:none}
+.ap-layer.on{display:block}
+.app.is-solo .ap-layer{position:fixed}
+html.lock,html.lock body{overflow:hidden}
+.lay-bg{position:absolute;inset:0;background:rgba(10,14,16,.52);animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+
+/* ====== app: elementi comuni ====== */
+.cv,.bv{padding:20px 16px 28px}
+.vh{margin-bottom:16px}
+.kick{font-size:14.5px;color:var(--mt);font-weight:550}
+.h2{font-size:27px;line-height:1.08;font-weight:760;letter-spacing:-.022em;--sh:100;outline:none;text-wrap:balance}
+.h3{font-size:18px;line-height:1.25;font-weight:680}
+.mut{color:var(--mt)}
+.vh p.mut{font-size:15.5px;margin-top:6px;line-height:1.45}
+.warn{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(232,212,158,.14);border:1px solid rgba(232,212,158,.4);font-size:14.5px;line-height:1.4}
+.app[data-role=cliente] .warn{background:#FBF4E1;border-color:#E9D8A6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border:0;border-radius:14px;background:var(--btn);color:var(--btx);font:650 16.5px/1.1 var(--f);text-decoration:none;text-align:center}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn--big{width:100%;min-height:56px;font-size:17px}
+.btn--line{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--tx)}
+.lnk{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:560 15.5px/1.1 var(--f)}
+.chip[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.chip:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.chips--4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:500px){.app.is-solo .chips--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--t0));flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--t0)) 22%,transparent)}
+.code{font-weight:720;font-feature-settings:"tnum";letter-spacing:.01em}
+.tag{display:inline-flex;align-items:center;height:30px;padding:0 10px 0 19px;border:0;border-radius:3px 6px 6px 3px;background:var(--manila);color:var(--tagink);font:700 14px/1 var(--f);font-feature-settings:"tnum";position:relative;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);white-space:nowrap;--sh:100}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.5px #B59A55}
+.tag--big{height:40px;font-size:19px;padding:0 14px 0 24px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.tag--big::before{left:11px;width:8px;height:8px;margin-top:-4px}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:4px 0 6px;padding:8px 12px 8px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);text-align:left}
+.sw svg{width:22px;height:22px;flex:none;color:var(--mt)}
+.sw-t{flex:1;min-width:0;font-size:15.5px;line-height:1.3}
+.sw-t b{display:block;font-weight:620}
+.sw-t small{display:block;color:var(--mt);font-size:13.5px}
+.sw-k{position:relative;width:46px;height:28px;flex:none;border-radius:14px;background:var(--sf2);box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s}
+.sw-k::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked=true] .sw-k{background:var(--t3)}
+.sw[aria-checked=true] .sw-k::after{transform:translateX(18px)}
+.empty{padding:22px 16px;border-radius:16px;border:1.5px dashed var(--ln);text-align:center;display:grid;gap:14px;justify-items:center;color:var(--mt)}
+.empty-s{padding:12px 0 4px;color:var(--mt);font-size:15px}
+.card{margin-top:12px;padding:16px;border-radius:16px;background:var(--sf);border:1px solid var(--ln)}
+.card p{margin-top:6px}
+.card .btn{margin-top:14px}
+
+/* ====== cliente: listino ====== */
+.rep{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--manila2);background:#FBF6E8;color:var(--tx);text-align:left;font:inherit}
+.rep span{font-weight:650}
+.rep small{color:var(--mt);font-size:14px}
+.grp{margin-top:22px}
+.grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px;font-weight:680;margin:0 2px 8px}
+.grp-h small{font-weight:450;color:var(--mt);font-size:13.5px;text-align:right}
+.lst{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 6px 8px 12px;border-top:1px solid var(--ln)}
+.row:first-child{border-top:0}
+.row-ic{width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--sf2);color:var(--tx);transition:background .2s}
+.row-ic svg{width:44px;height:auto}
+.row.has .row-ic{background:var(--manila);color:var(--tagink)}
+.row-t{flex:1;min-width:0}
+.row-t b{display:block;font-size:16px;font-weight:620;line-height:1.25}
+.row-t small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--mt)}
+.row-t small em{font-style:normal;font-weight:650;color:var(--tx)}
+.stp{display:flex;align-items:center;flex:none}
+.stp button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--tx);padding:0}
+.stp button svg{width:32px;height:32px}
+.stp .pl circle{fill:var(--btn)}.stp .pl path{stroke:var(--btx)}
+.stp .mi circle{fill:none;stroke:var(--ln);stroke-width:1.5}
+.stp output{min-width:22px;text-align:center;font-weight:720;font-size:17px;font-feature-settings:"tnum"}
+.stp output.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.note{margin-top:16px;font-size:14.5px;color:var(--mt)}
+.cart{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;margin-top:22px;padding:10px 10px 10px 18px;border-radius:18px;background:var(--pietra);color:#fff;box-shadow:0 16px 34px -14px rgba(16,22,26,.6)}
+.app.is-solo .cart{bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px)}
+.cart p{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.cart b{font-size:17px;font-weight:720}
+.cart span{font-size:14.5px;color:#BFC8CD}
+.cart .btn{background:var(--manila);color:var(--tagink);min-width:118px}
+.cart--in{animation:cartin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes cartin{from{opacity:0;transform:translateY(16px)}}
+
+/* ====== cliente: ritiro ====== */
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 6px -6px;padding:0 10px 0 4px;border:0;border-radius:10px;background:none;color:var(--mt);font:600 15px/1 var(--f)}
+.back svg{width:20px;height:20px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:88px;padding:13px 13px;border-radius:16px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);text-align:left;font:inherit}
+.mode button b{font-size:16.5px;font-weight:700;line-height:1.2}
+.mode button small{font-size:13.5px;color:var(--mt);line-height:1.3}
+.mode button[aria-pressed=true]{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
+.flds{display:grid;gap:12px;margin-top:18px}
+.fld{display:block}
+.fld>span{display:block;font-size:14.5px;font-weight:620;margin-bottom:6px}
+.fld input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);font:400 16.5px/1.2 var(--f)}
+.fld input:focus{outline:none;border-color:var(--tx)}
+.fld input:focus-visible{outline:3px solid var(--t4);outline-offset:1px}
+.fld input[aria-invalid=true]{border-color:#B3261E}
+.fld .err{display:block;margin-top:6px;color:#B3261E;font-size:14px;font-weight:600}
+.fs{border:0;margin:20px 0 0;padding:0;min-width:0}
+.fs legend{padding:0;margin-bottom:8px;font-size:14.5px;font-weight:620}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;padding:0;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
+.dch small{font-size:13px;color:var(--mt)}
+.dch b{font-size:19px;font-weight:720;font-feature-settings:"tnum"}
+.dch[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.dch[aria-pressed=true] small{color:inherit;opacity:.75}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slots .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-feature-settings:"tnum";padding:0 6px}
+.slots .chip small{font-size:12.5px;font-weight:500;color:inherit;opacity:.8}
+.chk{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);cursor:pointer;min-height:58px}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--pietra);margin:0}
+.chk span{font-size:15.5px;line-height:1.3}
+.chk b{display:block;font-weight:640}
+.chk small{display:block;color:var(--mt);font-size:13.5px}
+.recap{margin-top:22px;padding:16px;border-radius:16px;background:var(--sf);border:1px solid var(--ln)}
+.recap ul{margin-top:8px}
+.recap li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15.5px;line-height:1.35}
+.recap li span:last-child{font-feature-settings:"tnum";white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:10px;border-top:1px solid var(--ln)}
+.tot b{font-size:24px;font-weight:780;font-feature-settings:"tnum"}
+.recap .mut{margin-top:8px;font-size:14.5px;line-height:1.45}
+.recap .mut b{color:var(--tx);font-weight:650}
+.send{margin-top:18px}
+.fine{margin-top:10px;font-size:13.5px;color:var(--mt);text-align:center}
+
+/* ====== cliente: conferma ====== */
+.ok{text-align:center;padding-top:8px}
+.okt{position:relative;width:200px;height:150px;margin:6px auto 8px}
+.okt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.okt-c{position:absolute;left:50%;top:44px;width:150px;margin-left:-75px;padding:30px 12px 14px;border-radius:12px;background:var(--manila);color:var(--tagink);transform-origin:50% -24px;animation:swing 1.4s cubic-bezier(.3,1.6,.5,1) both}
+.okt-c::before{content:"";position:absolute;left:50%;top:10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2.5px #B59A55}
+.okt-c small{display:block;font-size:13px;font-weight:600}
+.okt-c b{display:block;font-size:34px;line-height:1.05;font-weight:850;font-feature-settings:"tnum";--sh:100}
+@keyframes swing{0%{transform:rotate(-14deg);opacity:0}15%{opacity:1}100%{transform:none}}
+.ok h2{margin-top:30px}
+.ok>p{margin:10px auto 0;max-width:30em;color:var(--mt)}
+.ok>p b{color:var(--tx)}
+.ok .pcs{text-align:left;margin:18px auto 4px;width:fit-content;max-width:100%}
+.ok .btn{margin-top:12px}
+
+/* ====== cliente: i miei lavori ====== */
+.job{margin-top:14px;padding:16px;border-radius:18px;background:var(--sf);border:1px solid var(--ln)}
+.job-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
+.job-st{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:23px;line-height:1.1;font-weight:760;--sh:100}
+.job-tx{margin-top:6px;color:var(--ink2);font-size:15.5px}
+.knf{margin:14px -4px 2px}
+.knf svg{display:block;width:100%;height:auto}
+.knf .kh{fill:var(--tx)}
+.knf .kr{fill:var(--sf)}
+.knf .kb{fill:var(--sf2);stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round}
+.knf .kgl{fill:none;stroke:var(--ln);stroke-width:1.3;stroke-linecap:round}
+.knf .k0{fill:none;stroke:var(--t0);stroke-width:3;stroke-linecap:round;opacity:.5}
+.knf .ke{fill:none;stroke:url(#tgH);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:var(--z)}
+.knf .ke[data-anim]{animation:edg 1.2s cubic-bezier(.3,.7,.2,1) .15s both}
+@keyframes edg{from{stroke-dashoffset:var(--a)}to{stroke-dashoffset:var(--z)}}
+.knf .kg{fill:#fff;opacity:0}
+.knf .kg.on{opacity:1;animation:glint 1.4s ease .9s both}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}}
+.tl{margin-top:8px}
+.tl li{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;min-height:34px;color:var(--mt);font-size:15px}
+.tl li::before{content:"";width:10px;height:10px;margin-left:5px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ln);background:var(--sf)}
+.tl li::after{content:"";position:absolute;left:9.5px;top:-8px;height:16px;width:1.5px;background:var(--ln)}
+.tl li:first-child::after{display:none}
+.tl li.on{color:var(--tx)}
+.tl li.on::before{background:var(--c);box-shadow:none}
+.tl li.cur span{font-weight:700}
+.tl small{font-size:13.5px;color:var(--mt);font-feature-settings:"tnum";text-align:right}
+.pcs{display:grid;gap:6px;margin-top:14px}
+.pcs li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink2)}
+.pcs button.tag{cursor:pointer}
+.job-f{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:15px}
+.job-f b{font-feature-settings:"tnum"}
+.past{margin-top:8px;border-top:1px solid var(--ln)}
+.past button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--tx);text-align:left;font:inherit;font-size:15px}
+.past span:nth-child(2){color:var(--mt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{margin-top:28px}
+.how{counter-reset:h;margin-top:8px}
+.how li{counter-increment:h;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;font-size:15.5px;line-height:1.4}
+.how li::before{content:counter(h);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--pietra);color:#fff;font-size:13px;font-weight:700}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:8px;font-size:15.5px}
+.hours dt{color:var(--mt)}
+.hours dd{font-feature-settings:"tnum"}
+
+/* ====== bottega: oggi ====== */
+.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 12px}
+.cnt button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:70px;padding:12px 8px 10px 10px;border:0;border-radius:12px;background:var(--sf);color:var(--tx);text-align:left;font:inherit;overflow:hidden}
+.cnt button::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.cnt b{font-size:22px;line-height:1;font-weight:780;font-feature-settings:"tnum";white-space:nowrap}
+.cnt span{font-size:12.5px;line-height:1.2;color:var(--mt)}
+.tg{margin-top:22px;scroll-margin-top:12px}
+.tg-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:680;margin:0 2px 2px}
+.tk{position:relative;display:grid;grid-template-columns:66px minmax(0,1fr);margin-top:10px;border-radius:16px;background:var(--sf)}
+.tk::before,.tk::after{content:"";position:absolute;left:59px;width:14px;height:14px;border-radius:50%;background:var(--bg)}
+.tk::before{top:-7px}.tk::after{bottom:-7px}
+.tk-s{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:14px 4px;border-right:2px dashed var(--bg);text-align:center}
+.tk-s b{font-size:16px;font-weight:780;font-feature-settings:"tnum";--sh:100}
+.tk-s span{font-size:13px;color:var(--mt)}
+.tk-s i{margin-top:6px;font-style:normal;font-size:11.5px;line-height:1.2;color:var(--manila);border:1px solid rgba(232,212,158,.45);border-radius:6px;padding:2px 4px}
+.tk-b{min-width:0;padding:12px 12px 12px 14px}
+.tk-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:var(--mt)}
+.tk-st .dot{width:9px;height:9px}
+.tk-st em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 7px;line-height:1.3}
+.tk-st .nw{background:var(--t3);color:#fff}
+.tk-st .dm{box-shadow:inset 0 0 0 1px var(--manila);color:var(--manila);font-weight:600}
+.tk-n{margin-top:5px;font-size:17px;line-height:1.25;font-weight:680}
+.tk-n small{margin-left:6px;font-size:13.5px;font-weight:450;color:var(--mt)}
+.tk-w{margin-top:3px;font-size:15px;line-height:1.4}
+.tk-q{margin-top:3px;font-size:14px;line-height:1.4;color:var(--mt)}
+.tk-a{display:flex;gap:8px;margin-top:12px}
+.bst{flex:1;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:var(--c);color:#fff;font:680 15.5px/1.15 var(--f)}
+.bst[data-ink]{color:var(--pietra)}
+.bst--s{flex:none;min-height:44px;min-width:104px;font-size:14.5px}
+.tk.is-flash{animation:flash 1.6s ease}
+@keyframes flash{0%{box-shadow:0 0 0 2px var(--manila);transform:translateX(-6px)}25%{transform:none}100%{box-shadow:0 0 0 2px transparent}}
+.tk.is-new{box-shadow:0 0 0 1.5px var(--t3)}
+.done-l{margin-top:22px;font-size:14px;color:var(--mt)}
+
+/* ====== bottega: giro ====== */
+.vh2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.seg{display:flex;padding:3px;border-radius:12px;background:var(--sf2)}
+.seg button{min-height:40px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--mt);font:600 14.5px/1 var(--f);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.map{margin:0 -16px;background:#252C30}
+.map svg{display:block;width:100%;height:auto}
+.map figcaption{padding:7px 16px 0;font-size:13px;color:var(--mt)}
+.m-riv{fill:none;stroke:#2C4049;stroke-width:3.4;stroke-linecap:round}
+.m-st path{fill:none;stroke:#3B464C;stroke-width:1.15;stroke-linecap:round}
+.m-st path.mn{stroke:#323C41;stroke-width:.6}
+.m-route{fill:none;stroke:var(--manila);stroke-width:.95;stroke-linejoin:round;stroke-linecap:round}
+.m-shop circle{fill:#ECEFF1}
+.m-shop path{fill:var(--pietra)}
+.m-stop circle{fill:var(--manila);stroke:#252C30;stroke-width:.8}
+.m-stop text{font:760 3.4px var(--f);fill:var(--tagink);text-anchor:middle}
+.m-stop.done circle{fill:#252C30;stroke:var(--manila);stroke-width:.6}
+.m-stop.done text{fill:var(--manila)}
+.gsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:14px;font-size:15.5px}
+.gsum b{font-weight:700}
+.gsum span{color:var(--mt)}
+.gbtn{margin-top:12px;width:100%}
+.stops{margin-top:10px}
+.stop{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
+.stop .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--manila);color:var(--tagink);font-weight:780;font-size:15px;font-feature-settings:"tnum"}
+.stop .num svg{width:16px;height:16px}
+.stop.done .num{background:transparent;box-shadow:inset 0 0 0 1.5px var(--prule);color:var(--manila)}
+.stop.done .stop-t{opacity:.6}
+.stop-t b{display:block;font-size:16px;font-weight:650;line-height:1.25}
+.stop-t small{display:block;font-size:14px;line-height:1.35;color:var(--mt)}
+.stop-t small.wn{color:var(--manila)}
+
+/* ====== bottega: etichette ====== */
+.pick{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick .chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding:0 12px}
+.pick .chip b{font-size:15px;font-feature-settings:"tnum"}
+.pick .chip small{font-size:12.5px;font-weight:500;opacity:.8;white-space:nowrap}
+.fmt{margin-top:14px}
+.fmt button{flex:1}
+.labs{container-type:inline-size;display:grid;gap:10px;margin:16px 0;max-width:380px}
+.lab{--lh:calc(100cqw * 29 / 62);display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;height:var(--lh);padding:8px 12px 8px 8px;border-radius:5px;background:#fff;color:#111;box-shadow:0 0 0 1px rgba(0,0,0,.08);overflow:hidden}
+.lab-q{width:calc(var(--lh) - 16px);height:calc(var(--lh) - 16px)}
+.lab-q svg{width:100%;height:100%}
+.lab-t{min-width:0;line-height:1.25}
+.lab-t b{display:block;font-size:26px;line-height:1;font-weight:850;font-feature-settings:"tnum";--sh:100;letter-spacing:-.01em}
+.lab-t span{display:block;margin-top:5px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab-t span+span{margin-top:1px;font-weight:450}
+.lab-t small{display:block;margin-top:5px;font-size:11.5px;color:#555}
+.labs.a4{grid-template-columns:1fr 1fr;max-width:none}
+.labs.a4 .lab{--lh:calc((100cqw - 10px) / 2 * 37 / 70);padding:6px;gap:7px}
+.labs.a4 .lab-q{width:calc(var(--lh) - 12px);height:calc(var(--lh) - 12px)}
+.labs.a4 .lab-t b{font-size:17px}
+.labs.a4 .lab-t span{font-size:11.5px;margin-top:3px}
+.labs.a4 .lab-t small{font-size:10px;margin-top:3px}
+.labs-n{font-size:14px;color:var(--mt)}
+
+/* ====== bottega: incassi ====== */
+.kpi{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:4px}
+.kpi div{padding:12px 10px;border-radius:14px;background:var(--sf)}
+.kpi b{display:block;font-size:21px;line-height:1.1;font-weight:780;font-feature-settings:"tnum";white-space:nowrap}
+.kpi div:first-child b{font-size:27px;color:var(--manila)}
+.kpi span{font-size:13px;color:var(--mt)}
+.bars{margin-top:18px}
+.bars svg{display:block;width:100%;height:auto}
+.bars .b0{fill:var(--pietra3)}
+.bars .b1{fill:var(--manila)}
+.bars text{font:500 11px var(--f);fill:var(--pmut);text-anchor:middle;font-feature-settings:"tnum"}
+.bars text.v{font-weight:700;fill:var(--pink)}
+.sec{margin-top:26px}
+.due li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
+.due b{font-weight:650}
+.due small{display:block;color:var(--mt);font-size:13.5px}
+.due .am{font-weight:760;font-size:17px;font-feature-settings:"tnum"}
+.due .pay{grid-column:1/-1;display:flex;gap:6px}
+.due .pay button{flex:1;min-height:44px;border-radius:11px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:600 14.5px/1 var(--f)}
+.typ li{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}
+.typ i{display:block;height:10px;border-radius:5px;background:var(--pietra3);overflow:hidden}
+.typ i::before{content:"";display:block;height:100%;width:var(--w);background:var(--manila);border-radius:5px}
+.typ span:last-child{font-feature-settings:"tnum";color:var(--mt);white-space:nowrap}
+.last li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-top:1px solid var(--ln);font-size:14.5px}
+.last small{display:block;color:var(--mt);font-size:13px}
+.last li>span:last-child{font-feature-settings:"tnum";font-weight:650}
+.csv{margin-top:18px;width:100%}
+
+/* ====== fogli: pezzo, benvenuto, guida, info ====== */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px calc(20px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--sf);color:var(--tx);animation:up .38s cubic-bezier(.2,.8,.2,1)}
+.app.is-solo .sheet{max-width:560px;margin:0 auto}
+.app[data-role=cliente] .sheet{background:#fff}
+.pz-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pz .h2{font-size:24px}
+.pz .mut{margin-top:4px;font-size:15px}
+.pz-st{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:17px}
+.pz-tx{margin-top:4px;color:var(--mt);font-size:15.5px}
+.pz .bst{width:100%;margin-top:16px}
+.wl{background:var(--lama)!important;color:var(--ink)!important;padding-top:22px}
+.wl-k{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mut);line-height:1.3}
+.wl-h{margin-top:18px;font-size:clamp(31px,8.6vw,40px);line-height:1;font-weight:860;letter-spacing:-.032em;color:var(--ink);text-wrap:balance}
+.wl .edge{margin-top:16px}
+.wl-p{margin-top:16px;font-size:16.5px;line-height:1.5;color:var(--ink2)}
+.wl-a{display:grid;gap:10px;margin-top:20px}
+.wl-a .btn{--btn:var(--pietra);--btx:#fff}
+.wl-a .btn--line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.wl-f{margin-top:14px;font-size:14px;line-height:1.45;color:var(--mut)}
+.wl-f .lnk{color:var(--ink);font-weight:600;min-height:0}
+.hp ol{counter-reset:h;margin-top:12px}
+.hp li{counter-increment:h;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;font-size:16px;line-height:1.4;border-top:1px solid var(--ln)}
+.hp li::before{content:counter(h);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btx);font-size:13.5px;font-weight:700}
+.hp .btn{margin-top:16px}
+.hp p{margin-top:8px;color:var(--mt)}
+.inf{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--lama);color:var(--ink);animation:fade .25s}
+.inf-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:env(safe-area-inset-top) 10px 0 16px;background:var(--lama);border-bottom:1px solid var(--rule)}
+.inf-b{padding:24px 18px 0}
+.inf-k{font-size:14.5px;color:var(--mut)}
+.inf-h{margin-top:8px;font-size:30px;line-height:1.05;font-weight:840;letter-spacing:-.028em;--sh:100}
+.inf-b>p{margin-top:12px;font-size:16.5px;color:var(--ink2)}
+.inf-act{display:grid;gap:10px;margin-top:18px}
+.inf-act .btn{--btn:var(--pietra);--btx:#fff}
+.inf-act .btn--line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.inf-s{margin-top:28px}
+.inf-s .pg-s{padding:48px 0}
+.inf-s .pg-in{width:calc(100% - 36px)}
+.inf-s .u-end{padding-top:56px}
+.inf .two,.inf .four,.inf .flow{grid-template-columns:1fr;gap:26px}
+
+/* ====== stampa delle etichette ====== */
+#print{display:none}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body>*{display:none!important}
+  body>#print{display:block!important;color:#000;font-family:Geo,system-ui,sans-serif}
+  #print .pl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2.4mm;overflow:hidden;background:#fff;break-inside:avoid}
+  #print .pl svg{display:block}
+  #print .lab-t b{display:block;font-size:15pt;line-height:1;font-weight:850}
+  #print .lab-t span{display:block;font-size:7.4pt;line-height:1.2;margin-top:.7mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #print .lab-t small{display:block;font-size:6.2pt;margin-top:.9mm;color:#333}
+  #print.rotolo .pl{width:62mm;height:29mm;padding:1.6mm 2.6mm 1.6mm 1.6mm;break-after:page}
+  #print.rotolo .pl:last-child{break-after:auto}
+  #print.rotolo .lab-q,#print.rotolo .lab-q svg{width:25.6mm;height:25.6mm}
+  #print.a4{display:grid!important;grid-template-columns:repeat(3,70mm);grid-auto-rows:37mm}
+  #print.a4 .pl{height:37mm;padding:3mm}
+  #print.a4 .lab-q,#print.a4 .lab-q svg{width:30mm;height:30mm}
+}
+
+/* ====== misure ====== */
+@media (max-width:1379px){
+  .st{grid-template-columns:minmax(0,1fr) 360px 390px;min-height:max(100vh,700px)}
+  .st-p{padding:24px 20px 26px clamp(28px,3.4vw,48px);gap:20px}
+  .st-h{font-size:clamp(33px,3.05vw,42px)}
+  .st-lead{font-size:16.5px;margin-top:16px}
+  .st-steps li{font-size:15px;padding:8px 0}
+  .dev{zoom:.82;--devh:770px}
+}
+@media (max-width:1239px){.st-qr{display:none}}
+@media (max-width:1099px){
+  .two,.four,.flow{grid-template-columns:1fr}
+}
+@media (max-width:370px){
+  .app.is-solo .ap-brand b{display:none}
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cnt{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sharp .ch{--sh:100;color:inherit}
+  .sharp::after{display:none}
+  .edge{transform:none}
+  .knf .ke{stroke-dashoffset:var(--z)}
+  .okt-c{transform:none}
+}
+</style>
+</head>
+<body data-umbra="per gli artigiani affilatori" data-note="Anteprima preparata da Umbra: una web app installabile per affilatori, con lato cliente e lato bottega che condividono i dati in questo browser. Marchio «Filo Vivo», clienti, prezzi e indirizzi sono d'esempio.">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="tgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3A94A"/><stop offset=".4" stop-color="#A9652F"/><stop offset=".72" stop-color="#6A52BE"/><stop offset="1" stop-color="#2F5BAA"/></linearGradient>
+<linearGradient id="tgH" gradientUnits="userSpaceOnUse" x1="102" y1="0" x2="336" y2="0"><stop offset="0" stop-color="#D3A94A"/><stop offset=".36" stop-color="#A9652F"/><stop offset=".7" stop-color="#6A52BE"/><stop offset="1" stop-color="#2F5BAA"/></linearGradient>
+</defs></svg>
+<noscript><p>Per provare la demo serve JavaScript attivo nel browser.</p></noscript>
+
+<div class="pg">
+<section class="st" id="prova" aria-label="Prova la web app">
+  <div class="st-p">
+    <header class="st-top"><span class="brand" id="stBrand"></span><span class="st-what">Demo di una web app<br>per artigiani affilatori</span></header>
+    <div class="st-m">
+      <h1 class="st-h sharp" id="hh">Una volta passava l'arrotino. Adesso lo chiamano dal telefono.</h1>
+      <i class="edge" aria-hidden="true"></i>
+      <p class="st-lead">La web app della vostra bottega: i clienti chiedono il ritiro e seguono ogni lama dal suo codice, voi avete il giro, le etichette e gli incassi. Si installa come un'app e funziona anche senza rete.</p>
+    </div>
+    <div class="st-r">
+      <ol class="st-steps">
+        <li><span><b>Fai una richiesta</b> dal telefono del cliente: lame, giorno, fascia.</span></li>
+        <li><span><b>Guardala arrivare in bottega</b>, già nel giro dei ritiri.</span></li>
+        <li><span><b>Tocca «Segna pronto»</b> sul lavoro #2409: il cliente lo vede subito.</span></li>
+      </ol>
+      <div class="st-act"><button type="button" class="sbtn" data-g="install"><span class="i0">Come si installa</span><span class="i1">Installa l'app</span></button><button type="button" class="sbtn sbtn--q" data-g="reset">Ricomincia la demo</button></div>
+    </div>
+    <div class="st-qr"><span class="qrb" id="stQr"></span><p><b>Provala sul telefono</b>Inquadra il codice: si apre l'app, pronta da installare.</p></div>
+  </div>
+  <div class="st-c"><div class="dev" id="devC"><div class="app" id="appC"></div></div><p class="dev-cap"><b>Il cliente</b>privati, ristoranti, parrucchieri, macellerie</p></div>
+  <div class="st-b"><div class="dev" id="devB"><div class="app" id="appB"></div></div><p class="dev-cap"><b>La bottega</b>voi, al banco e in giro</p></div>
+  <svg class="st-wire" id="wireSvg" aria-hidden="true">
+    <path class="wr" id="wire" d=""/>
+    <circle class="we" id="wireA" r="4"/><circle class="we" id="wireB" r="4"/>
+    <g id="wtag"><line id="wtagS" x1="0" y1="0" x2="0" y2="9"/><rect id="wtagR" x="-32" y="9" width="64" height="24" rx="5"/><text id="wtagT" x="0" y="25.5"></text></g>
+  </svg>
+</section>
+
+<section class="pg-s" id="dentro">
+  <div class="pg-in">
+    <h2 class="pg-h">Due lati della stessa app, sugli stessi dati</h2>
+    <p class="pg-l">Quello che il cliente chiede arriva subito in bottega; quello che segnate al banco lo vede subito il cliente. Niente telefonate per sapere «sono pronti?».</p>
+    <div class="two">
+      <div><h3><i style="background:var(--t1)"></i>Per i vostri clienti</h3><ul class="feat">
+        <li><b>Listino per tipo di lama</b>, con il prezzo a pezzo: coltelli, forbici, affettatrici, attrezzi da giardino.</li>
+        <li><b>Ritiro a domicilio o in bottega</b>, con giorno e fascia oraria scelti da loro.</li>
+        <li><b>Ogni lama col suo codice</b>: sanno sempre a che punto è il lavoro.</li>
+        <li><b>Un avviso quando è pronto</b>, anche con l'app chiusa.</li>
+        <li><b>«Come l'ultima volta»</b> per i ristoranti e i saloni che tornano ogni due settimane.</li>
+      </ul></div>
+      <div><h3><i style="background:var(--t3)"></i>Per la bottega</h3><ul class="feat">
+        <li><b>I lavori del giorno</b> divisi per stato: da ritirare, sul banco, pronti.</li>
+        <li><b>Il giro dei ritiri e delle riconsegne</b>, già messo in ordine e da aprire in Google Maps.</li>
+        <li><b>Un tocco per cambiare stato</b>: il cliente lo vede nello stesso momento.</li>
+        <li><b>Etichette QR da stampare</b>, una per pezzo, su rotolo o su foglio A4.</li>
+        <li><b>Incassi del giorno e del mese</b>, con l'elenco per il commercialista.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg-s" id="pwa">
+  <div class="pg-in">
+    <h2 class="pg-h">Un'app vera, senza passare dagli store</h2>
+    <p class="pg-l">È una PWA: si apre da un link o da un QR, si installa in due tocchi e da lì in poi vive sul telefono come le altre app.</p>
+    <div class="four">
+      <div style="--c:var(--t1)"><h3>Si installa dal browser</h3><p>Su Android basta toccare «Installa». Su iPhone: Condividi, poi «Aggiungi alla schermata Home». L'icona resta tra le altre app.</p></div>
+      <div style="--c:var(--t2)"><h3>Funziona anche senza rete</h3><p>Listino, lavori, giro ed etichette restano sul telefono: in laboratorio si lavora anche quando la linea non c'è.</p><p class="swok">In questo browser è già pronta per l'uso senza rete.</p></div>
+      <div style="--c:var(--t3)"><h3>Avvisa quando serve</h3><p>Una notifica al cliente quando le lame sono pronte, e a voi quando arriva una richiesta. Su iPhone con l'app installata.</p></div>
+      <div style="--c:var(--t4)"><h3>Si aggiorna da sola</h3><p>Prezzi, zone e orari si cambiano dal pannello: le modifiche arrivano sui telefoni senza reinstallare niente.</p></div>
+    </div>
+    <div class="pwa-act"><button type="button" class="sbtn" data-g="install"><span class="i0">Come si installa</span><span class="i1">Installa l'app</span></button><p class="tmp">I colori degli stati sono quelli del rinvenimento dell'acciaio: <span><i style="background:var(--t1)"></i>paglia</span> <span><i style="background:var(--t2)"></i>bronzo</span> <span><i style="background:var(--t3)"></i>viola</span> <span><i style="background:var(--t4)"></i>blu</span>.</p></div>
+  </div>
+</section>
+
+<section class="pg-s" id="chiavi">
+  <div class="pg-in">
+    <h2 class="pg-h">Chiavi in mano, in tre passi</h2>
+    <ol class="flow">
+      <li><b>Ci mandate listino, zone e orari</b><p>Va bene anche una foto del listino e un messaggio. Se avete un logo usiamo quello, se no ve ne proponiamo uno.</p></li>
+      <li><b>Provate la prima versione</b><p>Sul vostro telefono, con il vostro nome e i vostri prezzi. Si sistema insieme finché non torna tutto.</p></li>
+      <li><b>La mettiamo online</b><p>La installate voi e la fate installare ai clienti dal link o dal QR sul banco. Hosting e aggiornamenti li seguiamo noi.</p></li>
+    </ol>
+  </div>
+</section>
+</div>
+
+<div id="solo"></div>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>La vostra app di bottega, chiavi in mano.</h2>
+    <ul>
+      <li><b>Web app installabile</b>Con il vostro nome, la vostra icona e i vostri colori: si apre dal telefono come un'app, senza store.</li>
+      <li><b>Lato clienti</b>Listino per tipo di lama, richiesta di ritiro, stato di ogni pezzo e avviso quando è pronto.</li>
+      <li><b>Lato bottega</b>Lavori del giorno, giro dei ritiri, cambio di stato con un tocco, etichette QR e incassi.</li>
+      <li><b>Online e seguita</b>Hosting, aggiornamenti e assistenza: la teniamo in ordine noi, voi affilate.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per artigiani affilatori. Marchio «Filo Vivo», clienti, prezzi e indirizzi sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<div id="print"></div>
+<style id="pagesz"></style>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script>
+(function(){
+'use strict';
+var d=document,de=d.documentElement;
+var $=function(s,r){return (r||d).querySelector(s)},$$=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var Q=new URLSearchParams(location.search);
+var standalone=de.classList.contains('is-standalone');
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var eur=function(n){var r=Math.round(n*100)/100;return r.toLocaleString('it-IT',{minimumFractionDigits:r%1?2:0,maximumFractionDigits:2})+' €'};
+var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
+
+/* ---------- date ---------- */
+var GG=['dom','lun','mar','mer','gio','ven','sab'],GF=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+var MF=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function pad(n){return(n<10?'0':'')+n}
+function key(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
+function day(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+function plusWork(x,n){x=new Date(x);x.setHours(12,0,0,0);var s=n<0?-1:1,c=Math.abs(n);while(c>0){x.setDate(x.getDate()+s);if(x.getDay()!==0)c--}return x}
+var T0=new Date();T0.setHours(12,0,0,0);
+var KT=key(T0),KTOM=key(new Date(T0.getTime()+864e5));
+var W0=T0.getDay()===0?plusWork(T0,1):T0,K0=key(W0),K1=key(plusWork(W0,1));
+function dsh(k){var x=day(k);return GG[x.getDay()]+' '+x.getDate()}
+function dlong(k){var x=day(k);return GF[x.getDay()]+' '+x.getDate()+' '+MF[x.getMonth()]}
+function dday(k){var x=day(k);return GF[x.getDay()]+' '+x.getDate()}
+function rel(k){return k===KT?'oggi':k===KTOM?'domani':dday(k)}
+function relS(k){return k===KT?'oggi':k===KTOM?'domani':dsh(k)}
+function hm(t){var x=new Date(t);return x.getHours()+':'+pad(x.getMinutes())}
+function stamp(t){var x=new Date(t);return GG[x.getDay()]+' '+x.getDate()+', '+hm(t)}
+
+/* ---------- listino d'esempio ---------- */
+var CAT={
+ cucina:{n:'Coltello da cucina',lab:'Coltello da cucina',one:'coltello da cucina',many:'coltelli da cucina',s:'liscio, anche da chef',p:5,g:'Cucina',ic:'knife'},
+ seghettato:{n:'Coltello seghettato',lab:'Coltello seghettato',one:'coltello seghettato',many:'coltelli seghettati',s:'pane e pomodoro',p:6,g:'Cucina',ic:'serr'},
+ giapponese:{n:'Coltello giapponese',lab:'Coltello giapponese',one:'coltello giapponese',many:'coltelli giapponesi',s:'a mano, su pietre ad acqua',p:12,g:'Cucina',ic:'jp'},
+ forbici:{n:'Forbici da casa o da sarta',lab:'Forbici',one:'paio di forbici',many:'paia di forbici',s:'',p:6,g:'Forbici',ic:'sc'},
+ parrucchiere:{n:'Forbici da parrucchiere',lab:'Forbici da parrucchiere',one:'paio di forbici da parrucchiere',many:'paia di forbici da parrucchiere',s:'filo convesso, a mano',p:20,g:'Forbici',ic:'hair'},
+ macellaio:{n:'Coltello da macellaio',lab:'Coltello da macellaio',one:'coltello da macellaio',many:'coltelli da macellaio',s:'anche disossatori e mannaie',p:7,g:'Banco',ic:'butch'},
+ affettatrice:{n:'Lama di affettatrice',lab:'Lama di affettatrice',one:'lama di affettatrice',many:'lame di affettatrice',s:'fino a 35 cm, smontata',p:25,g:'Banco',ic:'slicer'},
+ cesoie:{n:'Cesoie da potatura',lab:'Cesoie da potatura',one:'paio di cesoie',many:'paia di cesoie',s:'anche forbici da siepe',p:8,g:'Giardino',ic:'shears'},
+ tosaerba:{n:'Lama del tosaerba',lab:'Lama del tosaerba',one:'lama del tosaerba',many:'lame del tosaerba',s:'',p:12,g:'Giardino',ic:'mower'}
+};
+var CK=Object.keys(CAT);
+var GNOTE={Banco:'per bar, salumerie e macellerie',Giardino:'meglio prima della potatura'};
+var TYPES={privato:{n:'Privato',name:'Giulia Ferri',addr:'Via Mazzini 21'},ristorante:{n:'Ristorante',name:'Ristorante La Pergola',addr:'Piazza Garibaldi 2'},parrucchiere:{n:'Parrucchiere',name:'Salone Marta',addr:'Via Dante 18'},macelleria:{n:'Macelleria',name:'Macelleria Conti',addr:'Via Cavour 33'}};
+var TK=['privato','ristorante','parrucchiere','macelleria'];
+var GORD={privato:['Cucina','Forbici','Giardino','Banco'],ristorante:['Cucina','Banco','Forbici','Giardino'],parrucchiere:['Forbici','Cucina','Giardino','Banco'],macelleria:['Banco','Cucina','Forbici','Giardino']};
+var SLOTS=['8–12','14–18','18–20'];
+var SHOP={addr:'Via Santa Caterina 7',xy:[50,36]};
+var ST=['richiesta','ritirato','affilatura','pronto','consegnato'],PP=[0,.25,.5,.75,1];
+var TC={richiesta:'t0',ritirato:'t1',affilatura:'t2',pronto:'t3',consegnato:'t4'};
+var XY={'Via Roma 12':[26,20],'Corso Italia 40':[72,17],'Via Garibaldi 3':[38,54],'Via Mazzini 21':[63,48],'Viale Europa 8':[87,38],'Via Cavour 9':[42,28],'Via Verdi 16':[16,40],'Via dei Mille 30':[80,59],'Via XX Settembre 7':[12,14],'Via Manzoni 11':[58,11],'Piazza Garibaldi 2':[31,37],'Via Dante 18':[69,29],'Via Cavour 33':[57,60]};
+function xyFor(a){var k=(a||'').trim();if(XY[k])return XY[k];var h=7;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return[10+h%80,9+(h>>>9)%52]}
+
+/* ---------- lavori ---------- */
+function pieces(o){var out=[],i=1;o.items.forEach(function(it){for(var j=0;j<it.q;j++)out.push({code:o.n+'-'+(i++),k:it.k})});return out}
+function count(o){return o.items.reduce(function(a,it){return a+it.q},0)}
+function subOf(items){return items.reduce(function(a,it){return a+it.q*CAT[it.k].p},0)}
+function feeFor(s,mode){return mode==='ritiro'&&s<25?4:0}
+function total(o){return subOf(o.items)+(o.fee||0)}
+function itemsText(items){return items.map(function(it){return it.q+' '+(it.q===1?CAT[it.k].one:CAT[it.k].many)}).join(', ')}
+function backFor(dk,slot,mode){return{day:key(plusWork(day(dk),2)),slot:mode==='ritiro'?slot:''}}
+function stName(o,s){s=s||o.st;if(o.mode==='bottega'){if(s==='richiesta')return'In arrivo';if(s==='ritirato')return'In bottega';if(s==='consegnato')return'Consegnato'}return{richiesta:'Richiesta',ritirato:'Ritirato',affilatura:'In affilatura',pronto:'Pronto',consegnato:'Riconsegnato'}[s]}
+function nextAct(o){return{richiesta:o.mode==='ritiro'?'Segna ritirato':'Segna arrivato',ritirato:'Inizia affilatura',affilatura:'Segna pronto',pronto:'Segna consegnato'}[o.st]||''}
+function btnC(o){var nx=ST[ST.indexOf(o.st)+1]||'consegnato';return'style="--c:var(--'+TC[nx]+')"'+(nx==='ritirato'?' data-ink':'')}
+function stText(o){
+ switch(o.st){
+  case'richiesta':return o.mode==='ritiro'?'Passiamo a ritirarle '+rel(o.day)+', '+o.slot+'.':'Portale in bottega quando vuoi, in '+SHOP.addr+'.';
+  case'ritirato':return'Sono in bottega, ognuna col suo cartellino.';
+  case'affilatura':return'Le stiamo affilando a mano, una alla volta.';
+  case'pronto':return o.mode==='ritiro'?'Affilate e controllate. Te le riportiamo '+rel(o.back.day)+', '+o.back.slot+'.':'Affilate e controllate: passa a prenderle in bottega.';
+  default:return'Riconsegnate. Buon taglio!';
+ }
+}
+function whereWhen(o){
+ if(o.st==='richiesta')return o.mode==='ritiro'?'Ritiro '+relS(o.day)+', '+o.slot+'<br>'+esc(o.c.addr):'Le porta in bottega '+relS(o.day);
+ if(o.st==='ritirato'||o.st==='affilatura')return o.mode==='ritiro'?'Riconsegna '+relS(o.back.day)+', '+o.back.slot:'Pronte per '+relS(o.back.day);
+ if(o.st==='pronto')return o.mode==='ritiro'?'Riconsegna '+relS(o.back.day)+', '+o.back.slot+'<br>'+esc(o.c.addr):'Le ritira in bottega';
+ return o.paid?'Consegnato, pagato ('+o.paid.m+')':'Consegnato, da incassare';
+}
+function hist(o,s){for(var i=0;i<o.h.length;i++)if(o.h[i][0]===s)return o.h[i][1];return 0}
+
+/* ---------- dati nel browser ---------- */
+var KEY='filovivo-demo-1',S;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var CUS={
+ borgo:['Osteria del Borgo','ristorante','Via Roma 12'],elena:['Salone Elena','parrucchiere','Corso Italia 40'],bassi:['Macelleria Bassi','macelleria','Via Garibaldi 3'],
+ giulia:['Giulia Ferri','privato','Via Mazzini 21'],ponte:['Trattoria Al Ponte','ristorante','Viale Europa 8'],nino:['Barbiere Nino','parrucchiere','Via Cavour 9'],
+ pozzo:['Salumeria Dal Pozzo','macelleria','Via Verdi 16'],russo:['Paolo Russo','privato','Via dei Mille 30'],toni:['Pizzeria Da Toni','ristorante','Via XX Settembre 7'],lucia:['Sartoria Lucia','privato','Via Manzoni 11']
+};
+function cust(id,note){var c=CUS[id];return{name:c[0],type:c[1],addr:c[2],note:note||'',xy:xyFor(c[2])}}
+function seed(){
+ var km=function(n){return key(plusWork(W0,-n))};
+ var ts=function(k,h,m){var x=day(k);x.setHours(h,m||0,0,0);return x.getTime()};
+ var O=[],pay=[];
+ function add(n,c,mode,dk,slot,items,st,h,x){var o={n:n,c:cust(c,x&&x.note),mode:mode,day:dk,slot:mode==='ritiro'?slot:'',back:backFor(dk,slot,mode),items:items,fee:0,st:st,h:h,mine:c==='giulia',seed:true,rec:!!(x&&x.rec)};o.fee=feeFor(subOf(items),mode);if(x&&x.paid){o.paid={m:x.paid,t:h[h.length-1][1]+60000};pay.push({k:key(new Date(o.paid.t)),n:n,who:o.c.name,type:o.c.type,amt:total(o),m:x.paid})}O.push(o);return o}
+ add(2388,'giulia','ritiro',km(14),'18–20',[{k:'cucina',q:4},{k:'forbici',q:1}],'consegnato',[['richiesta',ts(km(15),20,10)],['ritirato',ts(km(14),18,40)],['affilatura',ts(km(13),9,30)],['pronto',ts(km(13),16,0)],['consegnato',ts(km(12),18,25)]],{paid:'contanti'});
+ add(2405,'toni','ritiro',km(3),'8–12',[{k:'cucina',q:8},{k:'seghettato',q:2}],'consegnato',[['richiesta',ts(km(4),18,12)],['ritirato',ts(km(3),9,5)],['affilatura',ts(km(3),15,0)],['pronto',ts(km(2),11,40)],['consegnato',ts(km(1),9,20)]],{paid:'carta'});
+ add(2406,'elena','ritiro',km(4),'14–18',[{k:'parrucchiere',q:2}],'consegnato',[['richiesta',ts(km(5),19,2)],['ritirato',ts(km(4),14,30)],['affilatura',ts(km(3),10,0)],['pronto',ts(km(3),17,15)],['consegnato',ts(km(2),15,10)]],{paid:'contanti'});
+ add(2407,'ponte','ritiro',km(3),'8–12',[{k:'cucina',q:10}],'consegnato',[['richiesta',ts(km(4),22,30)],['ritirato',ts(km(3),10,15)],['affilatura',ts(km(3),16,0)],['pronto',ts(km(2),12,0)],['consegnato',ts(km(1),10,5)]]);
+ add(2408,'bassi','ritiro',km(2),'8–12',[{k:'macellaio',q:6},{k:'affettatrice',q:1}],'pronto',[['richiesta',ts(km(3),13,20)],['ritirato',ts(km(2),8,40)],['affilatura',ts(km(2),14,0)],['pronto',ts(km(1),17,45)]],{note:'Lama smontata in cassetta'});
+ add(2409,'giulia','ritiro',km(1),'14–18',[{k:'cucina',q:3},{k:'forbici',q:1}],'affilatura',[['richiesta',ts(km(2),21,4)],['ritirato',ts(km(1),15,20)],['affilatura',ts(km(1),17,30)]],{note:'Citofono Ferri, 2° piano'});
+ add(2410,'lucia','bottega',km(1),'',[{k:'forbici',q:4}],'pronto',[['richiesta',ts(km(2),12,0)],['ritirato',ts(km(1),9,10)],['affilatura',ts(km(1),11,0)],['pronto',ts(km(1),16,30)]]);
+ add(2411,'pozzo','ritiro',km(1),'8–12',[{k:'affettatrice',q:1},{k:'cucina',q:2}],'affilatura',[['richiesta',ts(km(2),18,50)],['ritirato',ts(km(1),9,50)],['affilatura',ts(km(1),15,40)]]);
+ add(2412,'nino','bottega',km(1),'',[{k:'parrucchiere',q:2}],'ritirato',[['richiesta',ts(km(2),9,0)],['ritirato',ts(km(1),18,10)]]);
+ add(2413,'borgo','ritiro',K0,'8–12',[{k:'cucina',q:8},{k:'seghettato',q:2},{k:'macellaio',q:1}],'richiesta',[['richiesta',ts(km(1),23,15)]],{rec:true,note:'Entrata di servizio, dopo le 10'});
+ add(2414,'russo','ritiro',K0,'14–18',[{k:'cesoie',q:2},{k:'tosaerba',q:1}],'richiesta',[['richiesta',ts(km(1),20,40)]]);
+ add(2415,'elena','ritiro',K0,'14–18',[{k:'parrucchiere',q:3}],'richiesta',[['richiesta',ts(km(1),19,30)]],{rec:true});
+ add(2416,'toni','ritiro',K1,'8–12',[{k:'giapponese',q:2},{k:'cucina',q:4}],'richiesta',[['richiesta',ts(km(1),22,5)]]);
+ // incassi delle settimane prima (d'esempio)
+ var r=rng(+K0.replace(/-/g,'')),ids=Object.keys(CUS).filter(function(x){return x!=='giulia'}),am=[18,24,26,30,34,38,42,47,55,61,68,74,86,96],nn=2404,used={},prev='';
+ O.forEach(function(o){used[o.n]=1});
+ for(var i=1;i<=18;i++){var k=km(i),m=1+Math.floor(r()*3);for(var j=0;j<m;j++){var id;do{id=ids[Math.floor(r()*ids.length)]}while(id===prev);prev=id;while(used[nn])nn--;var c=CUS[id],x=r();used[nn]=1;pay.push({k:k,n:nn--,who:c[0],type:c[1],amt:am[Math.floor(r()*am.length)],m:x<.46?'contanti':x<.86?'carta':'bonifico'})}}
+ if(KT===K0){while(used[nn])nn--;pay.push({k:KT,n:nn,who:'Barbiere Nino',type:'parrucchiere',amt:20,m:'contanti'})}
+ return{v:1,day:KT,seq:2416,orders:O,pay:pay,pref:{role:'cliente',welcome:false,notifyC:false,notifyB:false}};
+}
+function load(){
+ var t=null;try{t=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(t&&t.v===1&&t.day===KT){S=t;return}
+ var fresh=seed();
+ if(t&&t.v===1){fresh.pref=t.pref||fresh.pref;(t.orders||[]).forEach(function(o){if(!o.seed&&o.n>fresh.seq){fresh.orders.push(o);fresh.seq=o.n}})}
+ S=fresh;save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function find(n){for(var i=0;i<S.orders.length;i++)if(S.orders[i].n===n)return S.orders[i];return null}
+function lastMine(){var m=S.orders.filter(function(o){return o.mine}).sort(function(a,b){return b.n-a.n});return m[0]||null}
+function full(dk,sl){var h=0,s=dk+sl;for(var i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))>>>0;return sl!=='8–12'&&h%5===0}
+function nextDays(n){var out=[],x=new Date(T0);while(out.length<n){x=plusWork(x,1);out.push(key(x))}return out}
+load();
+
+/* ---------- icone ---------- */
+function sv(vb,p,c){return'<svg viewBox="'+vb+'" class="'+(c||'')+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var IC={
+ knife:sv('0 0 24 24','<path d="M4 20l4.6-4.6" stroke-width="2.8"/><path d="M8.6 15.4 18 6c1.2-1.2 3-.6 3 1 0 4.6-3.6 9-9.2 10.6z"/>'),
+ tag:sv('0 0 24 24','<path d="M2.8 12 8.3 6.4h12.4v11.2H8.3z"/><circle cx="8.2" cy="12" r="1.4"/>'),
+ shop:sv('0 0 24 24','<path d="M4.5 11v9h15v-9"/><path d="M3 10.5 5 4h14l2 6.5"/><path d="M3 10.5c0 1.4 1.3 2.4 3 2.4s3-1 3-2.4c0 1.4 1.3 2.4 3 2.4s3-1 3-2.4c0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/><path d="M10 20v-4.5h4V20"/>'),
+ list:sv('0 0 24 24','<rect x="4.5" y="4" width="15" height="17" rx="2.5"/><path d="M9 2.8h6v2.6H9z"/><path d="m8.4 11.2 1.6 1.6 3.2-3.2"/><path d="M8.4 16.4h7.2"/>'),
+ route:sv('0 0 24 24','<circle cx="6" cy="18.5" r="2.2"/><path d="M18 3.2a4 4 0 0 0-4 4c0 3 4 6.8 4 6.8s4-3.8 4-6.8a4 4 0 0 0-4-4z"/><circle cx="18" cy="7.2" r="1.1"/><path d="M8.6 18.5h5.6a2.8 2.8 0 0 0 0-5.6h-2.8a2.8 2.8 0 0 1 0-5.6h1" stroke-dasharray="2.2 2.4"/>'),
+ qr:sv('0 0 24 24','<rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M13.5 13.5h3v3h-3zM17.5 17.5h3v3h-3zM13.5 20.5h1M20.5 13.5v1"/>'),
+ euro:sv('0 0 24 24','<circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.5a4.4 4.4 0 1 0 0 7"/><path d="M7.4 11h6.2M7.4 13.4h6.2"/>'),
+ info:sv('0 0 24 24','<circle cx="12" cy="12" r="9"/><path d="M12 11v5.4"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/>'),
+ back:sv('0 0 24 24','<path d="m14.5 6-6 6 6 6"/>'),
+ nav:sv('0 0 24 24','<path d="M20.5 3.5 3.6 10.7l7 2.2 2.2 7z"/>'),
+ print:sv('0 0 24 24','<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>'),
+ close:sv('0 0 24 24','<path d="m6 6 12 12M18 6 6 18"/>'),
+ check:sv('0 0 24 24','<path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="2.4"/>'),
+ dl:sv('0 0 24 24','<path d="M12 4v11m-4.6-4.6L12 15l4.6-4.6M5 19.5h14"/>'),
+ bell:sv('0 0 24 24','<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.6H4.4z"/><path d="M10 20.4a2 2 0 0 0 4 0"/>'),
+ plus:'<svg viewBox="0 0 32 32" class="pl" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M16 10v12M10 16h12" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>',
+ minus:'<svg viewBox="0 0 32 32" class="mi" aria-hidden="true"><circle cx="16" cy="16" r="14.2"/><path d="M10.5 16h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>'
+};
+var HANDLE='<path d="M2.5 13.4c0-1.1.9-2 2-2h8.6v5.6H4.5c-1.1 0-2-.9-2-2z" fill="currentColor" stroke="none"/><path d="M13.8 10.6h1.5v7.2h-1.5z" fill="currentColor" stroke="none"/>';
+var ICB={
+ knife:sv('0 0 40 24',HANDLE+'<path d="M16.3 10.8h14.6c3.2.2 5.8 2.5 7 6.1-3.3 1-6.8 1.4-10.6 1.4h-11z" stroke-width="1.5"/>'),
+ serr:sv('0 0 40 24',HANDLE+'<path d="M16.3 11h18.2a3 3 0 0 1 0 6l-1.3-1-1.3 1-1.3-1-1.3 1-1.3-1-1.3 1-1.3-1-1.3 1-1.3-1-1.3 1-1.3-1-1.3 1-1.3-1-1 .8z" stroke-width="1.4"/>'),
+ jp:sv('0 0 40 24','<path d="M2.5 12.4l1-1.4h9v6.2h-9l-1-1.4z" fill="currentColor" stroke="none"/><path d="M12.9 11h2.2v6.2h-2.2z" fill="currentColor" stroke="none" opacity=".5"/><path d="M15.9 10.6h15.4l6.4 5.6c-3.8 1.5-7.9 2-12.4 2h-9.4z" stroke-width="1.5"/>'),
+ sc:sv('0 0 40 24','<circle cx="7.5" cy="7.4" r="3.6"/><circle cx="7.5" cy="16.6" r="3.6"/><path d="M10.6 9.2 37 15.6M10.6 14.8 37 8.4"/><circle cx="19.6" cy="12" r="1" fill="currentColor"/>',''),
+ hair:sv('0 0 40 24','<circle cx="6.6" cy="8.2" r="3"/><ellipse cx="8.6" cy="16.4" rx="3.6" ry="2.9"/><path d="M5 19.2 2.6 21.6"/><path d="M9.3 9.7 38 13.6M11.9 15.1 38 12.4"/><circle cx="17.4" cy="12.6" r=".9" fill="currentColor"/>'),
+ butch:sv('0 0 40 24',HANDLE+'<path d="M16.3 11.4c5.6-.2 10.6-1.2 14.6-3.4 2.6-1.4 5-2.8 7.2-3.4-.6 6.4-4.2 11.4-11.2 13.2-3 .7-6.6.8-10.6.6z" stroke-width="1.5"/>'),
+ slicer:sv('0 0 40 24','<circle cx="20" cy="12" r="10.4" stroke-width="1.5"/><circle cx="20" cy="12" r="3.2" stroke-width="1.5"/><circle cx="20" cy="5.9" r=".9" fill="currentColor" stroke="none"/><circle cx="25.3" cy="15" r=".9" fill="currentColor" stroke="none"/><circle cx="14.7" cy="15" r=".9" fill="currentColor" stroke="none"/><path d="M27.4 4.7a10.4 10.4 0 0 1 2.9 6.6" stroke-width="2.6"/>'),
+ shears:sv('0 0 40 24','<path d="M2.6 9.4c5-.4 9.6.2 14 2" stroke-width="2.8"/><path d="M2.6 15.6c5 .4 9.6-.2 14-2" stroke-width="2.8"/><path d="M17.4 11.6c4.6-3.2 10.4-4.4 19.4-2.4-5 4.4-11.2 5.6-17.8 4.6" stroke-width="1.5"/><path d="M18 13.2c4.4 1.8 8.6 2 13 .4" stroke-width="1.5"/><circle cx="18" cy="12.4" r="1.3" fill="currentColor" stroke="none"/>'),
+ mower:sv('0 0 40 24','<path d="M2.6 15.4 7 11.4h26l4.4 4-2 .6-3.4-2.4H8L4.6 16z" stroke-width="1.5"/><circle cx="20" cy="12.6" r="1.4" stroke-width="1.4"/><path d="M33 11.4l4.4 4" stroke-width="2.6"/>')
+};
+var MARK='<svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8" fill="#1E2427" stroke="rgba(255,255,255,.16)"/><path d="M10.8 6.2H16V26.6Z" fill="#E6EBEE"/><path d="M16 6.2h5.2L16 26.6Z" fill="#9FABB3"/><path d="M14.6 21.1h2.8L16 26.6Z" fill="url(#tgV)"/></svg>';
+
+/* ---------- coltello: avanzamento del lavoro ---------- */
+var KEDGE='M102 50 L250 50 Q300 50 336 42';
+function knife(p,from){
+ var anim=from!==p&&!reduce;
+ return'<div class="knf" aria-hidden="true"><svg viewBox="0 0 340 62">'+
+ '<path class="kh" d="M8 27.5Q8 22 13.5 22H86q6 0 7 4.5V39.5Q92 44 86 44H13.5Q8 44 8 38.5Z"/>'+
+ '<circle class="kr" cx="30" cy="33" r="2.6"/><circle class="kr" cx="50" cy="33" r="2.6"/><circle class="kr" cx="70" cy="33" r="2.6"/>'+
+ '<rect class="kh" x="93" y="18" width="9" height="32" rx="2"/>'+
+ '<path class="kb" d="M102 18H268Q316 22 336 42Q300 52 250 50H102Z"/>'+
+ '<path class="kgl" d="M104 41.5H248Q292 41.5 329 38.6"/><path class="k0" d="'+KEDGE+'"/>'+
+ (p>0?'<path class="ke" pathLength="1" d="'+KEDGE+'" style="--a:'+(1-from)+';--z:'+(1-p)+'"'+(anim?' data-anim':'')+'/>':'')+
+ '<path class="kg'+(p>=1?' on':'')+'" transform="translate(336 42)" d="M0-7 1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z"/>'+
+ '</svg></div>';
+}
+
+/* ---------- QR ed etichette ---------- */
+function qrSvg(t){
+ var q=qrcode(0,'M');q.addData(t);q.make();var n=q.getModuleCount(),m=2,s=n+m*2,p='';
+ for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c)){var c0=c;while(c+1<n&&q.isDark(r,c+1))c++;p+='M'+(c0+m)+' '+(r+m)+'h'+(c-c0+1)+'v1h-'+(c-c0+1)+'z'}
+ return'<svg viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges" aria-hidden="true"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';
+}
+function base(){return location.origin+location.pathname.replace(/index\.html$/,'')}
+function labelHtml(o,pc,cls){var x=day(o.day);return'<div class="'+cls+'"><div class="lab-q">'+qrSvg(base()+'#p='+pc.code)+'</div><div class="lab-t"><b>'+pc.code+'</b><span>'+esc(CAT[pc.k].lab)+'</span><span>'+esc(o.c.name)+'</span><small>Filo Vivo, '+x.getDate()+'/'+(x.getMonth()+1)+'</small></div></div>'}
+function printLabels(o,fmt){
+ var pa=$('#print');pa.className=fmt;pa.innerHTML=pieces(o).map(function(pc){return labelHtml(o,pc,'pl')}).join('');
+ $('#pagesz').textContent=fmt==='a4'?'@media print{@page{size:210mm 297mm;margin:12mm 0 0 0}}':'@media print{@page{size:62mm 29mm;margin:0}}';
+ setTimeout(function(){window.print()},80);
+}
+
+/* ---------- giro ---------- */
+var STREETS='<path d="M-2 21C20 17 38 25 60 20S92 15 102 18"/><path d="M-2 45C18 41 34 48 52 43S84 39 102 45"/><path d="M21-2C25 18 17 40 23 72"/><path d="M50-2C46 20 54 44 48 72"/><path d="M79-2C83 22 75 46 81 72"/><path class="mn" d="M5 67 40 31 63 7"/><path class="mn" d="M62 67 93 33"/><path class="mn" d="M-2 31H102"/><path class="mn" d="M-2 58H102"/><path class="mn" d="M35-2V72"/><path class="mn" d="M65-2V72"/><path class="mn" d="M-2 8H102"/>';
+function stopsFor(dk){var out=[];S.orders.forEach(function(o){if(o.mode!=='ritiro')return;if(o.day===dk)out.push({o:o,rit:true,slot:o.slot,done:o.st!=='richiesta'});else if(o.back&&o.back.day===dk&&o.st!=='richiesta')out.push({o:o,rit:false,slot:o.back.slot,done:o.st==='consegnato'})});return out}
+function plan(stops){var cur=SHOP.xy,out=[];SLOTS.forEach(function(sl){var g=stops.filter(function(s){return s.slot===sl});while(g.length){var bi=0,bd=1e9;g.forEach(function(s,i){var p=s.o.c.xy,dd=Math.hypot(p[0]-cur[0],p[1]-cur[1]);if(dd<bd){bd=dd;bi=i}});var s=g.splice(bi,1)[0];out.push(s);cur=s.o.c.xy}});return out}
+function routeLen(rt){var cur=SHOP.xy,t=0;rt.forEach(function(s){var p=s.o.c.xy;t+=Math.hypot(p[0]-cur[0],p[1]-cur[1]);cur=p});return t+Math.hypot(SHOP.xy[0]-cur[0],SHOP.xy[1]-cur[1])}
+function gmapsOne(a){return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a)}
+function gmapsRoute(rt){var todo=rt.filter(function(s){return!s.done});if(!todo.length)return'';var dest=todo[todo.length-1].o.c.addr,w=todo.slice(0,-1).map(function(s){return s.o.c.addr});return'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(SHOP.addr)+'&destination='+encodeURIComponent(dest)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')+'&travelmode=driving'}
+function mapSvg(rt){
+ var pts=[SHOP.xy].concat(rt.map(function(s){return s.o.c.xy})),line=pts.map(function(p,i){return(i?'L':'M')+p[0]+' '+p[1]}).join('');
+ return'<svg viewBox="0 0 100 70" role="img" aria-label="Mappa schematica del giro, '+rt.length+' fermate"><path class="m-riv" d="M-4 52C16 58 30 48 48 54S78 62 104 50"/><g class="m-st">'+STREETS+'</g>'+(rt.length?'<path class="m-route" d="'+line+'"/>':'')+
+ '<g class="m-shop" transform="translate('+SHOP.xy[0]+' '+SHOP.xy[1]+')"><circle r="3.4"/><path d="M-1.3-2H1.3L0 2.3Z"/></g>'+
+ rt.map(function(s,i){var p=s.o.c.xy;return'<g class="m-stop'+(s.done?' done':'')+'" transform="translate('+p[0]+' '+p[1]+')"><circle r="3.1"/><text y="1.2">'+(i+1)+'</text></g>'}).join('')+'</svg>';
+}
+
+/* ---------- notifiche, badge, installazione ---------- */
+function notify(title,txt,tag){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ var o={body:txt,tag:tag,icon:'icon-192.png',badge:'badge-96.png',lang:'it'};
+ if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){});
+ else try{new Notification(title,o)}catch(e){}
+}
+function appBadge(){try{var n=S.orders.filter(function(o){return o.mine&&o.st==='pronto'}).length;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(function(){})}catch(e){}}
+var bip=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();bip=e;de.classList.add('can-install')});
+addEventListener('appinstalled',function(){bip=null;de.classList.remove('can-install');insts.forEach(function(i){i.toast('App installata: la trovi tra le altre app.')})});
+
+/* ---------- istanze dell'app ---------- */
+var insts=[],uidc=0;
+function emit(ev){insts.forEach(function(i){i.onEvent(ev)});stageEvent(ev);appBadge()}
+function App(root,role,frame){
+ this.root=root;this.frame=frame;this.uid='a'+(++uidc);this.seen={};this.uis={};this.layerType=null;
+ var me=this;
+ root.addEventListener('click',function(e){me.click(e)});
+ root.addEventListener('input',function(e){me.input(e)});
+ root.addEventListener('change',function(e){me.input(e)});
+ root.addEventListener('keydown',function(e){if(e.key==='Escape'&&me.layerType&&me.layerType!=='welcome')me.closeLayer()});
+ insts.push(this);this.setRole(role);
+}
+var A=App.prototype;
+A.setRole=function(role){
+ if(this.layerType)this.closeLayer();
+ this.role=role;
+ if(!this.uis[role])this.uis[role]=role==='cliente'?{tab:'affila',step:1,type:'privato',cart:{},mode:'ritiro',name:TYPES.privato.name,addr:TYPES.privato.addr,note:'',day:null,slot:'8–12',rec:false,err:null}:{tab:'oggi',giro:'0',lab:null,fmt:'rotolo'};
+ this.ui=this.uis[role];
+ this.root.className='app '+(this.frame?'is-frame':'is-solo');this.root.setAttribute('data-role',role);
+ this.root.innerHTML=this.shell();
+ this.main=$('.ap-main',this.root);this.nav=$('.ap-tabs',this.root);this.toasts=$('.ap-toasts',this.root);this.layer=$('.ap-layer',this.root);
+ if(!this.frame){de.setAttribute('data-role',role);var tc=$('meta[name=theme-color]');tc&&tc.setAttribute('content',role==='bottega'?'#1E2427':'#EDF0F2')}
+ this.render();
+};
+A.shell=function(){
+ var r=this.role,f=this.frame;
+ return(f?'<div class="ap-sb" aria-hidden="true"><span class="ap-clock">'+hm(Date.now())+'</span><span class="ap-sbi"><i></i><i></i><i></i><b></b></span></div>':'')+
+ '<header class="ap-top"><span class="ap-brand">'+MARK+'<b>Filo Vivo</b></span>'+
+ (f?(r==='bottega'?'<span class="ap-who">bottega</span>':''):'<div class="ap-role" role="group" aria-label="Lato dell\'app"><button type="button" data-a="role" data-v="cliente" aria-pressed="'+(r==='cliente')+'">Cliente</button><button type="button" data-a="role" data-v="bottega" aria-pressed="'+(r==='bottega')+'">Bottega</button></div><button type="button" class="ib" data-a="info" aria-label="Cos\'è questa demo">'+IC.info+'</button>')+
+ '</header><p class="ap-off" role="status">Senza rete: l\'app funziona lo stesso.</p><main class="ap-main" data-native tabindex="-1"></main><nav class="ap-tabs" aria-label="Sezioni"></nav><div class="ap-toasts" aria-live="polite"></div><div class="ap-layer"></div>';
+};
+var TABS={cliente:[['affila','Affila','knife'],['lavori','I miei lavori','tag'],['bottega','La bottega','shop']],bottega:[['oggi','Oggi','list'],['giro','Giro','route'],['etichette','Etichette','qr'],['incassi','Incassi','euro']]};
+A.renderTabs=function(){
+ var me=this;
+ this.nav.innerHTML=TABS[this.role].map(function(t){var b=me.badgeFor(t[0]);return'<button type="button" data-a="tab" data-v="'+t[0]+'"'+(me.ui.tab===t[0]?' aria-current="page"':'')+'>'+IC[t[2]]+'<span>'+t[1]+'</span>'+(b?'<em aria-label="'+b+' novità">'+b+'</em>':'')+'</button>'}).join('');
+};
+A.badgeFor=function(t){
+ if(t==='lavori')return S.orders.filter(function(o){return o.mine&&o.st==='pronto'}).length;
+ if(t==='oggi')return S.orders.filter(function(o){return o.nuova}).length;
+ return 0;
+};
+A.view=function(){
+ var u=this.ui;
+ if(this.role==='cliente'){if(u.tab==='affila')return u.step===1?vAff1(this):u.step===2?vAff2(this):vAff3(this);if(u.tab==='lavori')return vLav(this);return vBotC(this)}
+ if(u.tab==='oggi')return vOggi(this);if(u.tab==='giro')return vGiro(this);if(u.tab==='etichette')return vEt(this);return vInc(this);
+};
+A.render=function(keep){
+ var y=keep?this.sy():0;
+ this.main.innerHTML=this.view();this.renderTabs();
+ if(this.flash){var el=$('.tk[data-n="'+this.flash+'"]',this.main);if(el)el.classList.add('is-flash');this.flash=null}
+ this.sto(keep?y:0);
+ if(this.role==='cliente')this.markSeen();
+};
+A.sy=function(){return this.frame?this.main.scrollTop:scrollY};
+A.sto=function(y){if(this.frame)this.main.scrollTop=y;else if(!this.layerType||this.layerType==='piece')window.scrollTo(0,y)};
+A.focusH=function(){var h=$('.h2',this.main);if(h)try{h.focus({preventScroll:true})}catch(e){}};
+A.go=function(t){if(this.layerType)this.closeLayer();this.ui.tab=t;if(t==='affila'&&this.ui.step===3)this.ui.step=1;this.render();this.focusH()};
+A.markSeen=function(){var me=this;S.orders.forEach(function(o){if(o.mine)me.cseen=me.cseen||{},me.cseen[o.n]=o.st})};
+A.click=function(e){
+ var b=e.target.closest('[data-a]');if(!b||!this.root.contains(b))return;
+ var a=b.getAttribute('data-a'),v=b.getAttribute('data-v'),n=+b.getAttribute('data-n')||0,k=b.getAttribute('data-k'),u=this.ui,me=this;
+ switch(a){
+  case'tab':this.go(v);break;
+  case'role':if(v!==this.role){S.pref.role=v;save();var prev=this.role;this.setRole(v);this.roleNotice(prev)}break;
+  case'info':this.openInfo();break;
+  case'closeinf':case'closepz':this.closeLayer();if(a==='closeinf'&&!S.pref.welcome)this.openWelcome();break;
+  case'wl':S.pref.welcome=true;S.pref.role=v;save();this.closeLayer();if(v!==this.role)this.setRole(v);break;
+  case'type':var ot=TYPES[u.type];if(u.name===ot.name)u.name=TYPES[v].name;if(u.addr===ot.addr)u.addr=TYPES[v].addr;u.type=v;this.render(true);break;
+  case'inc':case'dec':u.cart[k]=Math.max(0,(u.cart[k]||0)+(a==='inc'?1:-1));if(!u.cart[k])delete u.cart[k];this.updRow(k,a);break;
+  case'repeat':var lo=lastMine();if(lo){u.cart={};lo.items.forEach(function(it){u.cart[it.k]=it.q});u.type=lo.c.type;u.name=lo.c.name;if(lo.c.addr)u.addr=lo.c.addr;u.note=lo.c.note||'';u.mode=lo.mode;this.render(true);this.toast('Lame come la richiesta #'+lo.n+': controlla e vai avanti.')}break;
+  case'step':u.step=+v;u.err=null;this.render();this.focusH();break;
+  case'mode':u.mode=v;this.render(true);break;
+  case'day':u.day=v;if(full(u.day,u.slot))u.slot='8–12';this.render(true);break;
+  case'slot':u.slot=v;this.render(true);break;
+  case'send':this.send();break;
+  case'piece':this.openPiece(v);break;
+  case'adv':this.adv(n);break;
+  case'notify':this.toggleNotify(v);break;
+  case'jump':this.jump(v);break;
+  case'giro':u.giro=v;this.render(true);break;
+  case'labsel':u.lab=n;this.render(true);break;
+  case'lab':this.uis.bottega.lab=n;this.go('etichette');break;
+  case'fmt':u.fmt=v;this.render(true);break;
+  case'print':var po=find(n);if(po)printLabels(po,u.fmt);break;
+  case'pay':this.pay(n,v);break;
+  case'csv':exportCsv();this.toast('Elenco del mese scaricato in CSV.');break;
+  case'install':this.install();break;
+  case'reset':resetDemo();break;
+ }
+};
+A.input=function(e){
+ var f=e.target.getAttribute&&e.target.getAttribute('data-f');if(!f)return;
+ this.ui[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ if(this.ui.err&&this.ui.err.f===f){this.ui.err=null;e.target.removeAttribute('aria-invalid');var er=e.target.parentNode.querySelector('.err');er&&er.remove()}
+};
+A.updRow=function(k,a){
+ var li=$('.row[data-k="'+k+'"]',this.main);if(!li)return;
+ var foc=d.activeElement&&li.contains(d.activeElement);
+ li.outerHTML=rowHtml(k,this.ui.cart[k]||0,true);
+ if(foc){var nb=$('.row[data-k="'+k+'"] [data-a="'+a+'"]',this.main)||$('.row[data-k="'+k+'"] [data-a="inc"]',this.main);nb&&nb.focus({preventScroll:true})}
+ var cb=$('.cart,.cart-0',this.main);if(cb)cb.outerHTML=cartHtml(this.ui,cb.classList.contains('cart-0'));
+};
+A.send=function(){
+ var u=this.ui;u.err=null;
+ if(!String(u.name).trim())u.err={f:'name',m:'Scrivi un nome o l\'insegna.'};
+ else if(u.mode==='ritiro'&&!String(u.addr).trim())u.err={f:'addr',m:'Scrivi l\'indirizzo del ritiro.'};
+ if(u.err){this.render(true);var fi=$('[data-f="'+u.err.f+'"]',this.main);fi&&fi.focus();return}
+ var items=CK.filter(function(k){return u.cart[k]>0}).map(function(k){return{k:k,q:u.cart[k]}});if(!items.length){u.step=1;this.render();return}
+ var n=++S.seq,addr=u.mode==='ritiro'?String(u.addr).trim():'';
+ var o={n:n,c:{name:String(u.name).trim(),type:u.type,addr:addr,note:String(u.note||'').trim(),xy:addr?xyFor(addr):SHOP.xy},mode:u.mode,day:u.day,slot:u.mode==='ritiro'?u.slot:'',back:backFor(u.day,u.slot,u.mode),items:items,fee:0,st:'richiesta',h:[['richiesta',Date.now()]],mine:true,nuova:true,seed:false,rec:!!(u.rec&&u.type!=='privato'&&u.mode==='ritiro')};
+ o.fee=feeFor(subOf(items),o.mode);
+ S.orders.push(o);save();
+ u.cart={};u.step=3;u.done=n;this.render();this.focusH();
+ if(S.pref.notifyB)notify('Nuova richiesta #'+n,o.c.name+': '+count(o)+' pezzi, '+(o.mode==='ritiro'?'ritiro '+relS(o.day)+', '+o.slot:'in bottega '+relS(o.day)),'n'+n);
+ emit({t:'new',n:n,src:this});
+};
+A.adv=function(n){
+ var o=find(n);if(!o)return;var i=ST.indexOf(o.st);if(i<0||i>3)return;
+ var from=o.st,me=this;o.st=ST[i+1];o.h.push([o.st,Date.now()]);o.nuova=false;save();
+ this.flash=n;this.render(true);if(this.layerType==='piece')this.openPiece(this.pcode);
+ var acts=[['Annulla',function(){me.undo(n,from)}]];
+ if(o.st==='consegnato'&&!o.paid)acts=[['Contanti',function(){me.pay(n,'contanti')}],['Carta',function(){me.pay(n,'carta')}],['Annulla',function(){me.undo(n,from)}]];
+ this.toast('<b>#'+n+'</b> '+stName(o).toLowerCase()+(o.st==='consegnato'&&!o.paid?': incassa '+eur(total(o)):''),acts);
+ if(o.mine&&S.pref.notifyC&&(o.st==='pronto'||o.st==='ritirato'))notify(o.st==='pronto'?'Le tue lame sono pronte':'Lame ritirate','Lavoro #'+n+': '+stText(o),'s'+n);
+ emit({t:'st',n:n,from:from,to:o.st,src:this});
+};
+A.undo=function(n,from){
+ var o=find(n);if(!o)return;var l=o.h[o.h.length-1];if(l&&l[0]===o.st)o.h.pop();o.st=from;
+ if(o.paid&&from!=='consegnato'){S.pay=S.pay.filter(function(p){return p.n!==n});delete o.paid}
+ save();this.render(true);if(this.layerType==='piece')this.openPiece(this.pcode);
+ emit({t:'st',n:n,to:from,src:this,undo:true});
+};
+A.pay=function(n,m){
+ var o=find(n);if(!o||o.paid)return;o.paid={m:m,t:Date.now()};S.pay.push({k:KT,n:n,who:o.c.name,type:o.c.type,amt:total(o),m:m});save();
+ this.render(true);this.toast('Incassati <b>'+eur(total(o))+'</b> da '+esc(o.c.name)+', '+m+'.');emit({t:'pay',n:n,src:this});
+};
+A.toast=function(html,acts){
+ var t=d.createElement('div'),me=this,tm;t.className='toast'+(acts&&acts.length>1?' toast--2':'');
+ t.innerHTML='<p>'+html+'</p>'+(acts?'<div class="toast-a">'+acts.map(function(a,i){return'<button type="button" data-ti="'+i+'">'+a[0]+'</button>'}).join('')+'</div>':'');
+ function kill(){clearTimeout(tm);t.classList.add('out');setTimeout(function(){t.remove()},300)}
+ t.addEventListener('click',function(e){var b=e.target.closest('[data-ti]');if(b){acts[+b.getAttribute('data-ti')][1]();kill()}});
+ while(this.toasts.firstChild)this.toasts.firstChild.remove();this.toasts.appendChild(t);
+ tm=setTimeout(kill,acts?7000:3500);
+};
+A.jump=function(v){var el=d.getElementById(this.uid+'-'+v);if(!el)return;if(this.frame)this.main.scrollTo({top:el.offsetTop-8,behavior:reduce?'auto':'smooth'});else{var top=el.getBoundingClientRect().top+scrollY-70;window.scrollTo({top:top,behavior:reduce?'auto':'smooth'})}};
+A.toggleNotify=function(w){
+ var k='notify'+w,me=this;
+ if(S.pref[k]){S.pref[k]=false;save();this.render(true);this.toast('Avvisi spenti su questo dispositivo.');return}
+ if(!('Notification' in window)){this.toast(isIOS&&!standalone?'Su iPhone gli avvisi arrivano con l\'app installata sulla schermata Home.':'Questo browser non mostra notifiche.');return}
+ var done=function(p){if(p==='granted'){S.pref[k]=true;save();me.render(true);me.toast('Avvisi attivi su questo dispositivo.')}else me.toast('Avvisi bloccati dal browser: si riattivano dalle impostazioni del sito.')};
+ if(Notification.permission==='granted')done('granted');else{try{var r=Notification.requestPermission();if(r&&r.then)r.then(done)}catch(e){me.toast('Questo browser non mostra notifiche.')}}
+};
+A.roleNotice=function(prev){
+ var me=this;
+ if(this.role==='bottega'){var nw=S.orders.filter(function(o){return o.nuova});if(nw.length){var o=nw[nw.length-1];this.flash=o.n;this.render();this.toast('Nuova richiesta <b>#'+o.n+'</b> da '+esc(o.c.name)+': la trovi in «Da ritirare».')}}
+ else if(this.cseen){var ch=S.orders.filter(function(o){return o.mine&&me.cseen[o.n]&&me.cseen[o.n]!==o.st});if(ch.length){var c=ch[ch.length-1];this.toast('<b>#'+c.n+'</b>: ora è «'+stName(c).toLowerCase()+'».',[['Vedi',function(){me.go('lavori')}]])}}
+};
+A.onEvent=function(ev){
+ if(!ev||ev.src===this&&ev.t!=='ext')return;
+ var me=this,o=ev.n?find(ev.n):null;
+ if(this.role==='cliente'){
+  if(ev.t==='st'&&o&&o.mine&&!ev.undo)this.toast('<b>#'+o.n+'</b>: '+stName(o).toLowerCase()+'. '+(o.st==='pronto'?esc(stText(o)):''),[['Vedi',function(){me.go('lavori')}]]);
+  if(this.ui.tab==='lavori'||ev.t==='ext'){this.render(true)}else this.renderTabs();
+  if(this.layerType==='piece')this.openPiece(this.pcode);
+ }else{
+  if(ev.t==='new'&&o){this.flash=o.n;this.toast('Nuova richiesta <b>#'+o.n+'</b>: '+esc(o.c.name)+', '+count(o)+' pezzi.',[['Vedi',function(){me.go('oggi')}]])}
+  this.render(true);if(this.layerType==='piece')this.openPiece(this.pcode);
+ }
+};
+A.closeLayer=function(){
+ if(this.layerType==='info')restoreMoved();
+ if(this.layerType==='piece'&&/^#p=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ this.layer.innerHTML='';this.layer.classList.remove('on');this.layerType=null;de.classList.remove('lock');
+};
+A.openLayer=function(type,html){
+ if(this.layerType)this.closeLayer();
+ this.layerType=type;this.layer.innerHTML=html;this.layer.classList.add('on');if(!this.frame)de.classList.add('lock');
+};
+A.openPiece=function(code){
+ var m=/^(\d+)-(\d+)$/.exec(code||''),o=m&&find(+m[1]),pc=o&&pieces(o)[+m[2]-1];
+ if(!pc){this.toast('Il codice '+esc(code)+' non c\'è in questa demo.');return}
+ var i=ST.indexOf(o.st),nx=this.role==='bottega'?nextAct(o):'',id=this.uid+'pz';
+ var y=this.layerType==='piece'?($('.sheet',this.layer)||{}).scrollTop:0;
+ this.openLayer('piece','<div class="lay-bg" data-a="closepz"></div><section class="sheet pz" role="dialog" aria-modal="true" aria-labelledby="'+id+'"><div class="pz-h"><span class="tag tag--big">'+pc.code+'</span><button type="button" class="ib" data-a="closepz" aria-label="Chiudi">'+IC.close+'</button></div>'+
+ '<h3 class="h2" id="'+id+'">'+esc(CAT[pc.k].lab)+'</h3><p class="mut">'+esc(o.c.name)+', lavoro #'+o.n+' ('+count(o)+' pezzi)</p>'+knife(PP[i],PP[i])+
+ '<p class="pz-st" style="--c:var(--'+TC[o.st]+')"><i class="dot"></i><b>'+stName(o)+'</b></p><p class="pz-tx">'+(this.role==='cliente'?esc(stText(o)):whereWhen(o))+'</p>'+
+ (nx?'<button type="button" class="bst" data-a="adv" data-n="'+o.n+'" '+btnC(o)+'>'+nx+'</button>':'')+'</section>');
+ this.pcode=code;var sh=$('.sheet',this.layer);if(sh&&y)sh.scrollTop=y;
+ var c=$('.pz-h .ib',this.layer);c&&c.focus({preventScroll:true});
+};
+A.openWelcome=function(){
+ this.openLayer('welcome','<div class="lay-bg"></div><section class="sheet wl" role="dialog" aria-modal="true" aria-labelledby="wlT"><p class="wl-k">'+MARK+'<span>Demo di Umbra per artigiani affilatori</span></p>'+
+ '<h2 class="wl-h sharp" id="wlT">Una volta passava l\'arrotino. Adesso lo chiamano dal telefono.</h2><i class="edge" aria-hidden="true"></i>'+
+ '<p class="wl-p">È una web app vera: provala dai due lati. Quello che chiedi da cliente arriva in bottega, quello che segni in bottega lo vede il cliente.</p>'+
+ '<div class="wl-a"><button type="button" class="btn btn--big" data-a="wl" data-v="cliente">Comincia da cliente</button><button type="button" class="btn btn--big btn--line" data-a="wl" data-v="bottega">Entra in bottega</button></div>'+
+ '<p class="wl-f">Marchio «Filo Vivo», clienti e prezzi sono d\'esempio. <button type="button" class="lnk" data-a="info">Cosa c\'è dentro</button></p></section>');
+ sharpen($('.wl-h',this.layer));
+};
+A.openInfo=function(){
+ this.openLayer('info','<div class="inf" role="dialog" aria-modal="true" aria-labelledby="'+this.uid+'inf"><div class="inf-top"><span class="ap-brand">'+MARK+'<b>Filo Vivo</b></span><button type="button" class="ib" data-a="closeinf" aria-label="Chiudi">'+IC.close+'</button></div>'+
+ '<div class="inf-b"><p class="inf-k">Demo di Umbra per artigiani affilatori</p><h2 class="inf-h" id="'+this.uid+'inf">Cos\'è questa demo</h2><p>Una web app installabile, con il lato cliente e il lato bottega che condividono i dati in questo browser. Marchio «Filo Vivo», clienti, prezzi e indirizzi sono d\'esempio: al loro posto vanno i vostri.</p>'+
+ '<div class="inf-act"><button type="button" class="btn btn--big" data-a="install">'+(bip?'Installa l\'app':'Come si installa')+'</button><button type="button" class="btn btn--big btn--line" data-a="reset">Ricomincia la demo</button></div></div><div class="inf-s"></div></div>');
+ var box=$('.inf-s',this.layer);MOVED.forEach(function(m){box.appendChild(m.el)});
+ var sc=$('.inf',this.layer);sc&&sc.scrollTo(0,0);
+ var c=$('.inf-top .ib',this.layer);c&&c.focus({preventScroll:true});
+};
+A.install=function(){
+ if(bip){var p=bip;bip=null;de.classList.remove('can-install');p.prompt();return}
+ var steps=standalone?'<p>Sei già dentro l\'app installata: la trovi tra le icone del telefono.</p>':isIOS?'<ol><li>Tocca il tasto Condividi, il quadrato con la freccia.</li><li>Scegli «Aggiungi alla schermata Home».</li><li>Tocca «Aggiungi»: l\'icona di Filo Vivo resta con le altre app.</li></ol>':'<ol><li>Apri il menu del browser, i tre puntini.</li><li>Scegli «Installa app» oppure «Aggiungi a schermata Home».</li><li>Conferma: l\'icona di Filo Vivo resta con le altre app.</li></ol>';
+ this.openLayer('help','<div class="lay-bg" data-a="closepz"></div><section class="sheet hp" role="dialog" aria-modal="true" aria-labelledby="'+this.uid+'hp"><div class="pz-h"><h3 class="h2" id="'+this.uid+'hp">Tienila sul telefono</h3><button type="button" class="ib" data-a="closepz" aria-label="Chiudi">'+IC.close+'</button></div>'+steps+'<p>Senza store e senza account: si aggiorna da sola.</p></section>');
+};
+
+/* ---------- viste del cliente ---------- */
+function rowHtml(k,q,bump){
+ var c=CAT[k];
+ return'<li class="row'+(q?' has':'')+'" data-k="'+k+'"><span class="row-ic">'+ICB[c.ic]+'</span><span class="row-t"><b>'+c.n+'</b><small><em>'+eur(c.p)+'</em> a pezzo'+(c.s?', '+c.s:'')+'</small></span>'+
+ '<span class="stp">'+(q?'<button type="button" data-a="dec" data-k="'+k+'" aria-label="Togli: '+c.lab+'">'+IC.minus+'</button><output'+(bump?' class="bump"':'')+'>'+q+'</output>':'')+'<button type="button" data-a="inc" data-k="'+k+'" aria-label="Aggiungi: '+c.lab+(q?', ora '+q:'')+'">'+IC.plus+'</button></span></li>';
+}
+function cartN(u){return CK.reduce(function(a,k){return a+(u.cart[k]||0)},0)}
+function cartS(u){return CK.reduce(function(a,k){return a+(u.cart[k]||0)*CAT[k].p},0)}
+function cartHtml(u,appear){var n=cartN(u),s=cartS(u);if(!n)return'<div class="cart-0" hidden></div>';return'<div class="cart'+(appear?' cart--in':'')+'"><p><b>'+n+(n===1?' pezzo':' pezzi')+'</b><span>'+eur(s)+(s<25?', ritiro 4 €':', ritiro gratis')+'</span></p><button type="button" class="btn" data-a="step" data-v="2">Avanti</button></div>'}
+function vAff1(inst){
+ var u=inst.ui,h='<div class="cv"><header class="vh"><h2 class="h2" tabindex="-1">Cosa affiliamo?</h2><p class="mut">Prezzo a pezzo. Passiamo noi a ritirarle, oppure le porti in bottega.</p></header>';
+ h+='<div class="chips chips--4" role="group" aria-label="Per chi sono le lame">'+TK.map(function(t){return'<button type="button" class="chip" data-a="type" data-v="'+t+'" aria-pressed="'+(t===u.type)+'">'+TYPES[t].n+'</button>'}).join('')+'</div>';
+ var lo=lastMine();if(lo&&!cartN(u))h+='<button type="button" class="rep" data-a="repeat"><span>Come l\'ultima volta</span><small>'+esc(itemsText(lo.items))+'</small></button>';
+ GORD[u.type].forEach(function(g){h+='<section class="grp"><h3 class="grp-h">'+g+(GNOTE[g]?'<small>'+GNOTE[g]+'</small>':'')+'</h3><ul class="lst">'+CK.filter(function(k){return CAT[k].g===g}).map(function(k){return rowHtml(k,u.cart[k]||0)}).join('')+'</ul></section>'});
+ h+='<p class="note">Sci, pattini o lame particolari? Chiedi in bottega.</p>'+cartHtml(u);
+ return h+'</div>';
+}
+function fld(f,label,val,ac,ph,u){var e=u.err&&u.err.f===f;return'<label class="fld"><span>'+label+'</span><input data-f="'+f+'" value="'+esc(val)+'" autocomplete="'+ac+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(e?' aria-invalid="true"':'')+'>'+(e?'<span class="err">'+u.err.m+'</span>':'')+'</label>'}
+function vAff2(inst){
+ var u=inst.ui,days=nextDays(6),s=cartS(u),fee=feeFor(s,u.mode),biz=u.type!=='privato';
+ if(!u.day||days.indexOf(u.day)<0)u.day=days[0];
+ if(full(u.day,u.slot))u.slot='8–12';
+ var bk=backFor(u.day,u.slot,u.mode);
+ var h='<div class="cv"><button type="button" class="back" data-a="step" data-v="1">'+IC.back+'Lame</button><header class="vh"><h2 class="h2" tabindex="-1">Come ce le dai?</h2></header>';
+ h+='<div class="mode" role="group" aria-label="Ritiro o consegna in bottega"><button type="button" data-a="mode" data-v="ritiro" aria-pressed="'+(u.mode==='ritiro')+'"><b>Passate voi</b><small>ritiro e riconsegna a domicilio</small></button><button type="button" data-a="mode" data-v="bottega" aria-pressed="'+(u.mode==='bottega')+'"><b>Le porto io</b><small>in bottega, '+SHOP.addr+'</small></button></div>';
+ h+='<div class="flds">'+fld('name','Nome o insegna',u.name,'name','',u);
+ if(u.mode==='ritiro')h+=fld('addr','Indirizzo del ritiro',u.addr,'street-address','Via e numero',u)+fld('note','Citofono, piano, orari',u.note,'off','Es. citofono Ferri, 2° piano',u);
+ h+='</div><fieldset class="fs"><legend>'+(u.mode==='ritiro'?'Quando passiamo':'Quando le porti')+'</legend><div class="days">'+days.map(function(k){var x=day(k);return'<button type="button" class="dch" data-a="day" data-v="'+k+'" aria-pressed="'+(k===u.day)+'" aria-label="'+dlong(k)+'"><small>'+GG[x.getDay()]+'</small><b>'+x.getDate()+'</b></button>'}).join('')+'</div></fieldset>';
+ if(u.mode==='ritiro')h+='<fieldset class="fs"><legend>Fascia oraria</legend><div class="slots">'+SLOTS.map(function(sl){var fu=full(u.day,sl);return'<button type="button" class="chip" data-a="slot" data-v="'+sl+'" aria-pressed="'+(u.slot===sl&&!fu)+'"'+(fu?' disabled':'')+'>'+sl+(fu?'<small>pieno</small>':'')+'</button>'}).join('')+'</div></fieldset>';
+ if(biz&&u.mode==='ritiro')h+='<label class="chk"><input type="checkbox" data-f="rec"'+(u.rec?' checked':'')+'><span><b>Passaggio fisso</b><small>ogni 2 settimane, stesso giorno e fascia</small></span></label>';
+ var lines=CK.filter(function(k){return u.cart[k]}).map(function(k){var q=u.cart[k];return'<li><span>'+q+' '+(q===1?CAT[k].one:CAT[k].many)+'</span><span>'+eur(q*CAT[k].p)+'</span></li>'}).join('');
+ h+='<section class="recap" aria-label="Riepilogo"><h3 class="h3">Riepilogo</h3><ul>'+lines+(u.mode==='ritiro'?'<li><span>Ritiro e riconsegna'+(fee?'':', gratis da 25 €')+'</span><span>'+(fee?eur(fee):'0 €')+'</span></li>':'')+'</ul><p class="tot"><span>Totale</span><b>'+eur(s+fee)+'</b></p>'+
+ '<p class="mut">'+(u.mode==='ritiro'?'Te le riportiamo <b>'+dday(bk.day)+', '+bk.slot+'</b>. Paghi alla riconsegna, in contanti o con carta.':'Pronte da <b>'+dday(bk.day)+'</b>. Paghi quando le ritiri.')+'</p></section>';
+ h+='<button type="button" class="btn btn--big send" data-a="send">Invia la richiesta</button><p class="fine">In questa demo la richiesta resta nel browser e arriva al lato bottega.</p>';
+ return h+'</div>';
+}
+function vAff3(inst){
+ var o=find(inst.ui.done);if(!o){inst.ui.step=1;return vAff1(inst)}
+ var h='<div class="cv ok"><div class="okt" aria-hidden="true"><svg viewBox="0 0 200 150"><path d="M100 0C96 16 104 26 100 46" fill="none" stroke="#9C7B4E" stroke-width="1.6"/></svg><div class="okt-c"><small>Richiesta</small><b>#'+o.n+'</b></div></div>';
+ h+='<h2 class="h2" tabindex="-1">Richiesta arrivata in bottega</h2><p>'+(o.mode==='ritiro'?'Passiamo <b>'+rel(o.day)+', '+o.slot+'</b>, in '+esc(o.c.addr)+'.':'Portale in bottega <b>'+rel(o.day)+'</b>, in '+SHOP.addr+'.')+' Ogni lama avrà il suo cartellino: qui sotto i codici.</p>';
+ h+='<ul class="pcs">'+pieces(o).map(function(pc){return'<li><button type="button" class="tag" data-a="piece" data-v="'+pc.code+'">'+pc.code+'</button>'+esc(CAT[pc.k].lab)+'</li>'}).join('')+'</ul>';
+ h+='<button type="button" class="btn btn--big" data-a="tab" data-v="lavori">Segui il lavoro</button>';
+ if(!inst.frame)h+='<button type="button" class="btn btn--big btn--line" data-a="role" data-v="bottega">Guarda come arriva in bottega</button>';
+ return h+'</div>';
+}
+function tl(o){
+ var i=ST.indexOf(o.st);
+ return'<ol class="tl">'+[1,2,3,4].map(function(j){var s=ST[j],t=hist(o,s),sm=t?stamp(t):(j===4&&o.mode==='ritiro'?'previsto '+dsh(o.back.day)+', '+o.back.slot:(j===3&&o.mode==='bottega'?'da '+dsh(o.back.day):''));return'<li class="'+(j<=i?'on':'')+(j===i?' cur':'')+'" style="--c:var(--'+TC[s]+')"'+(j===i?' aria-current="step"':'')+'><span>'+stName(o,s)+'</span><small>'+sm+'</small></li>'}).join('')+'</ol>';
+}
+function jobCard(inst,o){
+ var i=ST.indexOf(o.st),prev=inst.cseen&&inst.cseen[o.n],from=prev?PP[ST.indexOf(prev)]:PP[i];
+ return'<article class="job" style="--c:var(--'+TC[o.st]+')"><header class="job-h"><span class="code">#'+o.n+'</span><span class="mut">'+(o.mode==='ritiro'?'ritiro del '+dsh(o.day):'in bottega dal '+dsh(o.day))+'</span></header>'+
+ '<h3 class="job-st"><i class="dot"></i>'+stName(o)+'</h3><p class="job-tx">'+esc(stText(o))+'</p>'+knife(PP[i],from)+tl(o)+
+ '<ul class="pcs">'+pieces(o).map(function(pc){return'<li><button type="button" class="tag" data-a="piece" data-v="'+pc.code+'" aria-label="Pezzo '+pc.code+'">'+pc.code+'</button>'+esc(CAT[pc.k].lab)+'</li>'}).join('')+'</ul>'+
+ '<p class="job-f"><span>'+count(o)+(count(o)===1?' pezzo':' pezzi')+(o.fee?', ritiro compreso':'')+'</span><b>'+eur(total(o))+'</b></p></article>';
+}
+function swHtml(w,title,sub){var on=!!S.pref['notify'+w];return'<button type="button" class="sw" role="switch" aria-checked="'+on+'" data-a="notify" data-v="'+w+'">'+IC.bell+'<span class="sw-t"><b>'+title+'</b><small>'+sub+'</small></span><i class="sw-k" aria-hidden="true"></i></button>'}
+function vLav(inst){
+ var mine=S.orders.filter(function(o){return o.mine}).sort(function(a,b){return b.n-a.n}),act=mine.filter(function(o){return o.st!=='consegnato'}),done=mine.filter(function(o){return o.st==='consegnato'});
+ var h='<div class="cv"><header class="vh"><h2 class="h2" tabindex="-1">I miei lavori</h2><p class="mut">Ogni lama ha il suo cartellino: qui vedi a che punto è.</p></header>'+swHtml('C','Avvisami quando è pronto','notifica sul telefono');
+ if(!act.length)h+='<div class="empty"><p>Nessun lavoro in corso.</p><button type="button" class="btn" data-a="tab" data-v="affila">Prepara una richiesta</button></div>';
+ act.forEach(function(o){h+=jobCard(inst,o)});
+ if(done.length)h+='<h3 class="h3 sub">Già riconsegnati</h3><ul class="past">'+done.map(function(o){return'<li><button type="button" data-a="piece" data-v="'+o.n+'-1"><span class="code">#'+o.n+'</span><span>'+esc(itemsText(o.items))+'</span><span>'+eur(total(o))+'</span></button></li>'}).join('')+'</ul>';
+ return h+'</div>';
+}
+function vBotC(inst){
+ return'<div class="cv"><header class="vh"><h2 class="h2" tabindex="-1">La bottega</h2><p class="mut">Filo Vivo, affilatura artigiana di coltelli, forbici e lame. Marchio e indirizzo d\'esempio.</p></header>'+
+ '<section class="card"><h3 class="h3">Dove siamo</h3><p>'+SHOP.addr+'</p><p class="mut">Ritiro e riconsegna in città e nei paesi vicini.</p></section>'+
+ '<section class="card"><h3 class="h3">Orari</h3><dl class="hours"><dt>Lun–ven</dt><dd>8:30–12:30, 15–19</dd><dt>Sabato</dt><dd>8:30–12:30</dd><dt>Domenica</dt><dd>chiuso</dd></dl></section>'+
+ '<section class="card"><h3 class="h3">Come funziona</h3><ol class="how"><li><span><b>Scegli le lame</b> dal listino, con il prezzo a pezzo.</span></li><li><span><b>Passiamo a ritirarle</b> nel giorno e nella fascia che vuoi, oppure le porti tu.</span></li><li><span><b>Te le riportiamo affilate</b>, ognuna col suo cartellino. Paghi alla riconsegna.</span></li></ol></section>'+
+ '<section class="card"><h3 class="h3">Tienila sul telefono</h3><p class="mut">Installala come un\'app: la ritrovi tra le icone e ti avvisa quando le lame sono pronte.</p><button type="button" class="btn" data-a="install">'+(bip?'Installa l\'app':'Come si installa')+'</button></section></div>';
+}
+
+/* ---------- viste della bottega ---------- */
+function ticket(inst,o){
+ var nx=nextAct(o);
+ return'<article class="tk'+(o.nuova?' is-new':'')+'" data-n="'+o.n+'"><div class="tk-s"><b>#'+o.n+'</b><span>'+count(o)+' pz</span>'+(o.rec?'<i>ogni 2 sett.</i>':'')+'</div>'+
+ '<div class="tk-b"><p class="tk-st"><i class="dot" style="--c:var(--'+TC[o.st]+')"></i>'+stName(o)+(o.nuova?'<em class="nw">Nuova</em>':'')+(o.mine?'<em class="dm">'+(inst.frame?'telefono a sinistra':'dal lato cliente')+'</em>':'')+'</p>'+
+ '<h4 class="tk-n">'+esc(o.c.name)+'<small>'+TYPES[o.c.type].n.toLowerCase()+'</small></h4><p class="tk-w">'+esc(itemsText(o.items))+'</p><p class="tk-q">'+whereWhen(o)+(o.c.note&&o.st==='richiesta'?'<br>'+esc(o.c.note):'')+'</p>'+
+ '<div class="tk-a">'+(nx?'<button type="button" class="bst" data-a="adv" data-n="'+o.n+'" '+btnC(o)+'>'+nx+'</button>':'')+'<button type="button" class="ib" data-a="lab" data-n="'+o.n+'" aria-label="Etichette del lavoro '+o.n+'">'+IC.qr+'</button>'+
+ (o.mode==='ritiro'&&o.st==='richiesta'?'<a class="ib" href="'+gmapsOne(o.c.addr)+'" target="_blank" rel="noopener" aria-label="Apri '+esc(o.c.addr)+' in Google Maps">'+IC.nav+'</a>':'')+'</div></div></article>';
+}
+function whenSort(o){return(o.st==='richiesta'?o.day+SLOTS.indexOf(o.slot):(o.back.day+SLOTS.indexOf(o.back.slot)))}
+function grp(inst,k,t,list,empty){return'<section class="tg" id="'+inst.uid+'-'+k+'"><h3 class="tg-h"><span>'+t+'</span><span class="mut">'+list.length+'</span></h3>'+(list.length?list.map(function(o){return ticket(inst,o)}).join(''):'<p class="empty-s">'+empty+'</p>')+'</section>'}
+function vOggi(inst){
+ var O=S.orders,by=function(a,b){return(b.nuova?1:0)-(a.nuova?1:0)||(whenSort(a)<whenSort(b)?-1:whenSort(a)>whenSort(b)?1:a.n-b.n)};
+ var rit=O.filter(function(o){return o.st==='richiesta'}).sort(by),ban=O.filter(function(o){return o.st==='ritirato'||o.st==='affilatura'}).sort(by),pro=O.filter(function(o){return o.st==='pronto'}).sort(by);
+ var due=O.filter(function(o){return o.st==='consegnato'&&!o.paid}).reduce(function(a,o){return a+total(o)},0);
+ var t0=new Date();t0.setHours(0,0,0,0);var dn=O.filter(function(o){return o.st==='consegnato'&&hist(o,'consegnato')>=t0.getTime()});
+ var c=function(k,t,n,col){return'<button type="button" data-a="jump" data-v="'+k+'" style="--c:var(--'+col+')"><b>'+n+'</b><span>'+t+'</span></button>'};
+ return'<div class="bv"><header class="vh"><p class="kick">'+(KT===K0?'Oggi':'Domani')+'</p><h2 class="h2" tabindex="-1">'+cap(dlong(K0))+'</h2>'+(KT!==K0?'<p class="warn">Oggi la bottega è chiusa: qui c\'è già il lavoro di '+GF[W0.getDay()]+'.</p>':'')+'</header>'+
+ '<div class="cnt">'+c('rit','da ritirare',rit.length,'t1')+c('ban','sul banco',ban.length,'t2')+c('pro','pronti',pro.length,'t3')+'<button type="button" data-a="tab" data-v="incassi" style="--c:var(--t4)"><b>'+eur(due)+'</b><span>da incassare</span></button></div>'+
+ swHtml('B','Avvisami delle nuove richieste','notifica su questo telefono')+
+ grp(inst,'rit','Da ritirare',rit,'Nessun ritiro in attesa.')+grp(inst,'ban','Sul banco',ban,'Banco libero.')+grp(inst,'pro','Pronti',pro,'Nessun lavoro pronto.')+
+ (dn.length?'<p class="done-l">Consegnati oggi: '+dn.map(function(o){return'#'+o.n}).join(', ')+'</p>':'')+'</div>';
+}
+function vGiro(inst){
+ var u=inst.ui,dk=u.giro==='1'?K1:K0,rt=plan(stopsFor(dk)),km=Math.max(1,Math.round(routeLen(rt)*.14)),todo=rt.filter(function(s){return!s.done}),mins=Math.round(km/22*60+todo.length*7);
+ var lab0=KT===K0?'Oggi':cap(dsh(K0)),lab1=K1===KTOM?'Domani':cap(dsh(K1));
+ var h='<div class="bv"><div class="vh2"><h2 class="h2" tabindex="-1">Giro</h2><div class="seg" role="group" aria-label="Giorno del giro"><button type="button" data-a="giro" data-v="0" aria-pressed="'+(u.giro!=='1')+'">'+lab0+'</button><button type="button" data-a="giro" data-v="1" aria-pressed="'+(u.giro==='1')+'">'+lab1+'</button></div></div>';
+ h+='<figure class="map">'+mapSvg(rt)+'<figcaption>Mappa schematica d\'esempio: le fermate sono in ordine di giro, per fascia oraria.</figcaption></figure>';
+ h+='<p class="gsum"><b>'+rt.length+(rt.length===1?' fermata':' fermate')+(todo.length<rt.length?', '+(rt.length-todo.length)+' fatte':'')+'</b><span>circa '+km+' km, '+(mins>=60?Math.floor(mins/60)+' h '+(mins%60)+' min':mins+' min')+'</span></p>';
+ var gm=gmapsRoute(rt);if(gm)h+='<a class="btn btn--line gbtn" href="'+gm+'" target="_blank" rel="noopener">'+IC.nav+'Apri il giro in Google Maps</a>';
+ h+='<ol class="stops">'+rt.map(function(s,i){var o=s.o,nx=s.rit?(o.st==='richiesta'?'Segna ritirato':''):(o.st==='pronto'?'Segna consegnato':''),wait=!s.rit&&(o.st==='ritirato'||o.st==='affilatura');
+  return'<li class="stop'+(s.done?' done':'')+'"><span class="num">'+(s.done?IC.check:i+1)+'</span><div class="stop-t"><b>'+esc(o.c.name)+'</b><small>'+esc(o.c.addr)+', '+s.slot+'</small><small>'+(s.rit?'Ritiro: '+count(o)+' pezzi':'Riconsegna: '+count(o)+' pezzi, '+eur(total(o))+(o.paid?' pagati':''))+'</small>'+(wait?'<small class="wn">Non ancora pronto: '+stName(o).toLowerCase()+'</small>':'')+(o.c.note&&!s.done?'<small>'+esc(o.c.note)+'</small>':'')+'</div>'+
+  (nx?'<button type="button" class="bst bst--s" data-a="adv" data-n="'+o.n+'" '+btnC(o)+'>'+nx+'</button>':'')+'</li>'}).join('')+'</ol>';
+ if(!rt.length)h+='<p class="empty-s">Nessuna fermata per questo giorno.</p>';
+ return h+'</div>';
+}
+function vEt(inst){
+ var u=inst.ui,cand=S.orders.filter(function(o){return o.st!=='consegnato'}).sort(function(a,b){return b.n-a.n}),sel=find(u.lab);
+ if(!sel||sel.st==='consegnato')sel=cand[0];if(!sel)return'<div class="bv"><h2 class="h2">Etichette</h2><p class="empty-s">Nessun lavoro aperto.</p></div>';
+ var pcs=pieces(sel);
+ return'<div class="bv"><header class="vh"><h2 class="h2" tabindex="-1">Etichette</h2><p class="mut">Una per pezzo. Il QR apre la scheda del pezzo: il cliente vede lo stato, voi lo cambiate con un tocco.</p></header>'+
+ '<div class="pick" role="group" aria-label="Lavoro da etichettare">'+cand.map(function(o){return'<button type="button" class="chip" data-a="labsel" data-n="'+o.n+'" aria-pressed="'+(o===sel)+'"><b>#'+o.n+'</b><small>'+esc(o.c.name)+'</small></button>'}).join('')+'</div>'+
+ '<div class="seg fmt" role="group" aria-label="Formato delle etichette"><button type="button" data-a="fmt" data-v="rotolo" aria-pressed="'+(u.fmt!=='a4')+'">Rotolo 62 × 29 mm</button><button type="button" data-a="fmt" data-v="a4" aria-pressed="'+(u.fmt==='a4')+'">Foglio A4, 24 per foglio</button></div>'+
+ '<div class="labs'+(u.fmt==='a4'?' a4':'')+'">'+pcs.map(function(pc){return labelHtml(sel,pc,'lab')}).join('')+'</div>'+
+ '<button type="button" class="btn btn--big" data-a="print" data-n="'+sel.n+'">'+IC.print+'Stampa '+pcs.length+(pcs.length===1?' etichetta':' etichette')+'</button></div>';
+}
+function vInc(inst){
+ var mp=KT.slice(0,7),sum=function(f){return S.pay.reduce(function(a,p){return a+(f(p)?p.amt:0)},0)};
+ var mon=new Date(T0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));var km=key(mon);
+ var kd=T0.getDay()===0?key(plusWork(T0,-1)):KT,tod=sum(function(p){return p.k===kd}),wk=sum(function(p){return p.k>=km&&p.k<=KT}),mo=sum(function(p){return p.k.slice(0,7)===mp});
+ var ds=[],x=new Date(T0);if(x.getDay()===0)x=plusWork(x,-1);for(var i=0;i<7;i++){ds.unshift(key(x));x=plusWork(x,-1)}
+ var vals=ds.map(function(k){return sum(function(p){return p.k===k})}),mx=Math.max(80,Math.max.apply(null,vals));
+ var bars=ds.map(function(k,i){var v=vals[i],hh=Math.round(v/mx*92),xx=6+i*46;return'<rect class="'+(k===kd?'b1':'b0')+'" x="'+xx+'" y="'+(112-hh)+'" width="32" height="'+Math.max(hh,2)+'" rx="4"/><text class="v" x="'+(xx+16)+'" y="'+(106-hh)+'">'+(v?Math.round(v):'')+'</text><text x="'+(xx+16)+'" y="130">'+dsh(k)+'</text>'}).join('');
+ var unpaid=S.orders.filter(function(o){return o.st==='consegnato'&&!o.paid});
+ var k30=key(new Date(T0.getTime()-30*864e5)),byT=TK.map(function(t){return[t,sum(function(p){return p.type===t&&p.k>k30})]}),tt=byT.reduce(function(a,b){return a+b[1]},0)||1;
+ var last=S.pay.slice().sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:b.n-a.n}).slice(0,6);
+ return'<div class="bv"><header class="vh"><h2 class="h2" tabindex="-1">Incassi</h2><p class="mut">Importi d\'esempio: con l\'app vera si riempiono da soli, a ogni consegna.</p></header>'+
+ '<div class="kpi"><div><b>'+eur(tod)+'</b><span>'+(kd===KT?'oggi':dday(kd))+'</span></div><div><b>'+eur(wk)+'</b><span>settimana</span></div><div><b>'+eur(mo)+'</b><span>'+MF[T0.getMonth()]+'</span></div></div>'+
+ '<figure class="bars"><svg viewBox="0 0 330 138" role="img" aria-label="Incassi degli ultimi sette giorni di lavoro">'+bars+'</svg></figure>'+
+ '<section class="sec"><h3 class="h3">Da incassare</h3>'+(unpaid.length?'<ul class="due">'+unpaid.map(function(o){return'<li><span><b>'+esc(o.c.name)+'</b><small>#'+o.n+', consegnato '+relS(key(new Date(hist(o,'consegnato'))))+'</small></span><span class="am">'+eur(total(o))+'</span><span class="pay"><button type="button" data-a="pay" data-n="'+o.n+'" data-v="contanti">Contanti</button><button type="button" data-a="pay" data-n="'+o.n+'" data-v="carta">Carta</button><button type="button" data-a="pay" data-n="'+o.n+'" data-v="bonifico">Bonifico</button></span></li>'}).join('')+'</ul>':'<p class="empty-s">Tutto incassato.</p>')+'</section>'+
+ '<section class="sec"><h3 class="h3">Per tipo di cliente, ultimi 30 giorni</h3><ul class="typ">'+byT.map(function(b){return'<li><span>'+TYPES[b[0]].n+'</span><i style="--w:'+Math.round(b[1]/tt*100)+'%"></i><span>'+eur(b[1])+'</span></li>'}).join('')+'</ul></section>'+
+ '<section class="sec"><h3 class="h3">Ultimi incassi</h3><ul class="last">'+last.map(function(p){return'<li><span>'+esc(p.who)+'<small>#'+p.n+', '+dsh(p.k)+', '+p.m+'</small></span><span>'+eur(p.amt)+'</span></li>'}).join('')+'</ul></section>'+
+ '<button type="button" class="btn btn--big csv" data-a="csv">'+IC.dl+'Scarica il mese in CSV</button></div>';
+}
+function exportCsv(){
+ var mp=KT.slice(0,7),rows=[['Data','Lavoro','Cliente','Tipo','Importo','Pagamento']].concat(S.pay.filter(function(p){return p.k.slice(0,7)===mp}).sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:a.n-b.n}).map(function(p){return[p.k.split('-').reverse().join('/'),p.n,p.who,TYPES[p.type].n,String(p.amt).replace('.',','),p.m]}));
+ var csv='﻿'+rows.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');
+ var a=d.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='incassi-filovivo-'+mp+'.csv';d.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+}
+
+/* ---------- titolo che si affila ---------- */
+function sharpen(el){
+ if(!el||el._sh)return;el._sh=1;
+ var txt=el.textContent.trim();
+ el.innerHTML='<span class="vh-only">'+esc(txt)+'</span><span aria-hidden="true">'+txt.split(' ').map(function(w){return'<span class="w">'+w.split('').map(function(c){return'<span class="ch">'+esc(c)+'</span>'}).join('')+'</span>'}).join(' ')+'</span>';
+ var go=function(){var r=el.getBoundingClientRect(),W=r.width||1;el.style.setProperty('--w',Math.round(W)+'px');$$('.ch',el).forEach(function(s){var b=s.getBoundingClientRect(),xx=b.left-r.left+b.width/2;s.style.setProperty('--d',Math.round(150+xx/W*1100)+'ms')});requestAnimationFrame(function(){el.classList.add('go')})};
+ (d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(go)});
+}
+
+/* ---------- scena con due telefoni ---------- */
+function layoutWire(){
+ var st=$('.st'),svg=$('#wireSvg');if(mode!=='stage'||!st||!svg)return;
+ var s=st.getBoundingClientRect(),a=$('#devC').getBoundingClientRect(),b=$('#devB').getBoundingClientRect();if(!a.width)return;
+ var x1=a.right-s.left,y1=a.top-s.top+a.height*.27,x2=b.left-s.left,y2=b.top-s.top+b.height*.27,dx=x2-x1,sag=Math.max(16,Math.min(54,dx*.42));
+ $('#wire').setAttribute('d','M'+x1+' '+y1+'C'+(x1+dx*.32)+' '+(y1+sag)+' '+(x1+dx*.68)+' '+(y2+sag)+' '+x2+' '+y2);
+ $('#wireA').setAttribute('cx',x1);$('#wireA').setAttribute('cy',y1);$('#wireB').setAttribute('cx',x2);$('#wireB').setAttribute('cy',y2);
+}
+var trav=0;
+function travel(dir,label,bg,ink){
+ var p=$('#wire'),g=$('#wtag');if(!p||!g||!p.getAttribute('d'))return;
+ var L=p.getTotalLength(),w=Math.max(56,label.length*7.4+22);
+ $('#wtagT').textContent=label;$('#wtagR').setAttribute('x',-w/2);$('#wtagR').setAttribute('width',w);g.style.setProperty('--wc',bg);g.style.setProperty('--wi',ink);
+ var dest=$(dir>0?'#devB':'#devC'),me=++trav;
+ function ping(){if(!dest)return;dest.style.setProperty('--pc',bg);dest.classList.remove('ping');void dest.offsetWidth;dest.classList.add('ping');setTimeout(function(){dest.classList.remove('ping')},1100)}
+ if(reduce){var pt=p.getPointAtLength(dir>0?L:0);g.setAttribute('transform','translate('+pt.x+' '+pt.y+')');g.classList.add('on');setTimeout(function(){if(me===trav)g.classList.remove('on')},1600);ping();return}
+ var t0=performance.now(),D=1050;g.classList.add('on');
+ (function f(now){var t=Math.min(1,(now-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,pt=p.getPointAtLength((dir>0?e:1-e)*L);
+  g.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');if(t<1&&me===trav)requestAnimationFrame(f);else if(me===trav){ping();setTimeout(function(){if(me===trav)g.classList.remove('on')},900)}})(t0);
+}
+function stageEvent(ev){
+ if(mode!=='stage'||!ev)return;
+ if(ev.t==='new')travel(1,'#'+ev.n,'#E8D49E','#2B2412');
+ if(ev.t==='st'&&!ev.undo){var o=find(ev.n);if(o&&o.mine){var c={ritirato:'#D3A94A',affilatura:'#A9652F',pronto:'#6A52BE',consegnato:'#2F5BAA'}[o.st];travel(-1,stName(o),c,o.st==='ritirato'?'#1E2427':'#FFFFFF')}}
+}
+
+/* ---------- sezioni spostate nel foglio «Cos'è questa demo» ---------- */
+var MOVED=['#dentro','#pwa','#chiavi','body>.u-end'].map(function(s){var el=$(s),ph=d.createComment('');el.parentNode.insertBefore(ph,el);return{el:el,ph:ph}});
+function restoreMoved(){MOVED.forEach(function(m){m.ph.parentNode.insertBefore(m.el,m.ph.nextSibling)})}
+
+/* ---------- modalità ---------- */
+var mq=matchMedia('(min-width:1100px)'),pq=matchMedia('print'),mode=null,printing=false;
+addEventListener('beforeprint',function(){printing=true});addEventListener('afterprint',function(){setTimeout(function(){printing=false;setMode()},300)});
+function setMode(){
+ if(printing||pq.matches)return;
+ var stage=!standalone&&Q.get('app')!=='1'&&mq.matches,m=stage?'stage':'solo';if(m===mode)return;
+ insts.slice().forEach(function(i){if(i.layerType)i.closeLayer();i.root.innerHTML='';i.root.className=''});insts.length=0;
+ mode=m;de.classList.toggle('is-stage',stage);de.classList.toggle('is-solo',!stage);
+ if(stage){new App($('#appC'),'cliente',true);new App($('#appB'),'bottega',true);requestAnimationFrame(layoutWire);de.setAttribute('data-role','cliente')}
+ else{var r=Q.get('ruolo')==='bottega'?'bottega':(S.pref.role||'cliente'),a=new App($('#solo'),r,false);route(a);if(!S.pref.welcome&&!location.hash)a.openWelcome()}
+}
+function route(a){
+ var h=location.hash.slice(1);if(!h)return;
+ if(/^p=\d+-\d+$/.test(h)){a.openPiece(h.slice(2));return}
+ var tabs=TABS[a.role].map(function(t){return t[0]});
+ if(tabs.indexOf(h)<0&&TABS[a.role==='cliente'?'bottega':'cliente'].some(function(t){return t[0]===h})){a.setRole(a.role==='cliente'?'bottega':'cliente')}
+ if(TABS[a.role].some(function(t){return t[0]===h}))a.go(h);
+}
+function resetDemo(){
+ var pref=S.pref;try{localStorage.removeItem(KEY)}catch(e){}S=seed();S.pref=pref;save();
+ insts.forEach(function(i){if(i.layerType)i.closeLayer();i.uis={};i.cseen=null;i.setRole(i.role);i.toast('Demo ricominciata: i dati d\'esempio sono come all\'inizio.')});
+ appBadge();
+}
+if(mq.addEventListener)mq.addEventListener('change',setMode);else if(mq.addListener)mq.addListener(setMode);
+addEventListener('resize',function(){requestAnimationFrame(layoutWire)});
+addEventListener('load',layoutWire);
+addEventListener('hashchange',function(){if(mode==='solo'&&insts[0])route(insts[0]);else if(insts[0]&&/^#p=/.test(location.hash))insts[0].openPiece(location.hash.slice(3))});
+addEventListener('storage',function(e){if(e.key!==KEY)return;try{var t=JSON.parse(e.newValue||'null');if(t&&t.v===1)S=t;else load()}catch(x){load()}insts.forEach(function(i){i.onEvent({t:'ext'})});appBadge()});
+d.addEventListener('click',function(e){var g=e.target.closest('[data-g]');if(!g)return;var a=g.getAttribute('data-g');
+ if(a==='reset')resetDemo();
+ if(a==='install'){if(bip){var p=bip;bip=null;de.classList.remove('can-install');p.prompt()}else{var s=$('#pwa');if(s&&window.U)U.scrollTo(s);else s&&s.scrollIntoView()}}});
+function net(){de.classList.toggle('is-off',!navigator.onLine)}
+addEventListener('online',net);addEventListener('offline',net);net();
+setInterval(function(){$$('.ap-clock').forEach(function(c){c.textContent=hm(Date.now())})},15000);
+$('#stBrand').innerHTML=MARK+'<b>Filo Vivo</b>';
+try{$('#stQr').innerHTML=qrSvg(base())}catch(e){}
+sharpen($('#hh'));
+setMode();appBadge();
+
+/* ---------- service worker: l'app funziona anche senza rete ---------- */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ addEventListener('load',function(){
+  navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(){return caches.open('filovivo-v1')}).then(function(c){return c.keys()}).then(function(k){if(k.length>=8)de.classList.add('sw-ok')}).catch(function(){});
+ });
+}
+window.FILOVIVO={S:function(){return S},insts:insts,mode:function(){return mode}};
+})();
+</script>
+</body>
+</html>
