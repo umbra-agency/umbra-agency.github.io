@@ -542,11 +542,12 @@ function login(k){if(!AG[k])return;ME=k;try{sessionStorage.setItem('idr-crm-me',
 function logout(){ME=null;try{sessionStorage.removeItem('idr-crm-me')}catch(e){}history.replaceState(null,'',location.pathname);$('#aip').hidden=true;render()}
 function saveLog(){const c=by(cur),F=LF,e=ES[F.es],er=$('#lfe');if(!c||!e)return;const ev={t:'log',c:c.id,by:ME,es:F.es,nota:S(F.nota,400)};
   if(e.q){const q=ts(F.d,F.o);if(!q){er.textContent='Manca il giorno.';return}ev.q=q}
+  else if(F.es==='nr'&&F.aq&&F.d){const q=ts(F.d,F.o);if(q)ev.q=q}
   if(e.sc){const s=ts(F.sc,'00:00');if(!s){er.textContent='Manca la scadenza dell\'incarico.';return}ev.sc=s;ev.ag2=S(F.ag2,50)}
   LF={};send(ev);render();const el=$('#det');if(el)el.classList.add('open');toast('Salvato in cronologia',c.nome+' · '+e.l+(ev.q?' · '+dt(ev.q):ev.sc?' · scade '+dl(ev.sc):''))}
 function aiFill(){const c=by(cur),F=LF,v=($('#lfn')||{}).value||'';F.nota=v;if(!v.trim()){F.ai='Scriva prima due parole su com\'è andata.';rDet();return}const r=leggi(c,v);
   if(!r){F.ai='Non ho riconosciuto un esito: lo tocchi lei qui sopra. La nota resta scritta.';rDet();return}
-  F.es=r.es;if(r.q){F.d=iso(r.q);F.o=hm(r.q)}else if(ES[r.es].q){F.d=iso(at(2));F.o='10:00'}if(r.sc)F.sc=iso(r.sc);
+  F.es=r.es;F.aq=r.es==='nr'&&!!r.q;if(r.q){F.d=iso(r.q);F.o=hm(r.q)}else if(ES[r.es].q){F.d=iso(at(2));F.o='10:00'}if(r.sc)F.sc=iso(r.sc);
   F.ai='<b>L\'AI ha capito:</b> '+E(ES[r.es].l)+(r.q&&(ES[r.es].q||r.es==='nr')?' · '+E(dt(r.q)):'')+(r.sc?' · scade '+E(dl(r.sc)):'')+'. Controlli e prema «Salva in cronologia».';rDet()}
 let rec=null;function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){LF.ai='Su questo browser la dettatura non c\'è: scriva la nota, oppure usi il microfono della tastiera del telefono.';rDet();return}
   if(rec){rec.stop();return}rec=new R();rec.lang='it-IT';rec.interimResults=false;rec.onresult=e=>{const i=$('#lfn');if(i){i.value=(i.value?i.value+' ':'')+e.results[0][0].transcript;LF.nota=i.value;aiFill()}};rec.onend=()=>{rec=null};rec.onerror=()=>{rec=null};try{rec.start();LF.ai='La ascolto: dica com\'è andata.';const p=$('#det .cap');if(p)p.textContent=LF.ai}catch(e){rec=null}}
@@ -561,7 +562,7 @@ function act(a,b,ev){const v=b.getAttribute('data-v'),id=b.getAttribute('data-id
   else if(a==='seg'){fK=v;fS='';cur=null;render()}
   else if(a==='open')open(id,tab==='cont');
   else if(a==='back'){const el=$('#det');if(el)el.classList.remove('open')}
-  else if(a==='es'){LF.es=LF.es===v?'':v;const e=ES[v];if(e.q&&!LF.d){LF.d=iso(at(v==='ri'?2:1));LF.o='10:00'}if(e.sc&&!LF.sc)LF.sc=iso(at(90));LF.nota=($('#lfn')||{}).value||LF.nota;LF.ai='';rDet()}
+  else if(a==='es'){LF.es=LF.es===v?'':v;LF.aq=0;const e=ES[v];if(e.q&&!LF.d){LF.d=iso(at(v==='ri'?2:1));LF.o='10:00'}if(e.sc&&!LF.sc)LF.sc=iso(at(90));LF.nota=($('#lfn')||{}).value||LF.nota;LF.ai='';rDet()}
   else if(a==='save')saveLog();else if(a==='ai1')aiFill();else if(a==='mic')mic();
   else if(a==='asg1'){const c=by(cur);send({t:'assign',c:cur,ag:b.getAttribute('data-ag'),by:ME});rer();toast('Assegnato',c.nome+' → '+AG[b.getAttribute('data-ag')].n+' Lo trova già nel suo accesso.')}
   else if(a==='new')sheetNew();
