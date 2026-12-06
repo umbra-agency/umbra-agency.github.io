@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>In Regola (nome provvisorio) · centro revisioni a Pomezia: quando scade la revisione e prenotazione su WhatsApp</title>
+<meta name="description" content="Scrivi targa e date: ti diciamo entro quando fare la revisione e prenoti il giorno su WhatsApp. Centro revisioni a Pomezia (RM).">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Tit;src:url(../lib/fonts/titillium-web-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Tit;src:url(../lib/fonts/titillium-web-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Tit;src:url(../lib/fonts/titillium-web-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Tit;src:url(../lib/fonts/titillium-web-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Sfx;src:url(../lib/fonts/sofia-sans-extra-condensed-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{
+  /* carta fredda da ufficio, inchiostro, viola da timbro; il blu solo sulla targa; tre colori di stato */
+  --paper:#EEF1EC; --paper2:#E3E8E2; --white:#FFFFFF; --ink:#16202A; --mut:#4A5661; --rule:rgba(22,32,42,.14); --line:#B7BFC5;
+  --stamp:#4A3A9A; --stamp2:#ECE9F7; --plate:#1F3F99; --ok:#17734B; --okbg:#DDEFE5; --warn:#8A5200; --warnbg:#F6DE9C; --ko:#B42E22; --kobg:#F7DEDA;
+  --t:Tit,"Titillium Web",system-ui,sans-serif; --x:Sfx,"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(18px,4.6vw,48px);
+}
+html{scroll-padding-top:80px}
+body{font:400 17px/1.55 var(--t);color:var(--ink);background:var(--paper)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.w{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* testata */
+.top{position:sticky;top:0;z-index:30;background:rgba(238,241,236,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.brand svg{width:32px;height:32px;flex:none}
+.brand b{display:block;font-weight:700;font-size:20px;line-height:1;letter-spacing:-.01em}
+.brand small{display:block;margin-top:3px;font-size:13px;line-height:1;color:var(--mut)}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.wa svg{width:18px;height:18px;flex:none}
+.wa:hover{background:#26323E}
+
+/* apertura: lo strumento è la pagina */
+.hero{padding:26px 0 60px}
+.hero__in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+h1{font-weight:700;font-size:clamp(40px,10.4vw,92px);line-height:.98;letter-spacing:-.028em;text-wrap:balance}
+.sub{margin-top:14px;font-size:18px;color:var(--mut);max-width:36ch}
+.sum{display:none}
+.sum p{max-width:40ch}
+.sum dl{margin-top:26px;display:grid;gap:0;border-top:1px solid var(--rule);max-width:440px}
+.sum dl div{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sum dt{font:700 30px/1 var(--x);color:var(--stamp)}
+.sum dd{margin:0;font-size:16px;color:var(--ink)}
+
+.tool{background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:18px 16px 20px;box-shadow:0 22px 48px -30px rgba(22,32,42,.45)}
+.lbl{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.plate-l{margin-bottom:8px}
+.plate{position:relative;display:flex;align-items:stretch;height:78px;border-radius:9px;background:#fff;border:2px solid #22262B;overflow:hidden}
+.plate::after{content:"";position:absolute;inset:3px;border:1px solid #D4D8DC;border-radius:6px;pointer-events:none}
+.band{flex:0 0 46px;background:var(--plate);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 0 8px;font:700 19px/1 var(--t);position:relative;z-index:1}
+.band svg{width:26px;height:26px}
+.band--r{flex-basis:28px;padding:0}
+.plate input{flex:1;min-width:0;width:100%;border:0;background:transparent;text-align:center;font:800 clamp(40px,12vw,52px)/1 var(--x);letter-spacing:.07em;text-transform:uppercase;color:#121417;padding:0 6px;position:relative;z-index:1}
+.plate input::placeholder{color:#B4BAC0}
+.plate input:focus,.plate input:focus-visible{outline:none}
+.plate:focus-within{outline:3px solid var(--stamp);outline-offset:3px}
+.hint{margin-top:8px;font-size:14px;line-height:1.45;color:var(--mut)}
+
+.f{margin-top:14px}
+.f__h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;min-height:28px}
+.sel{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+.hero{padding:22px 0 60px}
+select,.in{height:48px;width:100%;border:1px solid var(--line);border-radius:10px;background-color:#fff;padding:0 12px;font-size:17px;color:var(--ink)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2316202A' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer}
+select:disabled{opacity:.4;cursor:not-allowed}
+.chk{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:15.5px;cursor:pointer;color:var(--ink)}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--stamp)}
+
+/* il promemoria col timbro */
+.res{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.res__top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res__plate{font:800 26px/1 var(--x);letter-spacing:.07em}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-weight:600;font-size:14.5px;line-height:1.2}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.ko{background:var(--kobg);color:var(--ko)}
+.pill.ex{background:var(--paper2);color:var(--mut)}
+.stamp{display:block;width:min(92%,340px);height:auto;margin:14px auto 4px;transform:rotate(-4deg);color:var(--stamp)}
+.stamp.thump{animation:thump .55s cubic-bezier(.2,1.5,.45,1)}
+@keyframes thump{0%{transform:rotate(-4deg) scale(1.1);opacity:0}50%{opacity:1}100%{transform:rotate(-4deg) scale(1)}}
+.left{margin-top:6px;text-align:center;font-size:16px;color:var(--mut)}
+.left b{font:800 34px/1 var(--x);color:var(--ink);letter-spacing:.01em;margin-right:4px}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--paper);font-size:16px;line-height:1.5}
+.err{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--kobg);color:var(--ko);font-weight:600;font-size:16px}
+.err[hidden]{display:none}
+.acts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:10px;border:2px solid var(--stamp);background:var(--stamp);color:#fff;font:600 16.5px/1.2 var(--t);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#3D2F86;border-color:#3D2F86}
+.btn--o{background:transparent;color:var(--stamp)}
+.btn--o:hover{background:var(--stamp2);color:var(--stamp)}
+.btn svg{width:19px;height:19px;flex:none}
+.note{margin-top:12px;font-size:14px;color:var(--mut);line-height:1.45}
+
+/* sezioni */
+.sec{padding:64px 0;border-top:1px solid var(--rule)}
+.sec h2{font-weight:700;font-size:clamp(31px,6.6vw,54px);line-height:1.03;letter-spacing:-.022em;max-width:19ch;text-wrap:balance}
+.lead{margin-top:12px;color:var(--mut);max-width:56ch;font-size:17.5px}
+
+/* la regola */
+.tl{margin-top:34px;position:relative;display:grid;gap:0}
+.tl li{position:relative;padding:0 0 26px 34px}
+.tl li::before{content:"";position:absolute;left:8px;top:10px;bottom:-10px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl li.done::after{background:var(--ink)}
+.tl li.next::after{background:var(--stamp);border-color:var(--stamp);box-shadow:0 0 0 5px var(--stamp2)}
+.tl li.late::after{background:var(--ko);border-color:var(--ko);box-shadow:0 0 0 5px var(--kobg)}
+.tl li.later::after{border-style:dashed;border-color:var(--mut)}
+.tl .d{display:block;font:700 27px/1.05 var(--x);letter-spacing:.01em}
+.tl .k{display:block;margin-top:3px;font-size:16px;color:var(--mut)}
+.tl li.next .d{color:var(--stamp)}
+.tl li.late .d{color:var(--ko)}
+.qa{margin-top:22px;display:grid;gap:0;border-top:1px solid var(--rule)}
+.qa div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.qa dt{font-weight:700;font-size:18px;line-height:1.3}
+.qa dd{margin:5px 0 0;color:var(--mut);max-width:58ch}
+.scope{margin-top:18px;font-size:15px;color:var(--mut);max-width:62ch}
+
+/* prenotazione */
+.book{background:var(--white)}
+.book__in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.bk{min-width:0}
+.bk fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.bk legend{padding:0;margin-bottom:10px;font-weight:700;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:46px;padding:0 15px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:15.5px;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--stamp);outline-offset:2px}
+.opt input:disabled+span{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.days .opt{flex:none;scroll-snap-align:start}
+.days .opt span{flex-direction:column;justify-content:center;width:66px;height:74px;padding:0;gap:1px}
+.days .opt small{font-weight:400;font-size:13px;line-height:1}
+.days .opt b{font:800 28px/1 var(--x)}
+.days .opt input:checked+span small{color:#E3E8E2}
+.slots h3{font-weight:600;font-size:14.5px;color:var(--mut);margin:4px 0 8px}
+.slots h3+div{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.slots .opt span{justify-content:center;width:100%;padding:0;font:800 21px/1 var(--x);letter-spacing:.02em}
+.slots .opt{display:flex}
+.two{display:grid;gap:12px;margin-bottom:18px}
+.two label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.in{font-family:var(--t)}
+.in.pl{font:800 24px/1 var(--x);letter-spacing:.07em;text-transform:uppercase}
+.recap{margin:0 0 14px;padding:14px 16px;border-left:4px solid var(--stamp);background:var(--paper);border-radius:0 10px 10px 0;font-size:16px;white-space:pre-line}
+.btn--wa{width:100%;background:#1E7B4F;border-color:#1E7B4F}
+.chat{display:none}
+.chat__h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1F2A33;color:#fff;border-radius:16px 16px 0 0}
+.chat__h .av{width:40px;height:40px;border-radius:50%;background:var(--stamp);display:grid;place-items:center}
+.chat__h .av svg{width:26px;height:26px}
+.chat__h b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.chat__h small{display:block;font-size:13.5px;color:#C9D1D8}
+.chat__b{padding:22px 16px 24px;background:#E9E3D8 radial-gradient(rgba(22,32,42,.07) 1px,transparent 1.5px) 0 0/14px 14px;border-radius:0 0 16px 16px;min-height:220px}
+.bub{position:relative;margin-left:auto;max-width:92%;padding:10px 14px 12px;background:#DCF3D9;border-radius:12px 2px 12px 12px;font-size:16px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.chat__n{margin-top:10px;font-size:14px;color:var(--mut)}
+.btn--wa:hover{background:#176240;border-color:#176240}
+
+/* la linea */
+.lane-wrap{margin-top:34px;display:grid;grid-template-columns:54px 1fr;gap:18px}
+.lane{position:relative;border-radius:14px;background:#2A333C;overflow:hidden}
+.lane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:repeating-linear-gradient(#E8E2C8 0 16px,transparent 16px 34px);opacity:.75}
+.car{position:absolute;left:50%;top:0;width:34px;height:auto;margin-left:-17px;will-change:transform}
+.st{display:grid;gap:0}
+.st li{position:relative;padding:4px 0 26px}
+.st .n{display:inline-block;font:800 24px/1 var(--x);color:var(--mut);margin-right:8px;transition:color .3s}
+.st b{font-weight:700;font-size:19px;transition:color .3s}
+.st p{margin-top:4px;color:var(--mut);max-width:52ch}
+.st li.on .n{color:var(--stamp)}
+.js .st li:not(.on) b{color:#3A4651}
+.dur{margin-top:6px;font-size:15px;color:var(--mut)}
+
+/* esiti */
+.out{margin-top:34px;display:grid;gap:30px}
+.out div{display:grid;grid-template-columns:1fr;gap:12px;justify-items:start}
+.out h3 span{display:inline-block;padding:9px 14px 7px;border:3px double currentColor;border-radius:6px;font:800 25px/1 var(--x);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-4deg);filter:url(#ink)}
+.out .ok h3{color:var(--ok)}.out .warn h3{color:var(--warn)}.out .ko h3{color:var(--ko)}
+.out p{max-width:40ch}
+
+/* cosa portare */
+.bring{display:grid;gap:34px;margin-top:30px}
+.bring h3{font-weight:700;font-size:21px;margin-bottom:10px}
+.bring ul.dots li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--rule)}
+.bring ul.dots li::before{content:"";position:absolute;left:2px;top:20px;width:9px;height:9px;border-radius:2px;background:var(--stamp)}
+.check li{border-bottom:1px solid var(--rule)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;min-height:44px;cursor:pointer}
+.check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+.check input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(74,86,97,.5)}
+.cnt{margin-top:12px;font-weight:600;color:var(--ok)}
+
+/* tariffa, orari, dove */
+.info{display:grid;gap:30px;margin-top:30px}
+.info h3{font-weight:700;font-size:21px;margin-bottom:8px}
+.hrs{width:100%;border-collapse:collapse;font-size:16.5px}
+.hrs th,.hrs td{text-align:left;padding:9px 0;border-bottom:1px solid var(--rule);font-weight:400;vertical-align:top}
+.hrs th{width:44%;font-weight:600}
+.hrs tr.today th,.hrs tr.today td{font-weight:700}
+.hrs em{font-style:normal;font-weight:600;font-size:13px;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--stamp2);color:var(--stamp);vertical-align:2px}
+.info .btn{margin-top:14px}
+.small{font-size:15px;color:var(--mut);margin-top:8px}
+
+@media (min-width:700px){
+  .acts{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1.3fr}
+  .slots h3+div{grid-template-columns:repeat(6,1fr)}
+  .out{grid-template-columns:repeat(3,1fr);gap:40px}
+  .out div{grid-template-columns:1fr;align-items:start;gap:16px}
+  .bring{grid-template-columns:1fr 1fr;gap:48px}
+  .info{grid-template-columns:1.1fr 1fr 1fr;gap:40px}
+  .qa{grid-template-columns:1fr 1fr;column-gap:40px}
+  .days{flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+}
+@media (min-width:960px){
+  .hero{padding:60px 0 100px}
+  .hero__in{grid-template-columns:minmax(0,1fr) minmax(440px,500px);gap:clamp(48px,4.5vw,64px);align-items:start}
+  h1{font-size:clamp(54px,5.25vw,78px)}
+  .sum{display:block;margin-top:34px}
+  .tool{padding:24px 24px 26px}
+  .sec{padding:96px 0}
+  .book__in{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}
+  .book__in>div:first-child{position:sticky;top:100px;align-self:start}
+  .chat{display:block;margin-top:30px;max-width:440px}
+  .recap{display:none}
+  .tl{grid-template-columns:repeat(4,1fr);gap:0 18px;margin-top:44px}
+  .tl li{padding:34px 10px 0 0}
+  .tl li::before{left:0;right:-18px;top:8px;bottom:auto;width:auto;height:2px}
+  .tl li::after{left:0;top:2px}
+  .lane-wrap{grid-template-columns:64px minmax(0,640px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .stamp.thump{animation:none}
+  .opt span,.st .n,.st b{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per il vostro centro revisioni" data-note="Anteprima preparata da Umbra per il nuovo centro revisioni di Pomezia. «In Regola» è un nome provvisorio: con il nome vero si rifà in poco. Orari, giorni liberi, veicoli e durata sono d'esempio; il calcolo della scadenza segue la regola di legge (prima revisione a 4 anni dall'immatricolazione, poi ogni 2 anni, entro la fine del mese).">
+
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.35" result="a"/>
+    <feComposite in="SourceGraphic" in2="a" operator="in"/>
+  </filter>
+</defs></svg>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#" aria-label="In Regola, nome provvisorio: torna all'inizio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#4A3A9A" stroke-width="2.4" transform="rotate(-6 16 16)"/><path d="M9.5 16.5l4.4 4.3 8.6-9.6" fill="none" stroke="#4A3A9A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>In Regola</b><small>nome provvisorio</small></span>
+    </a>
+    <a class="wa" id="waTop" href="https://wa.me/393801862792"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3z"/></svg>Scrivici</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t1">
+  <div class="w hero__in">
+    <div>
+      <h1 id="t1"><span class="ln"><span class="li" style="--i:1">Quando scade</span></span><span class="ln"><span class="li" style="--i:2">la tua revisione?</span></span></h1>
+      <p class="sub fx" style="--i:3">Centro revisioni a Pomezia. Scrivi targa e date: ti diciamo entro quando farla.</p>
+      <div class="sum fx" style="--i:4">
+        <p>La regola è una sola, per auto, moto, ciclomotori e autocarri fino a 3,5 tonnellate.</p>
+        <dl>
+          <div><dt>4 anni</dt><dd>dalla prima immatricolazione, per la prima revisione.</dd></div>
+          <div><dt>2 anni</dt><dd>dal mese dell’ultima revisione, per tutte le altre.</dd></div>
+          <div><dt>Fine mese</dt><dd>conta il mese, non il giorno: c’è tempo fino all’ultimo.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="tool fx" style="--i:3" id="calc">
+      <label class="lbl plate-l" for="targa">Targa</label>
+      <div class="plate">
+        <span class="band" aria-hidden="true"><svg viewBox="0 0 26 26"><g fill="#F4D54A"><circle cx="13" cy="3.5" r="1.5"/><circle cx="17.75" cy="4.77" r="1.5"/><circle cx="21.23" cy="8.25" r="1.5"/><circle cx="22.5" cy="13" r="1.5"/><circle cx="21.23" cy="17.75" r="1.5"/><circle cx="17.75" cy="21.23" r="1.5"/><circle cx="13" cy="22.5" r="1.5"/><circle cx="8.25" cy="21.23" r="1.5"/><circle cx="4.77" cy="17.75" r="1.5"/><circle cx="3.5" cy="13" r="1.5"/><circle cx="4.77" cy="8.25" r="1.5"/><circle cx="8.25" cy="4.77" r="1.5"/></g></svg>I</span>
+        <input id="targa" name="targa" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AB 123 CD" aria-describedby="th">
+        <span class="band band--r" aria-hidden="true"></span>
+      </div>
+      <p class="hint" id="th">Serve solo per prenotare: la pagina non la salva.</p>
+
+      <div class="f">
+        <div class="f__h"><label class="lbl" for="rm">Prima immatricolazione</label></div>
+        <div class="sel"><select id="rm" aria-label="Mese di prima immatricolazione"></select><select id="ry" aria-label="Anno di prima immatricolazione"></select></div>
+      </div>
+      <div class="f">
+        <div class="f__h"><label class="lbl" for="lm">Ultima revisione</label><label class="chk"><input type="checkbox" id="mai"> mai fatta</label></div>
+        <div class="sel"><select id="lm" aria-label="Mese dell'ultima revisione"></select><select id="ly" aria-label="Anno dell'ultima revisione"></select></div>
+      </div>
+
+      <div class="res" aria-live="polite">
+        <div class="res__top"><span class="res__plate" id="rp">AB 123 CD</span><span class="pill ex" id="pill"><i></i><span id="pillT">Esempio: metti le tue date</span></span></div>
+        <svg class="stamp" id="stamp" viewBox="0 0 340 168" role="img" aria-labelledby="stampT">
+          <title id="stampT">Prossima revisione entro il 31 maggio 2027</title>
+          <g filter="url(#ink)" fill="none" stroke="currentColor">
+            <rect x="5" y="5" width="330" height="158" rx="12" stroke-width="5"/>
+            <rect x="15" y="15" width="310" height="138" rx="7" stroke-width="2"/>
+            <text id="sT" x="170" y="45" text-anchor="middle" fill="currentColor" stroke="none" font-family="Sfx, 'Sofia Sans Extra Condensed', sans-serif" font-weight="700" font-size="21" letter-spacing="2.6">PROSSIMA REVISIONE ENTRO IL</text>
+            <text id="sD" x="170" y="111" text-anchor="middle" fill="currentColor" stroke="none" font-family="Sfx, 'Sofia Sans Extra Condensed', sans-serif" font-weight="850" font-size="66" letter-spacing="1.5">31 MAG 2027</text>
+            <line x1="40" y1="124" x2="300" y2="124" stroke-width="2"/>
+            <text id="sS" x="170" y="145" text-anchor="middle" fill="currentColor" stroke="none" font-family="Sfx, 'Sofia Sans Extra Condensed', sans-serif" font-weight="800" font-size="19" letter-spacing="5">IN REGOLA</text>
+          </g>
+        </svg>
+        <p class="left" id="left"></p>
+        <p class="why" id="why"></p>
+        <p class="err" id="err" hidden></p>
+        <div class="acts">
+          <a class="btn" href="#prenota" id="goBook">Prenota la revisione</a>
+          <button class="btn btn--o" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>Metti nel calendario</button>
+        </div>
+        <p class="note" id="icsN">Il promemoria arriva sul calendario del telefono una settimana prima del mese di scadenza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="regola" aria-labelledby="t2">
+  <div class="w">
+    <h2 id="t2">La regola, in chiaro</h2>
+    <p class="lead">Prima revisione entro 4 anni dalla prima immatricolazione, poi ogni 2 anni. La scadenza cade sempre nello stesso mese dell’ultima volta, e vale fino all’ultimo giorno di quel mese. Ecco le tue date, una dopo l’altra.</p>
+    <ol class="tl" id="tl"></ol>
+    <dl class="qa">
+      <div><dt>Conta il mese, non il giorno</dt><dd>Se la scadenza è maggio, hai tempo fino al 31 maggio. Il giorno in cui hai fatto la revisione non cambia niente.</dd></div>
+      <div><dt>Se la fai prima, il conto riparte da lì</dt><dd>Puoi anticipare quando vuoi: la revisione successiva scade due anni dopo il mese in cui l’hai fatta davvero.</dd></div>
+      <div><dt>Dove trovo la data dell’ultima?</dt><dd>Sul tagliando adesivo attaccato alla carta di circolazione o al Documento Unico. Con la targa puoi verificarla anche sul Portale dell’Automobilista.</dd></div>
+      <div><dt>Taxi, NCC e ambulanze</dt><dd>Per questi veicoli la revisione si fa ogni anno: scrivici e ti diciamo la data.</dd></div>
+    </dl>
+    <p class="scope">Il calcolo vale per auto, moto, ciclomotori, quadricicli e autocarri fino a 3,5 tonnellate. Oltre le 3,5 tonnellate la revisione è annuale e si fa alla Motorizzazione.</p>
+  </div>
+</section>
+
+<section class="sec book" id="prenota" aria-labelledby="t3">
+  <div class="w book__in">
+    <div>
+      <h2 id="t3">Prenota la revisione</h2>
+      <p class="lead">Scegli giorno e ora: il messaggio WhatsApp si scrive da solo, con targa e scadenza. Ti rispondiamo per confermare l’orario.</p>
+      <div class="chat" aria-hidden="true">
+        <div class="chat__h"><span class="av"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="none" stroke="#fff" stroke-width="2.4" transform="rotate(-6 16 16)"/><path d="M10.5 16.5l3.8 3.7 7.4-8.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>In Regola</b><small>380 186 2792</small></span></div>
+        <div class="chat__b"><p class="bub" id="bub"></p></div>
+        <p class="chat__n">Questo è il messaggio che parte quando premi il pulsante.</p>
+      </div>
+    </div>
+    <form class="bk" id="bk" novalidate>
+      <fieldset>
+        <legend>Che veicolo porti</legend>
+        <div class="chips" id="veh"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Giorno</legend>
+        <div class="days" id="days" data-native></div>
+      </fieldset>
+      <fieldset class="slots">
+        <legend>Ora</legend>
+        <div id="slots"></div>
+      </fieldset>
+      <div class="two">
+        <label>Targa<input class="in pl" id="targa2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AB 123 CD"></label>
+        <label>Il tuo nome<input class="in" id="nome" autocomplete="name" placeholder="Nome e cognome"></label>
+      </div>
+      <p class="recap" id="recap" aria-live="polite"></p>
+      <a class="btn btn--wa" id="send" href="https://wa.me/393801862792"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9z"/></svg>Manda la prenotazione su WhatsApp</a>
+      <p class="err" id="bkErr" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="linea" aria-labelledby="t4">
+  <div class="w">
+    <h2 id="t4">Cosa succede in linea</h2>
+    <p class="lead">La revisione è un percorso fisso, uguale per tutti: il veicolo passa da una postazione all’altra e alla fine sai com’è andata.</p>
+    <div class="lane-wrap">
+      <div class="lane" id="lane" aria-hidden="true">
+        <svg class="car" id="car" viewBox="0 0 34 62"><rect x="2" y="2" width="30" height="58" rx="10" fill="#EEF1EC"/><rect x="6" y="14" width="22" height="11" rx="3" fill="#5E6B77"/><rect x="6" y="40" width="22" height="9" rx="3" fill="#5E6B77"/><rect x="7" y="27" width="20" height="11" rx="2" fill="#D3D9D2"/><rect x="5" y="3.5" width="6" height="3" rx="1.5" fill="#F4D54A"/><rect x="23" y="3.5" width="6" height="3" rx="1.5" fill="#F4D54A"/><rect x="5" y="56" width="6" height="2.5" rx="1.2" fill="#C8473A"/><rect x="23" y="56" width="6" height="2.5" rx="1.2" fill="#C8473A"/></svg>
+      </div>
+      <ol class="st" id="st">
+        <li><span class="n">1</span><b>Documenti e telaio</b><p>Controlliamo che targa, numero di telaio e carta di circolazione corrispondano.</p></li>
+        <li><span class="n">2</span><b>Luci, vetri e specchi</b><p>Fari e loro regolazione, frecce, stop, luce della targa; parabrezza, tergicristalli e specchietti.</p></li>
+        <li><span class="n">3</span><b>Freni</b><p>Sul banco a rulli misuriamo la frenata ruota per ruota, compreso il freno di stazionamento.</p></li>
+        <li><span class="n">4</span><b>Sterzo, sospensioni e gomme</b><p>Sulla pedana prova giochi controlliamo sterzo, giunti e ammortizzatori; poi battistrada e stato delle gomme.</p></li>
+        <li><span class="n">5</span><b>Gas di scarico</b><p>Con l’analizzatore per i motori a benzina o l’opacimetro per i diesel misuriamo le emissioni.</p></li>
+        <li><span class="n">6</span><b>Esito e certificato</b><p>Ti diciamo subito com’è andata, aggiorniamo il tagliando e ti diamo il certificato, con i chilometri registrati.</p></li>
+      </ol>
+    </div>
+    <p class="dur">In linea si resta in genere meno di un’ora (tempo d’esempio: dipende dal veicolo).</p>
+  </div>
+</section>
+
+<section class="sec" id="esiti" aria-labelledby="t5">
+  <div class="w">
+    <h2 id="t5">I tre esiti possibili</h2>
+    <p class="lead">Alla fine della linea l’esito viene scritto sul certificato. Sono solo tre, e ognuno dice cosa puoi fare dopo.</p>
+    <div class="out">
+      <div class="ok"><h3><span>Regolare</span></h3><p>Tutto a posto: circoli fino alla prossima scadenza, fra due anni nello stesso mese.</p></div>
+      <div class="warn"><h3><span>Ripetere</span></h3><p>Ci sono difetti da sistemare. Puoi circolare, ma la revisione va ripetuta entro un mese.</p></div>
+      <div class="ko"><h3><span>Sospeso</span></h3><p>Difetti gravi: il veicolo non può circolare finché non è riparato e ricontrollato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="portare" aria-labelledby="t6">
+  <div class="w">
+    <h2 id="t6">Cosa portare, e cosa guardare prima</h2>
+    <div class="bring">
+      <div>
+        <h3>Da portare</h3>
+        <ul class="dots">
+          <li>La carta di circolazione o il Documento Unico del veicolo.</li>
+          <li>Il veicolo, con targa e numero di telaio leggibili.</li>
+          <li>Il pagamento della tariffa, con carta o in contanti (modalità d’esempio).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Prima di venire, controlla</h3>
+        <ul class="check" id="check">
+          <li><label><input type="checkbox"><span>Tutte le luci accese: anabbaglianti, abbaglianti, frecce, stop, retromarcia e luce della targa.</span></label></li>
+          <li><label><input type="checkbox"><span>Spazzole dei tergicristalli e liquido lavavetri.</span></label></li>
+          <li><label><input type="checkbox"><span>Gomme: battistrada di almeno 1,6 mm sull’auto, nessun taglio sui fianchi.</span></label></li>
+          <li><label><input type="checkbox"><span>Clacson e cinture di sicurezza.</span></label></li>
+          <li><label><input type="checkbox"><span>Spie del cruscotto spente a motore acceso: motore, airbag, ABS.</span></label></li>
+          <li><label><input type="checkbox"><span>Parabrezza senza crepe davanti a chi guida.</span></label></li>
+        </ul>
+        <p class="cnt" id="cnt" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="info" aria-labelledby="t7">
+  <div class="w">
+    <h2 id="t7">Tariffa, orari e dove siamo</h2>
+    <div class="info">
+      <div>
+        <h3>Tariffa ministeriale</h3>
+        <p>Il prezzo della revisione è fissato per legge dal Ministero ed è lo stesso in tutti i centri autorizzati. Lo trovi esposto in accettazione e te lo confermiamo anche su WhatsApp.</p>
+      </div>
+      <div>
+        <h3>Orari</h3>
+        <table class="hrs" id="hrs">
+          <caption class="sr">Orari d’esempio</caption>
+          <tbody>
+            <tr data-d="1,2,3,4,5"><th scope="row">Lunedì–venerdì</th><td>8:30–12:30<br>14:30–18:30</td></tr>
+            <tr data-d="6"><th scope="row">Sabato</th><td>8:30–12:30</td></tr>
+            <tr data-d="0"><th scope="row">Domenica</th><td>Chiuso</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Orari d’esempio. Chiuso nei giorni festivi.</p>
+      </div>
+      <div>
+        <h3>Dove</h3>
+        <p>Pomezia (RM). L’indirizzo preciso arriva con l’apertura: lo scriviamo qui con la mappa e le indicazioni dalla Pontina.</p>
+        <a class="btn" id="waInfo" href="https://wa.me/393801862792">Scrivici su WhatsApp</a>
+        <p class="small">WhatsApp e telefono: <a href="tel:+393801862792">380 186 2792</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del vostro centro revisioni, con la scadenza che si calcola da sola.</h2>
+    <ul>
+      <li><b>Sito su misura</b>Calcolo della scadenza, linea di revisione, esiti e orari, pensato prima di tutto per il telefono.</li>
+      <li><b>Prenotazioni su WhatsApp</b>Giorno, ora, targa e scadenza arrivano già scritti nel messaggio: nessun modulo da leggere.</li>
+      <li><b>Contenuti aggiornabili</b>Orari, chiusure, veicoli accettati e indirizzo si cambiano senza toccare il resto.</li>
+      <li><b>Nome e logo</b>Con il nome vero la pagina si rifà in poco; il logo, se serve, lo disegniamo noi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra. «In Regola» è un nome provvisorio; orari, giorni liberi, veicoli e durata sono d’esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var WA='393801862792';
+  var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var MB=['GEN','FEB','MAR','APR','MAG','GIU','LUG','AGO','SET','OTT','NOV','DIC'];
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+  var GB=['dom','lun','mar','mer','gio','ven','sab'];
+  var now=new Date(),Y=now.getFullYear(),M=now.getMonth()+1;
+  var today=new Date(Y,now.getMonth(),now.getDate());
+  var touched=false;
+
+  /* --- campi --- */
+  function fillMonths(sel,def){sel.innerHTML=MESI.map(function(m,i){return '<option value="'+(i+1)+'"'+(i+1===def?' selected':'')+'>'+m.charAt(0).toUpperCase()+m.slice(1)+'</option>'}).join('')}
+  function fillYears(sel,from,def){var h='';for(var y=Y;y>=from;y--)h+='<option'+(y===def?' selected':'')+'>'+y+'</option>';sel.innerHTML=h}
+  fillMonths($('rm'),5);fillYears($('ry'),1960,2021);
+  fillMonths($('lm'),5);fillYears($('ly'),1980,2025);
+
+  function cleanPlate(v){return (v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
+  function showPlate(p){if(!p)return '';if(/^[A-Z]{2}\d{3}[A-Z]{2}$/.test(p))return p.slice(0,2)+' '+p.slice(2,5)+' '+p.slice(5);if(/^[A-Z]{2}\d{5}$/.test(p))return p.slice(0,2)+' '+p.slice(2);return p}
+  function ym(y,m){return y*12+(m-1)}
+  function fromYm(n){return {y:Math.floor(n/12),m:n%12+1}}
+  function lastDay(o){return new Date(o.y,o.m,0)}
+  function lbl(o){return MESI[o.m-1]+' '+o.y}
+  function endLbl(o){return lastDay(o).getDate()+' '+MESI[o.m-1]+' '+o.y}
+
+  /* --- il calcolo: 4 anni dall'immatricolazione, poi 2 dal mese dell'ultima --- */
+  var S={};
+  function calc(){
+    var reg={y:+$('ry').value,m:+$('rm').value},mai=$('mai').checked,last=mai?null:{y:+$('ly').value,m:+$('lm').value};
+    var err='';
+    if(ym(reg.y,reg.m)>ym(Y,M))err='La prima immatricolazione è nel futuro: controlla mese e anno.';
+    else if(last&&ym(last.y,last.m)>ym(Y,M))err='L’ultima revisione è nel futuro: controlla mese e anno.';
+    else if(last&&ym(last.y,last.m)<ym(reg.y,reg.m))err='L’ultima revisione risulta prima dell’immatricolazione: controlla le due date.';
+    var due=last?fromYm(ym(last.y,last.m)+24):fromYm(ym(reg.y,reg.m)+48);
+    var days=Math.round((lastDay(due)-today)/864e5);
+    var st=days<0?'ko':days<=60?'warn':'ok';
+    S={reg:reg,last:last,due:due,days:days,st:st,err:err,plate:cleanPlate($('targa').value)};
+    return S;
+  }
+  function why(s){
+    var r;
+    if(s.last){
+      r='L’ultima revisione è di '+lbl(s.last)+': la prossima va fatta entro il '+endLbl(s.due)+', due anni dopo, nello stesso mese.';
+    }else{
+      r='Prima immatricolazione a '+lbl(s.reg)+': la prima revisione va fatta entro il '+endLbl(s.due)+', quattro anni dopo, nello stesso mese.';
+      if(s.days<0)r='Prima immatricolazione a '+lbl(s.reg)+': la prima revisione andava fatta entro il '+endLbl(s.due)+'. Se non l’hai ancora fatta, è scaduta.';
+    }
+    if(s.last&&s.days<0)r='L’ultima revisione è di '+lbl(s.last)+': la successiva andava fatta entro il '+endLbl(s.due)+', quindi è scaduta.';
+    return r;
+  }
+  var stampEl=$('stamp');
+  function render(anim){
+    var s=calc(),hasErr=!!s.err;
+    $('err').hidden=!hasErr;$('err').textContent=s.err;
+    stampEl.style.display=hasErr?'none':'';$('left').style.display=hasErr?'none':'';$('why').style.display=hasErr?'none':'';
+    ['lm','ly'].forEach(function(id){$(id).disabled=$('mai').checked});
+    $('rp').textContent=showPlate(s.plate)||'AB 123 CD';
+    var pill=$('pill');
+    if(hasErr){pill.className='pill ko';$('pillT').textContent='Date da controllare';$('ics').style.display='none';$('icsN').style.display='none';renderTl(null);recap();return}
+    var d=lastDay(s.due);
+    $('sD').textContent=d.getDate()+' '+MB[s.due.m-1]+' '+s.due.y;
+    $('sS').textContent=s.st==='ok'?'IN REGOLA':s.st==='warn'?'IN SCADENZA':'SCADUTA';
+    $('sT').textContent=s.days<0?'ANDAVA FATTA ENTRO IL':'PROSSIMA REVISIONE ENTRO IL';
+    $('stampT').textContent=(s.days<0?'Revisione scaduta il ':'Prossima revisione entro il ')+endLbl(s.due);
+    stampEl.style.color=s.st==='ok'?'var(--stamp)':s.st==='warn'?'#9A5B00':'var(--ko)';
+    if(!touched){pill.className='pill ex';$('pillT').textContent='Esempio: metti le tue date'}
+    else{pill.className='pill '+s.st;$('pillT').textContent=s.st==='ok'?'In regola':s.st==='warn'?'In scadenza':'Scaduta'}
+    var L=$('left');
+    if(s.days<0){var late=-s.days,mf=ym(Y,M)-ym(s.due.y,s.due.m)-1;
+      L.innerHTML='Scaduta da <b>'+(mf>=1?mf:late)+'</b> '+(mf>=1?(mf===1?'mese':'mesi'):(late===1?'giorno':'giorni'))+': prenota il primo giorno libero.'}
+    else if(s.days===0)L.innerHTML='<b>Oggi</b> è l’ultimo giorno utile.';
+    else L.innerHTML='Mancano <b>'+s.days+'</b> '+(s.days===1?'giorno':'giorni');
+    $('why').textContent=why(s);
+    $('ics').style.display=s.days<0?'none':'';$('icsN').style.display=s.days<0?'none':'';
+    if(anim&&!U.reduce){stampEl.classList.remove('thump');void stampEl.getBoundingClientRect();stampEl.classList.add('thump')}
+    renderTl(s);recap();
+  }
+
+  /* --- linea del tempo con le date di chi scrive --- */
+  function renderTl(s){
+    var tl=$('tl');
+    if(!s){tl.innerHTML='<li class="late"><span class="d">Date da controllare</span><span class="k">Correggi le date in alto e la linea del tempo si aggiorna.</span></li>';return}
+    var it=[{d:lbl(s.reg),k:'Prima immatricolazione',c:'done'}];
+    if(s.last){it.push({d:lbl(s.last),k:'Ultima revisione fatta',c:'done'})}
+    it.push({d:'entro il '+endLbl(s.due),k:s.days<0?'Scaduta: va fatta subito':s.last?'Prossima revisione, 2 anni dopo l’ultima':'Prima revisione, 4 anni dopo l’immatricolazione',c:s.days<0?'late':'next'});
+    if(s.days<0){
+      var nowYm={y:Y,m:M},n0=fromYm(ym(Y,M)+24);
+      it.push({d:lbl(n0),k:'La successiva, se la fai adesso, a '+lbl(nowYm),c:'later'});
+    }else{
+      var n2=fromYm(ym(s.due.y,s.due.m)+24);
+      it.push({d:lbl(n2),k:'Quella dopo, se fai la revisione nel mese di scadenza',c:'later'});
+      if(it.length<4){var n3=fromYm(ym(n2.y,n2.m)+24);it.push({d:lbl(n3),k:'E poi ogni due anni, sempre così',c:'later'})}
+    }
+    tl.innerHTML=it.map(function(x){return '<li class="'+x.c+'"><span class="d">'+x.d.charAt(0).toUpperCase()+x.d.slice(1)+'</span><span class="k">'+x.k+'</span></li>'}).join('');
+  }
+
+  ['rm','ry','lm','ly','mai'].forEach(function(id){$(id).addEventListener('change',function(){touched=true;render(true)})});
+  $('targa').addEventListener('input',function(){var c=cleanPlate(this.value);if(this.value!==c)this.value=c;$('targa2').value=c;render(false)});
+  $('targa2').addEventListener('input',function(){var c=cleanPlate(this.value);if(this.value!==c)this.value=c;$('targa').value=c;render(false)});
+
+  /* --- promemoria .ics --- */
+  function pad(n){return (n<10?'0':'')+n}
+  $('ics').addEventListener('click',function(){
+    var s=calc();if(s.err||s.days<0)return;
+    var p=showPlate(s.plate)||'del veicolo',st=s.due.y+pad(s.due.m)+'01',nx=new Date(s.due.y,s.due.m-1,2),en=nx.getFullYear()+pad(nx.getMonth()+1)+pad(nx.getDate());
+    var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    var txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Centro revisioni Pomezia//Promemoria//IT','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:revisione-'+(s.plate||'veicolo')+'-'+st+'@revisioni-pomezia','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+st,'DTEND;VALUE=DATE:'+en,
+      'SUMMARY:Revisione '+p+': scade a fine '+MESI[s.due.m-1]+' '+s.due.y,
+      'DESCRIPTION:Va fatta entro il '+endLbl(s.due)+'. Prenota su WhatsApp: https://wa.me/'+WA,
+      'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Revisione in scadenza','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='revisione-'+(s.plate||'veicolo').toLowerCase()+'.ics';
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  });
+
+  /* --- prenotazione --- */
+  var VEH=['Auto','Moto','Ciclomotore','Quadriciclo','Autocarro fino a 3,5 t'];
+  $('veh').innerHTML=VEH.map(function(v,i){return '<label class="opt"><input type="radio" name="veh" value="'+v+'"'+(i===0?' checked':'')+'><span>'+v+'</span></label>'}).join('');
+  function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+  function holiday(d){var k=pad(d.getMonth()+1)+'-'+pad(d.getDate());if(['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'].indexOf(k)>=0)return true;var e=easter(d.getFullYear());e.setDate(e.getDate()+1);return e.getMonth()===d.getMonth()&&e.getDate()===d.getDate()}
+  function slotsFor(d){var w=d.getDay(),am=['08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00'],pm=['14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];return w===6?{am:am,pm:[]}:{am:am,pm:pm}}
+  var days=[];
+  (function(){var d=new Date(today);for(var i=0;days.length<12&&i<40;i++){if(d.getDay()!==0&&!holiday(d)){var sl=slotsFor(d),all=sl.am.concat(sl.pm);
+      if(i>0||all.some(function(t){var p=t.split(':');return +p[0]*60+ +p[1]>now.getHours()*60+now.getMinutes()+60}))days.push(new Date(d))}d.setDate(d.getDate()+1)}})();
+  function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  $('days').innerHTML=days.map(function(d,i){return '<label class="opt"><input type="radio" name="day" value="'+key(d)+'"'+(i===0?' checked':'')+'><span><small>'+GB[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+MB[d.getMonth()].toLowerCase()+'</small></span></label>'}).join('');
+  function curDay(){var v=(document.querySelector('input[name=day]:checked')||{}).value;for(var i=0;i<days.length;i++)if(key(days[i])===v)return days[i];return days[0]}
+  function renderSlots(){
+    var d=curDay(),sl=slotsFor(d),isToday=key(d)===key(today),lim=now.getHours()*60+now.getMinutes()+60,prev=(document.querySelector('input[name=slot]:checked')||{}).value;
+    function grp(name,arr){if(!arr.length)return '';return '<h3>'+name+'</h3><div>'+arr.map(function(t){var p=t.split(':'),off=isToday&&(+p[0]*60+ +p[1])<=lim;return '<label class="opt"><input type="radio" name="slot" value="'+t+'"'+(off?' disabled':'')+(t===prev&&!off?' checked':'')+'><span>'+t+'</span></label>'}).join('')+'</div>'}
+    $('slots').innerHTML=grp('Mattina',sl.am)+grp('Pomeriggio',sl.pm)+(sl.pm.length?'':'<p class="small">Il sabato solo la mattina.</p>');
+  }
+  renderSlots();
+  $('days').addEventListener('change',function(){renderSlots();recap()});
+  $('bk').addEventListener('change',recap);$('nome').addEventListener('input',recap);
+  function fmtDay(d){return GG[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]}
+  function msg(){
+    var s=S,d=curDay(),t=(document.querySelector('input[name=slot]:checked')||{}).value,v=(document.querySelector('input[name=veh]:checked')||{}).value,n=$('nome').value.trim(),p=showPlate(s.plate);
+    var lines=['Buongiorno, vorrei prenotare la revisione.','Veicolo: '+v.toLowerCase()+(p?', targa '+p:'')];
+    if(!s.err)lines.push(s.days<0?'Scadenza: era entro il '+endLbl(s.due)+' (scaduta)':'Scadenza: entro il '+endLbl(s.due));
+    lines.push('Giorno: '+fmtDay(d)+(t?', alle '+t:''));
+    if(n)lines.push('Nome: '+n);
+    return {text:lines.join('\n'),ok:!!t&&!!n&&!!p,t:t,n:n,p:p};
+  }
+  function recap(){var m=msg();$('recap').textContent=m.text;$('bub').textContent=m.text;$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m.text);$('bkErr').hidden=true}
+  $('send').addEventListener('click',function(e){var m=msg(),miss=[];if(!m.p)miss.push('la targa');if(!m.t)miss.push('l’ora');if(!m.n)miss.push('il tuo nome');
+    if(miss.length){e.preventDefault();var er=$('bkErr');er.hidden=false;er.textContent=(miss.length>1?'Mancano ':'Manca ')+miss.join(', ').replace(/, ([^,]*)$/,' e $1')+': completa e riprova.';
+      var f=!m.p?$('targa2'):!m.t?document.querySelector('input[name=slot]:not(:disabled)'):$('nome');if(f)f.focus()}});
+  $('goBook').addEventListener('click',function(){setTimeout(function(){if(!$('targa2').value)$('targa2').focus({preventScroll:true})},900)});
+
+  /* --- WhatsApp generici --- */
+  var hello='https://wa.me/'+WA+'?text='+encodeURIComponent('Buongiorno, vorrei un’informazione sulla revisione.');
+  $('waTop').href=hello;$('waInfo').href=hello;
+
+  /* --- controlli prima di venire --- */
+  var cb=[].slice.call(document.querySelectorAll('#check input'));
+  function cnt(){var n=cb.filter(function(c){return c.checked}).length;$('cnt').textContent=n===0?'':n===cb.length?'Tutto controllato: sei pronto per la linea.':n+' su '+cb.length+' controllati.'}
+  cb.forEach(function(c){c.addEventListener('change',cnt)});
+
+  /* --- orari: oggi in evidenza --- */
+  [].forEach.call(document.querySelectorAll('#hrs tr'),function(tr){if(tr.getAttribute('data-d').split(',').indexOf(String(now.getDay()))>=0){tr.className='today';tr.querySelector('th').insertAdjacentHTML('beforeend',' <em>oggi</em>')}});
+
+  /* --- l'auto percorre la linea --- */
+  var lane=$('lane'),car=$('car'),sts=[].slice.call(document.querySelectorAll('#st li'));
+  function drive(){
+    var r=lane.getBoundingClientRect(),ch=car.getBoundingClientRect().height||62,mid=innerHeight*.55;
+    var y=U.reduce?0:U.clamp(mid-r.top-ch/2,0,Math.max(0,r.height-ch));
+    car.style.transform='translateY('+y.toFixed(1)+'px)';
+    var cy=r.top+y+ch/2,on=-1;
+    sts.forEach(function(li,i){if(li.getBoundingClientRect().top<=cy+8)on=i});
+    if(U.reduce)on=-1;
+    sts.forEach(function(li,i){li.classList.toggle('on',U.reduce||i===on)});
+  }
+  U.onScroll(drive);addEventListener('resize',drive);
+
+  render(false);
+})();
+</script>
+</body>
+</html>
