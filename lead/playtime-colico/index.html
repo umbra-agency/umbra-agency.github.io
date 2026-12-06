@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Playtime · fumetti, manga, giochi da tavolo e carte a Colico: tornei, serate e prenotazioni (anteprima)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Londrina;src:url(../lib/fonts/londrina-solid-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Londrina;src:url(../lib/fonts/londrina-solid-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mplus;src:url(../lib/fonts/m-plus-rounded-1c-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mplus;src:url(../lib/fonts/m-plus-rounded-1c-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Mplus;src:url(../lib/fonts/m-plus-rounded-1c-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mplus;src:url(../lib/fonts/m-plus-rounded-1c-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  /* stampa risograph da fanzine: inchiostro blu notte, rosa fluo, giallo, blu medio, su carta bianca */
+  --carta:#FAFAF7; --ink:#1E2550; --mut:#4A5178; --rosa:#FF48B0; --rosa2:#FFE0EF; --giallo:#FFE800; --giallo2:#FFF7B8; --blu:#3255A4; --blu2:#DDE6F7; --teal:#00838A; --line:#1E255026;
+  --d:Londrina,"Arial Black",sans-serif; --b:Mplus,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,4.6vw,64px);
+}
+html{scroll-padding-top:12px}
+[hidden]{display:none!important}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--carta)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3{font-family:var(--d);font-weight:900;line-height:.95;letter-spacing:.005em;text-wrap:balance}
+main h2{font-size:clamp(44px,6.8vw,88px);text-shadow:.045em .045em 0 var(--rosa)}
+.lead{max-width:48ch;margin-top:14px;color:var(--mut);font-size:clamp(17px,1.4vw,19px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;border:0;font:800 16px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .15s,background .2s}
+.btn:active{transform:translateY(2px)}
+.btn svg{flex:none;width:20px;height:20px}
+.btn.p{background:var(--rosa);color:var(--ink)}
+.btn.k{background:var(--ink);color:#fff}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.y{background:var(--giallo);color:var(--ink)}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- vetrina ---------- */
+.hero{overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 4px}
+.mk{font:900 34px/1 var(--d);color:var(--ink);text-decoration:none;text-shadow:3px 3px 0 var(--rosa);display:inline-flex;align-items:center;min-height:44px}
+.top nav{display:flex;gap:4px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;font:800 15px/1 var(--b);color:var(--ink);text-decoration:none}
+.top nav a:hover{background:var(--blu2)}
+.hg{display:grid;gap:8px;padding-block:6px clamp(56px,7vw,96px);align-items:center}
+.shop{position:relative;margin-inline:calc(var(--pad)*-.5)}
+.shop svg{width:100%;height:auto;overflow:visible}
+.shop .blob{mix-blend-mode:multiply}
+.shut{transform-box:fill-box;transform-origin:50% 0;transition:transform 1.5s cubic-bezier(.7,0,.25,1) .25s}
+.is-in .shut{transform:scaleY(.035)}
+.dim{transition:opacity .6s ease 1.5s}
+.is-in .dim{opacity:0}
+.sign{transform-box:fill-box;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.6,.5,1) 1.7s}
+.js:not(.is-in) .sign{transform:rotate(-14deg)}
+.hero h1{font-size:clamp(54px,9.6vw,118px);color:var(--ink);text-shadow:.04em .04em 0 var(--rosa)}
+.hero .sub{margin-top:18px;max-width:44ch;font-size:clamp(17px,1.4vw,19px);color:var(--mut)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cnt{display:inline-flex;align-items:center;gap:10px;min-height:40px;margin-bottom:16px;padding:0 14px 0 6px;border-radius:999px;background:var(--giallo);font:800 15px/1.2 var(--b)}
+.cnt b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--ink);color:var(--giallo);font:800 16px/1 var(--b)}
+
+/* ---------- cosa trovi: una pagina di manga ---------- */
+.sec{padding-block:clamp(64px,9vw,124px)}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:34px}
+.pn{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:236px;padding:16px 18px 18px;overflow:hidden;background:var(--c,var(--blu2))}
+.pn::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--dot,#1E255022) 1.3px,transparent 1.7px) 0 0/9px 9px;-webkit-mask:linear-gradient(160deg,#000,transparent 70%);mask:linear-gradient(160deg,#000,transparent 70%)}
+.pn svg{position:relative;flex:1;width:100%;max-height:150px;margin-bottom:10px}
+.pn h3{position:relative;font-size:30px}
+.pn p{position:relative;margin-top:6px;font-size:15.5px;line-height:1.45}
+.c1,.c3{clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.c2,.c5{clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+.c1>*,.c3>*{padding-right:14px}
+.c2 h3,.c2 p,.c5 h3,.c5 p{padding-left:6px}
+.c4{grid-column:1/-1;min-height:210px}
+.c4 svg{max-height:110px}
+.pn.dk{color:#fff}
+.pn.dk p{color:#E4E7F7}
+
+/* ---------- tornei e serate ---------- */
+.ev{background:var(--blu);color:#fff}
+main .ev h2{color:#fff;text-shadow:.045em .045em 0 var(--ink)}
+.ev .lead{color:#E3E9FA}
+.gf{display:flex;gap:8px;overflow-x:auto;margin:24px calc(var(--pad)*-1) 0;padding:2px var(--pad) 8px;scrollbar-width:none}
+.gf::-webkit-scrollbar{display:none}
+.gf button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 11px;border-radius:12px;border:2px solid #ffffff59;background:transparent;color:#fff;font:800 15px/1 var(--b);cursor:pointer}
+.gf button i{width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 0 2px #fff}
+.gf button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.ag{display:grid;gap:26px;margin-top:22px}
+.how{display:grid;gap:8px;margin-top:20px;counter-reset:h}
+.how li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;color:#EEF2FC}
+.how li::before{counter-increment:h;content:counter(h);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--giallo);color:var(--ink);font:900 19px/1 var(--d)}
+.dy h3{display:flex;align-items:baseline;gap:10px;font-size:28px;color:var(--giallo);padding-bottom:8px;border-bottom:2px solid #ffffff33}
+.dy h3 small{font:700 15px/1 var(--b);color:#C9D5F5}
+.dy ul{display:grid;gap:10px;margin-top:12px}
+.e{border-radius:16px;background:#fff;color:var(--ink);overflow:hidden}
+.e>button{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:84px;padding:12px 14px 12px 12px;border:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.e .t{display:grid;place-items:center;height:60px;border-radius:12px;background:var(--g);color:var(--gi,var(--ink));font:900 24px/1 var(--d)}
+.e .n{display:block;font:900 22px/1.02 var(--d)}
+.e .m{display:block;margin-top:4px;font-size:14.5px;line-height:1.35;color:var(--mut)}
+.e .s{display:grid;justify-items:end;gap:4px;font:800 14px/1.1 var(--b);white-space:nowrap}
+.e .s em{font-style:normal;padding:4px 8px;border-radius:8px;background:var(--blu2)}
+.e .s em.lo{background:var(--giallo)}
+.e .s em.full{background:#E8E8EE;color:#6A6F88}
+.e .s em.me{background:var(--rosa)}
+.e .chev{width:22px;height:22px;transition:transform .3s}
+.e[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ed{display:none;padding:2px 16px 18px;border-top:2px dashed var(--line)}
+.e.open .ed{display:block}
+.ed p.ds{margin-top:12px;font-size:16px}
+.ed dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:12px;font-size:15.5px}
+.ed dt{font-weight:800}
+.ed dd{color:var(--mut)}
+.seats{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.seats i{width:13px;height:18px;border-radius:3px;border:2px solid var(--blu);background:transparent}
+.seats i.x{background:var(--blu)}
+.seats i.me{background:var(--rosa);border-color:var(--rosa)}
+.seats+small{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
+.fm label,.fm .lb{display:block;margin:14px 0 6px;font:800 14.5px/1.2 var(--b)}
+.fm input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:500 16px/1 var(--b);color:var(--ink)}
+.fm input:focus{border-color:var(--blu)}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 15px/1.1 var(--b);cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stp{display:inline-flex;align-items:center;gap:6px}
+.stp button{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font:900 22px/1 var(--d);color:var(--ink);cursor:pointer}
+.stp output{min-width:40px;text-align:center;font:900 26px/1 var(--d)}
+.go{display:grid;gap:8px;margin-top:16px}
+.go .btn{width:100%}
+.go small{font-size:14px;color:var(--mut)}
+.prev{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--giallo2);font-size:14.5px;line-height:1.5;white-space:pre-line}
+.ics{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:transparent;font:800 14.5px/1 var(--b);color:var(--ink);cursor:pointer}
+.ics svg{width:18px;height:18px}
+.done{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--rosa2);font-size:15px}
+.e.sent .done{display:block}
+.empty{padding:18px;border-radius:16px;background:#ffffff1a;color:#E3E9FA}
+
+/* ---------- prenota la tua uscita ---------- */
+.out{display:grid;gap:30px;margin-top:30px}
+.arr{display:grid;gap:10px}
+.ar{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border-radius:16px;background:#fff;box-shadow:0 1px 0 var(--line)}
+.ar svg{width:62px;height:62px}
+.ar b{display:block;font:900 20px/1.05 var(--d)}
+.ar span{display:block;margin-top:3px;font-size:14.5px;color:var(--mut);line-height:1.35}
+.ar button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:transparent;font:800 14.5px/1 var(--b);color:var(--ink);cursor:pointer}
+.box{position:relative;padding:20px 18px 22px;border-radius:20px;background:var(--rosa2)}
+.box h3{font-size:34px}
+.box>p{margin-top:6px;color:var(--mut);font-size:15.5px}
+
+/* ---------- serate di prova ---------- */
+.gio{background:var(--giallo2)}
+.pk{display:grid;gap:4px;margin-top:26px}
+.res{display:grid;gap:12px;margin-top:22px}
+.gm{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:16px;background:#fff}
+.gm svg{width:64px;height:64px}
+.gm b{display:block;font:900 23px/1 var(--d)}
+.gm small{display:block;margin-top:3px;font:800 13.5px/1.2 var(--b);color:var(--blu)}
+.gm p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--mut)}
+.gm button{margin-top:10px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:transparent;font:800 14.5px/1 var(--b);color:var(--ink);cursor:pointer}
+.gm button[aria-pressed=true]{background:var(--ink);color:#fff}
+.none{padding:16px;border-radius:16px;background:#fff;color:var(--mut)}
+.tav{margin-top:26px;padding:20px 18px 22px;border-radius:20px;background:#fff}
+.tav h3{font-size:32px}
+
+/* ---------- dove siamo ---------- */
+.dov{display:grid;gap:28px;margin-top:30px;align-items:start}
+.map{border-radius:20px;background:#fff;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map small{display:block;padding:8px 16px 14px;font-size:13.5px;color:var(--mut)}
+.inf dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px;font-size:16px}
+.inf dt{font-weight:800}
+.inf dd{color:var(--mut)}
+.inf .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stt{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:800 15.5px/1.3 var(--b)}
+.stt i{width:10px;height:10px;border-radius:50%;background:#9AA0BC}
+.stt.op i{background:#1F9D57;box-shadow:0 0 0 4px #1F9D5726}
+.toast{position:fixed;left:50%;bottom:18px;z-index:90;width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:14px;background:var(--ink);color:#fff;font:700 15px/1.35 var(--b);transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .35s cubic-bezier(.2,1.2,.4,1),visibility 0s .35s}
+.toast:empty{display:none}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+
+@media (min-width:760px){
+  .pg{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .pn{grid-column:span 5}
+  .c1{grid-column:span 3}
+  .c2{grid-column:span 3;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+  .c2>*{padding-right:14px}
+  .c3{grid-column:span 4;order:3;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+  .c3>*{padding-right:0}.c3 h3,.c3 p{padding-left:6px}
+  .c4{grid-column:span 6;order:4;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);min-height:236px}
+  .c4 svg{max-height:150px}
+  .c5{grid-column:span 4;order:5}
+  .out{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+  .res{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;padding:26px}
+  .tav .prev{margin-top:0}
+  .dov{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+}
+@media (min-width:1000px){
+  .hg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,4vw,64px);padding-bottom:clamp(40px,5vw,72px)}
+  .hero h1{font-size:clamp(54px,5.6vw,84px)}
+  .hg>.shop{order:2;margin:0}
+  .evg{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(36px,4vw,64px);align-items:start}
+  .evl{position:sticky;top:24px}
+  .evl .gf{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+  .ev .ag{margin-top:0}
+  .pk{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .shut{transform:scaleY(.035);transition:none}
+  .dim{opacity:0;transition:none}
+  .js:not(.is-in) .sign,.sign{transform:none;transition:none}
+  .e .chev,.toast,.btn{transition:none}
+}
+</style>
+</head>
+<body data-umbra="per Playtime, Colico" data-note="Anteprima preparata da Umbra per Playtime. Nome, indirizzo, data e ora dell'inaugurazione e i giochi che trattate sono vostri; calendario, formati, quote, posti, uscite in arrivo, giochi della ludoteca e orari sono d'esempio. Nessun logo né personaggio di marchi altrui: carte, dadi e scatole sono disegnati da noi.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.9 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hero grain" id="top">
+  <div class="w">
+    <div class="top">
+      <a class="mk" href="#top" aria-label="Playtime, inizio pagina">Playtime</a>
+      <nav aria-label="Sezioni"><a href="#eventi">Tornei</a><a href="#dove">Dove siamo</a></nav>
+    </div>
+    <div class="hg">
+      <div class="shop">
+        <svg viewBox="0 0 400 336" role="img" aria-label="Disegno della vetrina di Playtime in via Nazionale 180: sugli scaffali fumetti, manga, scatole di giochi, buste di carte e dadi. Sul vetro della porta un cartello con la data dell'apertura.">
+          <defs>
+            <pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.25" fill="#3255A4" opacity=".28"/></pattern>
+            <pattern id="aw" width="40" height="30" patternUnits="userSpaceOnUse"><rect width="20" height="30" fill="#FF48B0"/><rect x="20" width="20" height="30" fill="#FAFAF7"/></pattern>
+            <pattern id="sl" width="8" height="9" patternUnits="userSpaceOnUse"><rect width="8" height="9" fill="#C3CDE6"/><rect y="7" width="8" height="2" fill="#1E2550" opacity=".22"/></pattern>
+          </defs>
+          <circle class="blob" cx="318" cy="70" r="64" fill="#FFE800"/>
+          <circle class="blob" cx="34" cy="40" r="44" fill="#FF48B0" opacity=".9"/>
+          <rect x="14" y="22" width="372" height="300" rx="4" fill="#DDE6F7"/>
+          <rect x="14" y="22" width="372" height="300" rx="4" fill="url(#ht)"/>
+          <rect x="30" y="34" width="340" height="52" rx="3" fill="#1E2550"/>
+          <text x="203" y="76" text-anchor="middle" font-family="Londrina,'Arial Black',sans-serif" font-weight="900" font-size="44" fill="#FF48B0" letter-spacing="3">PLAYTIME</text>
+          <text x="200" y="73" text-anchor="middle" font-family="Londrina,'Arial Black',sans-serif" font-weight="900" font-size="44" fill="#FFE800" letter-spacing="3">PLAYTIME</text>
+          <rect x="24" y="88" width="352" height="24" fill="url(#aw)"/>
+          <path d="M24 112q10 12 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="#FF48B0"/>
+          <rect x="24" y="86" width="352" height="4" fill="#1E2550"/>
+          <!-- vetrina -->
+          <rect x="36" y="128" width="214" height="174" fill="#FFF6CF" stroke="#1E2550" stroke-width="6"/>
+          <g>
+            <g id="spines"></g>
+            <path d="M39 182H247M39 238H247" stroke="#1E2550" stroke-width="4"/>
+            <!-- scatole -->
+            <rect x="48" y="196" width="56" height="40" fill="#3255A4"/><circle cx="66" cy="214" r="10" fill="#FFE800"/><path d="M80 230l10-20 10 20z" fill="#FF48B0"/>
+            <rect x="110" y="200" width="42" height="36" fill="#FF48B0"/><rect x="116" y="206" width="30" height="24" fill="none" stroke="#1E2550" stroke-width="2.5"/><circle cx="131" cy="218" r="6" fill="#1E2550"/>
+            <rect x="160" y="216" width="80" height="20" fill="#00838A"/><rect x="164" y="198" width="72" height="18" fill="#FFE800"/><path d="M172 207h20M200 207h28" stroke="#1E2550" stroke-width="3" stroke-linecap="round"/><path d="M168 226h64" stroke="#FAFAF7" stroke-width="3" stroke-dasharray="6 5"/>
+            <!-- buste, raccoglitore, dadi -->
+            <g id="packs"></g>
+            <rect x="140" y="250" width="34" height="46" rx="3" fill="#1E2550"/><rect x="145" y="256" width="24" height="34" rx="2" fill="#FF48B0"/><path d="M145 268h24M145 278h24" stroke="#1E2550" stroke-width="2"/>
+            <rect x="184" y="262" width="30" height="30" rx="6" fill="#FAFAF7" stroke="#1E2550" stroke-width="3"/><g fill="#1E2550"><circle cx="192" cy="270" r="2.6"/><circle cx="199" cy="277" r="2.6"/><circle cx="206" cy="284" r="2.6"/></g>
+            <path d="M232 256l14 8v16l-14 8-14-8v-16z" fill="#3255A4"/><path d="M232 256l0 14 14-6M232 270l-14-6M232 270v18" stroke="#FAFAF7" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+          </g>
+          <rect class="dim" x="39" y="131" width="208" height="168" fill="#1E2550" opacity=".62"/>
+          <!-- porta -->
+          <rect x="262" y="128" width="104" height="174" fill="#3255A4" stroke="#1E2550" stroke-width="6"/>
+          <rect x="274" y="140" width="80" height="96" fill="#BFD0F2"/>
+          <path d="M282 150l40 70M302 146l40 70" stroke="#FAFAF7" stroke-width="4" opacity=".5"/>
+          <circle cx="348" cy="262" r="5" fill="#FFE800"/>
+          <g class="sign">
+            <path d="M296 140l16 22M332 140l-16 22" stroke="#1E2550" stroke-width="1.6"/>
+            <rect x="286" y="160" width="56" height="50" rx="3" fill="#FAFAF7" stroke="#1E2550" stroke-width="2.4" transform="rotate(-3 314 185)"/>
+            <text id="sg1" x="314" y="182" text-anchor="middle" font-family="Londrina,'Arial Black',sans-serif" font-weight="900" font-size="15" fill="#1E2550" transform="rotate(-3 314 185)">SABATO 12</text>
+            <text id="sg2" x="314" y="200" text-anchor="middle" font-family="Londrina,'Arial Black',sans-serif" font-weight="900" font-size="15" fill="#FF48B0" transform="rotate(-3 314 185)">ORE 14</text>
+          </g>
+          <!-- saracinesca -->
+          <g class="shut"><rect x="30" y="118" width="342" height="186" fill="url(#sl)"/><rect x="30" y="296" width="342" height="8" fill="#1E2550"/><rect x="190" y="288" width="22" height="8" rx="2" fill="#1E2550"/></g>
+          <rect x="30" y="112" width="342" height="10" fill="#1E2550"/>
+          <rect x="0" y="304" width="400" height="32" fill="#C3CDE6"/><path d="M0 304h400" stroke="#1E2550" stroke-width="3"/>
+          <path d="M40 320h60M140 320h60M240 320h60M340 320h60" stroke="#FAFAF7" stroke-width="3"/>
+        </svg>
+      </div>
+      <div>
+        <span class="cnt" id="cnt"><b id="cnt-n">6</b><span id="cnt-t">giorni all'inaugurazione</span></span>
+        <h1><span class="ln"><span class="li" style="--i:1">Apriamo sabato</span></span><span class="ln"><span class="li" style="--i:2">12 dicembre,</span></span><span class="ln"><span class="li" style="--i:3">dalle 14.</span></span></h1>
+        <p class="sub fx" id="hsub" style="--i:4">Fumetti, manga, giochi da tavolo e carte collezionabili in via Nazionale 180, a Colico. Ogni settimana tornei e serate di gioco: il calendario è già qui sotto, ti iscrivi in un minuto.</p>
+        <div class="btns fx" style="--i:5"><a class="btn p" href="#eventi">Tornei e serate</a><a class="btn o" href="#uscite">Prenota un'uscita</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" aria-labelledby="t-cosa">
+    <div class="w">
+      <h2 id="t-cosa">Cosa trovi da Playtime</h2>
+      <p class="lead">Cinque scaffali, un tavolo grande per giocare e qualcuno che te li sa spiegare.</p>
+      <div class="pg">
+        <article class="pn c1" style="--c:#FFF7B8;--dot:#FF48B033">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="6" width="92" height="98" rx="3" fill="#FAFAF7" stroke="#1E2550" stroke-width="3"/><g fill="#DDE6F7" stroke="#1E2550" stroke-width="2.2"><rect x="42" y="14" width="76" height="34"/><rect x="42" y="54" width="34" height="42"/><rect x="82" y="54" width="36" height="42"/></g><path d="M58 22h40a8 8 0 0 1 0 16H72l-8 7 1-7h-7a8 8 0 0 1 0-16z" fill="#FAFAF7" stroke="#1E2550" stroke-width="2"/><circle cx="96" cy="76" r="10" fill="#FF48B0" class="blob"/><path d="M50 88l14-22 10 22z" fill="#3255A4"/></svg>
+          <h3>Fumetti</h3><p>Le uscite della settimana, i volumi da collezione e gli arretrati su ordinazione.</p>
+        </article>
+        <article class="pn c2" style="--c:#FFE0EF;--dot:#3255A42e">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><g stroke="#1E2550" stroke-width="2.4"><rect x="28" y="22" width="16" height="82" fill="#3255A4"/><rect x="46" y="14" width="16" height="90" fill="#FAFAF7"/><rect x="64" y="18" width="16" height="86" fill="#FF48B0"/><rect x="82" y="10" width="16" height="94" fill="#FFE800"/><rect x="100" y="16" width="16" height="88" fill="#1E2550"/><rect x="118" y="24" width="16" height="80" fill="#FAFAF7"/></g><g fill="#1E2550"><rect x="31" y="34" width="10" height="5"/><rect x="49" y="26" width="10" height="5"/><rect x="67" y="30" width="10" height="5"/><rect x="85" y="22" width="10" height="5"/><rect x="121" y="36" width="10" height="5"/></g><rect x="103" y="28" width="10" height="5" fill="#FFE800"/></svg>
+          <h3>Manga</h3><p>Le serie in corso e i volumi nuovi appena escono: con la casella te li teniamo da parte.</p>
+        </article>
+        <article class="pn c4 dk" style="--c:#1E2550;--dot:#FFFFFF22">
+          <svg viewBox="0 0 200 110" aria-hidden="true"><g stroke="#FAFAF7" stroke-width="3"><g transform="rotate(-14 70 100)"><rect x="46" y="14" width="56" height="80" rx="7" fill="#3255A4"/><circle cx="74" cy="54" r="16" fill="none"/><circle cx="74" cy="54" r="6" fill="#FAFAF7"/></g><g transform="rotate(0 100 100)"><rect x="72" y="8" width="56" height="80" rx="7" fill="#FF48B0"/><path d="M100 26l14 24-14 24-14-24z" fill="#FFE800"/></g><g transform="rotate(14 130 100)"><rect x="98" y="14" width="56" height="80" rx="7" fill="#00838A"/><path d="M110 30h32M110 42h32M110 54h32M110 66h32M110 78h32" stroke-width="2"/></g></g></svg>
+          <h3>Carte collezionabili</h3><p>One Piece, Magic, Pokémon: buste, box, mazzi pronti, bustine protettive e raccoglitori.</p>
+        </article>
+        <article class="pn c3" style="--c:#DDE6F7;--dot:#FF48B033">
+          <svg viewBox="0 0 220 110" aria-hidden="true"><rect x="24" y="30" width="100" height="70" rx="4" fill="#3255A4" stroke="#1E2550" stroke-width="3"/><circle cx="56" cy="62" r="18" fill="#FFE800" class="blob"/><circle cx="74" cy="66" r="18" fill="#FF48B0" class="blob"/><path d="M92 90l14-26 14 26z" fill="#FAFAF7"/><rect x="34" y="40" width="40" height="6" rx="3" fill="#FAFAF7"/><path d="M150 46a10 10 0 1 1 14 0l6 16h-26z" fill="#FF48B0" stroke="#1E2550" stroke-width="2.6" stroke-linejoin="round"/><rect x="140" y="62" width="34" height="8" rx="3" fill="#1E2550"/><rect x="176" y="64" width="34" height="34" rx="7" fill="#FAFAF7" stroke="#1E2550" stroke-width="3"/><g fill="#1E2550"><circle cx="185" cy="73" r="3"/><circle cx="201" cy="73" r="3"/><circle cx="193" cy="81" r="3"/><circle cx="185" cy="89" r="3"/><circle cx="201" cy="89" r="3"/></g></svg>
+          <h3>Giochi da tavolo</h3><p>Per famiglie, per amici, per le serate lunghe: molti li provi prima al tavolo, il giovedì.</p>
+        </article>
+        <article class="pn c5" style="--c:#FFE800;--dot:#1E255026">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><rect x="40" y="8" width="80" height="96" rx="4" fill="#FF48B0" stroke="#1E2550" stroke-width="3"/><rect x="50" y="20" width="60" height="62" rx="3" fill="#FAFAF7" stroke="#1E2550" stroke-width="2.4"/><text x="80" y="70" text-anchor="middle" font-family="Londrina,'Arial Black',sans-serif" font-weight="900" font-size="48" fill="#3255A4">?</text><rect x="50" y="88" width="60" height="8" rx="2" fill="#1E2550"/></svg>
+          <h3>Figure e gadget</h3><p>Funko Pop e idee regalo per chi gioca, legge e colleziona.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ev grain" id="eventi" aria-labelledby="t-ev">
+    <div class="w evg">
+      <div class="evl">
+        <h2 id="t-ev">Tornei e serate</h2>
+        <p class="lead" id="ev-l">I posti sono limitati: tieni d'occhio quelli liberi. Il calendario completo lo presentiamo anche all'inaugurazione, sabato dalle 14.</p>
+        <ol class="how">
+          <li>Apri l'evento e scrivi il tuo nome.</li>
+          <li>Mandaci l'iscrizione su WhatsApp o su Instagram.</li>
+          <li>Ti confermiamo il posto in chat. La quota si paga in negozio.</li>
+        </ol>
+        <div class="gf" role="group" aria-label="Mostra gli eventi di un gioco" id="gf"></div>
+      </div>
+      <div class="ag" id="ag" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="uscite" aria-labelledby="t-out">
+    <div class="w">
+      <h2 id="t-out">Prenota la tua uscita</h2>
+      <p class="lead">Dicci cosa aspetti e lo teniamo da parte appena arriva. Con la casella ogni volume nuovo della tua serie è già messo via per te.</p>
+      <div class="out">
+        <div>
+          <h3 style="font-size:30px">In arrivo</h3>
+          <div class="arr" id="arr" style="margin-top:14px"></div>
+        </div>
+        <div class="box fm" id="pf">
+          <h3>Mettimelo da parte</h3>
+          <p>Il negozio ti scrive quando è arrivato. Paghi al ritiro.</p>
+          <span class="lb" id="l-k">Cosa</span>
+          <div class="ch" id="pk-k" role="group" aria-labelledby="l-k"></div>
+          <label for="pk-t">Titolo e numero</label>
+          <input id="pk-t" placeholder="Es. il volume 12 della mia serie">
+          <span class="lb" id="l-q">Quante volte</span>
+          <div class="ch" id="pk-q" role="group" aria-labelledby="l-q"></div>
+          <label for="pk-n">Il tuo nome</label>
+          <input id="pk-n" autocomplete="name" placeholder="Nome e cognome">
+          <div class="prev" id="pk-prev" aria-live="polite"></div>
+          <div class="go" id="pk-go"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gio grain" id="prova" aria-labelledby="t-gio">
+    <div class="w">
+      <h2 id="t-gio">Giovedì si prova</h2>
+      <p class="lead">Alla serata giochi da tavolo i giochi della ludoteca sono già sul tavolo e le regole te le spieghiamo noi. Dicci in quanti siete e che serata volete: ti proponiamo il gioco giusto.</p>
+      <div class="pk fm">
+        <div><span class="lb" id="l-pp">Quanti siete</span><div class="ch" id="g-p" role="group" aria-labelledby="l-pp"></div></div>
+        <div><span class="lb" id="l-pt">Quanto tempo</span><div class="ch" id="g-t" role="group" aria-labelledby="l-pt"></div></div>
+        <div><span class="lb" id="l-pm">Che serata</span><div class="ch" id="g-m" role="group" aria-labelledby="l-pm"></div></div>
+      </div>
+      <div class="res" id="res" aria-live="polite"></div>
+      <div class="tav fm" id="tav">
+        <div>
+          <h3>Prenota un posto al tavolo</h3>
+          <p class="lead" style="margin-top:6px;font-size:16px" id="tav-w">Serata giochi da tavolo, giovedì alle 20:30.</p>
+          <label for="tv-n">Il tuo nome</label>
+          <input id="tv-n" autocomplete="name" placeholder="Nome e cognome">
+        </div>
+        <div>
+          <div class="prev" id="tv-prev" aria-live="polite"></div>
+          <div class="go" id="tv-go"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dove" aria-labelledby="t-dove">
+    <div class="w">
+      <h2 id="t-dove">Dove siamo</h2>
+      <div class="dov">
+        <div class="map">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Mappa disegnata dell'Alto Lario: Playtime è a Colico, in via Nazionale 180, dove arrivano le strade dalla Valtellina, dalla Valchiavenna e da Lecco.">
+            <defs><pattern id="ht2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#3255A4" opacity=".35"/></pattern></defs>
+            <rect width="400" height="300" fill="#fff"/>
+            <path d="M118 300C126 250 140 214 150 180C158 152 166 128 178 108C186 96 196 90 206 92C214 94 216 104 212 118C204 146 196 176 192 210C188 244 190 274 196 300Z" fill="#3255A4" opacity=".9"/>
+            <path d="M118 300C126 250 140 214 150 180C158 152 166 128 178 108C186 96 196 90 206 92C214 94 216 104 212 118C204 146 196 176 192 210C188 244 190 274 196 300Z" fill="url(#ht2)"/>
+            <path d="M186 64C180 50 182 34 190 24C196 18 204 20 204 30C204 42 198 54 194 66Z" fill="#3255A4" opacity=".75"/>
+            <path d="M196 70C200 80 204 86 206 92" stroke="#3255A4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/>
+            <path d="M214 96C250 86 300 80 392 70" stroke="#FF48B0" stroke-width="7" fill="none" stroke-linecap="round" class="blob"/>
+            <path d="M193 66C192 46 194 22 196 0" stroke="#FFE800" stroke-width="7" fill="none" stroke-linecap="round" class="blob"/>
+            <path d="M222 112C214 160 210 220 214 300" stroke="#FFE800" stroke-width="7" fill="none" stroke-linecap="round" class="blob"/>
+            <circle cx="222" cy="100" r="24" fill="#FF48B0" opacity=".25"/>
+            <path d="M222 74c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z" fill="#1E2550"/><circle cx="222" cy="90" r="6" fill="#FFE800"/>
+            <g font-family="Mplus,system-ui,sans-serif" font-weight="800" font-size="13" fill="#1E2550">
+              <text x="246" y="120">Colico</text>
+              <text x="246" y="136" font-weight="500" font-size="11.5">via Nazionale 180</text>
+              <text x="300" y="60" font-weight="700" font-size="12">Valtellina →</text>
+              <text x="206" y="16" font-weight="700" font-size="12">↑ Valchiavenna</text>
+              <text x="226" y="286" font-weight="700" font-size="12">↓ Lecco</text>
+              <text x="70" y="140" font-weight="700" font-size="12" fill="#3255A4">Lago di Como</text>
+              <text x="134" y="40" font-weight="500" font-size="11" fill="#3255A4">Mezzola</text>
+            </g>
+          </svg>
+          <small>Mappa disegnata, non in scala.</small>
+        </div>
+        <div class="inf">
+          <p style="font:900 32px/1.02 var(--d)">Via Nazionale 180, Colico</p>
+          <p class="stt" id="stt"><i></i><span>Apre sabato 12 dicembre alle 14:00</span></p>
+          <dl>
+            <dt>Mar–sab</dt><dd>10–12:30 e 15–19:30</dd>
+            <dt>Domenica</dt><dd>15–19, con gli eventi</dd>
+            <dt>Lunedì</dt><dd>chiuso</dd>
+            <dt>Sere dei tornei</dt><dd>aperti fino a fine partita</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn k" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Nazionale%20180%2C%2023823%20Colico%20LC" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Indicazioni</a>
+            <a class="btn o" href="https://www.instagram.com/playtime_colico/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@playtime_colico</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito di Playtime, con il calendario dei tornei che si riempie da solo.</h2>
+    <ul>
+      <li><b>Vetrina del negozio</b>Cosa trovate sugli scaffali, orari, dove siete e come arrivarci da tutto l'Alto Lario.</li>
+      <li><b>Tornei e serate con iscrizione</b>Formato, quota e posti liberi per ogni data: l'iscrizione vi arriva già scritta in chat e il posto lo confermate voi.</li>
+      <li><b>Prenota la tua uscita</b>Volumi, buste e giochi in arrivo messi da parte, con la casella per chi segue una serie.</li>
+      <li><b>Aggiornabile da voi</b>Eventi, uscite e giochi della ludoteca si cambiano dal telefono in un minuto. Marchio, colori e foto sono i vostri.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Playtime. Calendario, formati, quote, posti, uscite e orari sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)};
+  var st=null;try{st=window.localStorage}catch(e){}
+  function load(k,v){try{var x=st&&st.getItem(k);return x?JSON.parse(x):v}catch(e){return v}}
+  function save(k,v){try{st&&st.setItem(k,JSON.stringify(v))}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var IG='playtime_colico';
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){e.classList.remove('on')},3200)}
+
+  /* scaffali della vetrina */
+  (function(){var c=['#3255A4','#FF48B0','#FFE800','#1E2550','#00838A','#FAFAF7'],x=46,h='',i=0;
+    while(x<236){var w=8+(i*7)%5,hh=34+(i*13)%12;h+='<rect x="'+x+'" y="'+(180-hh)+'" width="'+w+'" height="'+hh+'" fill="'+c[i%c.length]+'" stroke="#1E2550" stroke-width="1.6"/>';x+=w+2;i++;if(i===9)x+=6}
+    $('spines').innerHTML=h;
+    var p='',cols=['#FF48B0','#3255A4','#FFE800','#00838A'];for(var j=0;j<4;j++){var px=48+j*21;
+      p+='<g transform="rotate('+(j%2?3:-3)+' '+(px+9)+' 272)"><path d="M'+px+' 252l3-3 3 3 3-3 3 3 3-3 3 3v40l-3 3-3-3-3 3-3-3-3 3-3-3z" fill="'+cols[j]+'" stroke="#1E2550" stroke-width="1.6"/><path d="M'+(px+2)+' 262l14 10M'+(px+2)+' 272l14 10" stroke="#FAFAF7" stroke-width="2" opacity=".7"/></g>'}
+    $('packs').innerHTML=p})();
+
+  /* ora di Colico */
+  var GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  function rome(){var o={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)}catch(e){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours(),n.getMinutes())}}
+  function day0(t){var x=new Date(t);return Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate())}
+  var OPEN=Date.UTC(2026,11,12,14,0);
+  function dlab(t){var x=new Date(t);return GG[x.getUTCDay()]+' '+x.getUTCDate()+' '+MM[x.getUTCMonth()]}
+  function hm(t){var x=new Date(t);return x.getUTCHours()+':'+('0'+x.getUTCMinutes()).slice(-2)}
+
+  var now=rome();
+  (function(){var dd=Math.round((day0(OPEN)-day0(now))/864e5);
+    if(now<OPEN){if(dd>1){$('cnt-n').textContent=dd;$('cnt-t').textContent='giorni all\'inaugurazione'}else{$('cnt-n').textContent=dd===1?'1':'oggi';$('cnt-t').textContent=dd===1?'giorno: è domani':'si apre alle 14'}}
+    else{$('cnt').hidden=true;$('sg1').textContent='APERTO';$('sg2').textContent='ENTRA PURE';
+      $('ev-l').textContent='I posti sono limitati: tieni d\'occhio quelli liberi e iscriviti in un minuto.';
+      $('hsub').textContent='Siamo in via Nazionale 180, a Colico. Ogni settimana tornei e serate di gioco: il calendario è qui sotto, ti iscrivi in un minuto.';
+      var h=d.querySelector('.hero h1');h.innerHTML='<span class="ln"><span class="li" style="--i:1">Fumetti, manga,</span></span><span class="ln"><span class="li" style="--i:2">giochi e carte</span></span><span class="ln"><span class="li" style="--i:3">a Colico.</span></span>'}})();
+
+  /* orari d'esempio e stato */
+  function hrs(t){var w=new Date(t).getUTCDay();if(w===1)return[];if(w===0)return[[900,1140]];return[[600,750],[900,1170]]}
+  (function(){var s=$('stt'),sp=s.querySelector('span');if(now<OPEN){sp.textContent='Apre sabato 12 dicembre alle 14:00';return}
+    var m=new Date(now).getUTCHours()*60+new Date(now).getUTCMinutes(),h=hrs(now),t='';
+    for(var i=0;i<h.length;i++){if(m>=h[i][0]&&m<h[i][1]){s.classList.add('op');t='Aperto ora, chiude alle '+Math.floor(h[i][1]/60)+':'+('0'+h[i][1]%60).slice(-2);break}if(m<h[i][0]){t='Chiuso ora, apre alle '+Math.floor(h[i][0]/60)+':'+('0'+h[i][0]%60).slice(-2);break}}
+    if(!t){for(var j=1;j<8;j++){var x=day0(now)+j*864e5,hh=hrs(x);if(hh.length){t='Chiuso ora, apre '+(j===1?'domani':GG[new Date(x).getUTCDay()])+' alle '+Math.floor(hh[0][0]/60)+':'+('0'+hh[0][0]%60).slice(-2);break}}}
+    sp.textContent=t})();
+
+  /* il calendario */
+  var GM={op:['One Piece','#FF48B0','#1E2550'],mtg:['Magic','#3255A4','#fff'],pk:['Pokémon','#FFE800','#1E2550'],gt:['Giochi da tavolo','#00838A','#fff'],ev:['Inaugurazione','#1E2550','#FFE800']};
+  function D(m,dd,h,mi){return Date.UTC(2026,m,dd,h,mi)}
+  var E=[
+    {id:'ina',g:'ev',t:D(11,12,14,0),end:'19:30',n:'Inaugurazione',f:'Porte aperte, ingresso libero',ds:'Giochi da provare ai tavoli, buste da aprire insieme e il calendario dei tornei presentato in negozio. Non serve iscriversi: passa quando vuoi.',cap:0},
+    {id:'pk1',g:'pk',t:D(11,13,15,30),n:'Pokémon GCC: impara a giocare',f:'Per chi inizia, dai 7 anni',ds:'Ti prestiamo un mazzo pronto e ti spieghiamo le regole partita dopo partita. Genitori benvenuti al tavolo.',q:0,cap:12,tk:5,deck:'loan'},
+    {id:'mtg1',g:'mtg',t:D(11,15,20,30),n:'Magic: serata Commander',f:'Tavoli da 4, partite libere',ds:'Porta il tuo mazzo Commander: formiamo i tavoli in base al livello dei mazzi. Se non ne hai uno, chiedilo in prestito.',q:3,cap:16,tk:7,deck:1},
+    {id:'gt1',g:'gt',t:D(11,17,20,30),n:'Serata giochi da tavolo',f:'Prova i giochi della ludoteca',ds:'I giochi sono sul tavolo e le regole te le spieghiamo noi. Vieni da solo o in gruppo: ti aggiungiamo a un tavolo.',q:0,cap:20,tk:8,grp:1},
+    {id:'op1',g:'op',t:D(11,18,20,30),n:'One Piece Card Game: torneo',f:'Standard, 3 turni svizzeri e top 4',ds:'Porta il tuo mazzo e la lista. Premi in buste per i primi quattro, una busta in omaggio a chi partecipa.',q:5,cap:16,tk:11,deck:1},
+    {id:'mtg2',g:'mtg',t:D(11,19,15,0),n:'Magic: draft',f:'3 buste a testa, comprese nella quota',ds:'Si aprono le buste al tavolo, si scelgono le carte una alla volta e si gioca con il mazzo appena costruito. Le carte restano tue.',q:15,cap:8,tk:4},
+    {id:'pk2',g:'pk',t:D(11,20,15,30),n:'Pokémon GCC: torneo amichevole',f:'Standard, 3 turni',ds:'Torneo senza pressione per ragazzi e adulti. Porta il tuo mazzo: se ti manca qualche carta, ne parliamo prima.',q:3,cap:16,tk:6,deck:1},
+    {id:'mtg3',g:'mtg',t:D(11,22,20,30),n:'Magic: serata Commander',f:'Tavoli da 4, partite libere',ds:'Ultimo Commander prima di Natale. Porta il tuo mazzo o chiedine uno in prestito.',q:3,cap:16,tk:2,deck:1},
+    {id:'gt2',g:'gt',t:D(11,23,17,30),n:'Giochi di Natale per famiglie',f:'Giochi veloci per grandi e bambini',ds:'Un pomeriggio di giochi corti e facili da spiegare, per chi vuole scegliere il regalo provandolo prima.',q:0,cap:24,tk:10,grp:1},
+    {id:'op2',g:'op',t:D(11,27,15,30),n:'One Piece Card Game: torneo',f:'Standard, 3 turni svizzeri e top 4',ds:'Il torneo delle feste. Porta il tuo mazzo e la lista.',q:5,cap:16,tk:3,deck:1}
+  ];
+  var ME=load('pt-me',{});var flt='';var openId=null;var F={};
+  function free(e){return e.cap-e.tk-(ME[e.id]?1:0)}
+  function gfDraw(){$('gf').innerHTML=[['','Tutti',null]].concat(['op','mtg','pk','gt'].map(function(k){return[k,GM[k][0],GM[k][1]]})).map(function(x){
+    return '<button type="button" data-g="'+x[0]+'" aria-pressed="'+(flt===x[0])+'">'+(x[2]?'<i style="--g:'+x[2]+'"></i>':'')+x[1]+'</button>'}).join('')}
+  $('gf').onclick=function(e){var b=e.target.closest('button');if(!b)return;flt=b.getAttribute('data-g');gfDraw();agDraw()};
+  function seatsHtml(e){var h='',me=ME[e.id]?1:0;for(var i=0;i<e.cap;i++){h+='<i class="'+(i<e.tk?'x':i<e.tk+me?'me':'')+'"></i>'}return h}
+  function badge(e){if(!e.cap)return '<em>Ingresso libero</em>';var f=free(e);if(ME[e.id])return '<em class="me">Ci sei</em>';if(f<=0)return '<em class="full">Al completo</em>';return '<em class="'+(f<=4?'lo':'')+'">'+f+(f===1?' posto':' posti')+'</em>'}
+  function msgFor(e){var f=F[e.id]||{},x=new Date(e.t),L=['Ciao Playtime! Vorrei iscrivermi:',e.n,dlab(e.t)+', ore '+hm(e.t)+(e.q?' (quota '+e.q+' €)':' (gratis)')];
+    if(e.grp)L.push('Siamo in '+(f.p||1));
+    if(e.deck)L.push(e.deck==='loan'?'Mi serve un mazzo in prestito':f.dk==='loan'?'Mi serve un mazzo in prestito':'Il mazzo lo porto io');
+    L.push('Nome: '+((f.n||'').trim()||'(il tuo nome)'));return L.join('\n')}
+  function agDraw(){var t0=day0(now),list=E.filter(function(e){return(!flt||e.g===flt)&&e.t>=t0});
+    if(!list.length)list=E.filter(function(e){return !flt||e.g===flt});
+    var by={},order=[];list.forEach(function(e){var k=day0(e.t);if(!by[k]){by[k]=[];order.push(k)}by[k].push(e)});
+    $('ag').innerHTML=order.length?order.map(function(k){var x=new Date(k),n=Math.round((k-t0)/864e5);
+      return '<div class="dy"><h3>'+GG[x.getUTCDay()].charAt(0).toUpperCase()+GG[x.getUTCDay()].slice(1)+' '+x.getUTCDate()+' '+MM[x.getUTCMonth()]+(n===0?' <small>oggi</small>':n===1?' <small>domani</small>':'')+'</h3><ul>'+by[k].map(card).join('')+'</ul></div>'}).join(''):'<p class="empty">Nessun evento per questo gioco nelle prossime settimane: scrivici e lo organizziamo.</p>'}
+  function card(e){var g=GM[e.g],op=openId===e.id,f=F[e.id]||{};
+    var h='<li class="e'+(op?' open':'')+(ME[e.id]?' sent':'')+'" data-id="'+e.id+'" style="--g:'+g[1]+';--gi:'+g[2]+'"><button type="button" aria-expanded="'+op+'" aria-controls="ed-'+e.id+'">'+
+      '<span class="t">'+hm(e.t)+'</span><span><span class="n">'+e.n+'</span><span class="m">'+e.f+(e.cap?(e.q?', '+e.q+' €':', gratis'):'')+'</span></span>'+
+      '<span class="s">'+badge(e)+'<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></span></button>'+
+      '<div class="ed" id="ed-'+e.id+'"><p class="ds">'+e.ds+'</p><dl><dt>Quando</dt><dd>'+dlab(e.t)+', dalle '+hm(e.t)+(e.end?' alle '+e.end:'')+'</dd>'+(e.cap?'<dt>Quota</dt><dd>'+(e.q?e.q+' €, si paga in negozio':'gratis')+'</dd><dt>Posti</dt><dd>'+e.cap+' in tutto</dd>':'')+'</dl>';
+    if(e.cap){h+='<div class="seats" aria-hidden="true">'+seatsHtml(e)+'</div><small>'+(free(e)>0?free(e)+' posti liberi su '+e.cap:'Al completo: scrivici per la lista d\'attesa')+'</small>'+
+      '<div class="fm"><label for="n-'+e.id+'">Nome e cognome</label><input id="n-'+e.id+'" data-f="n" value="'+esc(f.n||'')+'" autocomplete="name" placeholder="Come ti chiamiamo al tavolo">'+
+      (e.grp?'<span class="lb">Quanti siete</span><div class="stp"><button type="button" data-st="-1" aria-label="Uno in meno">−</button><output>'+(f.p||1)+'</output><button type="button" data-st="1" aria-label="Uno in più">+</button></div>':'')+
+      (e.deck===1?'<span class="lb">Il mazzo</span><div class="ch" role="group" aria-label="Il mazzo"><button type="button" data-dk="own" aria-pressed="'+(f.dk!=='loan')+'">Lo porto io</button><button type="button" data-dk="loan" aria-pressed="'+(f.dk==='loan')+'">Mi serve in prestito</button></div>':'')+
+      '<div class="prev">'+esc(msgFor(e))+'</div><div class="go"><a class="btn k" data-send="wa" href="https://wa.me/?text='+encodeURIComponent(msgFor(e))+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Iscriviti su WhatsApp</a>'+
+      '<a class="btn o" data-send="ig" href="https://ig.me/m/'+IG+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Copia e scrivi su Instagram</a><small>Il posto è tuo quando ti rispondiamo in chat.</small></div></div>'}
+    h+='<button type="button" class="ics" data-ics="'+e.id+'"><svg aria-hidden="true"><use href="#i-cal"/></svg>Aggiungi al calendario</button><p class="done">Iscrizione mandata. Se cambi idea, scrivici: il posto passa al prossimo.</p></div></li>';return h}
+  function upd(li){var e=E.filter(function(x){return x.id===li.getAttribute('data-id')})[0],m=msgFor(e);var p=li.querySelector('.prev');if(p)p.textContent=m;var a=li.querySelector('[data-send=wa]');if(a)a.href='https://wa.me/?text='+encodeURIComponent(m)}
+  $('ag').addEventListener('click',function(ev){var li=ev.target.closest('.e');if(!li)return;var id=li.getAttribute('data-id'),e=E.filter(function(x){return x.id===id})[0],f=F[id]=F[id]||{};
+    var hb=ev.target.closest('button[aria-expanded]');if(hb&&hb.parentNode===li){openId=openId===id?null:id;agDraw();if(openId){var n=d.querySelector('.e[data-id="'+id+'"]');if(n&&n.getBoundingClientRect().top<0)U.scrollTo(n)}return}
+    var s=ev.target.closest('[data-st]');if(s){f.p=Math.max(1,Math.min(6,(f.p||1)+(+s.getAttribute('data-st'))));li.querySelector('.stp output').textContent=f.p;upd(li);return}
+    var k=ev.target.closest('[data-dk]');if(k){f.dk=k.getAttribute('data-dk');[].forEach.call(k.parentNode.children,function(x){x.setAttribute('aria-pressed',x===k)});upd(li);return}
+    var ic=ev.target.closest('[data-ics]');if(ic){ics(e);return}
+    var sd=ev.target.closest('[data-send]');if(sd){if(!(f.n||'').trim()){ev.preventDefault();var inp=li.querySelector('input[data-f=n]');inp.focus();toast('Scrivi il tuo nome: serve per tenerti il posto.');return}
+      if(sd.getAttribute('data-send')==='ig'){copy(msgFor(e),'Messaggio copiato: incollalo nella chat di Instagram.')}
+      ME[id]=1;save('pt-me',ME);setTimeout(function(){agDraw()},400)}});
+  $('ag').addEventListener('input',function(ev){var i=ev.target;if(!i.matches('input[data-f]'))return;var li=i.closest('.e'),id=li.getAttribute('data-id');(F[id]=F[id]||{}).n=i.value;upd(li)});
+  function copy(t,ok){function fb(){var a=d.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';d.body.appendChild(a);a.select();try{d.execCommand('copy');toast(ok)}catch(e){toast('Copia non riuscita: tieni premuto sul testo per copiarlo.')}a.remove()}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast(ok)},fb)}else fb()}
+  function ics(e){var p=function(n){return('0'+n).slice(-2)},x=new Date(e.t),z=function(t){var y=new Date(t);return y.getUTCFullYear()+p(y.getUTCMonth()+1)+p(y.getUTCDate())+'T'+p(y.getUTCHours())+p(y.getUTCMinutes())+'00'};
+    var end=e.end?Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate(),+e.end.split(':')[0],+e.end.split(':')[1]):e.t+3*36e5;
+    var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Playtime Colico//IT','BEGIN:VEVENT','UID:'+e.id+'@playtime-colico','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Europe/Rome:'+z(e.t),'DTEND;TZID=Europe/Rome:'+z(end),'SUMMARY:'+e.n+' · Playtime','LOCATION:Playtime\\, via Nazionale 180\\, Colico','DESCRIPTION:'+e.f,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    try{var u=URL.createObjectURL(new Blob([s],{type:'text/calendar'})),a=d.createElement('a');a.href=u;a.download='playtime-'+e.id+'.ics';d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);toast('Evento pronto da aggiungere al calendario.')}catch(err){toast('Calendario non disponibile su questo telefono.')}}
+  gfDraw();agDraw();
+
+  /* prenota la tua uscita */
+  var K=[['manga','Manga'],['fum','Fumetto'],['carte','Carte'],['gioco','Gioco da tavolo']],Q=[['1','Solo questa uscita'],['all','Tutte le uscite (casella)']],QC=[['busta','Buste'],['box','Un box'],['mazzo','Mazzo pronto']];
+  var PF=load('pt-pf',{k:'manga',q:'1',t:'',n:''});
+  var ARR=[
+    {k:'carte',t:'One Piece Card Game, nuova espansione',s:'Buste e box: la data la confermiamo appena arriva',a:'#FF48B0'},
+    {k:'carte',t:'Magic: The Gathering, nuova espansione',s:'Buste, box e serata di presentazione in negozio',a:'#3255A4'},
+    {k:'carte',t:'Pokémon GCC, nuova espansione',s:'Buste e mazzi pronti per chi inizia',a:'#FFE800'},
+    {k:'manga',t:'I volumi nuovi delle tue serie',s:'Ogni settimana: dicci la serie e il numero',a:'#00838A'}
+  ];
+  function art(a,i){return '<svg viewBox="0 0 62 62" aria-hidden="true"><rect x="2" y="2" width="58" height="58" rx="14" fill="'+a+'"/>'+(i<3?'<path d="M20 12l4-3 4 3 4-3 4 3 4-3 4 3v38l-4 3-4-3-4 3-4-3-4 3-4-3z" fill="#FAFAF7" stroke="#1E2550" stroke-width="2"/><path d="M24 24l14 10M24 34l14 10" stroke="'+a+'" stroke-width="3"/>':'<g stroke="#1E2550" stroke-width="2"><rect x="14" y="16" width="10" height="34" fill="#FAFAF7"/><rect x="26" y="12" width="10" height="38" fill="#FFE800"/><rect x="38" y="18" width="10" height="32" fill="#FF48B0"/></g>')+'</svg>'}
+  $('arr').innerHTML=ARR.map(function(x,i){return '<div class="ar">'+art(x.a,i)+'<div><b>'+x.t+'</b><span>'+x.s+'</span></div><button type="button" data-a="'+i+'">Prenota</button></div>'}).join('');
+  $('arr').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var x=ARR[+b.getAttribute('data-a')];PF.k=x.k;PF.t=x.k==='manga'?'':x.t;PF.q=x.k==='carte'?'busta':'all';pfDraw();U.scrollTo($('pf'));setTimeout(function(){$('pk-t').focus({preventScroll:true})},700)};
+  function chips(el,arr,v){el.innerHTML=arr.map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]===v)+'">'+x[1]+'</button>'}).join('')}
+  function pfMsg(){var kk=K.filter(function(x){return x[0]===PF.k})[0][1],qq=(PF.k==='carte'?QC:Q).filter(function(x){return x[0]===PF.q})[0];
+    return 'Ciao Playtime! Vorrei prenotare:\n'+kk+': '+(PF.t.trim()||'(titolo e numero)')+'\n'+(qq?qq[1]:'')+'\nNome: '+(PF.n.trim()||'(il tuo nome)')}
+  function pfDraw(){chips($('pk-k'),K,PF.k);if(PF.k==='carte'&&!/^(busta|box|mazzo)$/.test(PF.q))PF.q='busta';if(PF.k!=='carte'&&!/^(1|all)$/.test(PF.q))PF.q='1';
+    chips($('pk-q'),PF.k==='carte'?QC:Q,PF.q);$('pk-t').value=PF.t;$('pk-n').value=PF.n;$('pk-t').placeholder=PF.k==='manga'?'Es. il volume 12 della mia serie':PF.k==='carte'?'Es. la nuova espansione di One Piece':PF.k==='fum'?'Es. il numero di gennaio della mia testata':'Es. il gioco che hai provato giovedì';pfUpd()}
+  function pfUpd(){var m=pfMsg();$('pk-prev').textContent=m;$('pk-go').innerHTML='<a class="btn k" data-send="wa" href="https://wa.me/?text='+encodeURIComponent(m)+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prenota su WhatsApp</a><a class="btn o" data-send="ig" href="https://ig.me/m/'+IG+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Copia e scrivi su Instagram</a>';save('pt-pf',PF)}
+  $('pk-k').onclick=function(e){var b=e.target.closest('button');if(!b)return;PF.k=b.getAttribute('data-v');pfDraw()};
+  $('pk-q').onclick=function(e){var b=e.target.closest('button');if(!b)return;PF.q=b.getAttribute('data-v');pfDraw()};
+  $('pk-t').oninput=function(){PF.t=this.value;pfUpd()};$('pk-n').oninput=function(){PF.n=this.value;pfUpd()};
+  function guard(box,msg,get,need){box.addEventListener('click',function(e){var a=e.target.closest('[data-send]');if(!a)return;var miss=need();if(miss){e.preventDefault();toast(miss);return}if(a.getAttribute('data-send')==='ig')copy(get(),'Messaggio copiato: incollalo nella chat di Instagram.')})}
+  guard($('pk-go'),null,pfMsg,function(){return !PF.t.trim()?'Scrivi titolo e numero di quello che aspetti.':!PF.n.trim()?'Scrivi il tuo nome: serve per mettere da parte l\'uscita.':''});
+  pfDraw();
+
+  /* giovedì si prova */
+  var GL=[
+    {n:'Dixit',p:[3,8],m:30,k:['ride','fam'],d:'Racconti una carta illustrata con poche parole: fai punti se qualcuno indovina, ma non tutti.'},
+    {n:'Codenames',p:[4,8],m:20,k:['ride'],d:'Due squadre, un indizio di una parola alla volta: trova i tuoi agenti senza beccare l\'assassino.'},
+    {n:'Azul',p:[2,4],m:40,k:['pensa','fam'],d:'Scegli le piastrelle e decora il muro del palazzo: si spiega in cinque minuti, non si smette più.'},
+    {n:'Carcassonne',p:[2,5],m:40,k:['fam','pensa'],d:'Tessera dopo tessera nascono città, strade e campi: piazzi i tuoi segnalini dove rendono di più.'},
+    {n:'Ticket to Ride',p:[2,5],m:60,k:['fam','pensa'],d:'Colleziona carte vagone e completa le tue tratte ferroviarie prima che te le blocchino.'},
+    {n:'Catan',p:[3,4],m:90,k:['pensa'],d:'Raccogli risorse, tratta con gli altri e costruisci strade e colonie sull\'isola.'},
+    {n:'7 Wonders',p:[3,7],m:30,k:['pensa'],d:'Le carte passano di mano per tre ere: costruisci la tua meraviglia, fino a sette giocatori.'},
+    {n:'Pandemic',p:[2,4],m:45,k:['coop'],d:'Tutti nella stessa squadra contro il gioco: fermate quattro malattie prima che si diffondano.'},
+    {n:'Hanabi',p:[2,5],m:25,k:['coop'],d:'Fuochi d\'artificio da comporre insieme: vedi le carte degli altri, ma non le tue.'},
+    {n:'Splendor',p:[2,4],m:30,k:['pensa','fam'],d:'Raccogli gemme, compra miniere e botteghe e attira i nobili: strategia in mezz\'ora.'},
+    {n:'Dobble',p:[2,8],m:15,k:['ride','fam'],d:'Tra due carte c\'è sempre un solo simbolo uguale: chi lo vede per primo lo grida.'},
+    {n:'Pictionary',p:[3,8],m:60,k:['ride','fam'],d:'Disegni la parola e la tua squadra indovina prima che scada il tempo.'}
+  ];
+  var PP=[['2','In 2'],['34','In 3 o 4'],['5','In 5 o più']],TT=[['30','Mezz\'ora'],['60','Un\'ora'],['120','Tutta la sera']],MD=[['ride','Si ride'],['pensa','Si pensa'],['coop','Tutti insieme'],['fam','Con i bambini']];
+  var GS=load('pt-gs',{p:'34',t:'60',m:'fam',g:'',n:''});
+  function fit(x){var lo=GS.p==='2'?2:GS.p==='34'?3:5,hi=GS.p==='2'?2:GS.p==='34'?4:6;return x.p[0]<=hi&&x.p[1]>=lo&&x.m<=+GS.t&&x.k.indexOf(GS.m)>=0}
+  function box(i){var c=['#FF48B0','#3255A4','#FFE800','#00838A'][i%4],c2=['#FFE800','#FF48B0','#3255A4','#FF48B0'][i%4];return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="46" rx="6" fill="'+c+'" stroke="#1E2550" stroke-width="2.4"/><circle cx="'+(22+i%3*8)+'" cy="33" r="11" fill="'+c2+'" class="blob"/><path d="M'+(30+i%2*6)+' 46l10-18 10 18z" fill="#FAFAF7" stroke="#1E2550" stroke-width="2"/></svg>'}
+  function gDraw(){chips($('g-p'),PP,GS.p);chips($('g-t'),TT,GS.t);chips($('g-m'),MD,GS.m);
+    var r=GL.map(function(x,i){return[x,i]}).filter(function(a){return fit(a[0])}).slice(0,4);
+    if(GS.g&&!r.some(function(a){return a[0].n===GS.g}))GS.g='';
+    $('res').innerHTML=r.length?r.map(function(a){var x=a[0];return '<div class="gm">'+box(a[1])+'<div><b>'+x.n+'</b><small>da '+x.p[0]+' a '+x.p[1]+' giocatori, circa '+x.m+' minuti</small><p>'+x.d+'</p><button type="button" data-gn="'+esc(x.n)+'" aria-pressed="'+(GS.g===x.n)+'">'+(GS.g===x.n?'Scelto per giovedì':'Lo proviamo giovedì')+'</button></div></div>'}).join(''):'<p class="none">Con queste scelte non abbiamo un gioco adatto in ludoteca: prova con più tempo, o scrivici e ve lo consigliamo noi.</p>';
+    tvUpd();save('pt-gs',GS)}
+  function nextThu(){var t=day0(now);for(var j=0;j<14;j++){var x=t+j*864e5;if(new Date(x).getUTCDay()===4&&x>=day0(D(11,17,0,0)))return x}return D(11,17,0,0)}
+  function tvMsg(){var th=nextThu(),pp=PP.filter(function(x){return x[0]===GS.p})[0][1].toLowerCase();
+    return 'Ciao Playtime! Vorrei un posto alla serata giochi da tavolo di '+dlab(th)+' alle 20:30.\nSiamo '+pp+(GS.g?'\nVorremmo provare: '+GS.g:'')+'\nNome: '+((GS.n||'').trim()||'(il tuo nome)')}
+  function tvUpd(){$('tav-w').textContent='Serata giochi da tavolo, '+dlab(nextThu())+' alle 20:30. Gratis, posti limitati.';var m=tvMsg();$('tv-prev').textContent=m;
+    $('tv-go').innerHTML='<a class="btn k" data-send="wa" href="https://wa.me/?text='+encodeURIComponent(m)+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prenota su WhatsApp</a><a class="btn o" data-send="ig" href="https://ig.me/m/'+IG+'" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Copia e scrivi su Instagram</a>'}
+  $('g-p').onclick=function(e){var b=e.target.closest('button');if(!b)return;GS.p=b.getAttribute('data-v');gDraw()};
+  $('g-t').onclick=function(e){var b=e.target.closest('button');if(!b)return;GS.t=b.getAttribute('data-v');gDraw()};
+  $('g-m').onclick=function(e){var b=e.target.closest('button');if(!b)return;GS.m=b.getAttribute('data-v');gDraw()};
+  $('res').onclick=function(e){var b=e.target.closest('[data-gn]');if(!b)return;var n=b.getAttribute('data-gn');GS.g=GS.g===n?'':n;gDraw();if(GS.g)toast(GS.g+' è nel messaggio per giovedì.')};
+  $('tv-n').value=GS.n||'';$('tv-n').oninput=function(){GS.n=this.value;tvUpd();save('pt-gs',GS)};
+  guard($('tv-go'),null,tvMsg,function(){return !(GS.n||'').trim()?'Scrivi il tuo nome: serve per tenerti il posto.':''});
+  gDraw();
+})();
+</script>
+</body>
+</html>
