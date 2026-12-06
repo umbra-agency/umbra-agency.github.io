@@ -55,6 +55,7 @@ h2{font-weight:600;font-stretch:82%;font-size:21px;line-height:1.15}
 .clock{font-weight:600;font-stretch:80%;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.01em;min-width:3.9em;text-align:right}
 .ctl{min-height:44px;min-width:44px;padding:0 12px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink)}
 .ctl[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctl b{font-weight:600}.ctl .spl{font-weight:500}
 body.k .bar{background:rgba(14,16,19,.94);border-color:#23272B;color:#EEF0F2}
 body.k .bar__l span,body.k .live{color:#A3ABB2}
 body.k .ctl{background:#1A1E22;border-color:#30363C;color:#EEF0F2}
@@ -72,7 +73,7 @@ body.k .ctl[aria-pressed="true"]{background:var(--gia);color:var(--ink);border-c
   .nv__l .nl{display:none}
   .bar{padding:8px 14px;min-height:62px}
   .bar__l .mk{display:inline-grid}
-  .bar .live,.bar #reset,.bar__l span.dt{display:none}
+  .bar .live,.bar #reset,.bar__l span.dt,.ctl .spl{display:none}
   .bar__l{flex:1}
   .bar__l b{font-size:16px}
   .main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
@@ -86,7 +87,7 @@ body.k .ctl[aria-pressed="true"]{background:var(--gia);color:var(--ink);border-c
 .vh p{margin-top:8px;color:var(--mut);font-size:16px;max-width:70ch}
 body.k .vh h1{color:#fff}body.k .vh p{color:#A3ABB2}
 .pn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,1.8vw,22px);min-width:0}
-.pn__h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.pn__h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin-bottom:12px}
 .pn__h span{font-size:14px;color:var(--mut)}
 
 /* bottoni */
@@ -629,7 +630,7 @@ function feed(txt,kind){S.feed.push({t:S.t,txt,k:kind||'',n:++S.seq});if(S.feed.
 let lastSimToast=0;const BOOT=Date.now();
 function toast(title,txt,o){if(S.quiet||CLI)return;o=o||{};if(o.sim){const n=Date.now();if(n-BOOT<25000||n-lastSimToast<20000)return;lastSimToast=n}
   const box=$('toasts'),el=D.createElement('div');el.className='to';
-  el.innerHTML='<i aria-hidden="true">'+(o.ic||'b')+'</i><div><b>'+esc(title)+'</b>'+(txt?esc(txt):'')+'</div>'+(o.go?'<button type="button" data-act="go" data-id="'+o.go+'">'+esc(o.gl||'Vedi')+'</button>':'');
+  el.innerHTML='<i aria-hidden="true">'+(TI[o.ic]||'<b style="font-weight:600">b</b>')+'</i><div><b>'+esc(title)+'</b>'+(txt?esc(txt):'')+'</div>'+(o.go?'<button type="button" data-act="go" data-id="'+o.go+'">'+esc(o.gl||'Vedi')+'</button>':'');
   box.prepend(el);while(box.children.length>2)box.lastChild.remove();el.addEventListener('click',ev=>{if(!ev.target.closest('button'))el.remove()});setTimeout(()=>{el.remove()},innerWidth<1024?4800:6500)}
 
 /* ---------- azioni sul servizio ---------- */
@@ -645,7 +646,7 @@ function order(tb,list,src,o){o=o||{};const t=S.tb[tb];
   Object.keys(groups).forEach(key=>{const g=groups[key],k={id:++S.seq,tb,ord:id,st:g.st,items:g.items,state:g.held?'held':'new',at:g.held?null:S.t,cr:S.t,src,user:!!o.user};
     if(!o.user)k.auto=autoT(k);S.tk.push(k);ord.tks.push(k.id);g.items.forEach(i=>t.items.push({d:i.d,q:i.q,note:i.note,tk:k.id}))});
   if(o.stock!==0)list.forEach(([d,q])=>{const r=M[d].r;Object.keys(r).forEach(k=>{const before=S.stk[k];S.stk[k]=Math.max(0,+(before-r[k]*q).toFixed(3));S.used[k]+=r[k]*q;
-    if(before>=STK[k][3]&&S.stk[k]<STK[k][3]&&!S.low[k]){S.low[k]=1;feed(STK[k][0]+' sotto scorta ('+q2(S.stk[k],STK[k][1])+')','stock');toast(STK[k][0]+' sotto scorta','Ne restano '+q2(S.stk[k],STK[k][1])+(STK[k][6]==='casa'?'. Da preparare in cucina per domani.':'. L’ordine per '+SUP[STK[k][6]]+' è pronto.'),{ic:'!',go:'magazzino',gl:'Magazzino'})}})});
+    if(before>=STK[k][3]&&S.stk[k]<STK[k][3]&&!S.low[k]){S.low[k]=1;feed(STK[k][0]+' sotto scorta ('+q2(S.stk[k],STK[k][1])+')','stock');toast(STK[k][0]+' sotto scorta','Ne restano '+q2(S.stk[k],STK[k][1])+(STK[k][6]==='casa'?'. Da preparare in cucina per domani.':'. L’ordine per '+SUP[STK[k][6]]+' è pronto.'),{ic:'warn',go:'magazzino',gl:'Magazzino'})}})});
   else list.forEach(([d,q])=>{const r=M[d].r;Object.keys(r).forEach(k=>{S.used[k]+=r[k]*q})});
   const n=list.reduce((s,x)=>s+x[1],0),food=list.filter(x=>M[x[0]].c>0).reduce((s,x)=>s+x[1],0);
   feed((src==='qr'?'Dal QR, tavolo ':'Comanda del tavolo ')+tb+': '+(food?food+(food>1?' piatti':' piatto'):'')+(n-food?(food?', ':'')+(n-food)+(n-food>1?' bevande':' bevanda'):''),src==='qr'?'qr':'kds');
@@ -656,12 +657,12 @@ function setTk(k,st){const prev=k.state;k.state=st;
   if(st==='cook')k.cookAt=S.t;
   if(st==='ready'){k.readyAt=S.t;if(k.at)S.kt.push(S.t-k.at);if(S.kt.length>60)S.kt.shift();
     feed(STN[k.st]+': pronto il tavolo '+k.tb,'kds');
-    if(k.user)toast('Tavolo '+k.tb+': pronto al passe',k.items.map(i=>i.q+' '+M[i.d].n).join(', '),{ic:'✓',go:'sala',gl:'Sala'});
+    if(k.user)toast('Tavolo '+k.tb+': pronto al passe',k.items.map(i=>i.q+' '+M[i.d].n).join(', '),{ic:'ok',go:'sala',gl:'Sala'});
     if(S.tour.tb===k.tb&&S.tour.s[0])tourDone(1)}
   if(st==='done'){k.doneAt=S.t;if(prev==='ready'||prev==='cook')feed('Servito il tavolo '+k.tb+' ('+STN[k.st].toLowerCase()+')','sala');autoFire(k.tb)}}
 function autoFire(tb){const ks=tkOf(tb);if(ks.some(k=>k.state==='new'||k.state==='cook'||k.state==='ready'))return;
   const h=ks.filter(k=>k.state==='held');if(!h.length)return;h.forEach(k=>setTk(k,'new'));
-  feed('Marcia automatica: secondi del tavolo '+tb+' in cucina','kds');if(S.tb[tb].user)toast('Marcia automatica','I secondi del tavolo '+tb+' sono partiti per la cucina.',{ic:'↻',go:'cucina',gl:'Cucina'})}
+  feed('Marcia automatica: secondi del tavolo '+tb+' in cucina','kds');if(S.tb[tb].user)toast('Marcia automatica','I secondi del tavolo '+tb+' sono partiti per la cucina.',{ic:'fire',go:'cucina',gl:'Cucina'})}
 function fire(tb){const h=tkOf(tb).filter(k=>k.state==='held');h.forEach(k=>setTk(k,'new'));if(h.length)feed('Marcia: secondi del tavolo '+tb+' in cucina','kds')}
 function serve(tb){tkOf(tb).filter(k=>k.state==='ready').forEach(k=>setTk(k,'done'))}
 function requestBill(tb){const t=S.tb[tb];if(t.st!=='seat'||t.fl.bill)return;t.fl.bill=S.t;t.payAt=S.t+rnd(150,280);feed('Il tavolo '+tb+' chiede il conto','cash')}
@@ -682,7 +683,7 @@ function simOrder(tb,kind){const t=S.tb[tb],cov=t.cov,L={};const add=(cat,n)=>{c
     L[Math.random()<.5?'b1':'b2']=Math.ceil(cov/2);if(Math.random()<.6)L[Math.random()<.5?'b3':'b5']=Math.ceil(cov*rnd(.3,.7))}
   const list=Object.keys(L).filter(k=>L[k]>0).map(k=>[k,L[k]]);if(!list.length)return;
   const src=Math.random()<.55?'qr':'staff',o=order(tb,list,src,{});
-  if(src==='qr')toast('Nuovo ordine dal QR','Tavolo '+tb+': '+list.reduce((s,x)=>s+x[1],0)+' voci, già in cucina.',{ic:'Q',go:'cucina',gl:'Cucina',sim:1});return o}
+  if(src==='qr')toast('Nuovo ordine dal QR','Tavolo '+tb+': '+list.reduce((s,x)=>s+x[1],0)+' voci, già in cucina.',{ic:'q',go:'cucina',gl:'Cucina',sim:1});return o}
 function sim(){
   const now=S.t;
   S.tk.forEach(k=>{if(k.user||!k.auto||k.state==='held'||k.state==='done')return;
@@ -695,23 +696,25 @@ function sim(){
       const ks=tkOf(tb);if(ks.some(k=>k.state!=='done'))return;
       const last=Math.max.apply(null,ks.map(k=>k.doneAt||0));
       if(!t.sweet&&now-last>rnd(420,700)&&now<T(23,0)){t.sweet=1;if(Math.random()<.65){simOrder(tb,'sweet');return}}
-      if(now-t.since>t.stay&&now-last>600){requestBill(tb);toast('Il tavolo '+tb+' chiede il conto','',{ic:'€',go:'sala',gl:'Sala',sim:1})}}
+      if(now-t.since>t.stay&&now-last>600){requestBill(tb);toast('Il tavolo '+tb+' chiede il conto','',{ic:'eur',go:'sala',gl:'Sala',sim:1})}}
     else if(t.st==='dirty'&&now-t.since>150)clean(tb)});
   S.res.forEach(r=>{if(r.st!=='booked'||now<r.at+r.delay)return;let tb=r.tb;
     if(!tb||S.tb[tb].st!=='free'){const b=bestTable(r.cov,r);if(!b)return;tb=b.id;r.tb=tb}
-    if(S.tb[tb].user)return;seat(tb,r.cov,r.id);toast('Arrivati: '+r.name,r.cov+' persone al tavolo '+tb,{ic:'→',go:'sala',gl:'Sala',sim:1})});
+    if(S.tb[tb].user)return;seat(tb,r.cov,r.id);toast('Arrivati: '+r.name,r.cov+' persone al tavolo '+tb,{ic:'arr',go:'sala',gl:'Sala',sim:1})});
   if(now>=S.nextWalk){S.nextWalk=now+rnd(480,1000);if(now<T(22,10)){const free=TB.filter(t=>S.tb[t.id].st==='free'&&!S.tb[t.id].user&&shown(t.id)==='free');if(free.length){const t=pick(free);seat(t.id,Math.min(t.seats,pick([2,2,3,4])))}}}
 }
 
 /* ---------- giro guidato ---------- */
 const TOUR=[['Ordina dal QR, come un cliente','Il tavolo 7 si è appena seduto: ordina tu al suo posto.','ordini'],['In cucina, segna «Pronto»','Porta la comanda del tavolo {tb} fino al passe.','cucina'],['In sala, servi e incassa','Apri il tavolo {tb}, servi i piatti pronti e chiudi il conto.','sala'],['Guarda i numeri','Incasso, scorte e movimenti si sono già aggiornati.','cruscotto']];
-function tourDone(i){if(S.tour.s[i])return;S.tour.s[i]=1;if(i===3)toast('Giro completato','Una comanda, scritta una volta, è passata da tutti e cinque i binari.',{ic:'✓'})}
+function tourDone(i){if(S.tour.s[i])return;S.tour.s[i]=1;if(i===3)toast('Giro completato','Una comanda, scritta una volta, è passata da tutti e cinque i binari.',{ic:'ok'})}
 function tourHTML(m){const s=S.tour.s,cur=s.indexOf(0),tb=S.tour.tb||7;
   return '<h2>Il giro di una comanda<span>'+s.filter(Boolean).length+' di 4</span></h2><p>Quattro passi, un minuto.</p><ol>'+TOUR.map((x,i)=>{const ok=s[i],on=i===cur;
-    return '<li class="'+(ok?'ok':on?'on':'')+'"><i>'+(ok?'✓':i+1)+'</i><div>'+x[0]+(on?'<br><span style="opacity:.8">'+x[1].replace('{tb}',tb)+'</span><br><a href="#'+x[2]+'" data-act="tourgo">Vai '+(x[2]==='ordini'?'agli ordini':x[2]==='cucina'?'in cucina':x[2]==='sala'?'in sala':'al cruscotto')+'</a>':'')+'</div></li>'}).join('')+'</ol>'+
+    return '<li class="'+(ok?'ok':on?'on':'')+'"><i>'+(ok?SV('<path d="m3 8.5 3.2 3.2L13 4.8"/>',12):i+1)+'</i><div>'+x[0]+(on?'<br><span style="opacity:.8">'+x[1].replace('{tb}',tb)+'</span><br><a href="#'+x[2]+'" data-act="tourgo">Vai '+(x[2]==='ordini'?'agli ordini':x[2]==='cucina'?'in cucina':x[2]==='sala'?'in sala':'al cruscotto')+'</a>':'')+'</div></li>'}).join('')+'</ol>'+
     (cur<0?'<div class="fin">Fatto: una comanda, scritta una volta, è passata dal tavolo alla cucina, alla cassa, al magazzino e ai numeri.</div>':'')+'<button class="rs" type="button" data-act="reset">Ricomincia la serata</button>'}
 
 /* ---------- icone ---------- */
+const SV=(d,w)=>'<svg width="'+(w||16)+'" height="'+(w||16)+'" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const TI={ok:SV('<path d="m3 8.5 3.2 3.2L13 4.8"/>'),q:SV('<path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h1.5M14 10v1.5M10 14h4"/>'),eur:SV('<path d="M12.5 3.6A5 5 0 1 0 12.5 12.4M2.5 6.8h6.5M2.5 9.2h6.5"/>'),warn:SV('<path d="M8 2.5 14.5 13.5h-13zM8 6.5v3M8 11.6v.1"/>'),arr:SV('<path d="M2.5 8h11M9.5 4l4 4-4 4"/>'),fire:SV('<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>'),time:SV('<circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.5M6.5 1.5h3"/>'),bell:SV('<path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.5 14h3"/>'),dn:SV('<path d="M8 2.5v11M4 9.5l4 4 4-4"/>')};
 const IC={
   qr:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 10h2v2h-2zM13 13h2v2h-2zM13 10h2v2h-2zM10 13h2v2h-2z" fill="currentColor"/></svg>',
   ok:'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="m6 13.5 5 5 9-11" fill="none" stroke="#0B7A49" stroke-width="3"/></svg>'
@@ -728,7 +731,7 @@ function navHTML(){const ok=openTk(),late=ok.filter(k=>k.state!=='held'&&lvl(k)=
 function vSala(){const cnt={free:0,res:0,seat:0,bill:0,dirty:0};
   const tables=TB.map(x=>{const t=S.tb[x.id],s=shown(x.id);cnt[s]++;const r=s==='res'?nextRes(x.id):null,rd=t.st==='seat'&&readyAt(x.id);
     let sub=s==='free'?x.seats+' posti':s==='res'?hm(r.at):s==='dirty'?'da pulire':'';
-    const fl=(rd?'<i class="fr" title="Piatti pronti">✓</i>':'')+(t.fl.call?'<i class="fc" title="Chiama il cameriere">!</i>':'')+(t.fl.bill?'<i class="fb" title="Conto chiesto">€</i>':'');
+    const fl=(rd?'<i class="fr" title="Piatti pronti">'+SV('<path d="m3 8.5 3.2 3.2L13 4.8"/>',12)+'</i>':'')+(t.fl.call?'<i class="fc" title="Chiama il cameriere">'+SV('<path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.5 14h3"/>',12)+'</i>':'')+(t.fl.bill?'<i class="fb" title="Conto chiesto">€</i>':'');
     const lab='Tavolo '+x.id+', '+(s==='free'?'libero, '+x.seats+' posti':s==='res'?'prenotato alle '+hm(r.at)+' per '+r.name:s==='dirty'?'da pulire':'seduti '+t.cov+(t.fl.bill?', conto chiesto':'')+(rd?', piatti pronti':'')+(t.fl.call?', chiama il cameriere':''));
     const dv=x.d,mv=x.m;
     return '<button type="button" class="t '+s+(x.round?' rd':'')+(rd?' rdy':'')+(sheetKind==='table'&&sheetArg==x.id?' sel':'')+'" style="--x:'+dv[0]+';--y:'+dv[1]+';--w:'+dv[2]+';--h:'+dv[3]+';--mx:'+mv[0]+';--my:'+mv[1]+';--mw:'+mv[2]+';--mh:'+mv[3]+'" data-act="table" data-id="'+x.id+'" aria-label="'+esc(lab)+'"><b>'+x.id+'</b><span'+(s==='seat'||s==='bill'?' data-since="'+t.since+'" data-fmt="m"':'')+'>'+(s==='seat'||s==='bill'?Math.floor((S.t-t.since)/60)+' min':sub)+'</span>'+(fl?'<span class="fl">'+fl+'</span>':'')+'</button>'}).join('');
@@ -737,7 +740,7 @@ function vSala(){const cnt={free:0,res:0,seat:0,bill:0,dirty:0};
     if(r.st==='done'){st='<span class="tg">Concluso</span>'}else if(r.st==='seated'){st='<span class="tg tg--k">Al tavolo '+t+'</span>'}
     else if(r.st==='noshow'){st='<span class="tg">Non arrivati</span>'}
     else{st=late?'<span class="tg tg--r">In ritardo di '+Math.floor((S.t-r.at)/60)+' min</span>':r.at-S.t<1800?'<span class="tg tg--y">Tra '+Math.max(1,Math.ceil((r.at-S.t)/60))+' min</span>':'';
-      act=t&&S.tb[t].st==='free'?'<button class="b b--q" type="button" data-act="seatres" data-id="'+r.id+'">Fai accomodare</button>':'<button class="b b--q" type="button" data-act="assign" data-id="'+r.id+'">Trova un tavolo</button>'}
+      act=t&&S.tb[t].st==='free'?(r.at-S.t<=1800?'<button class="b b--q" type="button" data-act="seatres" data-id="'+r.id+'">Fai accomodare</button>':''):'<button class="b b--q" type="button" data-act="assign" data-id="'+r.id+'">Trova un tavolo</button>'}
     return '<div class="rv'+(r.st==='done'||r.st==='noshow'?' done':'')+(late?' late':'')+'"><time>'+hm(r.at)+'</time><div><b>'+esc(r.name)+'</b><small>'+r.cov+' persone'+(t?', tavolo '+t:', senza tavolo')+'</small>'+(r.note?'<span class="tg tg--a">'+esc(r.note)+'</span> ':'')+st+'</div>'+act+'</div>'}).join('');
   const seated=coversSeated(),coming=coversComing();
   return '<div class="vh"><div><h1>Sala</h1><p>'+seated+' coperti seduti, '+coming+' in arrivo stasera, '+cnt.free+' tavoli liberi. Tocca un tavolo per vederne la comanda.</p></div><button class="b b--k" type="button" data-act="newres">Nuova prenotazione</button></div>'+
@@ -833,7 +836,7 @@ function vCru(){if(S.tour.s[2])tourDone(3);
    '<div class="kp"><div><b>'+eur0(paid)+'</b><span>incassato</span></div><div><b>'+eur0(open)+'</b><span>ancora aperto ai tavoli</span></div><div><b>'+eur0(tot)+'</b><span>stasera finora <em class="'+(delta>=0?'up':'dn')+'">'+(delta>=0?'+':'')+Math.round(delta)+'%</em> sul venerdì scorso alla stessa ora</span></div>'+
    '<div><b>'+covT+'</b><span>coperti, '+coversComing()+' ancora attesi</span></div><div><b>'+(covT?eur(tot/covT):'—')+'</b><span>scontrino medio a coperto</span></div><div><b>'+Math.round(fc)+'%</b><span>food cost stimato dalle ricette</span></div></div>'+
    '<div class="cg"><section class="pn" aria-labelledby="h-ch"><div class="pn__h"><h2 id="h-ch">Venduto per fascia oraria</h2><span>IVA compresa</span></div><div class="chart" role="img" aria-label="'+hours.map((v,i)=>'dalle '+(19+i)+': stasera '+eur0(v)+', venerdì scorso '+eur0(LASTWEEK[i])).join('; ')+'">'+
-     hours.map((v,i)=>'<div><div class="bs"><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><i class="lw" style="height:'+(LASTWEEK[i]/mx*100).toFixed(1)+'%"></i></div><small>'+(19+i)+':00<br>'+eur0(v)+'</small></div>').join('')+'</div><div class="chl"><span><i></i>stasera</span><span><i class="lw"></i>venerdì scorso</span></div></section>'+
+     hours.map((v,i)=>{const fut=19+i>Math.floor(h);return '<div><div class="bs"><i style="height:'+(fut?0:v/mx*100).toFixed(1)+'%'+(fut?';opacity:0':'')+'"></i><i class="lw" style="height:'+(LASTWEEK[i]/mx*100).toFixed(1)+'%"></i></div><small>'+(19+i)+':00<br>'+(fut?'più tardi':eur0(v))+'</small></div>'}).join('')+'</div><div class="chl"><span><i></i>stasera</span><span><i class="lw"></i>venerdì scorso</span></div></section>'+
    '<section class="pn" aria-labelledby="h-tp"><div class="pn__h"><h2 id="h-tp">Piatti più venduti</h2><span>stasera</span></div><div class="top5">'+top.map(d=>'<div><span>'+esc(M[d].n)+'</span><b class="tab">'+cnt[d]+'</b><div class="gb"><i style="width:'+(cnt[d]/tmax*100)+'%"></i></div></div>').join('')+'</div></section></div>'+
    '<div class="cg"><section class="pn" aria-labelledby="h-mg"><div class="pn__h"><h2 id="h-mg">Quanto rende ogni piatto</h2><span>prezzi senza IVA, costi dalle ricette</span></div><div style="overflow-x:auto"><table class="mt"><thead><tr><th>Piatto</th><th class="n">Venduti</th><th class="n hc">Costo a porzione</th><th class="n">Food cost</th><th class="n">Margine stasera</th></tr></thead><tbody>'+
      marg.map(r=>'<tr><td>'+esc(M[r.d].n)+'</td><td class="n">'+r.q+'</td><td class="n hc">'+eur(M[r.d].cost)+'</td><td class="n'+(r.fc>33?' hi':'')+'">'+Math.round(r.fc)+'%</td><td class="n">'+eur(r.mg)+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -885,7 +888,7 @@ function shPO(){const low=lowList().filter(k=>!S.po[k]&&STK[k][6]!=='casa'),sups
    (Object.keys(sups).length?Object.keys(sups).map(s=>'<div class="blk"><h3>'+SUP[s]+'</h3>'+sups[s].map(k=>'<div class="oi" style="grid-template-columns:minmax(0,1fr) auto"><div>'+STK[k][0]+'<small>in magazzino '+q2(S.stk[k],STK[k][1])+'</small></div><div class="step"><button type="button" data-act="po-q" data-id="'+k+'" data-x="-1" aria-label="Meno '+esc(STK[k][0])+'">−</button><output style="min-width:64px">'+q2(S.ui.po[k],STK[k][1])+'</output><button type="button" data-act="po-q" data-id="'+k+'" data-x="1" aria-label="Più '+esc(STK[k][0])+'">+</button></div></div>').join('')+
      '<div class="msg">'+esc(poMsg(s,sups[s]))+'</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="b" href="https://wa.me/?text='+encodeURIComponent(poMsg(s,sups[s]))+'" target="_blank" rel="noopener">Apri in WhatsApp</a><button class="b" type="button" data-act="po-copy" data-id="'+s+'">Copia il testo</button><button class="b b--k" type="button" data-act="po-done" data-id="'+s+'">Segna come ordinato</button></div></div>').join(''):'<div class="okp"><i>'+IC.ok+'</i><h2>Tutto ordinato</h2><p style="color:var(--mut)">Le consegne sono segnate per domattina.</p></div>')+'</div>'}
 function tourBanner(){const s=S.tour.s,cur=s.indexOf(0);if(cur<0)return '';const x=TOUR[cur];return '<button class="tbn" type="button" data-act="tourm"><i>'+(cur+1)+'</i><span><b>Giro guidato, passo '+(cur+1)+' di 4</b>'+esc(x[0])+'</span></button>'}
-function shTourM(){return '<div class="sh__h"><div><h2 id="sh-t" tabindex="-1">Giro guidato</h2></div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div><div class="sh__b"><div class="tour m">'+tourHTML(1)+'</div></div>'}
+function shTourM(){return '<div class="sh__h"><div><h2 id="sh-t" tabindex="-1">Giro guidato</h2></div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div><div class="sh__b"><div class="tour m">'+tourHTML(1)+'</div></div><div class="sh__f"><a class="b b--q b--w" href="../?nointro">Torna al sito di Binario</a></div>'}
 const SHEETS={table:shTable,menu:shMenu,bill:shBill,newres:shNewRes,po:shPO,tour:shTourM};
 
 function openSheet(kind,arg){const was=sheetKind;sheetKind=kind;sheetArg=arg;D.body.classList.add('shon');if(!was){lastFocus=D.activeElement;const sc=$('scrim'),sh=$('sheet');sc.hidden=false;sh.hidden=false;requestAnimationFrame(()=>{sc.classList.add('on');sh.classList.add('on')})}
@@ -907,7 +910,7 @@ function render(){
   $('nvl').innerHTML=navHTML();$('clock').textContent=hms(S.t);D.body.classList.toggle('k',view==='cucina');
   if(nk){const el=$('nvl').querySelector('a[href="'+nk+'"]');el&&el.focus({preventScroll:true})}
   $('tour').innerHTML=tourHTML();refocus($('tour'),tk2);D.body.classList.toggle('v-ordini',view==='ordini');
-  const sp=$('speed');if(sp){sp.textContent=S.speed>1?'4×':'1×';sp.setAttribute('aria-pressed',S.speed>1)}
+  const sp=$('speed');if(sp){sp.querySelector('b').textContent=S.speed>1?'4×':'1×';sp.setAttribute('aria-pressed',S.speed>1)}
   if(a&&main.contains(a)&&a.matches('input,select')&&a.id!=='qr-tb'){deferred=true;renderSheet();save();return}
   const keep={};main.querySelectorAll('[data-keep]').forEach(e=>keep[e.dataset.keep]=e.scrollLeft);const cb=main.querySelector('.cu__b'),cbs=cb?cb.scrollTop:0;
   const key=fk(a,main);
@@ -917,7 +920,7 @@ function render(){
   renderSheet();save()}
 function shell(){$('root').innerHTML='<div class="app"><nav class="nv" aria-label="Moduli di Binario"><a class="logo" href="../?nointro"><span class="mk" aria-hidden="true"><b>b</b></span>binario</a><div class="nv__l" id="nvl"></div><div class="tour" id="tour"></div><div class="nv__f"><span>Osteria Corte Nova è un ristorante d’esempio.</span><a href="../?nointro">Torna al sito di Binario</a></div></nav>'+
   '<header class="bar"><div class="bar__l"><a class="mk" href="../?nointro" aria-label="Torna al sito di Binario"><b>b</b></a><div style="min-width:0"><b>Osteria Corte Nova</b><span class="dt">Venerdì 11 dicembre, cena</span></div></div><div class="bar__r"><span class="live"><i aria-hidden="true"></i><span>Servizio in corso</span></span><b class="clock" id="clock" aria-label="Ora del servizio">'+hms(S.t)+'</b>'+
-  '<button class="ctl" type="button" id="speed" data-act="speed" aria-pressed="'+(S.speed>1)+'" title="Velocità della simulazione">'+(S.speed>1?'4×':'1×')+'</button><button class="ctl" type="button" id="reset" data-act="reset">Ricomincia</button></div></header>'+
+  '<button class="ctl" type="button" id="speed" data-act="speed" aria-pressed="'+(S.speed>1)+'" title="Velocità della simulazione"><span class="spl">Velocità </span><b>'+(S.speed>1?'4×':'1×')+'</b></button><button class="ctl" type="button" id="reset" data-act="reset">Ricomincia</button></div></header>'+
   '<main class="main" id="main" tabindex="-1"></main></div>'}
 
 /* ---------- tempo ---------- */
@@ -939,21 +942,21 @@ function act(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.da
   case 'go':go(id);break;
   case 'tourgo':closeSheet();break;
   case 'tourm':openSheet('tour');break;
-  case 'speed':S.speed=S.speed>1?1:4;b.textContent=S.speed>1?'4×':'1×';b.setAttribute('aria-pressed',S.speed>1);toast(S.speed>1?'Servizio veloce':'Tempo reale',S.speed>1?'Un secondo vale quattro: la serata scorre più in fretta.':'Un secondo vale un secondo.',{ic:'⏱'});break;
-  case 'reset':seed();sheetKind&&closeSheet();lastSig='';toast('Serata ricominciata','Si riparte dalle 20:41, con la sala a metà servizio.',{ic:'↺'});go('sala');break;
+  case 'speed':S.speed=S.speed>1?1:4;b.querySelector('b').textContent=S.speed>1?'4×':'1×';b.setAttribute('aria-pressed',S.speed>1);toast(S.speed>1?'Servizio veloce':'Tempo reale',S.speed>1?'Un secondo vale quattro: la serata scorre più in fretta.':'Un secondo vale un secondo.',{ic:'time'});break;
+  case 'reset':seed();sheetKind&&closeSheet();lastSig='';toast('Serata ricominciata','Si riparte dalle 20:41, con la sala a metà servizio.',{ic:'fire'});go('sala');break;
   case 'table':S.ui={};openSheet('table',+id);break;
   case 'close':closeSheet();break;
   case 'cov':S.ui.cov=Math.max(1,Math.min(12,(S.ui.cov||2)+(+x)));renderSheet();break;
-  case 'seatwalk':{const tb=+id;seat(tb,S.ui.cov||2,null,true);S.ui={};openSheet('table',tb);toast('Tavolo '+tb+' aperto',S.tb[tb].cov+' coperti. Ordinano dal QR o dal cameriere.',{ic:'→'});break}
-  case 'seatres':{const r=resOf(id);let tb=r.tb;if(!tb||S.tb[tb].st!=='free'){const bt=bestTable(r.cov,r);if(!bt){toast('Nessun tavolo libero','Per '+r.cov+' persone non c’è un tavolo libero adesso.',{ic:'!'});break}tb=bt.id}seat(tb,r.cov,r.id,true);toast(r.name+' al tavolo '+tb,r.cov+' persone'+(r.note?', '+r.note:''),{ic:'→'});if(sheetKind)openSheet('table',tb);else schedule();break}
-  case 'assign':{const r=resOf(id),bt=bestTable(r.cov,r);if(bt){assignRes(id,bt.id);toast('Tavolo '+bt.id+' per '+r.name,'Il più piccolo libero da '+bt.seats+' posti.',{ic:'→'})}else toast('Nessun tavolo libero','Per '+r.cov+' persone non c’è un tavolo libero adesso.',{ic:'!'});schedule();break}
+  case 'seatwalk':{const tb=+id;seat(tb,S.ui.cov||2,null,true);S.ui={};openSheet('table',tb);toast('Tavolo '+tb+' aperto',S.tb[tb].cov+' coperti. Ordinano dal QR o dal cameriere.',{ic:'arr'});break}
+  case 'seatres':{const r=resOf(id);let tb=r.tb;if(!tb||S.tb[tb].st!=='free'){const bt=bestTable(r.cov,r);if(!bt){toast('Nessun tavolo libero','Per '+r.cov+' persone non c’è un tavolo libero adesso.',{ic:'warn'});break}tb=bt.id}seat(tb,r.cov,r.id,true);toast(r.name+' al tavolo '+tb,r.cov+' persone'+(r.note?', '+r.note:''),{ic:'arr'});if(sheetKind)openSheet('table',tb);else schedule();break}
+  case 'assign':{const r=resOf(id),bt=bestTable(r.cov,r);if(bt){assignRes(id,bt.id);toast('Tavolo '+bt.id+' per '+r.name,'Il più piccolo libero da '+bt.seats+' posti.',{ic:'arr'})}else toast('Nessun tavolo libero','Per '+r.cov+' persone non c’è un tavolo libero adesso.',{ic:'warn'});schedule();break}
   case 'assignhere':assignRes(id,+x);openSheet('table',+x);break;
   case 'clearcall':delete S.tb[+id].fl.call;S.tb[+id].user=true;renderSheet();schedule();break;
   case 'addfood':S.ui.sm={tb:+id,q:{},cat:'Primi'};openSheet('menu',+id);break;
   case 'sm-cat':S.ui.sm.cat=id;renderSheet();break;
   case 'sm-q':{const q=S.ui.sm.q;q[id]=Math.max(0,(q[id]||0)+(+x));renderSheet();break}
-  case 'sm-send':{const sm=S.ui.sm,list=Object.keys(sm.q).filter(k=>sm.q[k]>0).map(k=>[k,sm.q[k]]);if(!list.length)break;order(sm.tb,list,'staff',{user:true});toast('Comanda inviata','Tavolo '+sm.tb+': '+list.reduce((s,x)=>s+x[1],0)+' voci, già in cucina e nel conto.',{ic:'✓',go:'cucina',gl:'Cucina'});const tb=sm.tb;S.ui={};openSheet('table',tb);break}
-  case 'fire':fire(+id);S.tb[+id].user=true;toast('Marcia','I secondi del tavolo '+id+' sono in cucina.',{ic:'↻'});renderSheet();schedule();break;
+  case 'sm-send':{const sm=S.ui.sm,list=Object.keys(sm.q).filter(k=>sm.q[k]>0).map(k=>[k,sm.q[k]]);if(!list.length)break;order(sm.tb,list,'staff',{user:true});toast('Comanda inviata','Tavolo '+sm.tb+': '+list.reduce((s,x)=>s+x[1],0)+' voci, già in cucina e nel conto.',{ic:'ok',go:'cucina',gl:'Cucina'});const tb=sm.tb;S.ui={};openSheet('table',tb);break}
+  case 'fire':fire(+id);S.tb[+id].user=true;toast('Marcia','I secondi del tavolo '+id+' sono in cucina.',{ic:'fire'});renderSheet();schedule();break;
   case 'serve':serve(+id);S.tb[+id].user=true;renderSheet();schedule();break;
   case 'billopen':S.ui={split:Math.max(1,S.tb[+id].cov)};openSheet('bill',+id);break;
   case 'split':S.ui.split=Math.max(1,Math.min(12,(S.ui.split||1)+(+x)));renderSheet();break;
@@ -965,10 +968,10 @@ function act(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.da
   case 'c-menu':S.cart.step='menu';schedule();break;
   case 'c-send':{const c=S.cart,tb=+c.tb,list=Object.keys(c.q).filter(k=>c.q[k]>0).map(k=>[k,c.q[k],(c.notes[k]||'').trim()]);if(!list.length)break;
     const o=order(tb,list,'qr',{user:!CLI,cov:S.tb[tb].st==='seat'?S.tb[tb].cov:4});c.sent=o.id;c.step='sent';c.q={};c.notes={};
-    if(!CLI){if(!S.tour.s[0]){S.tour.tb=tb;tourDone(0)}toast('Ordine dal QR, tavolo '+tb,'È già sullo schermo della cucina e nel conto.',{ic:'Q',go:'cucina',gl:'Cucina'})}schedule();break}
+    if(!CLI){if(!S.tour.s[0]){S.tour.tb=tb;tourDone(0)}toast('Ordine dal QR, tavolo '+tb,'È già sullo schermo della cucina e nel conto.',{ic:'q',go:'cucina',gl:'Cucina'})}schedule();break}
   case 'c-again':S.cart.step='menu';S.cart.sent=null;schedule();break;
-  case 'c-call':{const tb=+S.cart.tb,t=S.tb[tb];if(t.st!=='seat')seat(tb,2,null,!CLI);if(t.fl.call)delete t.fl.call;else{callWaiter(tb);toast('Il tavolo '+tb+' chiama il cameriere','Dal QR: in sala lo vedi sulla pianta.',{ic:'!',go:'sala',gl:'Sala'})}if(!CLI)t.user=true;schedule();break}
-  case 'c-bill':{const tb=+S.cart.tb,t=S.tb[tb];if(t.st!=='seat'||!t.items.length){toast('Prima un ordine','Il conto si chiede quando al tavolo c’è qualcosa da pagare.',{ic:'€'});if(CLI)alertCli('Il conto si chiede dopo aver ordinato.');break}requestBill(tb);if(!CLI)t.user=true;toast('Il tavolo '+tb+' chiede il conto','In sala il tavolo diventa rosso.',{ic:'€',go:'sala',gl:'Sala'});schedule();break}
+  case 'c-call':{const tb=+S.cart.tb,t=S.tb[tb];if(t.st!=='seat')seat(tb,2,null,!CLI);if(t.fl.call)delete t.fl.call;else{callWaiter(tb);toast('Il tavolo '+tb+' chiama il cameriere','Dal QR: in sala lo vedi sulla pianta.',{ic:'bell',go:'sala',gl:'Sala'})}if(!CLI)t.user=true;schedule();break}
+  case 'c-bill':{const tb=+S.cart.tb,t=S.tb[tb];if(t.st!=='seat'||!t.items.length){toast('Prima un ordine','Il conto si chiede quando al tavolo c’è qualcosa da pagare.',{ic:'eur'});if(CLI)alertCli('Il conto si chiede dopo aver ordinato.');break}requestBill(tb);if(!CLI)t.user=true;toast('Il tavolo '+tb+' chiede il conto','In sala il tavolo diventa rosso.',{ic:'eur',go:'sala',gl:'Sala'});schedule();break}
   case 'kds':{const k=S.tk.find(q=>q.id===+id);if(!k)break;S.tb[k.tb].user=true;k.user=true;setTk(k,k.state==='new'?'cook':k.state==='cook'?'ready':'done');schedule();break}
   case 'kds-ready':{const k=S.tk.find(q=>q.id===+id);if(!k)break;S.tb[k.tb].user=true;k.user=true;setTk(k,'cook');setTk(k,'ready');schedule();break}
   case 'kds-fire':{const k=S.tk.find(q=>q.id===+id);if(!k)break;S.tb[k.tb].user=true;k.user=true;setTk(k,'new');feed('Marcia: secondi del tavolo '+k.tb+' in cucina','kds');schedule();break}
@@ -976,15 +979,15 @@ function act(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.da
   case 'mag-f':mFilter=id;schedule();break;
   case 'po':S.ui={};openSheet('po');break;
   case 'po-q':{const s=STK[id];S.ui.po[id]=Math.max(s[7],+(S.ui.po[id]+(+x)*s[7]).toFixed(2));renderSheet();break}
-  case 'po-copy':{const items=lowList().filter(k=>!S.po[k]&&STK[k][6]===id),txt=poMsg(id,items);const ok=()=>toast('Testo copiato','Incollalo nella chat o nell’email di '+SUP[id]+'.',{ic:'✓'});
-    try{navigator.clipboard.writeText(txt).then(ok,()=>toast('Copia non riuscita','Seleziona il testo e copialo a mano.',{ic:'!'}))}catch(err){toast('Copia non riuscita','Seleziona il testo e copialo a mano.',{ic:'!'})}break}
-  case 'po-done':{lowList().filter(k=>!S.po[k]&&STK[k][6]===id).forEach(k=>{S.po[k]=S.ui.po[k]||sugg(k)});feed('Ordine a '+SUP[id]+': consegna domattina','stock');toast('Ordine segnato',SUP[id]+' consegna domattina. Lo trovi nello storico.',{ic:'✓'});renderSheet();schedule();break}
+  case 'po-copy':{const items=lowList().filter(k=>!S.po[k]&&STK[k][6]===id),txt=poMsg(id,items);const ok=()=>toast('Testo copiato','Incollalo nella chat o nell’email di '+SUP[id]+'.',{ic:'ok'});
+    try{navigator.clipboard.writeText(txt).then(ok,()=>toast('Copia non riuscita','Seleziona il testo e copialo a mano.',{ic:'warn'}))}catch(err){toast('Copia non riuscita','Seleziona il testo e copialo a mano.',{ic:'warn'})}break}
+  case 'po-done':{lowList().filter(k=>!S.po[k]&&STK[k][6]===id).forEach(k=>{S.po[k]=S.ui.po[k]||sugg(k)});feed('Ordine a '+SUP[id]+': consegna domattina','stock');toast('Ordine segnato',SUP[id]+' consegna domattina: in magazzino lo vedi come ordinato.',{ic:'ok'});renderSheet();schedule();break}
   case 'newres':S.ui={};openSheet('newres');break;
   case 'nr-cov':S.ui.nr.cov=Math.max(1,Math.min(12,S.ui.nr.cov+(+x)));renderSheet();break;
   case 'nr-at':S.ui.nr.at=+id;renderSheet();break;
   case 'nr-save':{const u=S.ui.nr;if(!u.name.trim()){$('nr-e').textContent='Scrivi il nome della prenotazione.';$('nr-n').focus();break}const bt=bestTable(u.cov,{id:'_'});const id2='n'+(++S.seq);
     S.res.push({id:id2,at:u.at,name:u.name.trim(),cov:u.cov,note:'',tb:bt?bt.id:null,st:'booked',delay:rnd(-60,300)});feed('Nuova prenotazione: '+u.name.trim()+', '+u.cov+' persone alle '+hm(u.at),'res');
-    toast('Prenotazione salvata',u.name.trim()+', '+u.cov+' persone alle '+hm(u.at)+(bt?', tavolo '+bt.id:', senza tavolo'),{ic:'✓'});closeSheet();break}
+    toast('Prenotazione salvata',u.name.trim()+', '+u.cov+' persone alle '+hm(u.at)+(bt?', tavolo '+bt.id:', senza tavolo'),{ic:'ok'});closeSheet();break}
   }}
 function alertCli(t){const r=$('root').querySelector('.cu__n');if(r)r.textContent=t}
 
