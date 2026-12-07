@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La pagina del libro · prefazione, contatti, QR</title>
+<meta name="description" content="Concept di pagina unica per un libro: copertina, prefazione, contatti dell'autore e QR da stampare.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:Garamond;src:url(../lib/fonts/eb-garamond-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --cloth:#1f3b33;--cloth2:#17302a;--gilt:#c2a162;--paper:#efede6;--ink:#1c1b19;
+  --bg:var(--paper);--fg:var(--ink);--mute:#5d5a52;--line:rgba(28,27,25,.18);--soft:rgba(31,59,51,.06);--card:#f8f7f2;
+  --acc:var(--cloth);--acc-fg:#f3ecd9;--f-head:Garamond,Georgia,serif;--f-body:Garamond,Georgia,serif;--r:3px;--r-s:3px;
+}
+body{font-family:var(--f-body);font-size:20px;line-height:1.55}
+.k-h2{font-weight:500;letter-spacing:-.01em}
+.k-btn{font-size:18px}
+.k-lead{font-size:21px}
+
+.desk{min-height:100svh;display:grid;place-items:center;padding:70px 20px 40px;background:radial-gradient(120% 90% at 50% 0,#f6f4ee,var(--paper) 60%,#e3e0d6)}
+.desk-in{display:grid;gap:34px;justify-items:center;text-align:center}
+.book{position:relative;width:min(74vw,380px);aspect-ratio:2/3;perspective:1800px;cursor:pointer;border:0;background:none;padding:0}
+.book:focus-visible{outline:3px solid var(--gilt);outline-offset:8px}
+.page1,.cover{position:absolute;inset:0;border-radius:3px 6px 6px 3px}
+.page1{background:#faf9f4;box-shadow:0 30px 50px -22px rgba(0,0,0,.45),inset 12px 0 18px -12px rgba(0,0,0,.25);display:grid;align-content:center;justify-items:center;padding:12%;text-align:center;color:var(--ink)}
+.page1 b{font:500 clamp(22px,5.4vw,30px)/1.1 var(--f-head)}
+.page1 span{font-size:16px;color:var(--mute);margin-top:10px}
+.page1 i{display:block;width:34px;height:1px;background:var(--ink);margin:18px auto}
+.cover{background:linear-gradient(90deg,var(--cloth2) 0,var(--cloth) 7%,var(--cloth) 100%);transform-origin:left center;transition:transform 1.5s cubic-bezier(.5,0,.15,1);box-shadow:0 30px 50px -22px rgba(0,0,0,.5);display:grid;align-content:space-between;justify-items:center;padding:13% 11%;color:var(--gilt);backface-visibility:hidden}
+.cover::before{content:"";position:absolute;inset:5.5% 6% 5.5% 9%;border:1px solid var(--gilt);opacity:.75}
+.cover::after{content:"";position:absolute;left:5%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.35)}
+.cover .au{font-size:clamp(15px,3.6vw,19px)}
+.cover .ti{font:500 clamp(30px,8vw,46px)/1.04 var(--f-head);letter-spacing:-.01em;position:relative}
+.cover .lg{font-size:13px;border:1px dashed var(--gilt);padding:8px 12px;opacity:.85}
+.book.open .cover{transform:rotateY(-158deg)}
+@media(prefers-reduced-motion:reduce){.cover{transition:none}}
+.hint{font-size:17px;color:var(--mute)}
+.desk .k-btns{justify-content:center}
+
+.pref{background:#faf9f4}
+.col{max-width:33em;margin:0 auto}
+.col h2{font:500 clamp(34px,5vw,52px)/1.05 var(--f-head);text-align:center}
+.col .orn{display:block;text-align:center;margin:18px 0 30px;color:var(--gilt);font-size:22px}
+.col p{font-size:clamp(19px,2.1vw,22px);line-height:1.62;text-align:justify;hyphens:auto}
+.col p+p{text-indent:1.6em}
+.col p.first::first-letter{float:left;font-size:4.1em;line-height:.82;padding:.06em .1em 0 0;color:var(--cloth)}
+.sig{text-align:right;margin-top:28px;font-size:20px;color:var(--mute)}
+
+.qr{background:var(--cloth);color:#f3ecd9}
+.qr .k-lead{color:#cfd9d2}
+.qr .k-chip{color:#f3ecd9;border-color:rgba(243,236,217,.4);background:none}
+.qr .k-chip[aria-pressed=true]{background:var(--gilt);border-color:var(--gilt);color:#1c1b19}
+.qr-grid{display:grid;gap:34px;align-items:center;margin-top:30px}
+@media(min-width:900px){.qr-grid{grid-template-columns:1fr 1fr}}
+.stage{display:grid;place-items:center;min-height:400px;background:var(--cloth2);border-radius:4px;padding:30px}
+.mock{background:#faf9f4;color:var(--ink);display:grid;justify-items:center;text-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.mock .q{background:#fff;padding:6px}
+.mock .q svg{display:block;width:100%;height:auto}
+.mock small{font-size:13px;color:var(--mute);line-height:1.3}
+.mock b{font:500 17px/1.15 var(--f-head)}
+.mock.back{width:230px;aspect-ratio:2/3;background:var(--cloth);color:var(--gilt);align-content:end;gap:8px;padding:22px}
+.mock.back .q{width:92px}
+.mock.back small{color:#cfd9d2}
+.mock.mark{width:112px;height:340px;align-content:space-between;padding:16px 12px;border-radius:2px}
+.mock.mark .q{width:84px}
+.mock.mark::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cloth2);margin-bottom:4px}
+.mock.card{width:300px;aspect-ratio:85/55;grid-template-columns:1fr auto;align-items:center;justify-items:start;text-align:left;gap:14px;padding:20px}
+.mock.card .q{width:96px}
+.qr .k-btns{margin-top:22px}
+.qr .k-btn{background:var(--gilt);color:#1c1b19;border-color:var(--gilt)}
+.url{font-size:16px;color:#cfd9d2;margin-top:12px;word-break:break-all}
+
+.au-grid{display:grid;gap:36px;margin-top:10px}
+@media(min-width:900px){.au-grid{grid-template-columns:.9fr 1.1fr}}
+.portrait{aspect-ratio:4/5;max-width:300px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:17px;text-align:center;padding:20px}
+.contacts{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.contacts a,.contacts span{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:19px}
+.contacts em{font-style:normal;color:var(--mute)}
+.ded{background:#faf9f4;border:1px solid var(--line);padding:26px;margin-top:8px}
+.ded h3{font:500 26px/1.15 var(--f-head)}
+.ded .k-form{margin-top:16px}
+.plate{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;font-size:21px;line-height:1.45;min-height:3.2em}
+.colophon{text-align:center;color:var(--mute);font-size:17px;padding:40px 20px 60px}
+</style>
+</head>
+<body data-umbra="per il vostro libro" data-note="Concept preparato da Umbra per la richiesta su AddLance: pagina unica ed elegante per un libro, con prefazione, contatti e QR. Titolo, autore e testi sono segnaposto: logo e testi veri sono i vostri. Il QR qui è vero e porta a questa pagina; nella versione finale porta al vostro indirizzo.">
+<main>
+<section class="desk">
+  <div class="desk-in">
+    <button type="button" class="book fx" id="book" style="--i:0" aria-label="Apri il libro">
+      <span class="page1"><b>Titolo del libro</b><i></i><span>Nome Cognome</span><span style="margin-top:26px">Prefazione di…</span></span>
+      <span class="cover"><span class="au">Nome Cognome</span><span class="ti">Titolo<br>del libro</span><span class="lg">il vostro logo</span></span>
+    </button>
+    <p class="hint fx" style="--i:2" id="hint">Toccate la copertina per aprirla.</p>
+    <div class="k-btns fx" style="--i:3"><a class="k-btn" href="#prefazione">Leggi la prefazione</a><a class="k-btn ghost" href="#contatti">Scrivi all’autore</a></div>
+  </div>
+</section>
+
+<section class="k-sec pref" id="prefazione">
+  <div class="k-wrap"><div class="col">
+    <h2>Prefazione</h2><span class="orn" aria-hidden="true">❦</span>
+    <p class="first">Qui va la vostra prefazione, così come l’avete scritta. Questa pagina è costruita per farla leggere davvero: una colonna stretta come quella di un libro, un carattere da tipografia, righe giustificate e nessuna distrazione ai lati.</p>
+    <p>Chi arriva dal QR ha il libro in mano, o lo ha appena visto in vetrina. Non cerca un sito: cerca la prima pagina. Per questo la prefazione viene prima di tutto il resto, e si legge bene anche dal telefono, dove arriva nove volte su dieci.</p>
+    <p>In fondo trova chi ha scritto il libro e come contattarlo. Niente menu, niente finestre che si aprono: una pagina sola, che si scorre dall’inizio alla fine come un capitolo.</p>
+    <p class="sig">Nome di chi firma la prefazione</p>
+  </div></div>
+</section>
+
+<section class="k-sec qr" id="qr">
+  <div class="k-wrap">
+    <h2 class="k-h2">Il QR, pronto per la stampa</h2>
+    <p class="k-lead">Questo QR è vero: inquadratelo e arrivate su questa pagina. Lo consegno in vettoriale, così in tipografia resta nitido a qualsiasi misura.</p>
+    <div class="qr-grid">
+      <div>
+        <span class="k-lab" style="color:#cfd9d2">Dove lo mettete</span>
+        <div class="k-chips" id="where"><button type="button" class="k-chip" aria-pressed="true" data-m="back">Quarta di copertina</button><button type="button" class="k-chip" aria-pressed="false" data-m="mark">Segnalibro</button><button type="button" class="k-chip" aria-pressed="false" data-m="card">Biglietto</button></div>
+        <div class="k-btns"><button type="button" class="k-btn" id="dl">Scarica il QR in SVG</button></div>
+        <p class="url" id="url"></p>
+      </div>
+      <div class="stage"><div class="mock back" id="mock"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" id="contatti">
+  <div class="k-wrap">
+    <h2 class="k-h2">L’autore</h2>
+    <div class="au-grid">
+      <div>
+        <div class="portrait">la vostra fotografia,<br>oppure il logo</div>
+        <div class="contacts"><span><em>Email</em>nome@esempio.it</span><span><em>Telefono</em>il vostro numero</span><span><em>Instagram</em>@ilvostroprofilo</span></div>
+      </div>
+      <div>
+        <p style="font-size:22px;line-height:1.55;max-width:30em">Tre o quattro righe su chi siete e perché avete scritto questo libro. Bastano: chi legge fin qui ha già deciso che gli interessate, vuole solo sapere come raggiungervi.</p>
+        <div class="ded" style="margin-top:26px">
+          <h3>Una copia con dedica</h3>
+          <div class="k-form">
+            <div><label class="k-lab" for="dn">Il vostro nome</label><input class="k-in" id="dn" autocomplete="name" placeholder="Nome e cognome"></div>
+            <div><label class="k-lab" for="dp">Per chi è la dedica</label><input class="k-in" id="dp" placeholder="Per esempio: a mia madre Lucia"></div>
+            <div><label class="k-lab" for="dm">Come vi ricontatto</label><input class="k-in" id="dm" placeholder="Email o telefono"></div>
+            <button type="button" class="k-btn" id="ds">Chiedi la copia</button>
+          </div>
+          <p class="plate" id="plate" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="colophon">Pagina composta in Garamond.<br>Si legge in tre minuti, come una prefazione.</p>
+</main>
+
+<footer class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Una pagina sola, fatta come il libro: si apre, si legge, e porta a voi.</h2>
+    <ul>
+      <li><b>Logo e testi vostri</b>Li mettete voi, io li impagino. Copertina, prefazione, contatti: nient’altro.</li>
+      <li><b>QR in vettoriale</b>Per la quarta di copertina, il segnalibro, il biglietto. Porta a un indirizzo vostro, che non cambia.</li>
+      <li><b>Pronta in pochi giorni</b>È una pagina: si consegna in fretta e si ritocca ancora più in fretta.</li>
+      <li><b>Copie con dedica</b>Se volete, le richieste arrivano a voi per email, già con il nome per la dedica.</li>
+    </ul>
+    <div class="u-end__f"><span>Concept preparato da Umbra per la richiesta su AddLance. Titolo, autore e testi sono segnaposto.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+  </div>
+</footer>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script>
+(function(){
+  var book=document.getElementById('book'),hint=document.getElementById('hint');
+  book.onclick=function(){var on=book.classList.toggle('open');book.setAttribute('aria-label',on?'Chiudi il libro':'Apri il libro');hint.textContent=on?'Dentro, il frontespizio. Più sotto, la prefazione intera.':'Toccate la copertina per aprirla.'};
+  setTimeout(function(){if(!book.classList.contains('open'))book.click()},2600);
+  var url=location.origin+location.pathname;document.getElementById('url').textContent=url.replace(/^https?:\/\//,'');
+  var q=qrcode(0,'M');q.addData(url);q.make();
+  function svg(fg){var n=q.getModuleCount(),m=2,s=n+m*2,d='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="'+(fg||'#1c1b19')+'"/></svg>'}
+  var mock=document.getElementById('mock');
+  var M={back:'<small>La prefazione, l’autore e i contatti:</small><span class="q">'+svg()+'</span><b style="color:#c2a162">Titolo del libro</b>',
+         mark:'<b>Titolo<br>del libro</b><span class="q">'+svg()+'</span><small>Inquadra e leggi la prefazione</small>',
+         card:'<span><b>Nome Cognome</b><br><small>Titolo del libro<br>nome@esempio.it</small></span><span class="q">'+svg()+'</span>'};
+  function show(k){mock.className='mock '+k;mock.innerHTML=M[k];K.$$('#where .k-chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===k))})}
+  K.$$('#where .k-chip').forEach(function(b){b.onclick=function(){show(b.dataset.m)}});show('back');
+  document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg()],{type:'image/svg+xml'}));a.download='qr-libro.svg';document.body.appendChild(a);a.click();a.remove();K.toast('QR scaricato: è vettoriale, va bene per la tipografia.')};
+  var dn=document.getElementById('dn'),dp=document.getElementById('dp'),plate=document.getElementById('plate');
+  function pl(){plate.textContent=dp.value.trim()?'«'+dp.value.trim().replace(/^./,function(c){return c.toUpperCase()})+', con affetto.»':'Qui compare la dedica, mentre la scrivete.'}
+  dp.oninput=pl;pl();
+  document.getElementById('ds').onclick=function(){var m=document.getElementById('dm').value.trim();if(dn.value.trim().length<2||m.length<5){K.toast('Mancano il nome e un contatto.');return}K.copy('Copia con dedica · '+dn.value.trim()+' · '+(dp.value.trim()||'senza dedica')+' · '+m);K.toast('Richiesta copiata. Nella versione vera vi arriva per email.')};
+})();
+</script>
+</body>
+</html>

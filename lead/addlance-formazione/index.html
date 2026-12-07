@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corsi professionali · sito pubblico e area riservata</title>
+<meta name="description" content="Concept di piattaforma per la formazione professionale: catalogo corsi e iscrizioni sul sito pubblico, gestione di corsi, iscritti e presenze nell'area riservata.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:Schibsted;src:url(../lib/fonts/schibsted-grotesk-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(../lib/fonts/caveat-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --slate:#20302d;--chalk:#fafaf6;--hi:#ffe14d;--pen:#d6362b;--rule:#c3d4ec;
+  --bg:var(--chalk);--fg:var(--slate);--mute:#55635f;--line:rgba(32,48,45,.16);--soft:rgba(32,48,45,.05);--card:#fff;
+  --acc:var(--slate);--acc-fg:#fff;--f-head:Schibsted,system-ui,sans-serif;--f-body:Schibsted,system-ui,sans-serif;--r:8px;--r-s:8px;
+}
+body{font-family:var(--f-body);font-size:17px}
+.k-h2{font-weight:800;letter-spacing:-.03em}
+.top{position:sticky;top:0;z-index:20;background:var(--slate);color:#fff}
+.top .k-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;padding-bottom:9px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+@media(max-width:520px){.brand{display:none}.top .k-wrap{justify-content:center}}
+.sw{display:flex;background:#101917;border-radius:99px;padding:3px}
+.sw button{border:0;background:none;color:#cfd8d5;font:700 14px var(--f-body);padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.sw button[aria-pressed=true]{background:var(--hi);color:var(--slate)}
+.sw button:focus-visible{outline:2px solid #fff}
+.sw .n{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:10px;background:var(--pen);color:#fff;font-size:12px;margin-left:6px;padding:0 5px}
+[data-view=admin] .pub,[data-view=pub] .adm{display:none}
+
+.hero{background:linear-gradient(var(--chalk),var(--chalk)) padding-box,repeating-linear-gradient(180deg,transparent 0 37px,var(--rule) 37px 38px);background:repeating-linear-gradient(180deg,var(--chalk) 0 37px,var(--rule) 37px 38px);position:relative}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:max(14px,calc(50% - 580px - 26px));width:2px;background:var(--pen);opacity:.55}
+.hero .k-wrap{padding-top:clamp(46px,7vw,100px);padding-bottom:clamp(40px,6vw,76px)}
+.hero h1{font:900 clamp(48px,9vw,132px)/.92 var(--f-head);letter-spacing:-.045em}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--hi) 58% 92%,transparent 92%);color:inherit;padding:0 .06em}
+.hero p{font-size:clamp(18px,1.6vw,22px);line-height:1.52;max-width:44ch;margin-top:26px;background:var(--chalk)}
+.hero .k-btns{margin-top:24px}
+.scr{font:700 clamp(22px,2.4vw,30px)/1 Caveat,cursive;color:var(--pen);transform:rotate(-3deg);display:inline-block;margin-top:22px}
+
+.filters{display:grid;gap:10px;margin-top:24px}
+.k-chip[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+.cat{margin-top:20px;border-top:3px solid var(--slate)}
+.co{border-bottom:1px solid var(--line);padding:18px 2px;display:grid;gap:8px 20px;align-items:center}
+@media(min-width:860px){.co{grid-template-columns:1fr auto auto}}
+.co h3{font:800 clamp(20px,2.1vw,26px)/1.12 var(--f-head);letter-spacing:-.02em}
+.co .m{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:15px;margin-top:5px}
+.tag{display:inline-block;background:var(--hi);font-weight:700;font-size:13px;padding:2px 8px;border-radius:4px;color:var(--slate)}
+.tag.new{background:var(--pen);color:#fff}
+.seats{font-size:14.5px;color:var(--mute);min-width:120px}
+.seats b{display:block;font:800 19px var(--f-head);color:var(--slate)}
+.seats.few b{color:var(--pen)}
+.enr{grid-column:1/-1;display:none;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.co.on .enr{display:grid}
+@media(min-width:760px){.enr{grid-template-columns:1fr 1fr 1fr auto}}
+.empty{padding:26px 2px;color:var(--mute)}
+.steps{display:grid;gap:0;margin-top:26px;counter-reset:s}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:30px}}
+.steps div{border-top:3px solid var(--slate);padding:16px 0 22px;counter-increment:s}
+.steps div::before{content:counter(s);font:900 46px/1 var(--f-head);color:var(--pen)}
+.steps b{display:block;font:800 22px/1.15 var(--f-head);margin-top:4px}
+.steps span{display:block;color:var(--mute);line-height:1.5;margin-top:6px}
+
+.adm{background:#eef1ef}
+.adm .k-sec{padding-top:38px;padding-bottom:38px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi div{background:#fff;border-radius:8px;padding:16px;border:1px solid var(--line)}
+.kpi b{display:block;font:900 clamp(30px,5vw,48px)/1 var(--f-head);letter-spacing:-.03em}
+.kpi span{font-size:14px;color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,2.4vw,26px);margin-top:16px}
+.panel h3{font:800 24px/1.1 var(--f-head);letter-spacing:-.02em}
+.panel>p{color:var(--mute);margin-top:6px;line-height:1.5}
+.rows{margin-top:14px;border-top:1px solid var(--line)}
+.rw{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rw b{font-weight:700}
+.rw small{display:block;color:var(--mute);font-size:14px}
+.st{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--hi)}
+.st.ok{background:#d6efdc;color:#14532d}
+.mini{border:1.5px solid var(--slate);background:none;border-radius:99px;padding:6px 12px;font:700 13.5px var(--f-body);cursor:pointer;color:var(--slate)}
+.mini:hover{background:var(--slate);color:#fff}
+.grid2{display:grid;gap:16px}
+@media(min-width:960px){.grid2{grid-template-columns:1fr 1fr;align-items:start}}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f2>*{min-width:0}
+.reg{margin-top:14px;display:grid;gap:6px}
+.pr{display:grid;grid-template-columns:1fr repeat(5,34px);gap:6px;align-items:center;font-size:15px}
+.pr.h{color:var(--mute);font-size:12.5px;text-align:center}
+.pr.h span:first-child{text-align:left}
+.pr button{width:34px;height:34px;border-radius:6px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:800;color:var(--pen)}
+.pr button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+.att{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.roles{display:grid;gap:10px;margin-top:14px}
+@media(min-width:700px){.roles{grid-template-columns:repeat(3,1fr)}}
+.roles div{border:1px dashed var(--line);border-radius:8px;padding:14px}
+.roles b{display:block}
+.roles span{font-size:14.5px;color:var(--mute);line-height:1.45}
+</style>
+</head>
+<body data-view="pub" data-umbra="per la vostra piattaforma" data-note="Concept preparato da Umbra per la richiesta su AddLance: piattaforma per la formazione professionale con sito pubblico e area riservata. Ente, corsi, date, posti e nomi sono esempi. Provate: iscrivetevi a un corso dal sito pubblico, poi aprite l’area riservata. L’iscrizione è lì.">
+<header class="top"><div class="k-wrap"><div class="brand">Il vostro ente</div><div class="sw" role="group" aria-label="Quale parte vedere"><button type="button" data-v="pub" aria-pressed="true">Sito pubblico</button><button type="button" data-v="admin" aria-pressed="false">Area riservata<span class="n" id="badge">2</span></button></div></div></header>
+
+<main class="pub">
+<section class="hero">
+  <div class="k-wrap">
+    <h1><span class="ln"><span class="li" style="--i:0">Un corso,</span></span><span class="ln"><span class="li" style="--i:1">un <mark>mestiere.</mark></span></span></h1>
+    <p class="fx" style="--i:3">Corsi professionali con qualifica, in aula e online. Scegliete l’area, guardate le date e i posti rimasti, iscrivetevi in due minuti.</p>
+    <div class="k-btns fx" style="--i:4"><a class="k-btn" href="#corsi">Vedi i corsi in partenza</a></div>
+    <span class="scr fx" style="--i:5">iscrizioni aperte!</span>
+  </div>
+</section>
+<section class="k-sec" id="corsi">
+  <div class="k-wrap">
+    <h2 class="k-h2">Corsi in partenza</h2>
+    <div class="filters"><div class="k-chips" id="fa"></div><div class="k-chips" id="fm"></div></div>
+    <div class="cat" id="cat"></div>
+  </div>
+</section>
+<section class="k-sec" style="background:#fff">
+  <div class="k-wrap">
+    <h2 class="k-h2">Come ci si iscrive</h2>
+    <div class="steps"><div><b>Scegliete il corso</b><span>Ogni scheda dice ore, date, sede e quanti posti restano. Niente PDF da scaricare.</span></div><div><b>Lasciate i dati</b><span>Nome, email e telefono. I documenti si caricano dopo, con calma, dall’area personale.</span></div><div><b>Vi chiamiamo noi</b><span>La segreteria conferma il posto e vi dice come completare l’iscrizione.</span></div></div>
+  </div>
+</section>
+</main>
+
+<main class="adm">
+<section class="k-sec"><div class="k-wrap">
+  <h2 class="k-h2">Buongiorno. Ecco la situazione.</h2>
+  <div class="kpi" style="margin-top:20px"><div><b id="k1">0</b><span>corsi pubblicati</span></div><div><b id="k2">0</b><span>iscrizioni da confermare</span></div><div><b id="k3">0</b><span>posti ancora liberi</span></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>Iscrizioni</h3><p>Arrivano dal sito pubblico. Confermandole, i posti rimasti si aggiornano da soli.</p><div class="rows" id="enr"></div></div>
+    <div class="panel"><h3>Nuovo corso</h3><p>Compilate e pubblicate: compare subito nel catalogo.</p>
+      <div class="k-form" style="margin-top:14px">
+        <div><label class="k-lab" for="nt">Titolo</label><input class="k-in" id="nt" value="Pizzaiolo, corso base"></div>
+        <div class="f2"><div><label class="k-lab" for="na">Area</label><select class="k-in" id="na"></select></div><div><label class="k-lab" for="nm">Modalità</label><select class="k-in" id="nm"><option>In aula</option><option>Online</option><option>Serale</option></select></div></div>
+        <div class="f2"><div><label class="k-lab" for="nh">Ore</label><input class="k-in" id="nh" type="number" value="120" min="4"></div><div><label class="k-lab" for="np">Posti</label><input class="k-in" id="np" type="number" value="16" min="1"></div></div>
+        <div class="f2"><div><label class="k-lab" for="nd">Inizio</label><input class="k-in" id="nd" type="date"></div><div><label class="k-lab" for="nf">Costo</label><select class="k-in" id="nf"><option value="1">Finanziato</option><option value="0">A pagamento</option></select></div></div>
+        <button type="button" class="k-btn" id="pubb">Pubblica il corso</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Registro presenze</h3><p>Operatore socio-sanitario · settimana in corso. Un tocco per segnare l’assenza.</p><div class="reg" id="reg"></div><div class="att"><span id="attp"></span><button type="button" class="mini" id="cert">Genera gli attestati</button></div></div>
+    <div class="panel"><h3>Tre accessi, tre ruoli</h3><p>Ognuno entra con il suo account e vede quello che gli serve.</p><div class="roles"><div><b>Direzione</b><span>Tutto: corsi, iscritti, numeri, esportazioni.</span></div><div><b>Segreteria</b><span>Iscrizioni, documenti, comunicazioni agli iscritti.</span></div><div><b>Docente</b><span>Solo i suoi corsi: registro, materiali, valutazioni.</span></div></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Sito pubblico e area riservata parlano tra loro: è questo che fa risparmiare ore di segreteria.</h2>
+    <ul>
+      <li><b>Un dato, scritto una volta</b>Il corso creato nell’area riservata è già nel catalogo. L’iscrizione fatta dal sito è già nell’elenco.</li>
+      <li><b>Posti e date sempre veri</b>Niente più «telefonate per sapere se c’è posto»: il sito lo sa, e lo dice.</li>
+      <li><b>Registro e attestati</b>Le presenze si segnano dal telefono in aula; la percentuale e gli attestati escono da soli.</li>
+      <li><b>Si parte dal necessario</b>Prima catalogo, iscrizioni e accessi. Pagamenti, documenti e area dello studente si aggiungono dopo, senza rifare niente.</li>
+    </ul>
+    <div class="u-end__f"><span>Concept preparato da Umbra per la richiesta su AddLance. Ente, corsi, date, posti e nomi sono esempi.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+  </div>
+</footer>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script>
+(function(){
+  var A=['Ristorazione','Benessere','Digitale','Sicurezza','Sociale'],Mo=['In aula','Online','Serale'];
+  function day(n){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d}
+  var C=[{id:1,t:'Operatore socio-sanitario',a:'Sociale',m:'In aula',h:1000,d:day(21),p:20,l:6,f:1},{id:2,t:'Addetto alla ristorazione',a:'Ristorazione',m:'In aula',h:300,d:day(34),p:16,l:9,f:1},{id:3,t:'Estetista, qualifica biennale',a:'Benessere',m:'In aula',h:900,d:day(48),p:18,l:2,f:0},{id:4,t:'Social media e contenuti per le imprese',a:'Digitale',m:'Online',h:60,d:day(14),p:25,l:11,f:0},{id:5,t:'Sicurezza sul lavoro, rischio alto',a:'Sicurezza',m:'Serale',h:16,d:day(9),p:30,l:17,f:0},{id:6,t:'Excel per l’ufficio',a:'Digitale',m:'Serale',h:24,d:day(27),p:14,l:5,f:1}];
+  var E=[{n:'Giulia Ferrante',c:1,ok:0,w:'ieri'},{n:'Marco De Luca',c:3,ok:0,w:'ieri'},{n:'Sara Benedetti',c:2,ok:1,w:'3 giorni fa'}];
+  var fa='',fm='',open=0,fresh=0;
+  function fd(d){return d.toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
+  function chips(id,list,get,set){var b=document.getElementById(id);b.innerHTML='';[''].concat(list).forEach(function(x){var c=document.createElement('button');c.type='button';c.className='k-chip';c.textContent=x||(id==='fa'?'Tutte le aree':'Tutte le modalità');c.setAttribute('aria-pressed',String(get()===x));c.onclick=function(){set(x);paint()};b.appendChild(c)})}
+  function paint(){
+    chips('fa',A,function(){return fa},function(v){fa=v});chips('fm',Mo,function(){return fm},function(v){fm=v});
+    var cat=document.getElementById('cat');cat.innerHTML='';
+    var L=C.filter(function(c){return(!fa||c.a===fa)&&(!fm||c.m===fm)}).sort(function(a,b){return a.d-b.d});
+    if(!L.length)cat.innerHTML='<p class="empty">Nessun corso con questi filtri. Togliete un filtro: qualcosa parte ogni mese.</p>';
+    L.forEach(function(c){var el=document.createElement('article');el.className='co'+(open===c.id?' on':'');
+      el.innerHTML='<div><h3>'+K.esc(c.t)+(c.id===fresh?' <span class="tag new">appena pubblicato</span>':'')+'</h3><div class="m"><span>'+c.a+'</span><span>'+c.m+'</span><span>'+c.h+' ore</span><span>dal '+fd(c.d)+'</span>'+(c.f?'<span class="tag">Finanziato</span>':'')+'</div></div><div class="seats'+(c.l<4?' few':'')+'"><b>'+(c.l?c.l+' su '+c.p:'Completo')+'</b>'+(c.l?'posti rimasti':'lista d’attesa')+'</div><button type="button" class="k-btn" data-a="t">'+(c.l?'Iscriviti':'Mettiti in lista')+'</button><div class="enr"><input class="k-in" placeholder="Nome e cognome" data-f="n" autocomplete="name"><input class="k-in" placeholder="Email" type="email" data-f="e" autocomplete="email"><input class="k-in" placeholder="Telefono" type="tel" data-f="p" autocomplete="tel"><button type="button" class="k-btn" data-a="s">Invia l’iscrizione</button></div>';
+      el.querySelector('[data-a=t]').onclick=function(){open=open===c.id?0:c.id;paint()};
+      el.querySelector('[data-a=s]').onclick=function(){var n=el.querySelector('[data-f=n]').value.trim();if(n.length<3||!/.+@.+\..+/.test(el.querySelector('[data-f=e]').value)){K.toast('Servono nome e una email valida.');return}E.unshift({n:n,c:c.id,ok:0,w:'adesso'});open=0;paint();K.toast('Iscrizione ricevuta. Aprite «Area riservata»: è già in elenco.')};
+      cat.appendChild(el)});
+    var pend=E.filter(function(e){return!e.ok}).length;document.getElementById('badge').textContent=pend;document.getElementById('badge').style.display=pend?'':'none';
+    document.getElementById('k1').textContent=C.length;document.getElementById('k2').textContent=pend;document.getElementById('k3').textContent=C.reduce(function(s,c){return s+c.l},0);
+    var en=document.getElementById('enr');en.innerHTML='';E.forEach(function(e){var c=C.filter(function(x){return x.id===e.c})[0],r=document.createElement('div');r.className='rw';r.innerHTML='<div><b>'+K.esc(e.n)+'</b><small>'+K.esc(c?c.t:'')+' · '+e.w+'</small></div>'+(e.ok?'<span class="st ok">Confermata</span>':'<button type="button" class="mini">Conferma</button>');var b=r.querySelector('button');if(b)b.onclick=function(){e.ok=1;if(c&&c.l>0)c.l--;paint();K.toast('Confermata. Sul sito pubblico i posti rimasti sono già scesi.')};en.appendChild(r)});
+  }
+  var na=document.getElementById('na');A.forEach(function(a){var o=document.createElement('option');o.textContent=a;na.appendChild(o)});
+  var nd=document.getElementById('nd'),d0=day(30);nd.value=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
+  document.getElementById('pubb').onclick=function(){var t=document.getElementById('nt').value.trim();if(t.length<3){K.toast('Manca il titolo.');return}var p=Math.max(1,+document.getElementById('np').value||10),ds=nd.value.split('-'),id=Date.now();
+    C.push({id:id,t:t,a:na.value,m:document.getElementById('nm').value,h:+document.getElementById('nh').value||40,d:ds.length===3?new Date(+ds[0],ds[1]-1,+ds[2]):day(30),p:p,l:p,f:+document.getElementById('nf').value});fresh=id;fa='';fm='';paint();view('pub');K.toast('Pubblicato. Eccolo nel catalogo.');setTimeout(function(){document.getElementById('corsi').scrollIntoView({behavior:'smooth'})},60)};
+  function view(v){document.body.setAttribute('data-view',v);K.$$('.sw button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});scrollTo(0,0)}
+  K.$$('.sw button').forEach(function(b){b.onclick=function(){view(b.dataset.v)}});
+  var S=['Anna Rinaldi','Paolo Greco','Chiara Fontana','Luca Marino','Elena Costa'],P=S.map(function(_,i){return[1,1,1,i===3?0:1,1]}),reg=document.getElementById('reg');
+  function regp(){reg.innerHTML='<div class="pr h"><span>Allievo</span><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span></div>';S.forEach(function(s,i){var r=document.createElement('div');r.className='pr';r.innerHTML='<span>'+s+'</span>';P[i].forEach(function(v,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(!!v));b.setAttribute('aria-label',s+', '+['lunedì','martedì','mercoledì','giovedì','venerdì'][j]+': '+(v?'presente':'assente'));b.textContent=v?'✓':'A';b.onclick=function(){P[i][j]=v?0:1;regp()};r.appendChild(b)});reg.appendChild(r)});
+    var tot=0,ok=0;P.forEach(function(r){r.forEach(function(v){tot++;ok+=v})});document.getElementById('attp').textContent='Presenza media '+Math.round(ok/tot*100)+'%. Attestato a chi supera il 70% delle ore.'}
+  regp();document.getElementById('cert').onclick=function(){var n=P.filter(function(r){return r.reduce(function(a,b){return a+b},0)/5>=.7}).length;K.toast(n+' attestati pronti su '+S.length+'. Nella versione vera si scaricano in PDF, già firmati.')};
+  paint();
+})();
+</script>
+</body>
+</html>

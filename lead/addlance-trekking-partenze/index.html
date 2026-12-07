@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prossime partenze · trekking guidati, in italiano e in inglese</title>
+<meta name="description" content="Concept della sezione «Prossime partenze» per un sito WordPress di trekking guidati, bilingue italiano e inglese.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:Bricolage;src:url(../lib/fonts/bricolage-grotesque-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Karla;src:url(../lib/fonts/karla-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  --snow:#f5f8f7;--fir:#15352b;--cai:#d81e2c;--ice:#d3e6e8;--rock:#62706c;
+  --bg:var(--snow);--fg:var(--fir);--mute:var(--rock);--line:rgba(21,53,43,.16);--soft:rgba(21,53,43,.05);--card:#fff;
+  --acc:var(--cai);--acc-fg:#fff;--f-head:Bricolage,system-ui,sans-serif;--f-body:Karla,system-ui,sans-serif;--r:10px;--r-s:8px;
+}
+body{font-family:var(--f-body);font-size:17px}
+.k-h2{font-weight:700;letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,248,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .k-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px var(--f-head)}
+.cai{display:inline-grid;grid-template-rows:1fr 1.2fr 1fr;width:30px;height:22px;border-radius:3px;overflow:hidden;border:1px solid var(--line);flex:none}
+.cai i{background:var(--cai)}.cai b{background:#fff;font:700 11px/1 var(--f-body);color:var(--fir);display:grid;place-items:center}
+.lang{display:flex;border:1.5px solid var(--fir);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;padding:7px 14px;font:700 14px var(--f-body);cursor:pointer;color:var(--fir)}
+.lang button[aria-pressed=true]{background:var(--fir);color:#fff}
+
+.hero{position:relative;background:var(--fir);color:#fff;overflow:hidden}
+.hero svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero .k-wrap{position:relative;padding-top:clamp(56px,9vw,120px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font:800 clamp(44px,8.4vw,124px)/.92 var(--f-head);letter-spacing:-.035em;max-width:11ch}
+.hero p{max-width:50ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#cfe0da;margin-top:22px}
+.next{margin-top:34px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:#fff;color:var(--fir);border-radius:10px;padding:14px 18px}
+.next b{font:800 34px/1 var(--f-head)}
+.next span{font-size:15px;line-height:1.35}
+.next a{font-weight:700;color:var(--cai)}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:26px}
+.tools .k-chips{margin:0}
+.k-chip[aria-pressed=true]{background:var(--fir);border-color:var(--fir);color:#fff}
+.list{margin-top:18px;border-top:2px solid var(--fir)}
+.dep{border-bottom:1px solid var(--line)}
+.dep>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:18px 4px}
+.dep>button:focus-visible{outline:3px solid var(--cai);outline-offset:2px}
+.when{font:700 15px/1.2 var(--f-body);min-width:92px}
+.when b{display:block;font:800 30px/1 var(--f-head);letter-spacing:-.02em}
+.dep h3{font:700 clamp(20px,2.2vw,27px)/1.12 var(--f-head);letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--rock);font-size:15px;margin-top:5px;align-items:center}
+.lv{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--fir)}
+.left{text-align:right;font-size:14px;color:var(--rock);min-width:96px}
+.left b{display:block;font:800 19px var(--f-head);color:var(--fir)}
+.left.few b{color:var(--cai)}
+.bar{display:block;height:5px;background:var(--ice);border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fir)}
+.left.few .bar i{background:var(--cai)}
+.more{display:none;padding:4px 4px 26px;gap:26px}
+.dep.on .more{display:grid}
+@media(min-width:900px){.more{grid-template-columns:1.25fr 1fr}}
+.prof{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.prof svg{width:100%;height:auto;display:block}
+.prof path.l{fill:none;stroke:var(--cai);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.dep.on .prof path.l{animation:draw 1.6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dep.on .prof path.l{animation:none;stroke-dashoffset:0}}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;font-size:13.5px;color:var(--rock)}
+.nums b{display:block;font:800 22px var(--f-head);color:var(--fir)}
+.more ul{display:grid;gap:7px;margin:10px 0 16px}
+.more li{padding-left:20px;position:relative;line-height:1.4}
+.more li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:6px;border-top:2px solid var(--cai);border-bottom:2px solid var(--cai);background:#fff}
+.req{display:grid;gap:8px;margin-top:10px}
+.req .row{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.empty{padding:30px 4px;color:var(--rock)}
+@media(max-width:640px){.dep>button{grid-template-columns:auto 1fr}.left{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:center}.left b{display:inline}.left .bar{flex:1;margin:0}}
+
+.wp{background:var(--ice)}
+.cols{display:grid;gap:26px;margin-top:30px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+.admin{background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.admin header{background:#1d2327;color:#fff;padding:10px 16px;font:700 14px var(--f-body)}
+.admin .in{padding:18px;display:grid;gap:12px}
+.admin label{display:grid;gap:5px;font-size:13.5px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pts{display:grid;gap:16px}
+.pts div{border-left:4px solid var(--fir);padding-left:16px}
+.pts b{display:block;font:700 20px/1.2 var(--f-head)}
+.pts span{color:var(--rock);line-height:1.5}
+</style>
+</head>
+<body data-umbra="per le vostre partenze" data-note="Concept preparato da Umbra per la richiesta su AddLance: sezione «Prossime partenze» in homepage e pagina partenze in inglese sistemata, su WordPress. Nome, tour, date, posti e prezzi sono esempi: al loro posto vanno i vostri. Il cambio lingua qui sopra è vero: stessa lista, una sola fonte.">
+<header class="top"><div class="k-wrap"><div class="brand"><span class="cai" aria-hidden="true"><i></i><b></b><i></i></span><span data-t="brand"></span></div><div class="lang" role="group" aria-label="Lingua"><button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></header>
+<main>
+<section class="hero">
+  <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#3f7563" stroke-width="1.4"><path d="M-20 520 C200 420 320 560 520 470 S860 380 1220 470"/><path d="M-20 460 C180 360 340 500 540 400 S880 310 1220 400"/><path d="M-20 400 C200 290 360 430 560 330 S900 250 1220 330"/><path d="M-20 340 C220 230 380 360 590 260 S920 190 1220 260"/><path d="M-20 280 C240 170 400 290 620 195 S940 130 1220 190"/><path d="M-20 220 C260 110 420 220 650 130 S960 70 1220 120"/><path d="M700 300 C760 250 860 250 900 300 S860 380 780 370 S660 340 700 300Z"/><path d="M740 305 C780 275 840 278 860 305 S840 348 790 342 S716 330 740 305Z"/></g></svg>
+  <div class="k-wrap">
+    <h1><span class="ln"><span class="li" style="--i:0" data-t="h1a"></span></span><span class="ln"><span class="li" style="--i:1" data-t="h1b"></span></span></h1>
+    <p class="fx" style="--i:2" data-t="lead"></p>
+    <div class="next fx" style="--i:3" id="next"></div>
+  </div>
+</section>
+
+<section class="k-sec" id="partenze">
+  <div class="k-wrap">
+    <h2 class="k-h2" data-t="h2"></h2>
+    <p class="k-lead" data-t="h2p"></p>
+    <div class="tools"><div class="k-chips" id="fm"></div><div class="k-chips" id="fl"></div></div>
+    <div class="list" id="list"></div>
+    <p class="k-note" style="margin-top:14px" data-t="note"></p>
+  </div>
+</section>
+
+<section class="k-sec wp">
+  <div class="k-wrap">
+    <h2 class="k-h2" data-t="w2"></h2>
+    <p class="k-lead" data-t="w2p"></p>
+    <div class="cols">
+      <div class="admin"><header>WordPress · <span data-t="a0"></span></header><div class="in">
+        <label><span data-t="a1"></span><input class="k-in" id="at" value="Anello dei laghi alpini"></label>
+        <label>Title (EN)<input class="k-in" id="ae" value="Alpine lakes loop"></label>
+        <div class="two"><label><span data-t="a2"></span><input class="k-in" id="ad" type="date"></label><label><span data-t="a3"></span><input class="k-in" id="an" type="number" min="1" max="30" value="12"></label></div>
+        <div class="two"><label><span data-t="a4"></span><select class="k-in" id="al"><option value="1">T</option><option value="2" selected>E</option><option value="3">EE</option></select></label><label><span data-t="a5"></span><input class="k-in" id="ag" type="number" min="1" max="10" value="2"></label></div>
+        <button type="button" class="k-btn" id="add" data-t="a6"></button>
+      </div></div>
+      <div class="pts">
+        <div><b data-t="p1"></b><span data-t="p1s"></span></div>
+        <div><b data-t="p2"></b><span data-t="p2s"></span></div>
+        <div><b data-t="p3"></b><span data-t="p3s"></span></div>
+        <div><b data-t="p4"></b><span data-t="p4s"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Le due cose che chiedete, fatte bene: le partenze in homepage e la pagina inglese che dice le stesse cose di quella italiana.</h2>
+    <ul>
+      <li><b>Una sola fonte</b>La partenza si inserisce una volta: compare in homepage, nella pagina partenze e in inglese. Niente doppio lavoro, niente date diverse nelle due lingue.</li>
+      <li><b>Si aggiorna da sola</b>Le partenze passate spariscono, quelle quasi piene lo dicono, quella più vicina sale in cima.</li>
+      <li><b>Sul vostro WordPress</b>Stesso tema e stesso plugin di traduzione che avete già: aggiungo la sezione, non rifaccio il sito.</li>
+      <li><b>La gestite voi</b>Sei campi, come nel modulo qui sopra. Una guida la inserisce dal telefono in un minuto.</li>
+    </ul>
+    <div class="u-end__f"><span>Concept preparato da Umbra per la richiesta su AddLance. Nome, tour, date, posti e prezzi sono esempi.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+  </div>
+</footer>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script>
+(function(){
+var T={it:{brand:'I vostri trekking',h1a:'Si parte.',h1b:'Ecco quando.',lead:'La sezione che manca alla vostra homepage: le prossime partenze, con date, difficoltà e posti rimasti. Chi arriva sul sito capisce in cinque secondi quando può partire.',h2:'Prossime partenze',h2p:'Toccate una partenza per aprirla: profilo altimetrico, cosa è compreso, richiesta del posto.',note:'Le partenze passate non compaiono: la lista si pulisce da sola. Tour, date e posti qui sono esempi.',w2:'Come la aggiornate',w2p:'Provate: compilate i campi e pubblicate. La partenza compare nella lista qui sopra, in italiano e in inglese.',a0:'Nuova partenza',a1:'Titolo (IT)',a2:'Data',a3:'Posti',a4:'Difficoltà',a5:'Giorni',a6:'Pubblica la partenza',p1:'Sei campi, due lingue',p1s:'Titolo in italiano e in inglese, data, giorni, difficoltà, posti. Il resto lo fa il sito.',p2:'La pagina inglese smette di restare indietro',p2s:'Date, difficoltà e posti vengono dalla stessa scheda: se cambiate una data, cambia in tutte e due le lingue.',p3:'Posti rimasti veri',p3s:'A ogni iscrizione confermata il numero scende. Sotto i tre posti la riga diventa rossa.',p4:'Richieste ordinate',p4s:'La richiesta vi arriva per email con tour, data e numero di persone già scritti.',all:'Tutte',mAll:'Tutti i mesi',d:'giorni',d1:'giorno',left:'posti rimasti',full:'Al completo',km:'km',up:'m di salita',pp:'a persona, da',inc:['Guida ambientale escursionistica','Assicurazione','Traccia GPS e scheda del percorso'],ask:'Chiedi un posto',nm:'Nome',em:'Email',pe:'Persone',sent:'Richiesta copiata. Nella versione vera vi arriva per email, già con tour e data.',nx:'Prossima partenza tra',nx0:'Si parte oggi',gg:'giorni',go:'Vedi la partenza',none:'Nessuna partenza con questi filtri. Provate a toglierne uno.',lv:['','Turistico (T)','Escursionistico (E)','Esperti (EE)'],pub:'Pubblicata. Guardate la lista: è già lì, in tutte e due le lingue.'},
+en:{brand:'Your hiking tours',h1a:'Boots on.',h1b:'Here’s when.',lead:'The section your homepage is missing: upcoming departures with dates, difficulty and places left. Visitors see in five seconds when they can leave.',h2:'Upcoming departures',h2p:'Tap a departure to open it: elevation profile, what’s included, place request.',note:'Past departures are hidden automatically. Tours, dates and places shown here are examples.',w2:'How you keep it updated',w2p:'Try it: fill in the fields and publish. The departure appears in the list above, in Italian and in English.',a0:'New departure',a1:'Title (IT)',a2:'Date',a3:'Places',a4:'Difficulty',a5:'Days',a6:'Publish departure',p1:'Six fields, two languages',p1s:'Italian and English title, date, days, difficulty, places. The site does the rest.',p2:'The English page stops falling behind',p2s:'Dates, difficulty and places come from the same record: change a date once and it changes in both languages.',p3:'Real places left',p3s:'Each confirmed booking lowers the number. Under three places, the row turns red.',p4:'Tidy requests',p4s:'Each request reaches you by email with tour, date and group size already filled in.',all:'All',mAll:'All months',d:'days',d1:'day',left:'places left',full:'Fully booked',km:'km',up:'m ascent',pp:'per person, from',inc:['Certified hiking guide','Insurance','GPS track and route notes'],ask:'Request a place',nm:'Name',em:'Email',pe:'People',sent:'Request copied. In the live version it reaches you by email, with tour and date filled in.',nx:'Next departure in',nx0:'Leaving today',gg:'days',go:'See the departure',none:'No departures match these filters. Try removing one.',lv:['','Easy (T)','Moderate (E)','Demanding (EE)'],pub:'Published. Look at the list: it is already there, in both languages.'}};
+var D=[
+{id:'cia',s:'2026-12-19',n:1,it:'Ciaspolata al tramonto',en:'Sunset snowshoe walk',ar:'Dolomiti',lv:1,km:8,up:320,left:5,tot:14,eur:45},
+{id:'cap',s:'2026-12-30',n:4,it:'Capodanno in rifugio',en:'New Year in a mountain hut',ar:'Dolomiti di Brenta',lv:2,km:34,up:1900,left:2,tot:12,eur:520},
+{id:'5t',s:'2027-01-16',n:2,it:'Cinque Terre d’inverno',en:'Cinque Terre in winter',ar:'Liguria',lv:1,km:22,up:900,left:9,tot:14,eur:210},
+{id:'ama',s:'2027-03-25',n:4,it:'Sentiero degli Dei e Costiera',en:'Path of the Gods and the Amalfi Coast',ar:'Campania',lv:2,km:41,up:2300,left:7,tot:12,eur:590},
+{id:'dei',s:'2027-04-22',n:5,it:'Via degli Dei, da Bologna a Firenze',en:'Via degli Dei, Bologna to Florence',ar:'Appennino',lv:3,km:118,up:4600,left:4,tot:10,eur:640},
+{id:'etn',s:'2027-05-20',n:3,it:'Etna, i crateri sommitali',en:'Etna, the summit craters',ar:'Sicilia',lv:3,km:36,up:2700,left:0,tot:10,eur:480}];
+var lang='it',fM='',fL=0,open='';
+function t(k){return T[lang][k]}
+function dt(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function loc(){return lang==='it'?'it-IT':'en-GB'}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function live(){return D.filter(function(x){return dt(x.s)>=today()}).sort(function(a,b){return a.s<b.s?-1:1})}
+function prof(x){var n=24,pts=[],seed=x.km*7+x.up,h=0;for(var i=0;i<=n;i++){seed=(seed*9301+49297)%233280;var r=seed/233280;h=Math.max(8,Math.min(92,(i?h:30)+(r-.42)*30*(i<n*.6?1:-1)));pts.push([i*(560/n)+20,130-h*1.1])}
+  var d='M'+pts.map(function(p){return p[0].toFixed(0)+' '+p[1].toFixed(0)}).join(' L');
+  return '<svg viewBox="0 0 600 150" role="img" aria-label="'+(lang==='it'?'Profilo altimetrico':'Elevation profile')+'"><path d="'+d+' L580 140 L20 140Z" fill="#d3e6e8"/><path class="l" d="'+d+'"/><path d="M20 140H580" stroke="#15352b" stroke-width="1.5"/></svg>'}
+function lvIcon(l){return '<span class="cai" aria-hidden="true"><i></i><b>'+['','T','E','EE'][l]+'</b><i></i></span>'}
+function paint(){
+  document.documentElement.lang=lang;K.$$('[data-t]').forEach(function(e){e.textContent=t(e.getAttribute('data-t'))});K.$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===lang))});
+  var L=live(),nx=L[0],box=document.getElementById('next');
+  if(nx){var days=Math.round((dt(nx.s)-today())/864e5);box.innerHTML='<b>'+(days?days:'')+'</b><span>'+(days?t('nx')+' '+days+' '+t('gg'):t('nx0'))+'<br><strong>'+K.esc(nx[lang])+'</strong> · '+dt(nx.s).toLocaleDateString(loc(),{day:'numeric',month:'long'})+'</span><a href="#partenze">'+t('go')+'</a>'}
+  var months=[];L.forEach(function(x){var m=x.s.slice(0,7);if(months.indexOf(m)<0)months.push(m)});
+  var fm=document.getElementById('fm');fm.innerHTML='';[''].concat(months).forEach(function(m){var b=document.createElement('button');b.type='button';b.className='k-chip';b.textContent=m?dt(m+'-01').toLocaleDateString(loc(),{month:'short',year:'2-digit'}):t('mAll');b.setAttribute('aria-pressed',String(fM===m));b.onclick=function(){fM=m;paint()};fm.appendChild(b)});
+  var fl=document.getElementById('fl');fl.innerHTML='';[0,1,2,3].forEach(function(l){var b=document.createElement('button');b.type='button';b.className='k-chip';b.textContent=l?['','T','E','EE'][l]:t('all');b.title=l?t('lv')[l]:'';b.setAttribute('aria-pressed',String(fL===l));b.onclick=function(){fL=l;paint()};fl.appendChild(b)});
+  var list=document.getElementById('list');list.innerHTML='';
+  var F=L.filter(function(x){return(!fM||x.s.slice(0,7)===fM)&&(!fL||x.lv===fL)});
+  if(!F.length){list.innerHTML='<p class="empty">'+t('none')+'</p>';return}
+  F.forEach(function(x){var d=dt(x.s),e=new Date(d);e.setDate(d.getDate()+x.n-1);var few=x.left<3;
+    var el=document.createElement('article');el.className='dep'+(open===x.id?' on':'');
+    el.innerHTML='<button type="button" aria-expanded="'+(open===x.id)+'"><span class="when"><b>'+d.getDate()+'</b>'+d.toLocaleDateString(loc(),{month:'short'})+(x.n>1?' → '+e.getDate()+' '+e.toLocaleDateString(loc(),{month:'short'}):'')+'</span><span><h3>'+K.esc(x[lang])+'</h3><span class="meta"><span>'+K.esc(x.ar)+'</span><span>'+x.n+' '+(x.n>1?t('d'):t('d1'))+'</span><span class="lv">'+lvIcon(x.lv)+t('lv')[x.lv]+'</span></span></span><span class="left'+(few?' few':'')+'"><b>'+(x.left?x.left+' / '+x.tot:t('full'))+'</b>'+(x.left?t('left'):'')+'<span class="bar"><i style="width:'+Math.round((x.tot-x.left)/x.tot*100)+'%"></i></span></span></button>'+
+    '<div class="more"><div><div class="prof">'+prof(x)+'<div class="nums"><span><b>'+x.km+'</b>'+t('km')+'</span><span><b>'+x.up.toLocaleString(loc())+'</b>'+t('up')+'</span><span><b>€'+x.eur+'</b>'+t('pp')+'</span></div></div></div><div><ul>'+t('inc').map(function(i){return'<li>'+i+'</li>'}).join('')+'</ul>'+(x.left?'<div class="req"><input class="k-in" placeholder="'+t('nm')+'" data-f="n" autocomplete="name"><div class="row"><input class="k-in" placeholder="'+t('em')+'" data-f="e" type="email" autocomplete="email"><input class="k-in" type="number" min="1" max="'+x.left+'" value="2" data-f="p" aria-label="'+t('pe')+'"></div><button type="button" class="k-btn" data-f="go">'+t('ask')+'</button></div>':'<p class="k-note">'+t('full')+'</p>')+'</div></div>';
+    el.querySelector('button').onclick=function(){open=open===x.id?'':x.id;paint()};
+    var go=el.querySelector('[data-f=go]');if(go)go.onclick=function(){var n=el.querySelector('[data-f=n]').value.trim(),m=el.querySelector('[data-f=e]').value.trim();if(n.length<2||!/.+@.+\..+/.test(m)){K.toast(t('nm')+' + '+t('em'));return}K.copy(x[lang]+' · '+d.toLocaleDateString(loc())+' · '+el.querySelector('[data-f=p]').value+' '+t('pe').toLowerCase()+' · '+n+' · '+m);K.toast(t('sent'))};
+    list.appendChild(el)});
+}
+K.$$('.lang button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;paint()}});
+var ad=document.getElementById('ad'),d0=today();d0.setDate(d0.getDate()+40);ad.value=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
+document.getElementById('add').onclick=function(){var s=ad.value;if(!s){K.toast('Data?');return}var tot=Math.max(1,+document.getElementById('an').value||12),id='n'+Date.now();
+  D.push({id:id,s:s,n:Math.max(1,+document.getElementById('ag').value||1),it:document.getElementById('at').value||'Nuova partenza',en:document.getElementById('ae').value||'New departure',ar:'—',lv:+document.getElementById('al').value,km:18,up:900,left:tot,tot:tot,eur:120});
+  fM='';fL=0;open=id;paint();K.toast(t('pub'));document.getElementById('partenze').scrollIntoView({behavior:'smooth'})};
+paint();
+})();
+</script>
+</body>
+</html>
