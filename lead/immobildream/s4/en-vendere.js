@@ -424,12 +424,15 @@ window.IDR_EN = {
 "Statistica (Google Analytics)":"Statistics (Google Analytics)",
 "Marketing (Facebook, Google Ads)":"Marketing (Facebook, Google Ads)",
 "Salva le scelte":"Save choices",
-"Cookie e privacy":"Cookies and privacy"
+"Cookie e privacy":"Cookies and privacy",
+"Mi richiami":"Call me back",
+"✓ Email verificata":"✓ Email verified",
+"✓ Telefono verificato":"✓ Phone verified"
 };
 window.IDR_EN_RX = [
 [/^(\d+) di (\d+)$/, "$1 of $2"],
 [/^(.+), ecco quanto può valere\.$/, "$1, here is what it could be worth."],
-[/^Minimo, prezzo stimato e massimo per (.+) di (\d+) m² · (.+)$/, function(m,a,b,c){var t={'appartamento':'apartment','villa':'villa','villa a schiera':'terraced villa'};return 'Minimum, estimated price and maximum for a '+(t[a]||a)+' of '+b+' m² · '+c}],
+[/^Minimo, prezzo stimato e massimo per (.+) di (\d+) m² · (.+)$/, function(m,a,b,c){var t={'appartamento':'apartment','villa':'villa','villa a schiera':'terraced villa'};var x=t[a]||a;return 'Minimum, estimated price and maximum for '+(/^[aeiou]/.test(x)?'an ':'a ')+x+' of '+b+' m² · '+c}],
 [/^Foto (\d+) di (\d+)$/, "Photo $1 of $2"],
 [/^Grazie\. La richiamiamo di (mattina|pomeriggio|sera)(.*)$/i, function(m,q,r){return 'Thank you. We will call you back in the '+({mattina:'morning',pomeriggio:'afternoon',sera:'evening'}[q.toLowerCase()])+r}]
 ];
