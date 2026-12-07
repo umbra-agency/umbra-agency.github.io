@@ -1,0 +1,94 @@
+/* Umbra · kit k7: impaginazione e componenti condivisi delle anteprime
+   Ogni pagina imposta i propri colori e caratteri con le variabili qui sotto. */
+:root{
+  --bg:#fff;--fg:#141414;--mute:#5c5c5c;--line:rgba(0,0,0,.14);--soft:rgba(0,0,0,.05);
+  --acc:#1f4fd6;--acc-fg:#fff;--card:#fff;
+  --f-body:system-ui,-apple-system,"Segoe UI",sans-serif;--f-head:var(--f-body);
+  --r:14px;--r-s:10px;--w:1160px;--pad:clamp(20px,5vw,48px);
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--f-body)}
+.k-wrap{width:min(100% - 2*var(--pad),var(--w));margin-inline:auto}
+.k-narrow{max-width:62ch}
+.k-sec{padding-block:clamp(64px,10vw,128px)}
+.k-sec + .k-sec{border-top:1px solid var(--line)}
+.k-h2{font:600 clamp(30px,4.6vw,52px)/1.06 var(--f-head);letter-spacing:-.01em;margin-bottom:18px;text-wrap:balance}
+.k-h3{font:600 clamp(20px,2.2vw,25px)/1.2 var(--f-head);margin-bottom:8px}
+.k-lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--mute);max-width:58ch;text-wrap:pretty}
+.k-mute{color:var(--mute)}
+.k-small{font-size:14.5px;line-height:1.5}
+.k-grid{display:grid;gap:clamp(18px,2.6vw,32px)}
+@media(min-width:860px){.k-g2{grid-template-columns:1fr 1fr}.k-g3{grid-template-columns:repeat(3,1fr)}.k-g12{grid-template-columns:1fr 1.25fr}.k-g21{grid-template-columns:1.25fr 1fr}}
+
+/* pulsanti */
+.k-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;background:var(--acc);color:var(--acc-fg);font:600 16px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.k-btn:hover{transform:translateY(-1px)}
+.k-btn.ghost{background:transparent;color:var(--fg);border-color:currentColor}
+.k-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.k-btns{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* scelte a pastiglia */
+.k-chips{display:flex;flex-wrap:wrap;gap:8px}
+.k-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:500 15px/1.15 var(--f-body);cursor:pointer;text-align:center;transition:border-color .15s,background .15s,color .15s}
+.k-chip small{display:block;font-size:12px;opacity:.7;font-weight:400;margin-top:2px}
+.k-chip:hover{border-color:var(--fg)}
+.k-chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.k-chip[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+
+/* moduli */
+.k-form{display:grid;gap:22px}
+.k-lab{display:block;font:600 13.5px/1.2 var(--f-body);letter-spacing:.02em;margin-bottom:10px;color:var(--mute)}
+.k-in{width:100%;min-height:50px;padding:12px 16px;border-radius:var(--r-s);border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.k-in:focus{border-color:var(--fg);outline:none}
+textarea.k-in{min-height:96px;resize:vertical}
+.k-step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.k-step button{width:46px;height:46px;border:0;background:transparent;color:var(--fg);font-size:22px;cursor:pointer}
+.k-step button:hover{background:var(--soft)}
+.k-step output{min-width:44px;text-align:center;font:600 18px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.k-sum{padding:18px 20px;border-radius:var(--r);background:var(--soft);font-size:15.5px;line-height:1.55;white-space:pre-line}
+.k-note{font-size:13.5px;color:var(--mute)}
+
+/* righe d'ordine */
+.k-items{display:grid;gap:0}
+.k-item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.k-item b{font-weight:600}
+.k-item .k-price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.k-item p{grid-column:1;font-size:14.5px;color:var(--mute);line-height:1.45}
+.k-item .k-step{grid-column:2;grid-row:1/span 2}
+.k-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;font:600 20px/1.2 var(--f-body)}
+.k-total span{font-variant-numeric:tabular-nums}
+
+/* orari */
+.k-open{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.k-open i{width:10px;height:10px;border-radius:50%;background:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.18)}
+.k-open.is-on i{background:#1e9e5a;box-shadow:0 0 0 4px rgba(30,158,90,.2)}
+.k-hours{display:grid;gap:0;font-variant-numeric:tabular-nums}
+.k-hours div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.k-hours div.is-today{font-weight:700}
+
+/* domande */
+.k-faq details{border-bottom:1px solid var(--line)}
+.k-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:600 18px/1.35 var(--f-body)}
+.k-faq summary::-webkit-details-marker{display:none}
+.k-faq summary::after{content:"+";font-weight:400;font-size:26px;line-height:.8;transition:transform .25s}
+.k-faq details[open] summary::after{transform:rotate(45deg)}
+.k-faq details p{padding:0 0 22px;color:var(--mute);max-width:64ch}
+
+/* blocco Umbra */
+.k-umbra{background:#0c0c0d;color:#ececec;padding-block:clamp(64px,9vw,112px)}
+.k-umbra .k-mute{color:#9a9a9a}
+.k-umbra h2{font:400 clamp(30px,4.2vw,46px)/1.1 "Instrument Serif","Times New Roman",serif;margin-bottom:14px}
+.k-umbra ul{display:grid;gap:22px;margin-top:36px}
+@media(min-width:860px){.k-umbra ul{grid-template-columns:repeat(2,1fr);gap:28px 48px}}
+.k-umbra li b{display:block;font-weight:600;margin-bottom:4px;color:#fff}
+.k-umbra li{color:#b9b9b9;font-size:15.5px;line-height:1.55;border-top:1px solid #2a2a2a;padding-top:16px}
+.k-umbra .k-foot{margin-top:48px;font-size:13.5px;color:#8c8c8c}
+.k-umbra a{color:#fff}
+
+/* avviso */
+.k-toast{position:fixed;left:50%;bottom:24px;z-index:9000;transform:translate(-50%,140%);max-width:min(92vw,460px);padding:14px 18px;border-radius:14px;background:#111;color:#fff;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.k-toast.is-on{transform:translate(-50%,0)}
+
+.k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
