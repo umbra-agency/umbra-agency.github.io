@@ -345,7 +345,7 @@ window.IDR_EN = {
 "Posso chiederle il motivo della valutazione?":"May I ask why you want a valuation?",
 "Resta riservato: ci serve solo per prepararle una consulenza su misura.":"It stays confidential: we only use it to prepare a tailored consultation.",
 "I suoi dati":"Your details",
-"Le mandiamo un codice per essere certi che sia lei: la valutazione la vede solo chi è davvero il proprietario.":"We send you a code to be sure it's you: only the real owner sees the valuation.",
+"Le mandiamo un codice per essere certi che sia lei: lo scrive qui e vede subito la sua valutazione.":"We send you a code to be sure it's you: you type it here and see your valuation straight away.",
 "Nome":"First name",
 "Cognome":"Surname",
 "Telefono":"Phone",
