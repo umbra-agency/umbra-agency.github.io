@@ -16,7 +16,7 @@
   function norm(s){return s.replace(/\s+/g,' ').trim()}
   function tr(s){var k=norm(s);if(!k)return null;if(EN&&EN.hasOwnProperty(k))return EN[k];
     for(var i=0;i<RX.length;i++){if(RX[i][0].test(k))return k.replace(RX[i][0],RX[i][1])}return null}
-  function skip(n){for(var p=n.parentNode;p&&p!==d.body;p=p.parentNode){var t=p.nodeName;if(t=='SCRIPT'||t=='STYLE'||t=='NOSCRIPT'||(p.classList&&p.classList.contains('lng'))||p.id=='bq')return true}return false}
+  function skip(n){for(var p=n.parentNode;p&&p!==d.body;p=p.parentNode){var t=p.nodeName;if(t=='SCRIPT'||t=='STYLE'||t=='NOSCRIPT'||(p.classList&&(p.classList.contains('lng')||p.classList.contains('bq')))||p.id=='bq')return true}return false}
   function doText(n){if(skip(n))return;var v=n.nodeValue,o=orig.get(n);
     if(o!==undefined&&v===o.en)return; /* già tradotto */
     var e=tr(v);if(e==null)return;var lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0];
@@ -29,7 +29,7 @@
   function doBlk(el){var o=blk.get(el);if(o&&el.innerHTML===o.en)return true;var tx=norm(el.textContent),e=tr(tx);if(e==null)return false;
     var wo=!!el.querySelector('.wo'),i=0,h=e.split(/\s+/).map(function(w){w=w.replace(/&/g,'&amp;').replace(/</g,'&lt;');var s='<span class="w" style="--i:'+(i++)+'">'+w+'</span>';return wo?'<span class="wo" aria-hidden="true">'+s+'</span>':s}).join(' ');
     var it=el.innerHTML;el.innerHTML=h;blk.set(el,{it:it,en:el.innerHTML});return true}
-  function walk(root){if(root.nodeType==3){doText(root);return}if(root.nodeType!=1)return;var t=root.nodeName;if(t=='SCRIPT'||t=='STYLE'||root.id=='bq')return;doEl(root);
+  function walk(root){if(root.nodeType==3){doText(root);return}if(root.nodeType!=1)return;var t=root.nodeName;if(t=='SCRIPT'||t=='STYLE'||root.id=='bq'||(root.classList&&root.classList.contains('bq')))return;doEl(root);
     if(isBlk(root)&&doBlk(root))return;for(var c=root.firstChild;c;c=c.nextSibling)walk(c)}
   function undo(){d.querySelectorAll('.w').forEach(function(x){var p=x.closest('.sw')||x.parentNode;var o=blk.get(p);if(o&&p.innerHTML===o.en)p.innerHTML=o.it});
     var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n;
