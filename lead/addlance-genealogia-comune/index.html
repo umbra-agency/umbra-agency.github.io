@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archivio genealogico del Comune, 1800–1950: proposta navigabile</title>
+<meta name="description" content="Proposta navigabile per una piattaforma di ricerca genealogica comunale (1800–1950): ricerca con le varianti dei cognomi, schede, albero, atti e redazione. Dati inventati.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url(../lib/fonts/ibm-plex-sans-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"IBM Plex Serif";src:url(../lib/fonts/ibm-plex-serif-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Serif";src:url(../lib/fonts/ibm-plex-serif-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Serif";src:url(../lib/fonts/ibm-plex-serif-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../lib/fonts/ibm-plex-mono-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(../lib/fonts/pinyon-script-normal.woff2) format("woff2");font-display:swap}
+:root{
+  --carta:#eceee8;--foglio:#fbfbf8;--ink:#1e2330;--seppia:#4a3929;--timbro:#9a2f3f;--blu:#27467a;--dato:#2f62ad;--reg:#f3ebd7;
+  --bg:var(--carta);--fg:var(--ink);--mute:#59606d;--line:rgba(30,35,48,.17);--soft:rgba(30,35,48,.06);--card:var(--foglio);
+  --acc:var(--timbro);--acc-fg:#fff;--f-head:"IBM Plex Serif",Georgia,serif;--f-body:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;--r:4px;--r-s:4px;
+}
+body{font-family:var(--f-body);font-size:17px}
+.k-h2{font:600 clamp(30px,4.2vw,52px)/1.06 var(--f-head);letter-spacing:-.012em}
+.k-btn{border-radius:4px}
+.k-chip{border-radius:4px}
+.sig{font:500 13.5px/1.4 var(--f-mono);letter-spacing:-.01em}
+button.lk{background:none;border:0;padding:0;font:inherit;color:var(--blu);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+
+/* barra */
+.top{position:sticky;top:0;z-index:40;background:var(--foglio);border-bottom:1px solid var(--line)}
+.top .k-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
+.brand{font:600 18px/1.15 var(--f-head);text-decoration:none}
+.brand small{display:block;font:400 13px/1.2 var(--f-body);color:var(--mute)}
+.nav{display:none;gap:22px;font-size:15px}
+.nav a{text-decoration:none;padding:8px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px){.nav{display:flex}}
+.top .k-btn{min-height:42px;padding:0 16px;font-size:15px}
+
+/* hero: una pagina di registro */
+.hero{position:relative;background:var(--carta);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 37px,rgba(30,35,48,.07) 37px 38px);pointer-events:none}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:max(12px,calc((100vw - 1160px)/2 - 26px));width:2px;background:var(--timbro);opacity:.5}
+.hero .k-wrap{position:relative;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(30px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:1000px){.hero .k-wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:56px}}
+.hero h1{font:600 clamp(36px,4.6vw,60px)/1.04 var(--f-head);letter-spacing:-.02em}
+.hero p.l{font-size:clamp(17.5px,1.5vw,20.5px);line-height:1.55;max-width:52ch;margin-top:20px;color:#333a48}
+.find{margin-top:26px;display:flex;gap:8px;max-width:560px}
+.find input{flex:1;min-width:0;width:100%;min-height:58px;padding:0 18px;border:2px solid var(--ink);border-radius:4px;background:var(--foglio);font:500 20px/1 var(--f-body)}
+.find input:focus{outline:3px solid var(--timbro);outline-offset:2px}
+.find .k-btn{min-height:58px;padding:0 26px;font-size:17px}
+.try{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.try button{min-height:40px;padding:6px 14px;border-radius:4px;border:1.5px solid var(--line);background:var(--foglio);font:500 15px/1 var(--f-body);cursor:pointer}
+.try button:hover{border-color:var(--ink)}
+.tot{margin-top:18px;font-size:15.5px;color:var(--mute)}
+.tot b{color:var(--ink);font-weight:600}
+.fan{width:100%;height:auto;max-height:440px}
+.fan path{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.75}
+.fan path.q{stroke-dasharray:3 5;opacity:.4}
+.fan circle{fill:var(--foglio);stroke:var(--ink);stroke-width:1.4}
+.fan circle.r{fill:var(--timbro);stroke:var(--timbro)}
+.js .fan path{stroke-dasharray:1;stroke-dashoffset:1}
+.js .fan path.q{stroke-dasharray:1;opacity:0}
+.js .fan circle{opacity:0}
+.js.is-in .fan path{stroke-dashoffset:0;transition:stroke-dashoffset .7s ease calc(var(--l)*.28s + .3s)}
+.js.is-in .fan path.q{stroke-dasharray:3 5;opacity:.4;transition:opacity .5s calc(var(--l)*.28s + .7s)}
+.js.is-in .fan circle{opacity:1;transition:opacity .4s calc(var(--l)*.28s + .75s)}
+@media(max-width:999px){.fan{max-height:210px}}
+
+/* banco di lavoro */
+.ws{background:var(--foglio);padding-block:clamp(34px,5vw,64px)}
+.wg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:1000px){.wg{grid-template-columns:372px minmax(0,1fr);gap:44px;align-items:start}}
+.flt{display:grid;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.flt .yr{display:flex;align-items:center;gap:8px;font-size:15px}
+.flt .yr input{width:92px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-variant-numeric:tabular-nums}
+.flt label.ck{display:flex;gap:10px;align-items:center;font-size:15.5px;cursor:pointer;min-height:44px}
+.flt label.ck input{width:20px;height:20px;accent-color:var(--timbro)}
+.flt .k-chip{min-height:40px;padding:6px 13px;font-size:14.5px}
+.cnt{margin:16px 0 6px;font-size:15px;color:var(--mute)}
+.cnt b{color:var(--ink)}
+.res{display:grid}
+.rs{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 10px 12px 12px;cursor:pointer;font:inherit;color:inherit;border-left:3px solid transparent}
+.rs:hover{background:var(--soft)}
+.rs[aria-current=true]{border-left-color:var(--timbro);background:var(--soft)}
+.rs b{font-weight:600}
+.rs .y{float:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
+.rs span.s{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:2px}
+.rs i.v{font-style:normal;font-size:12.5px;border:1px solid var(--line);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--timbro);white-space:nowrap}
+.more{margin-top:12px}
+.pp{scroll-margin-top:76px;min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink)}
+.tabs button{min-height:46px;padding:0 18px;border:0;background:none;font:600 16px/1 var(--f-body);cursor:pointer;border-radius:4px 4px 0 0;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--foglio)}
+.pane{padding-top:22px}
+.pane[hidden]{display:none}
+.pn{font:600 clamp(28px,3.4vw,42px)/1.08 var(--f-head);letter-spacing:-.01em}
+.pl{margin-top:10px;line-height:1.55;max-width:60ch}
+.pf{margin-top:18px;border-top:1px solid var(--line)}
+.pf div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pf dt{color:var(--mute);font-size:14.5px;padding-top:1px}
+.pf dd{margin:0;line-height:1.5}
+.pf dd span{color:var(--mute);font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts button{min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font:500 14.5px/1.2 var(--f-body);cursor:pointer;text-align:left}
+.acts button small{display:block;font:500 12px/1.3 var(--f-mono);color:var(--mute)}
+.acts button:hover{background:var(--soft)}
+.pane .k-btns{margin-top:20px}
+.pane .k-btn{min-height:46px;padding:0 18px;font-size:15px}
+.fix{margin-top:18px;padding:18px;border:1.5px solid var(--line);border-radius:4px;background:var(--carta);display:grid;gap:12px}
+.fix[hidden]{display:none}
+.fix select,.fix input{min-height:46px}
+
+/* albero */
+#tree{overflow:hidden}
+#tree svg{display:block;max-width:100%;height:auto}
+#tree .ln path{fill:none;stroke:rgba(30,35,48,.45);stroke-width:1.3}
+.nd rect{fill:#fff;stroke:var(--ink);stroke-width:1.3}
+.nd{cursor:pointer}
+.nd:hover rect,.nd:focus rect{fill:var(--reg)}
+.nd:focus{outline:none}
+.nd:focus-visible rect{stroke:var(--timbro);stroke-width:3}
+.nd text{font-family:var(--f-body);fill:var(--ink)}
+.nd .a{font-size:13px;font-weight:600}
+.nd .b{font-size:12.5px}
+.nd .c{font-size:11px;fill:#59606d}
+.nd.me rect{fill:var(--ink)}
+.nd.me text{fill:#fff}
+.nd.me .c{fill:#c9cdd6}
+.nd.no{cursor:default}
+.nd.no rect{fill:none;stroke-dasharray:4 4;stroke:rgba(30,35,48,.4)}
+.nd.no text{font-size:11px;fill:#59606d}
+.th{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:15px;color:var(--mute)}
+
+/* atto */
+.ag{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:1180px){.ag{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}}
+.reg{background:var(--reg);color:var(--seppia);border:1px solid #d8cdb0;border-radius:2px;padding:20px 20px 24px 62px;position:relative;box-shadow:0 18px 30px -22px rgba(30,35,48,.5);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(74,57,41,.13) 35px 36px);background-position:0 62px}
+.reg::before{content:"";position:absolute;top:0;bottom:0;left:50px;width:1px;background:rgba(154,47,63,.45)}
+.reg .hd{font:400 13px/1.3 var(--f-head);text-align:center;letter-spacing:.02em;margin-bottom:10px;min-height:34px}
+.reg .hd b{display:block;font-weight:600;font-size:15px}
+.reg .num{position:absolute;left:6px;top:66px;width:40px;text-align:center;font:400 22px/1 "Pinyon Script",cursive}
+.reg .num small{display:block;font:400 10px/1.2 var(--f-head);margin-bottom:4px}
+.reg p{font:400 clamp(21px,2.3vw,25px)/36px "Pinyon Script","Snell Roundhand",cursive;text-wrap:pretty}
+.reg .fm{margin-top:36px;text-align:right;font:400 26px/36px "Pinyon Script",cursive}
+.fl{border-top:1px solid var(--line)}
+.fl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.fl dt{color:var(--mute);font-size:14px}
+.fl dd{margin:0;line-height:1.45}
+.warn{margin-top:12px;padding:12px 14px;border-left:3px solid var(--timbro);background:rgba(154,47,63,.07);font-size:15px;line-height:1.5}
+
+/* numeri */
+.sg{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}
+@media(min-width:960px){.sg{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px}}
+.ch h3{font:600 20px/1.2 var(--f-head)}
+.ch p.sub{font-size:14.5px;color:var(--mute);margin-top:4px}
+.bars{position:relative;display:flex;align-items:flex-end;gap:2px;height:220px;margin-top:28px;border-bottom:1px solid var(--line)}
+.bars button{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.bars button i{display:block;width:100%;max-width:24px;background:var(--dato);border-radius:4px 4px 0 0;min-height:2px}
+.bars button:hover i,.bars button:focus-visible i{background:var(--ink)}
+.bars button span{position:absolute;left:50%;transform:translateX(-50%);font:500 12.5px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bx{display:flex;gap:2px;margin-top:6px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bx span{flex:1 1 0;min-width:0;display:flex;justify-content:center;white-space:nowrap}
+@media(max-width:560px){.bx span:nth-child(even){visibility:hidden}}
+.tip{position:absolute;z-index:5;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-size:13.5px;line-height:1.35;padding:7px 10px;border-radius:4px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.hb{display:grid;gap:9px;margin-top:22px}
+.hb div{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;font-size:15px}
+.hb i{display:block;height:14px;background:var(--dato);border-radius:0 4px 4px 0;width:var(--w)}
+.hb b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.tb{margin-top:16px}
+.tb table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin-top:10px}
+.tb td,.tb th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tb td:last-child,.tb th:last-child{text-align:right}
+
+/* redazione */
+.adm{background:var(--ink);color:#e9ebf0;--line:rgba(255,255,255,.2);--mute:#b3b9c6}
+.adm .k-lead{color:#c3c8d3}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:30px}
+@media(min-width:960px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .wide{grid-column:1/-1}}
+.cd{background:var(--foglio);color:var(--ink);border-radius:4px;padding:clamp(18px,2.6vw,28px);--line:rgba(30,35,48,.17);--mute:#59606d}
+.cd h3{font:600 21px/1.2 var(--f-head)}
+.cd p.d{font-size:14.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.qi{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.qi:last-child{border-bottom:0}
+.qi p{font-size:15.5px;line-height:1.45}
+.qi small{color:var(--mute);font-size:13.5px}
+.qi .bt{display:flex;flex-wrap:wrap;gap:8px}
+.qi .bt button{min-height:40px;padding:0 14px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;font:600 14px/1 var(--f-body);cursor:pointer}
+.qi .bt button.y{background:var(--ink);color:#fff}
+.qi.done{opacity:.6}
+.qi.done .bt{display:none}
+.cov{margin-top:18px;display:grid;gap:10px}
+.cov .r{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:14.5px}
+.cov .c{display:flex;height:22px;border:1px solid var(--line)}
+.cov .c i{flex:1;background:var(--dato)}
+.cov .c i.t{background:repeating-linear-gradient(135deg,#fff 0 2px,var(--dato) 2px 4px)}
+.cov .c i.m{background:#fff}
+.cov .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:96px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px}
+.lg span{display:flex;align-items:center;gap:7px}
+.lg i{width:22px;height:12px;border:1px solid var(--line);background:var(--dato)}
+.lg i.t{background:repeating-linear-gradient(135deg,#fff 0 2px,var(--dato) 2px 4px)}
+.lg i.m{background:#fff}
+.roles{display:grid;gap:0;margin-top:14px}
+.roles div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.roles div:last-child{border-bottom:0}
+.roles b{font-weight:600}
+
+/* struttura */
+.dm{display:grid;gap:12px;margin-top:30px}
+@media(min-width:900px){.dm{grid-template-columns:repeat(5,1fr)}}
+.dm div{border:1.5px solid var(--ink);border-radius:4px;padding:16px;background:var(--foglio)}
+.dm b{display:block;font:600 19px/1.2 var(--f-head)}
+.dm .sig{display:block;margin:6px 0 8px;color:var(--timbro)}
+.dm p{font-size:14.5px;line-height:1.5;color:#3b4250}
+.own{margin-top:26px;padding:18px 20px;border-left:3px solid var(--timbro);background:var(--foglio);max-width:70ch;line-height:1.55}
+
+/* fasi */
+.ph{display:grid;gap:0;margin-top:26px;counter-reset:f}
+@media(min-width:900px){.ph{grid-template-columns:repeat(4,1fr);gap:28px}}
+.ph li{counter-increment:f;border-top:2px solid var(--ink);padding:16px 0 22px}
+.ph li::before{content:"Fase " counter(f);font:500 13.5px/1 var(--f-mono);color:var(--timbro)}
+.ph b{display:block;font:600 21px/1.2 var(--f-head);margin:8px 0 6px}
+.ph p{font-size:15px;line-height:1.5;color:#3b4250}
+.ph small{display:block;margin-top:8px;font-size:13.5px;color:var(--mute)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--foglio);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.dock.on{transform:none}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:4px;font:600 15px/1 var(--f-body);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.dock a.p{background:var(--timbro);color:#fff;border-color:var(--timbro)}
+@media(max-width:859px){body{padding-bottom:72px}body.dk .u-tag{bottom:84px}}
+@media(min-width:860px){.dock{display:none}}
+@media(max-width:859px){body.dk .k-toast.is-on{transform:translate(-50%,-84px)}}
+</style>
+</head>
+<body data-umbra="proposta: archivio genealogico" data-note="Proposta navigabile preparata da Umbra per la richiesta «piattaforma di ricerca genealogica storica di un comune (1800–1950)». Persone, date, atti, formule, cognomi e paesi sono inventati e generati dalla pagina: servono a far provare ricerca, schede, albero, atti e redazione. Il nome del Comune, i registri e la struttura dati veri sono i vostri.">
+<header class="top"><div class="k-wrap"><a class="brand" href="#su">Archivio genealogico<small>Comune di N., 1800–1950</small></a><nav class="nav" aria-label="Sezioni"><a href="#cerca">Cerca</a><a href="#paese">Il paese in numeri</a><a href="#redazione">Redazione</a><a href="#sotto">Com’è fatta</a><a href="#fasi">Fasi</a></nav><a class="k-btn" href="#cerca">Cerca</a></div></header>
+<main id="su">
+
+<section class="hero">
+  <div class="k-wrap">
+    <div>
+      <h1><span class="ln"><span class="li" style="--i:0">Scrivete un cognome.</span></span><span class="ln"><span class="li" style="--i:2">Il paese risponde.</span></span></h1>
+      <p class="l fx" style="--i:4">Per la vostra richiesta abbiamo costruito una versione che si può già usare: ricerca con le varianti dei cognomi, schede, albero, atti e redazione. I dati sono inventati; il lavoro vero parte dal vostro prototipo.</p>
+      <form class="find fx" style="--i:5" id="find" role="search"><label class="k-sr" for="hq">Cognome o nome</label><input id="hq" type="search" placeholder="Un cognome" autocomplete="off"><button class="k-btn" type="submit">Cerca</button></form>
+      <div class="try fx" style="--i:6" id="try"><span>Provate con</span></div>
+      <p class="tot fx" style="--i:7" id="tot"></p>
+    </div>
+    <svg class="fan" id="fan" viewBox="0 0 520 440" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="ws" id="cerca">
+  <div class="k-wrap wg">
+    <div>
+      <div class="flt">
+        <div><label class="k-lab" for="q">Cognome, nome o tutti e due</label><input class="k-in" id="q" type="search" placeholder="Cognome o nome" autocomplete="off"></div>
+        <div class="yr"><span class="k-lab" style="margin:0">Anni</span><label class="k-sr" for="y1">Dal</label><input id="y1" type="number" min="1800" max="1950" value="1800" inputmode="numeric"><span>–</span><label class="k-sr" for="y2">Al</label><input id="y2" type="number" min="1800" max="1950" value="1950" inputmode="numeric"></div>
+        <div><span class="k-lab">Con un atto di</span><div class="k-chips" id="ft"><button type="button" class="k-chip" data-t="all" aria-pressed="true">Qualsiasi</button><button type="button" class="k-chip" data-t="n" aria-pressed="false">Nascita</button><button type="button" class="k-chip" data-t="m" aria-pressed="false">Matrimonio</button><button type="button" class="k-chip" data-t="d" aria-pressed="false">Morte</button></div></div>
+        <label class="ck"><input type="checkbox" id="fv" checked>Includi le varianti del cognome</label>
+      </div>
+      <p class="cnt" id="cnt" aria-live="polite"></p>
+      <div class="res" id="res"></div>
+      <div class="more"><button type="button" class="k-btn ghost" id="more">Mostra altre</button></div>
+    </div>
+    <div class="pp" id="pp">
+      <div class="tabs" role="tablist" aria-label="Persona"><button type="button" role="tab" id="t-s" aria-selected="true" aria-controls="p-s">Scheda</button><button type="button" role="tab" id="t-a" aria-selected="false" aria-controls="p-a">Albero</button><button type="button" role="tab" id="t-d" aria-selected="false" aria-controls="p-d">Atto</button></div>
+      <div class="pane" id="p-s" role="tabpanel" aria-labelledby="t-s"></div>
+      <div class="pane" id="p-a" role="tabpanel" aria-labelledby="t-a" hidden><div class="th"><span>Toccate una persona: l’albero si sposta su di lei.</span><button type="button" class="lk" id="back" hidden>Torna alla persona di prima</button></div><div id="tree"></div></div>
+      <div class="pane" id="p-d" role="tabpanel" aria-labelledby="t-d" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" id="paese">
+  <div class="k-wrap">
+    <h2 class="k-h2">Il paese in numeri.</h2>
+    <p class="k-lead">Con i registri trascritti, il Comune ottiene anche questo: la propria storia demografica, pronta per una mostra, una scuola, una pubblicazione.</p>
+    <div class="sg">
+      <div class="ch">
+        <h3>Nati per decennio</h3><p class="sub">Atti di nascita in archivio. Toccate una colonna: la ricerca si ferma su quel decennio.</p>
+        <div class="bars" id="bars"><div class="tip" id="tip" role="status"></div></div><div class="bx" id="bx"></div>
+        <details class="tb"><summary class="lk" style="display:inline;cursor:pointer;color:var(--blu);text-decoration:underline;text-underline-offset:3px">Vedi i numeri in tabella</summary><table id="tbl"><thead><tr><th>Decennio</th><th>Nati</th></tr></thead><tbody></tbody></table></details>
+        <h3 style="margin-top:38px">Chi è partito</h3><p class="sub">Emigrati per destinazione, dalle annotazioni a margine degli atti.</p>
+        <div class="hb" id="em"></div>
+      </div>
+      <div class="ch">
+        <h3>I cognomi più presenti</h3><p class="sub">Persone in archivio per cognome.</p>
+        <div class="hb" id="hb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec adm" id="redazione">
+  <div class="k-wrap">
+    <h2 class="k-h2">Dietro, la redazione.</h2>
+    <p class="k-lead">La parte che non si vede e che decide se l’archivio regge negli anni: chi trascrive, chi rivede, cosa manca. Quello che segnalate da una scheda arriva qui.</p>
+    <div class="cards">
+      <div class="cd"><h3>Correzioni da rivedere</h3><p class="d">Arrivano dal pulsante «Segnala una correzione». Approvandole, la scheda pubblica cambia subito.</p><div id="queue"></div></div>
+      <div class="cd"><h3>Possibili doppioni</h3><p class="d">Stesso nome, stessi anni. Spesso non sono doppioni: il nome di un figlio morto bambino passava al fratello nato dopo.</p><div id="dups"></div></div>
+      <div class="cd wide"><h3>Stato dei registri</h3><p class="d">Anno per anno, dal 1800 al 1950, cosa è trascritto e cosa no.</p>
+        <div class="cov" id="cov"></div><div class="cov"><div class="ax"><span>1800</span><span>1850</span><span>1900</span><span>1950</span></div></div>
+        <div class="lg"><span><i></i>trascritto</span><span><i class="t"></i>da trascrivere</span><span><i class="m"></i>registro mancante</span></div>
+        <div class="roles"><div><b>Lettore</b><span>Cerca, apre schede e alberi, segnala una correzione.</span></div><div><b>Trascrittore</b><span>Inserisce gli atti da un modulo guidato o li importa da un foglio.</span></div><div><b>Revisore</b><span>Approva correzioni e trascrizioni, decide sui doppioni.</span></div><div><b>Amministratore</b><span>Gestisce utenti, registri, esportazioni e copie di sicurezza.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" id="sotto">
+  <div class="k-wrap">
+    <h2 class="k-h2">Com’è fatta sotto.</h2>
+    <p class="k-lead">Cinque tabelle, niente di più. È lo schema che permette di cercare per variante, ricostruire un albero e sapere sempre da quale registro viene un dato.</p>
+    <div class="dm">
+      <div><b>Persone</b><span class="sig">persona</span><p>Nome, cognome normalizzato, sesso, luogo. Una riga per individuo, non per atto.</p></div>
+      <div><b>Atti</b><span class="sig">atto</span><p>Nascita, matrimonio, morte. Data, numero, testo trascritto, grafia originale dei nomi.</p></div>
+      <div><b>Relazioni</b><span class="sig">persona ↔ atto</span><p>Chi compare in un atto e in che ruolo: nato, padre, madre, sposi, testimoni.</p></div>
+      <div><b>Fonti</b><span class="sig">registro, carta</span><p>Il registro, l’anno, la carta e l’immagine della pagina. Ogni dato ha la sua segnatura.</p></div>
+      <div><b>Varianti</b><span class="sig">cognome ≈ cognome</span><p>Le grafie che portano allo stesso cognome. Si aggiornano dalla redazione.</p></div>
+    </div>
+    <p class="own">Avete già un prototipo dell’interfaccia e della struttura dati: si parte da lì, non da questa pagina. Quello che vedete qui serve a mostrare come lavoriamo su ricerca, albero e redazione. Dati, codice e database restano vostri, su un server intestato a voi.</p>
+  </div>
+</section>
+
+<section class="k-sec" id="fasi" style="background:var(--foglio)">
+  <div class="k-wrap">
+    <h2 class="k-h2">Dal prototipo al sito online.</h2>
+    <p class="k-lead">Quattro fasi, ognuna con qualcosa che si può aprire e provare. I tempi sono indicativi: dipendono da quanti registri ci sono e da come sono trascritti oggi.</p>
+    <ol class="ph">
+      <li><b>Dati e importazione</b><p>Leggiamo prototipo e struttura dati, fissiamo lo schema, importiamo un primo registro dal vostro formato.</p><small>Circa 2 settimane</small></li>
+      <li><b>Ricerca e schede</b><p>Ricerca con varianti e filtri, scheda della persona, collegamenti tra parenti. Online in prova, con accesso riservato.</p><small>Circa 3 settimane</small></li>
+      <li><b>Albero e atti</b><p>Albero navigabile, pagina dell’atto con l’immagine del registro accanto alla trascrizione, esportazione GEDCOM.</p><small>Circa 3 settimane</small></li>
+      <li><b>Redazione e apertura</b><p>Ruoli, revisione, doppioni, copie di sicurezza. Formazione a chi trascrive, poi apertura al pubblico.</p><small>Circa 2 settimane</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-wrap k-narrow" style="margin-inline:auto">
+    <h2 class="k-h2">Le domande che ci farete.</h2>
+    <div class="k-faq" style="margin-top:20px">
+      <details><summary>I dati sono già in un foglio di calcolo: si possono importare?</summary><p>Sì. Excel, CSV e GEDCOM entrano con una mappatura delle colonne fatta una volta sola. Prima dell’importazione la pagina mostra righe dubbie e possibili doppioni.</p></details>
+      <details><summary>Quante persone e quanti atti regge?</summary><p>Questa prova gira tutta nel browser con circa mille persone. La versione vera ha un database sul server: decine di migliaia di persone e centinaia di migliaia di atti si cercano nello stesso tempo.</p></details>
+      <details><summary>E la riservatezza degli atti più recenti?</summary><p>Il periodo si ferma al 1950 e la soglia è un’impostazione: gli atti oltre quella data restano visibili solo alla redazione. Le regole precise le fissiamo con il vostro responsabile della protezione dei dati.</p></details>
+      <details><summary>Chi vive all’estero riesce a usarla?</summary><p>L’interfaccia è pronta per più lingue: inglese, spagnolo e portoghese sono le prime che servono ai discendenti di chi è emigrato. I testi degli atti restano in originale.</p></details>
+      <details><summary>È accessibile come deve esserlo un sito pubblico?</summary><p>È progettata per i requisiti di accessibilità dei siti pubblici: tastiera, lettori di schermo, contrasti, testo ingrandibile. Alla consegna c’è la verifica scritta.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="dock" aria-label="Azioni rapide"><a href="#paese">Il paese</a><a href="#redazione">Redazione</a><a class="p" href="#cerca">Cerca</a></nav>
+
+<footer class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un archivio che la gente usa davvero, e che chi lo cura riesce a tenere in ordine.</h2>
+    <ul>
+      <li><b>Si trova anche chi è scritto in un altro modo</b>Ferraro, Ferrari, Ferrara: la ricerca conosce le grafie, e la redazione ne aggiunge di nuove.</li>
+      <li><b>Ogni dato ha la sua fonte</b>Registro, anno, numero, pagina: chi legge sa da dove viene, chi corregge sa dove guardare.</li>
+      <li><b>L’albero si porta via</b>Chi ricostruisce la famiglia scarica il suo ramo in GEDCOM e lo apre nel programma che usa già.</li>
+      <li><b>Resta vostro</b>Dati, codice e database su un server intestato a voi, con copie di sicurezza e manuale.</li>
+    </ul>
+    <div class="u-end__f"><span>Proposta preparata da Umbra. Persone, atti e numeri di questa pagina sono inventati.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+  </div>
+</footer>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,$$=K.$$,esc=K.esc,Y0=1800,Y1=1950;
+
+/* ---------- dati inventati: un paese di cinque generazioni ---------- */
+var seed=+(/seed=(\d+)/.exec(location.search)||[0,2026])[1];function R(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function ri(a,b){return a+Math.floor(R()*(b-a+1))}
+function pk(a){return a[Math.floor(R()*a.length)]}
+var SUR='Ferraro,Greco,Marino,Bruno,Gallo,Conti,De Luca,Costa,Giordano,Mancini,Rizzo,Lombardi,Moretti,Barbieri,Fontana,Santoro,Caruso,Leone,Longo,Martini'.split(','),
+OUT='Esposito,Romano,Colombo,Ricci,Bianchi,Russo,Vitale,Serra,Pellegrini,Palumbo,Farina,Monti,Testa,Grasso'.split(','),
+VAR={Ferraro:['Ferrari','Ferrara'],'De Luca':['Deluca','Di Luca'],Rizzo:['Rizzi','Riccio'],Gallo:['Galli'],Greco:['Grieco'],Giordano:['Giordani','Jordano'],Mancini:['Mancino'],Marino:['Marini'],Conti:['Conte'],Lombardi:['Lombardo'],Moretti:['Moretto'],Barbieri:['Barbiero'],Fontana:['Fontani'],Santoro:['Santori'],Bruno:['Bruni'],Costa:['Costi'],Caruso:['Carusi'],Leone:['Leoni'],Longo:['Longhi'],Martini:['Martino']},
+MN='Giuseppe,Antonio,Giovanni,Francesco,Luigi,Pietro,Domenico,Vincenzo,Salvatore,Angelo,Michele,Carlo,Nicola,Pasquale,Raffaele,Gaetano,Paolo,Giacomo,Rocco,Felice'.split(','),
+FN='Maria,Anna,Rosa,Teresa,Giuseppa,Angela,Lucia,Caterina,Francesca,Antonia,Carmela,Concetta,Giovanna,Elisabetta,Maddalena,Vincenza,Filomena,Rosaria,Margherita,Domenica'.split(','),
+JM='contadino,contadino,contadino,bracciante,bracciante,calzolaio,falegname,muratore,fabbro,mugnaio,sarto,pastore,carrettiere,possidente'.split(','),
+JF='contadina,contadina,filatrice,filatrice,tessitrice,casalinga,casalinga,levatrice'.split(','),
+CON='del Borgo,della Piazza,di San Rocco,delle Coste,delle Fontanelle,del Mulino,del Castello,di Santa Lucia'.split(','),
+PAESI='Montalto,Castelvecchio,San Biagio,Pietralunga,Roccabruna'.split(','),
+DEST='Buenos Aires,New York,San Paolo,Rosario,Boston,Montevideo'.split(','),
+MESI='gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre'.split(','),
+GM='JAN,FEB,MAR,APR,MAY,JUN,JUL,AUG,SEP,OCT,NOV,DEC'.split(',');
+var P=[],A=[],C=[];
+function np(o){o.id=P.length;o.kids=[];o.acts=[];o.vs=[];o.bm=ri(0,11);o.bd=ri(1,28);if(o.f==null)o.f=null;if(o.m==null)o.m=null;if(o.sp==null)o.sp=null;P.push(o);return o}
+function life(p){var r=R(),im=p.b<1880?.2:p.b<1915?.14:.08,age=r<im?ri(0,4):r<im+.06?ri(18,44):ri(48,87);p.d=p.b+age;p.dm=ri(0,11);p.dd=ri(1,28);
+  if(age===0&&(p.dm<p.bm||(p.dm===p.bm&&p.dd<=p.bd))){p.dm=p.bm;p.dd=Math.min(28,p.bd+ri(1,6));if(p.dd<=p.bd){p.dm=Math.min(11,p.bm+1);if(p.dm===p.bm)p.d=p.b+1}}}
+function wed(h,w,y){h.sp=w.id;w.sp=h.id;h.my=w.my=y;var c={h:h.id,w:w.id,y:y,mo:ri(0,11),da:ri(1,28)};C.push(c);return c}
+function gp(p){var o=[];[p.f,p.m].forEach(function(id){if(id!=null){var q=P[id];if(q.f!=null)o.push(q.f);if(q.m!=null)o.push(q.m)}});return o}
+function kin(a,b){if(a.f!=null&&a.f===b.f)return true;var ga=gp(a),gb=gp(b);return ga.some(function(x){return gb.indexOf(x)>-1})}
+function kids(c){var h=P[c.h],w=P[c.w],n=c.y<1870?ri(2,7):c.y<1905?ri(2,6):ri(1,4),y=c.y+ri(1,2),used={},nb=0,ng=0,k;
+  for(k=0;k<n;k++){if(y>Y1||y-w.b>44||y>h.d||y>w.d)break;
+    var x=R()<.51?'m':'f',g=null,pf=h.f!=null?P[h.f]:null,pm=h.m!=null?P[h.m]:null,mf=w.f!=null?P[w.f]:null,mm=w.m!=null?P[w.m]:null;
+    if(x==='m'){g=nb===0&&pf?pf.g:nb===1&&mf?mf.g:null;nb++}else{g=ng===0&&pm?pm.g:ng===1&&mm?mm.g:null;ng++}
+    var pool=x==='m'?MN:FN,t=0;while((!g||used[g])&&t++<40)g=pk(pool);
+    var p=np({g:g,s:h.s,x:x,b:y,f:h.id,m:w.id,con:h.con});life(p);if(p.d-p.b>=5)used[g]=1;
+    p.job=x==='m'?(R()<.55?h.job:pk(JM)):pk(JF);h.kids.push(p.id);w.kids.push(p.id);y+=ri(1,3)}}
+function nextGen(cs){var men=[],wom=[],out=[];
+  cs.forEach(function(c){P[c.h].kids.forEach(function(id){var p=P[id];if(p.d-p.b<20)return;
+    if(p.b>=1858&&p.b<=1908&&R()<(p.x==='m'?.24:.1)){p.emi={y:p.b+ri(18,30),to:pk(DEST)};p.d=null;return}
+    (p.x==='m'?men:wom).push(p)})});
+  men.sort(function(a,b){return a.b-b.b});
+  men.forEach(function(m){if(out.length>=46||R()<.15)return;var y=m.b+ri(23,31);if(y>Y1||y>=m.d)return;
+    var cand=wom.filter(function(w){return w.sp==null&&w.b>=m.b-2&&w.b<=m.b+9&&y-w.b>=18&&w.d>y&&!kin(m,w)}),w;
+    if(cand.length)w=pk(cand);else if(R()<.7){w=np({g:pk(FN),s:pk(OUT),x:'f',b:m.b+ri(0,6),out:pk(PAESI),job:pk(JF),con:m.con});life(w);if(w.d<=y+1)w.d=y+ri(8,40)}else return;
+    out.push(wed(m,w,y))});
+  wom.forEach(function(w){if(w.sp!=null||R()<.5)return;var y=w.b+ri(19,27);if(y>Y1||y>=w.d)return;
+    var m=np({g:pk(MN),s:pk(OUT),x:'m',b:w.b-ri(1,7),out:pk(PAESI),job:pk(JM)});m.d=null;wed(m,w,y).away=1;w.left=m.out;w.d=null});
+  return out}
+var cur0=[],i;
+for(i=0;i<20;i++){var h0=np({g:pk(MN),s:SUR[i],x:'m',b:ri(1770,1798),pre:1,job:pk(JM),con:pk(CON)}),y0=Math.min(1830,Math.max(1800,h0.b+ri(22,33)));life(h0);if(h0.d<y0+14)h0.d=y0+ri(14,36);
+  var w0=np({g:pk(FN),s:SUR[(i+ri(1,19))%20],x:'f',b:Math.min(1799,h0.b+ri(0,6)),pre:1,job:pk(JF),con:h0.con});if(y0-w0.b>33)y0=Math.max(1800,w0.b+ri(24,33));life(w0);if(w0.d<y0+14)w0.d=y0+ri(14,38);
+  cur0.push(wed(h0,w0,y0))}
+var gcount=0;while(cur0.length&&gcount<8){cur0.forEach(kids);cur0=nextGen(cur0);gcount++}
+P.forEach(function(p){if(p.d!=null&&p.d>Y1){p.d=null;p.alive=1}});
+var MEN=P.filter(function(p){return p.x==='m'&&!p.out});
+function wit(y,a,b){var o=[],t=0;while(o.length<2&&t++<80){var m=pk(MEN);if(m.id!==a&&m.id!==b&&o.indexOf(m.id)<0&&y-m.b>=25&&y-m.b<=70&&(m.d==null||m.d>y)&&!(m.emi&&m.emi.y<=y)&&!(m.alive&&0))o.push(m.id)}return o}
+P.forEach(function(p){if(p.b>=Y0&&p.b<=Y1&&!p.out&&!p.pre)A.push({t:'n',y:p.b,mo:p.bm,da:p.bd,p:p.id})});
+C.forEach(function(c){if(c.y>=Y0&&c.y<=Y1&&!(c.y>=1943&&c.y<=1944))A.push({t:'m',y:c.y,mo:c.mo,da:c.da,p:c.h,q:c.w})});
+P.forEach(function(p){if(p.d!=null&&p.d>=Y0&&!(p.d>=1881&&p.d<=1884))A.push({t:'d',y:p.d,mo:p.dm,da:p.dd,p:p.id})});
+A.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:a.y-b.y||a.mo-b.mo||a.da-b.da});
+var cn={};A.forEach(function(a,ix){a.id=ix;var k=a.t+a.y;a.n=cn[k]=(cn[k]||0)+1;P[a.p].acts.push(ix);if(a.q!=null)P[a.q].acts.push(ix);
+  var s=P[a.p].s;if(VAR[s]&&R()<.1){a.v=pk(VAR[s]);P[a.p].vs.push(a.v)}a.w=wit(a.y,a.p,a.q)});
+
+/* ---------- ricerca: grafie e varianti ---------- */
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'')}
+function key(s){return norm(s).replace(/^(dell[ao]|del|de|di)(?=[a-z]{3})/,'d').replace(/(.)\1+/g,'$1').replace(/[aeiou]$/,'')}
+var CLS={};Object.keys(VAR).forEach(function(b){CLS[norm(b)]=b;VAR[b].forEach(function(v){CLS[norm(v)]=b})});
+function index(p){p.ns=norm(p.s);p.ng=norm(p.g);p.ks=key(p.s)}
+P.forEach(index);
+var ftype='all',shown=12,found=[],cur=null,tab='s',curAct=null,hist=[];
+function oa(p){return p.x==='m'?'o':'a'}
+function nm(p){return p.g+' '+p.s}
+function yr(p){return(p.pre?'ante 1800':p.out?'c. '+p.b:p.b)+'–'+(p.d!=null?p.d:p.emi?'emigr.':p.left?'trasf.':p.alive?'':'?')}
+function dt(d,m,y){return(d===1?'1º':d)+' '+MESI[m]+' '+y}
+function search(){var q=$('#q').value.trim(),toks=q?q.split(/\s+/).map(norm).filter(Boolean):[],full=norm(q),fk=key(q),va=$('#fv').checked,y1=Math.max(Y0,+$('#y1').value||Y0),y2=Math.min(Y1,+$('#y2').value||Y1),t=ftype;
+  found=P.filter(function(p){
+    if(toks.length){var ok=p.ns.indexOf(full)===0||(p.ns+p.ng).indexOf(full)===0||(p.ng+p.ns).indexOf(full)===0||p.vs.some(function(v){return norm(v).indexOf(full)===0});
+      if(!ok&&va)ok=p.ks===fk||CLS[full]===p.s;
+      if(!ok)ok=toks.every(function(tk){return p.ng.indexOf(tk)===0||p.ns.indexOf(tk)===0||p.ns.replace(/^(de|di)/,'').indexOf(tk)===0||(va&&(key(tk)===p.ks||CLS[tk]===p.s))})&&!(toks.length===1&&toks[0].length<2);
+      if(!ok)return false}
+    if(t==='all'&&y1<=Y0&&y2>=Y1)return true;
+    return p.acts.some(function(ix){var a=A[ix];return(t==='all'||a.t===t)&&a.y>=y1&&a.y<=y2})});
+  found.sort(function(a,b){return a.ns<b.ns?-1:a.ns>b.ns?1:a.b-b.b});shown=12;list()}
+function list(){var q=$('#q').value.trim(),n=found.length;
+  $('#cnt').innerHTML=n?'<b>'+n.toLocaleString('it-IT')+'</b> '+(n===1?'persona':'persone')+(q?' per «'+esc(q)+'»':' in archivio'):'Nessuna persona'+(q?' per «'+esc(q)+'»':'')+'. Provate a togliere un filtro o a scrivere solo il cognome.';
+  $('#res').innerHTML=found.slice(0,shown).map(function(p){var f=p.f!=null?P[p.f]:null,m=p.m!=null?P[p.m]:null,sub=f?'figli'+oa(p)+' di '+f.g+' e '+nm(m):p.out?'da '+p.out:'capostipite, nat'+oa(p)+' prima del 1800';
+    return'<button type="button" class="rs" data-go="'+p.id+'"'+(p.id===cur?' aria-current="true"':'')+'><span class="y">'+yr(p)+'</span><b>'+esc(p.s)+'</b> '+esc(p.g)+(p.vs.length?'<i class="v">scritto anche '+esc(p.vs[0])+'</i>':'')+'<span class="s">'+esc(sub)+'</span></button>'}).join('');
+  $('#more').hidden=shown>=n;$('#more').textContent='Mostra altre '+Math.min(12,n-shown)}
+function go(id,keep){if(cur!=null&&cur!==id&&!keep)hist.push(cur);cur=id;curAct=null;person();if(tab==='a')tree();if(tab==='d')actv();$$('#res .rs').forEach(function(b){b.setAttribute('aria-current',String(+b.getAttribute('data-go')===id))});$('#back').hidden=!hist.length;
+  try{history.replaceState(null,'','#p='+id)}catch(e){}}
+function setTab(t){tab=t;[['s','#t-s','#p-s'],['a','#t-a','#p-a'],['d','#t-d','#p-d']].forEach(function(x){$(x[1]).setAttribute('aria-selected',String(x[0]===t));$(x[2]).hidden=x[0]!==t});if(t==='a')tree();if(t==='d')actv()}
+
+/* ---------- scheda ---------- */
+function lk(id){var q=P[id];return'<button type="button" class="lk" data-go="'+id+'">'+esc(nm(q))+'</button> <span>'+yr(q)+'</span>'}
+function actLabel(a){return{n:'Nascita',m:'Matrimonio',d:'Morte'}[a.t]}
+function sig(a){return'Stato civile, '+{n:'Nati',m:'Matrimoni',d:'Morti'}[a.t]+' '+a.y+', n. '+a.n}
+function person(){var p=P[cur],L=[],sp=p.sp!=null?P[p.sp]:null,c=p.con?' in contrada '+p.con:'';
+  L.push(p.pre?'Nat'+oa(p)+' prima del 1800: la nascita è fuori dal periodo dell’archivio.':p.out?'Nat'+oa(p)+' a '+p.out+' intorno al '+p.b+': l’atto è nei registri di quel Comune.':'Nat'+oa(p)+' il '+dt(p.bd,p.bm,p.b)+c+'.');
+  if(sp)L.push('Sposat'+oa(p)+' nel '+p.my+' con '+nm(sp)+'.'+(p.my>=1943&&p.my<=1944?' L’atto è in un registro ancora da trascrivere.':''));
+  if(p.d!=null)L.push('Mort'+oa(p)+' il '+dt(p.dd,p.dm,p.d)+(p.d-p.b>0?', a '+(p.d-p.b)+' anni.':', a pochi mesi.')+(p.d>=1881&&p.d<=1884?' Il registro dei morti di quegli anni manca: la data viene da un’annotazione.':''));
+  else if(p.emi)L.push('Emigrat'+oa(p)+' nel '+p.emi.y+' a '+p.emi.to+': da lì in poi i registri del Comune tacciono.');
+  else if(p.left)L.push('Dopo il matrimonio si trasferisce a '+p.left+'.');
+  else if(p.alive)L.push('In vita nel 1950: gli anni successivi restano fuori dalla consultazione pubblica.');
+  var h='<h3 class="pn">'+esc(nm(p))+'</h3><p class="pl">'+L.map(esc).join(' ')+'</p><dl class="pf">';
+  if(p.f!=null)h+='<div><dt>Padre</dt><dd>'+lk(p.f)+'</dd></div><div><dt>Madre</dt><dd>'+lk(p.m)+'</dd></div>';
+  if(sp)h+='<div><dt>Coniuge</dt><dd>'+lk(sp.id)+'</dd></div>';
+  if(p.kids.length)h+='<div><dt>Figli ('+p.kids.length+')</dt><dd>'+p.kids.map(lk).join('<br>')+'</dd></div>';
+  if(p.job&&(p.d==null||p.d-p.b>13))h+='<div><dt>Mestiere</dt><dd>'+esc(p.job)+'</dd></div>';
+  if(p.vs.length)h+='<div><dt>Grafie</dt><dd>Negli atti anche «'+esc(p.vs.join('», «'))+'»</dd></div>';
+  h+='</dl>';
+  if(p.acts.length)h+='<div class="acts">'+p.acts.map(function(ix){var a=A[ix];return'<button type="button" data-act="'+ix+'">'+actLabel(a)+' del '+a.y+'<small>'+sig(a)+'</small></button>'}).join('')+'</div>';
+  h+='<div class="k-btns"><button type="button" class="k-btn" id="b-tree">Apri l’albero</button><button type="button" class="k-btn ghost" id="b-ged">Scarica il ramo (GEDCOM)</button><button type="button" class="k-btn ghost" id="b-fix">Segnala una correzione</button></div>';
+  h+='<form class="fix" id="fix" hidden><div><label class="k-lab" for="fx-f">Cosa va corretto</label><select class="k-in" id="fx-f"><option value="g">Nome</option><option value="s">Cognome</option><option value="b">Anno di nascita</option></select></div><div><label class="k-lab" for="fx-v">Valore giusto</label><input class="k-in" id="fx-v" required></div><div><label class="k-lab" for="fx-n">Da dove lo sapete</label><input class="k-in" id="fx-n" placeholder="Un atto, una lapide, un documento di famiglia"></div><div class="k-btns" style="margin:0"><button class="k-btn" type="submit">Invia alla redazione</button></div></form>';
+  $('#p-s').innerHTML=h}
+
+/* ---------- albero ---------- */
+function tree(){var p=P[cur],box=$('#tree'),W=Math.max(300,Math.floor(box.clientWidth)),mob=W<620,lv=mob?2:3,nw=mob?Math.floor((W-12)/4)-6:Math.min(128,Math.floor(W/8)-8),nh=56,gy=mob?26:36;
+  var lev=[[cur]],k,j,s='',ln='',y;
+  for(k=1;k<=lv;k++){lev.push([]);lev[k-1].forEach(function(id){var q=id!=null?P[id]:null;lev[k].push(q&&q.f!=null?q.f:null,q&&q.m!=null?q.m:null)})}
+  function node(id,cx,y,cls,hint){var x=cx-nw/2,q;if(id==null){s+='<g class="nd no"><rect x="'+x+'" y="'+y+'" width="'+nw+'" height="'+nh+'" rx="4"/><text x="'+cx+'" y="'+(y+nh/2+4)+'" text-anchor="middle">'+hint+'</text></g>';return}
+    q=P[id];var g=q.g.length>11&&mob?q.g.slice(0,10)+'.':q.g,sn=q.s.length>11&&mob?q.s.slice(0,10)+'.':q.s;
+    s+='<g class="nd '+(cls||'')+'" data-go="'+id+'" tabindex="0" role="button" aria-label="'+esc(nm(q))+', '+yr(q)+'"><rect x="'+x+'" y="'+y+'" width="'+nw+'" height="'+nh+'" rx="4"/><text class="a" x="'+cx+'" y="'+(y+20)+'" text-anchor="middle">'+esc(g)+'</text><text class="b" x="'+cx+'" y="'+(y+35)+'" text-anchor="middle">'+esc(sn)+'</text><text class="c" x="'+cx+'" y="'+(y+49)+'" text-anchor="middle">'+(q.pre?(q.d!=null?'† '+q.d:'ante 1800'):yr(q))+'</text></g>'}
+  for(k=lv;k>=1;k--){y=(lv-k)*(nh+gy);var n=lev[k].length;for(j=0;j<n;j++){var ch=lev[k-1][j>>1];if(ch==null)continue;var cq=P[ch],cx=W*(j+.5)/n,px=W*((j>>1)+.5)/(n/2);
+      node(lev[k][j],cx,y,'',cq.pre?'prima del 1800':cq.out?'altro Comune':'non in archivio');ln+='<path d="M'+cx+' '+(y+nh)+'V'+(y+nh+gy/2)+'H'+px+'V'+(y+nh+gy)+'"/>'}}
+  var y0=lv*(nh+gy),fx=W/2;node(cur,fx,y0,'me');
+  if(p.sp!=null){var sx=fx+nw+(mob?8:30);node(p.sp,sx,y0,'');ln+='<path d="M'+(fx+nw/2)+' '+(y0+nh/2)+'H'+(sx-nw/2)+'"/>'}
+  var kd=p.kids,per=mob?4:Math.max(1,Math.min(8,Math.floor(W/(nw+8)))),rows=Math.ceil(kd.length/per),H=y0+nh+8,rg=14;
+  if(kd.length){var by=y0+nh+gy/2;ln+='<path d="M'+fx+' '+(y0+nh)+'V'+by+'"/>';
+    for(var r=0;r<rows;r++){var row=kd.slice(r*per,r*per+per),yc=y0+nh+gy+r*(nh+rg+12),b=r===0?by:yc-9,xs=row.map(function(_,ix){return fx+(ix-(row.length-1)/2)*(nw+8)});
+      if(r===0)ln+='<path d="M'+Math.min(xs[0],fx)+' '+b+'H'+Math.max(xs[xs.length-1],fx)+'"/>';else ln+='<path d="M3 '+by+'V'+b+'H'+xs[xs.length-1]+'"/>'+(r===1?'<path d="M3 '+by+'H'+(fx-(Math.min(per,kd.length)-1)/2*(nw+8))+'"/>':'');
+      row.forEach(function(id,ix){node(id,xs[ix],yc,'');ln+='<path d="M'+xs[ix]+' '+b+'V'+yc+'"/>'});H=yc+nh+8}}
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="group" aria-label="Albero di '+esc(nm(p))+': antenati sopra, figli sotto"><g class="ln">'+ln+'</g>'+s+'</svg>'}
+
+/* ---------- atto: la pagina del registro ---------- */
+var U='zero,uno,due,tre,quattro,cinque,sei,sette,otto,nove,dieci,undici,dodici,tredici,quattordici,quindici,sedici,diciassette,diciotto,diciannove'.split(','),D=',,venti,trenta,quaranta,cinquanta,sessanta,settanta,ottanta,novanta'.split(',');
+function nl(n){if(n<20)return U[n];if(n<100){var t=D[Math.floor(n/10)],u=n%10;if(u===1||u===8)t=t.slice(0,-1);return t+(u?(u===3?'tré':U[u]):'')}
+  if(n<1000){var c=Math.floor(n/100),r=n%100,s=(c>1?U[c]:'')+'cento';if((r>=80&&r<90)||r===8)s=s.slice(0,-1);return s+(r?nl(r):'')}return'mille'+(n%1000?nl(n%1000):'')}
+function gio(d){return d===1?'primo':nl(d)}
+function who(id,y,vs){var q=P[id],age=y-q.b;return(vs?q.g+' '+vs:nm(q))+', di anni '+nl(Math.max(18,age))+', '+q.job}
+function par(q){if(q.f==null)return q.out?', nativ'+oa(q)+' di '+q.out:'';return', figli'+oa(q)+' di '+P[q.f].g+' e di '+nm(P[q.m])}
+function actText(a){var p=P[a.p],o='L’anno '+nl(a.y)+', addì '+gio(a.da)+' di '+MESI[a.mo]+', nella Casa comunale. Avanti di me, Ufficiale dello Stato Civile del Comune di N., ',w=a.w.map(function(id){return nm(P[id])+', '+P[id].job}),t=w.length===2?' Testimoni: '+w[0]+', e '+w[1]+'.':'';
+  if(a.t==='n'){var f=P[p.f],m=P[p.m],prev=a.da>1?gio(a.da-1):'';
+    return o+'è comparso '+who(f.id,a.y,a.v)+', domiciliato in contrada '+p.con+', il quale mi ha dichiarato che '+(prev?'il giorno '+prev+' del corrente mese':'nella notte appena trascorsa')+', nella casa posta in detta contrada, da '+nm(m)+', sua moglie, è nat'+oa(p)+' un'+(p.x==='m'?'':'a')+' bambin'+oa(p)+', a cui dà il nome di '+p.g+'.'+t}
+  if(a.t==='m'){var q=P[a.q];return o+'sono personalmente comparsi '+who(p.id,a.y,a.v)+par(p)+'; e '+who(q.id,a.y)+par(q)+'; i quali mi hanno richiesto di unirli in matrimonio. Ho pronunziato, in nome della legge, che sono uniti in matrimonio.'+t}
+  var age=a.y-p.b,sp=p.sp!=null?P[p.sp]:null,dec=a.w.length===2?'sono comparsi '+who(a.w[0],a.y)+', e '+who(a.w[1],a.y)+', i quali mi hanno dichiarato':'mi è stato dichiarato';
+  return o+dec+' che '+(a.da>1?'il giorno '+gio(a.da-1)+' del corrente mese':'nella notte appena trascorsa')+', nella casa posta in contrada '+(p.con||'del Borgo')+', è mort'+oa(p)+' '+(a.v?p.g+' '+a.v:nm(p))+', '+(age<1?'di pochi mesi':'di anni '+nl(age))+(age>13&&p.job?', '+p.job:'')+par(p)+(sp?', '+(sp.d!=null&&sp.d<a.y?'vedov'+oa(p):p.x==='m'?'marito':'moglie')+' di '+nm(sp):'')+'.'}
+function actv(){var p=P[cur],el=$('#p-d');if(curAct==null||P[cur].acts.indexOf(curAct)<0)curAct=p.acts.length?p.acts[0]:null;
+  if(curAct==null){el.innerHTML='<p class="pl">Per '+esc(nm(p))+' non ci sono atti in questo archivio: '+(p.out?'è nat'+oa(p)+' in un altro Comune.':'il periodo comincia dal 1800.')+'</p>';return}
+  var a=A[curAct],ps=[a.p].concat(a.q!=null?[a.q]:[]),reg={n:'nascita',m:'matrimonio',d:'morte'}[a.t],sub=P[a.p];
+  var h='<div class="ag"><div><div class="reg"><div class="hd">Comune di N.<b>Registro degli atti di '+reg+', anno '+a.y+'</b></div><div class="num"><small>Numero</small>'+a.n+'</div><p>'+esc(actText(a))+'</p><div class="fm">L’Ufficiale dello Stato Civile</div></div><p class="k-note" style="margin-top:10px">Formula e scrittura sono ricostruite. Nella versione vera qui c’è l’immagine della pagina del registro, con lo zoom, accanto alla trascrizione.</p></div><div><dl class="fl"><div><dt>Tipo</dt><dd>Atto di '+reg+'</dd></div><div><dt>Data</dt><dd>'+dt(a.da,a.mo,a.y)+'</dd></div><div><dt>'+(a.q!=null?'Sposi':'Persona')+'</dt><dd>'+ps.map(lk).join('<br>')+'</dd></div>';
+  if(a.t!=='m'&&sub.f!=null)h+='<div><dt>Genitori</dt><dd>'+lk(sub.f)+'<br>'+lk(sub.m)+'</dd></div>';
+  if(a.w.length)h+='<div><dt>Testimoni</dt><dd>'+a.w.map(lk).join('<br>')+'</dd></div>';
+  h+='<div><dt>Segnatura</dt><dd class="sig">'+sig(a)+'</dd></div></dl>'+(a.v?'<p class="warn">Nell’atto il cognome è scritto «'+esc(a.v)+'». La scheda lo riconduce a '+esc(sub.s)+': per questo la ricerca con le varianti lo trova in tutti e due i modi.</p>':'');
+  if(p.acts.length>1)h+='<div class="acts">'+p.acts.filter(function(ix){return ix!==curAct}).map(function(ix){var b=A[ix];return'<button type="button" data-act="'+ix+'">'+actLabel(b)+' del '+b.y+'<small>'+sig(b)+'</small></button>'}).join('')+'</div>';
+  el.innerHTML=h+'</div></div>'}
+
+/* ---------- GEDCOM ---------- */
+function ged(){var set={},L=['0 HEAD','1 SOUR UMBRA','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8'],p=P[cur];
+  (function up(id,k){if(id==null||set[id])return;set[id]=1;if(k<4){up(P[id].f,k+1);up(P[id].m,k+1)}})(cur,0);
+  if(p.sp!=null)set[p.sp]=1;p.kids.forEach(function(k){set[k]=1});
+  Object.keys(set).forEach(function(id){var q=P[id];L.push('0 @I'+id+'@ INDI','1 NAME '+q.g+' /'+q.s+'/','1 SEX '+(q.x==='m'?'M':'F'));if(!q.pre&&!q.out)L.push('1 BIRT','2 DATE '+q.bd+' '+GM[q.bm]+' '+q.b,'2 PLAC Comune di N.');if(q.d!=null)L.push('1 DEAT','2 DATE '+q.dd+' '+GM[q.dm]+' '+q.d)});
+  C.forEach(function(c,ix){if(set[c.h]&&set[c.w]){L.push('0 @F'+ix+'@ FAM','1 HUSB @I'+c.h+'@','1 WIFE @I'+c.w+'@','1 MARR','2 DATE '+c.da+' '+GM[c.mo]+' '+c.y);P[c.h].kids.forEach(function(k){if(set[k])L.push('1 CHIL @I'+k+'@')})}});
+  L.push('0 TRLR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/plain'}));a.download='ramo-'+norm(p.s)+'-'+norm(p.g)+'.ged';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600);
+  K.toast('Scaricato: '+Object.keys(set).length+' persone, da aprire in qualsiasi programma di genealogia.')}
+
+/* ---------- il paese in numeri ---------- */
+function stats(){var dec=[],k,mx=0,bars=$('#bars'),tip=$('#tip');for(k=0;k<15;k++)dec.push(0);A.forEach(function(a){if(a.t==='n')dec[Math.min(14,Math.floor((a.y-Y0)/10))]++});var imx=0;dec.forEach(function(v,ix){if(v>mx){mx=v;imx=ix}});
+  dec.forEach(function(v,ix){var y=Y0+ix*10,b=document.createElement('button'),hh=Math.round(v/mx*190);b.type='button';b.setAttribute('aria-label','Decennio '+y+': '+v+' nati. Filtra la ricerca');
+    b.innerHTML='<i style="height:'+hh+'px"></i>'+(ix===imx?'<span style="bottom:'+(hh+6)+'px">'+v+'</span>':'');
+    function show(){tip.textContent=y+'–'+(ix===14?1950:y+9)+': '+v+' nati';tip.style.left=(b.offsetLeft+b.offsetWidth/2)+'px';tip.style.top=(220-hh-(ix===imx?26:8))+'px';tip.classList.add('on')}
+    b.onmouseenter=b.onfocus=show;b.onmouseleave=b.onblur=function(){tip.classList.remove('on')};
+    b.onclick=function(){$('#q').value='';$('#y1').value=y;$('#y2').value=ix===14?1950:y+9;pick('n');search();$('#cerca').scrollIntoView()};bars.appendChild(b);
+    $('#bx').insertAdjacentHTML('beforeend','<span>'+y+'</span>');$('#tbl tbody').insertAdjacentHTML('beforeend','<tr><td>'+y+'–'+(ix===14?1950:y+9)+'</td><td>'+v+'</td></tr>')});
+  var sc={},ec={};P.forEach(function(p){if(!p.out)sc[p.s]=(sc[p.s]||0)+1;if(p.emi)ec[p.emi.to]=(ec[p.emi.to]||0)+1});
+  function hb(el,o,n){var ks=Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,n),m=o[ks[0]]||1;$(el).innerHTML=ks.map(function(s){return'<div><span>'+esc(s)+'</span><i style="--w:'+Math.max(3,Math.round(o[s]/m*100))+'%"></i><b>'+o[s]+'</b></div>'}).join('')}
+  hb('#hb',sc,8);hb('#em',ec,6)}
+
+/* ---------- redazione ---------- */
+var Q=[];
+function seedQ(){var a=A.filter(function(x){return x.v&&x.t==='n'})[0],b=P.filter(function(p){return p.acts.length===3&&p.kids.length>2})[3];
+  if(a)Q.push({p:a.p,f:'s',v:a.v,n:'Nell’atto di nascita è scritto così.',who:'un lettore'});if(b)Q.push({p:b.id,f:'b',v:String(b.b+1),n:'Nell’atto di matrimonio l’età non torna con l’anno indicato.',who:'una discendente, da Rosario'})}
+function queue(){var F={g:'Nome',s:'Cognome',b:'Anno di nascita'};$('#queue').innerHTML=Q.length?Q.map(function(c,ix){var p=P[c.p],old={g:p.g,s:p.s,b:p.b}[c.f];
+    return'<div class="qi'+(c.st?' done':'')+'"><p><b>'+esc(nm(p))+'</b> ('+yr(p)+')<br>'+F[c.f]+': da «'+esc(String(c.old!=null?c.old:old))+'» a «'+esc(c.v)+'»</p><small>'+esc(c.n?c.n.replace(/[.\s]+$/,'')+'.':'Nessuna nota.')+' Segnalato da '+esc(c.who)+'.'+(c.st?' '+c.st:'')+'</small><div class="bt"><button type="button" class="y" data-ok="'+ix+'">Approva</button><button type="button" data-no="'+ix+'">Respingi</button><button type="button" data-go="'+c.p+'">Apri la scheda</button></div></div>'}).join(''):'<p class="d" style="margin-top:14px">Nessuna correzione in attesa.</p>'}
+function dups(){var out=[],seen={},k;for(k=0;k<P.length&&out.length<3;k++){var a=P[k];if(a.f==null)continue;P[a.f].kids.forEach(function(id){var b=P[id];if(b.id>a.id&&b.g===a.g&&a.d!=null&&a.d<=b.b&&!seen[a.id]&&out.length<3){seen[a.id]=1;out.push([a,b])}})}
+  $('#dups').innerHTML=out.map(function(d,ix){return'<div class="qi" id="dp'+ix+'"><p><b>'+esc(nm(d[0]))+'</b> ('+yr(d[0])+') e <b>'+esc(nm(d[1]))+'</b> ('+yr(d[1])+')</p><small>Stessi genitori. Il primo muore nel '+d[0].d+', il secondo nasce nel '+d[1].b+': sono due '+(d[0].x==='f'?'sorelle':'fratelli')+'.</small><div class="bt"><button type="button" class="y" data-keep="'+ix+'">Tieni separati</button><button type="button" data-merge="'+ix+'">Unisci</button><button type="button" data-go="'+d[1].id+'">Apri la scheda</button></div></div>'}).join('')}
+function cov(){var rows=[['Nati',function(){return''}],['Matrimoni',function(y){return y>=1943&&y<=1944?'t':''}],['Morti',function(y){return y>=1881&&y<=1884?'m':''}]];
+  $('#cov').innerHTML=rows.map(function(r){var h='';for(var y=Y0;y<=Y1;y++)h+='<i class="'+r[1](y)+'"></i>';return'<div class="r"><span>'+r[0]+'</span><div class="c" role="img" aria-label="'+r[0]+': '+(r[0]==='Nati'?'tutti trascritti':r[0]==='Matrimoni'?'da trascrivere il 1943 e il 1944':'manca il registro dal 1881 al 1884')+'">'+h+'</div></div>'}).join('')}
+
+/* ---------- ventaglio nell'hero ---------- */
+(function(){var s='',L=5,X=function(l){return 24+l*112},Y=function(l,ix){var n=Math.pow(2,l);return 440*(ix+.5)/n},miss={'3-5':1,'4-3':1,'4-10':1,'4-11':1,'4-14':1};
+  for(var l=1;l<L;l++)for(var ix=0;ix<Math.pow(2,l);ix++){if(miss[(l-1)+'-'+(ix>>1)]&&l-1>=3)continue;var x1=X(l-1),y1=Y(l-1,ix>>1),x2=X(l),y2=Y(l,ix),q=miss[l+'-'+ix];
+      s+='<path pathLength="1" class="'+(q?'q':'')+'" style="--l:'+l+'" d="M'+x1+' '+y1+'C'+(x1+56)+' '+y1+' '+(x2-56)+' '+y2+' '+x2+' '+y2+'"/>'+(q?'':'<circle style="--l:'+l+'" cx="'+x2+'" cy="'+y2+'" r="'+(l<3?5:3.5)+'"/>')}
+  $('#fan').innerHTML=s+'<circle class="r" style="--l:0" cx="24" cy="220" r="7"/>'})();
+
+/* ---------- comandi ---------- */
+function pick(t){ftype=t;$$('#ft .k-chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===t))})}
+$$('#ft .k-chip').forEach(function(b){b.onclick=function(){pick(b.getAttribute('data-t'));search()}});
+['#q','#y1','#y2'].forEach(function(s){$(s).addEventListener('input',search)});$('#fv').onchange=search;
+$('#more').onclick=function(){shown+=12;list()};
+function hero(q){$('#q').value=q;$('#y1').value=Y0;$('#y2').value=Y1;pick('all');$('#fv').checked=true;search();if(found.length)go(found[0].id);$('#cerca').scrollIntoView()}
+$('#find').onsubmit=function(e){e.preventDefault();hero($('#hq').value.trim())};
+(function(){var sc={};P.forEach(function(p){if(!p.out)sc[p.s]=(sc[p.s]||0)+1});var tops=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}),rich=P.filter(function(p){return p.acts.length===3&&p.kids.length>=3&&!p.vs.length});
+  var ch=[VAR[tops[0]][0],VAR[tops[1]][VAR[tops[1]].length-1],nm(rich[7]||rich[0]),tops[2]];$('#hq').placeholder='Per esempio: '+ch[0];
+  ch.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){$('#hq').value=q;hero(q)};$('#try').appendChild(b)})})();
+$('#t-s').onclick=function(){setTab('s')};$('#t-a').onclick=function(){setTab('a')};$('#t-d').onclick=function(){setTab('d')};
+$('#back').onclick=function(){if(hist.length)go(hist.pop(),1)};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-act],[data-ok],[data-no],[data-keep],[data-merge],#b-tree,#b-ged,#b-fix');if(!t)return;
+  if(t.id==='b-tree'){setTab('a');return}if(t.id==='b-ged'){ged();return}if(t.id==='b-fix'){var f=$('#fix');f.hidden=!f.hidden;if(!f.hidden)$('#fx-v').focus();return}
+  if(t.hasAttribute('data-act')){curAct=+t.getAttribute('data-act');setTab('d');$('#pp').scrollIntoView();return}
+  if(t.hasAttribute('data-ok')||t.hasAttribute('data-no')){var ok=t.hasAttribute('data-ok'),c=Q[+t.getAttribute(ok?'data-ok':'data-no')],p=P[c.p];
+    if(ok){c.old={g:p.g,s:p.s,b:p.b}[c.f];if(c.f==='b'){var nb=+c.v;if(nb>=1700&&nb<=Y1){p.b=nb;p.acts.forEach(function(ix){if(A[ix].t==='n'&&A[ix].p===p.id)A[ix].y=nb})}}else if(c.f==='s')p.s=c.v;else p.g=c.v;index(p);c.st='Approvata: la scheda è aggiornata.';search();if(cur===p.id)go(p.id,1);K.toast('Approvata. La scheda pubblica è già cambiata.')}else c.st='Respinta.';queue();return}
+  if(t.hasAttribute('data-keep')||t.hasAttribute('data-merge')){var kp=t.hasAttribute('data-keep'),el=$('#dp'+t.getAttribute(kp?'data-keep':'data-merge'));el.classList.add('done');el.querySelector('small').textContent=kp?'Tenuti separati: non verranno più proposti come doppioni.':'In questa prova l’unione è spenta: qui sarebbe un errore, sono due persone diverse.';return}
+  var id=+t.getAttribute('data-go');go(id);if(!t.closest('#tree')&&!t.closest('#p-s')&&!t.closest('#p-d')||t.closest('.adm'))setTab(t.closest('.adm')?'s':tab);if(!t.closest('#pp'))$('#pp').scrollIntoView()});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('nd')&&e.target.hasAttribute('data-go')){e.preventDefault();go(+e.target.getAttribute('data-go'));var n=$('#tree .me');if(n)n.focus()}});
+document.addEventListener('submit',function(e){if(e.target.id!=='fix')return;e.preventDefault();var v=$('#fx-v').value.trim();if(!v)return;Q.unshift({p:cur,f:$('#fx-f').value,v:v,n:$('#fx-n').value.trim(),who:'voi, adesso'});queue();e.target.hidden=true;e.target.reset();K.toast('Inviata. La trovate in fondo, nella redazione: approvatela e la scheda cambia.')});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(tab==='a')tree()},160)});
+var dock=$('.dock');addEventListener('scroll',function(){var o=scrollY>innerHeight*.6;dock.classList.toggle('on',o);document.body.classList.toggle('dk',o)},{passive:true});
+
+window.__gen={P:P,A:A,C:C};
+/* ---------- avvio ---------- */
+$('#tot').innerHTML='In questa prova: <b>'+P.length.toLocaleString('it-IT')+' persone</b> e <b>'+A.length.toLocaleString('it-IT')+' atti</b> tra nascite, matrimoni e morti.';
+seedQ();queue();dups();cov();stats();search();
+var m=/p=(\d+)/.exec(location.hash),start=m&&P[+m[1]]?+m[1]:(P.filter(function(p){return p.b>1855&&p.b<1885&&p.kids.length>=4&&p.f!=null&&P[p.f].f!=null&&P[p.m].f!=null&&p.acts.length===3})[0]||P[30]).id;
+cur=start;person();
+})();
+</script>
+</body>
+</html>
