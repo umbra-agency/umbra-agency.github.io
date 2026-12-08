@@ -90,6 +90,7 @@ button.lk{background:none;border:0;padding:0;font:inherit;color:var(--blu);text-
 .rs i.v{font-style:normal;font-size:12.5px;border:1px solid var(--line);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--timbro);white-space:nowrap}
 .more{margin-top:12px}
 .pp{scroll-margin-top:76px;min-width:0}
+section[id]{scroll-margin-top:62px}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink)}
 .tabs button{min-height:46px;padding:0 18px;border:0;background:none;font:600 16px/1 var(--f-body);cursor:pointer;border-radius:4px 4px 0 0;color:var(--mute)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--foglio)}
@@ -335,6 +336,7 @@ button.lk{background:none;border:0;padding:0;font:inherit;color:var(--blu);text-
       <li><b>Albero e atti</b><p>Albero navigabile, pagina dell’atto con l’immagine del registro accanto alla trascrizione, esportazione GEDCOM.</p><small>Circa 3 settimane</small></li>
       <li><b>Redazione e apertura</b><p>Ruoli, revisione, doppioni, copie di sicurezza. Formazione a chi trascrive, poi apertura al pubblico.</p><small>Circa 2 settimane</small></li>
     </ol>
+    <div class="k-btns" style="margin-top:22px"><a class="k-btn" href="preventivo/">Guardate il preventivo indicativo</a></div>
   </div>
 </section>
 
@@ -373,7 +375,7 @@ button.lk{background:none;border:0;padding:0;font:inherit;color:var(--blu);text-
 <script>
 (function(){
 'use strict';
-var $=K.$,$$=K.$$,esc=K.esc,Y0=1800,Y1=1950;
+var $=K.$,$$=K.$$,esc=K.esc,Y0=1800,Y1=1950,mig=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
 
 /* ---------- dati inventati: un paese di cinque generazioni ---------- */
 var seed=+(/seed=(\d+)/.exec(location.search)||[0,2026])[1];function R(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
@@ -453,7 +455,7 @@ function search(){var q=$('#q').value.trim(),toks=q?q.split(/\s+/).map(norm).fil
     return p.acts.some(function(ix){var a=A[ix];return(t==='all'||a.t===t)&&a.y>=y1&&a.y<=y2})});
   found.sort(function(a,b){return a.ns<b.ns?-1:a.ns>b.ns?1:a.b-b.b});shown=12;list()}
 function list(){var q=$('#q').value.trim(),n=found.length;
-  $('#cnt').innerHTML=n?'<b>'+n.toLocaleString('it-IT')+'</b> '+(n===1?'persona':'persone')+(q?' per «'+esc(q)+'»':' in archivio'):'Nessuna persona'+(q?' per «'+esc(q)+'»':'')+'. Provate a togliere un filtro o a scrivere solo il cognome.';
+  $('#cnt').innerHTML=n?'<b>'+mig(n)+'</b> '+(n===1?'persona':'persone')+(q?' per «'+esc(q)+'»':' in archivio'):'Nessuna persona'+(q?' per «'+esc(q)+'»':'')+'. Provate a togliere un filtro o a scrivere solo il cognome.';
   $('#res').innerHTML=found.slice(0,shown).map(function(p){var f=p.f!=null?P[p.f]:null,m=p.m!=null?P[p.m]:null,sub=f?'figli'+oa(p)+' di '+f.g+' e '+nm(m):p.out?'da '+p.out:'capostipite, nat'+oa(p)+' prima del 1800';
     return'<button type="button" class="rs" data-go="'+p.id+'"'+(p.id===cur?' aria-current="true"':'')+'><span class="y">'+yr(p)+'</span><b>'+esc(p.s)+'</b> '+esc(p.g)+(p.vs.length?'<i class="v">scritto anche '+esc(p.vs[0])+'</i>':'')+'<span class="s">'+esc(sub)+'</span></button>'}).join('');
   $('#more').hidden=shown>=n;$('#more').textContent='Mostra altre '+Math.min(12,n-shown)}
@@ -589,7 +591,7 @@ var dock=$('.dock');addEventListener('scroll',function(){var o=scrollY>innerHeig
 
 window.__gen={P:P,A:A,C:C};
 /* ---------- avvio ---------- */
-$('#tot').innerHTML='In questa prova: <b>'+P.length.toLocaleString('it-IT')+' persone</b> e <b>'+A.length.toLocaleString('it-IT')+' atti</b> tra nascite, matrimoni e morti.';
+$('#tot').innerHTML='In questa prova: <b>'+mig(P.length)+' persone</b> e <b>'+mig(A.length)+' atti</b> tra nascite, matrimoni e morti.';
 seedQ();queue();dups();cov();stats();search();
 var m=/p=(\d+)/.exec(location.hash),start=m&&P[+m[1]]?+m[1]:(P.filter(function(p){return p.b>1855&&p.b<1885&&p.kids.length>=4&&p.f!=null&&P[p.f].f!=null&&P[p.m].f!=null&&p.acts.length===3})[0]||P[30]).id;
 cur=start;person();
