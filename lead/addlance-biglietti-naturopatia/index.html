@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biglietti da visita geometrici per la vostra attività di naturopatia</title>
+<meta name="description" content="Tre biglietti da visita in stile geometrico per un’attività di naturopatia: scrivete il vostro nome, girate il biglietto e trovate sul retro un QR per prenotare un primo colloquio.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:"Josefin Sans";src:url(../lib/fonts/josefin-sans-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Rosario;src:url(../lib/fonts/rosario-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Rosario;src:url(../lib/fonts/rosario-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+:root{
+  --bosco:#1f3a2e;--carta:#e4e5df;--carta2:#eeefea;--ottone:#9a7a2f;--ottone2:#c9a656;--ardesia:#3e5568;--ink:#16231c;
+  --bg:var(--carta);--fg:var(--ink);--mute:#4b5951;--line:rgba(22,35,28,.17);--soft:rgba(22,35,28,.06);--card:var(--carta2);
+  --acc:var(--bosco);--acc-fg:#f1f1ec;--f-head:"Josefin Sans",system-ui,sans-serif;--f-body:Rosario,system-ui,sans-serif;--r:16px;--r-s:10px;
+}
+body{font-size:17.5px}
+.k-h2{font:600 clamp(32px,4.8vw,58px)/1.02 var(--f-head);letter-spacing:-.015em}
+.k-h3{font-family:var(--f-head);font-weight:600}
+.k-sec{padding-block:clamp(56px,8.5vw,112px)}
+.k-chip[aria-pressed=true]{background:var(--bosco);border-color:var(--bosco);color:#f1f1ec}
+
+.top{position:sticky;top:0;z-index:40;background:var(--carta);border-bottom:1px solid var(--line)}
+.top .k-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:9px}
+.brand{font:600 17px/1.15 var(--f-head);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-weight:300}
+@media(max-width:420px){.brand span{display:none}}
+.top .k-btn{min-height:44px;padding:0 18px;font-size:15px;flex:none}
+
+/* hero */
+.hero{padding-block:clamp(30px,5vw,72px) clamp(44px,6vw,84px)}
+.hg{display:grid;gap:clamp(26px,3.4vw,52px);grid-template-columns:minmax(0,1fr)}
+.hero h1{font:600 clamp(40px,7.4vw,86px)/.98 var(--f-head);letter-spacing:-.025em}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:52ch;margin-top:20px;color:#2d3b33}
+.fl{display:grid;gap:14px;max-width:560px}
+.fl label{display:block;font:600 15px/1.2 var(--f-body);margin-bottom:8px}
+.fl .big{min-height:62px;font:600 clamp(22px,3vw,28px)/1.1 var(--f-head);border:2px solid var(--ink);border-radius:12px;background:#f6f6f2}
+.fl details{border-top:1px solid var(--line);padding-top:6px}
+.fl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.fl .row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.hint{font-size:14.5px;color:var(--mute);margin-top:12px;text-align:center}
+.hero .flip{max-width:620px;margin-inline:auto;width:100%}
+@media(min-width:960px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"t c" "f c";align-items:start}.ht{grid-area:t}.fl{grid-area:f}.hc{grid-area:c;align-self:center}.fl .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* il biglietto che gira */
+.flip-b{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1600px;border-radius:14px;color:inherit}
+.fi{position:relative;display:block;aspect-ratio:85/55;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.75,.2,1)}
+.flip-b[aria-pressed=true] .fi{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:2.4%/3.7%;overflow:hidden;box-shadow:0 1px 0 rgba(22,35,28,.18),0 22px 40px -22px rgba(22,35,28,.55)}
+.fa.bk{transform:rotateY(180deg)}
+.fa svg{width:100%;height:100%}
+.cd text{font-family:"Josefin Sans",sans-serif;font-weight:600}
+.cd .t-ti{font-weight:400;letter-spacing:3px}
+.cd .t-c{font-family:Rosario,sans-serif;font-weight:500}
+.cd .t-ph{opacity:.62}
+.js .hero .flip{opacity:0;transform:translateY(26px) rotate(-3deg);transition:opacity 1s ease .25s,transform 1.5s cubic-bezier(.16,1,.3,1) .25s}
+.js.is-in .hero .flip{opacity:1;transform:none}
+.js .hero .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.3,.6,.2,1) .7s}
+.js.is-in .hero .draw{stroke-dashoffset:0}
+.js .hero .tri{opacity:0;transition:opacity .8s ease}
+.js.is-in .hero .tri{opacity:1}
+
+/* in dieci secondi */
+.ten{background:var(--bosco);color:#eef0ea}
+.ten .k-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.ten div{padding:20px 0;border-bottom:1px solid rgba(238,240,234,.16)}
+.ten div:last-child{border:0}
+.ten span{display:block;font-size:14.5px;color:#a9b7ae;margin-bottom:4px}
+.ten b{display:block;font:600 clamp(19px,1.9vw,24px)/1.25 var(--f-head)}
+@media(min-width:860px){.ten .k-wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.ten div{border:0;padding:30px 0}}
+
+/* le tre proposte */
+.props{display:grid;gap:clamp(40px,5vw,64px);grid-template-columns:minmax(0,1fr);margin-top:clamp(30px,4vw,52px)}
+.pr h3{font:600 clamp(26px,2.6vw,32px)/1.1 var(--f-head);margin:22px 0 8px}
+.pr h3 small{font:400 15px/1 var(--f-body);color:var(--mute);margin-left:8px}
+.pr p{color:var(--mute);max-width:48ch}
+.pr .k-btns{margin-top:16px}
+.pr .k-btn{min-height:46px;font-size:15px}
+.pr.on .pick{background:var(--ottone);border-color:var(--ottone)}
+@media(min-width:960px){.props{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+
+/* QR e mini pagina */
+.qrw{display:grid;gap:clamp(30px,4vw,60px);grid-template-columns:minmax(0,1fr);align-items:start}
+.bigqr{width:min(100%,250px);padding:14px;background:#f6f6f2;border-radius:14px;border:1px solid var(--line)}
+.bigqr svg{width:100%;height:auto}
+.phone{max-width:390px;width:100%;margin-inline:auto;border:10px solid var(--ink);border-radius:38px;background:#f6f6f2;overflow:hidden;box-shadow:0 30px 60px -34px rgba(22,35,28,.6)}
+.ph-h{background:var(--bosco);color:#eef0ea;padding:26px 22px 22px}
+.ph-h b{display:block;font:600 26px/1.1 var(--f-head);overflow-wrap:anywhere}
+.ph-h span{font-size:14.5px;color:#c9d3cc}
+.ph-b{padding:22px;display:grid;gap:16px}
+.ph-b h3{font:600 22px/1.15 var(--f-head)}
+.ph-b .k-in{min-height:48px;background:#fff}
+.ph-b .k-sum{background:var(--soft);font-size:15px}
+@media(min-width:960px){.qrw{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}}
+
+/* prova di stampa */
+.proofs{display:flex;flex-wrap:wrap;gap:24px 40px;margin-top:28px}
+.proofs figure{max-width:100%}
+.proof{width:111mm;max-width:100%;height:auto;aspect-ratio:111/81;display:block;background:#fbfbf8;border:1px solid var(--line)}
+.proofs figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+.leg{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:14.5px}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{width:26px;height:0;border-top:2px solid}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f6f6f2}
+.sw i{display:block;height:64px}
+.sw p{padding:10px 12px;font-size:14px;line-height:1.4}
+.sw b{display:block;font:600 16px/1.2 var(--f-head)}
+.paper{margin-top:30px;border-top:1px solid var(--line)}
+.paper div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}
+.paper b{font:600 18px/1.25 var(--f-head)}
+.paper span{color:var(--mute)}
+@media(min-width:860px){.pal{grid-template-columns:repeat(4,minmax(0,1fr))}.paper div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px}}
+
+/* passi */
+.steps{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line);counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);align-content:start;gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:1/span 2;font:300 46px/1 var(--f-head);color:var(--ottone)}
+.steps b{font:600 21px/1.25 var(--f-head)}
+.steps span{color:var(--mute)}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border:0}.steps li{border-top:1px solid var(--line);border-bottom:0}}
+
+/* costi */
+.cost{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr);margin-top:28px}
+.got li{padding:16px 0;border-bottom:1px solid var(--line)}
+.got b{display:block;font:600 18px/1.3 var(--f-head)}
+.got span{color:var(--mute)}
+.box{background:#f6f6f2;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.box .tot{font:300 clamp(54px,7vw,78px)/1 var(--f-head);margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.box .k-sum{margin-top:18px}
+@media(min-width:960px){.cost{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.box{position:sticky;top:90px}}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.dock.on{transform:none}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:600 15.5px/1 var(--f-body);text-decoration:none;border:1.5px solid var(--fg);color:var(--fg)}
+.dock a.p{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+@media(max-width:859px){body{padding-bottom:72px}body.dk .u-tag{bottom:84px}body.dk .k-toast.is-on{transform:translate(-50%,-84px)}}
+@media(min-width:860px){.dock{display:none}}
+@media print{
+  .top,.dock,.u-end,.u-tag,.k-toast,.noprint{display:none!important}
+  main>section:not(#stampa){display:none!important}
+  body{background:#fff;padding:0}.k-sec{padding:0}
+  .proof{width:111mm!important;max-width:none!important;border:0}
+}
+</style>
+</head>
+<body data-umbra="per la vostra attività di naturopatia" data-note="Anteprima preparata da Umbra per la richiesta su AddLance: biglietti da visita in stile geometrico per un’attività di naturopatia. Nome, titolo e recapiti li scrivete voi e restano su questa pagina. Il QR di prova porta a questa anteprima; la mini pagina del colloquio, le carte consigliate, i tempi e i prezzi sono esempi e proposte da confermare.">
+<header class="top"><div class="k-wrap"><div class="brand">Biglietti da visita <span>per naturopatia</span></div><a class="k-btn" href="#proposte">Le tre proposte</a></div></header>
+<main>
+
+<section class="hero">
+  <div class="k-wrap hg">
+    <div class="ht">
+      <h1><span class="ln"><span class="li" style="--i:0">Scrivete il vostro nome.</span></span><span class="ln"><span class="li" style="--i:1">Poi girate il biglietto.</span></span></h1>
+      <p class="sub fx" style="--i:3">Avete chiesto biglietti da visita in stile geometrico per un’attività di naturopatia. Ne abbiamo disegnati tre: il nome cambia mentre scrivete, e sul retro c’è un QR vero che porta a prenotare un primo colloquio.</p>
+    </div>
+    <div class="hc">
+      <div class="flip" id="heroCard"></div>
+      <p class="hint fx" style="--i:5">Toccate il biglietto per girarlo.</p>
+    </div>
+    <div class="fl fx" style="--i:4">
+        <div><label for="nm">Nome e cognome</label><input id="nm" class="k-in big" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Per esempio: Giulia Ferri"></div>
+        <div><label for="ti">Come vi presentate</label><input id="ti" class="k-in" maxlength="40" value="Naturopata" autocomplete="off"></div>
+        <details><summary>Aggiungete i recapiti</summary>
+          <div class="row"><div><label for="tel">Telefono</label><input id="tel" class="k-in" inputmode="tel" maxlength="20" autocomplete="off"></div><div><label for="mail">Email</label><input id="mail" class="k-in" inputmode="email" maxlength="40" autocomplete="off"></div><div><label for="addr">Via e città</label><input id="addr" class="k-in" maxlength="40" autocomplete="off"></div></div>
+        </details>
+        <p class="k-note">Quello che scrivete resta su questa pagina: non ci arriva niente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ten" aria-label="In dieci secondi">
+  <div class="k-wrap">
+    <div><span>Cosa vedete</span><b>Tre biglietti geometrici con il vostro nome, fronte e retro.</b></div>
+    <div><span>Cosa fate</span><b>Scrivete, toccate un biglietto per girarlo, sceglietene uno.</b></div>
+    <div><span>Cosa ricevete</span><b>File pronti per la tipografia e per lo schermo. Da 160 €.</b></div>
+  </div>
+</section>
+
+<section class="k-sec" id="proposte">
+  <div class="k-wrap">
+    <h2 class="k-h2">Tre geometrie, un solo mestiere.</h2>
+    <p class="k-lead">Forme semplici, colori presi dal bosco e dalla carta. Sul biglietto ci sono solo chi siete e come trovarvi: nessuno slogan, nessuna promessa.</p>
+    <div class="props" id="props"></div>
+  </div>
+</section>
+
+<section class="k-sec" id="colloquio">
+  <div class="k-wrap qrw">
+    <div>
+      <h2 class="k-h2">Il QR porta a prenotare.</h2>
+      <p class="k-lead">Sul retro di ogni biglietto c’è un QR vero. Chi lo inquadra arriva a una pagina breve: nome, quando preferisce, come ricontattarlo. Il messaggio arriva già scritto.</p>
+      <div class="bigqr" style="margin-top:26px" id="bigqr" role="img" aria-label="QR di prova che porta a questa pagina"></div>
+      <p class="k-note" style="margin-top:12px">Provatelo con il telefono: qui porta a questa anteprima. Sul vostro biglietto porta alla vostra pagina.</p>
+      <p class="k-note" style="margin-top:8px">La pagina non chiede il motivo della visita: se ne parla al colloquio.</p>
+    </div>
+    <div class="phone" aria-label="Anteprima della pagina di prenotazione">
+      <div class="ph-h"><b class="live-nm">Il vostro nome</b><span class="live-ti">Naturopata</span></div>
+      <div class="ph-b">
+        <h3>Prenotate un primo colloquio</h3>
+        <div><label class="k-lab" for="cn">Il vostro nome</label><input id="cn" class="k-in" maxlength="40" autocomplete="off"></div>
+        <div><span class="k-lab">Quando preferite</span><div class="k-chips" id="when"><button type="button" class="k-chip" aria-pressed="false">Mattina</button><button type="button" class="k-chip" aria-pressed="false">Pomeriggio</button><button type="button" class="k-chip" aria-pressed="false">Sabato mattina</button></div></div>
+        <div><label class="k-lab" for="cr">Come vi ricontattiamo</label><input id="cr" class="k-in" maxlength="40" placeholder="Telefono o email" autocomplete="off"></div>
+        <div class="k-sum" id="cmsg" aria-live="polite"></div>
+        <button class="k-btn" type="button" id="ccopy">Copia il messaggio</button>
+        <p class="k-note">Sulla pagina vera il messaggio parte su WhatsApp o per email, al vostro recapito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" id="stampa">
+  <div class="k-wrap">
+    <h2 class="k-h2">La prova di stampa, a misura vera.</h2>
+    <p class="k-lead noprint">85 × 55 mm, con 3 mm di abbondanza e i segni di taglio, come la vuole la tipografia. Stampate questa pagina al 100% e tenetelo in mano prima di decidere.</p>
+    <div class="proofs" id="proofs"></div>
+    <div class="leg noprint"><span><i style="border-color:#16231c"></i>Linea di taglio</span><span><i style="border-color:#b3261e;border-top-style:dashed"></i>Margine di sicurezza, 4 mm</span><span><i style="border-color:#9aa59e;border-top-width:8px"></i>Abbondanza, 3 mm</span></div>
+    <div class="k-btns noprint" style="margin-top:22px"><button class="k-btn" type="button" id="print">Stampate la prova</button></div>
+    <p class="k-note noprint" style="margin-top:10px">Su telefono la prova si vede ridotta; stampata al 100% è a misura vera.</p>
+    <div class="noprint">
+      <h3 class="k-h3" style="margin-top:48px">I quattro colori</h3>
+      <div class="pal">
+        <div class="sw"><i style="background:#1f3a2e"></i><p><b>Bosco</b>Fondo e nome. Resta profondo anche su carta naturale.</p></div>
+        <div class="sw"><i style="background:#e7e7e1"></i><p><b>Carta</b>Il grigio chiaro della carta grezza, mai bianco ottico.</p></div>
+        <div class="sw"><i style="background:#b08d3c"></i><p><b>Ottone</b>Il segno geometrico. In stampa si può fare a caldo.</p></div>
+        <div class="sw"><i style="background:#3e5568"></i><p><b>Ardesia</b>Il secondo fondo, per i recapiti.</p></div>
+      </div>
+      <p class="k-note" style="margin-top:10px">I valori di stampa si fissano con la vostra tipografia, sulla prova vera.</p>
+      <div class="paper">
+        <div><b>Carta naturale non patinata, 350 g</b><span>La scelta sicura: opaca, ci si scrive sopra a penna, il verde resta pieno.</span></div>
+        <div><b>Carta riciclata grigia, 400 g</b><span>Si vede la fibra: sta bene con «Anelli» e costa poco più della prima.</span></div>
+        <div><b>Doppio spessore, 700 g, con l’ottone a caldo</b><span>Il biglietto che si nota. Costa di più e richiede una tipografia attrezzata.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-wrap">
+    <h2 class="k-h2">Come funziona.</h2>
+    <ol class="steps">
+      <li><b>Scegliete</b><span>Scrivete qui il nome e scegliete una delle tre geometrie. Se nessuna vi convince, ditelo: ne proponiamo altre sul vostro nome.</span></li>
+      <li><b>Rifiniamo insieme</b><span>Recapiti, colori, carta: due giri di modifiche compresi. Le bozze arrivano in 3 giorni lavorativi.</span></li>
+      <li><b>Stampate</b><span>Il PDF va alla tipografia che preferite. Il QR funziona dal primo biglietto.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="k-sec" id="costo">
+  <div class="k-wrap">
+    <h2 class="k-h2">Cosa ricevete e quanto costa.</h2>
+    <div class="cost">
+      <ul class="got">
+        <li><b>Il biglietto sul vostro nome</b><span>La geometria scelta, rifinita, con due giri di modifiche.</span></li>
+        <li><b>PDF per la tipografia</b><span>85 × 55 mm, 3 mm di abbondanza, segni di taglio, colori in quadricromia.</span></li>
+        <li><b>Versione per lo schermo</b><span>Fronte e retro in PNG: per WhatsApp, firma email e profilo.</span></li>
+        <li><b>File vettoriali</b><span>Il segno geometrico e il nome in SVG e PDF: per la targa, il timbro, la carta intestata.</span></li>
+        <li><b>Con la pagina del QR</b><span>La pagina «Prenotate un primo colloquio» online, con il vostro numero, e il QR che punta lì.</span></li>
+      </ul>
+      <div class="box">
+        <span class="k-lab">Scegliete</span>
+        <div class="k-chips" id="opt"><button type="button" class="k-chip" aria-pressed="true">Solo il biglietto</button><button type="button" class="k-chip" aria-pressed="false">Biglietto e pagina del QR</button></div>
+        <div class="tot" id="tot">160 €</div>
+        <p class="k-note" id="totn">Prezzo proposto, stampa esclusa.</p>
+        <div class="k-sum" id="choice" aria-live="polite"></div>
+        <div class="k-btns" style="margin-top:16px"><button class="k-btn" type="button" id="copy">Copia la scelta</button></div>
+        <p class="k-note" style="margin-top:10px">Incollatela nella risposta su AddLance: ripartiamo da lì.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-wrap"><div class="k-narrow">
+    <h2 class="k-h2">Domande.</h2>
+    <div class="k-faq">
+      <details><summary>Stampate voi?</summary><p>No: vi diamo il PDF pronto per la tipografia che preferite, sotto casa oppure online. Se volete vi scriviamo cosa chiedere: carta, quantità, finitura.</p></details>
+      <details><summary>Posso cambiare il numero dopo?</summary><p>Sì. I file restano vostri e modificabili; se cambia un recapito vi rimandiamo il PDF corretto. Con la pagina del QR, il numero si cambia sulla pagina e i biglietti già stampati restano buoni.</p></details>
+      <details><summary>Il QR scade?</summary><p>No. È un QR semplice: contiene solo l’indirizzo della pagina e non passa da servizi in abbonamento. Funziona finché la pagina resta online, e la pagina è vostra.</p></details>
+      <details><summary>Lo posso usare anche fuori dal biglietto?</summary><p>Sì: con i file vettoriali il segno va sulla targa dello studio, sul timbro, sulla carta intestata e sul profilo social.</p></details>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<nav class="dock" aria-label="Azioni rapide"><a href="#proposte">Le proposte</a><a class="p" href="#costo">Quanto costa</a></nav>
+
+<footer class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un biglietto che porta da qualche parte.</h2>
+    <ul>
+      <li><b>Lo vedete già con il vostro nome</b>Non una tavola di prova: scrivete e cambiano tutti e tre, fronte e retro.</li>
+      <li><b>Pronto per la tipografia</b>Abbondanze, segni di taglio, margini: il PDF non torna indietro.</li>
+      <li><b>Il QR porta a prenotare</b>Chi lo inquadra vi scrive già con nome e orario preferito.</li>
+      <li><b>Resta vostro</b>File vettoriali e pagina vostri: cambiate un numero senza ristampare.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per la richiesta di biglietti da visita su AddLance. Nome, recapiti, QR di prova, carte, tempi e prezzi sono esempi o proposte.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+  </div>
+</footer>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script>
+(function(){
+  var $=K.$,$$=K.$$,E=K.esc;
+  var C={F:'#1f3a2e',P:'#e7e7e1',L:'#f6f6f2',O:'#b08d3c',O2:'#c9a656',S:'#3e5568',I:'#16231c'};
+  var st={nm:'',ti:'Naturopata',tel:'',mail:'',addr:'',sel:0,opt:0,when:''};
+  var PH={nm:'Il vostro nome',tel:'Telefono',mail:'email',addr:'Via e città',ti:'Naturopata'};
+  var P=[{id:'A',t:'Celle',d:'Esagoni come le celle di un favo, e in alcune una foglia. Ordine e natura nello stesso segno, senza disegnare piante intere.',w:'Il più ricco dei tre: sta bene su un fondo scuro.'},
+         {id:'B',t:'Anelli',d:'Cerchi che si allargano come gli anelli di un tronco. È il più quieto: lascia spazio al nome e regge bene su carta grezza.',w:'Il più sobrio: adatto anche a una targa.'},
+         {id:'C',t:'Vetta',d:'Triangoli che salgono fino a diventare una montagna, con la cima in ottone. Il più deciso: si riconosce da lontano.',w:'Il più riconoscibile: funziona anche piccolo.'}];
+
+  /* QR vero: porta alla pagina del colloquio */
+  var URL0=location.origin+location.pathname+'#colloquio',QN=0,QP='';
+  try{var q=qrcode(0,'M');q.addData(URL0);q.make();QN=q.getModuleCount();for(var r=0;r<QN;r++){for(var c=0;c<QN;c++){if(q.isDark(r,c)){var l=1;while(c+l<QN&&q.isDark(r,c+l))l++;QP+='M'+c+' '+r+'h'+l+'v1h-'+l+'z';c+=l-1}}}}catch(e){}
+  function qr(x,y,T,dark){if(!QP)return'';var s=T/(QN+4);return'<rect x="'+x+'" y="'+y+'" width="'+T+'" height="'+T+'" rx="12" fill="'+C.L+'"/><path d="'+QP+'" fill="'+dark+'" transform="translate('+(x+2*s).toFixed(2)+' '+(y+2*s).toFixed(2)+') scale('+s.toFixed(4)+')"/>'}
+  function rnd(s){return function(){s=s*16807%2147483647;return(s-1)/2147483646}}
+  function tx(k,x,y,fs,fill,w,ex){return'<text class="t-'+k+(/tel|mail|addr/.test(k)?' t-c':'')+'" x="'+x+'" y="'+y+'" font-size="'+fs+'" data-fs="'+fs+'"'+(w?' data-w="'+w+'"':'')+' fill="'+fill+'" '+(ex||'')+'></text>'}
+  function halo(c){return'stroke="'+c+'" stroke-width="16" stroke-linejoin="round" paint-order="stroke"'}
+  function back(bg,fg,ac,dark,deco){return'<rect width="850" height="550" fill="'+bg+'"/>'+deco+tx('nm',64,150,40,fg,440)+tx('ti',64,192,22,ac,440)+'<path d="M64 228h120" stroke="'+ac+'" stroke-width="3"/>'+
+    tx('tel',64,306,25,fg,440)+tx('mail',64,350,25,fg,440)+tx('addr',64,394,25,fg,440)+
+    qr(568,104,226,dark)+'<text x="681" y="378" font-size="19" fill="'+fg+'" text-anchor="middle" class="t-c">Prenotate un colloquio</text>'}
+  function hexP(cx,cy,r){var p=[];for(var k=0;k<6;k++){var a=Math.PI/180*(60*k-90);p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+  function A(){var R=rnd(11),g='',r=46,w=Math.sqrt(3)*r;
+    for(var row=-1;row<9;row++)for(var col=-1;col<12;col++){var cx=col*w+(row&1?w/2:0),cy=row*1.5*r;if(cx<420)continue;var k=(cx-420)/420+R()*.5;if(k<.55)continue;var v=R();
+      g+='<polygon class="draw" pathLength="1" points="'+hexP(cx,cy,r-3)+'" fill="'+(v>.88?'rgba(201,166,86,.2)':'none')+'" stroke="'+C.O2+'" stroke-width="2.2"/>';
+      if(v>.7&&v<=.88)g+='<path class="draw" pathLength="1" d="M'+cx+' '+(cy+r*.58)+'C'+(cx+r*.52)+' '+(cy+r*.1)+' '+(cx+r*.36)+' '+(cy-r*.46)+' '+cx+' '+(cy-r*.62)+'C'+(cx-r*.36)+' '+(cy-r*.46)+' '+(cx-r*.52)+' '+(cy+r*.1)+' '+cx+' '+(cy+r*.58)+'M'+cx+' '+(cy+r*.58)+'V'+(cy-r*.4)+'" fill="none" stroke="'+C.P+'" stroke-width="2" opacity=".85"/>'}
+    var f='<rect width="850" height="550" fill="'+C.F+'"/>'+g+tx('nm',64,404,60,C.P,470,halo(C.F))+tx('ti',66,456,26,C.O2,480,halo(C.F));
+    var d='';for(var i=0;i<5;i++)d+='<polygon points="'+hexP(612+i*40,470,18)+'" fill="none" stroke="'+C.O+'" stroke-width="2"/>';
+    return[f,back(C.P,C.F,C.O,C.F,d)]}
+  function ring(cx,cy,rr,i){var p='';for(var s=0;s<=96;s++){var a=s/96*Math.PI*2,x=rr+Math.sin(a*3+i)*3+Math.sin(a*7+i*2)*1.6;p+=(s?'L':'M')+(cx+x*Math.cos(a)).toFixed(1)+' '+(cy+x*Math.sin(a)).toFixed(1)}return p+'Z'}
+  function B(){var g='';for(var i=0;i<14;i++)g+='<path class="draw" pathLength="1" d="'+ring(770,600,40+i*34,i)+'" fill="none" stroke="'+(i===5?C.O:C.S)+'" stroke-width="'+(i===5?3.4:2)+'"/>';
+    var f='<rect width="850" height="550" fill="'+C.P+'"/>'+g+tx('nm',64,136,60,C.F,560,halo(C.P))+tx('ti',66,186,26,C.S,520,halo(C.P));
+    var d='';for(i=0;i<6;i++)d+='<path d="'+ring(-40,-60,90+i*36,i)+'" fill="none" stroke="'+C.P+'" stroke-opacity=".16" stroke-width="2"/>';
+    return[f,back(C.S,'#eef0ea',C.O2,'#22313d',d)]}
+  function C3(){var R=rnd(5),g='',a=68,h=a*Math.sqrt(3)/2,pk=[[590,150,.62],[330,300,.7],[800,262,.8]];
+    function m(x){var v=1e9;pk.forEach(function(p){v=Math.min(v,p[1]+Math.abs(x-p[0])*p[2])});return v}
+    for(var j=0;j<10;j++){var y0=550-(j+1)*h,y1=550-j*h;for(var i=-2;i<27;i++){var x=i*a/2,up=((i+j)&1)===0,
+      pts=up?[[x+a/2,y0],[x+a,y1],[x,y1]]:[[x,y0],[x+a,y0],[x+a/2,y1]],cy=up?y1-h/3:y0+h/3,cx=x+a/2,mm=m(cx);if(cy<mm)continue;
+      var v=R(),fill,op;if(cy-mm<64&&mm<250){fill=C.P;op=.9}else if(v<.11){fill=C.O2;op=.85}else{fill=C.P;op=(.05+v*.17).toFixed(2)}
+      g+='<polygon class="tri" style="transition-delay:'+Math.round(500+j*120+R()*200)+'ms" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'" fill="'+fill+'" fill-opacity="'+op+'" stroke="'+C.S+'" stroke-width="1.6"/>'}}
+    var f='<rect width="850" height="550" fill="'+C.S+'"/>'+g+tx('nm',64,118,60,'#eef0ea',480,halo(C.S))+tx('ti',66,166,26,C.O2,480,halo(C.S));
+    var d='';for(var k=0;k<6;k++)d+='<polygon points="'+(586+k*40)+',486 '+(606+k*40)+',452 '+(626+k*40)+',486" fill="'+(k===2?C.O2:'#eef0ea')+'" fill-opacity="'+(k===2?.9:.22)+'"/>';
+    return[f,back(C.F,'#eef0ea',C.O2,C.F,d)]}
+  var ART=[A(),B(),C3()];
+  function card(i,lab){return'<button class="flip-b" type="button" aria-pressed="false" aria-label="Girate il biglietto: proposta '+P[i].id+', '+P[i].t+'"><span class="fi"><span class="fa"><svg class="cd" viewBox="0 0 850 550" aria-hidden="true">'+ART[i][0]+'</svg></span><span class="fa bk"><svg class="cd" viewBox="0 0 850 550" aria-hidden="true">'+ART[i][1]+'</svg></span></span></button>'}
+
+  var hero=$('#heroCard'),props=$('#props');
+  props.innerHTML=P.map(function(p,i){return'<article class="pr" data-i="'+i+'"><div class="flip">'+card(i)+'</div><h3>'+p.t+'<small>Proposta '+p.id+'</small></h3><p>'+p.d+'</p><p style="margin-top:8px"><b style="color:var(--fg)">Perché regge.</b> '+p.w+'</p><div class="k-btns"><button class="k-btn ghost turn" type="button">Giratelo</button><button class="k-btn pick" type="button" aria-pressed="false">Scegliete «'+p.t+'»</button></div></article>'}).join('');
+  function paintHero(){hero.innerHTML=card(st.sel)}
+  paintHero();
+
+  function val(k){return st[k]&&st[k].trim()?st[k].trim():''}
+  function txt(){var m={nm:val('nm')||PH.nm,ti:val('ti')||PH.ti,tel:val('tel')||PH.tel,mail:val('mail')||PH.mail,addr:val('addr')||PH.addr};
+    $$('svg.cd text[class^="t-"],svg.cd text.t-c').forEach(function(t){var k=(t.getAttribute('class').match(/t-(nm|ti|tel|mail|addr)/)||[])[1];if(!k)return;t.textContent=m[k];t.classList.toggle('t-ph',!val(k)&&k!=='ti')});
+    fit();$$('.live-nm').forEach(function(e){e.textContent=m.nm});$$('.live-ti').forEach(function(e){e.textContent=m.ti});proofs();msg();choice()}
+  function fit(){$$('svg.cd text[data-w]').forEach(function(t){var b=+t.getAttribute('data-fs'),w=+t.getAttribute('data-w');var f=b;t.setAttribute('font-size',f);for(var k=0;k<4;k++){var l=0;try{l=t.getComputedTextLength()}catch(e){}if(l<=w)break;f=f*w/l*.985;t.setAttribute('font-size',f.toFixed(2))}})}
+
+  /* prova di stampa: il biglietto scelto, con abbondanza, margini e segni di taglio */
+  function proof(svg,bg,name){var m='';[[13,0,13,8],[0,13,8,13],[98,0,98,8],[103,13,111,13],[13,73,13,81],[0,68,8,68],[98,73,98,81],[103,68,111,68]].forEach(function(l){m+='<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" stroke="#16231c" stroke-width=".25"/>'});
+    return'<figure><svg class="proof cd" viewBox="0 0 111 81" role="img" aria-label="Prova di stampa, '+name+'"><rect x="10" y="10" width="91" height="61" fill="'+bg+'"/><svg x="10" y="10" width="91" height="61" viewBox="-30 -30 910 610">'+svg.innerHTML.replace(/<rect width="850" height="550"/,'<rect x="-30" y="-30" width="910" height="610"')+'</svg><path d="M10 10h91v61h-91zM13 13v55h85v-55z" fill="#fbfbf8" fill-opacity=".55" fill-rule="evenodd"/><rect x="13" y="13" width="85" height="55" fill="none" stroke="#16231c" stroke-width=".2"/><rect x="17" y="17" width="77" height="47" fill="none" stroke="#b3261e" stroke-width=".25" stroke-dasharray="1.2 .9"/>'+m+'</svg><figcaption>'+name+'</figcaption></figure>'}
+  function proofs(){var s=$$('svg',hero.querySelector('.fi'));if(s.length<2)return;var bg=[C.F,C.P,C.S][st.sel],bb=[C.P,C.S,C.F][st.sel];
+    $('#proofs').innerHTML=proof(s[0],bg,'Fronte, proposta '+P[st.sel].id+' «'+P[st.sel].t+'»')+proof(s[1],bb,'Retro, con il QR')}
+
+  /* scelta della proposta e giro del biglietto */
+  function select(i){st.sel=i;paintHero();$$('.pr').forEach(function(p,j){p.classList.toggle('on',j===i);var b=$('.pick',p);b.setAttribute('aria-pressed',String(j===i));b.textContent=j===i?'Avete scelto «'+P[j].t+'»':'Scegliete «'+P[j].t+'»'});txt()}
+  document.addEventListener('click',function(e){var f=e.target.closest('.flip-b');if(f){f.setAttribute('aria-pressed',String(f.getAttribute('aria-pressed')!=='true'));return}
+    var t=e.target.closest('.turn');if(t){var b=$('.flip-b',t.closest('.pr'));b.click();return}
+    var p=e.target.closest('.pick');if(p){select(+p.closest('.pr').getAttribute('data-i'));K.toast('Proposta «'+P[st.sel].t+'» scelta: la vedete in alto e nella prova di stampa.')}});
+
+  ['nm','ti','tel','mail','addr'].forEach(function(k){var i=$('#'+k);i.addEventListener('input',function(){st[k]=i.value;txt()})});
+  try{var qn=new URLSearchParams(location.search).get('nome');if(qn){$('#nm').value=qn.slice(0,40);st.nm=$('#nm').value}}catch(e){}
+
+  /* mini pagina del colloquio */
+  $('#bigqr').innerHTML=QP?'<svg viewBox="0 0 '+(QN+4)+' '+(QN+4)+'"><rect width="'+(QN+4)+'" height="'+(QN+4)+'" fill="#f6f6f2"/><path d="'+QP+'" transform="translate(2 2)" fill="#1f3a2e"/></svg>':'<p class="k-note">QR non disponibile in questo browser.</p>';
+  $$('#when .k-chip').forEach(function(b){b.onclick=function(){$$('#when .k-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');st.when=b.textContent;msg()}});
+  ['cn','cr'].forEach(function(k){$('#'+k).addEventListener('input',msg)});
+  function msg(){var n=$('#cn').value.trim(),r=$('#cr').value.trim(),pro=val('nm');
+    $('#cmsg').textContent=(pro?'Buongiorno '+pro+',':'Buongiorno,')+' sono '+(n||'[il vostro nome]')+'. Vorrei prenotare un primo colloquio.\nPreferisco: '+(st.when||'[mattina, pomeriggio o sabato]').toLowerCase()+'.\nMi trovate qui: '+(r||'[telefono o email]')+'.'}
+  $('#ccopy').onclick=function(){if(!$('#cn').value.trim()){K.toast('Scrivete il vostro nome: compare nel messaggio.');$('#cn').focus();return}K.copy($('#cmsg').textContent).then(function(){K.toast('Messaggio copiato. Sulla pagina vera parte da solo.')})};
+
+  /* costi e scelta da copiare */
+  var PR=[160,350];
+  $$('#opt .k-chip').forEach(function(b,i){b.onclick=function(){$$('#opt .k-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');st.opt=i;choice()}});
+  function choice(){$('#tot').textContent=PR[st.opt]+' €';$('#totn').textContent=st.opt?'160 € il biglietto, 190 € la pagina del QR. Prezzo proposto, stampa esclusa.':'Prezzo proposto, stampa esclusa.';
+    $('#choice').textContent='Scegliamo la proposta '+P[st.sel].id+' «'+P[st.sel].t+'»'+(val('nm')?' con il nome «'+val('nm')+'»':'')+(val('ti')&&val('ti')!==PH.ti?', «'+val('ti')+'»':'')+'.\n'+(st.opt?'Biglietto e pagina del QR':'Solo il biglietto')+': '+PR[st.opt]+' €.'}
+  $('#copy').onclick=function(){K.copy($('#choice').textContent).then(function(){K.toast('Scelta copiata: incollatela nella risposta su AddLance.')})};
+  $('#print').onclick=function(){window.print()};
+
+  select(0);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(txt);
+  addEventListener('load',txt);addEventListener('resize',function(){clearTimeout(window.__rz);window.__rz=setTimeout(fit,200)});
+
+  var dock=$('.dock');addEventListener('scroll',function(){var o=scrollY>innerHeight*.6;dock.classList.toggle('on',o);document.body.classList.toggle('dk',o)},{passive:true});
+})();
+</script>
+</body>
+</html>
