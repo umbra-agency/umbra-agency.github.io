@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La piattaforma per ristoranti, prima versione da provare</title>
+<meta name="description" content="Prototipo navigabile per la richiesta su Addency: pannello centrale per la startup, pannello di ogni ristorante, ruoli e permessi, menù con QR, prenotazioni e dati separati tra ristoranti. Con otto ristoranti inventati.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(../lib/fonts/schibsted-grotesk-normal.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(../lib/fonts/schibsted-grotesk-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(../lib/fonts/dm-mono-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--gelo:#edf0f4;--gelo2:#e2e7ee;--bianco:#fff;--notte:#13203b;--notte2:#26365a;--ardesia:#56627a;--zaff:#e9a31a;--zaff2:#fbefd2;--ok:#1d7a4c;--ok2:#ddf1e6;--wa:#9a5a00;--wa2:#fcefd9;--no:#b1281f;--no2:#f9e1df;
+--brand:#3b4fd1;--bg:var(--gelo);--fg:var(--notte);--mute:var(--ardesia);--line:rgba(19,32,59,.14);--soft:rgba(19,32,59,.05);--card:var(--bianco);--acc:var(--zaff);--acc-fg:var(--notte);
+--f-head:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--f-body:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;--r:12px;--r-s:8px}
+body{font-size:17px;font-weight:420}
+.k-h2{font:700 clamp(30px,4.4vw,54px)/1.03 var(--f-head);letter-spacing:-.025em}
+.k-h3{font:650 clamp(19px,2vw,22px)/1.25 var(--f-head)}
+.k-btn{border-radius:var(--r-s);font-weight:650;font-size:16px;min-height:48px}
+.k-btn.ghost{border-color:var(--line)}
+.k-chip{border-radius:var(--r-s);font-weight:560}
+.k-chip[aria-pressed=true]{background:var(--notte);border-color:var(--notte);color:#fff}
+.k-lab{color:var(--fg);letter-spacing:0;font-size:14px}
+.k-sec{padding-block:clamp(60px,9vw,112px)}
+.k-sec + .k-sec{border-top:0}
+.g{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:.86em;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--zaff);outline-offset:2px}
+/* barra in alto */
+.top{position:sticky;top:0;z-index:40;background:rgba(237,240,244,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .k-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand b{font-weight:700;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.brand small{display:block;font-size:12.5px;color:var(--mute);font-weight:450}
+.mono-b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;font:800 14px/1 var(--f-head);letter-spacing:-.02em}
+.mono-b.ph{background:transparent;border:2px dashed var(--brand);color:var(--brand)}
+.ph-t{font-style:italic;text-decoration:underline dashed;text-decoration-thickness:1px;text-underline-offset:4px}
+.nar{display:none}@media(max-width:600px){.wide{display:none}.nar{display:inline}}
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,80px)}
+.hero h1{font:800 clamp(38px,6vw,76px)/.98 var(--f-head);letter-spacing:-.035em;margin-bottom:22px}
+.hero .k-lead{color:var(--notte2)}
+.hv{width:100%;height:auto;display:block}
+.hv .ln2{stroke:var(--notte);stroke-width:1.6;fill:none;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--i)*90ms + .5s)}
+.hv .room{opacity:0;transform:translateY(8px);transform-box:fill-box;transition:opacity .7s,transform .7s;transition-delay:calc(var(--i)*90ms + .9s)}
+html.is-in .hv .ln2{stroke-dashoffset:0}html.is-in .hv .room{opacity:1;transform:none}
+html:not(.js) .hv .ln2{stroke-dashoffset:0}html:not(.js) .hv .room{opacity:1}
+@media(prefers-reduced-motion:reduce){.hv .ln2{stroke-dashoffset:0;transition:none}.hv .room{opacity:1;transform:none;transition:none}}
+.hv text{font-family:var(--f-body)}
+/* in dieci secondi */
+.ten{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bianco)}
+.ten .k-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.ten div div{padding:22px 0;border-bottom:1px solid var(--line)}
+.ten div div:last-child{border-bottom:0}
+.ten b{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.ten p{font-size:17.5px;line-height:1.45;font-weight:520}
+@media(min-width:860px){.ten .k-wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.ten div div{border-bottom:0;padding:28px 0}}
+/* app */
+.app-sec{padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,72px)}
+.look{max-width:64ch;margin-bottom:26px}
+.look p{color:var(--notte2);font-size:17.5px;margin-top:10px}
+.who{background:var(--gelo);padding:14px 0 16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+@media(min-width:960px){.who{position:sticky;top:62px;z-index:30}}
+.who-in{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.who-q{font-weight:700;font-size:15px}
+.who-b{display:flex;flex-wrap:wrap;gap:8px}
+.who-b button{min-height:46px;padding:8px 16px;border-radius:var(--r-s);border:1.5px solid var(--line);background:var(--bianco);cursor:pointer;font-weight:600;font-size:15.5px;text-align:left}
+.who-b button small{display:block;font-weight:450;font-size:12.5px;color:var(--mute)}
+.who-b button[aria-pressed=true]{background:var(--notte);border-color:var(--notte);color:#fff}
+.who-b button[aria-pressed=true] small{color:#c9d2e6}
+.who-l{font-size:15px;line-height:1.5;color:var(--notte2);max-width:90ch}
+.who-l b{color:var(--notte)}
+.who-l .no{color:var(--no)}
+@media(min-width:960px){.who-in{grid-template-columns:auto 1fr;align-items:center;column-gap:18px}.who-l{grid-column:1/-1}}
+.win{background:var(--bianco);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -30px rgba(19,32,59,.45)}
+.addr{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--gelo2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.addr svg{flex:none}
+.apph{background:var(--brand);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.apph .mono-b{background:#fff;color:var(--brand)}
+.apph .mono-b.ph{background:transparent;border-color:#fff;color:#fff}
+.apph .ap-n{font-weight:750;font-size:17px;min-width:0;overflow-wrap:anywhere}
+.apph .ap-c{font-size:14px;opacity:.88;flex:1 1 160px;min-width:0}
+.apph .ap-u{font-size:13.5px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appb{padding:clamp(16px,2.6vw,28px)}
+.bar{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:var(--r);margin-bottom:20px;background:var(--gelo)}
+.bar>div{flex:1 1 140px;padding:14px 16px;border-right:1px solid var(--line);min-width:0}
+.bar>div:last-child{border-right:0}
+.bar b{display:block;font:750 26px/1.1 var(--f-head);letter-spacing:-.02em}
+.bar span{font-size:13.5px;color:var(--mute)}
+.bar .tot{background:var(--zaff2);flex:2 1 260px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.hd h3{font:700 20px/1.2 var(--f-head)}
+.hd p{font-size:14px;color:var(--mute);flex-basis:100%}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 14px;border-radius:var(--r-s);border:1.5px solid var(--line);background:var(--bianco);cursor:pointer;font-weight:620;font-size:14.5px;white-space:nowrap}
+.bt:hover{border-color:var(--notte)}
+.bt.p{background:var(--notte);border-color:var(--notte);color:#fff}
+.bt.z{background:var(--zaff);border-color:var(--zaff);color:var(--notte)}
+.bt.r{color:var(--no)}
+.bt[disabled]{opacity:.4;cursor:not-allowed}
+.tb{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.row.th{display:none}
+.row .c-n{grid-column:1/-1}
+.row .c-n b{display:block;font-weight:700;font-size:16.5px}
+.row .c-n span{font-size:14px;color:var(--mute)}
+.row .c-a{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.lbl{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.row.new{background:var(--zaff2)}
+.row select{min-height:40px;border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--bianco);padding:0 8px;font:inherit;font-size:14.5px;max-width:100%}
+@media(min-width:880px){.row{grid-template-columns:minmax(0,2fr) minmax(0,.95fr) minmax(0,1.35fr) minmax(0,.55fr) minmax(0,1.05fr) minmax(0,auto);padding:12px 6px}.row .c-n,.row .c-a{grid-column:auto}.row .lbl{display:none}.row.th{display:grid;font-size:13px;color:var(--mute);font-weight:650;padding:10px 6px}.row .c-a{justify-content:flex-end}}
+.st{display:inline-flex;align-items:center;gap:7px;font-weight:620;font-size:14.5px;padding:4px 10px;border-radius:999px}
+.st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.attivo{color:var(--ok);background:var(--ok2)}.st.prova{color:var(--wa);background:var(--wa2)}.st.sospeso{color:var(--no);background:var(--no2)}
+.st{white-space:nowrap}.until{display:block;font-size:13px;color:var(--notte2);margin-top:4px}.tnote .until{display:inline;margin-left:6px}
+.wiz{border:2px solid var(--notte);border-radius:var(--r);padding:18px;margin:0 0 20px;background:var(--bianco)}
+.wiz .steps{display:flex;gap:6px;margin:6px 0 16px}
+.wiz .steps i{flex:1;height:5px;border-radius:3px;background:var(--gelo2)}
+.wiz .steps i.on{background:var(--zaff)}
+.fl{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.fl.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.fl label{display:block}
+.err{color:var(--no);font-size:14px;font-weight:560;min-height:1.2em;margin-top:6px}
+.k-in{min-height:46px;font:inherit;font-size:16px}
+select.k-in{padding:0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* pannello ristorante */
+.ban{border-radius:var(--r-s);padding:12px 14px;margin-bottom:14px;font-size:15px;line-height:1.45;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ban.as{background:var(--zaff2)}
+.ban.off{background:var(--no2);color:#5e1410}
+.ban p{flex:1 1 260px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs button{min-height:42px;padding:0 14px;border-radius:var(--r-s);border:0;background:transparent;cursor:pointer;font-weight:620;font-size:15px;color:var(--notte2)}
+.tabs button[aria-pressed=true]{background:var(--gelo2);color:var(--notte);box-shadow:inset 0 -3px 0 var(--zaff)}
+.tabs .tnote{font-size:13.5px;color:var(--mute);align-self:center;padding-left:6px}
+.oggi{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.oggi{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.li-r{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.li-r .t{font-family:var(--mono);font-size:14.5px}
+.li-r b{font-weight:650}
+.li-r em{grid-column:2/-1;font-style:normal;font-size:14px;color:var(--mute)}
+.li-r .pp{font-size:14px;color:var(--notte2);white-space:nowrap}
+.empty{padding:18px;border:1.5px dashed var(--line);border-radius:var(--r-s);color:var(--mute);font-size:15px}
+.mn{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.mn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.cat h4{font:700 14px/1.2 var(--f-head);color:var(--mute);margin:16px 0 4px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.dish .dn{font-weight:560}
+.dish.off .dn{color:var(--mute);text-decoration:line-through}
+.dish .dp{font-size:14.5px;color:var(--notte2);white-space:nowrap}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 4px;border:0;background:none;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--notte2);white-space:nowrap}
+.sw i{position:relative;width:38px;height:22px;border-radius:11px;background:var(--gelo2);border:1.5px solid var(--line);transition:background .2s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--bianco);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true] i{background:var(--no);border-color:var(--no)}
+.sw[aria-checked=true] i::after{transform:translateX(16px)}
+.sw[disabled]{opacity:.4;cursor:not-allowed}
+.sw .sw-t{min-width:5.6em;text-align:left}
+@media(max-width:520px){.sw .sw-t{display:none}}
+.add{margin-top:18px;padding:16px;border-radius:var(--r);background:var(--gelo)}
+.add h4{font:700 16px/1.2 var(--f-head);margin-bottom:12px}
+/* telefono con il menù pubblico */
+.phone{max-width:300px;margin-inline:auto;border:9px solid var(--notte);border-radius:34px;background:var(--bianco);overflow:hidden}
+.ph-h{background:var(--brand);color:#fff;padding:22px 16px 14px;text-align:center}
+.ph-h b{display:block;font:800 19px/1.15 var(--f-head);overflow-wrap:anywhere}
+.ph-h span{font-size:12.5px;opacity:.85}
+.ph-b{padding:6px 14px 10px;max-height:380px;overflow:auto;font-size:14px}
+.ph-b h5{font:700 12.5px/1.2 var(--f-head);color:var(--brand);margin:14px 0 4px}
+.ph-b p{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.ph-b p.off{color:var(--mute)}
+.ph-b p.off span:first-child{text-decoration:line-through}
+.ph-b p small{display:block;color:var(--no);font-size:11.5px;text-decoration:none;font-weight:600}
+.ph-b .soon{padding:40px 10px;text-align:center;color:var(--notte2)}
+.ph-f{padding:8px 14px 12px;font-size:11.5px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
+.qr{display:flex;align-items:center;gap:14px;max-width:300px;margin:14px auto 0}
+.qr svg{flex:none;width:96px;height:96px;background:#fff;padding:6px;border-radius:8px;border:1px solid var(--line)}
+.qr p{font-size:13.5px;color:var(--mute);line-height:1.4}
+.perm{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.perm th,.perm td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.perm th{font-size:13px;color:var(--mute);font-weight:650}
+.perm td.y{color:var(--ok);font-weight:650}.perm td.n{color:var(--no);font-weight:650}
+.users .u{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.users .u span{font-size:14px;color:var(--mute)}
+.users .u em{font-style:normal;font-size:12.5px;font-weight:650;color:var(--ok);background:var(--ok2);border-radius:999px;padding:2px 8px;margin-left:6px}
+/* dati separati */
+.sep{background:var(--notte);color:#e7ecf6}
+.sep .k-h2{color:#fff}
+.sep .k-lead{color:#c4cde0}
+.sep .why{margin-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.sep .why p{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:16.5px;color:#dbe2f1}
+.lab{background:#0c1629;border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:20px}
+.lab .k-lab{color:#c4cde0}
+.lab select{width:100%;min-height:48px;border-radius:var(--r-s);border:1.5px solid rgba(255,255,255,.25);background:#13203b;color:#fff;font:inherit;padding:0 12px}
+.lab .who2{font-size:15px;color:#c4cde0;margin-bottom:14px}
+.lab .who2 b{color:#fff}
+.log{margin-top:16px;font-family:var(--mono);font-size:13.5px;line-height:1.7;background:#060d1b;border-radius:var(--r-s);padding:14px;min-height:150px;overflow-wrap:anywhere}
+.log .k{color:#8c9ab8;display:inline-block;min-width:9.5em}
+.log .bad{color:#ff8b80}.log .good{color:#7ee0a8}
+.verdict{margin-top:14px;font:750 clamp(22px,2.6vw,30px)/1.15 var(--f-head);letter-spacing:-.02em;min-height:1.2em}
+.verdict.bad{color:#ff9d93}.verdict.good{color:#8fe6b4}
+.lab .bt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.lab .bt.z{background:var(--zaff);color:var(--notte);border-color:var(--zaff)}
+/* marchio */
+.mk-prev{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.mk-prev{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.cols{display:flex;flex-wrap:wrap;gap:8px}
+.cols button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--r-s);border:1.5px solid var(--line);background:var(--bianco);cursor:pointer;font-weight:560;font-size:15px}
+.cols button i{width:18px;height:18px;border-radius:50%}
+.cols button[aria-pressed=true]{border-color:var(--notte);box-shadow:inset 0 0 0 1.5px var(--notte)}
+.pv{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bianco)}
+.pv-t{font-size:12.5px;color:var(--mute);padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.login{padding:26px 22px;text-align:center}
+.login .mono-b{width:48px;height:48px;border-radius:12px;margin:0 auto 12px;font-size:19px}
+.login b{display:block;font:750 20px/1.2 var(--f-head);overflow-wrap:anywhere}
+.login span{display:block;font-size:13.5px;color:var(--mute);margin:4px 0 16px}
+.login .fk{height:42px;border:1.5px solid var(--line);border-radius:var(--r-s);margin:8px auto;max-width:260px;text-align:left;padding:0 12px;display:flex;align-items:center;color:var(--mute);font-size:14px}
+.login .go{max-width:260px;margin:12px auto 0;height:44px;border-radius:var(--r-s);background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* dentro e fuori, fasi, prezzo */
+.io{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.io{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.io ul{list-style:none;border-top:2px solid var(--notte)}
+.io li{padding:13px 0 13px 30px;border-bottom:1px solid var(--line);position:relative}
+.io li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border-radius:3px;background:var(--ok)}
+.io .out ul{border-top-color:var(--mute)}
+.io .out li::before{background:transparent;border:2px solid var(--mute)}
+.io li small{display:block;color:var(--mute);font-size:14px}
+.wk{list-style:none;display:grid;gap:0;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.wk li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.wk li span{font-family:var(--mono);font-size:13.5px;color:var(--mute)}
+.wk li b{font:700 19px/1.25 var(--f-head)}
+.wk li p{color:var(--notte2)}
+.wk li em{font-style:normal;font-size:14px;color:var(--ok);font-weight:620}
+@media(min-width:860px){.wk li{grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:baseline}.wk li em{grid-column:3}}
+.price{margin-top:30px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:var(--bianco);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+@media(min-width:860px){.price{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:36px}}
+.price .big{font:800 clamp(48px,7vw,76px)/1 var(--f-head);letter-spacing:-.04em}
+.price p{color:var(--notte2)}
+.price p+p{margin-top:8px;font-size:15px;color:var(--mute)}
+.fin{text-align:left}
+.k-faq summary{font-size:17.5px}
+/* barra in basso */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.dock.on{transform:none}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-s);font:650 15.5px/1 var(--f-body);text-decoration:none;border:1.5px solid var(--fg);color:var(--fg)}
+.dock a.p{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+@media(max-width:859px){body{padding-bottom:72px}body.dk .u-tag{bottom:84px}body.dk .k-toast.is-on{transform:translate(-50%,-84px)}}
+@media(min-width:860px){.dock{display:none}}
+@media(prefers-reduced-motion:reduce){.sw i,.sw i::after,.dock{transition:none}}
+</style>
+</head>
+<body data-umbra="per la vostra piattaforma per ristoranti" data-note="Anteprima preparata da Umbra per la richiesta pubblicata su Addency il 4-5 dicembre: piattaforma gestionale per ristoranti da vendere con il vostro marchio in abbonamento, con pannello amministrativo centrale, pannello per ogni ristorante e più utenti con dati separati (il resto dell’elenco pubblico non si legge). Sono esempi: gli otto ristoranti, le persone, i piatti, i prezzi, le prenotazioni, i piani da 49 e 89 € al mese, le date. Tutto gira dentro la pagina, con dati inventati in memoria. Prezzo, fasi e tempi sono una proposta.">
+
+<header class="top"><div class="k-wrap">
+<a class="brand" href="#top"><span class="mono-b ph" data-mono aria-hidden="true"></span><span><b data-bname class="ph-t">Il vostro marchio</b><small>Anteprima per la vostra richiesta</small></span></a>
+<a class="k-btn" href="#app" style="background:var(--notte);color:#fff;border-color:var(--notte)"><span class="wide">Provate l’applicazione</span><span class="nar">Provate</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="k-wrap g g12" style="align-items:center">
+<div>
+<h1><span class="ln"><span class="li" style="--i:0">Un pannello per voi.</span></span><span class="ln"><span class="li" style="--i:1">Uno per ogni ristorante.</span></span><span class="ln"><span class="li" style="--i:2">Dati che non si mescolano.</span></span></h1>
+<p class="k-lead fx" style="--i:3">La prima versione del gestionale che volete vendere in abbonamento, da provare qui sotto con otto ristoranti inventati: il pannello centrale, quello del ristorante, i ruoli e la prova che i dati restano separati.</p>
+<div class="k-btns fx" style="--i:4;margin-top:26px"><a class="k-btn" href="#app" style="background:var(--notte);color:#fff;border-color:var(--notte)">Provate l’applicazione</a><a class="k-btn ghost" href="#prezzo">Quanto costa</a></div>
+</div>
+<svg class="hv fx" style="--i:2" viewBox="0 0 520 390" role="img" aria-label="Il pannello centrale collegato a otto ristoranti, ognuno chiuso nel suo spazio">
+<g>
+<rect x="150" y="14" width="220" height="62" rx="12" fill="#13203b"/>
+<rect x="164" y="27" width="36" height="36" rx="9" style="fill:var(--brand)"/>
+<text x="182" y="51" text-anchor="middle" fill="#fff" font-weight="800" font-size="15" data-hmono></text>
+<text x="212" y="42" fill="#fff" font-weight="700" font-size="15">Pannello centrale</text>
+<text x="212" y="61" fill="#c4cde0" font-size="12.5">8 ristoranti, 365 € al mese</text>
+</g>
+<g id="hvl"></g>
+<g id="hvr"></g>
+<text x="260" y="384" text-anchor="middle" fill="#56627a" font-size="12.5">Ogni ristorante vede solo il suo spazio.</text>
+</svg>
+</div></section>
+
+<section class="ten" aria-label="In dieci secondi"><div class="k-wrap"><div>
+<div><b>Cosa vedete</b><p>La prima versione della piattaforma, con otto ristoranti inventati e tre ruoli.</p></div>
+<div><b>Cosa provate</b><p>Aprite un ristorante, entrate al suo posto, segnate un piatto finito, provate a leggere i dati di un altro.</p></div>
+<div><b>Quanto e quando</b><p>4.800 € per la prima versione, in cinque settimane. È una proposta.</p></div>
+</div></div></section>
+
+<section class="app-sec" id="app">
+<div class="k-wrap"><div class="look">
+<h2 class="k-h2">La piattaforma, da usare.</h2>
+<p>Funziona davvero dentro questa pagina. I ristoranti, le persone e i piatti sono inventati e stanno solo nel vostro browser: se ricaricate, tutto torna com’era. Scegliete chi siete: la stessa applicazione cambia con voi.</p>
+</div></div>
+<div class="who"><div class="k-wrap who-in">
+<span class="who-q" id="whoq">Chi siete adesso?</span>
+<div class="who-b" role="group" aria-labelledby="whoq">
+<button type="button" data-role="startup" aria-pressed="true">La startup<small>pannello centrale</small></button>
+<button type="button" data-role="titolare" aria-pressed="false">Il titolare di un ristorante<small>pannello del ristorante</small></button>
+<button type="button" data-role="cameriere" aria-pressed="false">Un cameriere<small>stesso ristorante, meno permessi</small></button>
+</div>
+<p class="who-l" id="roleLine" aria-live="polite"></p>
+</div></div>
+<div class="k-wrap">
+<div class="win" id="win">
+<div class="addr" id="addr"></div>
+<div class="apph" id="apph"></div>
+<div class="appb" id="appb"></div>
+</div>
+<p class="k-note" style="margin-top:12px">Ristoranti, persone, piatti, prezzi, piani e date sono esempi.</p>
+</div>
+</section>
+
+<section class="k-sec sep" id="separati"><div class="k-wrap g g2">
+<div>
+<h2 class="k-h2">Dati separati, davvero.</h2>
+<p class="k-lead">Da dentro un ristorante provate ad aprire le prenotazioni di un altro. È la prova che conta, per chi vi compra l’abbonamento.</p>
+<div class="why">
+<p>Ogni riga del database, che sia un piatto, una prenotazione o un utente, porta il codice del suo ristorante.</p>
+<p>Il controllo lo fa il database a ogni richiesta, non la pagina: anche chi scrive l’indirizzo a mano riceve zero righe.</p>
+</div>
+</div>
+<div class="lab" id="lab"></div>
+</div></section>
+
+<section class="k-sec" id="marchio"><div class="k-wrap">
+<h2 class="k-h2">Il vostro marchio.</h2>
+<p class="k-lead">Scrivete il nome del vostro prodotto e scegliete un colore: pannelli, pagina di accesso e menù pubblico si vestono così. Cambia anche l’applicazione qui sopra.</p>
+<div class="g g12" style="margin-top:30px">
+<div>
+<label class="k-lab" for="bn">Il nome del vostro prodotto</label>
+<input class="k-in" id="bn" maxlength="40" autocomplete="off" placeholder="Per esempio: Coperto Facile">
+<p class="k-note" style="margin-top:8px">Resta in questa pagina: non arriva a nessuno.</p>
+<p class="k-lab" style="margin-top:20px">Il colore</p>
+<div class="cols" id="cols"></div>
+<div class="pv" style="margin-top:22px"><div class="pv-t">L’intestazione dei pannelli</div><div class="apph" id="mkh"></div></div>
+</div>
+<div class="mk-prev">
+<div class="pv"><div class="pv-t">La pagina di accesso</div><div class="login" id="mkl"></div></div>
+<div class="pv"><div class="pv-t">Il menù pubblico</div><div style="padding:14px" id="mkm"></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="k-sec" id="dentro" style="background:var(--bianco)"><div class="k-wrap">
+<h2 class="k-h2">Cosa c’è nella prima versione, e cosa no.</h2>
+<p class="k-lead">Tutto quello che avete provato qui sopra entra. Quello che chiede un collegamento a pagamenti, casse o store viene dopo, su una base già in piedi.</p>
+<div class="io" style="margin-top:30px">
+<div><h3 class="k-h3">Dentro</h3><ul>
+<li>I tre pannelli<small>Centrale per voi, del ristorante per il titolare, ridotto per la sala.</small></li>
+<li>Ruoli e permessi<small>Titolare, sala e cucina, con la tabella di chi fa cosa.</small></li>
+<li>Dati separati tra ristoranti<small>La regola sta nel database, dal primo giorno.</small></li>
+<li>Menù con QR<small>Categorie, piatti, «finito per oggi», menù pubblico da telefono.</small></li>
+<li>Prenotazioni<small>La sala di oggi, i coperti, l’aggiunta in pochi tocchi.</small></li>
+<li>Piani e stato dell’abbonamento<small>In prova, attivo, sospeso, segnati dal pannello centrale. L’incasso è il passo dopo.</small></li>
+<li>Il vostro marchio<small>Nome, logo e colore su pannelli, accesso e menù pubblico.</small></li>
+</ul></div>
+<div class="out"><h3 class="k-h3">Fuori, come secondo passo</h3><ul>
+<li>Incasso ricorrente automatico<small>Abbonamenti pagati con carta ogni mese, sospensione se un pagamento non va.</small></li>
+<li>Ordini al tavolo<small>Dal menù con QR, con l’ordine che arriva in cucina.</small></li>
+<li>App da scaricare dagli store<small>La prima versione si usa dal browser di telefono e tablet.</small></li>
+<li>Collegamento con casse e fatturazione<small>Si sceglie dopo, in base ai ristoranti che entrano.</small></li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="k-sec" id="prezzo"><div class="k-wrap">
+<h2 class="k-h2">Come si lavora.</h2>
+<p class="k-lead">Cinque settimane, una cosa alla volta. Ogni fase si prova prima di passare alla successiva.</p>
+<ol class="wk" style="margin-top:30px">
+<li><span>Settimana 1</span><b>Le fondamenta</b><p>Accessi, ruoli, ogni dato legato al suo ristorante.</p><em>Prova: due ristoranti di test che non si vedono tra loro.</em></li>
+<li><span>Settimana 2</span><b>Il pannello centrale</b><p>Ristoranti, piani, stato, nuovo ristorante, «entra come».</p><em>Prova: aprite e sospendete un ristorante da soli.</em></li>
+<li><span>Settimana 3</span><b>Il menù</b><p>Categorie, piatti, «finito per oggi», menù pubblico con QR.</p><em>Prova: il QR su un tavolo vero.</em></li>
+<li><span>Settimana 4</span><b>Sala e squadra</b><p>Prenotazioni, utenti, permessi, ruolo sala.</p><em>Prova: una serata simulata con titolare e due camerieri.</em></li>
+<li><span>Settimana 5</span><b>Marchio e prova vera</b><p>Logo e colori, due ristoranti veri per qualche giorno, messa online.</p><em>Prova: la consegna, con le istruzioni.</em></li>
+</ol>
+<div class="price">
+<div class="big num">4.800 €</div>
+<div><p>La prima versione, come l’avete provata qui. Acconto del 25% (1.200 €) all’avvio, il resto alla consegna. È una proposta: la confermo dopo aver letto il resto del vostro elenco.</p><p>A parte, intestati a voi: dominio, hosting e database.</p></div>
+</div>
+</div></section>
+
+<section class="k-sec" style="background:var(--bianco)"><div class="k-wrap g g12">
+<div><h2 class="k-h2">Le domande di chi deve venderla.</h2></div>
+<div class="k-faq">
+<details><summary>Di chi è il codice?</summary><p>Vostro. Sta in un archivio intestato a voi dal primo giorno, con le istruzioni per farlo girare anche senza di noi.</p></details>
+<details><summary>Dove stanno i dati dei ristoranti?</summary><p>In un database in Europa, intestato a voi. Ogni riga porta il codice del suo ristorante e le regole di accesso stanno nel database stesso.</p></details>
+<details><summary>Quanto costa tenerla in piedi?</summary><p>Hosting e database si pagano a consumo e all’inizio costano poco: con i primi ristoranti di solito restano sotto i 50 € al mese. Assistenza e nuove funzioni, se le volete da noi, si concordano a parte.</p></details>
+<details><summary>Quando si collegano i pagamenti?</summary><p>Nel secondo passo: abbonamenti pagati con carta ogni mese e sospensione se un pagamento non va. Nella prima versione piano e stato si segnano dal pannello centrale.</p></details>
+<details><summary>Il vostro elenco ha altre voci: entrano?</summary><p>Il testo pubblico si ferma a «più utenti con dati separati». Mandateci il resto: vi diciamo cosa entra nelle cinque settimane e cosa conviene spostare.</p></details>
+<details><summary>Si usa dal telefono?</summary><p>Sì, dal browser del telefono o del tablet in sala, senza scaricare niente.</p></details>
+</div>
+</div></section>
+
+<section class="k-sec"><div class="k-wrap fin">
+<h2 class="k-h2">Mandateci il resto dell’elenco.</h2>
+<p class="k-lead">Rispondete nella chat di Addency con le voci che mancano: torniamo con la prima versione divisa settimana per settimana.</p>
+<div class="k-btns" style="margin-top:24px"><a class="k-btn" href="#app" style="background:var(--notte);color:#fff;border-color:var(--notte)">Tornate all’applicazione</a><a class="k-btn ghost" href="#separati">Rifate la prova dei dati</a></div>
+</div></section>
+</main>
+
+<footer class="u-end">
+<div class="u-end__in">
+<div class="u-end__m"><i></i>umbra</div>
+<h2>Una piattaforma da vendere ai ristoranti si prova prima di scriverla.</h2>
+<ul>
+<li><b>Si vede prima di firmare</b>I tre pannelli già navigabili, con ristoranti di prova.</li>
+<li><b>Dati separati dal primo giorno</b>La regola sta nel database, non in un controllo della pagina.</li>
+<li><b>Il vostro marchio</b>Nome e colore su pannelli, accesso e menù pubblico.</li>
+<li><b>Fasi che si provano</b>Cinque settimane, una cosa alla volta, ognuna provata prima della successiva.</li>
+</ul>
+<div class="u-end__f"><span>Anteprima preparata da Umbra per la vostra richiesta su Addency. Ristoranti, persone, piatti, prezzi, piani e date sono esempi; prezzo e tempi sono una proposta.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+</div>
+</footer>
+
+<nav class="dock" aria-label="Azioni rapide"><a href="#app">L’applicazione</a><a class="p" href="#prezzo">Quanto costa</a></nav>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script>
+(function(){
+var $=K.$,$$=K.$$,esc=K.esc;
+var BASE='https://umbra-agency.github.io/lead/addency-piattaforma-ristoranti/';
+var MON=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+var NOW=new Date();NOW.setHours(12,0,0,0);
+function plus(d){var x=new Date(NOW.getTime()+d*864e5);return x.getDate()+' '+MON[x.getMonth()]}
+function eur(n){var s=(Math.round(n*100)/100).toFixed(n%1?2:0).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(s[1]?','+s[1]:'')+' €'}
+var PLAN={base:{l:'Base',p:49},pro:{l:'Pro',p:89}};
+var ROLEW={titolare:'titolare',sala:'sala',cucina:'cucina'};
+function mk(id,n,c,plan,st,last,until,users,menu,res){var r={id:id,n:n,c:c,plan:plan,st:st,last:last,until:until,users:users.map(function(u){return{n:u[0],r:u[1]}}),menu:[],res:res.map(function(x){return{t:x[0],n:x[1],p:x[2],no:x[3]||''}})};
+menu.forEach(function(cat){cat[1].forEach(function(d){r.menu.push({c:cat[0],n:d[0],p:d[1],off:!!d[2]})})});return r}
+var R=[
+mk('nella','Trattoria Da Nella','Bologna','pro','attivo','oggi alle 11:42','',[['Nella Fabbri','titolare'],['Giulia Neri','sala'],['Marco Sala','sala'],['Piero Gatti','cucina']],
+[['Antipasti',[['Tagliere di salumi e crescentine',14],['Tigelle con squacquerone',9]]],['Primi',[['Tagliatelle al ragù',13],['Tortellini in brodo',15,1],['Passatelli asciutti',12]]],['Secondi',[['Cotoletta alla bolognese',18],['Friggione con salsiccia',14]]],['Dolci',[['Zuppa inglese',6],['Torta di riso',5]]]],
+[['12:30','Bianchi',4],['13:00','Ferri',2,'tavolo vicino alla finestra'],['20:00','Costa',6,'un seggiolone'],['20:30','Lodi',2],['21:00','Martini',3,'senza glutine']]),
+mk('grappolo','Osteria Il Grappolo','Verona','base','attivo','ieri alle 23:10','',[['Luca Benedetti','titolare'],['Sara Righi','sala'],['Ivo Zanella','cucina']],
+[['Antipasti',[['Polenta e sopressa',9]]],['Primi',[['Risotto all’Amarone',16],['Bigoli all’anatra',14]]],['Secondi',[['Pastissada de caval',19],['Bollito con pearà',18]]],['Dolci',[['Pandoro della casa',6]]]],
+[['19:30','Vinco',4],['20:15','Agostini',2],['21:00','Pellegrini',5,'compleanno']]),
+mk('forno','Pizzeria Forno 47','Napoli','pro','attivo','oggi alle 10:15','',[['Gennaro Esposito','titolare'],['Anna Russo','sala'],['Ciro Amato','sala'],['Rosa De Luca','sala'],['Salvatore Greco','cucina']],
+[['Fritti',[['Frittatina di pasta',4],['Crocchè',3]]],['Pizze',[['Margherita',7],['Marinara',6],['Salsiccia e friarielli',10,1],['Provola e pepe',9]]],['Dolci',[['Babà',5]]]],
+[['19:30','Caputo',8,'due bambini'],['20:00','Ferrara',4],['20:30','Marino',2],['21:15','Coppola',6]]),
+mk('lungolago','Bistrot Lungolago','Como','base','prova','oggi alle 09:03',plus(10),[['Elena Brambilla','titolare'],['Davide Colombo','sala']],
+[['Dal lago',[['Missoltini con polenta',14],['Risotto al pesce persico',17]]],['Dolci',[['Torta di pane',6]]]],
+[['13:00','Galli',2]]),
+mk('pergola','Ristorante La Pergola','Lecce','pro','attivo','7 dicembre','',[['Antonio Quarta','titolare'],['Chiara Leo','sala'],['Fabio Carlà','sala'],['Lucia Pati','sala'],['Mimmo Rizzo','cucina'],['Teresa Longo','cucina']],
+[['Antipasti',[['Pittule',6],['Rustico leccese',4]]],['Primi',[['Orecchiette alle cime di rapa',12],['Ciceri e tria',13]]],['Secondi',[['Polpo alla pignata',18]]],['Dolci',[['Pasticciotto',3]]]],
+[['13:00','Greco',5],['20:30','Morciano',4],['21:00','Perrone',2]]),
+mk('kaiyo','Sushi Kaiyo','Milano','pro','sospeso','28 novembre','',[['Kenji Mori','titolare'],['Laura Villa','sala'],['Hiro Sato','cucina']],
+[['Crudi',[['Sashimi misto',22],['Tartare di tonno',16]]],['Caldi',[['Gyoza',8],['Ramen tonkotsu',15]]]],
+[['20:00','Rota',2]]),
+mk('querce','Agriturismo Le Querce','Siena','base','attivo','6 dicembre','',[['Paola Bindi','titolare'],['Neri Bindi','sala']],
+[['Antipasti',[['Crostini toscani',8]]],['Primi',[['Pici all’aglione',12],['Ribollita',10]]],['Secondi',[['Peposo',17]]]],
+[['13:00','Fani',6],['13:30','Corsi',3]]),
+mk('garibaldi','Caffè Garibaldi','Torino','base','prova','oggi alle 08:47',plus(13),[['Matilde Ferrero','titolare'],['Ale Gallo','sala']],
+[['Colazione',[['Bicerin',5],['Brioche',2]]],['Pranzo',[['Vitello tonnato',12],['Agnolotti del plin',13]]]],
+[])
+];
+var S={role:'startup',cur:'nella',view:'central',tab:'oggi',wiz:null,brand:'',col:0,newId:null,lab:null};
+var COLS=[['Mirtillo','#3b4fd1'],['Salvia','#2e7d6b'],['Corallo','#c94f3a'],['Prugna','#7a3b69']];
+function byId(id){for(var i=0;i<R.length;i++)if(R[i].id===id)return R[i];return null}
+function cur(){return byId(S.cur)||R[0]}
+function bname(){return S.brand.trim()}
+function bshow(){return bname()||'Il vostro marchio'}
+function initials(){var b=bname();if(!b)return '';var w=b.replace(/[’']/g,' ').split(/\s+/).filter(function(x){return /[A-Za-zÀ-ÿ0-9]/.test(x)});return ((w[0]||'')[0]||'').toUpperCase()+((w[1]||'')[0]||'').toUpperCase()}
+function slug(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'')||'vostromarchio'}
+function rslug(r){return r.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function monoHTML(){var i=initials();return '<span class="mono-b'+(i?'':' ph')+'" aria-hidden="true">'+esc(i)+'</span>'}
+function bnameHTML(){return bname()?esc(bname()):'<span class="ph-t">Il vostro marchio</span>'}
+function stHTML(r){var w={attivo:'Attivo',prova:'In prova',sospeso:'Sospeso'}[r.st];return '<span class="st '+r.st+'"><i></i>'+w+'</span>'+(r.st==='prova'&&r.until?'<small class="until">fino al '+esc(r.until)+'</small>':'')}
+function me(){var r=cur();if(S.role==='startup')return 'Marta Conti, la startup';if(S.role==='titolare'){var t=r.users.filter(function(u){return u.r==='titolare'})[0];return (t?t.n:'Titolare')+', titolare'}var s=r.users.filter(function(u){return u.r==='sala'})[0];return (s?s.n:'Cameriere di prova')+', sala'}
+function ro(){return cur().st==='sospeso'}
+/* QR */
+var QRC={};
+function qr(id){if(QRC[id])return QRC[id];var url=BASE+'?menu='+id,s='';
+if(typeof qrcode==='function'){var q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),d='';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';s='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" role="img" aria-label="QR del menù pubblico"><path d="'+d+'" fill="#13203b"/></svg>'}
+return QRC[id]=s}
+/* menù pubblico */
+function pub(r,small){var h='<div class="phone"'+(small?' style="max-width:260px"':'')+'><div class="ph-h"><b>'+esc(r.n)+'</b><span>'+esc(r.c)+'</span></div><div class="ph-b">';
+if(r.st==='sospeso')h+='<div class="soon"><b>Torniamo presto.</b><br>Il menù non è disponibile in questo momento.</div>';
+else if(!r.menu.length)h+='<div class="soon">Il menù arriva a breve.</div>';
+else{var cats=[];r.menu.forEach(function(d){if(cats.indexOf(d.c)<0)cats.push(d.c)});cats.forEach(function(c){h+='<h5>'+esc(c)+'</h5>';r.menu.forEach(function(d){if(d.c!==c)return;h+='<p'+(d.off?' class="off"':'')+'><span>'+esc(d.n)+(d.off?'<small>Finito per oggi</small>':'')+'</span><span class="num">'+eur(d.p)+'</span></p>'})})}
+return h+'</div><div class="ph-f">Menù con '+(bname()?esc(bname()):'<span class="ph-t">il vostro marchio</span>')+'</div></div>'}
+/* pannelli */
+function central(){var a=R.filter(function(r){return r.st==='attivo'}),p=R.filter(function(r){return r.st==='prova'}),o=R.filter(function(r){return r.st==='sospeso'});
+var tot=a.reduce(function(s,r){return s+PLAN[r.plan].p},0),pt=p.reduce(function(s,r){return s+PLAN[r.plan].p},0);
+var h='<div class="bar"><div><b class="num">'+R.length+'</b><span>ristoranti</span></div><div><b class="num">'+a.length+'</b><span>attivi</span></div><div><b class="num">'+p.length+'</b><span>in prova</span></div><div><b class="num">'+o.length+'</b><span>sospesi</span></div><div class="tot"><b class="num">'+eur(tot)+'</b><span>abbonamenti del mese, dagli attivi'+(pt?'. Le prove, quando finiscono: +'+eur(pt):'')+'</span></div></div>';
+h+=S.wiz?wiz():'<div class="hd"><h3>I vostri ristoranti</h3><button type="button" class="bt z" data-act="wiz-open">Nuovo ristorante</button><p>Piano Base 49 € al mese, Pro 89 € al mese: prezzi d’esempio. «Entra come» apre il pannello del ristorante, come lo vede il titolare.</p></div>';
+h+='<div class="tb"><div class="row th"><div>Ristorante</div><div>Piano</div><div>Stato</div><div>Utenti</div><div>Ultimo accesso</div><div></div></div>';
+R.forEach(function(r){h+='<div class="row'+(r.id===S.newId?' new':'')+'"><div class="c-n"><b>'+esc(r.n)+'</b><span>'+esc(r.c)+'</span></div>'
++'<div><span class="lbl">Piano</span><select data-act="plan" data-v="'+r.id+'" aria-label="Piano di '+esc(r.n)+'">'+['base','pro'].map(function(k){return '<option value="'+k+'"'+(r.plan===k?' selected':'')+'>'+PLAN[k].l+', '+PLAN[k].p+' €</option>'}).join('')+'</select></div>'
++'<div><span class="lbl">Stato</span>'+stHTML(r)+'</div><div><span class="lbl">Utenti</span><span class="num">'+r.users.length+'</span></div><div><span class="lbl">Ultimo accesso</span>'+esc(r.last)+'</div>'
++'<div class="c-a"><button type="button" class="bt p" data-act="enter" data-v="'+r.id+'">Entra come</button><button type="button" class="bt'+(r.st==='sospeso'?'':' r')+'" data-act="susp" data-v="'+r.id+'">'+(r.st==='sospeso'?'Riattiva':'Sospendi')+'</button></div></div>'});
+return h+'</div>'}
+function wiz(){var w=S.wiz,h='<div class="wiz" role="group" aria-labelledby="wzt"><div class="hd" style="margin:0"><h3 id="wzt">Nuovo ristorante</h3><span class="k-note">Passo '+w.step+' di 3</span></div><div class="steps" aria-hidden="true"><i class="on"></i><i'+(w.step>1?' class="on"':'')+'></i><i'+(w.step>2?' class="on"':'')+'></i></div>';
+if(w.step===1)h+='<div class="fl two"><label><span class="k-lab">Nome del ristorante</span><input class="k-in" id="wn" data-w="n" maxlength="48" value="'+esc(w.n)+'" placeholder="Per esempio: Trattoria del Ponte"></label><label><span class="k-lab">Città</span><input class="k-in" id="wc" data-w="c" maxlength="32" value="'+esc(w.c)+'" placeholder="Per esempio: Mantova"></label></div>';
+if(w.step===2)h+='<p class="k-lab">Piano</p><div class="k-chips">'+['base','pro'].map(function(k){return '<button type="button" class="k-chip" data-act="wiz-plan" data-v="'+k+'" aria-pressed="'+(w.plan===k)+'">'+PLAN[k].l+'<small>'+PLAN[k].p+' € al mese</small></button>'}).join('')+'</div><p class="k-note" style="margin-top:10px">Parte in prova per 14 giorni, fino al '+plus(14)+': l’abbonamento si conta dal giorno dopo.</p>';
+if(w.step===3)h+='<div class="fl two"><label><span class="k-lab">Primo utente: nome e cognome</span><input class="k-in" id="wo" data-w="o" maxlength="40" value="'+esc(w.o)+'" placeholder="Il titolare"></label><label><span class="k-lab">La sua email</span><input class="k-in" id="wm" data-w="m" type="email" maxlength="60" value="'+esc(w.m)+'" placeholder="nome@ristorante.it"></label></div><p class="k-note" style="margin-top:8px">Entra come titolare e riceve l’invito per scegliere la sua password. Qui non parte nessuna email.</p>';
+h+='<p class="err" id="werr" aria-live="polite">'+esc(w.err||'')+'</p><div class="acts">'+(w.step>1?'<button type="button" class="bt" data-act="wiz-prev">Indietro</button>':'')+(w.step<3?'<button type="button" class="bt p" data-act="wiz-next">Avanti</button>':'<button type="button" class="bt z" data-act="wiz-create">Crea il ristorante</button>')+'<button type="button" class="bt" data-act="wiz-cancel">Annulla</button></div></div>';return h}
+function restaurant(){var r=cur(),cam=S.role==='cameriere',RO=ro(),h='';
+if(S.role==='startup')h+='<div class="ban as"><p>Siete dentro <b>'+esc(r.n)+'</b> per assistenza: vedete quello che vede il titolare. L’accesso resta registrato, con il vostro nome e l’ora.</p><button type="button" class="bt" data-act="back">Torna al pannello centrale</button></div>';
+if(RO)h+='<div class="ban off"><p><b>Abbonamento sospeso.</b> Il pannello è in sola lettura e il menù pubblico dice «Torniamo presto». Si riattiva dal pannello centrale.</p></div>';
+var T=[['oggi','Oggi'],['menu','Menù'],['pren','Prenotazioni']];if(!cam)T.push(['utenti','Utenti']);
+if(cam&&S.tab==='utenti')S.tab='oggi';
+h+='<div class="tabs" role="group" aria-label="Sezioni del pannello">'+T.map(function(t){return '<button type="button" data-act="tab" data-v="'+t[0]+'" aria-pressed="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join('')+(cam?'<span class="tnote">Utenti e abbonamento non si vedono con il ruolo sala.</span>':'<span class="tnote">Piano '+PLAN[r.plan].l+', '+PLAN[r.plan].p+' € al mese. '+stHTML(r)+'</span>')+'</div>';
+if(S.tab==='oggi'){var cop=r.res.reduce(function(s,x){return s+x.p},0),fin=r.menu.filter(function(d){return d.off});
+h+='<div class="bar"><div><b class="num">'+r.res.length+'</b><span>prenotazioni di oggi</span></div><div><b class="num">'+cop+'</b><span>coperti</span></div><div><b class="num">'+fin.length+'</b><span>piatti finiti</span></div></div><div class="oggi"><div><h3 class="k-h3">La sala di oggi</h3>'+(r.res.length?resList(r):'<p class="empty">Nessuna prenotazione per oggi. <button type="button" class="bt" data-act="tab" data-v="pren">Aggiungete la prima</button></p>')+'</div><div><h3 class="k-h3">Finiti per oggi</h3>'+(fin.length?fin.map(function(d){return '<div class="li-r" style="grid-template-columns:minmax(0,1fr) auto"><b>'+esc(d.n)+'</b><span class="pp">'+esc(d.c)+'</span></div>'}).join(''):'<p class="empty">Niente: c’è tutto quello che è in menù.</p>')+'<p class="k-note" style="margin-top:10px">Si segnano dalla scheda Menù e spariscono dal menù pubblico in un attimo.</p></div></div>'}
+if(S.tab==='menu'){h+='<div class="mn"><div>';
+if(!r.menu.length)h+='<p class="empty">Il menù è vuoto. '+(cam?'Lo compila il titolare.':'Aggiungete il primo piatto qui sotto.')+'</p>';
+var cats=[];r.menu.forEach(function(d){if(cats.indexOf(d.c)<0)cats.push(d.c)});
+cats.forEach(function(c){h+='<div class="cat"><h4>'+esc(c)+'</h4>';r.menu.forEach(function(d,i){if(d.c!==c)return;h+='<div class="dish'+(d.off?' off':'')+'"><span class="dn">'+esc(d.n)+'</span><span class="dp num">'+eur(d.p)+'</span><button type="button" class="sw" role="switch" aria-checked="'+d.off+'" data-act="off" data-v="'+i+'"'+(RO?' disabled':'')+' aria-label="Finito per oggi: '+esc(d.n)+'"><i></i><span class="sw-t">'+(d.off?'Finito':'Disponibile')+'</span></button></div>'});h+='</div>'});
+if(cam)h+='<p class="k-note" style="margin-top:12px">Con il ruolo sala si segna solo «finito per oggi»: menù e prezzi li cambia il titolare.</p>';
+else h+='<div class="add"><h4>Aggiungete un piatto</h4><div class="fl"><label><span class="k-lab">Nome del piatto</span><input class="k-in" id="dn" maxlength="48"'+(RO?' disabled':'')+'></label><div class="fl two"><label><span class="k-lab">Categoria</span><input class="k-in" id="dc" maxlength="24" list="dcl" value="'+esc(cats[0]||'Primi')+'"'+(RO?' disabled':'')+'><datalist id="dcl">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></label><label><span class="k-lab">Prezzo in euro</span><input class="k-in" id="dp" inputmode="decimal" maxlength="6" placeholder="12"'+(RO?' disabled':'')+'></label></div></div><p class="err" id="derr" aria-live="polite"></p><div class="acts" style="margin-top:6px"><button type="button" class="bt p" data-act="dish-add"'+(RO?' disabled':'')+'>Aggiungi al menù</button></div></div>';
+h+='</div><div>'+pub(r)+'<div class="qr">'+qr(r.id)+'<p>Il QR da mettere sui tavoli. Inquadratelo: apre questa anteprima sul menù di '+esc(r.n)+'.</p></div></div></div>'}
+if(S.tab==='pren'){h+='<div class="oggi"><div><h3 class="k-h3">Prenotazioni di oggi</h3>'+(r.res.length?resList(r):'<p class="empty">Ancora nessuna.</p>')+'</div><div class="add" style="margin-top:0"><h4>Nuova prenotazione</h4><div class="fl"><label><span class="k-lab">A che nome</span><input class="k-in" id="pn" maxlength="32"'+(RO?' disabled':'')+'></label><div class="fl two"><label><span class="k-lab">Ora</span><select class="k-in" id="pt"'+(RO?' disabled':'')+'>'+TIMES.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></label><label><span class="k-lab">Persone</span><input class="k-in" id="pp" type="number" min="1" max="30" value="2"'+(RO?' disabled':'')+'></label></div><label><span class="k-lab">Note (facoltative)</span><input class="k-in" id="pno" maxlength="60" placeholder="Un seggiolone, un’allergia"'+(RO?' disabled':'')+'></label></div><p class="err" id="perr" aria-live="polite"></p><div class="acts" style="margin-top:6px"><button type="button" class="bt p" data-act="res-add"'+(RO?' disabled':'')+'>Aggiungi la prenotazione</button></div></div></div>'}
+if(S.tab==='utenti'){h+='<div class="oggi"><div><h3 class="k-h3">Chi lavora qui</h3><div class="users">'+r.users.map(function(u){return '<div class="u"><b>'+esc(u.n)+(u.isNew?'<em>invitato</em>':'')+'</b><span>'+ROLEW[u.r]+'</span></div>'}).join('')+'</div><div class="add"><h4>Aggiungete una persona</h4><div class="fl two"><label><span class="k-lab">Nome e cognome</span><input class="k-in" id="un" maxlength="40"'+(RO?' disabled':'')+'></label><label><span class="k-lab">Ruolo</span><select class="k-in" id="ur"'+(RO?' disabled':'')+'><option value="sala">sala</option><option value="cucina">cucina</option></select></label></div><p class="err" id="uerr" aria-live="polite"></p><div class="acts" style="margin-top:6px"><button type="button" class="bt p" data-act="user-add"'+(RO?' disabled':'')+'>Invita</button></div></div></div><div><h3 class="k-h3">Chi fa cosa</h3><table class="perm"><thead><tr><th scope="col">Azione</th><th scope="col">Titolare</th><th scope="col">Sala</th><th scope="col">Cucina</th></tr></thead><tbody>'+PERM.map(function(p){return '<tr><th scope="row" style="font-weight:500;color:var(--notte)">'+p[0]+'</th>'+p.slice(1).map(function(v){return '<td class="'+(v?'y':'n')+'">'+(v?'sì':'no')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><p class="k-note" style="margin-top:10px">Nessun ruolo vede altri ristoranti. Il pannello centrale lo vedete solo voi.</p></div></div>'}
+return h}
+var PERM=[['Vedere la sala di oggi',1,1,1],['Aggiungere prenotazioni',1,1,0],['Segnare un piatto finito',1,1,1],['Cambiare menù e prezzi',1,0,0],['Gestire gli utenti',1,0,0],['Vedere l’abbonamento',1,0,0]];
+var TIMES=[];[12,13,14,19,20,21,22].forEach(function(h){TIMES.push(h+':00');TIMES.push(h+':30')});
+function resList(r){return r.res.map(function(x){return '<div class="li-r"><span class="t">'+esc(x.t)+'</span><b>'+esc(x.n)+'</b><span class="pp">'+x.p+(x.p===1?' persona':' persone')+'</span>'+(x.no?'<em>'+esc(x.no)+'</em>':'')+'</div>'}).join('')}
+var LINE={startup:'<b>Potete:</b> vedere tutti i ristoranti, aprirne di nuovi, cambiare piano, sospendere e riattivare, entrare in un ristorante per assistenza. <b>Da sapere:</b> ogni volta che entrate in un ristorante resta scritto chi e quando.',
+titolare:'<b>Potete:</b> tutto sul vostro ristorante: sala di oggi, menù e prezzi, prenotazioni, utenti, abbonamento. <b class="no">Non potete:</b> vedere gli altri ristoranti né il pannello centrale.',
+cameriere:'<b>Potete:</b> vedere la sala di oggi, aggiungere prenotazioni, segnare un piatto come finito. <b class="no">Non potete:</b> cambiare menù e prezzi, vedere utenti e abbonamento, vedere altri ristoranti.'};
+function render(){var a=document.activeElement,win=$('#win'),key=null;if(a&&win.contains(a))key=a.id?'#'+a.id:(a.getAttribute('data-act')?'[data-act="'+a.getAttribute('data-act')+'"]'+(a.getAttribute('data-v')!==null?'[data-v="'+a.getAttribute('data-v')+'"]':''):null);
+var r=cur(),inRest=S.view==='rest'||S.role!=='startup';
+$('#addr').innerHTML='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'+esc('app.'+slug(bname())+'.it/'+(inRest?rslug(r)+'/'+({oggi:'oggi',menu:'menu',pren:'prenotazioni',utenti:'utenti'}[S.tab]):'centrale'));
+$('#apph').innerHTML=monoHTML()+'<span class="ap-n">'+bnameHTML()+'</span><span class="ap-c">'+(inRest?esc(r.n)+', '+esc(r.c):'Pannello centrale')+'</span><span class="ap-u">'+esc(me())+'</span>';
+$('#appb').innerHTML=inRest?restaurant():central();
+$$('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-role')===S.role))});
+$('#roleLine').innerHTML=LINE[S.role]+(S.role!=='startup'?' Siete '+(S.role==='titolare'?'il titolare':'in sala')+' di <b>'+esc(r.n)+'</b>: per cambiare ristorante, dal pannello centrale usate «Entra come».':'');
+if(key){var n=win.querySelector(key);if(n&&!n.disabled)n.focus({preventScroll:true})}
+lab();brand()}
+/* azioni */
+function act(k,v,el){var r=cur();
+if(k==='enter'){S.cur=v;S.view='rest';S.tab='oggi';byId(v).last='adesso';S.newId=null;render();$('#win').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+if(k==='back'){S.view='central';render();return}
+if(k==='susp'){var x=byId(v);if(x.st==='sospeso'){x.st='attivo';K.toast(x.n+' è di nuovo attivo: pannello e menù pubblico tornano come prima.')}else{x.st='sospeso';K.toast(x.n+' è sospeso: entrateci per vedere che cosa cambia.')}render();return}
+if(k==='wiz-open'){S.wiz={step:1,n:'',c:'',plan:'base',o:'',m:'',err:''};render();var f=$('#wn');if(f)f.focus();return}
+if(k==='wiz-cancel'){S.wiz=null;render();return}
+if(k==='wiz-plan'){S.wiz.plan=v;render();return}
+if(k==='wiz-prev'){S.wiz.step--;S.wiz.err='';render();return}
+if(k==='wiz-next'){var w=S.wiz;if(w.step===1){if(!w.n.trim()){w.err='Scrivete il nome del ristorante.';render();$('#wn').focus();return}if(!w.c.trim()){w.err='Scrivete la città.';render();$('#wc').focus();return}}w.err='';w.step++;render();var b=$('#appb [data-act="wiz-plan"]')||$('#wo');if(b)b.focus();return}
+if(k==='wiz-create'){var w2=S.wiz;if(!w2.o.trim()){w2.err='Scrivete il nome del primo utente.';render();$('#wo').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(w2.m.trim())){w2.err='Controllate l’email: manca qualcosa.';render();$('#wm').focus();return}
+var id='r'+Date.now();R.push({id:id,n:w2.n.trim(),c:w2.c.trim(),plan:w2.plan,st:'prova',last:'mai',until:plus(14),users:[{n:w2.o.trim(),r:'titolare',isNew:1}],menu:[],res:[]});S.newId=id;S.wiz=null;render();K.toast('Creato: '+w2.n.trim()+'. È in prova fino al '+plus(14)+'.');var nb=$('#appb [data-act="enter"][data-v="'+id+'"]');if(nb)nb.focus();return}
+if(k==='tab'){S.tab=v;render();return}
+if(k==='off'){if(ro())return;var d=r.menu[+v];d.off=!d.off;render();K.toast(d.off?d.n+': finito per oggi. Dal menù pubblico è già barrato.':d.n+': di nuovo disponibile.');return}
+if(k==='dish-add'){var dn=$('#dn').value.trim(),dc=$('#dc').value.trim()||'Altro',dp=parseFloat(($('#dp').value||'').replace(',','.'));if(!dn){$('#derr').textContent='Scrivete il nome del piatto.';$('#dn').focus();return}if(!(dp>0&&dp<1000)){$('#derr').textContent='Scrivete il prezzo, per esempio 12 oppure 12,50.';$('#dp').focus();return}
+r.menu.push({c:dc,n:dn,p:Math.round(dp*100)/100,off:false});render();K.toast(dn+' è nel menù, anche in quello pubblico.');var f2=$('#dn');if(f2)f2.focus();return}
+if(k==='res-add'){var pn=$('#pn').value.trim(),pt=$('#pt').value,pp=parseInt($('#pp').value,10),no=$('#pno').value.trim();if(!pn){$('#perr').textContent='Scrivete a che nome.';$('#pn').focus();return}if(!(pp>=1&&pp<=30)){$('#perr').textContent='Le persone vanno da 1 a 30.';$('#pp').focus();return}
+r.res.push({t:pt,n:pn,p:pp,no:no});r.res.sort(function(a,b){return a.t.length-b.t.length||a.t.localeCompare(b.t)});render();K.toast('Prenotazione aggiunta: '+pn+', '+pp+(pp===1?' persona':' persone')+' alle '+pt+'.');return}
+if(k==='user-add'){var un=$('#un').value.trim(),ur=$('#ur').value;if(!un){$('#uerr').textContent='Scrivete nome e cognome.';$('#un').focus();return}r.users.push({n:un,r:ur,isNew:1});render();K.toast(un+' è invitato con il ruolo '+ur+'.');return}}
+var win=$('#win');
+win.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.disabled)return;act(b.getAttribute('data-act'),b.getAttribute('data-v'),b)});
+win.addEventListener('change',function(e){var s=e.target;if(s.getAttribute('data-act')==='plan'){var r=byId(s.getAttribute('data-v'));r.plan=s.value;render();K.toast(r.n+': piano '+PLAN[r.plan].l+', '+PLAN[r.plan].p+' € al mese.')}});
+win.addEventListener('input',function(e){var w=e.target.getAttribute('data-w');if(w&&S.wiz)S.wiz[w]=e.target.value});
+win.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){var f=e.target.closest('.add,.wiz');if(f){var b=f.querySelector('.bt.p:not([disabled]),.bt.z:not([disabled])');if(b){e.preventDefault();b.click()}}}});
+$$('[data-role]').forEach(function(b){b.addEventListener('click',function(){S.role=b.getAttribute('data-role');S.wiz=null;if(S.role==='startup')S.view='central';else S.view='rest';if(S.role==='cameriere'&&S.tab==='utenti')S.tab='oggi';render()})});
+/* prova dei dati separati */
+function lab(){var r=cur(),others=R.filter(function(x){return x.id!==r.id});if(!S.lab||S.lab.cur!==r.id)S.lab={cur:r.id,tgt:others[0].id,out:''};
+var who=S.role==='cameriere'?me():(r.users.filter(function(u){return u.r==='titolare'})[0]||{n:'Titolare'}).n+', titolare';
+var h='<p class="who2">Siete <b>'+esc(who)+'</b> di <b>'+esc(r.n)+'</b>.'+(S.role==='startup'?' La prova si fa da dentro un ristorante: vi mettiamo nei panni del suo titolare.':'')+'</p><label><span class="k-lab">Provate ad aprire le prenotazioni di</span><select id="lt">'+others.map(function(x){return '<option value="'+x.id+'"'+(x.id===S.lab.tgt?' selected':'')+'>'+esc(x.n)+', '+esc(x.c)+'</option>'}).join('')+'</select></label><div class="acts"><button type="button" class="bt z" id="lgo">Aprite le sue prenotazioni</button><button type="button" class="bt" id="lme">E le vostre?</button></div><div class="log" id="llog" aria-live="polite">'+(S.lab.out||'<span class="k">In attesa</span>scegliete un ristorante e premete il bottone.')+'</div><p class="verdict '+(S.lab.v||'')+'" id="lver">'+(S.lab.vt||'')+'</p>';
+$('#lab').innerHTML=h;
+$('#lt').onchange=function(){S.lab.tgt=this.value;S.lab.out='';S.lab.v='';S.lab.vt='';lab()};
+$('#lgo').onclick=function(){var t=byId(S.lab.tgt);S.lab.out='<span class="k">Richiesta</span>prenotazioni di oggi<br><span class="k">Ristorante</span>'+esc(t.n)+'<br><span class="k">Chi chiede</span>'+esc(who)+', '+esc(r.n)+'<br><span class="k">Regola</span>solo righe di «'+esc(rslug(r))+'»<br><span class="k">Risposta</span><span class="bad">0 righe</span>';S.lab.v='bad';S.lab.vt='Non è il vostro ristorante.';lab();$('#lgo').focus()};
+$('#lme').onclick=function(){S.lab.out='<span class="k">Richiesta</span>prenotazioni di oggi<br><span class="k">Ristorante</span>'+esc(r.n)+'<br><span class="k">Chi chiede</span>'+esc(who)+'<br><span class="k">Regola</span>solo righe di «'+esc(rslug(r))+'»<br><span class="k">Risposta</span><span class="good">'+r.res.length+(r.res.length===1?' riga':' righe')+'</span>'+(r.res.length?'<br><span class="k">Prima</span>'+esc(r.res[0].t+' '+r.res[0].n):'');S.lab.v='good';S.lab.vt='Le vostre sì, tutte.';lab();$('#lme').focus()}}
+/* marchio */
+function brand(){var i=initials(),bn=bnameHTML();
+$$('[data-mono]').forEach(function(m){m.textContent=i;m.classList.toggle('ph',!i)});
+$$('[data-bname]').forEach(function(b){b.textContent=bshow();b.classList.toggle('ph-t',!bname())});
+var hm=$('[data-hmono]');if(hm)hm.textContent=i;
+$('#mkh').innerHTML=monoHTML()+'<span class="ap-n">'+bn+'</span><span class="ap-c">Pannello centrale</span>';
+$('#mkl').innerHTML=monoHTML()+'<b>'+bn+'</b><span>Il gestionale del vostro ristorante</span><div class="fk">Email</div><div class="fk">Password</div><div class="go">Entra</div>';
+$('#mkm').innerHTML=pub(cur(),1)}
+function setBrand(){document.documentElement.style.setProperty('--brand',COLS[S.col][1]);$('#cols').innerHTML=COLS.map(function(c,i){return '<button type="button" data-col="'+i+'" aria-pressed="'+(i===S.col)+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>'}).join('')}
+$('#cols').addEventListener('click',function(e){var b=e.target.closest('[data-col]');if(!b)return;S.col=+b.getAttribute('data-col');setBrand();render();var n=$('#cols [data-col="'+S.col+'"]');if(n)n.focus()});
+$('#bn').addEventListener('input',function(){S.brand=this.value.slice(0,40);render()});
+/* hero: otto stanze */
+(function(){var L='',G='',names=['Da Nella','Il Grappolo','Forno 47','Lungolago','La Pergola','Kaiyo','Le Querce','Garibaldi'];names.forEach(function(n,i){var col=i%4,row=Math.floor(i/4),x=14+col*126,y=150+row*104,cx=x+55;
+L+='<path class="ln2" style="--i:'+i+'" d="M260 76 C260 '+(108+row*10)+' '+cx+' '+(110+row*8)+' '+cx+' '+y+'"/>';
+var st=i===5?'#b1281f':(i===3||i===7?'#9a5a00':'#1d7a4c');
+G+='<g class="room" style="--i:'+i+'"><rect x="'+x+'" y="'+y+'" width="110" height="80" rx="10" fill="#fff" stroke="#13203b" stroke-width="2.5"/><circle cx="'+(x+16)+'" cy="'+(y+18)+'" r="5" fill="'+st+'"/><path d="M'+(x+86)+' '+(y+20)+'v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#56627a" stroke-width="1.6"/><rect x="'+(x+84)+'" y="'+(y+20)+'" width="14" height="10" rx="2" fill="#56627a"/><text x="'+(x+12)+'" y="'+(y+50)+'" fill="#13203b" font-weight="700" font-size="14">'+n+'</text><rect x="'+(x+12)+'" y="'+(y+60)+'" width="'+(40+i*7%40)+'" height="5" rx="2.5" fill="#e2e7ee"/></g>'});
+$('#hvl').innerHTML=L;$('#hvr').innerHTML=G})();
+/* avvio */
+var q=new URLSearchParams(location.search);if(q.get('nome')){S.brand=q.get('nome').slice(0,40);$('#bn').value=S.brand}
+var mq=q.get('menu');if(mq&&byId(mq)){S.role='titolare';S.cur=mq;S.view='rest';S.tab='menu';setTimeout(function(){$('#app').scrollIntoView({block:'start'})},1300)}
+setBrand();render();
+var dock=$('.dock');addEventListener('scroll',function(){var o=scrollY>innerHeight*.6;dock.classList.toggle('on',o);document.body.classList.toggle('dk',o)},{passive:true});
+})();
+</script>
+</body>
+</html>
