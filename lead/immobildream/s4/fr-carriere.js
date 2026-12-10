@@ -1,5 +1,6 @@
 /* Immobildream · Lavora con noi: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Il Dott. Roberto Carlino, Presidente di Immobildream, alla scrivania con la squadra al lavoro":"Roberto Carlino, président d'Immobildream, à son bureau avec l'équipe au travail",
 "Da 50 anni: è il marchio di Roberto Carlino, che in Italia conoscono tutti.":"Depuis 50 ans : c'est la marque de Roberto Carlino, que tout le monde connaît en Italie.",
 "Da quanto esiste Immobildream?":"Depuis quand Immobildream existe-t-il ?",
 "Nella sede di via Dora 2, nel quartiere Coppedè, con la tua postazione, l'ufficio e la segreteria.":"Au siège de la via Dora 2, dans le quartier Coppedè, avec votre poste de travail, le bureau et le secrétariat.",

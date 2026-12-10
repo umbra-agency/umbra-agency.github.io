@@ -1,5 +1,6 @@
 /* Immobildream · Lavora con noi: dizionario italiano → inglese (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Il Dott. Roberto Carlino, Presidente di Immobildream, alla scrivania con la squadra al lavoro":"Dr Roberto Carlino, President of Immobildream, at his desk with the team at work",
 "Da 50 anni: è il marchio di Roberto Carlino, che in Italia conoscono tutti.":"For 50 years: it is Roberto Carlino's brand, known to everyone in Italy.",
 "Da quanto esiste Immobildream?":"How long has Immobildream been around?",
 "Nella sede di via Dora 2, nel quartiere Coppedè, con la tua postazione, l'ufficio e la segreteria.":"At the head office in Via Dora 2, in the Coppedè district, with your own desk, the office and the front desk staff.",
