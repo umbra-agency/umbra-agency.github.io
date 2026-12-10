@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elisa Venturi · viaggi su misura</title>
+<meta name="description" content="Consulente di viaggi indipendente: ascolto, progetto e assistenza durante il viaggio. Raccontami il viaggio che sogni e ricevi una bozza di itinerario con il preventivo.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:Fraunces;src:url(../lib/fonts/fraunces-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../lib/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
+@font-face{font-family:Figtree;src:url(../lib/fonts/figtree-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+--night:#13293d;--night2:#1d3b55;--teal:#0f5c63;--sun:#f29e5c;--rose:#e8775f;--gold:#d9a441;--paper:#fcfbf9;--ink:#1c2433;--ink2:#3a4558;--gr:#677084;
+--bg:var(--paper);--fg:var(--ink);--mute:var(--gr);--line:rgba(28,36,51,.14);--soft:rgba(15,92,99,.07);--card:#fff;
+--acc:var(--teal);--acc-fg:#fff;--fh:Fraunces,Georgia,serif;--fb:Figtree,system-ui,sans-serif;--f-head:var(--fh);--f-body:var(--fb);--r:18px;--r-s:12px}
+body{font-size:17px}
+.k-h2{font:500 clamp(34px,4.8vw,60px)/1.04 var(--fh);letter-spacing:-.02em;font-variation-settings:"SOFT" 60}
+.k-h2 em{font-style:italic;color:var(--teal)}
+.k-h3{font:600 22px/1.2 var(--fh)}
+.k-sec{padding-block:clamp(64px,9vw,118px)}
+.k-btn{border-radius:999px}
+.k-chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.k-lead{color:var(--ink2)}
+.num{font-variant-numeric:tabular-nums}
+/* barra */
+.top{position:sticky;top:0;z-index:40;background:rgba(252,251,249,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .k-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--fg)}
+.brand svg{flex:none}
+.brand b{font:600 19px/1 var(--fh);white-space:nowrap}
+.brand small{display:block;font:500 12.5px/1.2 var(--fb);color:var(--mute);margin-top:3px}
+.top nav{display:flex;gap:22px;font-size:15px}
+.top nav a{color:var(--ink2);text-decoration:none}
+.top nav a:hover{color:var(--teal)}
+@media(max-width:999px){.top nav{display:none}}
+.top .k-btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
+@media(max-width:560px){.top .k-btn{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#13293d 0%,#24476a 46%,#d98b6a 82%,#f3b98a 100%);color:#fff}
+.hero .k-wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:clamp(56px,9vw,120px) clamp(220px,26vw,330px)}
+.hero h1{font:400 clamp(50px,8.6vw,118px)/.95 var(--fh);letter-spacing:-.035em;max-width:11ch;font-variation-settings:"SOFT" 100}
+.hero h1 em{font-style:italic;color:#ffd5ae}
+.hero h1{margin-bottom:20px}
+.hero .picks{margin-top:22px}.hero .k-btns{margin-top:18px}
+.step ul,.vs ul,.pl ul{list-style:disc}
+.hero p.lede{font-size:clamp(18px,1.8vw,21px);line-height:1.55;max-width:46ch;color:rgba(255,255,255,.88)}
+.hero .k-btns .k-btn{background:#fff;color:var(--night);border-color:#fff}
+.hero .k-btns .k-btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.picks button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:500 15px/1 var(--fb);cursor:pointer}
+.picks button:hover{background:rgba(255,255,255,.2)}
+.scene{position:absolute;inset:auto 0 0 0;height:clamp(240px,30vw,380px);z-index:1;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.js .scene .rise{transform:translateY(40px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1.2s;transition-delay:calc(var(--i,0)*140ms + .2s)}
+.js.is-in .scene .rise{transform:none;opacity:1}
+.js .scene .route{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.65,0,.35,1) .9s}
+.js.is-in .scene .route{stroke-dashoffset:0}
+/* dieci secondi */
+.ten{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--ink)}
+@media(min-width:860px){.ten{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ten div{padding:22px 0;border-bottom:1px solid var(--line)}
+@media(min-width:860px){.ten div{padding:26px 26px 28px 0;border-bottom:0}.ten div+div{padding-left:26px;border-left:1px solid var(--line)}}
+.ten dt{font:italic 500 19px/1.2 var(--fh);color:var(--teal);margin-bottom:8px}
+.ten dd{font-size:18px;line-height:1.5}
+/* come lavoro */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px;counter-reset:s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}}
+.step{position:relative;padding:28px 26px 30px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.step:nth-child(2){background:#f3f8f8}
+.step:nth-child(3){background:#fdf3ec}
+.step .n{font:300 64px/1 var(--fh);color:var(--teal);opacity:.85}
+.step h3{margin:14px 0 8px}
+.step p{color:var(--ink2);line-height:1.55}
+.step ul{margin:14px 0 0;padding-left:18px;color:var(--ink2);font-size:15.5px;line-height:1.55}
+/* viaggi su misura */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.trip{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,44px);margin-top:28px;align-items:start}
+@media(min-width:960px){.trip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.post{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(19,41,61,.45)}
+.post svg{width:100%;height:100%;display:block}
+.post .stamp{position:absolute;right:16px;top:16px;background:rgba(255,255,255,.92);color:var(--night);padding:8px 12px;border-radius:10px;font:600 14px/1.2 var(--fb)}
+.post .stamp b{display:block;font:500 22px/1.1 var(--fh)}
+.trip h3{font:500 clamp(28px,3.4vw,40px)/1.08 var(--fh);letter-spacing:-.015em}
+.trip .who{margin-top:10px;color:var(--ink2)}
+.days{margin:22px 0 0;padding:0;list-style:none;border-left:2px solid var(--teal)}
+.days li{position:relative;padding:0 0 16px 22px}
+.days li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--teal)}
+.days b{display:block;font:600 15px/1.3 var(--fb);color:var(--teal)}
+.days span{color:var(--ink2);line-height:1.5}
+.from{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
+.from strong{font:500 30px/1 var(--fh)}
+.from .k-btn{margin-left:auto}
+/* preventivo guidato */
+.plan{background:linear-gradient(180deg,#eef5f5 0%,#fcfbf9 100%)}
+.wiz{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.4vw,44px);margin-top:36px;align-items:start}
+@media(min-width:1040px){.wiz{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.draft{position:sticky;top:84px}}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.prog i.on{background:var(--teal)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.q{display:none}
+.q.on{display:block}
+.q h3{font:500 clamp(24px,2.8vw,32px)/1.15 var(--fh);margin-bottom:6px}
+.q .hint{color:var(--mute);font-size:15px;margin-bottom:18px}
+.dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.dest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dest button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:84px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer;font:600 16px/1.2 var(--fb);color:var(--fg)}
+.dest button small{font-weight:400;color:var(--mute);font-size:13.5px}
+.dest button[aria-pressed=true]{border-color:var(--teal);background:#eaf4f4;box-shadow:inset 0 0 0 1px var(--teal)}
+.dest button i{width:26px;height:26px;border-radius:50%;margin-bottom:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:640px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab{display:block;font:600 14.5px/1.3 var(--fb);margin-bottom:8px;color:var(--ink2)}
+.ppl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ppl small{display:block;color:var(--mute);font-size:13.5px}
+.rng{width:100%;accent-color:var(--teal);height:34px}
+.bud{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.bud b{font:500 34px/1 var(--fh)}
+.fit{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;font:600 14px/1.2 var(--fb);background:#eaf4f4;color:var(--teal)}
+.fit.lo{background:#fdece6;color:#a8442c}
+.fit.hi{background:#f5eedb;color:#7a5a12}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.nav2 .k-btn[disabled]{opacity:.35;pointer-events:none}
+.draft{background:#13293d;color:#e9eef3;border-radius:var(--r);padding:clamp(22px,3vw,32px);box-shadow:0 30px 60px -34px rgba(19,41,61,.6)}
+.draft h3{font:500 26px/1.15 var(--fh);color:#fff}
+.draft .meta{margin-top:8px;color:#a9b7c6;font-size:15px}
+.draft ol{list-style:none;margin:18px 0 0;padding:0}
+.draft li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}
+.draft li b{font:600 13.5px/1.4 var(--fb);color:var(--sun)}
+.draft li span{line-height:1.45}
+.draft .tip{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(242,158,92,.14);color:#ffd9b8;font-size:15px;line-height:1.45}
+.draft .cost{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:#c9d4df}
+.draft .cost b{color:#fff;font:500 22px/1 var(--fh)}
+.msg{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.msg pre{white-space:pre-wrap;font:15px/1.55 var(--fb);color:var(--ink2);max-height:260px;overflow:auto}
+.msg .k-btns{margin-top:14px}
+/* diario */
+.diary{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:36px}
+@media(min-width:860px){.diary{grid-template-columns:1.3fr 1fr 1fr}}
+.dcard{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.dcard .ill{aspect-ratio:16/10}
+.dcard:first-child .ill{aspect-ratio:16/11}
+.dcard .ill svg{width:100%;height:100%;display:block}
+.dcard div.t{padding:18px 20px 22px}
+.dcard small{color:var(--teal);font:600 13.5px/1.3 var(--fb)}
+.dcard h3{font:500 22px/1.2 var(--fh);margin:8px 0}
+.dcard p{color:var(--ink2);font-size:15.5px;line-height:1.55}
+/* indipendente */
+.vs{display:grid;grid-template-columns:minmax(0,1fr);margin-top:34px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+@media(min-width:760px){.vs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vs>div{padding:26px}
+.vs>div:first-child{background:#f1f0ed;color:var(--ink2)}
+.vs>div:last-child{background:#0f5c63;color:#fff}
+.vs h3{font:500 22px/1.2 var(--fh);margin-bottom:12px}
+.vs ul{margin:0;padding-left:18px;line-height:1.6}
+.vs li+li{margin-top:6px}
+/* cosa ricevi */
+.get{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:34px;align-items:center}
+@media(min-width:960px){.get{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pdf{position:relative;background:#fff;border-radius:6px;padding:28px 26px;box-shadow:0 2px 0 #e7e3dc,0 4px 0 #f1eee9,0 30px 60px -30px rgba(19,41,61,.45);transform:rotate(-1.4deg);max-width:520px}
+.pdf header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--teal);padding-bottom:12px}
+.pdf header b{font:500 22px/1.1 var(--fh)}
+.pdf header small{color:var(--mute);font-size:13px}
+.pdf dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 12px;margin-top:14px;font-size:14.5px}
+.pdf dt{color:var(--teal);font-weight:600}
+.pdf dd{color:var(--ink2)}
+.pdf .seal{position:absolute;right:-14px;bottom:-14px;width:84px;height:84px;border-radius:50%;background:var(--sun);color:#3b1d06;display:grid;place-items:center;text-align:center;font:600 12px/1.15 var(--fb);transform:rotate(10deg)}
+@media(max-width:600px){.pdf{margin-right:16px}.pdf .seal{right:-8px}}
+.list3{display:grid;gap:14px;margin-top:20px}
+.list3 div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.list3 b{display:block;font:600 17px/1.3 var(--fb)}
+.list3 span{color:var(--ink2);font-size:15.5px}
+/* wordpress e prezzi */
+.wp{background:#13293d;color:#e9eef3}
+.wp .k-h2{color:#fff}
+.wp .k-h2 em{color:var(--sun)}
+.wp .k-lead{color:#b9c6d3}
+.wpg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:30px}
+@media(min-width:860px){.wpg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wpg div{padding:22px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.wpg b{display:block;font:500 20px/1.2 var(--fh);color:#fff;margin-bottom:6px}
+.wpg span{color:#b9c6d3;font-size:15.5px;line-height:1.5}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+@media(min-width:860px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl{padding:26px;border-radius:18px;background:#fff;color:var(--ink)}
+.pl.b{background:#fdf1e6}
+.pl small{font:600 14px/1 var(--fb);color:var(--teal)}
+.pl strong{display:block;font:500 46px/1 var(--fh);margin:10px 0 6px}
+.pl ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);line-height:1.6;font-size:15.5px}
+.tl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:#b9c6d3;font-size:15px}
+.tl b{color:#fff;font-weight:600}
+/* contatti */
+.cont{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:30px}
+@media(min-width:860px){.cont{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cont div{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.cont b{display:block;font:500 20px/1.2 var(--fh);margin-bottom:6px}
+.cont p{color:var(--ink2);line-height:1.55}
+.k-faq summary{font-family:var(--fh);font-weight:500;font-size:20px}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.dock.on{transform:none}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:600 15.5px/1 var(--f-body);text-decoration:none;border:1.5px solid var(--fg);color:var(--fg)}
+.dock a.p{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+@media(max-width:859px){body{padding-bottom:72px}body.dk .u-tag{bottom:84px}body.dk .k-toast.is-on{transform:translate(-50%,-84px)}}
+@media(min-width:860px){.dock{display:none}}
+@media(prefers-reduced-motion:reduce){.plane{display:none}}
+</style>
+</head>
+<body data-umbra="per la richiesta di una consulente di viaggi" data-note="Anteprima preparata da Umbra per la richiesta su AddLance del 10 dicembre: sito WordPress elegante ed emozionale per una consulente di viaggi indipendente, che porti richieste di preventivo. Nome, città, itinerari, prezzi «da», articoli del diario e contatti sono esempi: il sito vero parte dai suoi testi, dalle sue foto e dai suoi viaggi.">
+
+<header class="top">
+<div class="k-wrap">
+<a class="brand" href="#top" aria-label="Elisa Venturi, viaggi su misura">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#13293d"/><path d="M6 21c5-3 9-3 13 0s8 3 9 1" stroke="#f29e5c" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="22" cy="12" r="4" fill="#f29e5c"/></svg>
+<span><b>Elisa Venturi</b><small>viaggi su misura</small></span></a>
+<nav aria-label="Sezioni"><a href="#come">Come lavoro</a><a href="#viaggi">Viaggi</a><a href="#diario">Diario</a><a href="#faq">Domande</a></nav>
+<a class="k-btn" href="#preventivo">Chiedi un preventivo</a>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+<div class="k-wrap">
+<div class="ln">
+<h1 id="h1" class="li" style="--i:0">Che viaggio <em>sogni?</em></h1>
+<p class="lede li" style="--i:1">Raccontamelo con parole tue. Io lo trasformo in un itinerario pensato per te, con voli, alloggi e tempi giusti, e ti seguo finché non torni a casa.</p>
+<div class="picks li" style="--i:2" id="heroPicks" role="group" aria-label="Scegli da dove partire">
+<button type="button" data-go="mare">Il mare</button><button type="button" data-go="arte">Una città d'arte</button><button type="button" data-go="monti">La montagna</button><button type="button" data-go="safari">Un safari</button><button type="button" data-go="giappone">Il Giappone</button>
+</div>
+<div class="k-btns li" style="--i:3"><a class="k-btn" href="#preventivo">Progetta il tuo viaggio</a><a class="k-btn alt" href="#come">Come lavoro</a></div>
+</div>
+</div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f8a"/><stop offset="1" stop-color="#173a52"/></linearGradient>
+<radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3b8"/><stop offset=".6" stop-color="#f6b37a"/><stop offset="1" stop-color="#f29e5c" stop-opacity="0"/></radialGradient></defs>
+<circle class="rise" style="--i:0" cx="1080" cy="230" r="130" fill="url(#sunG)"/>
+<path class="route" pathLength="1" d="M60 150 C 300 30, 640 40, 880 120 S 1300 160, 1420 60" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="1" fill="none"/>
+<g class="plane"><path d="M-10 0 L10 0 M0 -7 L4 0 L0 7 M-8 -3 L-6 0 L-8 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path="M60 150 C 300 30, 640 40, 880 120 S 1300 160, 1420 60"/></g>
+<path class="rise" style="--i:1" d="M0 250 L120 170 L190 215 L300 120 L420 230 L520 180 L640 250 Z" fill="#3c5d7c" opacity=".85"/>
+<path class="rise" style="--i:1" d="M260 140 L300 120 L338 146 L318 150 L300 138 L282 152 Z" fill="#e9eef3" opacity=".8"/>
+<g class="rise" style="--i:2" fill="#2a4a68"><path d="M700 250 h40 v-60 h6 v-14 h-6 v-10 l-10 -22 l-10 22 v10 h-6 v14 h6 z"/><rect x="752" y="196" width="34" height="54"/><path d="M748 196 l21 -26 l21 26 z"/><rect x="800" y="210" width="26" height="40"/><path d="M836 250 v-48 a26 26 0 0 1 52 0 v48 z"/><rect x="858" y="160" width="8" height="40"/><path d="M852 160 l10 -18 l10 18 z"/></g>
+<g class="rise" style="--i:3"><path d="M1180 250 q30-70 70-78 q-30 10-46 78z" fill="#1f3c55"/><path d="M1250 172 q-20-14-50-8 M1250 172 q-4-22-26-34 M1250 172 q16-18 44-20 M1250 172 q20-6 40 12" stroke="#1f3c55" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M1300 250 q8-40 30-50 q-14 16-16 50z" fill="#1f3c55"/></g>
+<path d="M0 252 C 240 236, 480 262, 720 248 S 1200 236, 1440 250 L1440 380 L0 380 Z" fill="url(#sea)"/>
+<g stroke="#ffd9b8" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"><path d="M980 272 h90"/><path d="M1010 290 h50"/><path d="M1030 306 h22"/><path d="M200 290 h40"/><path d="M520 300 h30"/></g>
+<g class="rise" style="--i:4"><path d="M560 300 h70 l-10 16 h-50z" fill="#f3e5d6"/><path d="M594 300 v-44 l26 40z" fill="#fff"/><path d="M592 300 v-38 l-18 34z" fill="#f2c9a4"/></g>
+</svg>
+</div>
+</section>
+
+<section class="k-sec" aria-labelledby="ten-t">
+<div class="k-wrap">
+<h2 id="ten-t" class="k-h2" style="font-size:clamp(28px,3.4vw,40px);margin-bottom:22px">In dieci secondi</h2>
+<dl class="ten">
+<div><dt>Chi sono</dt><dd>Una consulente di viaggi indipendente: progetto viaggi su misura, uno alla volta, senza pacchetti già fatti.</dd></div>
+<div><dt>Come si comincia</dt><dd>Mi racconti il viaggio qui sotto in cinque domande: ricevi una bozza di itinerario e il preventivo entro 48 ore.</dd></div>
+<div><dt>Dove</dt><dd>Ci vediamo a Bologna, su appuntamento, oppure in videochiamata da dove vuoi.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="k-sec" id="come" aria-labelledby="come-t" style="padding-top:0">
+<div class="k-wrap">
+<h2 id="come-t" class="k-h2">Tre passi, e il viaggio <em>è tuo</em></h2>
+<div class="steps">
+<article class="step"><div class="n">1</div><h3 class="k-h3">Ascolto</h3><p>Una chiacchierata di 30 minuti, di persona o in video: chi parte, cosa vi emoziona, cosa volete evitare, quanto volete spendere.</p><ul><li>nessun impegno</li><li>anche solo un'idea vaga va benissimo</li></ul></article>
+<article class="step"><div class="n">2</div><h3 class="k-h3">Progetto</h3><p>Ti mando l'itinerario giorno per giorno, con voli, alloggi scelti uno a uno, trasferimenti ed esperienze. Lo ritocchiamo finché non è perfetto.</p><ul><li>due giri di modifiche compresi</li><li>preventivo chiaro, voce per voce</li></ul></article>
+<article class="step"><div class="n">3</div><h3 class="k-h3">Assistenza durante il viaggio</h3><p>Hai il mio numero per tutta la durata del viaggio: un volo che cambia, un'escursione da spostare, un consiglio per la cena.</p><ul><li>risposta su WhatsApp dalle 8 alle 22 ora italiana</li><li>documenti di viaggio in un unico PDF</li></ul></article>
+</div>
+</div>
+</section>
+
+<section class="k-sec" id="viaggi" aria-labelledby="viaggi-t" style="background:#f5f2ee">
+<div class="k-wrap">
+<h2 id="viaggi-t" class="k-h2">Viaggi su misura, <em>per chi parte</em></h2>
+<p class="k-lead" style="margin-top:16px;max-width:60ch">Cinque esempi di come lavoro. Nessuno è un pacchetto: sono punti di partenza da cambiare insieme.</p>
+<div class="tabs k-chips" id="tripTabs" role="tablist" aria-label="Tipo di viaggio"></div>
+<div class="trip" id="trip" aria-live="polite"></div>
+<p class="k-note" style="margin-top:18px">Itinerari e prezzi «da» sono esempi, a persona con voli dall'Italia: il preventivo vero dipende da date e scelte.</p>
+</div>
+</section>
+
+<section class="k-sec plan" id="preventivo" aria-labelledby="prev-t">
+<div class="k-wrap">
+<h2 id="prev-t" class="k-h2">Raccontami il viaggio, <em>ti mando la bozza</em></h2>
+<p class="k-lead" style="margin-top:16px;max-width:58ch">Cinque domande. Mentre rispondi, a destra prende forma la bozza dell'itinerario: è quella che riceverai, rifinita da me, con il preventivo.</p>
+<div class="wiz">
+<div>
+<div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="qcard">
+<div class="q on" data-q="0"><h3>Dove vorresti andare?</h3><p class="hint">Scegli una meta o lascia decidere a me.</p><div class="dest" id="dest"></div></div>
+<div class="q" data-q="1"><h3>Quando, e per quanto?</h3><p class="hint">Il mese conta: ti dico subito se è la stagione giusta.</p>
+<div class="row2"><div><span class="lab">Mese di partenza</span><div class="k-chips" id="months"></div></div>
+<div><span class="lab">Durata</span><div class="k-chips" id="lens"></div></div></div></div>
+<div class="q" data-q="2"><h3>Chi parte?</h3><p class="hint">Adulti e bambini cambiano alloggi, ritmi e voli.</p>
+<div class="ppl"><span>Adulti</span><span id="adStep"></span></div>
+<div class="ppl"><span>Bambini<small>fino a 12 anni</small></span><span id="kiStep"></span></div>
+<div style="margin-top:16px"><span class="lab">È un'occasione speciale?</span><div class="k-chips" id="occ"></div></div></div>
+<div class="q" data-q="3"><h3>Quanto vuoi spendere, a persona?</h3><p class="hint">Voli, alloggi e trasferimenti compresi. È una cifra indicativa: serve a scegliere bene.</p>
+<label class="lab" for="budget">Budget a persona</label><input class="rng" type="range" id="budget" min="500" max="8000" step="100" value="2200">
+<div class="bud"><b class="num" id="budOut">2.200 €</b><span class="k-note" id="budTot"></span></div><span class="fit" id="fit"></span></div>
+<div class="q" data-q="4"><h3>Che viaggio ti somiglia?</h3><p class="hint">Scegli uno stile, poi scrivi il tuo nome e come preferisci essere ricontattata o ricontattato.</p>
+<div class="k-chips" id="styles"></div>
+<div class="row2" style="margin-top:18px"><div><label class="lab" for="nm">Nome</label><input class="k-in" id="nm" autocomplete="name" placeholder="Il tuo nome"></div>
+<div><label class="lab" for="nt">Un desiderio, se c'è</label><input class="k-in" id="nt" placeholder="es. vedere l'aurora, niente voli notturni"></div></div></div>
+<div class="nav2"><button type="button" class="k-btn" id="back" style="background:transparent;color:var(--fg);border-color:var(--line)">Indietro</button><button type="button" class="k-btn" id="next">Avanti</button></div>
+</div>
+<div class="msg" id="msgBox" hidden>
+<span class="lab">Così mi arriva la tua richiesta</span>
+<pre id="msg"></pre>
+<div class="k-btns"><button type="button" class="k-btn" id="sendWa">Manda su WhatsApp</button><button type="button" class="k-btn" id="sendMail" style="background:transparent;color:var(--fg);border-color:var(--fg)">Manda per email</button></div>
+<p class="k-note" style="margin-top:10px">In questa anteprima il messaggio si copia soltanto. Sul sito vero ti arriva per email, con una notifica, e il cliente riceve la conferma.</p>
+</div>
+</div>
+<aside class="draft" aria-live="polite" id="draft"></aside>
+</div>
+</div>
+</section>
+
+<section class="k-sec" id="diario" aria-labelledby="diario-t">
+<div class="k-wrap">
+<h2 id="diario-t" class="k-h2">Dal diario <em>di viaggio</em></h2>
+<p class="k-lead" style="margin-top:16px;max-width:60ch">Il blog del sito: racconti brevi e consigli pratici dai posti che conosco. Aiuta chi ti cerca su Google e chi sta ancora sognando.</p>
+<div class="diary">
+<article class="dcard"><div class="ill"><svg viewBox="0 0 400 275" aria-hidden="true"><rect width="400" height="275" fill="#f6d3c4"/><circle cx="300" cy="80" r="40" fill="#e8775f"/><path d="M0 200 Q100 150 200 190 T400 180 V275 H0Z" fill="#c95f4b"/><path d="M120 190 v-70 h8 v-10 h-14 l17-18 17 18 h-14 v10 h8 v70" fill="#7b2e2a"/><path d="M60 196 h120 M90 186 h60" stroke="#7b2e2a" stroke-width="6"/><g fill="#fff" opacity=".85"><circle cx="250" cy="150" r="3"/><circle cx="270" cy="140" r="2"/><circle cx="230" cy="135" r="2"/></g></svg></div>
+<div class="t"><small>Giappone · 6 minuti</small><h3>Kyoto in autunno senza la folla: tre templi all'alba</h3><p>Quando arrivare, dove dormire a piedi dai templi e il treno che quasi nessuno prende.</p></div></article>
+<article class="dcard"><div class="ill"><svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#cfe6ea"/><path d="M0 150 H400 V250 H0Z" fill="#3d8ea3"/><path d="M40 150 q60-40 120 0z" fill="#e9dcc4"/><path d="M220 150 l40-70 l40 70z" fill="#ffffff"/><path d="M236 150 l24-42 l24 42z" fill="#dfe9ee"/><path d="M0 190 q50 10 100 0 t100 0 t100 0 t100 0" stroke="#e3f1f4" stroke-width="3" fill="none"/></svg></div>
+<div class="t"><small>Grecia · 4 minuti</small><h3>Le Cicladi a giugno: quale isola per chi</h3><p>Milos per il mare, Folegandros per il silenzio, Naxos per i bambini.</p></div></article>
+<article class="dcard"><div class="ill"><svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#f3ddb0"/><circle cx="90" cy="70" r="28" fill="#f29e5c"/><path d="M0 190 H400 V250 H0Z" fill="#c8964b"/><path d="M250 190 q10-60 50-70 q-26 20-30 70z" fill="#6b4a1f"/><path d="M300 120 q-24-10-52-2 M300 120 q16-14 42-12" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M120 188 q6-14 20-14 q4-10 14-8 q8 0 10 8 l-4 14z" fill="#8a6a3a"/></svg></div>
+<div class="t"><small>Tanzania · 5 minuti</small><h3>Il primo safari: cosa mettere in valigia</h3><p>Colori da evitare, il binocolo giusto e perché la giacca serve anche in Africa.</p></div></article>
+</div>
+<p class="k-note" style="margin-top:16px">Articoli d'esempio: il diario vero lo scriviamo con i tuoi viaggi.</p>
+</div>
+</section>
+
+<section class="k-sec" aria-labelledby="ind-t" style="padding-top:0">
+<div class="k-wrap">
+<h2 id="ind-t" class="k-h2">Perché una consulente <em>indipendente</em></h2>
+<div class="vs">
+<div><h3>Il pacchetto da catalogo</h3><ul><li>date, hotel e tappe decisi da altri</li><li>gli stessi posti per tutti, alla stessa ora</li><li>assistenza da un numero verde</li><li>scelte legate ai fornitori del catalogo</li></ul></div>
+<div><h3>Il viaggio con me</h3><ul><li>ogni tappa scelta per voi, con il tempo che serve</li><li>alloggi provati o verificati uno a uno</li><li>una persona sola, che conosce il vostro viaggio</li><li>libera di proporvi il fornitore migliore, non il solito</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="k-sec" aria-labelledby="get-t" style="background:#f5f2ee">
+<div class="k-wrap get">
+<div>
+<h2 id="get-t" class="k-h2">Cosa <em>ricevi</em></h2>
+<p class="k-lead" style="margin-top:16px;max-width:52ch">Al posto delle recensioni, la cosa più concreta: il documento che tieni in tasca per tutto il viaggio.</p>
+<div class="list3">
+<div><b>L'itinerario in un unico PDF</b><span>giorno per giorno, con orari, indirizzi e mappe offline.</span></div>
+<div><b>Tutte le prenotazioni in ordine</b><span>voli, alloggi, auto, treni ed esperienze, con i codici.</span></div>
+<div><b>Il mio numero durante il viaggio</b><span>per un imprevisto o solo per un consiglio.</span></div>
+</div>
+</div>
+<div class="pdf" aria-label="Esempio di pagina dell'itinerario">
+<header><div><b>Giappone, 12 giorni</b><br><small>Itinerario di Giulia e Marco · esempio</small></div><small>pag. 3 di 14</small></header>
+<dl>
+<dt>Giorno 5</dt><dd>Kyoto. Treno Hikari 8:03 da Tokyo, binario 14. Bagagli spediti in hotel il giorno prima.</dd>
+<dt>Alloggio</dt><dd>Ryokan a Higashiyama, camera con vista giardino, cena kaiseki compresa.</dd>
+<dt>Pomeriggio</dt><dd>Passeggiata a Gion, tè a Kodai-ji. Prenotazione n. 4412.</dd>
+<dt>Consiglio</dt><dd>Fushimi Inari domani alle 7: prima dei gruppi.</dd>
+</dl>
+<div class="seal">assistenza<br>8–22</div>
+</div>
+</div>
+</section>
+
+<section class="k-sec wp" data-dark aria-labelledby="wp-t">
+<div class="k-wrap">
+<h2 id="wp-t" class="k-h2">Il sito, <em>su WordPress</em></h2>
+<p class="k-lead" style="margin-top:16px;max-width:60ch">Quello che vedi qui diventa il tuo sito, con i tuoi testi e le tue foto, e lo aggiorni da sola.</p>
+<div class="wpg">
+<div><b>Pagine modificabili</b><span>Viaggi, chi sono, contatti e ogni testo si cambiano dall'editor, senza toccare il codice.</span></div>
+<div><b>Modulo con notifiche</b><span>Il preventivo guidato ti arriva per email in ordine; il cliente riceve la conferma automatica.</span></div>
+<div><b>Il blog del diario</b><span>Scrivi un articolo dal telefono: si impagina da solo, pronto per Google e per i social.</span></div>
+</div>
+<div class="plans">
+<div class="pl"><small>Proposta A</small><strong class="num">690 €</strong><span>Il sito come in questa anteprima</span><ul><li>5 pagine: home, chi sono, viaggi, diario, contatti</li><li>preventivo guidato con notifiche email</li><li>dominio, sicurezza e velocità su telefono</li><li>guida per aggiornarlo da sola</li></ul></div>
+<div class="pl b"><small>Proposta B</small><strong class="num">990 €</strong><span>Tutto della A, più</span><ul><li>pagine destinazione (fino a 8) pensate per Google</li><li>diario con i primi 3 articoli impaginati</li><li>versione inglese della home</li><li>due giri di modifiche</li></ul></div>
+</div>
+<p class="tl" id="tl"></p>
+</div>
+</section>
+
+<section class="k-sec" id="faq" aria-labelledby="faq-t">
+<div class="k-wrap k-narrow">
+<h2 id="faq-t" class="k-h2">Domande <em>frequenti</em></h2>
+<div class="k-faq" style="margin-top:26px">
+<details><summary>Quanto costa la consulenza?</summary><p>La prima chiacchierata è gratuita. Il progetto ha un compenso fisso che si scala dal preventivo se prenoti con me: lo vedi scritto prima di iniziare.</p></details>
+<details><summary>Posso prenotare solo una parte del viaggio?</summary><p>Sì: anche solo i voli e gli alloggi, o un'esperienza particolare. Ti dico io quando conviene farlo da sola.</p></details>
+<details><summary>E se qualcosa va storto durante il viaggio?</summary><p>Mi scrivi su WhatsApp e cerchiamo insieme la soluzione: voli cancellati, cambi di programma, un medico in zona.</p></details>
+<details><summary>Lavori anche con gruppi e aziende?</summary><p>Sì, per piccoli gruppi di amici e viaggi incentive fino a 20 persone.</p></details>
+<details><summary>Con quanto anticipo devo scriverti?</summary><p>Per i viaggi lunghi almeno 2–3 mesi prima; per un weekend bastano due settimane.</p></details>
+</div>
+</div>
+</section>
+
+<section class="k-sec" aria-labelledby="ct-t" style="background:#f5f2ee">
+<div class="k-wrap">
+<h2 id="ct-t" class="k-h2">Scrivimi, <em>partiamo da lì</em></h2>
+<div class="cont">
+<div><b>Su appuntamento</b><p>Studio in centro a Bologna, dal lunedì al venerdì. Oppure in videochiamata, anche la sera.</p></div>
+<div><b>Il preventivo</b><p>Cinque domande e ricevi la bozza dell'itinerario in 48 ore.</p><a class="k-btn" href="#preventivo" style="margin-top:14px">Comincia</a></div>
+<div><b>Durante il viaggio</b><p>WhatsApp dalle 8 alle 22, ora italiana, per tutta la durata del viaggio.</p></div>
+</div>
+<p class="k-note" style="margin-top:14px">Città, orari e contatti sono esempi.</p>
+</div>
+</section>
+</main>
+
+<nav class="dock" aria-label="Azioni rapide"><a href="#viaggi">I viaggi</a><a class="p" href="#preventivo">Preventivo</a></nav>
+
+<footer class="u-end">
+<div class="u-end__in">
+<div class="u-end__m"><i></i>umbra</div>
+<h2>Un sito che fa venire voglia di partire, e trasforma la voglia in una richiesta di preventivo.</h2>
+<ul>
+<li><b>Il cliente si racconta</b>Cinque domande al posto di un modulo vuoto: ti arriva una richiesta già chiara.</li>
+<li><b>La bozza prima del preventivo</b>Chi scrive vede subito l'itinerario prendere forma, e ha un motivo per inviare.</li>
+<li><b>Lo aggiorni da sola</b>WordPress con pagine, viaggi e diario modificabili dall'editor.</li>
+<li><b>Trovata su Google</b>Pagine destinazione e diario pensati per le ricerche di chi sta per partire.</li>
+</ul>
+<div class="u-end__f"><span>Anteprima preparata da Umbra per la richiesta di una consulente di viaggi indipendente su AddLance. Nome, itinerari, prezzi e contatti sono esempi; i prezzi del sito sono una proposta.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+</div>
+</footer>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script>
+(function(){
+var $=K.$,$$=K.$$,esc=K.esc;
+function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'}
+
+/* viaggi su misura */
+var C={sea:'#2f7d95',sand:'#f1dcb8',sky:'#bfe1ea',dusk:'#f6c3a6',deep:'#13293d'};
+function art(k){var s='<svg viewBox="0 0 400 300" aria-hidden="true">';
+if(k==='coppia')s+='<rect width="400" height="300" fill="#f7cdb2"/><circle cx="290" cy="120" r="46" fill="#f29e5c"/><path d="M0 190 H400 V300 H0Z" fill="#2f7d95"/><path d="M0 190 q100-12 200 0 t200 0" fill="#3a8ca3"/><g fill="#13293d"><rect x="90" y="150" width="70" height="40"/><path d="M84 150 l41-30 41 30z"/><rect x="170" y="160" width="40" height="30"/><path d="M166 160 l24-18 24 18z"/></g><path d="M250 205 h80" stroke="#ffe3c8" stroke-width="3"/><path d="M270 222 h40" stroke="#ffe3c8" stroke-width="3"/>';
+else if(k==='nozze')s+='<rect width="400" height="300" fill="#bfe6ea"/><circle cx="80" cy="70" r="30" fill="#fff6d8"/><path d="M0 200 H400 V300 H0Z" fill="#34b3c4"/><path d="M0 230 H400 V300 H0Z" fill="#1d8aa0"/><path d="M220 200 q20-40 70-44 q30 0 40 44z" fill="#f1dcb8"/><path d="M262 160 q-6-50 4-80" stroke="#6b4a1f" stroke-width="6" fill="none"/><path d="M266 82 q-30-8-56 6 M266 82 q4-28 30-36 M266 82 q30-4 50 14 M266 82 q-12 18-36 22" stroke="#2f6b3a" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#fff"><rect x="70" y="214" width="60" height="10" rx="2"/><rect x="74" y="204" width="8" height="10"/><rect x="118" y="204" width="8" height="10"/><path d="M66 206 l34-20 34 20z"/></g>';
+else if(k==='famiglia')s+='<rect width="400" height="300" fill="#d7ecd9"/><path d="M0 170 L80 110 L150 150 L230 80 L320 160 L400 120 V300 H0Z" fill="#7fae8a"/><path d="M200 96 l30-16 34 26z" fill="#fff"/><path d="M0 220 q120-30 240 0 t160 -10 V300 H0Z" fill="#5e9a6e"/><g fill="#13293d"><path d="M110 230 l26-34 26 34z"/><rect x="130" y="216" width="12" height="14" fill="#f29e5c"/></g><g stroke="#13293d" stroke-width="4" stroke-linecap="round"><path d="M250 236 v-18 M262 236 v-14 M274 236 v-20"/></g><g fill="#f29e5c"><circle cx="250" cy="212" r="5"/><circle cx="262" cy="217" r="4"/><circle cx="274" cy="210" r="5"/></g>';
+else if(k==='avventura')s+='<rect width="400" height="300" fill="#f3ddb0"/><circle cx="310" cy="80" r="34" fill="#f29e5c"/><path d="M0 230 H400 V300 H0Z" fill="#c8964b"/><path d="M30 230 q10-70 52-80 q-28 22-32 80z" fill="#6b4a1f"/><path d="M82 150 q-26-10-56-2 M82 150 q18-14 46-12 M82 150 q-2-24 18-36" stroke="#6b4a1f" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#5d4122"><path d="M200 230 q4-34 22-40 l6-22 6 2 -4 22 q10 4 12 38z"/><path d="M260 230 q2-20 14-24 l2-10 4 1 -2 10 q8 4 8 23z"/></g><path d="M0 248 q100 8 200 0 t200 4" stroke="#e7c88a" stroke-width="3" fill="none"/>';
+else if(k==='arte')s+='<rect width="400" height="300" fill="#e9dcf0"/><circle cx="320" cy="70" r="26" fill="#f6b37a"/><g fill="#5a4a7a"><path d="M40 240 v-90 h40 v90z"/><path d="M36 150 l24-34 24 34z"/><rect x="96" y="120" width="60" height="120"/><path d="M90 120 a36 36 0 0 1 72 0z"/><rect x="170" y="160" width="50" height="80"/><rect x="232" y="100" width="18" height="140"/><path d="M228 100 l13-30 13 30z"/><path d="M262 240 v-70 a40 40 0 0 1 80 0 v70z"/></g><g fill="#f6dca8"><rect x="108" y="150" width="10" height="16"/><rect x="134" y="150" width="10" height="16"/><rect x="182" y="176" width="10" height="14"/><rect x="200" y="176" width="10" height="14"/></g><path d="M0 240 H400 V300 H0Z" fill="#3f3460"/><path d="M0 262 q100-8 200 0 t200 0" stroke="#e9dcf0" stroke-opacity=".5" stroke-width="3" fill="none"/>';
+return s+'</svg>'}
+var TRIPS=[
+{k:'coppia',l:'In coppia',t:'Puglia lenta, tra masserie e mare d\'inverno',w:'Per due, otto giorni, ritmo lento',from:1450,d:[['1–3','Valle d\'Itria: masseria con piscina, Locorotondo al tramonto'],['4–5','Polignano e Monopoli, cena di pesce in barca'],['6–8','Salento: Otranto, la costa a piedi, un frantoio ipogeo']]},
+{k:'nozze',l:'Viaggio di nozze',t:'Zanzibar e Tanzania, safari e oceano',w:'Per due, quattordici giorni',from:4200,d:[['1–4','Safari tra Tarangire, Ngorongoro e Serengeti, lodge tendati'],['5','Volo interno verso l\'isola'],['6–13','Zanzibar: Stone Town, poi una villa sul mare a Matemwe'],['14','Rientro con transfer privato']]},
+{k:'famiglia',l:'In famiglia',t:'Dolomiti d\'estate con i bambini',w:'Due adulti e due bambini, sette giorni',from:980,d:[['1–2','Val di Funes: malghe raggiungibili in passeggino'],['3–4','Alpe di Siusi in bicicletta, laghetto e fattoria'],['5–7','Val Gardena: rifugio a misura di bambino e il trenino del Renon']]},
+{k:'avventura',l:'Avventura',t:'Namibia on the road, deserto e cieli stellati',w:'In due o con amici, dodici giorni',from:3100,d:[['1–3','Windhoek e Kalahari, prima notte sotto le stelle'],['4–6','Sossusvlei: dune all\'alba e Deadvlei'],['7–9','Swakopmund e Skeleton Coast'],['10–12','Etosha, safari in autonomia']]},
+{k:'arte',l:'Città d\'arte',t:'Vienna e Praga in treno, a dicembre',w:'Per due o tre, sei giorni',from:890,d:[['1–3','Vienna: Belvedere, i caffè storici, un concerto'],['4','Treno panoramico verso Praga'],['5–6','Praga: il quartiere ebraico, Malá Strana, i mercatini']]}];
+var tabs=$('#tripTabs'),cur=0;
+tabs.innerHTML=TRIPS.map(function(t,i){return '<button type="button" class="k-chip" role="tab" aria-selected="'+(i===0)+'" aria-pressed="'+(i===0)+'" data-t="'+i+'">'+esc(t.l)+'</button>'}).join('');
+function trip(i){cur=i;var t=TRIPS[i];$$('#tripTabs [data-t]').forEach(function(b,j){b.setAttribute('aria-pressed',j===i);b.setAttribute('aria-selected',j===i)});
+$('#trip').innerHTML='<div class="post">'+art(t.k)+'<div class="stamp">da<b class="num">'+eur(t.from)+'</b>a persona</div></div><div><h3>'+esc(t.t)+'</h3><p class="who">'+esc(t.w)+'</p><ol class="days">'+t.d.map(function(d){return '<li><b>Giorno '+d[0]+'</b><span>'+esc(d[1])+'</span></li>'}).join('')+'</ol><div class="from"><span>da <strong class="num">'+eur(t.from)+'</strong> a persona</span><a class="k-btn" href="#preventivo" data-like="'+t.k+'">Voglio qualcosa così</a></div></div>'}
+tabs.onclick=function(e){var b=e.target.closest('[data-t]');if(b)trip(+b.getAttribute('data-t'))};
+trip(0);
+
+/* preventivo guidato */
+var DEST=[
+{k:'mare',l:'Il mare',s:'Grecia, Puglia, Maldive',c:'#2f7d95',best:[5,6,7,8,9],alt:'le Maldive o i Caraibi',night:170,fly:350},
+{k:'arte',l:'Una città d\'arte',s:'Lisbona, Vienna, New York',c:'#5a4a7a',best:[3,4,5,9,10,11,12],alt:'',night:150,fly:220},
+{k:'monti',l:'La montagna',s:'Dolomiti, Svizzera, Norvegia',c:'#5e9a6e',best:[1,2,3,6,7,8,9,12],alt:'',night:140,fly:120},
+{k:'safari',l:'Un safari',s:'Kenya, Tanzania, Namibia',c:'#c8964b',best:[6,7,8,9,10,1,2],alt:'',night:330,fly:850},
+{k:'giappone',l:'Il Giappone',s:'Tokyo, Kyoto, Hakone',c:'#e8775f',best:[3,4,5,10,11],alt:'',night:190,fly:950},
+{k:'tu',l:'Consigliami tu',s:'scelgo io in base alle risposte',c:'#13293d',best:[1,2,3,4,5,6,7,8,9,10,11,12],alt:'',night:180,fly:500}];
+var PLAN={
+mare:[['Arrivo','Volo e transfer, aperitivo sul mare'],['Isola o costa','Spiaggia raggiungibile a piedi, barca in giornata'],['Giornata libera','Snorkeling o una baia nascosta'],['Sapori','Cena da un pescatore, mercato del mattino'],['Ultimo tuffo','Rientro senza corse']],
+arte:[['Arrivo','Quartiere centrale, prima passeggiata'],['Musei','Due musei, biglietti saltafila'],['Quartieri','Mercati, caffè storici, tram d\'epoca'],['Fuori porta','Gita in treno a una città vicina'],['Rientro','Mattina libera per gli ultimi acquisti']],
+monti:[['Arrivo','Hotel con spa in valle'],['Sentieri','Escursione facile con rifugio a pranzo'],['Panorami','Funivia e lago alpino'],['Sapori','Malga e formaggi, cena in stube'],['Rientro','Colazione lenta e partenza']],
+safari:[['Arrivo','Notte in lodge vicino all\'aeroporto'],['Parco','Due fotosafari al giorno, all\'alba e al tramonto'],['Villaggio','Incontro con una comunità locale'],['Altro parco','Volo interno o trasferimento in 4x4'],['Rientro','Oppure qualche giorno di mare']],
+giappone:[['Tokyo','Shibuya, Asakusa, il mercato del pesce'],['Hakone','Ryokan con onsen e vista sul Fuji'],['Kyoto','Templi all\'alba, Gion la sera'],['Nara','I cervi e il grande Buddha'],['Osaka','Cibo di strada, poi volo di rientro']],
+tu:[['Arrivo','La meta la scelgo io dalle tue risposte'],['Il cuore del viaggio','Le esperienze che hai scelto'],['Una sorpresa','Una giornata fuori dai giri soliti'],['Ritmo lento','Tempo libero vero'],['Rientro','Senza corse']]};
+var MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],MESI_L=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+var LENS=[[3,'Un weekend'],[7,'Una settimana'],[10,'Dieci giorni'],[14,'Due settimane']];
+var STY=['Lento e comodo','Avventura','Lusso discreto','Cultura e cibo','Natura e silenzio'],OCC=['No','Luna di miele','Anniversario','Compleanno'];
+var S={step:0,dest:null,m:null,len:7,ad:2,ki:0,occ:0,bud:2200,sty:null};
+$('#dest').innerHTML=DEST.map(function(d,i){return '<button type="button" aria-pressed="false" data-d="'+i+'"><i style="background:'+d.c+'"></i>'+esc(d.l)+'<small>'+esc(d.s)+'</small></button>'}).join('');
+$('#dest').onclick=function(e){var b=e.target.closest('[data-d]');if(!b)return;S.dest=+b.getAttribute('data-d');$$('#dest [data-d]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()};
+function chipRow(id,list,key,fmt){var n=$(id);n.innerHTML=list.map(function(x,i){return '<button type="button" class="k-chip" aria-pressed="false" data-i="'+i+'">'+fmt(x,i)+'</button>'}).join('');
+n.onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=+b.getAttribute('data-i');S[key]=key==='len'?LENS[i][0]:i;$$(id+' [data-i]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()}}
+var now=new Date();var monthsOrder=[];for(var i=1;i<=9;i++)monthsOrder.push((now.getMonth()+i)%12);
+chipRow('#months',monthsOrder,'m',function(m){return MESI[m]});
+$('#months').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;S.m=monthsOrder[+b.getAttribute('data-i')];$$('#months [data-i]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()};
+chipRow('#lens',LENS,'len',function(x){return x[1]});
+$$('#lens [data-i]')[1].setAttribute('aria-pressed','true');
+chipRow('#styles',STY,'sty',function(x){return esc(x)});
+chipRow('#occ',OCC,'occ',function(x){return esc(x)});
+$$('#occ [data-i]')[0].setAttribute('aria-pressed','true');
+function stepper(host,min,max,key){var w=document.createElement('span');w.className='k-step';w.innerHTML='<button type="button" aria-label="meno">−</button><output class="num">'+S[key]+'</output><button type="button" aria-label="più">+</button>';
+var o=w.querySelector('output');w.firstChild.onclick=function(){S[key]=Math.max(min,S[key]-1);o.textContent=S[key];upd()};w.lastChild.onclick=function(){S[key]=Math.min(max,S[key]+1);o.textContent=S[key];upd()};$(host).appendChild(w)}
+stepper('#adStep',1,12,'ad');stepper('#kiStep',0,8,'ki');
+$('#budget').addEventListener('input',function(){S.bud=+this.value;upd()});
+
+function need(){var d=DEST[S.dest==null?5:S.dest];return Math.round(d.fly+d.night*Math.max(2,S.len-1)/(S.ad+S.ki>2?1.6:1.15)+S.len*45)}
+function draft(){var d=S.dest==null?null:DEST[S.dest],k=d?d.k:'tu',P=PLAN[k],n=S.len,parts=Math.min(P.length,n<=3?3:n<=7?4:5),out=[],day=1;
+var per=Math.floor(n/parts),extra=n-per*parts;
+for(var i=0;i<parts;i++){var len=per+(i<extra?1:0);if(len<1)continue;var lab=len===1?'Giorno '+day:'Giorni '+day+'–'+(day+len-1);out.push([lab,P[i===parts-1?P.length-1:i]]);day+=len}
+return out}
+function upd(){var d=S.dest==null?null:DEST[S.dest],ok=[S.dest!=null,S.m!=null,true,true,S.sty!=null];
+$$('#prog i').forEach(function(x,i){x.classList.toggle('on',i<=S.step)});
+$$('.q').forEach(function(q,i){q.classList.toggle('on',i===S.step)});
+$('#back').disabled=S.step===0;
+var nx=$('#next');nx.textContent=S.step===4?'Vedi la richiesta':'Avanti';nx.disabled=!ok[S.step];
+$('#budOut').textContent=eur(S.bud);var ppl=S.ad+S.ki;$('#budTot').textContent='in tutto circa '+eur(S.bud*ppl)+' per '+ppl+(ppl===1?' persona':' persone');
+var nd=need(),f=$('#fit');f.className='fit';
+if(S.bud<nd*.8){f.classList.add('lo');f.textContent='Un po\' stretto: ti propongo dove risparmiare senza rinunce'}
+else if(S.bud>nd*1.6){f.classList.add('hi');f.textContent='Comodo: c\'è spazio per un alloggio speciale'}
+else f.textContent='In linea con il viaggio che stai disegnando';
+/* bozza */
+var title=d?(d.k==='tu'?'La meta la scelgo io':d.l):'Il tuo viaggio',meta=[];
+meta.push(LENS.filter(function(x){return x[0]===S.len})[0][1].toLowerCase());
+if(S.m!=null)meta.push((/^a/.test(MESI_L[S.m])?'ad ':'a ')+MESI_L[S.m]);
+meta.push(S.ad+(S.ad===1?' adulto':' adulti')+(S.ki?' e '+S.ki+(S.ki===1?' bambino':' bambini'):''));
+if(S.sty!=null)meta.push(STY[S.sty].toLowerCase());
+var tip='';
+if(d&&S.m!=null){if(d.best.indexOf(S.m+1)<0)tip=d.k==='mare'?'A '+MESI_L[S.m]+' il Mediterraneo è freddo: ti propongo '+d.alt+', o la Puglia in versione lenta.':d.k==='safari'?'A '+MESI_L[S.m]+' in molti parchi è stagione delle piogge: valutiamo il Sudafrica o cambiamo mese.':d.k==='giappone'?'Il periodo più bello sono i ciliegi di fine marzo e l\'autunno a novembre: a '+MESI_L[S.m]+' si va benissimo, con qualche accorgimento.':'A '+MESI_L[S.m]+' ti propongo le zone dove la stagione è migliore.';
+else tip='Ottima scelta: '+MESI_L[S.m]+' è uno dei mesi migliori per questo viaggio.'}
+if(S.occ===1)tip+=(tip?' ':'')+'Per la luna di miele: camere con vista e una sorpresa il primo giorno.';
+var rows=draft().map(function(r){return '<li><b>'+esc(r[0])+'</b><span><strong>'+esc(r[1][0])+'</strong>. '+esc(r[1][1])+'</span></li>'}).join('');
+$('#draft').innerHTML='<span class="lab" style="color:#f6c49c">Bozza dell\'itinerario</span><h3>'+esc(title)+'</h3><p class="meta">'+esc(meta.join(', '))+'</p><ol>'+rows+'</ol>'+(tip?'<p class="tip">'+esc(tip)+'</p>':'')+'<div class="cost"><span>Stima indicativa a persona</span><b class="num">'+eur(Math.round(nd/50)*50)+'</b></div><p class="k-note" style="color:#8fa2b5;margin-top:10px">Bozza automatica d\'esempio: quella vera la scrivo io, con alloggi e voli scelti per te.</p>'}
+function msg(){var d=S.dest==null?null:DEST[S.dest],L=['Ciao Elisa, vorrei un preventivo per un viaggio.',''];
+L.push('Meta: '+(d?(d.k==='tu'?'consigliami tu':d.l+' ('+d.s+')'):'da decidere'));
+L.push('Quando: '+(S.m!=null?MESI_L[S.m]:'da decidere')+', '+LENS.filter(function(x){return x[0]===S.len})[0][1].toLowerCase());
+L.push('Chi parte: '+S.ad+(S.ad===1?' adulto':' adulti')+(S.ki?', '+S.ki+(S.ki===1?' bambino':' bambini'):''));
+if(S.occ)L.push('Occasione: '+OCC[S.occ].toLowerCase());
+L.push('Budget a persona: circa '+eur(S.bud));
+if(S.sty!=null)L.push('Stile: '+STY[S.sty].toLowerCase());
+var nt=($('#nt').value||'').trim();if(nt)L.push('Un desiderio: '+nt);
+L.push('','Bozza:');draft().forEach(function(r){L.push('- '+r[0]+': '+r[1][0])});
+var nm=($('#nm').value||'').trim();L.push('',nm?nm:'[il tuo nome]');return L.join('\n')}
+$('#next').onclick=function(){if(S.step<4){S.step++;upd();var q=$('.q.on h3');if(q){q.setAttribute('tabindex','-1');q.focus({preventScroll:true})}}else{$('#msg').textContent=msg();$('#msgBox').hidden=false;$('#msgBox').scrollIntoView({behavior:U&&U.reduce?'auto':'smooth',block:'center'})}};
+$('#back').onclick=function(){if(S.step>0){S.step--;upd()}};
+['#nm','#nt'].forEach(function(s){$(s).addEventListener('input',function(){if(!$('#msgBox').hidden)$('#msg').textContent=msg()})});
+function fake(ch){K.copy(msg()).then(function(){K.toast('Richiesta copiata. Sul sito vero arriva '+(ch==='wa'?'su WhatsApp':'per email')+' a Elisa.')})}
+$('#sendWa').onclick=function(){fake('wa')};$('#sendMail').onclick=function(){fake('mail')};
+/* scorciatoie dall'apertura e dai viaggi */
+var MAP={mare:0,arte:1,monti:2,safari:3,giappone:4,coppia:0,nozze:3,famiglia:2,avventura:3};
+function preset(k){if(MAP[k]==null)return;S.dest=MAP[k];$$('#dest [data-d]').forEach(function(x,i){x.setAttribute('aria-pressed',i===S.dest)});if(k==='nozze'){S.occ=1;$$('#occ [data-i]').forEach(function(x,i){x.setAttribute('aria-pressed',i===1)})}if(k==='famiglia'&&!S.ki){S.ki=2;$('#kiStep output').textContent=2}S.step=1;upd()}
+$('#heroPicks').onclick=function(e){var b=e.target.closest('[data-go]');if(!b)return;preset(b.getAttribute('data-go'));$('#preventivo').scrollIntoView({behavior:'smooth'})};
+$('#trip').addEventListener('click',function(e){var a=e.target.closest('[data-like]');if(a)preset(a.getAttribute('data-like'))});
+upd();
+
+/* tempi del sito */
+function wk(x){x=new Date(x);if(x.getDay()===6)x.setDate(x.getDate()+2);if(x.getDay()===0)x.setDate(x.getDate()+1);return x}
+var t=new Date();t.setHours(12,0,0,0);var a=wk(new Date(t.getTime()+2*864e5)),b=wk(new Date(a.getTime()+5*864e5)),c=wk(new Date(b.getTime()+3*864e5));
+$('#tl').innerHTML='<span>Se approvi <b>'+esc(K.day(a))+'</b></span><span>prima versione <b>'+esc(K.day(b))+'</b></span><span>online <b>'+esc(K.day(c))+'</b></span><span>(date d\'esempio: 7–10 giorni dal materiale)</span>';
+
+var dock=$('.dock');addEventListener('scroll',function(){var o=scrollY>innerHeight*.6;dock.classList.toggle('on',o);document.body.classList.toggle('dk',o)},{passive:true});
+})();
+</script>
+</body>
+</html>
