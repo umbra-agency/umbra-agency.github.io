@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coda Felice · cura di cane, gatto e piccoli animali · negozio online d'esempio</title>
+<meta name="description" content="Anteprima di un e-commerce di prodotti per la cura degli animali: catalogo per animale ed esigenza, prodotto giusto in tre domande, abbonamento con riordino automatico e promemoria dell'antiparassitario.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/k7.css">
+<style>
+@font-face{font-family:Fredoka;src:url(../lib/fonts/fredoka-wdth-normal.woff2) format("woff2");font-weight:300 700;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../lib/fonts/nunito-sans-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  --petrolio:#0f3b40;--petrolio2:#175a60;--menta:#e7f2ee;--nuvola:#f6faf8;--girasole:#ffb522;--corallo:#f2846f;--lavanda:#b9b4f0;
+  --bg:var(--nuvola);--fg:var(--petrolio);--mute:#4d6a6c;--line:rgba(15,59,64,.14);--soft:rgba(15,59,64,.05);--card:#fff;
+  --acc:var(--girasole);--acc-fg:var(--petrolio);--f-head:Fredoka,"Nunito Sans",system-ui,sans-serif;--f-body:"Nunito Sans",system-ui,sans-serif;--r:22px;--r-s:12px;
+}
+html{scroll-padding-top:90px}
+body{font-size:17px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.k-h2{font:600 clamp(30px,4.4vw,50px)/1.05 var(--f-head);letter-spacing:-.01em;text-wrap:balance}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+section{padding:clamp(64px,8vw,110px) 0}
+.k-btn{font-family:var(--f-head);font-weight:600}
+/* barra */
+.top{position:sticky;top:0;z-index:60;background:rgba(246,250,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:14px;min-height:66px}
+.logo{display:flex;align-items:center;gap:9px;font:600 22px/1 var(--f-head);color:var(--fg);text-decoration:none}
+.logo svg{width:34px;height:34px}
+.top nav{display:flex;gap:22px;margin-left:auto}
+.top nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:15px}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--fg);background:var(--card);color:var(--fg);font:600 15px/1 var(--f-head);cursor:pointer}
+.cartbtn b{min-width:22px;height:22px;border-radius:11px;background:var(--girasole);display:grid;place-items:center;font-size:13px}
+@media(max-width:859px){.top nav{display:none}.cartbtn{margin-left:auto}}
+.ship{background:var(--petrolio);color:#fff;font-size:14px;text-align:center;padding:8px 12px}
+.ship b{color:var(--girasole)}
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,70px);background:linear-gradient(180deg,var(--menta),var(--nuvola));overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.h1{font:600 clamp(40px,6.4vw,78px)/.98 var(--f-head);letter-spacing:-.02em;margin:0}
+.h1 .y{color:var(--petrolio2)}
+.hero p{font-size:clamp(17px,1.7vw,20px);color:var(--mute);max-width:44ch;margin:22px 0 28px}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:859px){.hero .w{grid-template-columns:1fr}.scene{max-width:520px;margin:0 auto}}
+.tail{transform-origin:330px 330px;animation:wag 1.6s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(14deg)}}
+.blink{animation:bl 4.5s infinite}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.tail,.blink{animation:none}}
+/* dieci secondi */
+.ten{padding:0 0 clamp(50px,6vw,80px)}
+.ten ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ten li{background:var(--card);border-radius:var(--r);padding:22px 22px 20px;border:1px solid var(--line)}
+.ten li b{display:block;font:600 21px/1.2 var(--f-head);margin-bottom:6px}
+.ten li span{color:var(--mute);font-size:15.5px}
+.ten li:nth-child(1){border-top:5px solid var(--girasole)}.ten li:nth-child(2){border-top:5px solid var(--corallo)}.ten li:nth-child(3){border-top:5px solid var(--lavanda)}
+@media(max-width:859px){.ten ul{grid-template-columns:1fr}}
+/* per chi */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 22px}
+.who button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r);border:2px solid var(--line);background:var(--card);color:var(--fg);font:600 20px/1.1 var(--f-head);cursor:pointer;text-align:left}
+.who button svg{width:64px;height:64px;flex:none}
+.who button small{display:block;font:500 14px/1.3 var(--f-body);color:var(--mute);margin-top:4px}
+.who button[aria-pressed=true]{border-color:var(--fg);background:var(--menta)}
+@media(max-width:700px){.who{grid-template-columns:1fr}}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+/* catalogo */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:26px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.pc .tx{padding:10px 12px 12px}.pc h3{font-size:15.5px}.pc .tg{font-size:12px}.pc .pr{font-size:16px}.pc .ft{flex-direction:column;align-items:stretch}.pc .add{width:100%}}
+.pc{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.pc .im{background:var(--menta);aspect-ratio:4/3;display:grid;place-items:center;cursor:pointer;border:0;padding:0}
+.pc .im svg{width:62%;height:auto}
+.pc .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h3{font:600 18px/1.2 var(--f-head);margin:0}
+.pc .tg{font-size:13px;color:var(--mute)}
+.pc .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.pc .pr{font:600 19px/1 var(--f-head)}
+.pc .add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--fg);color:#fff;font:600 14.5px/1 var(--f-head);cursor:pointer}
+.empty{padding:30px;border:2px dashed var(--line);border-radius:var(--r);color:var(--mute);text-align:center}
+.cnt{margin-top:18px;color:var(--mute);font-size:15px}
+/* scheda */
+dialog.sk{border:0;border-radius:var(--r);padding:0;width:min(900px,94vw);max-height:92vh;background:var(--card);color:var(--fg)}
+dialog.sk::backdrop{background:rgba(15,59,64,.45)}
+.sk .in{display:grid;grid-template-columns:1fr 1.15fr}
+.sk .pi{background:var(--menta);display:grid;place-items:center;padding:30px}
+.sk .pi svg{width:80%;max-width:300px}
+.sk .bd{padding:28px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.sk h3{font:600 28px/1.1 var(--f-head);margin:0}
+.sk .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;color:var(--fg)}
+.sk .use{background:var(--soft);border-radius:var(--r-s);padding:12px 14px;font-size:15.5px}
+.sk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.subq{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-s);cursor:pointer}
+.subq input{width:22px;height:22px;margin-top:2px;accent-color:var(--petrolio2)}
+.big{font:600 30px/1 var(--f-head)}
+@media(max-width:760px){.sk .in{grid-template-columns:1fr}.sk .pi{padding:18px}.sk .pi svg{width:44%}}
+/* quiz */
+.quiz{background:var(--petrolio);color:#fff;border-radius:calc(var(--r) + 8px);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,50px)}
+.quiz .k-h2{color:#fff}
+.quiz .lead{color:#cfe5e1}
+.qs{display:flex;flex-direction:column;gap:18px}
+.qs h4{font:600 17px/1.2 var(--f-head);margin:0 0 8px;color:var(--girasole)}
+.quiz .k-chip{color:#fff;border-color:rgba(255,255,255,.3)}
+.quiz .k-chip[aria-pressed=true]{background:var(--girasole);color:var(--petrolio);border-color:var(--girasole)}
+.res{background:rgba(255,255,255,.07);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px}
+.res .it{display:flex;gap:12px;align-items:center;background:#fff;color:var(--fg);border-radius:var(--r-s);padding:10px}
+.res .it svg{width:52px;height:52px;flex:none;background:var(--menta);border-radius:10px;padding:4px}
+.res .it b{display:block;font:600 16px/1.2 var(--f-head)}
+.res .it span{font-size:13.5px;color:var(--mute)}
+.res .it .pr{margin-left:auto;font:600 16px/1 var(--f-head);white-space:nowrap}
+@media(max-width:859px){.quiz{grid-template-columns:1fr}}
+/* abbonamento */
+.abb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.cal input[type=range]{width:100%;accent-color:var(--petrolio2);height:44px}
+.dates{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dates span{padding:8px 12px;border-radius:10px;background:var(--menta);font-weight:700;font-size:14px}
+.sav{display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.sav div b{display:block;font:600 26px/1 var(--f-head)}
+.sav div span{font-size:13.5px;color:var(--mute)}
+@media(max-width:859px){.abb{grid-template-columns:1fr}}
+/* animali */
+.pets{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,4vw,50px)}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px}
+.pf label{font-weight:700;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.pl{display:flex;flex-direction:column;gap:12px}
+.pet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
+.pet svg{width:56px;height:56px}
+.pet b{font:600 19px/1.1 var(--f-head)}
+.pet .due{font-size:14.5px;margin:4px 0 8px}
+.pet .due.late{color:#b23a26;font-weight:700}
+.pet .k-btns{gap:8px}.pet .k-btn{min-height:44px;padding:0 14px;font-size:14px}
+@media(max-width:859px){.pets{grid-template-columns:1fr}}
+/* come funziona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:s}
+.steps li{list-style:none;background:var(--card);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--girasole);font:600 20px/1 var(--f-head);margin-bottom:12px}
+.steps b{font:600 19px/1.2 var(--f-head);display:block;margin-bottom:4px}
+.steps ol{padding:0;margin:0}
+@media(max-width:859px){.steps{grid-template-columns:1fr}}
+/* costo */
+.cost{background:#fff;border:2px solid var(--fg);border-radius:calc(var(--r) + 6px);padding:clamp(22px,4vw,44px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.opt{border:1.5px solid var(--line);border-radius:var(--r);padding:20px}
+.opt.b{background:var(--menta)}
+.opt h4{font:600 20px/1.2 var(--f-head);margin:0 0 4px}
+.opt .big{margin:6px 0 10px}
+.opt ul{margin:0;padding-left:18px;color:var(--mute);font-size:15.5px}
+.mon{width:100%;border-collapse:collapse;font-size:15px}
+.mon td{padding:10px 0;border-bottom:1px solid var(--line)}
+.mon td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
+/* carrello */
+.drw{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--card);z-index:95;transform:translateX(105%);transition:transform .35s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(15,59,64,.18)}
+.drw.on{transform:none}
+.drw header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drw header b{font:600 22px/1 var(--f-head)}
+.drw .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:20px;cursor:pointer;color:var(--fg)}
+.bar{padding:14px 20px;background:var(--menta);font-size:14.5px}
+.bar i{display:block;height:8px;border-radius:4px;background:rgba(15,59,64,.12);margin-top:8px;overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--petrolio2);width:0;transition:width .4s}
+.lines{flex:1;overflow:auto;padding:8px 20px}
+.ln2{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln2 svg{width:48px;height:48px;background:var(--menta);border-radius:10px;padding:3px}
+.ln2 b{font:600 15.5px/1.2 var(--f-head);display:block}
+.ln2 small{color:var(--mute);font-size:13px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer;color:var(--fg);font-size:17px}
+.drw footer{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.tot{display:flex;justify-content:space-between;font:600 20px/1 var(--f-head)}
+.shade{position:fixed;inset:0;background:rgba(15,59,64,.35);z-index:94;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,50px)}
+@media(max-width:859px){.contact{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-umbra="per chi vuole aprire un e-commerce per animali" data-note="Anteprima preparata da Umbra in risposta a una domanda nel gruppo eCommerce Italia: «quanto costa far fare un e-commerce di prodotti per la cura degli animali?». Tutto è d'esempio: il nome Coda Felice, i prodotti, i prezzi, le soglie di spedizione, l'abbonamento, gli orari, i contatti. I costi in fondo sono la nostra proposta; quelli mensili delle piattaforme sono indicativi.">
+
+<div class="ship">Spedizione gratuita da <b>39 €</b> · consegna in 24/48 ore · nell'anteprima prodotti e prezzi sono d'esempio</div>
+<header class="top"><div class="w">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffb522"/><path d="M12 25c2-6 14-6 16 0 1 4-4 5-8 5s-9-1-8-5z" fill="#0f3b40"/><circle cx="12" cy="15" r="3.2" fill="#0f3b40"/><circle cx="18" cy="11" r="3.2" fill="#0f3b40"/><circle cx="24" cy="11" r="3.2" fill="#0f3b40"/><circle cx="29" cy="16" r="3.2" fill="#0f3b40"/></svg>Coda Felice</a>
+  <nav aria-label="Sezioni"><a href="#catalogo">Catalogo</a><a href="#trova">Trova il prodotto</a><a href="#abbonamento">Abbonamento</a><a href="#animali">I miei animali</a></nav>
+  <button class="cartbtn" type="button" id="openCart" aria-label="Apri il carrello">Carrello <b id="cc">0</b></button>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <h1 class="h1"><span class="ln"><span class="li" style="--i:0">La cura giusta</span></span><span class="ln"><span class="li y" style="--i:1">per il loro problema,</span></span><span class="ln"><span class="li" style="--i:2">a casa in 48 ore.</span></span></h1>
+    <p class="fx" style="--i:3">Cane, gatto o coniglio: scegli l'animale e quello che ti preoccupa (pelo, denti, pulci, pelle), e trovi solo i prodotti che servono, con la dose giusta per il suo peso.</p>
+    <div class="k-btns fx" style="--i:4"><a class="k-btn" href="#trova">Trova il prodotto in 3 domande</a><a class="k-btn ghost" href="#catalogo">Sfoglia il catalogo</a></div>
+  </div>
+  <svg class="scene fx" style="--i:2" viewBox="0 0 560 440" role="img" aria-label="Un cane e un gatto accanto a una scatola di prodotti per la cura">
+    <ellipse cx="290" cy="410" rx="250" ry="20" fill="#0f3b40" opacity=".08"/>
+    <circle cx="420" cy="110" r="70" fill="#ffb522" opacity=".25"/>
+    <!-- scatola -->
+    <g transform="translate(250 270)"><rect x="0" y="40" width="200" height="110" rx="10" fill="#f2846f"/><path d="M0 40h200l-20-34H20z" fill="#e06d58"/><rect x="70" y="70" width="60" height="26" rx="6" fill="#fff" opacity=".9"/><text x="100" y="88" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="13" fill="#0f3b40">Coda Felice</text>
+      <rect x="22" y="-38" width="34" height="80" rx="9" fill="#b9b4f0"/><rect x="28" y="-52" width="22" height="18" rx="4" fill="#0f3b40"/><rect x="26" y="-10" width="26" height="30" rx="4" fill="#fff" opacity=".85"/>
+      <rect x="70" y="-14" width="56" height="56" rx="12" fill="#e7f2ee" stroke="#0f3b40" stroke-width="3"/><path d="M84 12c6-8 22-8 28 0" stroke="#0f3b40" stroke-width="3" fill="none"/>
+      <rect x="140" y="-28" width="24" height="70" rx="6" fill="#ffb522"/><circle cx="152" cy="-34" r="8" fill="#0f3b40"/></g>
+    <!-- cane -->
+    <g transform="translate(70 120)">
+      <path class="tail" d="M262 210c30-20 40-48 34-70" stroke="#c98c4f" stroke-width="16" stroke-linecap="round" fill="none" style="transform-origin:262px 210px"/>
+      <path d="M110 300c-10-70 10-130 70-140s100 40 92 110c-4 30-14 40-30 42H134c-14 0-22-4-24-12z" fill="#dba26a"/>
+      <path d="M150 300v-60m80 60v-60" stroke="#c98c4f" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="160" cy="300" rx="22" ry="10" fill="#c98c4f"/><ellipse cx="236" cy="300" rx="22" ry="10" fill="#c98c4f"/>
+      <path d="M200 200c0 30-30 40-30 40s40 6 60-10" fill="#f6e6d2"/>
+      <circle cx="170" cy="120" r="70" fill="#dba26a"/>
+      <path d="M110 80c-30 20-36 70-20 90 14-8 24-40 30-70z" fill="#9b5f33"/><path d="M230 80c30 20 36 70 20 90-14-8-24-40-30-70z" fill="#9b5f33"/>
+      <ellipse cx="170" cy="150" rx="40" ry="32" fill="#f6e6d2"/>
+      <g class="blink" style="transform-origin:170px 112px"><circle cx="146" cy="112" r="8" fill="#0f3b40"/><circle cx="194" cy="112" r="8" fill="#0f3b40"/></g>
+      <ellipse cx="170" cy="138" rx="13" ry="9" fill="#0f3b40"/><path d="M158 158c6 8 18 8 24 0" stroke="#0f3b40" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M128 188c26 14 58 14 84 0" stroke="#0f3b40" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="170" cy="202" r="9" fill="#ffb522"/>
+    </g>
+    <!-- gatto -->
+    <g transform="translate(420 200)">
+      <path d="M30 210c40 10 70-20 60-50" stroke="#6f7f86" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M-30 210c-6-60 6-100 40-108s56 30 50 108z" fill="#8c9ba1"/>
+      <circle cx="20" cy="80" r="44" fill="#8c9ba1"/>
+      <path d="M-14 50l-8-40 30 22zM54 50l8-40-30 22z" fill="#8c9ba1"/><path d="M-12 44l-4-22 16 12zM52 44l4-22-16 12z" fill="#f2b8ab"/>
+      <g class="blink" style="transform-origin:20px 76px"><ellipse cx="4" cy="76" rx="6" ry="8" fill="#0f3b40"/><ellipse cx="36" cy="76" rx="6" ry="8" fill="#0f3b40"/></g>
+      <path d="M14 94l6 6 6-6z" fill="#f2846f"/><path d="M-20 96h-22m22 8h-20m82-8h22m-22 8h20" stroke="#0f3b40" stroke-width="2"/>
+      <path d="M-8 128c18 8 38 8 56 0" stroke="#b9b4f0" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div></section>
+
+<div class="ten"><div class="w"><ul>
+  <li><b>Scelti per il problema</b><span>Ogni prodotto dice per quale animale è e cosa risolve: pelo, denti, pulci, pelle, cucciolo, anziano.</span></li>
+  <li><b>La dose per il suo peso</b><span>Antiparassitari e integratori si scelgono dal peso dell'animale, non dalla confezione.</span></li>
+  <li><b>Riordino automatico −10%</b><span>Shampoo, pipette e snack tornano a casa ogni 4–8 settimane, e si sospende con un clic.</span></li>
+</ul></div></div>
+
+<section id="catalogo" style="padding-top:0"><div class="w">
+  <h2 class="k-h2">Per chi è, per cosa serve</h2>
+  <p class="lead">Il negozio si sfoglia come ragiona chi ha un animale: prima chi è, poi cosa ti preoccupa.</p>
+  <div class="who" id="who">
+    <button type="button" data-a="c" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffe1a3"/><circle cx="32" cy="34" r="16" fill="#dba26a"/><path d="M16 22c-6 6-6 16-2 20 4-2 6-10 8-16zM48 22c6 6 6 16 2 20-4-2-6-10-8-16z" fill="#9b5f33"/><circle cx="26" cy="31" r="2.6" fill="#0f3b40"/><circle cx="38" cy="31" r="2.6" fill="#0f3b40"/><ellipse cx="32" cy="39" rx="4" ry="3" fill="#0f3b40"/></svg><span>Cane<small>shampoo, antiparassitari, denti</small></span></button>
+    <button type="button" data-a="g" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e2e0fb"/><path d="M18 26l-2-14 10 8zM46 26l2-14-10 8z" fill="#8c9ba1"/><circle cx="32" cy="35" r="15" fill="#8c9ba1"/><ellipse cx="26" cy="33" rx="2.4" ry="3.2" fill="#0f3b40"/><ellipse cx="38" cy="33" rx="2.4" ry="3.2" fill="#0f3b40"/><path d="M30 39l2 2 2-2z" fill="#f2846f"/></svg><span>Gatto<small>pelo, boli, pipette</small></span></button>
+    <button type="button" data-a="p" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#d7efe7"/><ellipse cx="26" cy="16" rx="5" ry="13" fill="#e9e2da"/><ellipse cx="38" cy="16" rx="5" ry="13" fill="#e9e2da"/><circle cx="32" cy="36" r="15" fill="#e9e2da"/><circle cx="27" cy="34" r="2.4" fill="#0f3b40"/><circle cx="37" cy="34" r="2.4" fill="#0f3b40"/><path d="M30 40l2 2 2-2z" fill="#f2846f"/></svg><span>Piccoli animali<small>conigli, porcellini d'India, criceti</small></span></button>
+  </div>
+  <div class="needs" id="needs" role="group" aria-label="Esigenza"></div>
+  <p class="cnt" id="cnt"></p>
+  <div class="grid" id="grid"></div>
+  <p class="k-note" style="margin-top:14px">Prodotti, formati e prezzi sono d'esempio: nel negozio vero entrano i vostri, con le vostre foto.</p>
+</div></section>
+
+<section id="trova" style="padding-top:0"><div class="w"><div class="quiz">
+  <div>
+    <h2 class="k-h2">Il prodotto giusto in 3 domande</h2>
+    <p class="lead">Per chi entra e non sa da dove partire. Tre risposte e il negozio propone la routine, con le taglie già scelte.</p>
+    <div class="qs">
+      <div><h4>1. Per chi?</h4><div class="k-chips" id="q1"></div></div>
+      <div><h4>2. Età e taglia</h4><div class="k-chips" id="q2"></div></div>
+      <div><h4>3. Cosa ti preoccupa?</h4><div class="k-chips" id="q3"></div></div>
+    </div>
+  </div>
+  <div class="res" id="qres" aria-live="polite"><p style="margin:0;color:#cfe5e1">Rispondi alle tre domande: qui compare la routine consigliata.</p></div>
+</div></div></section>
+
+<section id="abbonamento" style="padding-top:0"><div class="w abb">
+  <div>
+    <h2 class="k-h2">Finito lo shampoo, arriva il prossimo</h2>
+    <p class="lead">Chi compra antiparassitari, snack e shampoo li ricompra sempre: con l'abbonamento il negozio glieli rimanda da solo, con il 10% in meno. Per voi è un incasso che torna ogni mese.</p>
+    <ol class="steps" style="grid-template-columns:1fr;margin-top:20px">
+      <li><b>Scegli ogni quanto</b>Da 4 a 8 settimane, prodotto per prodotto.</li>
+      <li><b>Paghi solo quando parte</b>Due giorni prima arriva un'email: si sposta o si salta.</li>
+      <li><b>Sospendi quando vuoi</b>Dall'area clienti, senza telefonate.</li>
+    </ol>
+  </div>
+  <div class="cal">
+    <label for="wk"><b>Pipette antiparassitarie cane 10–25 kg</b>, ogni <b id="wkv">4</b> settimane</label>
+    <input type="range" id="wk" min="4" max="8" step="1" value="4">
+    <div class="dates" id="dates"></div>
+    <div class="sav"><div><b id="ny">0</b><span>consegne in un anno</span></div><div><b id="sv">0 €</b><span>risparmiati in un anno</span></div></div>
+    <div class="k-btns" style="margin-top:16px"><button class="k-btn" type="button" id="subAdd">Abbonati a questo prodotto</button></div>
+  </div>
+</div></section>
+
+<section id="animali" style="padding-top:0"><div class="w">
+  <h2 class="k-h2">I miei animali, con il promemoria</h2>
+  <p class="lead">Nell'area clienti ognuno registra i suoi animali: il negozio ricorda quando tocca l'antiparassitario e propone la confezione giusta per il peso.</p>
+  <div class="pets" style="margin-top:28px">
+    <form class="pf" id="pf">
+      <label>Nome<input class="k-in" id="pn" placeholder="Es. Pepe" required></label>
+      <label>Chi è<select class="k-in" id="ps"><option value="c">Cane</option><option value="g">Gatto</option></select></label>
+      <label>Peso in kg<input class="k-in" id="pw" type="number" min="1" max="80" step="0.5" value="12" inputmode="decimal"></label>
+      <label>Ultima pipetta<input class="k-in" id="pd" type="date"></label>
+      <button class="k-btn" type="submit">Aggiungi</button>
+      <p class="k-note" style="margin:0">Nell'anteprima i dati restano in questa pagina.</p>
+    </form>
+    <div class="pl" id="pl"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <h2 class="k-h2">Come funziona per chi compra</h2>
+  <ol class="steps">
+    <li><b>Sceglie per il problema</b>Animale ed esigenza, oppure le tre domande.</li>
+    <li><b>Ordina in un minuto</b>Carta, PayPal o Satispay; spedizione gratuita da 39 €.</li>
+    <li><b>Riceve e non ci pensa più</b>Consegna in 24/48 ore e, se vuole, il riordino automatico.</li>
+  </ol>
+</div></section>
+
+<section id="costo" style="padding-top:0"><div class="w"><div class="cost">
+  <h2 class="k-h2">Quanto costa farlo</h2>
+  <p class="lead">La risposta alla domanda del gruppo, senza giri: due proposte a prezzo fisso, più i costi mensili che pagate alla piattaforma (non a noi).</p>
+  <div class="opts">
+    <div class="opt"><h4>A · Il negozio</h4><div class="big">1.490 €</div><ul><li>Shopify o WooCommerce, a vostra scelta</li><li>Catalogo per animale ed esigenza, come qui sopra</li><li>Pagamenti, spedizioni, email d'ordine</li><li>I primi 30 prodotti caricati da noi</li></ul></div>
+    <div class="opt b"><h4>B · Il negozio che vende di nuovo</h4><div class="big">2.490 €</div><ul><li>Tutto della A</li><li>Il prodotto giusto in 3 domande</li><li>Abbonamenti con riordino automatico</li><li>Area clienti con i promemoria dell'antiparassitario</li><li>3 giri di modifiche</li></ul></div>
+  </div>
+  <table class="mon"><tbody>
+    <tr><td>Shopify, piano base</td><td>circa 30–40 €/mese</td></tr>
+    <tr><td>Oppure WooCommerce: hosting e dominio</td><td>circa 10–25 €/mese</td></tr>
+    <tr><td>App o plugin per gli abbonamenti (solo B)</td><td>circa 10–20 €/mese</td></tr>
+    <tr><td>Commissioni sui pagamenti</td><td>circa 1,5–3% a ordine</td></tr>
+  </tbody></table>
+  <p class="k-note" style="margin-top:12px">Costi mensili indicativi, da verificare sui listini delle piattaforme al momento della scelta. Il prezzo cambia se servono più prodotti caricati, gestionale di magazzino collegato, più lingue o foto dei prodotti.</p>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+  <h2 class="k-h2">Domande prima di ordinare</h2>
+  <div class="k-faq" style="margin-top:20px">
+    <details><summary>Da quanto è gratuita la spedizione?</summary><p>Da 39 €; sotto, 4,90 €. La consegna è tracciata e arriva in 24/48 ore (esempio).</p></details>
+    <details><summary>Come scelgo l'antiparassitario giusto?</summary><p>Dal peso dell'animale: la scheda propone la confezione corretta. Per cuccioli, gatte in gravidanza o animali in cura, chiedete sempre al vostro veterinario.</p></details>
+    <details><summary>Posso sospendere l'abbonamento?</summary><p>Sì, dall'area clienti: si sposta, si salta una consegna o si chiude, senza penali.</p></details>
+    <details><summary>Posso restituire un prodotto?</summary><p>Entro 14 giorni, se è integro e non aperto. I prodotti igienici aperti non si possono rendere.</p></details>
+    <details><summary>Come posso pagare?</summary><p>Carta, PayPal e Satispay. Nell'anteprima il pagamento non è attivo.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w contact">
+  <div>
+    <h2 class="k-h2">Serve un consiglio?</h2>
+    <p class="lead">Il servizio clienti risponde dal lunedì al sabato. Scriveteci il problema e l'animale: rispondiamo con i prodotti giusti.</p>
+    <p class="k-open" data-k="open" data-hours='[[],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","13:00"]]]'></p>
+    <div class="k-hours" data-k="week" data-hours='[[],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","18:00"]],[["09:00","13:00"]]]'></div>
+  </div>
+  <form class="pf" id="cf">
+    <label>Il vostro animale e il problema<textarea class="k-in" id="cm" placeholder="Es. golden retriever di 30 kg, si gratta da una settimana"></textarea></label>
+    <label>Nome<input class="k-in" id="cn" autocomplete="name"></label>
+    <button class="k-btn" type="submit">Scrivi al servizio clienti</button>
+    <p class="k-note" style="margin:0">Indirizzo e orari d'esempio (ciao@codafelice.it).</p>
+  </form>
+</div></section>
+
+<footer class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Un e-commerce per animali che vende la prima volta e poi vende di nuovo.</h2>
+    <ul>
+      <li><b>Si compra per problema, non per marca</b>Animale ed esigenza portano dritti ai prodotti giusti.</li>
+      <li><b>La dose è quella del suo peso</b>Antiparassitari e integratori si scelgono dal peso, senza errori.</li>
+      <li><b>Il riordino lavora per voi</b>Gli abbonamenti riportano gli stessi clienti ogni 4–8 settimane.</li>
+      <li><b>Il promemoria fa tornare</b>L'area «I miei animali» ricorda la prossima pipetta e propone la confezione.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per chi ha chiesto nel gruppo eCommerce Italia quanto costa un e-commerce pet care. Nome, prodotti, prezzi, orari e contatti sono esempi.</span><a href="https://umbragency.it" target="_blank" rel="noopener">umbragency.it</a></div>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drw" id="drw" aria-label="Carrello" aria-hidden="true">
+  <header><b>Il carrello</b><button class="x" type="button" id="closeCart" aria-label="Chiudi il carrello">×</button></header>
+  <div class="bar" id="bar"></div>
+  <div class="lines" id="lines"></div>
+  <footer><div class="tot"><span>Totale</span><span id="tot">0 €</span></div><button class="k-btn" type="button" id="pay">Vai al pagamento</button></footer>
+</aside>
+
+<dialog class="sk" id="sk"><div class="in"><div class="pi" id="skI"></div><div class="bd" id="skB"></div></div><button class="x" type="button" id="skX" aria-label="Chiudi la scheda">×</button></dialog>
+
+<nav class="dock" aria-label="Azioni rapide"><a href="#trova">Trova il prodotto</a><a class="p" href="#" id="dockCart">Carrello</a></nav>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/k7.js"></script>
+<script>
+(function(){
+  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+  var eur=function(n){return(Math.round(n*100)/100).toFixed(2).replace('.',',')+' €'};
+  var C=['#ffb522','#f2846f','#b9b4f0','#7cc4b0','#6fa8dc','#e8c07a'];
+  function ico(t,c){c=c||'#ffb522';var d='#0f3b40',s='<svg viewBox="0 0 100 100" aria-hidden="true">';
+    if(t==='bottle')s+='<rect x="34" y="12" width="32" height="14" rx="4" fill="'+d+'"/><rect x="26" y="24" width="48" height="66" rx="12" fill="'+c+'"/><rect x="34" y="46" width="32" height="26" rx="5" fill="#fff" opacity=".85"/>';
+    else if(t==='tube')s+='<path d="M30 14h40l-6 64H36z" fill="'+c+'"/><rect x="40" y="78" width="20" height="12" rx="3" fill="'+d+'"/><rect x="38" y="30" width="24" height="22" rx="4" fill="#fff" opacity=".85"/>';
+    else if(t==='pip')s+='<rect x="16" y="22" width="68" height="56" rx="10" fill="'+c+'"/><path d="M30 38h6v22h-6zm16 0h6v22h-6zm16 0h6v22h-6z" fill="#fff"/><circle cx="33" cy="36" r="5" fill="'+d+'"/><circle cx="49" cy="36" r="5" fill="'+d+'"/><circle cx="65" cy="36" r="5" fill="'+d+'"/>';
+    else if(t==='brush')s+='<rect x="18" y="20" width="64" height="30" rx="10" fill="'+c+'"/><path d="M24 50v12m8-12v12m8-12v12m8-12v12m8-12v12m8-12v12m8-12v12" stroke="'+d+'" stroke-width="3"/><rect x="44" y="50" width="12" height="40" rx="5" fill="'+d+'"/>';
+    else if(t==='chew')s+='<path d="M22 40a10 10 0 1 1 14-12l28 0a10 10 0 1 1 14 12 10 10 0 1 1-14 12H36a10 10 0 1 1-14-12z" fill="'+c+'" transform="rotate(-20 50 40)"/><rect x="24" y="66" width="52" height="22" rx="6" fill="'+d+'" opacity=".9"/>';
+    else if(t==='jar')s+='<rect x="28" y="16" width="44" height="12" rx="4" fill="'+d+'"/><rect x="24" y="26" width="52" height="62" rx="14" fill="'+c+'"/><circle cx="50" cy="56" r="13" fill="#fff" opacity=".85"/>';
+    else if(t==='bag')s+='<path d="M24 26h52l6 62H18z" fill="'+c+'"/><path d="M24 26l8-12h36l8 12" fill="'+d+'"/><path d="M40 56c4-8 16-8 20 0-4 10-16 10-20 0z" fill="#fff" opacity=".85"/>';
+    else if(t==='collar')s+='<circle cx="50" cy="50" r="30" fill="none" stroke="'+c+'" stroke-width="12"/><rect x="40" y="74" width="20" height="14" rx="4" fill="'+d+'"/><circle cx="50" cy="92" r="6" fill="#ffb522"/>';
+    else if(t==='spray')s+='<rect x="30" y="34" width="40" height="56" rx="10" fill="'+c+'"/><path d="M38 34v-10h18l12-8v10l-12 8z" fill="'+d+'"/><rect x="38" y="50" width="24" height="22" rx="4" fill="#fff" opacity=".85"/>';
+    else if(t==='wipe')s+='<rect x="16" y="34" width="68" height="46" rx="12" fill="'+c+'"/><ellipse cx="50" cy="40" rx="16" ry="6" fill="#fff"/><path d="M40 40c4-14 16-14 20 0" fill="#fff"/>';
+    else if(t==='kit')s+='<rect x="14" y="36" width="72" height="50" rx="10" fill="'+c+'"/><path d="M38 36v-10h24v10" stroke="'+d+'" stroke-width="5" fill="none"/><path d="M44 52h12v-8h8v8h12v8H64v8h-8v-8H44z" fill="#fff" transform="translate(-10 4)"/>';
+    else if(t==='bed')s+='<ellipse cx="50" cy="62" rx="40" ry="22" fill="'+c+'"/><ellipse cx="50" cy="56" rx="28" ry="12" fill="#fff" opacity=".7"/>';
+    else if(t==='hay')s+='<path d="M20 80c10-40 50-50 60-10" fill="'+c+'"/><path d="M30 78l8-30m6 32l4-34m8 34l-2-32m10 30l-8-26" stroke="#9b7a3a" stroke-width="3"/>';
+    return s+'</svg>'}
+  var BIS={pelo:'Pelo',denti:'Denti',pulci:'Pulci e zecche',pelle:'Pelle sensibile',cucciolo:'Cucciolo',anziano:'Anziano'};
+  var A={c:'cane',g:'gatto',p:'piccoli animali'};
+  var P=[
+   {id:'sh',n:'Shampoo all\'avena, pelli delicate',a:['c','g'],b:['pelle'],t:'bottle',c:3,v:[['250 ml',12.9],['500 ml',18.9]],u:'Bagnare il pelo con acqua tiepida, massaggiare 3 minuti e risciacquare bene. Ogni 3–4 settimane.',sub:1},
+   {id:'sp',n:'Spazzola cardatore doppia',a:['c','g'],b:['pelo'],t:'brush',c:0,v:[['Piccola',14.5],['Grande',17.5]],u:'Due o tre volte a settimana nel verso del pelo; nei cambi di stagione tutti i giorni.'},
+   {id:'om',n:'Olio di salmone omega 3',a:['c','g'],b:['pelo','anziano'],t:'bottle',c:1,v:[['250 ml',16.9],['500 ml',27.9]],u:'Una pressione ogni 5 kg di peso, sul cibo, una volta al giorno.',sub:1},
+   {id:'pc',n:'Pipette antiparassitarie cane',a:['c'],b:['pulci'],t:'pip',c:2,w:1,v:[['2–10 kg',22.9],['10–25 kg',24.9],['25–40 kg',27.9]],u:'Una pipetta ogni 4 settimane tra le scapole, sulla pelle asciutta. Niente bagno per 48 ore.',sub:1},
+   {id:'co',n:'Collare antiparassitario 8 mesi',a:['c'],b:['pulci'],t:'collar',c:4,v:[['Fino a 8 kg',26.9],['Oltre 8 kg',29.9]],u:'Allacciare lasciando due dita di spazio e tagliare la parte in eccesso. Dura fino a 8 mesi.'},
+   {id:'pg',n:'Pipette antiparassitarie gatto',a:['g'],b:['pulci'],t:'pip',c:1,w:1,v:[['Fino a 4 kg',19.9],['Oltre 4 kg',21.9]],u:'Una pipetta ogni 4 settimane alla base del collo, dove non arriva a leccarsi.',sub:1},
+   {id:'de',n:'Dentifricio enzimatico al pollo',a:['c','g'],b:['denti'],t:'tube',c:0,v:[['70 g',9.9]],u:'Con il ditale o lo spazzolino, tre volte a settimana. Non serve risciacquare.',sub:1},
+   {id:'sn',n:'Snack dentali masticabili',a:['c'],b:['denti'],t:'chew',c:5,v:[['Taglia S',7.5],['Taglia M',8.5],['Taglia L',9.9]],u:'Uno al giorno al posto di un biscotto, sempre con acqua fresca a disposizione.',sub:1},
+   {id:'ge',n:'Gel gengive lenitivo',a:['c','g'],b:['denti','anziano'],t:'tube',c:3,v:[['50 ml',11.9]],u:'Una piccola quantità sulle gengive la sera, per 2 settimane.'},
+   {id:'cr',n:'Crema per i polpastrelli',a:['c'],b:['pelle','anziano'],t:'jar',c:5,v:[['50 ml',10.5]],u:'Dopo la passeggiata, con le zampe asciutte. Utile con il sale sulle strade d\'inverno.'},
+   {id:'di',n:'Spray districante senza risciacquo',a:['c','g'],b:['pelo'],t:'spray',c:2,v:[['200 ml',11.5]],u:'Spruzzare a 20 cm sui nodi, aspettare un minuto e spazzolare.'},
+   {id:'sa',n:'Salviette occhi e orecchie',a:['c','g','p'],b:['pelle','cucciolo'],t:'wipe',c:3,v:[['40 pezzi',7.9]],u:'Una salvietta per occhio, dall\'interno verso l\'esterno. Per le orecchie solo la parte visibile.',sub:1},
+   {id:'ki',n:'Kit primo bagno del cucciolo',a:['c','g'],b:['cucciolo'],t:'kit',c:1,v:[['Kit',24.9]],u:'Shampoo delicato, guanto in microfibra e spazzola morbida: dal terzo mese, con acqua a 37 gradi.'},
+   {id:'ar',n:'Integratore per le articolazioni',a:['c'],b:['anziano'],t:'jar',c:4,w:1,v:[['60 compresse',27.9],['120 compresse',44.9]],u:'Una compressa ogni 10 kg al giorno, per almeno 2 mesi. Chiedete al veterinario se ci sono altre cure.',sub:1},
+   {id:'ma',n:'Pasta al malto contro i boli di pelo',a:['g'],b:['pelo'],t:'tube',c:5,v:[['100 g',8.9]],u:'Tre centimetri al giorno per una settimana nei cambi di pelo, poi due volte a settimana.',sub:1},
+   {id:'fi',n:'Fieno di montagna',a:['p'],b:['denti','cucciolo'],t:'hay',c:0,v:[['1 kg',6.9],['2,5 kg',14.9]],u:'Sempre a disposizione: è la base della dieta e consuma i denti che crescono tutta la vita.',sub:1},
+   {id:'ss',n:'Shampoo secco per conigli e roditori',a:['p'],b:['pelo','pelle'],t:'bag',c:2,v:[['100 g',9.5]],u:'Distribuire con le dita, lasciare agire 2 minuti e spazzolare via. Mai bagnare un coniglio.'},
+   {id:'ca',n:'Spray antiparassitario per la casa',a:['c','g','p'],b:['pulci'],t:'spray',c:1,v:[['500 ml',13.9]],u:'Su cucce, tappeti e divani una volta al mese, a stanza arieggiata e senza animali presenti.'},
+   {id:'cu',n:'Cuscino ortopedico memory',a:['c','g'],b:['anziano'],t:'bed',c:2,v:[['S',39],['M',49],['L',64]],u:'Fodera sfoderabile a 30 gradi. Per chi ha dolori, scegliere la taglia in cui sta disteso.'}
+  ];
+  var byId={};P.forEach(function(p){byId[p.id]=p});
+  /* catalogo */
+  var F={a:null,b:null};
+  $$('#who button').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';$$('#who button').forEach(function(x){x.setAttribute('aria-pressed','false')});if(!on){b.setAttribute('aria-pressed','true');F.a=b.dataset.a}else F.a=null;grid()}});
+  var nd=$('#needs');Object.keys(BIS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='k-chip';b.textContent=BIS[k];b.setAttribute('aria-pressed','false');b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';$$('.k-chip',nd).forEach(function(x){x.setAttribute('aria-pressed','false')});if(!on){b.setAttribute('aria-pressed','true');F.b=k}else F.b=null;grid()};nd.appendChild(b)});
+  function tags(p){return p.a.map(function(x){return A[x]}).join(', ')+' — '+p.b.map(function(x){return BIS[x].toLowerCase()}).join(', ')}
+  function grid(){var L=P.filter(function(p){return(!F.a||p.a.indexOf(F.a)>-1)&&(!F.b||p.b.indexOf(F.b)>-1)});
+    $('#cnt').textContent=L.length+(L.length===1?' prodotto':' prodotti')+(F.a?' per '+A[F.a]:'')+(F.b?' · '+BIS[F.b].toLowerCase():'');
+    $('#grid').innerHTML=L.length?L.map(function(p){return'<article class="pc"><button class="im" type="button" data-sk="'+p.id+'" aria-label="Scheda di '+K.esc(p.n)+'">'+ico(p.t,C[p.c])+'</button><div class="tx"><h3>'+K.esc(p.n)+'</h3><span class="tg">'+tags(p)+'</span><div class="ft"><span class="pr">'+(p.v.length>1?'da ':'')+eur(p.v[0][1])+'</span><button class="add" type="button" data-sk="'+p.id+'">Scegli</button></div></div></article>'}).join(''):'<div class="empty">Nessun prodotto con questa combinazione: togliete un filtro.</div>';
+    $$('[data-sk]',$('#grid')).forEach(function(b){b.onclick=function(){sheet(b.dataset.sk)}})}
+  /* scheda */
+  var sk=$('#sk');$('#skX').onclick=function(){sk.close()};sk.addEventListener('click',function(e){if(e.target===sk)sk.close()});
+  function sheet(id,vi){var p=byId[id],st={v:vi||0,sub:false,wk:6,q:1};$('#skI').innerHTML=ico(p.t,C[p.c]);
+    function paint(){var pr=p.v[st.v][1]*(st.sub?.9:1);
+      $('#skB').innerHTML='<h3>'+K.esc(p.n)+'</h3><span class="tg">Per '+tags(p)+'</span>'+
+       '<div><b style="display:block;margin-bottom:8px">'+(p.w?'Peso dell\'animale':'Formato')+'</b><div class="k-chips" id="vv">'+p.v.map(function(v,i){return'<button type="button" class="k-chip" aria-pressed="'+(i===st.v)+'" data-v="'+i+'">'+K.esc(v[0])+'<small>'+eur(v[1])+'</small></button>'}).join('')+'</div></div>'+
+       '<div class="use"><b>Come si usa.</b> '+K.esc(p.u)+'</div>'+
+       (p.sub?'<label class="subq"><input type="checkbox" id="sb"'+(st.sub?' checked':'')+'><span><b>Riordino automatico −10%</b><br><span class="k-note">Ogni <select id="sw" class="k-in" style="min-height:36px;width:auto;padding:4px 8px;display:inline-block">'+[4,5,6,7,8].map(function(w){return'<option'+(w===st.wk?' selected':'')+'>'+w+'</option>'}).join('')+'</select> settimane, si sospende quando volete.</span></span></label>':'')+
+       '<div class="row"><span class="big">'+eur(pr)+'</span>'+(st.sub?'<span class="k-note">invece di '+eur(p.v[st.v][1])+'</span>':'')+'</div>'+
+       '<div class="k-btns"><button class="k-btn" type="button" id="skAdd">Aggiungi al carrello</button></div>';
+      $$('#vv .k-chip').forEach(function(b){b.onclick=function(){st.v=+b.dataset.v;paint()}});
+      var sb=$('#sb');if(sb){sb.onchange=function(){st.sub=sb.checked;paint()};$('#sw').onchange=function(e){st.wk=+e.target.value}}
+      $('#skAdd').onclick=function(){add(p.id,st.v,st.sub?st.wk:0);sk.close();K.toast(p.n+' nel carrello.')}}
+    paint();if(sk.showModal)sk.showModal();else sk.setAttribute('open','')}
+  /* carrello */
+  var cart=[],FREE=39;
+  function add(id,v,sub){var k=id+'|'+v+'|'+(sub||0),f=cart.filter(function(l){return l.k===k})[0];if(f)f.q++;else cart.push({k:k,id:id,v:v,sub:sub||0,q:1});paintCart()}
+  function lp(l){var p=byId[l.id];return p.v[l.v][1]*(l.sub?.9:1)}
+  function paintCart(){var n=0,t=0;cart.forEach(function(l){n+=l.q;t+=l.q*lp(l)});$('#cc').textContent=n;$('#tot').textContent=eur(t+(t>0&&t<FREE?4.9:0));
+    var miss=FREE-t;$('#bar').innerHTML=(t===0?'Spedizione gratuita da '+FREE+' €.':miss>0?'Vi mancano <b>'+eur(miss)+'</b> per la spedizione gratuita.':'<b>Spedizione gratuita</b>: ci siete.')+'<i><u style="width:'+Math.min(100,t/FREE*100)+'%"></u></i>';
+    $('#lines').innerHTML=cart.length?cart.map(function(l,i){var p=byId[l.id];return'<div class="ln2">'+ico(p.t,C[p.c])+'<div><b>'+K.esc(p.n)+'</b><small>'+K.esc(p.v[l.v][0])+(l.sub?' · ogni '+l.sub+' settimane, −10%':'')+' · '+eur(lp(l))+'</small></div><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Uno in meno">−</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Uno in più">+</button></div></div>'}).join('')+(t<FREE?'<p class="k-note" style="margin:12px 0 0">Spedizione 4,90 € inclusa nel totale.</p>':''):'<p class="k-note" style="padding:20px 0">Il carrello è vuoto. Provate «Trova il prodotto»: in tre domande vi propone la routine.</p>';
+    $$('.qty button',$('#lines')).forEach(function(b){b.onclick=function(){var l=cart[+b.dataset.i];l.q+=+b.dataset.d;if(l.q<1)cart.splice(+b.dataset.i,1);paintCart()}})}
+  var drw=$('#drw'),sh=$('#shade');function oc(o){drw.classList.toggle('on',o);sh.classList.toggle('on',o);drw.setAttribute('aria-hidden',o?'false':'true');if(o)$('#closeCart').focus()}
+  $('#openCart').onclick=function(){oc(true)};$('#dockCart').onclick=function(e){e.preventDefault();oc(true)};$('#closeCart').onclick=function(){oc(false)};sh.onclick=function(){oc(false)};
+  addEventListener('keydown',function(e){if(e.key==='Escape')oc(false)});
+  $('#pay').onclick=function(){if(!cart.length){K.toast('Il carrello è vuoto.');return}K.toast('Qui si paga con carta, PayPal o Satispay. Nell\'anteprima il pagamento non è attivo.')};
+  /* quiz */
+  var Q={a:null,e:null,p:null};
+  function chips(box,list,key){var w=$(box);list.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='k-chip';b.textContent=o[1];b.setAttribute('aria-pressed','false');b.onclick=function(){$$('.k-chip',w).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');Q[key]=o[0];res()};w.appendChild(b)})}
+  chips('#q1',[['c','Cane'],['g','Gatto'],['p','Piccolo animale']],'a');
+  chips('#q2',[['cu','Cucciolo'],['s','Adulto, fino a 10 kg'],['m','Adulto, 10–25 kg'],['l','Adulto, oltre 25 kg'],['an','Anziano']],'e');
+  chips('#q3',[['pelo','Pelo e nodi'],['denti','Denti e alito'],['pulci','Pulci e zecche'],['pelle','Pelle che prude'],['base','Voglio la routine base']],'p');
+  function vfor(p){if(!p.w&&p.v.length<2)return 0;var e=Q.e;if(p.id==='pc')return e==='l'?2:e==='m'?1:0;if(p.id==='pg')return e==='s'||e==='cu'?0:1;if(p.id==='co')return e==='s'||e==='cu'?0:1;if(p.id==='ar')return e==='l'?1:0;if(p.id==='sn'||p.id==='cu')return e==='l'?2:e==='m'||e==='an'?1:0;return 0}
+  function res(){var r=$('#qres');if(!Q.a||!Q.e||!Q.p){r.innerHTML='<p style="margin:0;color:#cfe5e1">Mancano '+(3-[Q.a,Q.e,Q.p].filter(Boolean).length)+' risposte.</p>';return}
+    var need=Q.p==='base'?null:Q.p,L=P.filter(function(p){return p.a.indexOf(Q.a)>-1});
+    var sc=function(p){var s=0;if(need&&p.b.indexOf(need)>-1)s+=3;if(Q.e==='cu'&&p.b.indexOf('cucciolo')>-1)s+=2;if(Q.e==='an'&&p.b.indexOf('anziano')>-1)s+=2;if(!need&&(p.b.indexOf('pulci')>-1||p.b.indexOf('denti')>-1||p.b.indexOf('pelo')>-1))s+=1;if(Q.e==='cu'&&(p.id==='pc'||p.id==='pg'||p.id==='co'))s-=5;return s};
+    L=L.map(function(p){return{p:p,s:sc(p)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+    if(!L.length){r.innerHTML='<p style="margin:0;color:#cfe5e1">Per questa combinazione meglio un consiglio a voce: scriveteci in fondo alla pagina.</p>';return}
+    var tot=0;r.innerHTML='<b style="font:600 20px/1.2 var(--f-head);color:#fff">La routine per '+(Q.a==='c'?'il tuo cane':Q.a==='g'?'il tuo gatto':'il tuo piccolo animale')+'</b>'+L.map(function(x){var p=x.p,v=vfor(p);tot+=p.v[v][1];return'<div class="it">'+ico(p.t,C[p.c])+'<div><b>'+K.esc(p.n)+'</b><span>'+K.esc(p.v[v][0])+'</span></div><span class="pr">'+eur(p.v[v][1])+'</span></div>'}).join('')+
+     (Q.e==='cu'&&Q.p==='pulci'?'<p class="k-note" style="color:#cfe5e1;margin:0">Per i cuccioli gli antiparassitari li sceglie il veterinario: qui solo prodotti delicati.</p>':'')+
+     '<div class="k-btns"><button class="k-btn" type="button" id="qAdd">Aggiungi tutto · '+eur(tot)+'</button></div>';
+    $('#qAdd').onclick=function(){L.forEach(function(x){add(x.p.id,vfor(x.p),0)});oc(true)}}
+  /* abbonamento */
+  var wk=$('#wk');function ab(){var w=+wk.value,base=24.9,d=new Date(),out=[];$('#wkv').textContent=w;for(var i=1;i<=4;i++){var x=new Date(d.getTime()+i*w*7*864e5);out.push('<span>'+x.getDate()+' '+K.MON[x.getMonth()].slice(0,3)+'</span>')}
+    $('#dates').innerHTML=out.join('')+'<span style="background:transparent">…</span>';var n=Math.floor(52/w);$('#ny').textContent=n;$('#sv').textContent=eur(n*base*.1)}
+  wk.oninput=ab;ab();$('#subAdd').onclick=function(){add('pc',1,+wk.value);K.toast('Abbonamento aggiunto: una confezione ogni '+wk.value+' settimane.')};
+  /* animali */
+  var pets=[{n:'Pepe',s:'c',w:18,d:new Date(Date.now()-34*864e5)},{n:'Nuvola',s:'g',w:3.5,d:new Date(Date.now()-12*864e5)}];
+  var pd=$('#pd');pd.value=new Date(Date.now()-20*864e5).toISOString().slice(0,10);
+  function pv(p){return p.s==='c'?(p.w<=10?0:p.w<=25?1:2):(p.w<=4?0:1)}
+  function pets_(){$('#pl').innerHTML=pets.map(function(p,i){var nx=new Date(p.d.getTime()+28*864e5),days=Math.ceil((nx-new Date())/864e5),pr=byId[p.s==='c'?'pc':'pg'];
+    return'<div class="pet">'+(p.s==='c'?'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffe1a3"/><circle cx="32" cy="34" r="16" fill="#dba26a"/><circle cx="26" cy="31" r="2.6" fill="#0f3b40"/><circle cx="38" cy="31" r="2.6" fill="#0f3b40"/><ellipse cx="32" cy="39" rx="4" ry="3" fill="#0f3b40"/></svg>':'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e2e0fb"/><path d="M18 26l-2-14 10 8zM46 26l2-14-10 8z" fill="#8c9ba1"/><circle cx="32" cy="35" r="15" fill="#8c9ba1"/><ellipse cx="26" cy="33" rx="2.4" ry="3.2" fill="#0f3b40"/><ellipse cx="38" cy="33" rx="2.4" ry="3.2" fill="#0f3b40"/></svg>')+
+     '<div><b>'+K.esc(p.n)+'</b> <span class="k-note">'+(p.s==='c'?'cane':'gatto')+', '+String(p.w).replace('.',',')+' kg</span><div class="due'+(days<0?' late':'')+'">'+(days<0?'Pipetta in ritardo di '+(-days)+(days===-1?' giorno':' giorni'):days===0?'Pipetta: oggi':'Prossima pipetta tra '+days+(days===1?' giorno':' giorni')+', '+K.day(nx))+'</div>'+
+     '<div class="k-btns"><button class="k-btn" type="button" data-r="'+i+'">Riordina '+K.esc(pr.v[pv(p)][0])+'</button><button class="k-btn ghost" type="button" data-c="'+i+'">Promemoria in calendario</button></div></div></div>'}).join('');
+    $$('[data-r]').forEach(function(b){b.onclick=function(){var p=pets[+b.dataset.r];add(p.s==='c'?'pc':'pg',pv(p),0);K.toast('Confezione per '+p.n+' nel carrello.')}});
+    $$('[data-c]').forEach(function(b){b.onclick=function(){var p=pets[+b.dataset.c],nx=new Date(p.d.getTime()+28*864e5);nx.setHours(9,0,0,0);K.ics({start:nx,title:'Pipetta di '+p.n,desc:'Promemoria di Coda Felice (anteprima)',file:'pipetta-'+p.n.toLowerCase()})}})}
+  pets_();
+  $('#pf').onsubmit=function(e){e.preventDefault();var n=$('#pn').value.trim();if(!n){K.toast('Scrivete il nome.');return}var w=parseFloat($('#pw').value)||10,d=pd.value?new Date(pd.value+'T09:00'):new Date();pets.unshift({n:n,s:$('#ps').value,w:w,d:d});pets_();$('#pn').value='';K.toast(n+' aggiunto: il promemoria è pronto.')};
+  /* contatto */
+  $('#cf').onsubmit=function(e){e.preventDefault();var m=$('#cm').value.trim();if(!m){K.toast('Scriveteci l\'animale e il problema.');return}K.send({mail:'ciao@codafelice.it'},'Buongiorno,\n'+m+'\n\n'+($('#cn').value.trim()||''),'Consiglio dal sito')};
+  grid();paintCart();
+  var dock=document.querySelector('.dock');addEventListener('scroll',function(){var o=scrollY>innerHeight*.6;dock.classList.toggle('on',o);document.body.classList.toggle('dk',o)},{passive:true});
+})();
+</script>
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.dock.on{transform:none}
+.dock a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:600 15.5px/1 var(--f-body);text-decoration:none;border:1.5px solid var(--fg);color:var(--fg)}
+.dock a.p{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+@media(max-width:859px){body{padding-bottom:72px}body.dk .u-tag{bottom:84px}body.dk .k-toast.is-on{transform:translate(-50%,-84px)}}
+@media(min-width:860px){.dock{display:none}}
+</style>
+</body>
+</html>
