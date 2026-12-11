@@ -1,5 +1,6 @@
 /* Immobildream · Vendere: dizionario italiano → inglese per il pulsante IT/EN (usato da s4/lingua.js) */
 window.IDR_EN = {
+"La sua casa va sui portali immobiliari nazionali e internazionali e sui social, Facebook e Instagram, con annunci a pagamento che gestiamo noi. Una casa di pregio a Roma può interessare anche a chi la cerca da New York e non solo.":"Your home goes on national and international property portals and on social media, Facebook and Instagram, with paid ads that we manage. A fine home in Rome can also interest buyers searching from New York and beyond.",
 "Costa la vostra valutazione?":"Is there a charge for your valuation?",
 "Dà un minimo, un massimo e un prezzo stimato, costruiti sulle compravendite fatte nella sua zona. Alla valutazione online segue il sopralluogo effettuato da un nostro agente immobiliare senior, per darle una valutazione più precisa.":"It gives a minimum, a maximum and an estimated price, based on the sales completed in your area. The online valuation is followed by a viewing carried out by one of our senior estate agents, to give you a more precise valuation.",
 "Sì certo, si può vendere anche con l'inquilino, cambiano i tempi e il prezzo. Ne parliamo al sopralluogo.":"Yes, of course: it can be sold with the tenant in place too; the timing and the price change. We discuss it during the viewing.",

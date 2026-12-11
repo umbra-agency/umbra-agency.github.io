@@ -1,5 +1,6 @@
 /* Immobildream · Lavora con noi: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Un posto dove lavorare quando ti serve: la postazione, l'ufficio e la segreteria, nella sede di via Dora 2, nel prestigioso quartiere Coppedè.":"Un lugar donde trabajar cuando lo necesites: el puesto de trabajo, la oficina y la secretaría, en la sede de via Dora 2, en el prestigioso barrio Coppedè.",
 "Il Dott. Roberto Carlino, Presidente di Immobildream, in sede con la squadra":"El Dr. Roberto Carlino, presidente de Immobildream, en la sede con el equipo",
 "Il Dott. Roberto Carlino, Presidente di Immobildream, alla scrivania con la squadra al lavoro":"El Dr. Roberto Carlino, presidente de Immobildream, en su escritorio con el equipo trabajando",
 "Da 50 anni: è il marchio di Roberto Carlino, che in Italia conoscono tutti.":"Desde hace 50 años: es la marca de Roberto Carlino, que en Italia conoce todo el mundo.",
