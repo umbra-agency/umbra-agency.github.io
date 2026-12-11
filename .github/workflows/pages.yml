@@ -43,7 +43,9 @@ jobs:
           if [ -d ambiente ]; then cp -R ambiente _site/ambiente; rm -rf _site/ambiente/_tools _site/ambiente/_media.tsv; fi
           if [ -d fr ]; then cp -R fr _site/fr; fi
           if [ -d us ]; then cp -R us _site/us; fi
-          if [ -d nozze ]; then for d in nozze/*/; do n=$(basename "$d"); [ -e "_site/$n" ] || cp -R "$d" "_site/$n"; done; fi
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow || python3 -m pip install -q --break-system-packages pillow
+          if [ -d nozze ]; then python3 .github/scripts/alleggerisci.py _site nozze; fi
+          du -sh _site
           ls -R _site/linea-impianti
       - uses: actions/configure-pages@v5
         with:
