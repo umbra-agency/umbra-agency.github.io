@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L'Essenza del Gusto · Caffè, dolci e bottega ad Aversa</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Cor;src:url(../lib/fonts/cormorant-garamond-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Cor;src:url(../lib/fonts/cormorant-garamond-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(../lib/fonts/jost-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  /* il blu notte e l'oro del vostro logo, la crema dei vasetti */
+  --n:#0A1630;--n2:#132650;--n3:#1C3468;--g:#C8A04A;--g2:#EBD396;--g3:#8C6A22;--cr:#FAF5EA;--cr2:#F1E7D2;--ink:#151D36;--mut:#687089;
+  --h:Cor,"Cormorant Garamond",Georgia,serif;--b:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,5vw,64px);
+}
+html{scroll-padding-top:76px}
+body{font:400 17.5px/1.65 var(--b);color:var(--ink);background:var(--cr)}
+.w{max-width:1160px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--h);font-weight:500;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,76px)}
+h2 i,h1 i{font-style:italic;color:var(--g3)}
+.dk h2 i,.dk h1 i{color:var(--g2)}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+.kick{font:500 12.5px/1 var(--b);letter-spacing:.3em;text-transform:uppercase;color:var(--g3);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:34px;height:1px;background:currentColor}
+.dk .kick{color:var(--g2)}
+.lead{max-width:36em;color:var(--mut);margin-top:18px;font-size:clamp(17px,1.5vw,19.5px)}
+.dk{background:var(--n);color:#F4EEDD}
+.dk .lead{color:#F4EEDDb8}
+.sec{padding-block:clamp(72px,10vw,150px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:500 16px/1.2 var(--b);letter-spacing:.02em;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn:active{transform:scale(.98)}
+.btn.g{background:var(--g);color:var(--n)}
+.btn.g:hover{background:var(--g2)}
+.btn.o{border-color:#EBD39666;color:#F4EEDD}
+.btn.o:hover{background:#EBD3961a}
+.btn.n{background:var(--n);color:#F4EEDD}
+.btn.n:hover{background:var(--n3)}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.small{font-size:14.5px;color:var(--mut)}
+.dk .small{color:#F4EEDD99}
+[data-in]{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+[data-in].in{opacity:1;transform:none}
+
+/* testata */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,transform .5s,box-shadow .4s;color:#F4EEDD}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:72px}
+.scrolled .top{background:#0A1630f2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #EBD39626}
+.going-down .top{transform:translateY(-100%)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono{width:42px;height:42px;flex:none}
+.mark b{display:block;font:500 21px/1 var(--h)}
+.mark small{display:block;font:400 10.5px/1 var(--b);letter-spacing:.28em;text-transform:uppercase;color:var(--g2);margin-top:5px}
+@media(max-width:520px){.mark b{font-size:18px;white-space:nowrap}.mark small{display:none}.mono{width:36px;height:36px}.st{font-size:12.5px;padding:7px 10px}}
+.nav{display:none;gap:26px;font-size:15px}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;color:var(--g2)}
+@media(min-width:900px){.nav{display:flex}}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 14px;border:1px solid #EBD39640;border-radius:999px;white-space:nowrap}
+.st i{width:8px;height:8px;border-radius:50%;background:#8a90a3}
+.st.on i{background:#5ed391;box-shadow:0 0 0 4px #5ed39130}
+
+/* apertura */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:radial-gradient(90% 70% at 78% 30%,var(--n3),transparent 70%),radial-gradient(60% 50% at 10% 100%,#1b2f5e,transparent 70%),var(--n)}
+.hero .w{position:relative;z-index:2;width:100%;padding-block:120px clamp(40px,7vw,84px)}
+.hero h1{font-size:clamp(54px,11.5vw,168px);font-weight:400;line-height:.92;margin-top:22px}
+.hero .sub{display:grid;gap:22px;margin-top:clamp(26px,4vw,46px)}
+@media(min-width:860px){.hero .sub{grid-template-columns:1fr auto;align-items:end}}
+.hero p{max-width:30em;color:#F4EEDDc4;font-size:clamp(17px,1.6vw,20px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cup{position:absolute;z-index:1;right:clamp(-70px,-2vw,20px);top:clamp(70px,12vh,130px);width:clamp(250px,44vw,560px);opacity:.96;pointer-events:none}
+@media(max-width:700px){.cup{top:150px;right:-96px;width:300px;opacity:.42}.hero .kick{letter-spacing:.18em;font-size:11.5px}.hero h1{font-size:clamp(60px,17vw,90px)}}
+.ring{transform-origin:50% 50%;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steam path{stroke-dasharray:60 200;animation:steam 5.5s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:-1.8s}.steam path:nth-child(3){animation-delay:-3.4s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.9}100%{stroke-dashoffset:-200;opacity:0}}
+.draw{stroke-dasharray:1600;stroke-dashoffset:1600}
+.is-in .draw{animation:draw 2.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.strip{border-top:1px solid #EBD39630;margin-top:clamp(30px,5vw,56px);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 34px;font-size:14.5px;color:#F4EEDDa6}
+.strip b{color:var(--g2);font-weight:500}
+
+/* la giornata */
+.day{background:linear-gradient(180deg,var(--sky1,#FDF3DC),var(--sky2,#FAF5EA));transition:color .5s}
+.day.late{color:#F4EEDD}.day.late .lead,.day.late .small{color:#F4EEDDb0}.day.late h2 i{color:var(--g2)}.day.late .kick{color:var(--g2)}
+.dayg{display:grid;gap:clamp(26px,5vw,70px);margin-top:clamp(30px,5vw,60px);align-items:center}
+@media(min-width:900px){.dayg{grid-template-columns:1.05fr .95fr}}
+.sky{position:relative}
+.sky svg{width:100%;height:auto;overflow:visible}
+.clock{font:500 clamp(64px,11vw,132px)/1 var(--h)}
+.clock,.big,.tot b,.facts b,.addr,.tk,.jr span,.pr em{font-variant-numeric:lining-nums tabular-nums}
+.scene h3{font-size:clamp(30px,4.2vw,52px);margin-top:10px;min-height:1.1em}
+.scene p{margin-top:12px;max-width:26em;min-height:4.9em}
+.pick{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 16px;border-radius:999px;background:#0A163012;font-size:15.5px}
+.late .pick{background:#EBD3961f}
+.pick b{font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin-top:18px}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--g) var(--f,50%),#8C6A2240 var(--f,50%))}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:#8C6A2240}
+input[type=range]::-moz-range-progress{height:3px;background:var(--g)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:var(--g);border:4px solid var(--cr);box-shadow:0 4px 14px #0A163055}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--g);border:4px solid var(--cr);box-shadow:0 4px 14px #0A163055}
+.ticks{display:flex;justify-content:space-between;font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+
+/* invito */
+.inv{display:grid;gap:clamp(28px,5vw,72px);margin-top:clamp(30px,5vw,60px);align-items:center}
+@media(min-width:900px){.inv{grid-template-columns:.9fr 1.1fr}}
+.fld label{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#F4EEDD99;margin:18px 0 6px}
+.fld input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid #EBD39640;background:#ffffff0a;color:#fff;font-size:17px}
+.fld input::placeholder{color:#F4EEDD66}
+.tk{position:relative;aspect-ratio:1.9;max-width:560px;width:100%;justify-self:center;border-radius:22px;background:linear-gradient(135deg,#F3DFA6,#C8A04A 48%,#EBD396 74%,#B58A32);color:var(--n);padding:clamp(18px,3.4vw,34px);display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 30px 70px -20px #000a,inset 0 0 0 1px #fff6;transform:perspective(1100px) rotateX(var(--rx,6deg)) rotateY(var(--ry,-9deg));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--n)}
+.tk::before{left:-15px}.tk::after{right:-15px}
+.tk .a{display:flex;justify-content:space-between;gap:10px;font:500 11.5px/1.2 var(--b);letter-spacing:.24em;text-transform:uppercase}
+.tk .m{align-self:center}
+.tk .m b{display:block;font:500 clamp(25px,4.6vw,46px)/1 var(--h)}
+.tk .m span{display:block;font:italic 400 clamp(17px,2.4vw,24px)/1.2 var(--h);margin-top:8px}
+.tk .z{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:1.5px dashed #0A163066;padding-top:12px;font-size:clamp(13px,1.6vw,15.5px)}
+.tk .z b{font:600 clamp(17px,2.4vw,23px)/1.1 var(--h);display:block}
+
+/* le creme */
+.jars{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:clamp(30px,5vw,56px)}
+@media(min-width:720px){.jars{grid-template-columns:repeat(4,1fr)}}
+.jr{position:relative;text-align:center;padding:22px 12px 18px;border-radius:24px;background:#fff;border:1.5px solid #0A16300f;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .4s}
+.jr:hover{transform:translateY(-6px)}
+.jr[aria-pressed=true]{border-color:var(--g);box-shadow:0 22px 44px -22px #8C6A2288}
+.jr svg{width:min(120px,70%);margin-inline:auto}
+.jr b{display:block;font:500 24px/1.05 var(--h);margin-top:12px}
+.jr span{font-size:14.5px;color:var(--mut)}
+.how{margin-top:16px;border-radius:26px;background:var(--cr2);padding:clamp(22px,3.6vw,38px);display:grid;gap:22px}
+@media(min-width:820px){.how{grid-template-columns:.8fr 1.2fr;align-items:center}}
+.how h3{font-size:clamp(30px,3.8vw,46px)}
+.how ol{display:grid;gap:10px;counter-reset:n}
+.how li{counter-increment:n;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid #0A16301c}
+.how li::before{content:counter(n,decimal-leading-zero);font:italic 500 22px/1 var(--h);color:var(--g3)}
+
+/* la confezione */
+.gift{display:grid;gap:clamp(24px,4vw,56px);margin-top:clamp(30px,5vw,60px)}
+@media(min-width:960px){.gift{grid-template-columns:1.1fr .9fr;align-items:start}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #EBD39650;background:transparent;color:inherit;cursor:pointer;font-size:15.5px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--n);font-weight:500}
+.lt .chip{border-color:#0A163033}
+.lt .chip[aria-pressed=true]{background:var(--n);border-color:var(--n);color:#F4EEDD}
+.lab{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#F4EEDD99;margin:26px 0 10px}
+.lt .lab{color:var(--mut)}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.prods{grid-template-columns:repeat(3,1fr)}}
+.pr{position:relative;text-align:left;min-height:104px;padding:14px;border-radius:18px;border:1.5px solid #EBD3962e;background:#ffffff08;color:inherit;cursor:pointer;transition:border-color .3s,background .3s}
+.pr b{display:block;font:500 20px/1.1 var(--h)}
+.pr span{display:block;font-size:13.5px;color:#F4EEDD99;margin-top:5px}
+.pr em{position:absolute;right:10px;bottom:10px;font:500 14px/1 var(--b);font-style:normal;color:var(--g2)}
+.pr u{position:absolute;right:10px;top:10px;min-width:24px;height:24px;border-radius:12px;background:var(--g);color:var(--n);font:600 13px/24px var(--b);text-align:center;text-decoration:none;display:none}
+.pr.on{border-color:var(--g);background:#C8A04A1f}
+.pr.on u{display:block}
+.pr.full:not(.on){opacity:.4}
+.side{position:sticky;top:90px}
+.boxw{position:relative;padding-top:34px;margin-top:44px}
+.lid{position:absolute;left:-2%;right:-2%;top:0;height:58px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#1C3468,#132650);box-shadow:0 10px 20px -10px #000;transform-origin:8% 100%;transform:rotate(-13deg) translateY(-20px);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.boxw.shut .lid{transform:none}
+.lid::after,.box::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;margin-left:-17px;background:var(--rb,#C8A04A);box-shadow:inset 0 0 0 1px #0002}
+.box{position:relative;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#0f1f43,#132650);padding:26px 18px 20px;box-shadow:0 30px 60px -24px #000c,inset 0 14px 22px -12px #000a;overflow:hidden}
+.slots{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-height:150px;align-items:end}
+.slot{aspect-ratio:.72;border-radius:10px;border:1.5px dashed #EBD39633;display:grid;place-items:end center}
+.slot.f{border-color:transparent;animation:drop .7s cubic-bezier(.3,1.5,.5,1)}
+.slot svg{width:86%}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+.tag{position:absolute;z-index:3;right:8px;top:8px;max-width:58%;padding:8px 12px 8px 22px;border-radius:4px 10px 10px 4px;background:var(--cr);color:var(--ink);font:italic 500 17px/1.15 var(--h);transform:rotate(5deg);box-shadow:0 6px 14px -6px #000}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--n)}
+.sum{margin-top:20px;border-radius:22px;background:var(--cr);color:var(--ink);padding:22px}
+.sum ul{display:grid;gap:6px;font-size:15.5px;min-height:28px}
+.sum li{display:flex;justify-content:space-between;gap:12px}
+.sum li span:last-child{color:var(--mut);white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #0A163022;margin-top:14px;padding-top:14px}
+.tot b{font:500 34px/1 var(--h)}
+.sum .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sum label{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.sum input,.sum select,.lt input[type=date],.lt input[type=text]{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1.5px solid #0A163030;background:#fff}
+.sum .btn{width:100%;margin-top:14px}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 1px #fff3}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--g)}
+
+/* le torte */
+.cake{display:grid;gap:clamp(26px,5vw,70px);margin-top:clamp(30px,5vw,60px);align-items:center}
+@media(min-width:900px){.cake{grid-template-columns:.9fr 1.1fr}}
+.cake svg{width:min(420px,100%);margin-inline:auto;overflow:visible}
+.tier{transition:opacity .5s,transform .7s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.tier.off{opacity:0;transform:translateY(-34px) scale(.92)}
+.big{font:500 clamp(54px,8vw,96px)/.95 var(--h);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:10px 28px;margin-top:14px;justify-content:start}
+.facts div b{display:block;font:500 26px/1.1 var(--h)}
+.facts div span{font-size:13.5px;color:var(--mut)}
+.card{border-radius:22px;background:#fff;border:1px solid #0A163012;padding:22px;margin-top:22px}
+
+/* dove */
+.where{display:grid;gap:clamp(24px,4vw,60px);margin-top:clamp(30px,5vw,56px)}
+@media(min-width:860px){.where{grid-template-columns:1.1fr .9fr}}
+.addr{font:500 clamp(34px,5.2vw,64px)/1 var(--h)}
+.hrs{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hrs td{padding:11px 0;border-top:1px solid #EBD39626}
+.hrs td:last-child{text-align:right;color:#F4EEDDa6}
+.hrs tr.now td{color:var(--g2);font-weight:500}
+.foot{border-top:1px solid #EBD39626;margin-top:clamp(50px,7vw,90px);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:#F4EEDD8c}
+@media(prefers-reduced-motion:reduce){.ring,.steam path{animation:none}.draw{stroke-dashoffset:0}[data-in]{opacity:1;transform:none}.tk{transform:none}}
+</style>
+</head>
+<body data-umbra="per L'Essenza del Gusto" data-note="Anteprima preparata da Umbra per L'Essenza del Gusto. Prodotti, prezzi, orari e promozioni sono d'esempio: con il vostro listino e le vostre foto diventa il sito vero. Le richieste partono come messaggio WhatsApp già scritto, senza inviare nulla da sole.">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mono" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.5" fill="none" stroke="#C8A04A" stroke-width="1.4"/><text x="22" y="29" text-anchor="middle" font-family="Cor,Georgia,serif" font-style="italic" font-size="20" fill="#EBD396">EG</text></symbol>
+  <symbol id="jar" viewBox="0 0 80 110"><rect x="17" y="6" width="46" height="16" rx="5" fill="var(--lid,#0A1630)"/><rect x="20" y="20" width="40" height="5" fill="#0006"/><path d="M14 36c0-7 5-11 12-11h28c7 0 12 4 12 11v56c0 7-5 12-12 12H26c-7 0-12-5-12-12z" fill="var(--fill,#B07A45)"/><path d="M20 40c0-5 3-8 7-8h3v64h-3c-4 0-7-3-7-8z" fill="#fff" opacity=".2"/><rect x="21" y="50" width="38" height="32" rx="4" fill="#0A1630"/><rect x="24" y="53" width="32" height="26" rx="2.5" fill="none" stroke="#C8A04A" stroke-width="1"/><text x="40" y="70" text-anchor="middle" font-family="Cor,Georgia,serif" font-style="italic" font-size="13" fill="#EBD396">EG</text></symbol>
+  <symbol id="bag" viewBox="0 0 80 110"><path d="M18 26h44l6 72c0 4-3 8-8 8H20c-5 0-8-4-8-8z" fill="var(--fill,#E7D7B4)"/><path d="M18 26l6-14h32l6 14z" fill="var(--lid,#0A1630)"/><rect x="26" y="50" width="28" height="26" rx="14" fill="#0A1630"/><text x="40" y="68" text-anchor="middle" font-family="Cor,Georgia,serif" font-style="italic" font-size="13" fill="#EBD396">EG</text></symbol>
+  <symbol id="tin" viewBox="0 0 80 110"><rect x="14" y="30" width="52" height="74" rx="8" fill="var(--fill,#132650)"/><rect x="12" y="22" width="56" height="14" rx="5" fill="var(--lid,#C8A04A)"/><rect x="22" y="52" width="36" height="30" rx="3" fill="none" stroke="#C8A04A" stroke-width="1.2"/><text x="40" y="72" text-anchor="middle" font-family="Cor,Georgia,serif" font-style="italic" font-size="13" fill="#EBD396">EG</text></symbol>
+  <symbol id="dome" viewBox="0 0 80 110"><path d="M10 62c0-22 13-38 30-38s30 16 30 38v6H10z" fill="var(--fill,#C98B3C)"/><circle cx="26" cy="46" r="3" fill="#5a3413"/><circle cx="46" cy="38" r="3" fill="#5a3413"/><circle cx="54" cy="54" r="3" fill="#5a3413"/><circle cx="36" cy="56" r="2.5" fill="#F6E7B8"/><path d="M8 66h64l-5 38H13z" fill="var(--lid,#0A1630)"/><path d="M8 66h64v7H8z" fill="#C8A04A"/></symbol>
+</svg>
+
+<header class="top"><div class="w">
+  <a class="mark" href="#top" aria-label="L'Essenza del Gusto, torna all'inizio"><svg class="mono"><use href="#mono"/></svg><span><b>L'Essenza del Gusto</b><small>Piacere, semplicemente</small></span></a>
+  <nav class="nav" aria-label="Sezioni"><a href="#giornata">La giornata</a><a href="#bottega">La bottega</a><a href="#regali">Confezioni regalo</a><a href="#torte">Torte</a><a href="#dove">Dove siamo</a></nav>
+  <span class="st" id="st"><i></i><span id="st-t">Via Roma 193</span></span>
+</div></header>
+
+<main id="top">
+<section class="hero dk" data-dark>
+  <svg class="cup" viewBox="0 0 520 520" aria-hidden="true">
+    <defs><path id="rp" d="M260 260m-232 0a232 232 0 1 1 464 0a232 232 0 1 1-464 0"/></defs>
+    <g class="ring"><text font-family="Jost,sans-serif" font-size="14" fill="#EBD396" opacity=".75"><textPath href="#rp" textLength="1440" lengthAdjust="spacing">CAFFÈ · DOLCI · BOTTEGA · PIACERE, SEMPLICEMENTE · VIA ROMA 193 · AVERSA · CAFFÈ · DOLCI · BOTTEGA · PIACERE, SEMPLICEMENTE ·</textPath></text></g>
+    <circle cx="260" cy="260" r="196" fill="none" stroke="#EBD396" stroke-width="1" opacity=".3"/>
+    <g fill="none" stroke="#EBD396" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" d="M150 250h196c0 70-36 118-98 118s-98-48-98-118z"/>
+      <path class="draw" d="M346 264c40-6 60 14 56 40s-34 40-70 34"/>
+      <path class="draw" d="M118 392c44 16 216 16 260 0"/>
+      <path class="draw" d="M176 268c6 34 26 62 60 74" opacity=".5"/>
+      <g class="steam"><path d="M214 224c-16-22 16-34 0-58s14-34 2-54"/><path d="M252 224c-16-22 16-34 0-58s14-34 2-54"/><path d="M290 224c-16-22 16-34 0-58s14-34 2-54"/></g>
+    </g>
+  </svg>
+  <div class="w">
+    <p class="kick fx">Aperti dall'8 dicembre · Aversa</p>
+    <h1><span class="ln"><span class="li">Il lusso</span></span><span class="ln"><span class="li" style="--i:1">delle <i>piccole</i></span></span><span class="ln"><span class="li" style="--i:2"><i>cose.</i></span></span></h1>
+    <div class="sub fx" style="--i:5">
+      <p>Un caffè fatto come si deve, i cornetti ancora caldi, le creme e le specialità di bottega da portare a casa o da regalare. In via Roma 193.</p>
+      <div class="cta"><a class="btn g" href="#regali">Componi una confezione</a><a class="btn o" href="#invito">Invita qualcuno al caffè</a></div>
+    </div>
+    <div class="strip fx" style="--i:7"><span><b>Caffè</b> dalle 8:00</span><span><b>Dolci</b> sfornati ogni mattina</span><span><b>Bottega</b> creme, confetture, idee regalo</span><span><b>Natale</b> confezioni su misura</span></div>
+  </div>
+</section>
+
+<section class="sec day" id="giornata"><div class="w">
+  <p class="kick" data-in>La giornata all'Essenza</p>
+  <h2 data-in>A ogni ora <i>il suo piacere</i></h2>
+  <p class="lead" data-in>Spostate l'ora e guardate cosa vi aspetta al banco. Il sito lo fa da solo: chi lo apre alle 8 vede la colazione, chi lo apre alle 18 vede le idee per la cena.</p>
+  <div class="dayg">
+    <div class="sky" data-in>
+      <svg viewBox="0 0 520 250" role="img" aria-label="Il sole si sposta lungo la giornata">
+        <path d="M30 220a230 230 0 0 1 460 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 8" opacity=".45"/>
+        <line x1="10" y1="220" x2="510" y2="220" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+        <g id="sun"><circle r="34" fill="#C8A04A" opacity=".22"/><circle r="20" fill="#C8A04A"/></g>
+      </svg>
+      <input type="range" id="hr" min="8" max="20" step="0.5" value="8" aria-label="Ora del giorno">
+      <div class="ticks" aria-hidden="true"><span>8:00</span><span>11:00</span><span>14:00</span><span>17:00</span><span>20:00</span></div>
+    </div>
+    <div class="scene" aria-live="polite" data-in>
+      <div class="clock" id="ck">8:00</div>
+      <h3 id="sc-h"></h3>
+      <p id="sc-p"></p>
+      <span class="pick">Al banco adesso · <b id="sc-k"></b></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec dk" id="invito" data-dark><div class="w">
+  <p class="kick" data-in>Il vostro invito dell'inaugurazione, sempre online</p>
+  <h2 data-in>Tornate con un amico: <i>il secondo caffè è nostro</i></h2>
+  <p class="lead" data-in>Scrivete due nomi e l'invito è pronto da mandare. Chi lo riceve lo mostra in cassa. Per voi è il passaparola più semplice che c'è.</p>
+  <div class="inv">
+    <div class="fld" data-in>
+      <label for="i-da">Il vostro nome</label><input id="i-da" placeholder="Es. Giulia" autocomplete="given-name" maxlength="22">
+      <label for="i-a">Chi invitate</label><input id="i-a" placeholder="Es. Marco" maxlength="22">
+      <div class="cta" style="margin-top:22px"><a class="btn g" id="i-go" href="#" target="_blank" rel="noopener">Manda l'invito su WhatsApp</a></div>
+      <p class="small" style="margin-top:12px">Promozione d'esempio, ripresa dal vostro post dell'8 dicembre.</p>
+    </div>
+    <div class="tk" id="tk" data-in>
+      <div class="a"><span>L'Essenza del Gusto</span><span>Invito n. <span id="i-n">0193</span></span></div>
+      <div class="m"><b id="i-t">Un caffè insieme</b><span id="i-s">il secondo lo offriamo noi</span></div>
+      <div class="z"><span>Per<b id="i-pa">il tuo ospite</b></span><span style="text-align:right">Via Roma 193, Aversa<br>valido fino al 31 dicembre</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec lt" id="bottega"><div class="w">
+  <p class="kick" data-in>La bottega</p>
+  <h2 data-in>Le creme, <i>da aprire a casa</i></h2>
+  <p class="lead" data-in>Toccate un vasetto: ogni prodotto ha la sua scheda con tre modi di usarlo. È la differenza tra uno scaffale e un consiglio.</p>
+  <div class="jars" id="jars" data-in></div>
+  <div class="how" aria-live="polite" data-in><div><p class="kick" id="hw-k"></p><h3 id="hw-h" style="margin-top:14px"></h3><p class="small" id="hw-d" style="margin-top:10px"></p><div class="cta" style="margin-top:18px"><a class="btn n" href="#regali" id="hw-a">Mettila in una confezione</a></div></div><ol id="hw-l"></ol></div>
+</div></section>
+
+<section class="sec dk" id="regali" data-dark><div class="w">
+  <p class="kick" data-in>Natale 2026</p>
+  <h2 data-in>Componete <i>la vostra confezione</i></h2>
+  <p class="lead" data-in>Scegliete la scatola, riempitela, aggiungete il biglietto. La richiesta arriva in negozio su WhatsApp già completa, e la confezione vi aspetta pronta.</p>
+  <div class="gift">
+    <div data-in>
+      <p class="lab" style="margin-top:0">1 · La scatola</p>
+      <div class="chips" id="sz"></div>
+      <p class="lab">2 · Cosa mettiamo dentro <span id="cap" style="letter-spacing:0;text-transform:none"></span></p>
+      <div class="prods" id="prods"></div>
+      <p class="lab">3 · Il nastro</p>
+      <div class="sw" id="rb"></div>
+      <p class="lab">4 · Il biglietto</p>
+      <div class="fld"><input id="bg" placeholder="Es. Buon Natale, zia Rosa!" maxlength="34" aria-label="Testo del biglietto"></div>
+    </div>
+    <aside class="side" data-in>
+      <div class="boxw" id="boxw"><div class="lid"></div><div class="box"><div class="tag" id="tag">Buon Natale</div><div class="slots" id="slots"></div></div></div>
+      <div class="sum" aria-live="polite">
+        <ul id="sl"></ul>
+        <div class="tot"><span>Totale indicativo</span><b id="tot">0 €</b></div>
+        <div class="row"><div><label for="nm">Nome</label><input id="nm" autocomplete="name"></div><div><label for="dy">Ritiro</label><select id="dy"></select></div></div>
+        <a class="btn n" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">Invia la richiesta su WhatsApp</a>
+        <p class="small" style="margin-top:10px">Nessun pagamento online: si paga al ritiro.</p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec lt" id="torte"><div class="w">
+  <p class="kick" data-in>Su ordinazione</p>
+  <h2 data-in>Una torta <i>della misura giusta</i></h2>
+  <p class="lead" data-in>Quanti siete? La torta cresce con gli invitati e il preventivo parte già scritto, senza telefonate a vuoto.</p>
+  <div class="cake">
+    <svg viewBox="0 0 400 380" role="img" aria-label="Una torta a piani che cambia con il numero di persone" data-in>
+      <ellipse cx="200" cy="356" rx="170" ry="14" fill="#0A1630" opacity=".1"/>
+      <g class="tier" id="t1"><rect x="50" y="252" width="300" height="92" rx="14" fill="#F6E9CC"/><path d="M50 280c25 22 50-14 75 0s50 22 75 0 50-14 75 0 50 22 75 0v-14a14 14 0 0 0-14-14H64a14 14 0 0 0-14 14z" fill="#0A1630"/><rect x="50" y="330" width="300" height="14" rx="7" fill="#C8A04A"/></g>
+      <g class="tier" id="t2"><rect x="96" y="168" width="208" height="86" rx="12" fill="#F6E9CC"/><path d="M96 194c26 20 52-12 104 0s78 20 104 0v-14a12 12 0 0 0-12-12H108a12 12 0 0 0-12 12z" fill="#132650"/><rect x="96" y="242" width="208" height="12" rx="6" fill="#C8A04A"/></g>
+      <g class="tier" id="t3"><rect x="140" y="96" width="120" height="74" rx="10" fill="#F6E9CC"/><path d="M140 120c30 18 60-10 120 0v-14a10 10 0 0 0-10-10H150a10 10 0 0 0-10 10z" fill="#1C3468"/><rect x="140" y="160" width="120" height="10" rx="5" fill="#C8A04A"/></g>
+      <g id="tp"><path d="M200 60v36" stroke="#C8A04A" stroke-width="3"/><path d="M200 34l8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z" fill="#C8A04A"/></g>
+    </svg>
+    <div data-in>
+      <div class="big"><span id="ps-n">12</span> <span style="font-size:.42em;font-style:italic">persone</span></div>
+      <input type="range" id="ps" min="6" max="60" step="2" value="12" aria-label="Numero di persone">
+      <div class="facts"><div><b id="ck-t">1 piano</b><span>struttura</span></div><div><b id="ck-w">1,5 kg</b><span>peso indicativo</span></div><div><b id="ck-e">42 €</b><span>da (esempio)</span></div></div>
+      <p class="lab">Occasione</p><div class="chips" id="oc"></div>
+      <div class="card"><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="small" for="cd">Per quando</label><input type="date" id="cd"></div><div><label class="small" for="cn">Nome</label><input type="text" id="cn" autocomplete="name"></div></div><a class="btn n" id="cgo" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:14px">Chiedi il preventivo su WhatsApp</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec dk" id="dove" data-dark><div class="w">
+  <p class="kick" data-in>Dove siamo</p>
+  <div class="where">
+    <div data-in><p class="addr">Via Roma 193,<br><i style="color:var(--g2)">Aversa</i></p><p class="lead">In centro, a due passi a piedi. Per torte e confezioni scriveteci su WhatsApp o in direct su Instagram.</p>
+      <div class="cta" style="margin-top:24px"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Via+Roma+193+Aversa" target="_blank" rel="noopener">Apri la mappa</a><a class="btn o" href="https://www.instagram.com/lessenzadelgusto/" target="_blank" rel="noopener">Instagram</a></div></div>
+    <div data-in><table class="hrs" id="hrs"><caption class="small" style="text-align:left;padding-bottom:10px">Orari d'esempio, da confermare</caption></table></div>
+  </div>
+  <div class="foot"><span>L'Essenza del Gusto · Caffè, dolci e bottega · Via Roma 193, Aversa (CE)</span><span>Piacere, semplicemente.</span></div>
+</div></section>
+</main>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Il sito del locale, con Natale già dentro.</h2>
+    <ul>
+      <li><b>Sito del locale</b>Caffè, dolci e bottega con le vostre foto, il vostro listino e gli orari veri.</li>
+      <li><b>Confezioni regalo</b>Il cliente compone la scatola e vi arriva la richiesta completa su WhatsApp. Pronta in pochi giorni, in tempo per Natale.</li>
+      <li><b>Invito «secondo caffè»</b>La promozione dell'inaugurazione diventa un invito da mandare agli amici.</li>
+      <li><b>Torte su ordinazione</b>Persone, occasione e data arrivano già scritte: niente telefonate a vuoto.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per L'Essenza del Gusto. Prodotti, prezzi, orari e promozioni d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)};
+  function eur(n){return (Math.round(n*100)/100).toLocaleString('it-IT',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €'}
+  function wa(lines){return 'https://wa.me/?text='+encodeURIComponent(lines.join('\n'))}
+  function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var now=new Date(),G=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+
+  /* orari (d'esempio) e stato in testata */
+  var H=[[8,13.5],[8,20],[8,20],[8,20],[8,20],[8,21],[8,21]],hh=now.getHours()+now.getMinutes()/60,td=now.getDay();
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return h+':'+(m<10?'0':'')+m}
+  var open=hh>=H[td][0]&&hh<H[td][1];
+  $('st').classList.toggle('on',open);$('st-t').textContent=open?'Aperti fino alle '+hm(H[td][1]):'Apriamo alle '+hm(H[(td+(hh>=H[td][1]?1:0))%7][0]);
+  var rows='';[1,2,3,4,5,6,0].forEach(function(k){rows+='<tr'+(k===td?' class="now"':'')+'><td>'+G[k]+(k===td?' · oggi':'')+'</td><td>'+hm(H[k][0])+' – '+hm(H[k][1])+'</td></tr>'});
+  $('hrs').insertAdjacentHTML('beforeend',rows);
+
+  /* la giornata */
+  var S=[[8,'Il primo caffè','Cornetti appena sfornati e l\'espresso che apre la giornata. Chi passa prima delle 9 trova ancora tutto caldo.','Cornetto e espresso'],
+    [10.5,'La seconda colazione','Una pausa vera: cappuccino, una fetta di torta del giorno e cinque minuti per sé.','Cappuccino e torta del giorno'],
+    [13,'Il dolce dopo pranzo','Una monoporzione e un caffè al banco. Dieci minuti che cambiano il pomeriggio.','Monoporzione e caffè'],
+    [16,'La merenda','Cioccolata calda, biscotti di bottega e pane tostato con la crema al Lotus.','Cioccolata calda e biscotti'],
+    [18.5,'Prima di rientrare','Un vasetto, un panettone o una confezione già pronta: il pensiero giusto da portare a cena.','Confezione regalo pronta']];
+  var day=d.querySelector('.day'),hr=$('hr'),sun=$('sun');
+  function U0(x){return x<0?0:x>1?1:x}
+  function mixA(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+  function mix(a,b,t){return 'rgb('+mixA(a,b,t).join(',')+')'}
+  function setDay(){var v=+hr.value,t=(v-8)/12,s=S[0];S.forEach(function(x){if(v>=x[0])s=x});
+    $('ck').textContent=hm(v);$('sc-h').textContent=s[1];$('sc-p').textContent=s[2];$('sc-k').textContent=s[3];
+    var a=Math.PI*(1-t);sun.setAttribute('transform','translate('+(260+230*Math.cos(a)).toFixed(1)+','+(220-230*Math.sin(a)).toFixed(1)+')');
+    var k=U0((t-.75)/.085),e=U0((t-.835)/.04),c1=mixA([253,240,214],[246,196,150],k),c2=mixA([250,245,234],[250,226,200],k);day.style.setProperty('--sky1',mix(c1,[19,38,80],e));day.style.setProperty('--sky2',mix(c2,[10,22,48],e));
+    day.classList.toggle('late',e>.5);hr.style.setProperty('--f',(t*100)+'%')}
+  hr.value=Math.min(20,Math.max(8,Math.round(hh*2)/2));hr.addEventListener('input',setDay);setDay();
+
+  /* l'invito */
+  var tk=$('tk');
+  function inv(){var da=$('i-da').value.trim(),a=$('i-a').value.trim();
+    $('i-pa').textContent=a||'il tuo ospite';$('i-t').textContent=a?a+', ti offro un caffè':'Un caffè insieme';$('i-s').textContent=da?'firmato '+da+' · il secondo lo offre la casa':'il secondo lo offriamo noi';
+    $('i-go').href=wa([(a?'Ciao '+a+'! ':'Ciao! ')+'Ti invito a prendere un caffè da L\'Essenza del Gusto, in via Roma 193 ad Aversa.','Se veniamo insieme il secondo caffè lo offrono loro ☕','Valido fino al 31 dicembre.'+(da?' — '+da:'')])}
+  $('i-da').addEventListener('input',inv);$('i-a').addEventListener('input',inv);inv();
+  if(window.U&&U.fine&&!U.reduce)tk.addEventListener('pointermove',function(e){var r=tk.getBoundingClientRect();tk.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*16).toFixed(1)+'deg');tk.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*12).toFixed(1)+'deg')}),tk.addEventListener('pointerleave',function(){tk.style.removeProperty('--rx');tk.style.removeProperty('--ry')});
+
+  /* le creme */
+  var J=[['Lotus','Crema spalmabile al Lotus','200 g · 8,90 €','#B8793D','Biscotto caramellato, cremosa e senza pezzi.',['Sul pane tostato ancora caldo, a colazione','Dentro il cornetto vuoto: lo farciamo noi al banco','Un cucchiaino nel cappuccino al posto dello zucchero']],
+    ['Pistacchio','Crema al pistacchio','200 g · 9,90 €','#8FA65B','Pistacchio tostato, dolce il giusto.',['Sulle fette biscottate con un pizzico di sale','Come cuore di un tortino caldo','Sul gelato alla crema, a filo']],
+    ['Nocciola','Crema di nocciole e cacao','200 g · 8,50 €','#5B3420','Nocciole tostate e cacao, intensa.',['Sul pane del giorno prima, appena scaldato','Tra due biscotti di bottega','A cucchiaiate, e non lo diciamo a nessuno']],
+    ['Frutti rossi','Confettura di frutti rossi','220 g · 6,50 €','#9B2742','Tanta frutta, poco zucchero.',['Sulla crostata della domenica','Con i formaggi stagionati','Nello yogurt bianco a colazione']]];
+  var jars=$('jars');
+  J.forEach(function(j,i){var b=el('button','jr','<svg viewBox="0 0 80 110" style="--fill:'+j[3]+'"><use href="#jar"/></svg><b>'+j[0]+'</b><span>'+j[2]+'</span>');b.type='button';b.setAttribute('aria-pressed',i?'false':'true');b.onclick=function(){[].forEach.call(jars.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');how(i)};jars.appendChild(b)});
+  function how(i){var j=J[i];$('hw-k').textContent=j[2];$('hw-h').textContent=j[1];$('hw-d').textContent=j[4];$('hw-l').innerHTML=j[5].map(function(x){return '<li>'+x+'</li>'}).join('')}
+  how(0);
+
+  /* la confezione */
+  var SZ=[['Piccola',3,4],['Media',5,6],['Grande',8,9]],sz=1,RB=[['Oro','#C8A04A'],['Rosso','#A3243B'],['Avorio','#F1E7D2'],['Verde bosco','#2F5D46']],rb=0,sel=[];
+  var P=[['Crema al Lotus','Vasetto 200 g',8.9,'jar','#B8793D'],['Crema al pistacchio','Vasetto 200 g',9.9,'jar','#8FA65B'],['Crema di nocciole','Vasetto 200 g',8.5,'jar','#5B3420'],['Confettura frutti rossi','Vasetto 220 g',6.5,'jar','#9B2742'],['Miele di castagno','Vasetto 250 g',7.5,'jar','#C58A1E'],['Biscotti di bottega','Sacchetto 250 g',6.5,'bag','#E7D7B4'],['Torroncini','Sacchetto da 12',9.5,'bag','#F4EEDD'],['Caffè macinato','Lattina 250 g',7.9,'tin','#132650'],['Cioccolata in tazza','Lattina 200 g',6.9,'tin','#3a2418'],['Panettone artigianale','1 kg',32,'dome','#C98B3C']];
+  var prods=$('prods'),slots=$('slots'),boxw=$('boxw');
+  SZ.forEach(function(s,i){var b=el('button','chip',s[0]+' · '+s[1]+' pezzi');b.type='button';b.onclick=function(){sz=i;sel=sel.slice(0,s[1]);draw()};$('sz').appendChild(b)});
+  RB.forEach(function(r,i){var b=el('button');b.type='button';b.style.setProperty('--c',r[1]);b.setAttribute('aria-label','Nastro '+r[0]);b.onclick=function(){rb=i;draw()};$('rb').appendChild(b)});
+  P.forEach(function(p,i){var b=el('button','pr','<u></u><b>'+p[0]+'</b><span>'+p[1]+'</span><em>'+eur(p[2])+'</em>');b.type='button';b.onclick=function(){if(sel.length<SZ[sz][1]){sel.push(i);draw(true)}};b.oncontextmenu=function(e){e.preventDefault();rm(i)};prods.appendChild(b)});
+  function rm(i){var k=sel.lastIndexOf(i);if(k>=0){sel.splice(k,1);draw()}}
+  for(var k=1;k<=7;k++){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k),o=el('option');o.textContent=G[x.getDay()]+' '+x.getDate()+'/'+(x.getMonth()+1);$('dy').appendChild(o)}
+  function draw(added){var cap=SZ[sz][1],full=sel.length>=cap,cnt={},tot=SZ[sz][2];
+    [].forEach.call($('sz').children,function(c,i){c.setAttribute('aria-pressed',i===sz)});[].forEach.call($('rb').children,function(c,i){c.setAttribute('aria-pressed',i===rb)});
+    boxw.style.setProperty('--rb',RB[rb][1]);boxw.classList.toggle('shut',full);
+    sel.forEach(function(i){cnt[i]=(cnt[i]||0)+1;tot+=P[i][2]});
+    [].forEach.call(prods.children,function(c,i){c.classList.toggle('on',!!cnt[i]);c.classList.toggle('full',full);c.querySelector('u').textContent=cnt[i]||''});
+    slots.innerHTML='';for(var s=0;s<cap;s++){var sl=el('div','slot'+(s<sel.length?' f':''));if(s<sel.length){var p=P[sel[s]];sl.innerHTML='<svg viewBox="0 0 80 110" style="--fill:'+p[4]+'"><use href="#'+p[3]+'"/></svg>';if(!(added&&s===sel.length-1))sl.style.animation='none'}slots.appendChild(sl)}
+    slots.style.gridTemplateColumns='repeat('+(cap<=3?3:4)+',1fr)';
+    $('cap').textContent='· '+sel.length+' di '+cap+(full?' · scatola piena, si chiude':'');
+    var bg=$('bg').value.trim();$('tag').textContent=bg||'Buon Natale';
+    var li='<li><span>Scatola '+SZ[sz][0].toLowerCase()+', nastro '+RB[rb][0].toLowerCase()+'</span><span>'+eur(SZ[sz][2])+'</span></li>';
+    Object.keys(cnt).forEach(function(i){li+='<li><span>'+(cnt[i]>1?cnt[i]+' × ':'')+P[i][0]+' <button type="button" data-rm="'+i+'" aria-label="Togli '+esc(P[i][0])+'" style="border:0;background:none;color:#8C6A22;cursor:pointer;font-size:18px;line-height:1;padding:0 4px">×</button></span><span>'+eur(P[i][2]*cnt[i])+'</span></li>'});
+    $('sl').innerHTML=li;$('tot').textContent=eur(tot);
+    var ok=sel.length>0;$('go').setAttribute('aria-disabled',ok?'false':'true');
+    $('go').href=ok?wa(['Buongiorno! Vorrei una confezione regalo:','Scatola '+SZ[sz][0].toLowerCase()+', nastro '+RB[rb][0].toLowerCase()].concat(Object.keys(cnt).map(function(i){return '- '+(cnt[i]>1?cnt[i]+' x ':'')+P[i][0]})).concat(['Biglietto: «'+(bg||'Buon Natale')+'»','Totale indicativo: '+eur(tot),'Ritiro: '+$('dy').value,'Nome: '+($('nm').value.trim()||'...'),'Grazie!'])):'#'}
+  $('sl').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b)rm(+b.getAttribute('data-rm'))});
+  ['bg','nm'].forEach(function(i){$(i).addEventListener('input',function(){draw()})});$('dy').addEventListener('change',function(){draw()});draw();
+
+  /* le torte */
+  var OC=['Compleanno','Laurea','Battesimo','Anniversario','Altro'],oc=0;
+  OC.forEach(function(o,i){var b=el('button','chip',o);b.type='button';b.onclick=function(){oc=i;cake()};$('oc').appendChild(b)});
+  var mn=new Date(now.getFullYear(),now.getMonth(),now.getDate()+3);$('cd').min=mn.toISOString().slice(0,10);
+  function cake(){var n=+$('ps').value,t=n<=16?1:n<=36?2:3,kg=Math.round(n*.125*2)/2;
+    $('ps-n').textContent=n;$('ps').style.setProperty('--f',((n-6)/54*100)+'%');
+    $('t2').classList.toggle('off',t<2);$('t3').classList.toggle('off',t<3);$('tp').style.transform='translateY('+(t===1?156:t===2?72:0)+'px)';$('tp').style.transition='transform .7s cubic-bezier(.3,1.4,.5,1)';
+    $('ck-t').textContent=t===1?'1 piano':t+' piani';$('ck-w').textContent=String(kg).replace('.',',')+' kg';$('ck-e').textContent=eur(Math.round(kg*28));
+    [].forEach.call($('oc').children,function(c,i){c.setAttribute('aria-pressed',i===oc)});
+    var dt=$('cd').value?new Date($('cd').value+'T12:00'):null;
+    $('cgo').href=wa(['Buongiorno! Vorrei un preventivo per una torta.','Occasione: '+OC[oc],'Persone: circa '+n+' ('+(t===1?'1 piano':t+' piani')+', '+String(kg).replace('.',',')+' kg circa)','Per: '+(dt?G[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1):'data da definire'),'Nome: '+($('cn').value.trim()||'...'),'Grazie!'])}
+  ['ps','cd','cn'].forEach(function(i){$(i).addEventListener('input',cake)});cake();
+})();
+</script>
+</body>
+</html>
