@@ -198,7 +198,7 @@ button{cursor:pointer}
     </div>
     <div class="foto">
       <figure><img src="../img/prato.jpg" alt="Due cani che corrono su un prato" loading="lazy"><figcaption>Asilo diurno</figcaption></figure>
-      <figure><img src="../img/piscina.jpg" alt="Un cane in piscina" loading="lazy"><figcaption>Piscina</figcaption></figure>
+      <figure><img src="../img/piscina.jpg" alt="Un cane in piscina" loading="lazy"><figcaption>Piscina, da maggio a settembre</figcaption></figure>
       <figure><img src="../img/ritratto.jpg" alt="Ritratto di un cane" loading="lazy"><figcaption>Toelettatura</figcaption></figure>
     </div>
   </div>
@@ -207,10 +207,10 @@ button{cursor:pointer}
 <section class="srv">
   <div class="wrap">
     <h2>Tutto quello che gli serve, in un posto solo.</h2>
-    <ul><li>Asilo diurno</li><li>Pensione casalinga</li><li>Educazione</li><li>Piscina e fitness a 6 zampe</li><li>Ricerca olfattiva</li><li>Toelettatura</li><li>Dog sitting</li><li>Taxi dog</li><li>Dog wedding</li></ul>
+    <ul><li>Asilo diurno</li><li>Resort</li><li>Educazione</li><li>Piscina estiva</li><li>Fitness a 6 zampe</li><li>Ricerca olfattiva</li><li>Toelettatura</li><li>Feste di compleanno</li><li>Dog taxi</li><li>Dog wedding</li></ul>
     <div class="sedi">
-      <div class="sd"><b>Cavriè</b><span>Via Valdrigo 34. Il resort, nel verde.</span></div>
-      <div class="sd"><b>Olmi</b><span>Via Milano. Asilo e toelettatura.</span></div>
+      <div class="sd"><b>Cavriè</b><span>Via Valdrigo 34. Il resort: 15 camere in casa, nessuna gabbia.</span></div>
+      <div class="sd"><b>Olmi</b><span>Via Milano 5B. L'asilo, dal lunedì al venerdì dalle 7:30 alle 19.</span></div>
       <div class="sd"><b>Treviso</b><span>Viale D'Alviano 48. In città.</span></div>
     </div>
   </div>
@@ -248,7 +248,7 @@ button{cursor:pointer}
   var P={
     'enpa':{n:'Rifugio ENPA Treviso',chip:'Per chi ha adottato al Rifugio ENPA',h:'Benvenuto a casa. Ora gli prendiamo <em>le misure.</em>',s:'Dieci domande sul nuovo arrivato. Alla fine hai la sua scheda su misura e la prima lezione di educazione in omaggio.',off:'Prima lezione di educazione in omaggio',need:'edu',via:'QR consegnato con i documenti di adozione'},
     'villa-fiorita':{n:'Park Hotel Villa Fiorita',chip:'Per gli sposi di Villa Fiorita',h:'Il vostro cane, <em>al vostro matrimonio.</em>',s:'Dieci domande per conoscerlo. Poi vi scrive chi lo accompagnerà per tutta la giornata.',off:'Incontro conoscitivo con il cane, senza impegno',need:'evento',via:'QR nella cartella sposi'},
-    'castello-roncade':{n:'Castello di Roncade',chip:'Per gli ospiti del Castello di Roncade',h:'Voi a Venezia, <em>lui da noi.</em>',s:'Dieci domande, due minuti. Lo veniamo a prendere al Castello e ve lo riportiamo la sera.',off:'Taxi dog dal Castello incluso nella prima giornata',need:'giornata',via:'QR sul cartoncino in camera'},
+    'castello-roncade':{n:'Castello di Roncade',chip:'Per gli ospiti del Castello di Roncade',h:'Voi a Venezia, <em>lui da noi.</em>',s:'Dieci domande, due minuti. Mentre voi visitate il Castello o Venezia, lui sta da noi, a dieci minuti da Roncade.',off:'10% sul primo soggiorno al resort',need:'giornata',via:'QR sul cartoncino in camera'},
     'vet-fontane':{n:'Ambulatorio Veterinario Fontane',chip:'Te lo consiglia il tuo veterinario',h:'A chi lo lasci? <em>A chi lo conosce.</em>',s:'Dieci domande, due minuti. Alla fine hai la sua scheda su misura e un vantaggio riservato ai clienti dell\'ambulatorio.',off:'10% di sconto sul primo servizio',need:null,via:'QR sul biglietto al bancone'},
     'trecuori':{n:'TreCuori',chip:'Per chi ha il welfare TreCuori',h:'Il suo benessere, <em>con il tuo welfare.</em>',s:'Dieci domande, due minuti. Poi ti diciamo quali attività puoi pagare con il credito welfare.',off:'Verifica gratuita di cosa rientra nel tuo credito welfare',need:null,via:'Pagina fornitore TreCuori'},
     'intercral':{n:'Intercral Trevigiano',chip:'Per i soci dei circoli Intercral Trevigiano',h:'Per i soci, <em>condizioni su misura.</em>',s:'Dieci domande, due minuti. Alla fine hai la scheda del tuo cane e le condizioni riservate ai soci.',off:'Condizioni riservate ai soci dei circoli aderenti',need:null,via:'QR nella comunicazione ai soci'}
@@ -313,13 +313,15 @@ button{cursor:pointer}
     s.edu+=(n.edu?6:0)+(st.eta===0?3:0)+(st.solo===1||st.solo===2?2:0)+(st.eta===1?1:0)+(st.soc===1||st.soc===2?1:0);
     s.fit+=(n.movimento?6:0)+(st.energia===3?2:st.energia===2?1:0)+(st.eta===3?2:0);
     s.olf+=(st.energia>=2?1:0)+(st.soc===2?2:st.soc===1?1:0)+(st.solo===1||st.solo===2?1:0)+(st.eta===3?1:0);
+    var est=(function(){var mm=new Date().getMonth();return mm>=4&&mm<=8})();
+    if(!est){s.asilo+=(n.movimento?6:0);s.fit=Math.min(s.fit,3)}
     s.toe+=(n.cura?6:0);
     s.wed+=(n.evento?8:0);
     var nm=nome(),D={
       asilo:st.eta===0?['Asilo diurno','Qualche ora tra altri cani, con chi sa guidarlo: è così che impara a starci.','un giorno a settimana']:['Asilo diurno',st.giorno===0?'Oggi resta solo molte ore: all\'asilo passa la giornata in compagnia invece di aspettarti.':(n.giornata&&!n.lavoro?'Una giornata libera per voi, in buona compagnia per lui.':'Compagnia e movimento nei giorni in cui avete meno tempo per lui.'),n.giornata&&!n.lavoro&&st.giorno!==0?'quando vi serve':(st.energia>=2&&st.eta!==3?'2 o 3 giorni a settimana':'1 o 2 giorni a settimana')],
-      pens:n.evento&&!n.partire?['Pensione casalinga','La notte delle nozze resta da noi: voi pensate solo alla festa.','la notte del matrimonio']:['Pensione casalinga','Quando partite resta in un ambiente di casa, con persone che ha già conosciuto.',st.exp===1?'prima una giornata di prova':'quando partite'],
+      pens:n.evento&&!n.partire?['Soggiorno al resort','La notte delle nozze dorme da noi, in una camera dentro casa: voi pensate solo alla festa.','la notte del matrimonio']:['Soggiorno al resort','Quando partite dorme in una camera dentro casa, senza gabbie né box, e ricevete le sue foto ogni giorno.',st.exp===1?'prima il percorso di inserimento':'quando partite'],
       edu:st.eta===0?['Percorso cuccioli','I primi mesi sono quelli in cui impara più in fretta: conviene partire adesso.','una lezione a settimana']:['Percorso di educazione',st.solo===1?'Stare solo si impara: un educatore vi dà un metodo per arrivarci con calma.':st.solo===2?'I guai in casa di solito sono noia: gli diamo qualcosa di meglio da fare.':'Poche regole chiare, costruite su com\'è fatto lui.','una lezione a settimana'],
-      fit:st.eta===3?['Fitness dolce e piscina','Movimento leggero, pensato per la sua età e seguito da un istruttore.','una sessione a settimana']:['Piscina e fitness a 6 zampe','Ha energia da vendere: qui la usa con la testa oltre che con le zampe.','una sessione a settimana'],
+      fit:st.eta===3?['Piscina','Movimento in acqua, leggero e senza strappi.','da maggio a settembre']:['Piscina','Ha energia da vendere: in acqua la scarica tutta.','da maggio a settembre'],
       olf:['Ricerca olfattiva','Lavorare con il naso lo impegna e gli dà sicurezza, senza bisogno di altri cani attorno.','una sessione ogni due settimane'],
       toe:['Toelettatura','Pelo e cute seguiti da chi conosce la sua razza. Il preventivo si fa guardando il cane.','su appuntamento'],
       wed:['Dog wedding','Lo accompagna una persona dedicata per tutta la giornata: voi pensate solo a dire sì.','un incontro prima, per conoscerlo']
@@ -330,16 +332,16 @@ button{cursor:pointer}
     var ord=[keys[0]].concat(keys.slice(1).filter(function(k){return s[k]>=3})).slice(0,3);
     if(ord.length<2&&keys[1])ord.push(keys[1]);
     var a=[];
-    if(st.exp===1&&(ord.indexOf('asilo')>=0||ord.indexOf('pens')>=0))a.push('Per lui è la prima volta: si parte con una giornata di ambientamento.');
+    if(st.exp===1&&(ord.indexOf('asilo')>=0||ord.indexOf('pens')>=0))a.push('Per lui è la prima volta: si parte con il percorso di inserimento, a piccoli passi.');
     if(st.soc===2)a.push('È riservato con gli altri cani: inserimento graduale, in un gruppo piccolo.');
     if(st.solo===1)a.push('Soffre quando resta solo: ne parliamo prima con un educatore.');
     if(st.eta===3)a.push('Ha una certa età: ritmi lenti e pause lunghe.');
     if(st.eta===0)a.push('È cucciolo: giornate corte e tanto riposo.');
     if(st.taglia===3)a.push('Taglia gigante: spazi e compagni di gioco adatti a lui.');
-    if(ord.indexOf('asilo')>=0&&st.giorno===0)a.push('Se gli orari non coincidono, c\'è il taxi dog.');
+    if(ord.indexOf('asilo')>=0&&st.giorno===0)a.push('Se gli orari non coincidono c\'è il dog taxi: lunedì, mercoledì e venerdì.');
     if(!a.length)a.push('Nessuna attenzione particolare: può cominciare quando volete.');
     var pr=st.eta===0?['L\'apprendista','Ha tutto da imparare, e una gran voglia di farlo.']:st.eta===3?['Il veterano','Sa quello che vuole: comodità, abitudini e compagnia giusta.']:st.energia>=2&&st.soc===0?['L\'anima della festa','Più siamo, meglio sta. E non è mai stanco.']:st.energia>=2?['Il maratoneta','Gli serve da fare, più che da stare.']:st.soc===0?['Il compagnone','Tranquillo, socievole, sta bene con tutti.']:['L\'osservatore','Prima guarda, poi decide. Va rispettato.'];
-    var off={asilo:'Giornata di ambientamento in omaggio',pens:'Giornata di prova in omaggio',edu:'Prima lezione conoscitiva in omaggio',fit:'Prima sessione di prova in omaggio',olf:'Prima sessione di prova in omaggio',toe:'Valutazione del pelo gratuita',wed:'Incontro conoscitivo con il cane, senza impegno'}[ord[0]];
+    var off={asilo:'Prova di 4 ore all\'asilo in omaggio',pens:'Primo ingresso del percorso di inserimento in omaggio',edu:'Prima lezione conoscitiva in omaggio',fit:'Primo ingresso in piscina in omaggio',olf:'Prima sessione di prova in omaggio',toe:'Valutazione del pelo gratuita',wed:'Incontro conoscitivo con il cane, senza impegno'}[ord[0]];
     return {m:m,ord:ord,D:D,a:a.slice(0,3),pr:pr,off:par?par.off:off};
   }
   var t0,R,canale='wa';
@@ -354,7 +356,7 @@ button{cursor:pointer}
       '<div class="cd" aria-label="Tempo rimasto"><div><b id="ch">72</b><span>ORE</span></div><div><b id="cm">00</b><span>MIN</span></div><div><b id="cs">00</b><span>SEC</span></div></div>'+
       '<form class="f" id="f" novalidate><div><label for="fn">Il tuo nome</label><input type="text" id="fn" autocomplete="given-name" maxlength="30"></div>'+
       '<div><div class="sw" role="group" aria-label="Dove ti scriviamo"><button type="button" data-c="wa" aria-pressed="true">WhatsApp</button><button type="button" data-c="em" aria-pressed="false">Email</button></div><label for="fc" id="fcl">Il tuo numero WhatsApp</label><input type="tel" id="fc" autocomplete="tel" maxlength="40" inputmode="tel"></div>'+
-      '<div><label for="fs">La sede più comoda</label><select id="fs"><option>Cavriè, il resort</option><option>Olmi</option><option>Treviso città</option><option>Consigliatemi voi</option></select></div>'+
+      '<div><label for="fs">La sede più comoda</label><select id="fs"><option>Cavriè, il resort</option><option>Olmi, l\'asilo</option><option>Treviso città</option><option>Consigliatemi voi</option></select></div>'+
       '<label class="ok"><input type="checkbox" id="fo"><span>Acconsento a essere ricontattato da DeCouture per questa richiesta, secondo l\'informativa sulla privacy.</span></label>'+
       '<p class="er" id="fe" role="alert"></p><button class="go" type="submit">Ricevi la scheda e l\'offerta</button><p class="dm">Anteprima dimostrativa: i dati non vengono inviati.</p></form></div>'+
       '<button type="button" class="rifai" id="rf">Rifai il test</button>';
