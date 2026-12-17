@@ -2,158 +2,787 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>BiancaBi Store · Dalla diretta al pacco</title>
+<title>BiancaBi Store · La regia delle dirette</title>
+<meta property="og:title" content="BiancaBi Store · La regia delle dirette">
+<meta property="og:description" content="Chi scrive «prendo» diventa un ordine. A fine diretta: riepiloghi alle clienti, lista di prelievo ed etichette già pronti. Provatela: funziona.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/biancabi-store/og.jpg">
+<meta name="theme-color" content="#FBEDE9">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../lib/u2.css">
 <style>
 @font-face{font-family:Bric;src:url(../lib/fonts/bricolage-grotesque-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:ISerif;src:url(../lib/fonts/instrument-serif-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:ISerif;src:url(../lib/fonts/instrument-serif-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:DMono;src:url(../lib/fonts/dm-mono-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{
-  /* il magazzino delle dirette: carta velina rosa, scatole avana, il lampone del bottone, l'oro dei bracciali */
-  --velina:#FCEFEC; --avana:#E3C9A3; --lampone:#D9466C; --oro:#C29A45; --ink:#1E1718; --bianco:#FFFDFC;
-  --d:ISerif,Georgia,serif; --s:Bric,system-ui,sans-serif; --pad:clamp(16px,4vw,56px);
+  /* il retro di un negozio che vende in diretta: velina rosa, cartone avana, carta termica, il lampone del bollino LIVE */
+  --velina:#FBEDE9; --velina2:#F6DDD8; --carta:#FFFEFC; --ink:#211619; --ink2:#5E4A4E; --ink3:#8E7B7E;
+  --lampone:#D23A64; --lampone2:#A82548; --avana:#DDBE92; --avana2:#C6A06B; --avana3:#A8824F; --ok:#2C7A55; --okbg:#E3F1E9; --att:#B4610E; --attbg:#FBEBD3;
+  --s:Bric,system-ui,-apple-system,"Segoe UI",sans-serif; --m:DMono,ui-monospace,Menlo,Consolas,monospace;
+  --pad:clamp(16px,4.4vw,56px); --r:18px;
 }
+html{scroll-padding-top:20px}
+[hidden]{display:none!important}
+.gd>*,.side>*,.step>*,.cg>*,.msgs>*,.faq__g>*,.gest>*{min-width:0}
 body{font:400 17px/1.5 var(--s);color:var(--ink);background:var(--velina)}
-h1,h2,h3{font-family:var(--d);font-weight:400;line-height:.96;letter-spacing:-.01em;text-wrap:balance}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--lampone);outline-offset:3px}
+h1,h2,h3{font-family:var(--s);font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,84px)}
+p{text-wrap:pretty}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lampone);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);max-width:1320px;margin-inline:auto;gap:12px}
-.bar b{font:italic 400 28px/1 var(--d)}
-.bar span{font-size:14px;color:#7a6669}
-.intro{padding-block:clamp(10px,2vw,30px) clamp(26px,3vw,40px)}
-.intro h1{font-size:clamp(52px,7.6vw,126px);margin:0 0 14px}
-.intro h1 i{color:var(--lampone)}
-.intro p{max-width:58ch;font-size:clamp(17px,1.5vw,20px);color:#5b4a4c;margin:0}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.ctrl button{border:0;border-radius:99px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--ink);color:#fff}
-.ctrl button.alt{background:var(--lampone)}
-.ctrl button:disabled{opacity:.35;cursor:default}
-.gd{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,.9fr);gap:clamp(14px,2vw,26px);align-items:start;padding-bottom:clamp(60px,8vw,110px)}
-.phone{background:#000;border-radius:38px;padding:10px;aspect-ratio:9/18.5;width:100%;box-shadow:0 30px 60px -30px #1e171888}
-.scr{position:relative;height:100%;border-radius:29px;overflow:hidden;background:linear-gradient(160deg,#3a2a2c,#1e1718)}
-.scr .tag{position:absolute;top:14px;left:12px;font-size:12px;font-weight:800;display:flex;gap:6px;align-items:center;color:#fff}
-.scr .tag i{background:var(--lampone);padding:3px 7px;border-radius:4px;font-style:normal}
-.scr .prod{position:absolute;top:60px;left:12px;right:12px;bottom:46%;border-radius:16px;background:var(--bianco);display:grid;place-items:center}
-.scr .prod svg{width:80%;height:auto}
-.cm{position:absolute;left:10px;right:10px;bottom:12px;height:42%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden;font-size:12.5px;color:#fff}
-.cm p{margin:0;background:#ffffff1c;border-radius:10px;padding:5px 9px;animation:up .35s ease-out}
-.cm p.ord{background:#d9466ccc}
-.cm b{margin-right:5px;opacity:.85}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-.panel{background:var(--bianco);border-radius:18px;padding:18px;box-shadow:0 0 0 1px #1e171812;min-height:420px}
-.panel h3{font-size:30px;margin:0 0 4px}
-.panel>small{display:block;color:#7a6669;font-size:13.5px;margin-bottom:12px}
-.cust{border-top:1px solid #1e171814;padding:10px 0}
-.cust b{display:flex;justify-content:space-between;font-size:15px}
-.cust ul{margin:4px 0 6px;padding:0;list-style:none;font-size:14px;color:#4b3c3e}
-.cust ul li{display:flex;justify-content:space-between;animation:up .35s}
-.fr{height:6px;border-radius:3px;background:#1e171812;overflow:hidden}
-.fr i{display:block;height:100%;background:var(--oro);transition:width .4s}
-.fr.ok i{background:#3E8E5A}
-.cust em{font-style:normal;font-size:12px;color:#7a6669}
-.empty{color:#9b8a8c;font-size:15px;padding:30px 0;text-align:center}
-.pick{background:var(--avana);border-radius:18px;padding:18px;min-height:420px}
-.pick h3{font-size:30px;margin:0 0 4px}
-.pick>small{display:block;color:#5d4a36;font-size:13.5px;margin-bottom:12px}
-.pick table{width:100%;border-collapse:collapse;font-size:14px}
-.pick td{padding:8px 4px;border-top:1px dashed #1e171833}
-.pick td:first-child{font-weight:800;white-space:nowrap}
-.pick td:last-child{text-align:right;font-weight:800}
-.lbl{margin-top:14px;background:#fff;border-radius:10px;padding:12px;font:13px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--ink);display:none}
-.lbl.on{display:block}
-.sch{background:var(--ink);color:#fff;padding-block:clamp(60px,8vw,110px)}
-.sch h2{font-size:clamp(46px,6vw,96px);margin:0 0 12px}
-.sch .lead{max-width:56ch;opacity:.82;margin:0 0 28px}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.days div{border:1px solid #ffffff26;border-radius:16px;padding:20px;display:grid;gap:8px}
-.days em{font-style:normal;font-weight:800;color:var(--lampone);font-size:13px}
-.days b{font:italic 400 38px/1 var(--d)}
-.days span{opacity:.8;font-size:15px}
-.foot{padding-block:clamp(40px,5vw,64px)}
-.foot__g{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:end}
-.foot h2{font-size:clamp(36px,4vw,60px);margin:0}
-.foot p{margin:0;color:#5b4a4c}
-.foot a{color:inherit}
-@media(max-width:1060px){.gd{grid-template-columns:280px minmax(0,1fr)}.pick{grid-column:1/-1;min-height:0}}
-@media(max-width:700px){.gd{grid-template-columns:1fr}.phone{max-width:300px;margin-inline:auto}.panel{min-height:0}.days{grid-template-columns:1fr}.foot__g{grid-template-columns:1fr}.bar span{display:none}}
+.sub{max-width:60ch;font-size:clamp(17px,1.45vw,20px);color:var(--ink2);margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.l{background:var(--lampone)}
+.btn.g{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.sm{min-height:40px;padding:0 15px;font-size:14.5px}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* ---------- testata ---------- */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px var(--pad);max-width:1320px;margin-inline:auto}
+.bar b{font-weight:800;font-size:21px;letter-spacing:-.03em}
+.bar b small{display:block;font-weight:500;font-size:13px;letter-spacing:0;color:var(--ink3)}
+.bar nav{display:flex;gap:4px}
+.bar nav a{font-size:14.5px;font-weight:600;text-decoration:none;padding:9px 13px;border-radius:99px}
+.bar nav a:hover{background:#2116190d}
+.bar nav a.p{background:var(--ink);color:#fff}
+
+/* ---------- apertura: un commento diventa una riga di scontrino ---------- */
+.hero{padding-block:clamp(14px,3vw,40px) clamp(34px,5vw,64px)}
+.hero h1{font-size:clamp(46px,8.6vw,122px);margin:0;max-width:11ch}
+.hero h1 span{display:block}
+.hero h1 .q{color:var(--lampone)}
+.gest{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);gap:clamp(10px,2vw,26px);align-items:center;margin-top:clamp(26px,4vw,48px);max-width:1040px}
+.bub{background:var(--ink);color:#fff;border-radius:22px 22px 22px 6px;padding:16px 20px;min-height:86px;display:flex;flex-direction:column;justify-content:center}
+.bub small{font-size:13px;color:#ffffff8c;font-weight:600}
+.bub b{font-size:clamp(20px,2.5vw,30px);font-weight:700;letter-spacing:-.02em;min-height:1.3em}
+.bub b::after{content:"";display:inline-block;width:2px;height:1em;background:var(--lampone);margin-left:3px;vertical-align:-.12em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.gest>svg{width:clamp(34px,5vw,64px);height:auto;color:var(--lampone)}
+.slip{background:var(--carta);font:500 clamp(13px,1.3vw,15.5px)/1.45 var(--m);padding:14px 18px 20px;min-height:86px;box-shadow:0 14px 30px -18px #21161966;position:relative;display:grid;align-content:center;gap:4px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 0,#000 5.5px,#0000 6px) bottom/12px 8px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 0,#000 5.5px,#0000 6px) bottom/12px 8px repeat-x}
+.slip div{display:flex;justify-content:space-between;gap:14px}
+.slip small{color:var(--ink3);font-size:.86em}
+.slip.pr div,.slip.pr small{animation:pr .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pr{from{opacity:0;transform:translateY(-10px)}}
+.hero .sub{margin-top:clamp(22px,3vw,34px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* ---------- la regia ---------- */
+.stage{background:var(--velina2);padding-block:clamp(26px,4vw,56px) clamp(40px,6vw,84px);border-top:2px dashed #2116191f}
+.stage__h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;margin-bottom:clamp(18px,2.6vw,30px)}
+.stage__h h2{font-size:clamp(34px,4.6vw,66px)}
+.stage__h p{max-width:46ch;color:var(--ink2);font-size:16px}
+.gd{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.live{position:sticky;top:14px}
+.scr{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(165deg,#43262d,#1c1114 70%);color:#fff;aspect-ratio:9/15.4;box-shadow:0 0 0 9px #140c0e,0 34px 60px -30px #211619aa}
+.scr__top{position:absolute;inset:14px 14px auto;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;z-index:3}
+.lv{background:var(--lampone);padding:3px 8px;border-radius:5px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:5px}
+.lv::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:bl 1.2s steps(1) infinite}
+.lv.off{background:#ffffff2e}.lv.off::before{animation:none;opacity:.5}
+.scr__top span{opacity:.86}
+.scr__top em{margin-left:auto;font-style:normal;background:#00000059;padding:3px 9px;border-radius:99px}
+.banco{position:absolute;inset:50px 14px 43% 14px;border-radius:20px;background:radial-gradient(120% 90% at 50% 20%,#fff,#f3e4e0);display:grid;place-items:center;overflow:hidden}
+.banco svg{width:84%;height:auto;max-height:92%;filter:drop-shadow(0 12px 10px #2116192e);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.banco.sw svg{animation:sw .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes sw{from{opacity:0;transform:scale(.86) rotate(-5deg)}}
+.cart{position:absolute;left:10px;bottom:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:99px;line-height:1.2}
+.cart b{color:#ffd6e1}
+.cm{position:absolute;left:12px;right:12px;bottom:12px;height:40%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden;font-size:13px;-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}
+.cm p{background:#ffffff1f;border-radius:12px;padding:6px 10px;line-height:1.3;animation:up .3s ease-out;align-self:flex-start;max-width:100%}
+.cm p b{margin-right:6px;opacity:.82;font-weight:700}
+.cm p.o{background:#d23a64e6}
+.cm p.x{background:#ffffff38}
+.cm p.h{background:#fff;color:var(--ink);font-weight:700;align-self:center;font-size:12px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.onair{margin-top:20px;background:var(--carta);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+.onair__r{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
+.onair__r b{font-weight:800}
+.onair__r span{color:var(--ink3);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{border:0;border-radius:99px;padding:6px 11px 6px 7px;background:#2116190f;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+.ch i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #21161933}
+.ch[aria-pressed=true]{background:var(--ink);color:#fff}
+.ch.t{padding:6px 12px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+
+.side{display:grid;gap:14px;min-width:0}
+.comp{background:var(--ink);color:#fff;border-radius:var(--r);padding:16px}
+.comp label{display:block;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.comp small{display:block;color:#ffffff99;font-size:14px;margin:2px 0 12px}
+.comp form{display:flex;gap:8px}
+.comp input{flex:1;min-width:0;height:52px;border-radius:99px;border:0;padding:0 20px;font-size:17px;background:#fff;color:var(--ink)}
+.comp input::placeholder{color:#8e7b7e}
+.comp .try{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.comp .try::-webkit-scrollbar{display:none}
+.comp .try button{flex:none;border:0;border-radius:99px;padding:8px 13px;background:#ffffff1c;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.comp .try button:hover{background:#ffffff30}
+.said{margin-top:10px;font-size:14px;color:#ffd6e1;min-height:1.4em}
+
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--carta);border-radius:var(--r);overflow:hidden}
+.nums div{padding:13px 14px;border-left:1px dashed #21161926}
+.nums div:first-child{border:0}
+.nums b{display:block;font-weight:800;font-size:clamp(22px,2.7vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.nums span{font-size:12.5px;color:var(--ink3);line-height:1.25;display:block;margin-top:2px}
+.nums .hi b{color:var(--lampone)}
+
+.tabs{display:flex;gap:4px;background:#2116190f;border-radius:99px;padding:4px;width:max-content;max-width:100%}
+.tabs button{border:0;background:none;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14.5px;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--carta);box-shadow:0 2px 8px -4px #21161966}
+.tabs em{font-style:normal;font-size:12px;background:var(--lampone);color:#fff;border-radius:99px;min-width:20px;padding:1px 6px;text-align:center}
+.tabs em:empty{display:none}
+.pane{display:none;min-height:230px}
+.pane.on{display:block}
+.empty{color:var(--ink3);padding:34px 8px;text-align:center;font-size:15.5px}
+
+/* gli scontrini, uno per cliente */
+.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;align-items:start}
+.rc{background:var(--carta);font:500 13px/1.45 var(--m);padding:14px 14px 18px;box-shadow:0 12px 24px -18px #21161980;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,radial-gradient(circle at 5px 0,#000 4.6px,#0000 5px) bottom/10px 7px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,radial-gradient(circle at 5px 0,#000 4.6px,#0000 5px) bottom/10px 7px repeat-x}
+@keyframes feed{from{opacity:0;transform:translateY(-16px)}}
+.rc.nw,.pd.nw{animation:feed .45s cubic-bezier(.2,.8,.2,1)}
+.rc header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px dashed #21161940;padding-bottom:7px;margin-bottom:7px;font-family:var(--s)}
+.rc header b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.rc header span{font-size:12px;color:var(--ink3)}
+.rc li{display:flex;justify-content:space-between;gap:10px}
+.rc li.new{animation:ln .6s ease-out;background:linear-gradient(90deg,#d23a6426,#0000)}
+@keyframes ln{from{opacity:0;transform:translateX(-8px)}}
+.rc li small{color:var(--ink3)}
+.rc .cy{color:var(--att);margin-top:5px;font-size:12px}
+.rc footer{display:flex;justify-content:space-between;border-top:1px dashed #21161940;margin-top:7px;padding-top:7px;font-size:15px}
+.thr{height:7px;border-radius:4px;background:#2116191a;overflow:hidden;margin:9px 0 5px}
+.thr i{display:block;height:100%;background:var(--avana3);transition:width .5s}
+.rc.free .thr i{background:var(--ok)}
+.rc .th{font-family:var(--s);font-size:12.5px;color:var(--ink2);font-weight:600}
+.rc.free .th{color:var(--ok)}
+.rc.near .th{color:var(--lampone2)}
+
+.pd{background:var(--attbg);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.pd q{quotes:"«" "»";font-weight:700}
+.pd p{font-size:14.5px;color:#5b3a12;margin:3px 0 9px}
+.pd.w{background:#2116190d}.pd.w p{color:var(--ink2)}
+.pd.qq{background:var(--carta)}
+.stk{background:var(--carta);border-radius:14px;padding:14px;overflow-x:auto}
+.stk h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.stk table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.stk th,.stk td{padding:6px 9px;text-align:center;border-top:1px solid #21161914}
+.stk th:first-child,.stk td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.stk td i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:inset 0 0 0 1px #21161933}
+.stk td.z{color:#fff;background:var(--lampone);font-weight:700}
+.stk td.lo{color:var(--att);font-weight:700}
+.stk td.fl{animation:fl .8s}
+@keyframes fl{from{background:#d23a6455}}
+
+.hints{background:var(--carta);border-radius:var(--r);padding:14px 16px}
+.hints h3{font-size:16px;letter-spacing:-.01em;font-weight:800;display:flex;gap:8px;align-items:center}
+.hints h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lampone)}
+.hints ul{margin-top:8px;display:grid;gap:6px;font-size:15px}
+.hints li{padding-left:17px;position:relative}
+.hints li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--avana2)}
+.closeb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--avana);border-radius:var(--r);padding:14px 16px}
+.closeb p{font-size:15px;max-width:44ch}
+
+/* ---------- fine diretta ---------- */
+.fine{background:var(--ink);color:#f6e9e6;padding-block:clamp(60px,9vw,120px)}
+.fine h2 em{font-style:normal;color:#ff8fb0}
+.fine .sub{color:#d9c3c7}
+.wait{margin-top:30px;border:2px dashed #ffffff33;border-radius:var(--r);padding:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.wait p{max-width:46ch;color:#d9c3c7}
+.step{margin-top:clamp(40px,6vw,76px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,48px);align-items:start}
+.step__t i{font-style:normal;font-weight:800;font-size:15px;color:#ff8fb0}
+.step__t h3{font-size:clamp(28px,3.4vw,46px);margin:8px 0 12px}
+.step__t p{color:#d9c3c7;max-width:44ch}
+.step__t .ctrl{margin-top:18px}
+.fine .btn{background:#fff;color:var(--ink)}
+.fine .btn.l{background:var(--lampone);color:#fff}
+.fine .btn.g{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
+.msgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px}
+.cl{display:grid;gap:6px;align-content:start}
+.cl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:13px;background:#ffffff14;color:#fff;padding:11px 13px;font-size:15px}
+.cl button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.cl b{font-weight:700}
+.cl small{display:block;font-size:12.5px;opacity:.7}
+.tg{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.tg.s{background:#ffffff2b}.tg.p{background:#bfe8d1;color:#0f4a30}.tg.w{background:#ffd9a6;color:#6b3a05}
+.cl button[aria-pressed=true] .tg.s{background:#2116191a}
+.chat{background:#efe7e2;color:var(--ink);border-radius:20px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.chat header{font-size:13px;font-weight:700;color:var(--ink3);text-align:center}
+.chat .b{background:#fff;border-radius:16px 16px 16px 5px;padding:11px 13px;font-size:14.5px;line-height:1.42;white-space:pre-line;box-shadow:0 1px 1px #0000001a;max-width:94%}
+.chat .b u{color:#0b63c5;text-decoration:underline}
+.chat .b.me{align-self:flex-end;background:#dff6d0;border-radius:16px 16px 5px 16px}
+.chat .sys{align-self:center;font-size:12px;background:#21161914;border-radius:99px;padding:3px 10px}
+
+.clip{background:var(--avana);color:var(--ink);border-radius:8px 8px 14px 14px;padding:26px 14px 14px;position:relative;box-shadow:inset 0 0 0 1px #a8824f66}
+.clip::before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:108px;height:26px;border-radius:7px;background:linear-gradient(#d6d8db,#8d9299);box-shadow:0 2px 4px #0006}
+.sheet{background:var(--carta);padding:14px;font:500 13.5px/1.4 var(--m)}
+.sheet h4{font:800 17px/1.1 var(--s);letter-spacing:-.02em;display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sheet h4 span{font:500 12.5px var(--m);color:var(--ink3)}
+.pg{height:8px;background:#2116191a;border-radius:5px;overflow:hidden;margin:8px 0 10px}
+.pg i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.sheet label{display:grid;grid-template-columns:24px 40px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed #21161933;cursor:pointer}
+.sheet input{width:20px;height:20px;accent-color:var(--ok)}
+.sheet label b{font:800 15px var(--s);background:var(--ink);color:#fff;border-radius:6px;text-align:center;padding:3px 0}
+.sheet label small{display:block;color:var(--ink3);font-size:11.5px}
+.sheet label strong{font:800 18px var(--s)}
+.sheet label:has(input:checked) span{text-decoration:line-through;opacity:.5}
+.hold{font-family:var(--s);font-size:13.5px;margin-top:10px;color:var(--att);font-weight:600}
+
+.pal{display:flex;gap:44px;overflow-x:auto;padding:56px 30px 44px;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
+.pk{--w:128px;--h:74px;--d:92px;flex:none;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:perspective(900px) rotateX(-24deg) rotateY(-36deg);animation:drop .7s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i)*110ms)}
+.pk.m{--w:150px;--h:92px;--d:104px}.pk.b{--w:170px;--h:112px;--d:118px}
+@keyframes drop{from{transform:perspective(900px) translateY(-110px) rotateX(-24deg) rotateY(-96deg)}}
+.pk i{position:absolute;display:block;background:var(--avana);box-shadow:inset 0 0 0 1px #8a6a3e66}
+.pk .f,.pk .k{width:var(--w);height:var(--h);left:0;top:0}
+.pk .f{transform:translateZ(calc(var(--d)/2));background:linear-gradient(#dcbc90,#cfab7a)}
+.pk .k{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.pk .rg,.pk .lf{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d))/2);top:0;background:#b9935e}
+.pk .rg{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.pk .lf{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.pk .tp,.pk .bt{width:var(--w);height:var(--d);left:0;top:calc((var(--h) - var(--d))/2)}
+.pk .tp{transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:linear-gradient(90deg,#e6caa1 0 42%,#f3e3c6 42% 58%,#e6caa1 58%)}
+.pk .bt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));background:#8a6a3e;box-shadow:0 0 34px 10px #000a}
+.pk .f::after{content:attr(data-l);position:absolute;left:9px;top:9px;right:30%;bottom:26%;background:#fff;color:var(--ink);font:500 9px/1.25 var(--m);padding:5px 6px;white-space:pre-line;overflow:hidden;font-style:normal}
+.pk.fr .f::before{content:"GRATIS";position:absolute;right:7px;bottom:8px;font:800 10px var(--s);font-style:normal;color:#fff;background:var(--ok);padding:2px 6px;border-radius:3px}
+.lbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:6px}
+.lb{background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:11px 12px;font:500 12px/1.4 var(--m);display:grid;gap:6px;break-inside:avoid}
+.lb header{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:5px;font:800 13px var(--s)}
+.lb b{font:800 19px/1.1 var(--s);letter-spacing:-.02em;display:block}
+.lb .bc{height:38px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 3px,#111 3px 4px,#fff 4px 7px,#111 7px 10px,#fff 10px 11px,#111 11px 12px,#fff 12px 15px)}
+.lb .fl{font:800 12.5px var(--s);border:2px solid #111;padding:2px 7px;justify-self:start}
+.lb small{font-size:10.5px;color:#444}
+
+/* ---------- il conto ---------- */
+.conto{background:var(--avana);padding-block:clamp(60px,9vw,120px);position:relative}
+.conto .sub{color:#4d3a1f}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);margin-top:clamp(26px,4vw,46px);align-items:start}
+.knobs{background:var(--carta);border-radius:var(--r);padding:clamp(16px,2.4vw,26px);display:grid;gap:20px}
+.kn label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:16px}
+.kn output{font-weight:800;font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kn input[type=range]{width:100%;margin-top:8px;accent-color:var(--lampone);height:28px}
+.kn small{color:var(--ink3);font-size:13.5px;display:block}
+details.how{font-size:14.5px;color:var(--ink2)}
+details.how summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.how li{padding:5px 0;border-top:1px dashed #21161926;display:flex;justify-content:space-between;gap:12px}
+details.how ul{margin-top:8px}
+.res{display:grid;gap:14px}
+.bars{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(16px,2.4vw,26px)}
+.bars h3{font-size:19px;letter-spacing:-.02em;margin-bottom:14px}
+.br{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin-top:10px;font-size:14.5px}
+.br div{height:38px;border-radius:8px;background:#ffffff14;position:relative;overflow:hidden}
+.br i{position:absolute;inset:0 auto 0 0;background:var(--lampone);border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1);min-width:4px}
+.br.n i{background:#7fd4a6}
+.br b{position:absolute;left:12px;top:0;line-height:38px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 2px #0006}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed #ffffff33}
+.big b{display:block;font-weight:800;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.big span{font-size:14px;color:#d9c3c7;display:block;margin-top:5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs article{background:var(--carta);border-radius:var(--r);padding:clamp(15px,2vw,22px)}
+.vs article.u{background:var(--ink);color:#fff}
+.vs h3{font-size:19px;letter-spacing:-.02em}
+.vs b.n{display:block;font-weight:800;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;margin:10px 0 2px;font-variant-numeric:tabular-nums;line-height:1}
+.vs p{font-size:14px;color:var(--ink2);margin-top:6px}
+.vs .u p{color:#d9c3c7}
+.vs .u a{color:#fff;font-weight:700}
+.pay{font-weight:800;color:#bfe8d1}
+.onesto{background:#ffffff73;border-radius:var(--r);padding:16px 18px;font-size:15.5px;margin-top:14px;border-left:5px solid var(--ink)}
+
+/* ---------- passo per passo ---------- */
+.passi{padding-block:clamp(60px,9vw,120px)}
+.tl{margin-top:clamp(28px,4vw,50px);display:grid;gap:0;counter-reset:s;border-left:3px solid var(--ink);margin-left:14px}
+.tl li{counter-increment:s;position:relative;padding:0 0 clamp(22px,3vw,34px) clamp(26px,4vw,50px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(18px,3vw,44px)}
+.tl li::before{content:counter(s);position:absolute;left:-19px;top:-4px;width:35px;height:35px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.tl li:last-child{padding-bottom:0}
+.tl h3{font-size:clamp(23px,2.6vw,34px)}
+.tl h3 small{display:block;font-size:14px;font-weight:700;letter-spacing:0;color:var(--lampone2);margin-bottom:6px}
+.tl p{color:var(--ink2);margin-top:8px;font-size:16px}
+.tl dl{background:var(--carta);border-radius:14px;padding:13px 15px;font-size:14.5px;display:grid;gap:8px;align-self:start}
+.tl dt{font-weight:800;font-size:13px;color:var(--ink3)}
+.tl dd{margin:0}
+.fermo{margin-top:clamp(30px,4vw,50px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fermo div{border:2px solid var(--ink);border-radius:var(--r);padding:16px 18px}
+.fermo b{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:4px}
+.fermo span{font-size:15px;color:var(--ink2)}
+
+/* ---------- domande ---------- */
+.faq{background:var(--velina2);padding-block:clamp(60px,8vw,104px)}
+.faq__g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(18px,4vw,60px)}
+.faq details{border-top:2px solid var(--ink);padding:16px 0}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{font-weight:800;font-size:clamp(18px,1.9vw,23px);letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:26px;line-height:.9}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:9px;color:var(--ink2);max-width:62ch}
+
+/* ---------- verso il preventivo ---------- */
+.prev{padding-block:clamp(56px,8vw,104px)}
+.prev__in{background:var(--ink);color:#fff;border-radius:clamp(20px,3vw,36px);padding:clamp(24px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:end;position:relative;overflow:hidden}
+.prev__in::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;box-shadow:inset -34px 0 0 #e6e6e6;opacity:.9}
+.prev h2{font-size:clamp(34px,5vw,70px);position:relative;z-index:1}
+.prev p{color:#d9c3c7;margin-top:12px;max-width:50ch;position:relative;z-index:1}
+.prev .btn{background:#fff;color:var(--ink);position:relative;z-index:1;justify-self:start}
+.foot{padding:26px var(--pad) 40px;max-width:1320px;margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-size:14px;color:var(--ink3)}
+
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;padding:8mm;font:500 12px/1.4 var(--m);color:#111;background:#fff}
+  #print h1{font:800 22px var(--s);letter-spacing:-.02em;margin-bottom:4mm}
+  #print .lbs{grid-template-columns:1fr 1fr;gap:6mm}
+  #print table{width:100%;border-collapse:collapse}
+  #print td,#print th{border-bottom:1px solid #999;padding:2.5mm 2mm;text-align:left}
+}
+@media (max-width:1000px){
+  .gd{grid-template-columns:1fr}
+  .live{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:end}
+  .onair{margin-top:0}
+  .step,.cg,.faq__g{grid-template-columns:1fr}
+  .tl li{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body{font-size:16.5px}
+  .bar nav a:not(.p){display:none}
+  .gest{grid-template-columns:1fr}
+  .gest>svg{transform:rotate(90deg);margin:-4px auto;width:30px}
+  .live{grid-template-columns:1fr}
+  .scr{aspect-ratio:auto;height:min(118vw,520px);border-radius:24px;box-shadow:0 0 0 6px #140c0e,0 24px 40px -26px #211619aa;margin:6px}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div:nth-child(3){border-left:0}
+  .nums div:nth-child(n+3){border-top:1px dashed #21161926}
+  .rcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 22px;scrollbar-width:none}
+  .rcs::-webkit-scrollbar{display:none}
+  .rc{flex:none;width:min(76vw,290px);scroll-snap-align:center}
+  .msgs,.vs,.fermo{grid-template-columns:1fr}
+  .br{grid-template-columns:92px 1fr;font-size:13.5px}
+  .prev__in{grid-template-columns:1fr}
+  .sheet label{grid-template-columns:22px 36px 1fr auto}
+  .tabs button{padding:9px 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body data-umbra="un'anteprima per BiancaBi Store" data-note="Anteprima preparata da Umbra per BiancaBi Store, a partire dal vostro annuncio per il magazzino e il supporto alle dirette. Prodotti, prezzi, colori, spedizione gratuita sopra i 100 € e orari delle dirette vengono dal vostro sito e dall'annuncio; commenti, clienti e scaffali sono un esempio.">
+<body data-umbra="la regia delle dirette, per BiancaBi Store" data-note="Anteprima preparata da Umbra per BiancaBi Store. Prodotti, prezzi, colori, soglia dei 100 € e orari delle dirette vengono dal vostro sito e dal vostro annuncio. Clienti, commenti, taglie, scorte, scaffali, costo di spedizione e città sono un esempio.">
 
-<header class="bar"><b>BiancaBi Store</b><span>Abbigliamento, bigiotteria e cosmesi · Albignasego (PD)</span></header>
+<header class="bar">
+  <b>BiancaBi Store<small>la regia delle dirette</small></b>
+  <nav aria-label="Sezioni"><a href="#prova">Provatela</a><a href="#fine">Fine diretta</a><a href="#conto">Il conto</a><a href="#passi">Come si fa</a><a class="p" href="preventivo/">Preventivo</a></nav>
+</header>
 
-<section class="wrap intro" id="top">
-  <h1>Dalla diretta al pacco, <i>senza riscrivere niente.</i></h1>
-  <p>Chi scrive «prendo» nei commenti diventa una riga d'ordine; a fine diretta il magazzino ha già la lista di prelievo e le etichette. Premete «Avvia la diretta» e guardate.</p>
-  <div class="ctrl"><button id="go">Avvia la diretta</button><button id="end" class="alt" disabled>Chiudi la diretta</button></div>
-  <div class="gd">
-    <div class="phone"><div class="scr"><div class="tag"><i>LIVE</i>biancabistore · mercoledì 21:00</div><div class="prod" id="prod"></div><div class="cm" id="cm"></div></div></div>
-    <div class="panel" aria-live="polite"><h3>Ordini in diretta</h3><small>Raggruppati per cliente, con la soglia della spedizione gratuita</small><div id="ord"><p class="empty">La diretta non è ancora partita.</p></div></div>
-    <div class="pick" aria-live="polite"><h3>Lista di prelievo</h3><small id="pkS">Si compila alla chiusura della diretta</small><table id="pk"></table><div class="lbl" id="lbl"></div></div>
+<section class="wrap hero" id="top">
+  <h1><span class="ln"><span class="li">Loro scrivono</span></span><span class="ln"><span class="li q" style="--i:1">«prendo».</span></span><span class="ln"><span class="li" style="--i:2">L'ordine è già fatto.</span></span></h1>
+  <div class="gest fx" style="--i:4" aria-hidden="true">
+    <div class="bub"><small id="hU">giuly_pd, in diretta</small><b id="hT"></b></div>
+    <svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h54M45 4l13 11-13 11" stroke-dasharray="5 7"/></svg>
+    <div class="slip" id="hS"><div><span>1 × Maglioncino Fru Fru</span><b>23 €</b></div><small>bordeaux · M · scaffale A3</small></div>
   </div>
+  <p class="sub fx" style="--i:5">Durante la diretta nessuno prende appunti. Ogni commento diventa una riga d'ordine con prodotto, colore, taglia e prezzo. Alla chiusura le clienti hanno già il riepilogo e il magazzino ha la lista di prelievo e le etichette.</p>
+  <div class="cta fx" style="--i:6"><a class="btn l" href="#prova">Provatela: funziona</a><a class="btn g" href="#conto">Quanto tempo vi toglie</a></div>
 </section>
 
-<section class="sch">
+<section class="stage" id="prova">
   <div class="wrap">
-    <h2>Quattro dirette a settimana.</h2>
-    <p class="lead">Ogni diretta ha il suo tema e la sua lista pronta il mattino dopo: chi lavora in magazzino arriva alle 9 e prepara, non deve leggere i commenti.</p>
-    <div class="days"><div><em>MERCOLEDÌ 21–24</em><b>Nuovi arrivi</b><span>Maglioni, completi e abiti della settimana</span></div><div><em>VENERDÌ 21–24</em><b>Bigiotteria</b><span>Bracciali, collane e idee regalo</span></div><div><em>DOMENICA 14:30–19 e 21–24</em><b>Doppia diretta</b><span>Pomeriggio con le offerte, sera con le ultime taglie</span></div></div>
+    <div class="stage__h">
+      <h2>La diretta di stasera.</h2>
+      <p>Nel telefono c'è quello che vedono le clienti. Fuori dal telefono c'è la regia, che vedete solo voi. Scrivete un commento qualsiasi, come farebbe una di loro.</p>
+    </div>
+    <div class="gd">
+      <div class="live">
+        <div class="scr" aria-label="La diretta vista dalle clienti">
+          <div class="scr__top"><i class="lv off" id="lv" style="font-style:normal">LIVE</i><span>biancabistore</span><em id="vw">in attesa</em></div>
+          <div class="banco" id="banco"></div>
+          <div class="cm" id="cm" aria-live="off"></div>
+        </div>
+        <div class="onair">
+          <div class="onair__r"><b id="oaN"></b><span id="oaP"></span></div>
+          <div class="chips" id="oaC" role="group" aria-label="Colore in onda"></div>
+          <div class="ctrl"><button class="btn sm l" id="go">Avvia la diretta</button><button class="btn sm g" id="nx">Prodotto successivo</button></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="comp">
+          <label for="inp">Scrivete un commento</label>
+          <small>Con errori, senza colore, in due pezzi: come capita davvero.</small>
+          <form id="fm" autocomplete="off"><input id="inp" type="text" inputmode="text" enterkeyhint="send" maxlength="90" placeholder="prendo nero M" aria-label="Il vostro commento"><button class="btn l" type="submit">Invia</button></form>
+          <div class="try" id="try"></div>
+          <div class="said" id="said" aria-live="polite"></div>
+        </div>
+
+        <div class="nums" aria-live="off">
+          <div><b id="n1">0</b><span>commenti letti</span></div>
+          <div><b id="n2">0</b><span>pezzi ordinati</span></div>
+          <div><b id="n3">0 €</b><span>venduto in diretta</span></div>
+          <div class="hi"><b id="n4">0 min</b><span>di penna e telefono evitati</span></div>
+        </div>
+
+        <div class="hints" id="hints" hidden><h3>Da dire in diretta</h3><ul id="hl"></ul></div>
+
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="rc">Scontrini <em id="t1"></em></button>
+          <button role="tab" aria-selected="false" data-t="pd">Da confermare <em id="t2"></em></button>
+          <button role="tab" aria-selected="false" data-t="st">Scorte</button>
+        </div>
+        <div class="pane on" id="p-rc"><div class="rcs" id="rcs"></div></div>
+        <div class="pane" id="p-pd"></div>
+        <div class="pane" id="p-st"></div>
+
+        <div class="closeb"><p>Finita la diretta, un tocco: partono i riepiloghi e si prepara il magazzino.</p><button class="btn" id="end">Chiudi la diretta</button></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap foot__g">
-    <h2>BiancaBi Store</h2>
-    <p>Spedizione gratuita per ordini sopra i 100 €<br><a href="mailto:info@biancabistore.it">info@biancabistore.it</a></p>
+<section class="fine" id="fine" data-dark>
+  <div class="wrap">
+    <h2>A mezzanotte <em>è già tutto pronto.</em></h2>
+    <p class="sub">Oggi questa parte si fa a mano, cliente per cliente, il giorno dopo. Qui succede da sola quando chiudete la diretta.</p>
+    <div class="wait" id="wait"><p>Questa parte si riempie con gli ordini della diretta qui sopra, compresi quelli che avete scritto voi.</p><button class="btn l" id="end2">Chiudi la diretta e guarda</button></div>
+    <div id="after" hidden>
+      <div class="step">
+        <div class="step__t"><i>Primo</i><h3>Ogni cliente riceve il suo riepilogo, con il link per pagare.</h3><p>Parte in privato appena chiudete. Chi paga viene segnato da solo. Chi non paga entro un giorno riceve un promemoria gentile, senza che nessuno debba ricordarselo.</p><div class="ctrl"><button class="btn l" id="payb">Fai arrivare i pagamenti</button></div></div>
+        <div class="msgs"><div class="cl" id="cl"></div><div class="chat" id="chat"></div></div>
+      </div>
+      <div class="step">
+        <div class="step__t"><i>Secondo</i><h3>Il magazzino trova la lista in ordine di scaffale.</h3><p>Un solo giro tra gli scaffali per tutti i pacchi pagati. Si spunta dal telefono mentre si prende. Niente commenti da rileggere, niente fogli da ricopiare.</p><div class="ctrl"><button class="btn" id="prPick">Stampa la lista</button><button class="btn g" id="csv">Scarica in Excel</button></div></div>
+        <div class="clip"><div class="sheet" id="pick"></div></div>
+      </div>
+      <div class="step">
+        <div class="step__t"><i>Terzo</i><h3>Un'etichetta per pacco, già compilata.</h3><p>Nome, contenuto, spedizione gratuita o pagata, pezzi del pacco aperto. Si stampano tutte insieme e si attaccano.</p><div class="ctrl"><button class="btn" id="prLab">Stampa le etichette</button></div></div>
+        <div><div class="pal" id="pal" aria-hidden="true"></div><div class="lbs" id="lbs"></div></div>
+      </div>
+    </div>
   </div>
-</footer>
+</section>
+
+<section class="conto" id="conto">
+  <div class="wrap">
+    <h2>Il conto, con i vostri numeri.</h2>
+    <p class="sub">Spostate i cursori su una vostra settimana normale. Il conto riguarda solo il lavoro di penna e telefono attorno alle dirette: segnare gli ordini, fare i totali, scrivere alle clienti, controllare i pagamenti, preparare lista ed etichette.</p>
+    <div class="cg">
+      <div class="knobs">
+        <div class="kn"><label for="k1">Dirette a settimana<output id="o1"></output></label><input id="k1" type="range" min="1" max="8" step="1" value="4"><small>Mercoledì, venerdì e doppia domenica: quattro.</small></div>
+        <div class="kn"><label for="k2">Clienti che comprano, per diretta<output id="o2"></output></label><input id="k2" type="range" min="5" max="150" step="5" value="30"></div>
+        <div class="kn"><label for="k3">Pezzi a testa, in media<output id="o3"></output></label><input id="k3" type="range" min="1" max="6" step="0.5" value="2.5"></div>
+        <div class="kn"><label for="k4">Quanto vi costa un'ora di lavoro<output id="o4"></output></label><input id="k4" type="range" min="10" max="26" step="1" value="16"><small>Costo per l'azienda: lordo, contributi e TFR. Chiedete la cifra esatta al vostro consulente.</small></div>
+        <details class="how"><summary>Come abbiamo contato i minuti</summary>
+          <ul>
+            <li><span>Rileggere i commenti e segnare ogni pezzo</span><b>40 secondi a pezzo</b></li>
+            <li><span>Fare il totale e scrivere alla cliente</span><b>2,5 minuti a cliente</b></li>
+            <li><span>Controllare chi ha pagato, sollecitare</span><b>1,5 minuti a cliente</b></li>
+            <li><span>Lista per il magazzino ed etichetta</span><b>1,5 minuti a cliente</b></li>
+            <li><span>Con la regia: controllo a fine diretta</span><b>10 minuti, più 20 secondi a cliente</b></li>
+          </ul>
+          <p style="margin-top:8px">Sono stime prudenti. Se da voi i tempi sono diversi, nel primo incontro li misuriamo su una diretta vera.</p>
+        </details>
+      </div>
+      <div class="res">
+        <div class="bars">
+          <h3>Ore di penna e telefono, ogni settimana</h3>
+          <div class="br"><span>Oggi, a mano</span><div><i id="b1"></i><b id="b1t"></b></div></div>
+          <div class="br n"><span>Con la regia</span><div><i id="b2"></i><b id="b2t"></b></div></div>
+          <div class="big"><div><b id="r1"></b><span>ore liberate ogni mese</span></div><div><b id="r2"></b><span>il loro costo, ogni mese</span></div></div>
+        </div>
+        <div class="vs">
+          <article><h3>Una persona in più, part-time</h3><b class="n" id="v1"></b><p>al mese per 20 ore a settimana, cioè <span id="v1y"></span> l'anno. Da cercare, formare e sostituire quando manca.</p></article>
+          <article class="u"><h3>La regia</h3><b class="n">2.900 €</b><p>una volta sola, più 149 € al mese. <span class="pay" id="v2"></span></p><p><a href="preventivo/">Nel preventivo c'è anche la versione da 1.900 €.</a></p></article>
+        </div>
+        <p class="onesto"><b>Detto chiaramente:</b> la diretta la fate voi e i pacchi li prepara sempre una persona. La regia toglie le ore di scrittura, e chi c'è già riesce a seguire più dirette senza restare indietro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="passi" id="passi">
+  <div class="wrap">
+    <h2>Come la costruiamo, passo per passo.</h2>
+    <p class="sub">Sei passi, circa tre settimane. Voi continuate a fare le dirette come sempre: finché non l'avete vista funzionare accanto al vostro metodo, non cambia niente.</p>
+    <ol class="tl">
+      <li><div><h3><small>Giorno 1 · mezz'ora, anche su WhatsApp</small>Ci dite come lavorate oggi.</h3><p>Dove fate le dirette, come segnate gli ordini, come pagano le clienti, cosa usate per le spedizioni. Da qui capiamo cosa si collega in automatico e cosa no, e ve lo diciamo prima di partire.</p></div><dl><div><dt>Da voi serve</dt><dd>Quattro risposte e il link a una diretta passata.</dd></div><div><dt>Esce</dt><dd>Lo schema dei collegamenti, in una pagina.</dd></div></dl></li>
+      <li><div><h3><small>Giorni 2–4</small>Il listino della diretta.</h3><p>Prodotti, colori, taglie, prezzi e scaffale in un elenco solo, preso dal vostro sito o dal vostro Excel. Prima di ogni diretta scegliete cosa va in onda con due tocchi.</p></div><dl><div><dt>Da voi serve</dt><dd>L'elenco prodotti come lo avete già, anche disordinato.</dd></div><div><dt>Esce</dt><dd>Il listino che la regia usa per riconoscere ogni commento.</dd></div></dl></li>
+      <li><div><h3><small>Giorni 4–7</small>Le parole delle vostre clienti.</h3><p>«Prendo», «mia», «presa», i soprannomi che date ai prodotti, i refusi più comuni. Li ricaviamo dai commenti di tre dirette già fatte, così la regia capisce le vostre clienti e non clienti inventate.</p></div><dl><div><dt>Da voi serve</dt><dd>Niente: leggiamo le dirette passate.</dd></div><div><dt>Esce</dt><dd>La prova scritta: i commenti di una vostra diretta vera, trasformati in ordini.</dd></div></dl></li>
+      <li><div><h3><small>Giorni 7–12</small>La regia sul vostro telefono.</h3><p>La schermata che avete provato qui sopra, con i vostri prodotti e le vostre regole: soglia dei 100 €, pacco aperto, esauriti, da confermare.</p></div><dl><div><dt>Da voi serve</dt><dd>Un quarto d'ora per provarla e dirci cosa spostare.</dd></div><div><dt>Esce</dt><dd>La regia da aprire su telefono, tablet o computer.</dd></div></dl></li>
+      <li><div><h3><small>Giorni 12–16 · due dirette vere</small>La prova in ombra.</h3><p>Fate la diretta e segnate gli ordini come sempre. La regia lavora in parallelo senza che le clienti vedano niente. Il giorno dopo confrontiamo il suo elenco con il vostro, riga per riga.</p></div><dl><div><dt>Da voi serve</dt><dd>Il vostro foglio ordini di quelle due sere.</dd></div><div><dt>Esce</dt><dd>Il confronto, con ogni differenza spiegata e corretta.</dd></div></dl></li>
+      <li><div><h3><small>Dal giorno 17</small>Si parte davvero.</h3><p>Riepiloghi alle clienti, pagamenti, lista di prelievo ed etichette. La sera delle prime dirette siamo collegati anche noi. Un'ora di formazione registrata, da rivedere quando serve.</p></div><dl><div><dt>Da voi serve</dt><dd>Decidere il testo del riepilogo: lo approvate una volta sola.</dd></div><div><dt>Esce</dt><dd>La regia in uso, e trenta giorni di assistenza ravvicinata.</dd></div></dl></li>
+    </ol>
+    <div class="fermo">
+      <div><b>La diretta resta vostra</b><span>La regia non parla, non compare e non risponde al posto vostro.</span></div>
+      <div><b>Le clienti non cambiano niente</b><span>Scrivono «prendo» come hanno sempre fatto, dove l'hanno sempre fatto.</span></div>
+      <div><b>I pacchi li fa una persona</b><span>Con la lista già in ordine e le etichette pronte.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="domande">
+  <div class="wrap faq__g">
+    <h2>Le domande che fareste voi.</h2>
+    <div>
+      <details open><summary>E se la regia non capisce un commento?</summary><p>Non tira a indovinare. Lo mette in «Da confermare» con le scelte possibili, e chi assiste lo sistema con un tocco. L'avete visto qui sopra con «lo voglio anche io!».</p></details>
+      <details><summary>Funziona dove facciamo le dirette noi?</summary><p>Su Facebook e Instagram i commenti si leggono dai canali ufficiali di Meta. Per le altre piattaforme lo verifichiamo nel primo passo, prima di qualsiasi pagamento. Dove la lettura automatica non è permessa resta l'inserimento rapido: chi assiste scrive «giuly bordeaux m» e l'ordine è fatto in tre secondi.</p></details>
+      <details><summary>Dobbiamo cambiare negozio online, corriere o modo di incassare?</summary><p>No. La regia si appoggia a quello che usate già. Il link di pagamento è quello del vostro negozio o del vostro sistema di incasso.</p></details>
+      <details><summary>Serve ancora una persona in magazzino?</summary><p>Per preparare i pacchi sì. Non serve più qualcuno che ricopi i commenti, faccia i totali, scriva alle clienti e rincorra i pagamenti.</p></details>
+      <details><summary>E se una sera qualcosa si blocca?</summary><p>I commenti restano dove sono sempre stati, quindi nessun ordine si perde. La regia li rilegge appena riparte, e nelle sere di diretta l'assistenza è compresa nel canone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="prev" id="preventivo">
+  <div class="wrap"><div class="prev__in">
+    <div><h2>Prezzo, tempi e acconto.</h2><p>Due proposte tra cui scegliere, il piano con le date e cosa ci serve per partire. Si legge in tre minuti, senza chiamate.</p></div>
+    <a class="btn" href="preventivo/">Apri il preventivo</a>
+  </div></div>
+</section>
+<footer class="foot"><span>BiancaBi Store · Albignasego (PD) · spedizione gratuita sopra i 100 €</span><span>Dirette: mercoledì e venerdì 21–24, domenica 14:30–19 e 21–24</span></footer>
 
 <aside class="u-end">
   <div class="u-end__in">
     <div class="u-end__m"><i></i>umbra</div>
-    <h2>Più ordini dalle dirette, meno errori in magazzino.</h2>
+    <h2>Le vostre dirette, senza un foglio da ricopiare.</h2>
     <ul>
-      <li><b>I commenti diventano ordini</b>«Prendo il fru fru bordeaux M» finisce nell'ordine giusto, col prezzo e la taglia.</li>
-      <li><b>Lista di prelievo pronta</b>Ordinata per prodotto e scaffale, con le etichette per ogni pacco.</li>
-      <li><b>Soglia dei 100 €</b>In diretta si vede chi è vicino alla spedizione gratuita: un bracciale in più, un ordine più grande.</li>
-      <li><b>Da esterni</b>Collegamenti, contenuti e video brevi dalle dirette li seguiamo noi.</li>
+      <li><b>I commenti diventano ordini</b>Con il prodotto in onda, il colore, la taglia e il prezzo giusti, anche quando il commento è scritto di fretta.</li>
+      <li><b>Le clienti ricevono il riepilogo</b>In privato, con il link per pagare. I pagamenti si segnano da soli.</li>
+      <li><b>Il magazzino trova tutto pronto</b>Lista di prelievo per scaffale ed etichette, la sera stessa.</li>
+      <li><b>La costruiamo noi, da esterni</b>Da Rovigo, a mezz'ora da voi. Collegamenti, prove e assistenza nelle sere di diretta.</li>
     </ul>
-    <div class="u-end__f"><span>Anteprima preparata da Umbra per BiancaBi Store. Commenti e clienti d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per BiancaBi Store. Clienti, commenti e scorte d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
   </div>
 </aside>
+
+<div id="print"></div>
 
 <script src="../lib/u2.js"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  var P={fru:['Maglioncino Fru Fru',23,'A3'],grou:['Bracciale Groumettina',20,'B1'],biz:['Bracciale Bizantino',10,'B2'],ten:['Bracciale Tennis San Valentino',10,'B3']};
-  var COL={bordeaux:'#7A2232',panna:'#F2E8D8',nero:'#1E1718',verde:'#4F6B4A',grigio:'#9A9696',blu:'#2C3E6B',cioccolato:'#5A3A2A',cipolla:'#C89A6A',gold:'#C29A45',silver:'#B9BCC2'};
-  function svg(k,c){var f=COL[c]||'#ccc';if(k==='fru')return '<svg viewBox="0 0 200 160"><path d="M60 30 L80 20 Q100 34 120 20 L140 30 L175 60 L160 80 L145 70 L145 145 L55 145 L55 70 L40 80 L25 60Z" fill="'+f+'" stroke="#0002"/><path d="M55 100 Q100 110 145 100 M55 118 Q100 128 145 118" stroke="#ffffff55" stroke-width="3" fill="none"/></svg>';
-    return '<svg viewBox="0 0 200 160"><ellipse cx="100" cy="80" rx="70" ry="44" fill="none" stroke="'+f+'" stroke-width="10" stroke-dasharray="'+(k==='ten'?'4 6':k==='biz'?'14 4':'10 3')+'"/></svg>'}
-  /* copione dei commenti */
-  var S=[['mari.v','ciao a tutte!'],['giuly_pd','prendo fru fru bordeaux M'],['ely77','che bello il panna'],['ely77','prendo fru fru panna S'],['sara.b','il bracciale tennis è in argento?'],['mari.v','prendo groumettina gold'],['giuly_pd','prendo tennis silver'],['anna.c','prendo fru fru verde L'],['ely77','prendo bizantino gold'],['mari.v','prendo fru fru nero M'],['giuly_pd','prendo groumettina silver'],['anna.c','arriva entro sabato?'],['mari.v','prendo fru fru grigio M'],['sara.b','prendo tennis gold'],['ely77','prendo fru fru cioccolato S'],['giuly_pd','prendo fru fru blu M'],['mari.v','prendo bizantino silver']];
-  var RX=/prendo\s+(fru fru|groumettina|bizantino|tennis)\s+(\w+)(?:\s+(xs|s|m|l|xl))?/i,KEY={'fru fru':'fru','groumettina':'grou','bizantino':'biz','tennis':'ten'};
-  var orders={},lines=[],iv=null,i=0;
-  function show(k,c){$('prod').innerHTML=svg(k,c)}
-  show('fru','bordeaux');
-  function ord(){var ks=Object.keys(orders);if(!ks.length){$('ord').innerHTML='<p class="empty">Ancora nessun «prendo».</p>';return}
-    $('ord').innerHTML=ks.map(function(n){var o=orders[n],t=o.reduce(function(a,l){return a+l.p},0),pct=Math.min(100,t);return '<div class="cust"><b><span>'+n+'</span><span>'+t+' €</span></b><ul>'+o.map(function(l){return '<li><span>'+l.n+' · '+l.c+(l.s?' · '+l.s.toUpperCase():'')+'</span><span>'+l.p+' €</span></li>'}).join('')+'</ul><div class="fr'+(t>=100?' ok':'')+'"><i style="width:'+pct+'%"></i></div><em>'+(t>=100?'Spedizione gratuita':'Mancano '+(100-t)+' € alla spedizione gratuita')+'</em></div>'}).join('')}
-  function tick(){if(i>=S.length){stop();return}var c=S[i++],m=c[1].match(RX),p=document.createElement('p');p.innerHTML='<b>'+c[0]+'</b>';p.appendChild(document.createTextNode(c[1]));
-    if(m){p.className='ord';var k=KEY[m[1].toLowerCase()],l={k:k,n:P[k][0],p:P[k][1],c:m[2].toLowerCase(),s:m[3]||'',sh:P[k][2]};(orders[c[0]]=orders[c[0]]||[]).push(l);lines.push(l);show(k,l.c);ord()}
-    var cm=$('cm');cm.appendChild(p);while(cm.children.length>7)cm.removeChild(cm.firstChild)}
-  function stop(){clearInterval(iv);iv=null;$('go').disabled=true;$('end').disabled=true;pick()}
-  function pick(){var g={};lines.forEach(function(l){var key=l.sh+'|'+l.n+'|'+l.c+(l.s?' '+l.s.toUpperCase():'');g[key]=(g[key]||0)+1});
-    var ks=Object.keys(g).sort();$('pk').innerHTML=ks.map(function(k){var a=k.split('|');return '<tr><td>'+a[0]+'</td><td>'+a[1]+'<br><small>'+a[2]+'</small></td><td>×'+g[k]+'</td></tr>'}).join('');
-    var n=Object.keys(orders).length;$('pkS').textContent=lines.length+' pezzi, '+n+' pacchi, ordinati per scaffale';
-    var first=Object.keys(orders)[0];if(first){var o=orders[first],t=o.reduce(function(a,l){return a+l.p},0);$('lbl').innerHTML='PACCO 1 di '+n+'<br>'+first+' · '+o.length+' pezzi · '+t+' €<br>'+(t>=100?'SPEDIZIONE GRATUITA':'Spedizione a carico cliente')+'<br>Diretta di mercoledì 21:00';$('lbl').classList.add('on')}}
-  $('go').addEventListener('click',function(){if(iv)return;this.disabled=true;$('end').disabled=false;tick();iv=setInterval(tick,U.reduce?200:1100)});
-  $('end').addEventListener('click',function(){while(i<S.length)tick();stop()});
-  ord();
-  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();setTimeout(function(){if(!iv&&i===0)$('go').click()},900)}},{threshold:.35});io.observe(document.querySelector('.gd'));
+'use strict';
+var $=function(i){return document.getElementById(i)},RM=window.U&&U.reduce;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function eur(n){n=Math.round(n*100)/100;var a=(n%1?n.toFixed(2):String(n)).split('.');a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return a.join(',')+' €'}
+
+/* ---------- listino della diretta ---------- */
+var CAT=[
+  {k:'fru',n:'Maglioncino Fru Fru',s:'Fru Fru',al:['fru fru','frufru','fru','maglioncino','maglione','maglia'],p:23,sh:'A3',sizes:['S','M','L'],cols:['bordeaux','panna','nero','verde','grigio','blu','cioccolato','cipolla']},
+  {k:'grou',n:'Bracciale Groumettina',s:'Groumettina',al:['groumettina','groumette','grumetta'],p:20,sh:'B1',cols:['gold','silver']},
+  {k:'ten',n:'Bracciale Tennis San Valentino',s:'Tennis',al:['tennis','san valentino'],p:10,sh:'B3',cols:['gold','silver']},
+  {k:'biz',n:'Bracciale Bizantino',s:'Bizantino',al:['bizantino','bizantina'],p:10,sh:'B2',cols:['gold','silver']}
+];
+var BY={};CAT.forEach(function(p){BY[p.k]=p});
+var HEX={bordeaux:'#7A2232',panna:'#EFE4D2',nero:'#261C1F',verde:'#4E6B4B',grigio:'#9C9898',blu:'#2E416F',cioccolato:'#5B3A2B',cipolla:'#C58E8E',gold:'#C9A24B',silver:'#BFC3C9'};
+var SYN={oro:'gold',dorato:'gold',dorata:'gold',argento:'silver',argentato:'silver',argentata:'silver',bordo:'bordeaux',bordeau:'bordeaux',marrone:'cioccolato',bianco:'panna',bianca:'panna',crema:'panna',nera:'nero',grigia:'grigio',rosa:'cipolla'};
+var NAMES={'giuly_pd':['Giulia P.','Padova (PD)'],'mari.v':['Marina V.','Vicenza (VI)'],'ely77':['Elena R.','Mestre (VE)'],'anna.c':['Anna C.','Rovigo (RO)'],'sara.b':['Sara B.','Treviso (TV)'],'lucia.f':['Lucia F.','Abano Terme (PD)'],'paola_rm':['Paola M.','Roma (RM)'],'tina_64':['Tina G.','Chioggia (VE)'],'voi':['Cliente di prova','Albignasego (PD)']};
+var CARRY={'giuly_pd':{a:43,n:2,d:'venerdì'}};
+var FREE=100,SHIP=5.9;
+var stock={};
+CAT.forEach(function(p){p.cols.forEach(function(c,ci){(p.sizes||['']).forEach(function(z,zi){stock[p.k+'|'+c+'|'+z]=p.sizes?3+((ci*2+zi)%3):9+ci})})});
+stock['fru|bordeaux|M']=2;stock['fru|nero|M']=4;stock['fru|panna|S']=3;
+
+/* ---------- disegni dei prodotti ---------- */
+function shade(h,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function f(v){return Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)))}return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
+var uid=0;
+function art(p,c){var h=HEX[c]||'#ccc',id='a'+(++uid),o='<svg viewBox="0 0 240 220" role="img" aria-label="'+esc(p.n+' '+c)+'"><defs>';
+  if(p.k==='fru'){var B='M78 34C92 48 148 48 162 34L196 50 226 130 197 143 180 104V188H60V104L43 143 14 130 44 50Z';
+    o+='<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+shade(h,.2)+'"/><stop offset="1" stop-color="'+shade(h,-.2)+'"/></linearGradient><pattern id="'+id+'p" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 4 0 8 8" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.3"/></pattern></defs>';
+    o+='<path d="'+B+'" fill="url(#'+id+')"/><path d="'+B+'" fill="url(#'+id+'p)"/>';
+    o+='<path d="M78 34C92 52 148 52 162 34" fill="none" stroke="'+shade(h,-.3)+'" stroke-width="8" stroke-linecap="round"/><path d="M78 34C92 52 148 52 162 34" fill="none" stroke="'+shade(h,.25)+'" stroke-width="2" stroke-dasharray="2 4"/>';
+    o+='<path d="M60 186q10 16 20 0q10 16 20 0q10 16 20 0q10 16 20 0q10 16 20 0q10 16 20 0V180H60Z" fill="'+shade(h,.16)+'"/><path d="M60 176q10 14 20 0q10 14 20 0q10 14 20 0q10 14 20 0q10 14 20 0q10 14 20 0" fill="none" stroke="'+shade(h,-.28)+'" stroke-width="2" opacity=".5"/>';
+    o+='<path d="M14 130q6 12 14 6q5 11 15 7" fill="none" stroke="'+shade(h,.3)+'" stroke-width="6" stroke-linecap="round"/><path d="M226 130q-6 12-14 6q-5 11-15 7" fill="none" stroke="'+shade(h,.3)+'" stroke-width="6" stroke-linecap="round"/>';
+    return o+'</svg>'}
+  var g=c==='gold'?['#F6E3A6','#C9A24B','#86631C']:['#FFFFFF','#BFC3C9','#737A83'];
+  o+='<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset=".5" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></linearGradient></defs>';
+  var N=p.k==='grou'?20:p.k==='biz'?32:30,i,a,x,y,d;
+  for(i=0;i<N;i++){a=i/N*Math.PI*2;x=120+Math.cos(a)*82;y=110+Math.sin(a)*50;d=Math.atan2(Math.cos(a)*50,-Math.sin(a)*82)*180/Math.PI;
+    if(p.k==='grou')o+='<rect x="-13" y="-7.5" width="26" height="15" rx="7.5" fill="none" stroke="url(#'+id+')" stroke-width="5" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(d+(i%2?20:-20)).toFixed(0)+')"/>';
+    else if(p.k==='biz')o+='<rect x="-7" y="-7" width="14" height="14" rx="3.5" fill="url(#'+id+')" stroke="'+g[2]+'" stroke-width="1.2" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(d+(i%2?45:0)).toFixed(0)+')"/>';
+    else o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7.6" fill="url(#'+id+')"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.2" fill="#fff" opacity=".92"/><circle cx="'+(x-1.4).toFixed(1)+'" cy="'+(y-1.4).toFixed(1)+'" r="1.3" fill="'+g[1]+'" opacity=".55"/>'}
+  if(p.k==='ten')o+='<path d="M120 178c-9-9-17-13-17-21a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 8-8 12-17 21Z" fill="#D23A64"/>';
+  return o+'</svg>'}
+
+/* ---------- lettura dei commenti ---------- */
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){c=[i];for(j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function near(w,t){if(w===t)return true;var L=Math.max(w.length,t.length);if(L<5||Math.abs(w.length-t.length)>2)return false;return lev(w,t)<=(L>=8?2:1)}
+var INT=/\b(prendo|presa|preso|prendi|mio|mia|miei|mie|voglio|ordino|aggiungo|aggiungi|metti|mettimi|segna|segnami|per me|x me|anch io|anche io|pure io|compro)\b/;
+var CAN=/\b(annullo|annulla|annullare|tolgo|togli|toglimi|disdico|cancella|cancello|non (lo |la |li |le )?voglio piu)\b/;
+var NUMW={due:2,tre:3,quattro:4,cinque:5,paio:2};
+var SZ={xs:'XS',s:'S',m:'M',l:'L',xl:'XL',small:'S',media:'M',medium:'M',large:'L'};
+function parseSeg(t){var r={raw:t,cancel:CAN.test(t)},tk=t.split(' '),i,j,w;
+  CAT.forEach(function(p){if(r.prod)return;p.al.forEach(function(a){if(r.prod)return;if(a.indexOf(' ')>0){if((' '+t+' ').indexOf(' '+a+' ')>=0)r.prod=p}else for(j=0;j<tk.length;j++)if(near(tk[j],a)){r.prod=p;break}})});
+  for(i=0;i<tk.length;i++){w=SYN[tk[i]]||tk[i];for(var c in HEX)if(near(w,c)){r.col=c;break}if(r.col)break}
+  for(i=0;i<tk.length;i++){if(SZ[tk[i]]){r.size=SZ[tk[i]];break}}
+  var q=t.match(/(?:^| )x?(\d)x?(?= |$)/);if(q)r.qty=+q[1];else for(i=0;i<tk.length;i++)if(NUMW[tk[i]]){r.qty=NUMW[tk[i]];break}
+  r.has=!!(r.prod||r.col||r.size);return r}
+
+/* ---------- stato ---------- */
+var S={on:CAT[0],col:'bordeaux',lines:[],pend:[],wait:[],ques:[],soldout:[],nC:0,live:false,ended:false,paid:{},pid:0,order:[]};
+var said=$('said');
+function cartOf(u){return S.lines.filter(function(l){return l.u===u})}
+function totOf(u){return cartOf(u).reduce(function(a,l){return a+l.p*l.q},0)}
+function addLine(u,p,c,z,q,note){var key=p.k+'|'+c+'|'+(z||''),have=stock[key]||0;
+  if(have<=0){S.wait.push({u:u,p:p,c:c,z:z});markOut(p,c,z);return {out:true}}
+  q=Math.min(q||1,have);stock[key]=have-q;if(stock[key]===0)markOut(p,c,z);
+  var ex=S.lines.filter(function(l){return l.u===u&&l.k===key})[0];
+  if(ex){ex.q+=q;ex.fresh=true}else{S.lines.push({u:u,k:key,p0:p,p:p.p,c:c,z:z,q:q,note:note,fresh:true});if(S.order.indexOf(u)<0)S.order.push(u)}
+  return {ok:true,q:q}}
+function markOut(p,c,z){var k=p.k+'|'+c+'|'+(z||'');if(S.soldout.indexOf(k)<0)S.soldout.push(k)}
+function desc(p,c,z){return p.s+' '+c+(z?' '+z:'')}
+
+function handle(u,raw){S.nC++;
+  var low=raw.toLowerCase().replace(/\b(l|un|dell|all|nell|sull|quell)['’]/g,'');
+  var isQ=/\?/.test(raw),flat=norm(low),hasI=INT.test(flat),hasC=CAN.test(flat),out={kind:'chat',msgs:[]};
+  var segs=low.replace(/\s+(e anche|ed anche|e poi|poi|e|ed)\s+/g,' | ').replace(/[,;+]/g,' | ').split('|').map(norm).filter(Boolean).map(parseSeg),prev=null;
+  var impl=!isQ&&segs.some(function(s){return(s.prod&&s.col)||(s.col&&s.size)||(s.qty&&(s.prod||s.col))});
+  if(!hasI&&!hasC&&!impl){if(isQ){S.ques.push({u:u,t:raw});out.kind='q';out.msgs.push('Domanda messa da parte per chi è in diretta.')}return out}
+  if(segs.every(function(s){return !s.has})&&!hasC)segs=[parseSeg(flat)];
+  segs.forEach(function(s,si){
+    if(s.cancel){var mine=cartOf(u).filter(function(l){return(!s.prod||l.p0===s.prod)&&(!s.col||l.c===s.col)}),l=mine[mine.length-1];
+      if(l){stock[l.k]+=l.q;S.lines.splice(S.lines.indexOf(l),1);var so=S.soldout.indexOf(l.k);if(so>=0)S.soldout.splice(so,1);out.kind='x';out.msgs.push('Tolto: '+desc(l.p0,l.c,l.z)+'. Rimesso a scorta.')}
+      else out.msgs.push('Niente da annullare per '+u+'.');return}
+    if(!s.has&&si>0)return;
+    var p=s.prod;
+    if(!p){if(s.col&&S.on.cols.indexOf(s.col)<0){var cand=CAT.filter(function(x){return x.cols.indexOf(s.col)>=0});p=cand.length===1?cand[0]:null;
+        if(cand.length>1){S.pend.push({id:++S.pid,u:u,raw:raw,p:null,cands:cand,c:s.col,z:s.size,q:s.qty||1,need:'p'});out.kind=out.kind==='o'?'o':'p';out.msgs.push('Non è chiaro quale prodotto in '+s.col+': messo in «Da confermare».');return}}
+      if(!p)p=(prev&&!s.col&&s.size)?prev.p:S.on}
+    var c=s.col||((prev&&prev.p===p&&s.size&&!s.col)?prev.c:null)||(p===S.on?S.col:null),z=p.sizes?s.size:null,q=s.qty||1;
+    if(c&&p.cols.indexOf(c)<0)c=null;
+    if(z&&p.sizes&&p.sizes.indexOf(z)<0)z=null;
+    if(!c||(p.sizes&&!z)){S.pend.push({id:++S.pid,u:u,raw:raw,p:p,c:c,z:z,q:q,need:!c?'c':'z'});out.kind=out.kind==='o'?'o':'p';out.msgs.push('Manca '+(!c?'il colore':'la taglia')+': messo in «Da confermare».');prev={p:p,c:c};return}
+    var r=addLine(u,p,c,z,q,!s.col&&p===S.on?'colore in onda':'');
+    if(r.out){out.kind=out.kind==='o'?'o':'w';out.msgs.push(desc(p,c,z)+' è finito: '+u+' va in lista d\'attesa.')}
+    else{out.kind='o';out.msgs.push('Ordine: '+r.q+' × '+p.n+', '+c+(z?', '+z:'')+', '+eur(p.p*r.q)+'.')}
+    prev={p:p,c:c}});
+  return out}
+
+/* ---------- disegno della regia ---------- */
+function say(u,t,kind){var p=document.createElement('p');if(kind==='h'){p.className='h';p.textContent=t}else{p.className=kind==='o'?'o':kind==='x'?'x':'';p.innerHTML='<b>'+esc(u)+'</b>';p.appendChild(document.createTextNode(t))}
+  var cm=$('cm');cm.appendChild(p);while(cm.children.length>8)cm.removeChild(cm.firstChild)}
+function drawAir(sw){var b=$('banco');b.innerHTML=art(S.on,S.col)+'<span class="cart">'+esc(S.on.s)+' · <b>'+eur(S.on.p)+'</b></span>';if(sw){b.classList.remove('sw');void b.offsetWidth;b.classList.add('sw')}
+  $('oaN').textContent='In onda: '+S.on.n;$('oaP').textContent=eur(S.on.p)+' · scaffale '+S.on.sh;
+  $('oaC').innerHTML=S.on.cols.map(function(c){return '<button class="ch" aria-pressed="'+(c===S.col)+'" data-c="'+c+'"><i style="background:'+HEX[c]+'"></i>'+c+'</button>'}).join('')}
+var seen={};
+function drawRc(focus){var h=S.order.filter(function(u){return cartOf(u).length}).map(function(u){var ls=cartOf(u),t=totOf(u),cy=CARRY[u],th=t+(cy?cy.a:0),miss=Math.max(0,FREE-th),free=th>=FREE;
+    var nw=!seen[u];seen[u]=1;return '<article class="rc'+(nw?' nw':'')+(free?' free':miss<=25?' near':'')+'" data-u="'+esc(u)+'"><header><b>'+esc(u)+'</b><span>'+esc((NAMES[u]||['Cliente nuova'])[0])+'</span></header><ul>'+
+      ls.map(function(l){var f=l.fresh;l.fresh=false;return '<li'+(f?' class="new"':'')+'><span>'+l.q+' × '+esc(l.p0.s)+'<br><small>'+l.c+(l.z?' · '+l.z:'')+' · '+l.p0.sh+'</small></span><b>'+eur(l.p*l.q)+'</b></li>'}).join('')+'</ul>'+
+      (cy?'<div class="cy">+ pacco aperto da '+cy.d+': '+eur(cy.a)+'</div>':'')+
+      '<footer><span>Totale</span><b>'+eur(t)+'</b></footer><div class="thr"><i style="width:'+Math.min(100,th)+'%"></i></div><div class="th">'+(free?'Spedizione gratuita':'Mancano '+eur(miss)+' alla spedizione gratuita')+'</div></article>'}).join('');
+  var el=$('rcs');el.innerHTML=h||'<p class="empty">Ancora nessun ordine. Avviate la diretta o scrivete «prendo bordeaux M».</p>';
+  if(focus&&innerWidth<=700){var a=el.querySelector('[data-u="'+focus.replace(/"/g,'')+'"]');if(a)el.scrollTo({left:a.offsetLeft-(el.clientWidth-a.offsetWidth)/2,behavior:RM?'auto':'smooth'})}
+  $('t1').textContent=S.order.filter(function(u){return cartOf(u).length}).length||''}
+function opts(p,c,need,cands){if(need==='p')return cands.map(function(x){return '<button class="ch t" data-v="'+x.k+'">'+esc(x.s)+'</button>'}).join('');var a=need==='c'?p.cols:p.sizes;return a.map(function(v){var k=p.k+'|'+(need==='c'?v:c)+'|'+(need==='c'?'':v),n=p.sizes&&need==='c'?1:(stock[k]||0);return '<button class="ch t" data-v="'+v+'"'+(n?'':' disabled')+'>'+(need==='c'?'<i style="background:'+HEX[v]+'"></i>':'')+v+(n?'':' · finita')+'</button>'}).join('')}
+function drawPd(){var h=S.pend.map(function(x){var nw=!x.sh;x.sh=1;return '<div class="pd'+(nw?' nw':'')+'" data-id="'+x.id+'"><b>'+esc(x.u)+'</b> ha scritto <q>'+esc(x.raw)+'</q><p>'+(x.need==='p'?'Colore '+x.c+': quale prodotto?':esc(x.p.n)+(x.c?', '+x.c:'')+': manca '+(x.need==='c'?'il colore':'la taglia')+'.')+' Un tocco e l\'ordine è fatto.</p><div class="chips">'+opts(x.p,x.c,x.need,x.cands)+'</div></div>'}).join('');
+  h+=S.wait.map(function(x){var rest=x.p.sizes?x.p.sizes.filter(function(z){return stock[x.p.k+'|'+x.c+'|'+z]>0}):[];return '<div class="pd w"><b>'+esc(x.u)+'</b> è in lista d\'attesa<p>'+esc(desc(x.p,x.c,x.z))+' è finito'+(rest.length?'. Di questo colore restano: '+rest.join(', ')+'.':'.')+' Se torna disponibile, è la prima a saperlo.</p></div>'}).join('');
+  h+=S.ques.slice(-3).map(function(x){return '<div class="pd qq"><b>'+esc(x.u)+'</b> chiede <q>'+esc(x.t)+'</q></div>'}).join('');
+  $('p-pd').innerHTML=h||'<p class="empty">Niente da confermare. Qui finiscono i commenti a cui manca un colore o una taglia, gli esauriti e le domande.</p>';
+  $('t2').textContent=S.pend.length||''}
+var lastStock={};
+function drawSt(){var p=S.on,zs=p.sizes||[''],h='<div class="stk"><h3>'+esc(p.n)+'</h3><table><tr><th>Colore</th>'+zs.map(function(z){return '<th>'+(z||'Pezzi')+'</th>'}).join('')+'</tr>'+
+  p.cols.map(function(c){return '<tr><td><i style="background:'+HEX[c]+'"></i>'+c+'</td>'+zs.map(function(z){var k=p.k+'|'+c+'|'+z,n=stock[k],ch=lastStock[k]!==undefined&&lastStock[k]!==n;lastStock[k]=n;return '<td class="'+(n===0?'z':n<=1?'lo':'')+(ch?' fl':'')+'">'+(n===0?'finita':n)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+  $('p-st').innerHTML=h}
+function drawHints(){var a=[];
+  S.order.forEach(function(u){var t=totOf(u);if(!t)return;var th=t+(CARRY[u]?CARRY[u].a:0),m=FREE-th;if(m>0&&m<=25)a.push('A <b>'+esc(u)+'</b> mancano '+eur(m)+' alla spedizione gratuita.')});
+  S.soldout.slice(-2).forEach(function(k){var x=k.split('|'),p=BY[x[0]],rest=p.sizes?p.sizes.filter(function(z){return stock[p.k+'|'+x[1]+'|'+z]>0}):[];a.push('<b>'+esc(desc(p,x[1],x[2]))+'</b> è finito'+(rest.length?': restano '+rest.join(' e ')+'.':'.'))});
+  if(S.ques.length)a.push(S.ques.length+(S.ques.length===1?' domanda':' domande')+' senza risposta, l\'ultima: «'+esc(S.ques[S.ques.length-1].t)+'»');
+  $('hints').hidden=!a.length;$('hl').innerHTML=a.slice(-4).map(function(x){return '<li>'+x+'</li>'}).join('')}
+function drawNums(){var pz=S.lines.reduce(function(a,l){return a+l.q},0),tot=S.lines.reduce(function(a,l){return a+l.q*l.p},0),cl=S.order.filter(function(u){return cartOf(u).length}).length;
+  $('n1').textContent=S.nC;$('n2').textContent=pz;$('n3').textContent=eur(tot);$('n4').textContent=Math.round(pz*.67+cl*5.5)+' min'}
+function redraw(focus){drawRc(focus);drawPd();drawSt();drawHints();drawNums();if(S.ended)buildAfter()}
+function post(u,raw){var wasFree=totOf(u)+(CARRY[u]?CARRY[u].a:0)>=FREE,r=handle(u,raw);say(u,raw,r.kind);redraw(u);
+  if(!wasFree&&totOf(u)+(CARRY[u]?CARRY[u].a:0)>=FREE)setTimeout(function(){say('','Spedizione gratuita per '+u,'h')},350);return r}
+
+/* ---------- la scaletta della diretta ---------- */
+var SCRIPT=[['mari.v','ciao a tutte! 👋'],['giuly_pd','prendo bordeaux M'],['ely77','che bello anche il panna 😍'],{c:'panna'},['ely77','mia S'],['sara.b','che taglie ci sono?'],['anna.c','presa verde L'],['paola_rm','lo voglio anche io!'],['mari.v','prendo 2 nero M'],{c:'bordeaux'},['lucia.f','prendo bordò m'],['tina_64','prendo bordeaux M'],{p:'grou',c:'gold'},['mari.v','prendo'],['giuly_pd','grumettina silver per me'],['sara.b','è acciaio?'],['ely77','prendo gold e anche il fru fru cipolla S'],{p:'ten',c:'gold'},['sara.b','prendo tennis oro'],['giuly_pd','mio silver'],['anna.c','annullo il verde, prendo grigio L'],{p:'biz',c:'gold'},['ely77','prendo bizantino gold'],['mari.v','2 bizantino silver per me'],['paola_rm','arriva entro sabato?'],['mari.v','prendo anche 2 tennis gold'],['lucia.f','prendo']];
+var si=0,iv=null,vw=0;
+function air(p,c,quiet){if(p)S.on=BY[p]||p;if(c)S.col=c;if(S.on.cols.indexOf(S.col)<0)S.col=S.on.cols[0];drawAir(true);drawSt();if(!quiet)say('','In onda: '+S.on.s+' '+S.col,'h')}
+function tick(){if(si>=SCRIPT.length){stopLive();return}var e=SCRIPT[si++];if(e.length)post(e[0],e[1]);else{air(e.p,e.c);tick();return}
+  vw+=Math.round(3+Math.random()*9);$('vw').textContent=vw+' collegate'}
+function startLive(){if(iv||S.ended)return;S.live=true;$('lv').classList.remove('off');$('go').textContent='In diretta…';$('go').disabled=true;if(!vw)vw=38;tick();iv=setInterval(tick,RM?350:1500)}
+function stopLive(){clearInterval(iv);iv=null;if(si>=SCRIPT.length){$('go').textContent='Scaletta finita';$('go').disabled=true}}
+function endLive(){if(S.ended)return;while(si<SCRIPT.length){var e=SCRIPT[si++];if(e.length)post(e[0],e[1]);else air(e.p,e.c,true)}
+  stopLive();S.ended=true;S.live=false;$('lv').classList.add('off');$('lv').textContent='FINITA';$('vw').textContent='chiusa alle 23:58';$('go').disabled=true;$('go').textContent='Diretta chiusa';
+  $('end').textContent='Vai ai pacchi';buildAfter(true);U.scrollTo($('fine'))}
+
+/* ---------- fine diretta ---------- */
+var selU=null;
+function buyers(){return S.order.filter(function(u){return cartOf(u).length})}
+function msgOf(u){var ls=cartOf(u),t=totOf(u),cy=CARRY[u],th=t+(cy?cy.a:0),free=th>=FREE,nm=(NAMES[u]||[u])[0].split(' ')[0],code=codeOf(u);
+  var s='Ciao '+nm+'! Grazie per la diretta di stasera 💕\nEcco il tuo ordine:\n'+ls.map(function(l){return '• '+l.q+' × '+l.p0.n+', '+l.c+(l.z?', '+l.z:'')+': '+eur(l.p*l.q)}).join('\n');
+  s+='\n\nTotale '+eur(t)+(free?'\nSpedizione gratuita 🎉':'\nSpedizione '+eur(SHIP)+'\nDa pagare '+eur(t+SHIP));
+  if(cy)s+='\nNel pacco mettiamo anche i '+cy.n+' pezzi di '+cy.d+'.';
+  if(!free)s+='\n\nTi mancano '+eur(FREE-th)+' per la spedizione gratuita: se aggiungi qualcosa alla prossima diretta spediamo tutto insieme.';
+  return {t:s,link:'biancabistore.it/paga/'+code,free:free,due:free?t:t+SHIP}}
+function codeOf(u){return 'BB-'+(1041+S.order.indexOf(u))}
+function buildAfter(first){$('wait').hidden=true;$('after').hidden=false;var bs=buyers();if(!selU||bs.indexOf(selU)<0)selU=bs[0];
+  $('cl').innerHTML=bs.map(function(u){var st=S.paid[u];return '<button aria-pressed="'+(u===selU)+'" data-u="'+esc(u)+'"><span><b>'+esc((NAMES[u]||[u])[0])+'</b><small>'+esc(u)+' · '+eur(msgOf(u).due)+'</small></span><span class="tg '+(st===1?'p':st===2?'w':'s')+'">'+(st===1?'Pagato':st===2?'Promemoria domani alle 10':'Riepilogo inviato')+'</span></button>'}).join('')||'<p class="empty" style="color:#d9c3c7">Nessun ordine in questa diretta.</p>';
+  if(selU){var m=msgOf(selU);$('chat').innerHTML='<header>Messaggio privato a '+esc((NAMES[selU]||[selU])[0])+'</header><div class="sys">oggi, 23:58</div><div class="b">'+esc(m.t)+'\n\nPaga qui: <u>'+m.link+'</u>\nIl link vale 48 ore.</div>'+(S.paid[selU]===1?'<div class="sys">Pagamento ricevuto · '+eur(m.due)+'</div><div class="b">Pagamento ricevuto, grazie! Il pacco parte domani 📦</div>':S.paid[selU]===2?'<div class="sys">domani, 10:00 · promemoria in programma</div>':'')}
+  else $('chat').innerHTML='';
+  var paid=bs.filter(function(u){return S.paid[u]===1}),src=paid.length?paid:bs,g={},keys;
+  src.forEach(function(u){cartOf(u).forEach(function(l){var k=l.p0.sh+'|'+l.p0.n+'|'+l.c+(l.z?' · '+l.z:'');g[k]=g[k]||{q:0,w:[]};g[k].q+=l.q;if(g[k].w.indexOf(u)<0)g[k].w.push(u)})});keys=Object.keys(g).sort();
+  var tot=keys.reduce(function(a,k){return a+g[k].q},0);
+  $('pick').innerHTML='<h4>Lista di prelievo<span>'+tot+' pezzi · '+src.length+' pacchi</span></h4>'+(paid.length?'':'<div class="hold" style="margin:0 0 4px">In anteprima con tutti gli ordini: appena arrivano i pagamenti restano solo i pacchi pagati.</div>')+'<div class="pg"><i id="pgI"></i></div>'+keys.map(function(k,i){var a=k.split('|');return '<label><input type="checkbox" data-q="'+g[k].q+'"><b>'+a[0]+'</b><span>'+esc(a[1])+'<small>'+esc(a[2])+' · per '+g[k].w.map(esc).join(', ')+'</small></span><strong>×'+g[k].q+'</strong></label>'}).join('')+
+    (paid.length&&paid.length<bs.length?'<div class="hold">Fermi finché non pagano: '+bs.filter(function(u){return S.paid[u]!==1}).map(esc).join(', ')+'.</div>':'');
+  pickData={keys:keys,g:g,tot:tot};
+  $('lbs').innerHTML=src.map(function(u,i){return labelHtml(u,i,src.length)}).join('');
+  if(first||paid.length)$('pal').innerHTML=src.map(function(u,i){var n=cartOf(u).reduce(function(a,l){return a+l.q},0)+(CARRY[u]?CARRY[u].n:0),m=msgOf(u);return '<div class="pk '+(n>=6?'b':n>=3?'m':'')+(m.free?' fr':'')+'" style="--i:'+i+'"><i class="k"></i><i class="lf"></i><i class="rg"></i><i class="bt"></i><i class="tp"></i><i class="f" data-l="'+esc((NAMES[u]||[u])[0]+'\n'+codeOf(u)+'\n'+n+' pezzi')+'"></i></div>'}).join('')}
+var pickData=null;
+function labelHtml(u,i,N){var ls=cartOf(u),n=ls.reduce(function(a,l){return a+l.q},0),cy=CARRY[u],m=msgOf(u),nm=NAMES[u]||['Cliente nuova','indirizzo dal profilo'];
+  return '<div class="lb"><header><span>BiancaBi Store</span><span>'+(i+1)+' di '+N+'</span></header><div><small>Destinatario</small><b>'+esc(nm[0])+'</b>'+esc(nm[1])+' · indirizzo dalla scheda cliente</div><div class="bc"></div><div>'+codeOf(u)+' · '+esc(u)+'<br>'+n+' pezzi'+(cy?' + '+cy.n+' dal pacco aperto':'')+'</div><span class="fl">'+(m.free?'SPEDIZIONE GRATUITA':'Spedizione pagata · '+eur(SHIP))+'</span><small>'+ls.map(function(l){return l.q+'× '+esc(l.p0.s)+' '+l.c+(l.z?' '+l.z:'')}).join(' · ')+'</small></div>'}
+function pay(){var bs=buyers(),late=bs.indexOf('sara.b')>=0?'sara.b':null;$('payb').disabled=true;$('payb').textContent='Pagamenti in arrivo…';
+  bs.forEach(function(u,i){setTimeout(function(){S.paid[u]=u===late?2:1;if(i===0)selU=u;buildAfter();if(i===bs.length-1){$('payb').textContent=late?'Pagati '+(bs.length-1)+' su '+bs.length:'Tutti pagati'}},RM?40*i:500+650*i)})}
+function printOut(kind){var bs=buyers(),paid=bs.filter(function(u){return S.paid[u]===1}),src=paid.length?paid:bs,h;
+  if(kind==='lab')h='<h1>Etichette · BiancaBi Store</h1><div class="lbs">'+src.map(function(u,i){return labelHtml(u,i,src.length)}).join('')+'</div>';
+  else h='<h1>Lista di prelievo · '+pickData.tot+' pezzi</h1><table><tr><th>Scaffale</th><th>Prodotto</th><th>Variante</th><th>Pezzi</th><th>Per</th><th>Preso</th></tr>'+pickData.keys.map(function(k){var a=k.split('|');return '<tr><td>'+a[0]+'</td><td>'+esc(a[1])+'</td><td>'+esc(a[2])+'</td><td>'+pickData.g[k].q+'</td><td>'+pickData.g[k].w.map(esc).join(', ')+'</td><td>☐</td></tr>'}).join('')+'</table>';
+  $('print').innerHTML=h;setTimeout(function(){window.print()},60)}
+function csv(){var rows=[['Ordine','Cliente','Nome','Prodotto','Colore','Taglia','Pezzi','Prezzo','Totale riga','Scaffale','Stato']];
+  buyers().forEach(function(u){cartOf(u).forEach(function(l){rows.push([codeOf(u),u,(NAMES[u]||[''])[0],l.p0.n,l.c,l.z||'',l.q,String(l.p).replace('.',','),String(l.p*l.q).replace('.',','),l.p0.sh,S.paid[u]===1?'pagato':S.paid[u]===2?'in attesa':'riepilogo inviato'])})});
+  var b=new Blob(['\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ordini-diretta-biancabi.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- il conto ---------- */
+function calc(){var d=+$('k1').value,c=+$('k2').value,pz=+$('k3').value,h=+$('k4').value;
+  var man=d*(c*pz*40/60+c*5.5)/60,reg=d*(10+c*20/60)/60,sv=man-reg,svm=sv*4.33,val=svm*h,pt=20*4.33*h;
+  $('o1').textContent=d;$('o2').textContent=c;$('o3').textContent=String(pz).replace('.',',');$('o4').textContent=h+' €';
+  var mx=Math.max(man,1);$('b1').style.width='100%';$('b2').style.width=Math.max(3,reg/mx*100)+'%';
+  $('b1t').textContent=fh(man);$('b2t').textContent=fh(reg);
+  $('r1').textContent=Math.round(svm);$('r2').textContent=eur(Math.round(val/10)*10);
+  $('v1').textContent=eur(Math.round(pt/10)*10);$('v1y').textContent=eur(Math.round(pt*12/100)*100);
+  var net=val-149;$('v2').textContent=net>0?'Con questi numeri si ripaga in '+Math.max(1,Math.ceil(2900/net))+(Math.ceil(2900/net)===1?' mese.':' mesi.'):'Con questi numeri le ore liberate non coprono il canone: ve lo diciamo noi per primi.'}
+function fh(x){var m=Math.round(x*60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60<10?'0':'')+m%60:'')}
+
+/* ---------- collegamenti ---------- */
+$('fm').addEventListener('submit',function(e){e.preventDefault();var v=$('inp').value.trim();if(!v)return;$('inp').value='';if(S.ended){said.textContent='La diretta è chiusa: ricaricate la pagina per rifarla da capo.';return}
+  var r=post('voi',v);said.textContent=r.msgs.length?r.msgs.join(' '):'Letto: è un commento normale, nessun ordine.';
+  if(r.kind==='p'||r.kind==='w')tab('pd')});
+var TRY=['prendo nero M','mia la panna S','2 grumettina oro','prendo','lo voglio!','prendo blu L e un tennis silver','annullo il nero','quanto costa la spedizione?'];
+$('try').innerHTML=TRY.map(function(t){return '<button type="button">'+esc(t)+'</button>'}).join('');
+$('try').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('inp').value=b.textContent;$('fm').dispatchEvent(new Event('submit',{cancelable:true}))});
+$('go').addEventListener('click',startLive);
+$('nx').addEventListener('click',function(){var i=(CAT.indexOf(S.on)+1)%CAT.length;air(CAT[i],CAT[i].cols[0])});
+$('oaC').addEventListener('click',function(e){var b=e.target.closest('button');if(b)air(null,b.dataset.c)});
+$('end').addEventListener('click',function(){if(S.ended)U.scrollTo($('fine'));else endLive()});
+$('end2').addEventListener('click',endLive);
+function tab(t){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});['rc','pd','st'].forEach(function(k){$('p-'+k).classList.toggle('on',k===t)})}
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)tab(b.dataset.t)});
+$('p-pd').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var id=+b.closest('.pd').dataset.id,x=S.pend.filter(function(p){return p.id===id})[0];if(!x)return;
+  if(x.need==='p')x.p=BY[b.dataset.v];else if(x.need==='c')x.c=b.dataset.v;else x.z=b.dataset.v;
+  if(!x.c||x.p.cols.indexOf(x.c)<0){x.c=null;x.need='c';drawPd();return}
+  if(x.p.sizes&&!x.z){x.need='z';drawPd();return}
+  S.pend.splice(S.pend.indexOf(x),1);addLine(x.u,x.p,x.c,x.z,x.q);say('','Confermato: '+x.u+', '+desc(x.p,x.c,x.z),'h');redraw(x.u);if(!S.pend.length)tab('rc')});
+$('cl').addEventListener('click',function(e){var b=e.target.closest('button');if(b){selU=b.dataset.u;buildAfter()}});
+$('payb').addEventListener('click',pay);
+$('prPick').addEventListener('click',function(){printOut('pick')});
+$('prLab').addEventListener('click',function(){printOut('lab')});
+$('csv').addEventListener('click',csv);
+$('pick').addEventListener('change',function(){var a=$('pick').querySelectorAll('input'),d=0;a.forEach(function(i){if(i.checked)d+=+i.dataset.q});var el=$('pgI');if(el)el.style.width=(pickData.tot?d/pickData.tot*100:0)+'%'});
+['k1','k2','k3','k4'].forEach(function(k){$(k).addEventListener('input',calc)});
+
+/* ---------- apertura: il commento che diventa scontrino ---------- */
+var HG=[['giuly_pd','prendo bordeaux M','1 × Maglioncino Fru Fru','23 €','bordeaux · M · scaffale A3'],['ely77','mia la panna S','1 × Maglioncino Fru Fru','23 €','panna · S · scaffale A3'],['giuly_pd','grumettina silver per me','1 × Bracciale Groumettina','20 €','silver · scaffale B1'],['mari.v','prendo 2 nero M','2 × Maglioncino Fru Fru','46 €','nero · M · scaffale A3']],hi=0;
+function heroGo(){var g=HG[hi++%HG.length],t=$('hT'),s=$('hS'),n=0;$('hU').textContent=g[0]+', in diretta';
+  if(RM){t.textContent=g[1];fill();return}
+  t.textContent='';(function ty(){t.textContent=g[1].slice(0,++n);if(n<g[1].length)setTimeout(ty,55+Math.random()*50);else setTimeout(fill,380)})();
+  function fill(){s.innerHTML='<div><span>'+g[2]+'</span><b>'+g[3]+'</b></div><small>'+g[4]+'</small>';s.classList.remove('pr');void s.offsetWidth;s.classList.add('pr');if(!RM)setTimeout(heroGo,2600)}}
+setTimeout(heroGo,RM?0:1900);
+
+drawAir();redraw();calc();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();setTimeout(function(){if(!S.live&&!S.ended&&S.nC===0)startLive()},1100)}},{threshold:.3});io.observe(document.querySelector('.scr'))}
+window.__bb={S:S,post:post,end:endLive,pay:pay,handle:handle};
 })();
 </script>
 </body>
