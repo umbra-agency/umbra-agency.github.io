@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dimora sul Porto, Barletta · anteprima del restyling per Ilaria Rizzo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Marc;src:url(../lib/fonts/marcellus-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;src:url(../lib/fonts/figtree-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--sea:#0E3048;--sea2:#1B5878;--foam:#DCEBF0;--stone:#F3F0E8;--sun:#F2B632;--ink:#0F2230;--mut:#4C5D69;--line:#0F223024;--pad:clamp(18px,4.5vw,64px);--h:Marc,Georgia,serif;--b:Fig,system-ui,sans-serif}
+html{scroll-padding-top:70px}
+body{font:400 17px/1.6 var(--b);color:var(--ink);background:var(--stone)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.04;text-wrap:balance}
+.w{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+button{cursor:pointer}
+
+/* testata */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px var(--pad);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.scrolled .top{background:var(--stone);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{font:400 21px/1 var(--h);margin-right:auto;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:44px}
+.brand small{font:600 12px/1 var(--b);opacity:.8}
+.lang{display:flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden}
+.lang button{min-width:46px;height:44px;border:0;background:none;font:700 14px var(--b);color:inherit}
+.lang button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.scrolled .lang button[aria-pressed=true]{background:var(--sea);color:#fff}
+.top .go{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none}
+
+/* alba sul porto */
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#0B2A40 0%,#174E6E 34%,#5E8FA3 58%,#F0B98E 84%,#F9DDB0 100%);padding-top:clamp(96px,13vw,150px);overflow:hidden}
+.hero h1{font-size:clamp(42px,8.6vw,104px);max-width:13ch}
+.hero .lead{max-width:44ch;margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:#E6F0F4}
+.sky{display:block;width:100%;height:clamp(180px,27.5vw,330px);margin-top:clamp(10px,2vw,30px)}
+.sun{transform-origin:900px 300px;animation:rise 3.2s cubic-bezier(.16,1,.3,1) both .5s}
+@keyframes rise{from{transform:translateY(90px);opacity:.2}}
+.wv{animation:drift 9s linear infinite}
+.wv.b{animation-duration:14s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-120px)}}
+.seaband{background:var(--sea);padding-bottom:clamp(40px,6vw,80px)}
+
+/* box prenotazione */
+.book{position:relative;z-index:2;margin-top:-34px;background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 30px 60px -30px #04141f99;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.book label,.fld>span{display:block;font:700 13px/1.2 var(--b);color:var(--mut);margin-bottom:6px}
+.book input[type=date],.book input[type=text]{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--stone);font-weight:600;font-size:16px;min-width:0}
+.step{display:flex;align-items:center;justify-content:space-between;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--stone);padding:0 3px}
+.step button{width:44px;height:44px;border:0;border-radius:10px;background:#fff;font:700 20px/1 var(--b)}
+.step output{font-weight:700}
+.book .cta{grid-column:1/-1;height:54px;border:0;border-radius:12px;background:var(--sea);color:#fff;font:800 17px var(--b)}
+.book .cta:hover{background:var(--sea2)}
+.book .sub{grid-column:1/-1;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}
+.book .sub b{color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2E9E6B;flex:none;margin-top:7px}
+@media(min-width:900px){.book{grid-template-columns:1.1fr 1.1fr .8fr .8fr 1.2fr;align-items:end;padding:22px}.book .cta{grid-column:auto}.book .sub{order:9}}
+
+/* finestre: le camere */
+.sec{padding-block:clamp(56px,8vw,120px)}
+.sec h2{font-size:clamp(34px,5vw,64px)}
+.sec .intro{max-width:56ch;margin-top:14px;color:var(--mut)}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,34px);margin-top:clamp(26px,4vw,50px)}
+.room .win{aspect-ratio:3/4.1;border-radius:999px 999px 10px 10px;position:relative;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.room .win::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(#1B5878,#0E3048)}
+.room .win::after{content:"";position:absolute;left:50%;width:26%;aspect-ratio:1;border-radius:50%;background:#FFF3C9;transform:translate(-50%,50%);bottom:var(--sy,40%);box-shadow:0 0 40px 12px #fff3c966}
+.room:nth-child(1) .win{background:linear-gradient(#27506B,#F0B98E 62%)}
+.room:nth-child(2) .win{background:linear-gradient(#5FA9D2,#CDE8F2 62%);--sy:78%}
+.room:nth-child(3) .win{background:linear-gradient(#2B2D5C,#D9778A 50%,#F5B66B 62%);--sy:38%}
+.room h3{font-size:clamp(19px,2.2vw,30px);margin-top:14px}
+.room p{font-size:15px;color:var(--mut);margin-top:4px}
+@media(max-width:560px){.rooms{grid-template-columns:1fr 1fr}.room:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.room:nth-child(3) h3{margin-top:0}}
+
+/* diretto o portale */
+.direct{background:var(--sea);color:#fff}
+.direct .intro{color:#C5D8E2}
+.cmp{margin-top:clamp(24px,4vw,44px);max-width:860px}
+.cmp>div{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px;align-items:center;gap:6px;padding:14px 0;border-bottom:1px solid #ffffff22}
+.cmp .hd{font:700 13.5px/1.2 var(--b);color:#C5D8E2;border-bottom-color:#ffffff55;text-align:center;align-items:end}
+.cmp .hd span:first-child{text-align:left}
+.cmp .hd b{color:var(--sun);font-size:15px}
+.cmp i{justify-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 var(--b);font-style:normal}
+.cmp i.y{background:var(--sun);color:var(--ink)}
+.cmp i.n{border:1.5px solid #ffffff44;color:#ffffff88}
+.cmp small{display:block;color:#A9C2CF;font-size:14px}
+.direct .fine{margin-top:18px;font-size:14px;color:#A9C2CF;max-width:60ch}
+
+/* passeggiata */
+.walk{display:grid;gap:clamp(24px,5vw,70px)}
+@media(min-width:900px){.walk{grid-template-columns:.8fr 1.2fr;align-items:start}.walk>div:first-child{position:sticky;top:110px}}
+.stops{position:relative;padding-left:34px}
+.stops::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;border-left:2px dashed var(--sea2);opacity:.5}
+.stops li{position:relative;padding:0 0 26px}
+.stops li::before{content:"";position:absolute;left:-31px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--stone);border:4px solid var(--sea2)}
+.stops li:nth-child(4)::before{border-color:var(--sun)}
+.stops b{display:block;font:400 clamp(22px,2.6vw,30px)/1.15 var(--h)}
+.stops span{color:var(--mut)}
+
+/* offerte e pannello */
+.news{background:#fff}
+.ng{display:grid;gap:clamp(22px,4vw,50px);margin-top:clamp(26px,4vw,48px)}
+@media(min-width:980px){.ng{grid-template-columns:1.15fr .85fr;align-items:start}}
+.cards{display:grid;gap:14px}
+.of{border-radius:18px;padding:20px;background:var(--stone);display:grid;gap:6px;position:relative;transition:box-shadow .5s,transform .5s}
+.of.feat{background:var(--sea);color:#fff}
+.of.feat .meta,.of.feat p{color:#C5D8E2}
+.of.flash{box-shadow:0 0 0 3px var(--sun);transform:translateY(-3px)}
+.of .kind{font:700 13px var(--b);color:var(--sea2)}
+.of.feat .kind{color:var(--sun)}
+.of h3{font-size:clamp(23px,2.6vw,32px)}
+.of p{color:var(--mut);font-size:16px}
+.of .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--mut);margin-top:6px}
+.of .meta b{font:400 22px/1 var(--h);color:inherit}
+.of.feat .meta b{color:#fff}
+.of .edit{justify-self:start;margin-top:8px;height:44px;padding:0 16px;border-radius:999px;border:1.5px dashed currentColor;background:none;font:700 14.5px var(--b);color:inherit}
+.panel{background:#161B22;color:#E8ECF0;border-radius:18px;padding:18px;font-size:15px}
+@media(min-width:980px){.panel{position:sticky;top:90px}}
+.panel .bar{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:14px}
+.panel .bar span{margin-left:auto;font-weight:500;font-size:13px;color:#9AA7B4}
+.panel .bar i{width:10px;height:10px;border-radius:50%;background:#3FB950}
+.panel label{display:block;font-size:13px;font-weight:600;color:#9AA7B4;margin:12px 0 5px}
+.panel input,.panel select{width:100%;height:46px;border-radius:10px;border:1px solid #30363D;background:#0D1117;color:#fff;padding:0 12px;font-size:16px;min-width:0}
+.panel .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel .chk{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;color:#E8ECF0;font-size:15px}
+.panel .chk input{width:22px;height:22px;accent-color:var(--sun)}
+.panel .pub{width:100%;height:50px;margin-top:12px;border:0;border-radius:10px;background:var(--sun);color:var(--ink);font:800 16px var(--b)}
+.panel .ok{min-height:22px;margin-top:10px;font-size:14px;color:#7EE2A8}
+.panel .hint{font-size:13.5px;color:#9AA7B4;margin-top:6px}
+
+/* chiusura del sito d'esempio */
+.foot{background:var(--stone);padding:34px 0 44px;font-size:14.5px;color:var(--mut);border-top:1px solid var(--line)}
+.foot b{font:400 22px var(--h);color:var(--ink);display:block}
+
+/* finestra Scidoo simulata */
+dialog{border:0;padding:0;border-radius:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff;overflow:auto}
+dialog::backdrop{background:#061722cc}
+.sc-h{background:var(--sea);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center;position:sticky;top:0}
+.sc-h b{font:400 21px var(--h)}
+.sc-h small{display:block;color:#C5D8E2;font-size:13.5px}
+.sc-h button{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;flex:none}
+.sc-b{padding:16px 18px 20px;display:grid;gap:10px}
+.sc-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;width:100%;background:#fff;text-align:left}
+.sc-r[aria-pressed=true]{border-color:var(--sea);background:var(--foam)}
+.sc-r b{font-weight:700}
+.sc-r small{grid-column:1;color:var(--mut);font-size:14px}
+.sc-r em{grid-row:1/3;grid-column:2;font:400 22px var(--h);font-style:normal;text-align:right}
+.sc-r em small{display:block;font:500 12.5px var(--b)}
+.sc-n{background:#FFF6DA;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.sc-a{display:grid;gap:8px}
+.sc-a a,.sc-a button{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font:800 16px var(--b);text-decoration:none;border:0;text-align:center;padding:6px 12px}
+.sc-a .p{background:var(--sea);color:#fff}
+.sc-a .s{background:#E3F4E8;color:#0C5132}
+.sc-a .ok{font-size:14.5px;color:#0C5132;min-height:0}
+@media (prefers-reduced-motion:reduce){.sun,.wv{animation:none}}
+</style>
+</head>
+<body data-umbra="per Ilaria Rizzo" data-note="Anteprima preparata da Umbra per Ilaria Rizzo. «Dimora sul Porto» è un nome d'esempio: camere, prezzi, offerte e vantaggi sono inventati per mostrare la struttura. Il box prenotazione simula il passaggio a Scidoo, il pannello è una simulazione dell'area riservata.">
+
+<header class="top">
+  <a class="brand" href="#su">Dimora sul Porto<small>Barletta · Puglia</small></a>
+  <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <a class="go" href="#prenota" data-en="Book">Prenota</a>
+</header>
+
+<section class="hero" id="su" data-dark>
+  <div class="w">
+    <h1><span class="ln"><span class="li" style="--i:1" data-en="Wake up">Svegliarsi</span></span><span class="ln"><span class="li" style="--i:2" data-en="in Barletta,">a Barletta,</span></span><span class="ln"><span class="li" style="--i:3" data-en="facing the sea.">davanti al mare.</span></span></h1>
+    <p class="lead fx" style="--i:4" data-en="Rooms a short walk from the Swabian Castle and the Cathedral, with the harbour just outside. Book here, on the official website: same room, something more.">Camere a due passi dal Castello Svevo e dalla Cattedrale, con il porto fuori dalla finestra. Si prenota qui, sul sito ufficiale: stessa camera, qualcosa in più.</p>
+  </div>
+  <svg class="sky fx" style="--i:2" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Il profilo di Barletta all'alba: il castello, la cattedrale e il faro del porto">
+    <circle class="sun" cx="900" cy="262" r="46" fill="#FFF1C2"/>
+    <g fill="#EDE6D6">
+      <path d="M150 300l34-78h62l16 22h170l16-22h62l34 78z"/><path d="M300 244v-36h14v-10h12v10h16v-10h12v10h16v-10h12v10h14v36z"/>
+      <path d="M640 300v-74l38-26 38 26v74z"/><path d="M724 300V150h36v150zM724 150l18-40 18 40z"/>
+      <path d="M560 300v-40h64v40zM782 300v-52h70v52zM866 300v-34h56v34z" opacity=".8"/>
+      <path d="M1040 300v-86h16v86zM1034 214h28v-10h-28z"/>
+    </g>
+    <g fill="#0E3048"><path d="M664 300v-34a14 14 0 0128 0v34zM736 190h12v22h-12zM736 230h12v22h-12zM240 300v-26a12 12 0 0124 0v26z"/><circle cx="1048" cy="196" r="6" fill="#F2B632"/></g>
+    <path d="M0 300h1200v30H0z" fill="#0E3048"/>
+    <path class="wv" d="M0 304q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v26H0z" fill="#1B5878"/>
+    <path class="wv b" d="M-120 314q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v16H-120z" fill="#0E3048"/>
+  </svg>
+</section>
+
+<div class="seaband" data-dark>
+  <form class="book w" id="prenota" style="max-width:1136px;width:calc(100% - 2*var(--pad));padding-inline:18px" onsubmit="return false" aria-label="Prenotazione">
+    <div><label for="ci" data-en="Check-in">Arrivo</label><input type="date" id="ci" required></div>
+    <div><label for="co" data-en="Check-out">Partenza</label><input type="date" id="co" required></div>
+    <div class="fld"><span data-en="Adults">Adulti</span><div class="step"><button type="button" data-s="ad" data-d="-1" aria-label="Meno adulti">−</button><output id="ad">2</output><button type="button" data-s="ad" data-d="1" aria-label="Più adulti">+</button></div></div>
+    <div class="fld"><span data-en="Children">Bambini</span><div class="step"><button type="button" data-s="ch" data-d="-1" aria-label="Meno bambini">−</button><output id="ch">0</output><button type="button" data-s="ch" data-d="1" aria-label="Più bambini">+</button></div></div>
+    <button class="cta" type="button" id="check" data-en="Check availability">Verifica disponibilità</button>
+    <p class="sub"><i class="dot"></i><span data-en="<b>Best rate on the official website.</b> Live availability and secure payment through the Scidoo booking engine."><b>Miglior tariffa sul sito ufficiale.</b> Disponibilità in tempo reale e pagamento sicuro con il booking engine Scidoo.</span></p>
+  </form>
+</div>
+
+<main>
+<section class="sec w" aria-labelledby="h-r">
+  <h2 id="h-r" data-en="Three windows on the harbour.">Tre finestre sul porto.</h2>
+  <p class="intro" data-en="Few rooms, each with its own light. Here go the real photos of the property: for now, the windows are drawn.">Poche camere, ognuna con la sua luce. Qui vanno le foto vere della struttura: per ora le finestre sono disegnate.</p>
+  <div class="rooms">
+    <div class="room"><div class="win" aria-hidden="true"></div><h3 data-en="Castle Room">Camera Castello</h3><p data-en="Double, sunrise side">Matrimoniale, lato alba</p></div>
+    <div class="room"><div class="win" aria-hidden="true"></div><h3 data-en="Harbour Room">Camera Porto</h3><p data-en="Double with balcony">Matrimoniale con balcone</p></div>
+    <div class="room"><div class="win" aria-hidden="true"></div><div><h3 data-en="Disfida Suite">Suite Disfida</h3><p data-en="Up to four guests, sunset terrace">Fino a quattro ospiti, terrazzo al tramonto</p></div></div>
+  </div>
+</section>
+
+<section class="sec direct" data-dark aria-labelledby="h-d">
+  <div class="w">
+    <h2 id="h-d" data-en="Same room, something more.">Stessa camera, qualcosa in più.</h2>
+    <p class="intro" data-en="Guests who find the property on a booking portal often look for the official website before paying. This is what they find, right away.">Chi trova la struttura su un portale spesso cerca il sito ufficiale prima di pagare. Qui trova subito il motivo per fermarsi.</p>
+    <div class="cmp" id="cmp"></div>
+    <p class="fine" data-en="Sample benefits: the real ones are decided by the property and can be changed from the panel.">Vantaggi d'esempio: quelli veri li decide la struttura e si cambiano dal pannello.</p>
+  </div>
+</section>
+
+<section class="sec w walk" aria-labelledby="h-w">
+  <div>
+    <h2 id="h-w" data-en="Barletta, on foot from the front door.">Barletta, a piedi dalla porta.</h2>
+    <p class="intro" data-en="One page for each stop, written to answer what travellers actually search for: Ilaria's copy goes here, in Italian and in English.">Una pagina per ogni tappa, scritta per rispondere a quello che i viaggiatori cercano davvero: qui entrano i testi di Ilaria, in italiano e in inglese.</p>
+  </div>
+  <ol class="stops" id="stops"></ol>
+</section>
+
+<section class="sec news" aria-labelledby="h-n">
+  <div class="w">
+    <h2 id="h-n" data-en="Offers and news, updated by the owners.">Offerte e news, aggiornate da chi gestisce.</h2>
+    <p class="intro" data-en="Try it: edit the offer in the panel and watch the page change. On the real website it is a simple reserved area, with no code and no page builder to learn.">Prova: modifica l'offerta dal pannello e guarda la pagina cambiare. Nel sito vero è un'area riservata semplice, senza codice e senza page builder da imparare.</p>
+    <div class="ng">
+      <div class="cards" id="cards" aria-live="polite"></div>
+      <form class="panel" id="panel" onsubmit="return false" aria-label="Pannello di modifica (simulato)">
+        <div class="bar"><i></i><span style="margin:0;color:#E8ECF0;font-weight:700;font-size:15px" data-en="Edit offer">Modifica offerta</span><span data-en="simulated panel">pannello simulato</span></div>
+        <label for="p-w" data-en="Which one">Quale</label>
+        <select id="p-w"></select>
+        <label for="p-it">Titolo (italiano)</label><input id="p-it" maxlength="60">
+        <label for="p-en">Title (English)</label><input id="p-en" maxlength="60">
+        <div class="two"><div><label for="p-pr" data-en="From (€)">Da (€)</label><input id="p-pr" type="number" inputmode="numeric" min="0" max="9999"></div><div><label for="p-un" data-en="Valid until">Valida fino al</label><input id="p-un" type="date"></div></div>
+        <label class="chk"><input type="checkbox" id="p-ft"><span data-en="Featured on the home page">In evidenza in home</span></label>
+        <button class="pub" type="button" id="p-pub" data-en="Publish">Pubblica</button>
+        <p class="ok" id="p-ok" role="status"></p>
+        <p class="hint" data-en="One save updates the Italian and the English page. An expired offer hides itself.">Un salvataggio aggiorna la pagina italiana e quella inglese. L'offerta scaduta si nasconde da sola.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="w"><b>Dimora sul Porto</b><span data-en="Sample name and content, created by Umbra for this preview. Barletta's landmarks are real.">Nome e contenuti d'esempio, creati da Umbra per questa anteprima. I luoghi di Barletta sono veri.</span></div></footer>
+
+<dialog id="sc" aria-labelledby="sc-t" data-native>
+  <div class="sc-h"><div><b id="sc-t" data-en="Availability">Disponibilità</b><small id="sc-s"></small></div><button type="button" id="sc-x" aria-label="Chiudi">×</button></div>
+  <div class="sc-b">
+    <div id="sc-rooms" style="display:grid;gap:8px"></div>
+    <p class="sc-n" data-en="<b>Simulation.</b> On the real website this button opens the property's Scidoo booking engine with dates and guests already filled in: embedded in the page or as a link, depending on the Scidoo account. Rates, availability and payment stay in Scidoo, with nothing to enter twice."><b>Simulazione.</b> Nel sito vero questo pulsante apre il booking engine Scidoo della struttura con date e ospiti già compilati: incorporato nella pagina o come collegamento, secondo l'account Scidoo. Tariffe, disponibilità e pagamento restano in Scidoo, senza doppio inserimento.</p>
+    <div class="sc-a">
+      <button type="button" class="p" id="sc-go" data-en="Continue on Scidoo">Prosegui su Scidoo</button>
+      <a class="s" id="sc-wa" target="_blank" rel="noopener" href="#" data-en="Prefer to ask first? Write on WhatsApp">Preferisci chiedere prima? Scrivi su WhatsApp</a>
+      <p class="ok" id="sc-ok" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>Ilaria, tu strategia e testi. Noi design, WordPress e Scidoo.</h2>
+    <ul>
+      <li><b>Sito WordPress su misura</b>Tema leggero scritto da noi, pensato dal telefono, con titoli, meta e struttura delle pagine in mano a te per ogni lingua.</li>
+      <li><b>Prenotazione collegata a Scidoo</b>Box date e ospiti sempre a portata di dito, che passa i dati al booking engine della struttura: widget o collegamento, secondo l'account.</li>
+      <li><b>Offerte, news e inglese aggiornabili</b>Un pannello semplice per chi gestisce: un salvataggio aggiorna italiano e inglese, senza toccare l'impaginazione.</li>
+      <li><b>Grafica, se serve</b>Marchio, icone e fotoritocco coerenti con la struttura vera. Lavoriamo sul tuo brief e sui tuoi tempi di consegna dei testi.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra con dati pubblici, non è il sito ufficiale. Nome della struttura, camere, prezzi e offerte sono d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L='it';
+  var T={it:{n1:'notte',n2:'notti',g1:'ospite',g2:'ospiti',night:'a notte',tot:'totale',from:'da',until:'fino al',offer:'Offerta',news:'Dal blog',feat:'In evidenza',edit:'Modifica dal pannello',pub:'Pubblicato: home aggiornata in italiano e in inglese.',here:'Sito ufficiale',portal:'Portale',go:'Qui si aprirebbe Scidoo con questi dati. In questa anteprima ci fermiamo qui.',read:'Articolo d\'esempio'},
+         en:{n1:'night',n2:'nights',g1:'guest',g2:'guests',night:'per night',tot:'total',from:'from',until:'until',offer:'Offer',news:'From the blog',feat:'Featured',edit:'Edit from the panel',pub:'Published: home page updated in Italian and English.',here:'Official site',portal:'Portal',go:'Scidoo would open here with these details. This preview stops here.',read:'Sample article'}};
+  var CMP=[
+    {it:['Miglior tariffa disponibile','la stessa camera non costa meno altrove'],en:['Best available rate','the same room never costs less elsewhere'],p:0},
+    {it:['Colazione pugliese inclusa','servita in camera o in terrazzo'],en:['Apulian breakfast included','served in your room or on the terrace'],p:0},
+    {it:['Late check-out alle 12','se la camera è libera'],en:['Late check-out at noon','when the room is free'],p:0},
+    {it:['Richieste speciali a chi vi accoglie','culla, parcheggio, arrivo in tarda serata'],en:['Special requests straight to your hosts','cot, parking, late arrival'],p:0},
+    {it:['Conferma immediata e pagamento sicuro','con Scidoo'],en:['Instant confirmation, secure payment','through Scidoo'],p:1}];
+  var STOPS=[
+    {it:['Castello Svevo','La fortezza sul mare con i bastioni a punta di lancia, oggi sede del museo civico.'],en:['Swabian Castle','The sea fortress with its spearhead bastions, now home to the civic museum.']},
+    {it:['Cattedrale di Santa Maria Maggiore','Romanica davanti, gotica dietro: due epoche sotto lo stesso tetto.'],en:['Cathedral of Santa Maria Maggiore','Romanesque at the front, Gothic at the back: two ages under one roof.']},
+    {it:['Il Colosso, Eraclio','Il gigante di bronzo alto più di quattro metri, accanto alla Basilica del Santo Sepolcro.'],en:['The Colossus, Eraclio','The bronze giant over four metres tall, beside the Basilica of the Holy Sepulchre.']},
+    {it:['Cantina della Disfida','Dove nel 1503 nacque la sfida fra tredici cavalieri italiani e tredici francesi.'],en:['Cantina della Disfida','Where the 1503 challenge between thirteen Italian and thirteen French knights began.']},
+    {it:['Palazzo della Marra','La Pinacoteca De Nittis, con le tele del pittore nato a Barletta.'],en:['Palazzo della Marra','The De Nittis gallery, with the canvases of the painter born in Barletta.']},
+    {it:['Lungomare Pietro Mennea','La passeggiata sul mare intitolata al campione barlettano dei 200 metri.'],en:['Pietro Mennea seafront','The promenade named after Barletta\'s 200-metre champion.']}];
+  var ROOMS=[{it:'Camera Castello',en:'Castle Room',p:95,max:2},{it:'Camera Porto con balcone',en:'Harbour Room with balcony',p:120,max:3},{it:'Suite Disfida',en:'Disfida Suite',p:160,max:4}];
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function plus(n){var d=new Date();d.setDate(d.getDate()+n);return d}
+  var OFF=[
+    {k:'offer',it:['Capodanno sul porto','Due notti con colazione in camera e brindisi in terrazzo, davanti ai fuochi sul mare.'],en:['New Year by the harbour','Two nights with breakfast in your room and a toast on the terrace, facing the fireworks over the sea.'],pr:240,un:iso(plus(14)),ft:true},
+    {k:'offer',it:['Inverno a Barletta, tre notti','Terza notte in regalo per chi prenota dal sito, con ingresso al Castello incluso.'],en:['Winter in Barletta, three nights','Third night free when you book on this website, Castle ticket included.'],pr:190,un:iso(plus(70)),ft:false},
+    {k:'news',it:['Cosa vedere a Barletta in un weekend','Castello, De Nittis, Colosso e lungomare: il giro a piedi che consigliamo ai nostri ospiti.'],en:['What to see in Barletta in a weekend','Castle, De Nittis, the Colossus and the seafront: the walk we suggest to our guests.']}];
+  var st={ad:2,ch:0,room:0};
+  function fmt(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString(L==='it'?'it-IT':'en-GB',{day:'numeric',month:'short'})}
+  function nights(){var a=new Date($('ci').value),b=new Date($('co').value);return Math.max(1,Math.round((b-a)/864e5)||1)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function drawStatic(){var t=T[L];
+    $('cmp').innerHTML='<div class="hd"><span></span><b>'+t.here+'</b><span>'+t.portal+'</span></div>'+CMP.map(function(r){return '<div><span>'+r[L][0]+'<small>'+r[L][1]+'</small></span><i class="y" aria-label="sì">✓</i><i class="'+(r.p?'y':'n')+'" aria-label="'+(r.p?'sì':'no')+'">'+(r.p?'✓':'–')+'</i></div>'}).join('');
+    $('stops').innerHTML=STOPS.map(function(s){return '<li><b>'+s[L][0]+'</b><span>'+s[L][1]+'</span></li>'}).join('');
+    $('p-w').innerHTML=OFF.map(function(o,i){return o.k==='offer'?'<option value="'+i+'">'+esc(o[L][0])+'</option>':''}).join('');$('p-w').value=cur}
+  var cur=0;
+  function drawCards(flash){var t=T[L],today=iso(new Date());
+    var list=OFF.map(function(o,i){return{o:o,i:i}}).filter(function(x){return x.o.k==='news'||x.o.un>=today}).sort(function(a,b){return (b.o.ft?1:0)-(a.o.ft?1:0)});
+    $('cards').innerHTML=list.map(function(x){var o=x.o;return '<article class="of'+(o.ft?' feat':'')+(flash===x.i?' flash':'')+'"><span class="kind">'+(o.k==='news'?t.news:(o.ft?t.feat+' · ':'')+t.offer)+'</span><h3>'+esc(o[L][0])+'</h3><p>'+esc(o[L][1])+'</p>'+(o.k==='offer'?'<div class="meta"><span>'+t.from+' <b>'+esc(o.pr)+' €</b></span><span>'+t.until+' '+fmt(o.un)+'</span></div><button type="button" class="edit" data-i="'+x.i+'">'+t.edit+'</button>':'<div class="meta"><span>'+t.read+'</span></div>')+'</article>'}).join('');
+    if(flash!=null)setTimeout(function(){var f=document.querySelector('.of.flash');if(f)f.classList.remove('flash')},1400)}
+  function load(){var o=OFF[cur];$('p-it').value=o.it[0];$('p-en').value=o.en[0];$('p-pr').value=o.pr;$('p-un').value=o.un;$('p-ft').checked=o.ft;$('p-ok').textContent=''}
+  function save(){var o=OFF[cur];o.it[0]=$('p-it').value||o.it[0];o.en[0]=$('p-en').value||o.en[0];o.pr=$('p-pr').value||0;if($('p-un').value)o.un=$('p-un').value;
+    if($('p-ft').checked)OFF.forEach(function(x){x.ft=false});o.ft=$('p-ft').checked;drawCards(cur)}
+  ['p-it','p-en','p-pr','p-un','p-ft'].forEach(function(i){$(i).addEventListener('input',save)});
+  $('p-w').addEventListener('change',function(){cur=+this.value;load()});
+  $('p-pub').addEventListener('click',function(){save();var s=$('p-w').value;drawStatic();$('p-w').value=s;$('p-ok').textContent=T[L].pub});
+  $('cards').addEventListener('click',function(e){var b=e.target.closest('.edit');if(!b)return;cur=+b.getAttribute('data-i');$('p-w').value=cur;load();if(innerWidth<980)U.scrollTo($('panel'));$('p-it').focus({preventScroll:true})});
+
+  /* prenotazione */
+  $('ci').value=iso(plus(9));$('co').value=iso(plus(11));$('ci').min=iso(new Date());
+  $('ci').addEventListener('change',function(){var a=new Date(this.value);if(!(new Date($('co').value)>a)){a.setDate(a.getDate()+2);$('co').value=iso(a)}});
+  document.querySelector('.book').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var k=b.getAttribute('data-s');st[k]=Math.max(k==='ad'?1:0,Math.min(6,st[k]+(+b.getAttribute('data-d'))));$(k).textContent=st[k]});
+  function sheet(){var t=T[L],n=nights(),g=st.ad+st.ch;
+    $('sc-s').textContent=fmt($('ci').value)+' – '+fmt($('co').value)+' · '+n+' '+(n>1?t.n2:t.n1)+' · '+g+' '+(g>1?t.g2:t.g1);
+    var ok=ROOMS.map(function(r,i){return{r:r,i:i}}).filter(function(x){return x.r.max>=g});if(!ok.length)ok=[{r:ROOMS[2],i:2}];
+    if(!ok.some(function(x){return x.i===st.room}))st.room=ok[0].i;
+    $('sc-rooms').innerHTML=ok.map(function(x){return '<button type="button" class="sc-r" data-i="'+x.i+'" aria-pressed="'+(x.i===st.room)+'"><b>'+x.r[L]+'</b><small>'+x.r.p+' € '+t.night+'</small><em>'+(x.r.p*n)+' €<small>'+t.tot+'</small></em></button>'}).join('');
+    var r=ROOMS[st.room],m=L==='it'
+      ?'Buongiorno, vorrei prenotare direttamente.\nArrivo: '+fmt($('ci').value)+'\nPartenza: '+fmt($('co').value)+' ('+n+' '+(n>1?t.n2:t.n1)+')\nOspiti: '+st.ad+' adulti'+(st.ch?', '+st.ch+' bambini':'')+'\nCamera: '+r.it+'\nÈ disponibile?'
+      :'Hello, I would like to book directly.\nCheck-in: '+fmt($('ci').value)+'\nCheck-out: '+fmt($('co').value)+' ('+n+' '+(n>1?t.n2:t.n1)+')\nGuests: '+st.ad+' adults'+(st.ch?', '+st.ch+' children':'')+'\nRoom: '+r.en+'\nIs it available?';
+    $('sc-wa').href='https://wa.me/?text='+encodeURIComponent(m);$('sc-ok').textContent=''}
+  $('check').addEventListener('click',function(){if(!$('ci').value||!$('co').value)return;sheet();var d=$('sc');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+  $('sc-rooms').addEventListener('click',function(e){var b=e.target.closest('.sc-r');if(!b)return;st.room=+b.getAttribute('data-i');sheet()});
+  $('sc-x').addEventListener('click',function(){$('sc').close()});
+  $('sc').addEventListener('click',function(e){if(e.target===this)this.close()});
+  $('sc-go').addEventListener('click',function(){$('sc-ok').textContent=T[L].go});
+
+  /* lingua */
+  var nodes=[].slice.call(document.querySelectorAll('[data-en]'));nodes.forEach(function(n){n._it=n.innerHTML});
+  function lang(l){L=l;document.documentElement.lang=l;nodes.forEach(function(n){n.innerHTML=l==='en'?n.getAttribute('data-en'):n._it});
+    [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l)});
+    drawStatic();drawCards();if($('sc').open)sheet()}
+  document.querySelector('.lang').addEventListener('click',function(e){var b=e.target.closest('button');if(b)lang(b.getAttribute('data-l'))});
+  drawStatic();drawCards();load();
+  if(/[?&]en\b/.test(location.search))lang('en');
+})();
+</script>
+</body>
+</html>
