@@ -2,10 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Villa Sebastiana · Villa con piscina tra i vigneti del Prosecco</title>
 <meta name="description" content="Villa per 11 ospiti nel centro di Collalto di Susegana, tra le colline del Prosecco patrimonio UNESCO. Piscina d'estate, deposito bici, colonnina per l'auto elettrica, a 50 minuti da Venezia.">
+<meta property="og:title" content="Villa Sebastiana · tra i vigneti del Prosecco">
+<meta property="og:description" content="Una villa tutta per voi a Collalto di Susegana: 11 ospiti, piscina d'estate, bici e cantine dal cancello.">
+<meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/e7ca0045-3795-48a0-94b9-a2bcc19b6e19.jpeg?im_w=1200">
 <meta name="theme-color" content="#1B2A1A">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://a0.muscache.com">
@@ -17,15 +20,16 @@
 :root{--cr:#F6F1E4;--cr2:#ECE4D0;--gr:#2E4A2B;--gd:#1B2A1A;--gd2:#131E12;--go:#C9A24B;--go2:#E6CC8A;--te:#B5552F;--ink:#1E241C;--mut:#666B5C;
   --h:Fr,Georgia,serif;--b:Jo,system-ui,sans-serif;--pad:clamp(20px,5vw,72px);--e:cubic-bezier(.16,1,.3,1)}
 html{scroll-padding-top:80px}
+[hidden]{display:none!important}
 body{font:400 17.5px/1.65 var(--b);color:var(--ink);background:var(--cr)}
 .w{max-width:1220px;margin-inline:auto;padding-inline:var(--pad)}
 h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(36px,5.6vw,72px)}
 h1 i,h2 i{font-style:italic;color:var(--go)}
 .lt h2 i{color:var(--te)}
-.k{font:500 12.5px/1 var(--b);letter-spacing:.26em;text-transform:uppercase;color:var(--te);display:flex;align-items:center;gap:12px}
-.k::before{content:"";width:30px;height:1px;background:currentColor}
-.dk .k{color:var(--go2)}
+.k{font:500 12.5px/1.3 var(--b);letter-spacing:.26em;text-transform:uppercase;color:var(--te);display:flex;align-items:center;gap:12px}
+.k::before{content:"";width:30px;height:1px;background:currentColor;flex:none}
+.dk .k,.day .k{color:var(--go2)}
 .lead{max-width:35em;color:var(--mut);margin-top:18px;font-size:clamp(17px,1.45vw,19.5px)}
 .dk{background:var(--gd);color:#F1ECDD}.dk .lead{color:#F1ECDDb5}
 .sec{padding-block:clamp(72px,10vw,150px)}
@@ -36,11 +40,19 @@ button.btn{background:none}
 .btn.g{background:var(--go);color:var(--gd)}.btn.g:hover{background:var(--go2)}
 .btn.o{border-color:#F1ECDD66;color:#F1ECDD}.btn.o:hover{background:#F1ECDD1a}
 .btn.d{background:var(--gd);color:#F1ECDD}.btn.d:hover{background:var(--gr)}
+
+/* come entrano le cose: i titoli salgono da dietro una riga, le foto si scoprono, il resto sale piano */
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--e),transform 1s var(--e);transition-delay:calc(var(--d,0)*90ms)}
 .rv.in{opacity:1;transform:none}
+.mk{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.mk>span{display:block;transform:translateY(112%);transition:transform 1.25s var(--e);transition-delay:calc(var(--d,0)*90ms)}
+.mk.in>span{transform:none}
 .ph{position:relative;overflow:hidden;background:var(--cr2);border-radius:6px}
-.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.8s var(--e)}
-.ph.in img,.in .ph img{transform:none}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.rv{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--e);transition-delay:calc(var(--d,0)*110ms)}
+.ph.rv.in{clip-path:inset(0)}
+.ph.rv img{transform:scale(1.18);transition:transform 2.2s var(--e)}
+.ph.rv.in img{transform:none}
 
 /* barra */
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:16px var(--pad);color:#fff;transition:background .4s,color .4s,transform .5s var(--e),padding .4s}
@@ -54,79 +66,173 @@ button.btn{background:none}
 .lng button{min-width:42px;height:36px;border:0;background:none;color:inherit;font:600 13px/1 var(--b);letter-spacing:.06em;cursor:pointer}
 .lng button[aria-pressed=true]{background:var(--go);color:var(--gd)}
 .top .btn{min-height:42px;padding:0 20px;font-size:14.5px}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:var(--go);transform-origin:left;transform:scaleX(var(--sp,0));pointer-events:none}
 @media(max-width:980px){.top nav{display:none}.lng{margin-left:auto}.top .btn{display:none}}
 
-/* hero */
+/* apertura */
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--gd2)}
-.hero__bg{position:absolute;inset:-6% 0;transform:translateY(calc(var(--p,0)*9%)) scale(1.06)}
-.hero__bg img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d140c8c 0%,#0d140c1f 34%,#0d140ccc 100%)}
-.hero .w{position:relative;z-index:1;width:100%;padding-block:150px clamp(34px,6vw,70px)}
+.hero__bg{position:absolute;inset:-6% 0;transform:translateY(calc((var(--p,.5) - .5)*22%))}
+.hero__bg img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-out both}
+@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+.hero__sh{position:absolute;inset:0;background:linear-gradient(180deg,#0d140c8c 0%,#0d140c1f 34%,#0d140ccc 100%)}
+.hero__sun{position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 12%,#ffbe55,#e0782a00 62%),linear-gradient(180deg,#0000 30%,#8a35128c);opacity:calc((var(--p,.5) - .5)*2.4);mix-blend-mode:soft-light;pointer-events:none}
+.hero .w{position:relative;z-index:1;width:100%;padding-block:150px clamp(34px,6vw,70px);transform:translateY(calc((var(--p,.5) - .5)*-90px))}
 .hero h1{font-size:clamp(44px,8.6vw,124px);margin-top:18px}
 .hero .k{color:var(--go2)}
 .hero p{max-width:33em;margin-top:20px;font-size:clamp(17px,1.6vw,21px);color:#fffffff0}
 .hero__c{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.dir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 16px 9px 12px;border-radius:999px;background:#0d140cb3;border:1px solid #e6cc8a80;color:var(--go2);font-size:15px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dir::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--go);flex:none}
 .facts{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:0;margin-top:clamp(30px,5vw,56px);border-top:1px solid #ffffff40}
 .facts div{padding:18px clamp(14px,2.4vw,34px) 0 0;margin-right:clamp(14px,2.4vw,34px);border-right:1px solid #ffffff2e}
 .facts div:last-child{border:0}
-.facts b{display:block;font:400 clamp(26px,3vw,40px)/1 var(--h)}
+.facts b{display:block;font:400 clamp(26px,3vw,40px)/1 var(--h);font-variant-numeric:tabular-nums}
 .facts span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffffffc7}
-@media(max-width:760px){.facts{grid-template-columns:repeat(3,1fr)}.facts div{border-right:0;margin-right:0;padding-bottom:6px}}
+.scr{position:absolute;right:var(--pad);bottom:clamp(34px,6vw,70px);z-index:1;width:1px;height:76px;background:#ffffff40;overflow:hidden}
+.scr::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--go2);animation:sd 2.2s var(--e) infinite}
+@keyframes sd{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+@media(max-width:760px){.facts{grid-template-columns:repeat(3,1fr)}.facts div{border-right:0;margin-right:0;padding-bottom:6px}.scr{display:none}}
+
+/* una giornata: la pagina resta ferma e passa il giorno */
+.day{position:relative;height:440vh;background:var(--gd2);color:#fff}
+.day__st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.day__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.2s ease,transform 7s ease-out}
+.day__ph img.on{opacity:1;transform:none}
+.day__sh{position:absolute;inset:0;background:linear-gradient(180deg,#0d140cbf 0%,#0d140c2e 36%,#0d140ce0 100%)}
+.day__tint{position:absolute;inset:0;mix-blend-mode:soft-light;background:#8fc4e8;opacity:.55;transition:background 1.4s}
+.day__arc{position:absolute;left:0;right:0;top:calc(70px + 3vh);height:27vh;pointer-events:none}
+.day__arc svg{width:100%;height:100%;display:block;overflow:visible}
+.day__arc path{fill:none;stroke:#ffffff66;stroke-width:1.2;stroke-dasharray:3 8;vector-effect:non-scaling-stroke}
+.day__sun{position:absolute;left:4%;top:93%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#FFD27A;box-shadow:0 0 44px 14px #ffc65a8c;transition:background .9s,box-shadow .9s}
+.day__sun.moon{background:#F1ECDD;box-shadow:0 0 30px 6px #f1ecdd4d,inset -9px 0 0 #a9a48f}
+.day__tx{position:absolute;left:0;right:0;bottom:clamp(64px,10vh,120px)}
+.day__clock{display:block;font:400 clamp(70px,14vw,180px)/.86 var(--h);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:14px}
+.day__caps{position:relative;height:clamp(150px,22vh,200px);margin-top:18px}
+.cap{position:absolute;inset:0 0 auto 0;max-width:34em;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .9s var(--e);pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap h2{font-size:clamp(30px,4.6vw,60px)}
+.cap p{margin-top:10px;font-size:clamp(17px,1.5vw,20px);color:#ffffffeb}
+.day__dots{display:flex;gap:8px}
+.day__dots i{width:clamp(34px,6vw,64px);height:3px;border-radius:2px;background:#ffffff40;position:relative;overflow:hidden}
+.day__dots i::after{content:"";position:absolute;inset:0;background:var(--go2);transform-origin:left;transform:scaleX(var(--f,0))}
 
 /* il posto */
 .pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,100px);align-items:center}
 .col{position:relative;height:clamp(420px,56vw,680px)}
-.col .ph{position:absolute;box-shadow:0 40px 70px -40px #1b2a1a99}
-.col .a{inset:0 26% 16% 0;transform:translateY(calc((var(--p,.5) - .5)*-50px))}
-.col .b{right:0;bottom:0;width:48%;height:54%;transform:translateY(calc((var(--p,.5) - .5)*70px))}
-.col .c{right:6%;top:4%;width:26%;aspect-ratio:1;border-radius:50%;transform:translateY(calc((var(--p,.5) - .5)*-110px))}
+.col>div{position:absolute}
+.col .ph{width:100%;height:100%;box-shadow:0 40px 70px -40px #1b2a1a99}
+.col .a{inset:0 26% 16% 0;transform:translateY(calc((var(--p,.5) - .5)*-60px))}
+.col .b{right:0;bottom:0;width:48%;height:54%;transform:translateY(calc((var(--p,.5) - .5)*90px))}
+.col .c{right:6%;top:4%;width:26%;aspect-ratio:1;transform:translateY(calc((var(--p,.5) - .5)*-150px)) rotate(calc((var(--p,.5) - .5)*14deg))}
+.col .c .ph{border-radius:50%}
 @media(max-width:860px){.pos{grid-template-columns:1fr}.col{height:104vw}}
 
-/* ricarica */
-.ev{position:relative;overflow:hidden}
-.ev__g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);align-items:center}
+/* accoglienza */
+.wl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,6vw,100px);align-items:center}
+.wl__ph{aspect-ratio:7/5}
+.wl__ph .ph{width:100%;height:100%;box-shadow:0 40px 70px -40px #1b2a1a99}
+.wl__ph img{transform:translateY(calc((var(--p,.5) - .5)*-8%)) scale(1.16)!important}
+.wl3{margin-top:30px;border-top:1px solid #1e241c26}
+.wl3 div{padding:18px 0;border-bottom:1px solid #1e241c26;display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:8px 24px}
+.wl3 b{font:400 24px/1.15 var(--h)}.wl3 span{color:var(--mut);font-size:16.5px}
+@media(max-width:860px){.wl{grid-template-columns:1fr}.wl3 div{grid-template-columns:1fr}}
+
+/* bici ed elettrico */
+.ev__g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,6vw,90px);align-items:start}
 .ev h2{font-size:clamp(38px,6.2vw,84px)}
 .ev ul{margin-top:28px;display:grid;gap:0;border-top:1px solid #ffffff26}
 .ev li{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #ffffff26}
 .ev li svg{width:26px;height:26px;stroke:var(--go2);fill:none;stroke-width:1.5;margin-top:2px}
-.chg{background:#0f180e;border:1px solid #ffffff22;border-radius:28px;padding:clamp(24px,3vw,40px);position:relative}
+.map{background:#0f180e;border:1px solid #ffffff22;border-radius:28px;padding:clamp(14px,2vw,22px);position:sticky;top:90px}
+.map svg{display:block;width:100%;height:auto}
+.map .hl{fill:none;stroke:#ffffff14;stroke-width:1}
+.map .rt{fill:none;stroke:var(--go);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 3.6s var(--e) .3s}
+.map .dv{fill:none;stroke:#F1ECDD;stroke-width:1.5;stroke-dasharray:4 7;opacity:0;transition:opacity 1s 1.6s}
+.map.in .rt{stroke-dashoffset:0}.map.in .dv{opacity:.75}
+.map text{font:500 16px var(--b);fill:#F1ECDD}
+.map text.s{font-size:12px;fill:#F1ECDD99;letter-spacing:.06em}
+.map .pin{fill:#0f180e;stroke:#F1ECDD;stroke-width:1.6}
+.map .vil{fill:var(--go)}
+.map .mv{opacity:0;transition:opacity .6s 2.4s}.map.in .mv{opacity:1}
+.lg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px;color:#F1ECDDb5}
+.lg span{display:flex;align-items:center;gap:8px}
+.lg i{width:26px;height:0;border-top:2.4px solid var(--go)}
+.lg i.d{border-top:1.5px dashed #F1ECDD}
+.bk{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:12px}
+.bk div{background:#162214;border-radius:18px;padding:16px 18px}
+.bk b{display:block;font:400 clamp(40px,5vw,60px)/1 var(--h);color:var(--go2)}
+.bk span{font-size:14.5px;color:#F1ECDDb5;display:block}
+.bk p{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.bk p svg{width:26px;height:18px;fill:none;stroke:var(--go2);stroke-width:1.6;opacity:.16;transition:opacity .5s;transition-delay:calc(var(--n)*110ms + .5s)}
+.map.in .bk p svg{opacity:1}
+.chg{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:12px;background:#162214;border-radius:18px;padding:16px 18px}
 .chg svg{display:block;width:100%;height:auto}
-.chg .cab{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.2s var(--e) .3s}
-.chg.in .cab,.in .chg .cab{stroke-dashoffset:0}
-.chg .bat{transform-origin:left;transform:scaleX(.08);transition:transform 3s cubic-bezier(.3,0,.2,1) 1.2s}
-.chg.in .bat,.in .chg .bat{transform:scaleX(1)}
-.chg .bolt{opacity:0;transition:opacity .6s 2s}.chg.in .bolt,.in .chg .bolt{opacity:1;animation:pu 1.8s ease-in-out 2.6s infinite}
+.chg .cab{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.2s var(--e) 1s}
+.chg .bat{transform-origin:left;transform-box:fill-box;transform:scaleX(.08);transition:transform 3s cubic-bezier(.3,0,.2,1) 2s}
+.chg .bolt{opacity:0;transition:opacity .6s 2.6s}
+.map.in .cab{stroke-dashoffset:0}.map.in .bat{transform:scaleX(1)}.map.in .bolt{opacity:1;animation:pu 1.8s ease-in-out 3.2s infinite}
 @keyframes pu{50%{opacity:.35}}
-.chg p{margin-top:18px;font-size:15px;color:#F1ECDDa8}
-.chg b{display:block;font:400 clamp(24px,2.6vw,34px)/1.1 var(--h);color:#fff;margin-top:14px}
-@media(max-width:860px){.ev__g{grid-template-columns:1fr}}
+.chg b{display:block;font:400 21px/1.15 var(--h);color:#fff}
+.chg span{font-size:14px;color:#F1ECDDa8;display:block;margin-top:4px}
+@media(max-width:860px){.ev__g{grid-template-columns:1fr}.map{position:relative;top:auto}}
 
 /* la casa */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;font:500 15.5px/1 var(--b);cursor:pointer;transition:background .3s,color .3s}
+.tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:500 15.5px/1 var(--b);cursor:pointer;transition:background .3s,color .3s}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--cr)}
 .fl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,60px);margin-top:28px;align-items:start}
 .fl__ph{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;height:clamp(320px,42vw,540px)}
 .fl__ph .ph:first-child{grid-row:span 2}
-.fl__ph .ph img{transform:none;transition:opacity .6s,transform 1.2s var(--e)}
-.fl__ph.sw .ph img{opacity:0;transform:scale(1.06)}
+.fl__ph .ph img{transition:opacity .5s,transform 1.4s var(--e)}
+.fl__ph.sw .ph img{opacity:0;transform:scale(1.08)}
+.hs{display:block;width:min(100%,300px);height:auto;margin-bottom:18px}
+.hs g{cursor:pointer}
+.hs .z{fill:#1e241c0f;stroke:var(--ink);stroke-width:1.5;transition:fill .4s}
+.hs g:hover .z{fill:#c9a24b55}
+.hs g.on .z{fill:var(--go)}
+.hs .dec{fill:none;stroke:var(--ink);stroke-width:1.3;pointer-events:none}
 .fl h3{font-size:clamp(28px,3vw,40px)}
 .fl ul{margin-top:18px;border-top:1px solid #1e241c26}
 .fl li{padding:13px 0;border-bottom:1px solid #1e241c26;display:flex;gap:12px}
 .fl li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--go);margin-top:.62em}
 @media(max-width:860px){.fl{grid-template-columns:1fr}.fl__ph{height:74vw}}
 
-/* prosecco, bici */
+/* galleria: su computer scorre di lato mentre si scende, su telefono si sfoglia col dito */
+.gl{background:var(--cr2)}
+.gl__st{padding-block:clamp(60px,8vw,110px)}
+.gl__h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px}
+.gl__h p{color:var(--mut);font-size:15px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px;margin-top:clamp(26px,4vw,44px);scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal button{flex:none;border:0;padding:0;background:var(--cr);cursor:zoom-in;border-radius:6px;overflow:hidden;height:clamp(250px,52vh,500px);aspect-ratio:4/3;scroll-snap-align:center}
+.gal button.p{aspect-ratio:3/4}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.gal button:hover img{transform:scale(1.05)}
+.gl__bar{height:2px;background:#1e241c1f;margin:6px var(--pad) 0;position:relative}
+.gl__bar i{position:absolute;inset:0;background:var(--te);transform-origin:left;transform:scaleX(var(--t,0))}
+.gl.pin{height:calc(100vh + var(--ex,0px)*.42)}
+.gl.pin .gl__st{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-block:70px 30px}
+.gl.pin .gal{overflow:visible;scroll-snap-type:none;padding-bottom:0;transform:translate3d(calc(var(--t,0)*-1*var(--ex,0px)),0,0);will-change:transform}
+.gl:not(.pin) .gl__bar{display:none}
+dialog.lb{border:0;padding:0;background:none;max-width:100vw;max-height:100vh;width:100vw;height:100vh;height:100dvh;color:#fff}
+dialog.lb::backdrop{background:#0b100af2}
+.lb__in{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.lb img{max-width:min(94vw,1400px);max-height:84vh;max-height:84dvh;object-fit:contain;border-radius:4px}
+.lb button{position:absolute;border:0;background:#ffffff1f;color:#fff;width:52px;height:52px;border-radius:50%;font:400 24px/1 var(--b);cursor:pointer}
+.lb button:hover{background:#ffffff38}
+.lb .x{right:16px;top:16px}.lb .pv{left:16px;top:50%;margin-top:-26px}.lb .nx{right:16px;top:50%;margin-top:-26px}
+.lb small{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:14px;color:#ffffffb3}
+@media(max-width:700px){.lb .pv,.lb .nx{top:auto;bottom:12px;margin:0}.lb small{bottom:28px}}
+
+/* fuori dal cancello */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);margin-top:clamp(34px,5vw,60px)}
 .cardp{position:relative;min-height:clamp(380px,44vw,560px);border-radius:8px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
-.cardp .ph{position:absolute;inset:0;z-index:-2;border-radius:0}
+.cardp>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;transform:translateY(calc((var(--p,.5) - .5)*-10%))}
 .cardp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d140c00 30%,#0d140ce6 100%)}
 .cardp>div{padding:clamp(22px,3vw,40px)}
 .cardp h3{font-size:clamp(28px,3.2vw,44px)}
 .cardp p{margin-top:10px;max-width:30em;color:#ffffffe0;font-size:16.5px}
 @media(max-width:860px){.duo{grid-template-columns:1fr}}
-
-/* distanze */
 .dist{position:relative;margin-top:clamp(40px,6vw,80px);padding-top:34px}
 .dist::before{content:"";position:absolute;left:0;right:0;top:40px;height:1px;background:#ffffff33}
 .dist::after{content:"";position:absolute;left:0;top:40px;height:1px;width:100%;background:var(--go);transform-origin:left;transform:scaleX(0);transition:transform 2.4s var(--e)}
@@ -139,16 +245,11 @@ button.btn{background:none}
 .dist span{font-size:15px;color:#F1ECDDc7}
 @media(max-width:760px){.dist::before,.dist::after{left:6px;right:auto;top:34px;bottom:0;width:1px;height:auto}.dist::after{transform-origin:top;transform:scaleY(0)}.dist.in::after{transform:scaleY(1)}.dist ol{grid-template-columns:1fr;gap:0}.dist li{padding:0 0 24px 34px}}
 
-/* galleria */
-.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px;margin-top:clamp(30px,4vw,50px);scrollbar-width:thin}
-.gal .ph{flex:none;width:clamp(260px,34vw,460px);aspect-ratio:4/3;scroll-snap-align:center}
-.gal .ph img{transform:none}
-.gal .ph:nth-child(3n+2){aspect-ratio:3/4;width:clamp(200px,25vw,340px)}
-
 /* da sapere */
-.nb{display:grid;gap:0;margin-top:40px;border-top:1px solid #1e241c26}
+.nb{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;border-top:1px solid #1e241c26}
 .nb div{padding:22px 22px 22px 0;border-bottom:1px solid #1e241c26}
 .nb b{display:block;font:400 22px/1.15 var(--h)}.nb span{font-size:15px;color:var(--mut)}
+@media(max-width:1000px){.nb{grid-template-columns:1fr 1fr}}@media(max-width:520px){.nb{grid-template-columns:1fr}}
 
 /* richiesta */
 .rq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
@@ -162,40 +263,21 @@ button.btn{background:none}
 .fm .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
 .fm .act .btn{flex:1 1 200px}
 .fm small{grid-column:1/-1;font-size:13px;color:#F1ECDD8c}
+.rdir{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid #e6cc8a66;background:#c9a24b1f;color:#F6ECD0;font-size:16.5px}
 .rat{display:flex;align-items:center;gap:16px;margin-top:30px;padding-top:24px;border-top:1px solid #ffffff26}
 .rat b{font:400 56px/1 var(--h);color:var(--go2)}
+.lk{border:0;background:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
 @media(max-width:860px){.rq{grid-template-columns:1fr}}@media(max-width:520px){.fm{grid-template-columns:1fr}}
 .ft{background:var(--gd2);color:#F1ECDD99;font-size:14px;padding:30px 0 34px}
 .ft .w{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
-.mb{position:fixed;left:176px;right:12px;bottom:14px;z-index:40;display:none;transform:translateY(140%);transition:transform .6s var(--e)}
+.ft button{color:inherit}
+.mb{position:fixed;left:176px;right:12px;bottom:14px;z-index:40;display:none;transform:translateY(160%);transition:transform .6s var(--e)}
 .scrolled .mb{transform:none}
-@media(max-width:760px){.mb{display:flex}.mb .btn{flex:1;box-shadow:0 14px 30px -10px #000a}body{padding-bottom:0}}
-.nb{grid-template-columns:repeat(5,1fr)}
-@media(max-width:1000px){.nb{grid-template-columns:1fr 1fr}}@media(max-width:520px){.nb{grid-template-columns:1fr}}
-.dir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 16px 9px 12px;border-radius:999px;background:#0d140cb3;border:1px solid #e6cc8a80;color:var(--go2);font-size:15px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.dir::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--go)}
-/* accoglienza */
-.wl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,6vw,100px);align-items:center}
-.wl .ph{aspect-ratio:7/5;box-shadow:0 40px 70px -40px #1b2a1a99}
-.wl3{margin-top:30px;border-top:1px solid #1e241c26}
-.wl3 div{padding:18px 0;border-bottom:1px solid #1e241c26;display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:8px 24px}
-.wl3 b{font:400 24px/1.15 var(--h)}.wl3 span{color:var(--mut);font-size:16.5px}
-@media(max-width:860px){.wl{grid-template-columns:1fr}.wl3 div{grid-template-columns:1fr}}
-/* bici */
-.ev li svg{flex:none}
-.bk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.bk div{background:#0f180e;border:1px solid #ffffff22;border-radius:20px;padding:18px 20px}
-.bk b{display:block;font:400 clamp(40px,5vw,64px)/1 var(--h);color:var(--go2)}
-.bk span{font-size:14.5px;color:#F1ECDDb5}
-.evph{margin-top:14px;aspect-ratio:16/9;border-radius:20px}
-/* richiesta */
-.rdir{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid #e6cc8a66;background:#c9a24b1f;color:#F6ECD0;font-size:16.5px}
-.lk{border:0;background:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
-/* cookie e privacy */
+@media(max-width:760px){.mb{display:flex}.mb .btn{flex:1;box-shadow:0 14px 30px -10px #000a}}
 .ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:760px;margin-inline:auto;background:#131e12f5;color:#F1ECDD;border:1px solid #ffffff2e;border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:15px;line-height:1.45;box-shadow:0 20px 50px -20px #000c;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ck p{flex:1 1 300px}
 .ck .btn{min-height:44px;padding:0 20px;font-size:15px}
-.ck[hidden]{display:none}
+@media(max-width:600px){.ck{padding:12px 14px;font-size:13.5px;gap:8px 10px}.ck p{flex-basis:100%}.ck .btn{min-height:40px;padding:0 16px;font-size:14px;flex:1}}
 dialog.pv{border:0;border-radius:22px;padding:0;max-width:min(640px,calc(100vw - 28px));background:var(--cr);color:var(--ink)}
 dialog.pv::backdrop{background:#0d140cb8}
 .pv__in{padding:clamp(22px,4vw,38px)}
@@ -204,11 +286,13 @@ dialog.pv::backdrop{background:#0d140cb8}
 .pv dt{font:400 21px/1.2 var(--h);padding-top:14px}
 .pv dd{color:var(--mut);font-size:16px;padding-bottom:14px;border-bottom:1px solid #1e241c26}
 .pv .btn{margin-top:20px}
-.ft button{color:inherit}
-@media(prefers-reduced-motion:reduce){.rv,.dist li{opacity:1;transform:none}.ph img{transform:none}}
+@media(prefers-reduced-motion:reduce){.rv,.dist li,.mk>span{opacity:1;transform:none}.ph.rv{clip-path:none}.ph.rv img,.day__ph img{transform:none}.hero__bg img{animation:none}.scr::after{animation:none}}
 </style>
 </head>
 <body data-umbra="per Villa Sebastiana" data-note="Anteprima preparata da Umbra per Villa Sebastiana, aggiornata con i vostri appunti del 17 dicembre. Testi e fotografie vengono dal vostro annuncio. La richiesta apre WhatsApp o l'email con il messaggio già scritto nella lingua dell'ospite. Sconto per chi prenota diretto, dati della proprietà e numero a cui arrivano le richieste: da completare insieme.">
+<script>window.UMBRA_INTRO={name:"Villa Sebastiana",lang:(location.search.match(/[?&]lang=(it|en|de)/)||[])[1]||(function(n){return n==='de'||n==='en'||n==='it'?n:'en'})((navigator.language||'it').slice(0,2).toLowerCase())}</script>
+<script src="../../lead/lib/intro3d.js"></script>
+<i class="bar" id="bar" aria-hidden="true"></i>
 
 <header class="top">
   <a class="wm" href="#top">Villa <i>Sebastiana</i></a>
@@ -220,14 +304,40 @@ dialog.pv::backdrop{background:#0d140cb8}
 <main id="top">
 <section class="hero" data-dark data-p>
   <div class="hero__bg"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/e7ca0045-3795-48a0-94b9-a2bcc19b6e19.jpeg?im_w=1440" alt="Villa Sebastiana con il giardino, i lettini e la piscina" fetchpriority="high"></div>
+  <div class="hero__sh"></div><div class="hero__sun"></div>
   <div class="w">
     <span class="k fx" style="--i:0" data-t="h0">Collalto di Susegana · Colline del Prosecco UNESCO</span>
     <h1><span class="ln"><span class="li" style="--i:1" data-t="h1a">Una villa tutta per voi,</span></span><span class="ln"><span class="li" style="--i:2" data-t="h1b">tra i <i>vigneti</i> del Prosecco.</span></span></h1>
     <p class="fx" style="--i:4" data-t="h2">Un calice di Prosecco, le risate degli amici e le colline UNESCO che si tingono d'oro al tramonto. Undici posti letto, piscina d'estate, caminetto e cantina.</p>
     <div class="hero__c fx" style="--i:5"><a class="btn g" href="#richiesta" data-t="cta">Chiedi disponibilità</a><a class="btn o" href="#casa" data-t="cta2">Guarda la casa</a></div>
     <div class="fx" style="--i:6"><span class="dir" data-t="hd">Prenotando qui, direttamente con noi, avete un prezzo riservato.</span></div>
-    <div class="facts fx" style="--i:6">
-      <div><b>11</b><span data-t="f1">ospiti</span></div><div><b>4</b><span data-t="f2">camere</span></div><div><b>2</b><span data-t="f3">bagni</span></div><div><b>4,9★</b><span data-t="f4">48 recensioni</span></div><div><b>50′</b><span data-t="f5">da Venezia</span></div>
+    <div class="facts fx" style="--i:7">
+      <div><b data-n="11">11</b><span data-t="f1">ospiti</span></div><div><b data-n="4">4</b><span data-t="f2">camere</span></div><div><b data-n="2">2</b><span data-t="f3">bagni</span></div><div><b>4,9★</b><span data-t="f4">48 recensioni</span></div><div><b>50′</b><span data-t="f5">da Venezia</span></div>
+    </div>
+  </div>
+  <i class="scr" aria-hidden="true"></i>
+</section>
+
+<section class="day" id="giornata" data-dark>
+  <div class="day__st">
+    <div class="day__ph">
+      <img class="on" loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/c34b27f2-487f-47e5-8eaa-5489e856bf43.jpeg?im_w=1440" alt="In e-bike sulle strade delle colline">
+      <img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/529b1f59-4813-4a25-9bb4-ae1a9f97dd7c.jpeg?im_w=1440" alt="Una degustazione in cantina">
+      <img loading="lazy" src="https://a0.muscache.com/im/pictures/c304e194-dfdc-49ec-8101-3924fff038fd.jpg?im_w=1440" alt="La piscina in giardino">
+      <img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/2999c97b-4677-4f28-85ce-6d1359a21f7b.jpeg?im_w=1440" alt="Il caminetto acceso">
+    </div>
+    <div class="day__tint" id="tint"></div><div class="day__sh"></div>
+    <div class="day__arc" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M40 280Q500 -120 960 280"/></svg><i class="day__sun" id="sun"></i></div>
+    <div class="w day__tx">
+      <span class="k" data-t="g0">Una giornata a Villa Sebastiana</span>
+      <b class="day__clock" id="clk" aria-hidden="true">8:30</b>
+      <div class="day__caps">
+        <div class="cap on"><h2 data-t="g1h">In sella dal cancello.</h2><p data-t="g1p">La mattina si parte in bici tra i filari, direttamente dalla villa.</p></div>
+        <div class="cap"><h2 data-t="g2h">Un calice in cantina.</h2><p data-t="g2p">A pochi minuti, piccoli produttori e grandi etichette del Prosecco.</p></div>
+        <div class="cap"><h2 data-t="g3h">Tuffi e sole in giardino.</h2><p data-t="g3p">D'estate la piscina è solo vostra, con i lettini accanto.</p></div>
+        <div class="cap"><h2 data-t="g4h">Il caminetto acceso.</h2><p data-t="g4p">La sera il fuoco, un buon vino e chiacchiere fino a tardi.</p></div>
+      </div>
+      <div class="day__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
@@ -236,28 +346,28 @@ dialog.pv::backdrop{background:#0d140cb8}
   <div class="w pos">
     <div>
       <span class="k rv" data-t="p0">Il posto</span>
-      <h2 class="rv" style="--d:1;margin-top:16px" data-t="p1">Nel cuore di Collalto, ma <i>tutta per voi.</i></h2>
+      <h2 class="mk" style="--d:1;margin-top:16px"><span data-t="p1">Nel cuore di Collalto, ma <i>tutta per voi.</i></span></h2>
       <p class="lead rv" style="--d:2" data-t="p2">Villa Sebastiana è nel centro del borgo di Collalto, in posizione riservata e panoramica, circondata dai vigneti storici del Prosecco, Patrimonio UNESCO. Qui regna la pace, lontano dal traffico e dai rumori della città.</p>
       <p class="lead rv" style="--d:3" data-t="p3">La villa, il giardino e la piscina sono a vostro uso esclusivo: una grande famiglia con bambini o gli amici di sempre. Di giorno in bicicletta tra i filari o per cantine, la sera davanti al caminetto.</p>
     </div>
     <div class="col" data-p>
-      <div class="ph a rv"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/2d531f79-db1b-4276-8e6e-7878934aa049.jpeg?im_w=1200" alt="Il borgo di Collalto con il campanile, tra i vigneti"></div>
-      <div class="ph b rv" style="--d:2"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/95491da1-b41f-49bc-ac3a-4e496f64031f.jpeg?im_w=960" alt="La villa tra gli alberi del giardino"></div>
-      <div class="ph c rv" style="--d:3"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/00ea52b6-7cd8-4407-bc59-6c4439cd68af.jpeg?im_w=480" alt="La villa e le colline"></div>
+      <div class="a"><div class="ph rv"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/2d531f79-db1b-4276-8e6e-7878934aa049.jpeg?im_w=1200" alt="Il borgo di Collalto con il campanile, tra i vigneti"></div></div>
+      <div class="b"><div class="ph rv" style="--d:2"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/95491da1-b41f-49bc-ac3a-4e496f64031f.jpeg?im_w=960" alt="La villa tra gli alberi del giardino"></div></div>
+      <div class="c"><div class="ph rv" style="--d:4"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/00ea52b6-7cd8-4407-bc59-6c4439cd68af.jpeg?im_w=480" alt="La villa e le colline"></div></div>
     </div>
   </div>
 </section>
 
 <section class="sec lt" id="accoglienza" style="padding-top:0">
   <div class="w wl">
-    <div class="ph rv"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/c398bc8c-a836-4304-b537-67401593d162.jpeg?im_w=1200" alt="Prosecco, affettati e formaggi sul tavolo in giardino, con le colline sullo sfondo"></div>
+    <div class="wl__ph" data-p><div class="ph rv"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/c398bc8c-a836-4304-b537-67401593d162.jpeg?im_w=1200" alt="Prosecco, affettati e formaggi sul tavolo in giardino, con le colline sullo sfondo"></div></div>
     <div>
       <span class="k rv" data-t="w0">L'accoglienza</span>
-      <h2 class="rv" style="--d:1;margin-top:16px" data-t="w1">Arrivate, e la tavola è <i>già pronta.</i></h2>
-      <div class="wl3 rv" style="--d:2">
-        <div><b data-t="w2">Il kit di benvenuto</b><span data-t="w3">Al vostro arrivo trovate affettati, formaggi e vino della zona.</span></div>
-        <div><b data-t="w4">Vi consigliamo noi</b><span data-t="w5">Ristoranti, cantine, visite e degustazioni: vi diciamo dove andare e vi aiutiamo a prenotare.</span></div>
-        <div><b data-t="w6">Prezzo riservato</b><span data-t="w7">Chi prenota direttamente con noi ha uno sconto rispetto ai portali. Ve lo comunichiamo insieme alla disponibilità.</span></div>
+      <h2 class="mk" style="--d:1;margin-top:16px"><span data-t="w1">Arrivate, e la tavola è <i>già pronta.</i></span></h2>
+      <div class="wl3">
+        <div class="rv" style="--d:2"><b data-t="w2">Il kit di benvenuto</b><span data-t="w3">Al vostro arrivo trovate affettati, formaggi e vino della zona.</span></div>
+        <div class="rv" style="--d:3"><b data-t="w4">Vi consigliamo noi</b><span data-t="w5">Ristoranti, cantine, visite e degustazioni: vi diciamo dove andare e vi aiutiamo a prenotare.</span></div>
+        <div class="rv" style="--d:4"><b data-t="w6">Prezzo riservato</b><span data-t="w7">Chi prenota direttamente con noi ha uno sconto rispetto ai portali. Ve lo comunichiamo insieme alla disponibilità.</span></div>
       </div>
     </div>
   </div>
@@ -267,32 +377,45 @@ dialog.pv::backdrop{background:#0d140cb8}
   <div class="w ev__g">
     <div>
       <span class="k rv" data-t="e0">In bici e in elettrico</span>
-      <h2 class="rv" style="--d:1;margin-top:16px" data-t="e1">Si parte in sella <i>dal cancello.</i></h2>
+      <h2 class="mk" style="--d:1;margin-top:16px"><span data-t="e1">Si parte in sella <i>dal cancello.</i></span></h2>
       <p class="lead rv" style="--d:2" data-t="e2">I giri tra le colline del Prosecco cominciano dalla villa: bici da corsa, e-bike, mountain bike e gravel. Al rientro le bici hanno il loro posto, e l'auto elettrica si ricarica in giardino.</p>
-      <ul class="rv" style="--d:3">
-        <li><svg viewBox="0 0 26 26"><path d="M3 22V10l10-7 10 7v12M9 22v-8h8v8"/></svg><span data-t="e3">Deposito bici al chiuso per 4 biciclette, più uno spazio esterno coperto per altre 8.</span></li>
-        <li><svg viewBox="0 0 26 26"><circle cx="6" cy="17" r="4"/><circle cx="20" cy="17" r="4"/><path d="M6 17l4-8h6l4 8M10 9l3 8M9 6h3"/></svg><span data-t="e4">Le e-bike si ricaricano in casa, alla normale presa di corrente, con il caricatore della vostra bici.</span></li>
-        <li><svg viewBox="0 0 26 26"><path d="M3 17V9h13v8M16 12h4l3 3v2H3M7 20a2 2 0 1 0 0-.1M19 20a2 2 0 1 0 0-.1"/></svg><span data-t="e5">Colonnina di ricarica in giardino per le auto elettriche, con parcheggio privato dentro la proprietà.</span></li>
-        <li><svg viewBox="0 0 26 26"><path d="M4 8h13v9H4zM17 11h3l3 3v3h-6M8 20a2 2 0 1 0 0-.1M19 20a2 2 0 1 0 0-.1"/></svg><span data-t="e8">Non avete la bici? I negozi di Valdobbiadene e Conegliano noleggiano e-bike, mountain bike e gravel e le consegnano in villa.</span></li>
-        <li><svg viewBox="0 0 26 26"><path d="M8 3h10l-1 8a4 4 0 0 1-8 0zM13 15v7M9 22h8"/></svg><span data-t="e9">Gli stessi negozi organizzano tour guidati sulle colline del Prosecco, con visita in cantina.</span></li>
+      <ul>
+        <li class="rv" style="--d:1"><svg viewBox="0 0 26 26"><path d="M3 22V10l10-7 10 7v12M9 22v-8h8v8"/></svg><span data-t="e3">Deposito bici al chiuso per 4 biciclette, più uno spazio esterno coperto per altre 8.</span></li>
+        <li class="rv" style="--d:2"><svg viewBox="0 0 26 26"><circle cx="6" cy="17" r="4"/><circle cx="20" cy="17" r="4"/><path d="M6 17l4-8h6l4 8M10 9l3 8M9 6h3"/></svg><span data-t="e4">Le e-bike si ricaricano in casa, alla normale presa di corrente, con il caricatore della vostra bici.</span></li>
+        <li class="rv" style="--d:3"><svg viewBox="0 0 26 26"><path d="M3 17V9h13v8M16 12h4l3 3v2H3M7 20a2 2 0 1 0 0-.1M19 20a2 2 0 1 0 0-.1"/></svg><span data-t="e5">Colonnina di ricarica in giardino per le auto elettriche, con parcheggio privato dentro la proprietà.</span></li>
+        <li class="rv" style="--d:4"><svg viewBox="0 0 26 26"><path d="M4 8h13v9H4zM17 11h3l3 3v3h-6M8 20a2 2 0 1 0 0-.1M19 20a2 2 0 1 0 0-.1"/></svg><span data-t="e8">Non avete la bici? I negozi di Valdobbiadene e Conegliano noleggiano e-bike, mountain bike e gravel e le consegnano in villa.</span></li>
+        <li class="rv" style="--d:5"><svg viewBox="0 0 26 26"><path d="M8 3h10l-1 8a4 4 0 0 1-8 0zM13 15v7M9 22h8"/></svg><span data-t="e9">Gli stessi negozi organizzano tour guidati sulle colline del Prosecco, con visita in cantina.</span></li>
       </ul>
     </div>
-    <div class="rv" style="--d:2">
-      <div class="chg" id="chg">
-        <svg viewBox="0 0 360 200" aria-hidden="true">
-          <rect x="18" y="38" width="62" height="132" rx="10" fill="none" stroke="#E6CC8A" stroke-width="2"/>
-          <rect x="30" y="52" width="38" height="26" rx="4" fill="#E6CC8A" opacity=".18"/>
-          <path class="bolt" d="M52 56l-10 14h8l-4 12 12-16h-8z" fill="#E6CC8A"/>
-          <path class="cab" d="M80 120c50 0 40 50 90 50s40-70 96-70" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
-          <rect x="262" y="72" width="80" height="56" rx="10" fill="none" stroke="#F1ECDD" stroke-width="2"/>
-          <rect x="342" y="90" width="7" height="20" rx="2" fill="#F1ECDD"/>
-          <rect class="bat" x="269" y="79" width="66" height="42" rx="5" fill="#C9A24B"/>
-        </svg>
-        <b data-t="e6">L'auto in carica, voi in piscina.</b>
-        <p data-t="e7">La colonnina è riservata alle auto. Potenza e tipo di presa: chiedeteci prima dell'arrivo.</p>
+    <div class="map" id="map" data-in>
+      <svg viewBox="0 0 520 330" role="img" aria-label="Schema: i giri in bici partono dalla villa; le bici a noleggio arrivano da Valdobbiadene e Conegliano">
+        <path class="hl" d="M0 70Q90 30 180 62T360 50T520 70M0 120Q110 84 220 112T420 100T520 118M0 250Q120 220 240 246T440 236T520 252M0 296Q130 270 260 292T520 286"/>
+        <path class="dv" id="dv1" d="M78 92C130 120 190 150 262 196"/>
+        <path class="dv" id="dv2" d="M446 118C400 140 340 164 282 196"/>
+        <path class="rt" id="rt" d="M272 204C232 168 176 150 150 190C124 232 186 276 250 268C330 258 408 262 420 214C430 172 364 150 318 168C296 177 282 190 272 204Z"/>
+        <g class="mv" id="mv"><circle r="6" fill="#E6CC8A"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion></circle>
+          <circle r="4" fill="#F1ECDD"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dv1"/></animateMotion></circle>
+          <circle r="4" fill="#F1ECDD"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#dv2"/></animateMotion></circle></g>
+        <circle class="pin" cx="78" cy="92" r="6"/><text x="50" y="72">Valdobbiadene</text>
+        <circle class="pin" cx="446" cy="118" r="6"/><text x="376" y="98">Conegliano</text>
+        <path class="vil" d="M272 182l18 15v19h-36v-19z"/><text x="298" y="204">Villa Sebastiana</text><text class="s" x="298" y="220">COLLALTO</text>
+      </svg>
+      <div class="lg"><span><i></i><b data-t="m1" style="font-weight:400">i giri in bici, dalla villa</b></span><span><i class="d"></i><b data-t="m2" style="font-weight:400">le bici a noleggio, consegnate qui</b></span><span data-t="m3">Schema non in scala.</span></div>
+      <div class="bk">
+        <div><b>4</b><span data-t="eb1">bici al chiuso</span><p id="bk4"></p></div>
+        <div><b>8</b><span data-t="eb2">bici al coperto</span><p id="bk8"></p></div>
       </div>
-      <div class="bk"><div><b>4</b><span data-t="eb1">bici al chiuso</span></div><div><b>8</b><span data-t="eb2">bici al coperto</span></div></div>
-      <div class="ph evph"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/c34b27f2-487f-47e5-8eaa-5489e856bf43.jpeg?im_w=960" alt="Un gruppo in e-bike sulle strade delle colline del Prosecco"></div>
+      <div class="chg">
+        <svg viewBox="0 0 360 200" aria-hidden="true">
+          <rect x="18" y="38" width="62" height="132" rx="10" fill="none" stroke="#E6CC8A" stroke-width="4"/>
+          <path class="bolt" d="M52 56l-14 20h11l-6 18 18-24h-11z" fill="#E6CC8A"/>
+          <path class="cab" d="M80 120c50 0 40 50 90 50s40-70 96-70" fill="none" stroke="#C9A24B" stroke-width="5" stroke-linecap="round"/>
+          <rect x="262" y="72" width="80" height="56" rx="10" fill="none" stroke="#F1ECDD" stroke-width="4"/>
+          <rect x="342" y="90" width="9" height="20" rx="2" fill="#F1ECDD"/>
+          <rect class="bat" x="271" y="81" width="62" height="38" rx="4" fill="#C9A24B"/>
+        </svg>
+        <div><b data-t="e6">L'auto in carica, voi in piscina.</b><span data-t="e7">La colonnina è riservata alle auto. Potenza e tipo di presa: chiedeteci prima dell'arrivo.</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -300,31 +423,46 @@ dialog.pv::backdrop{background:#0d140cb8}
 <section class="sec lt" id="casa">
   <div class="w">
     <span class="k rv" data-t="c0">La casa</span>
-    <h2 class="rv" style="--d:1;margin-top:16px" data-t="c1">Tre piani, un grande <i>tavolo.</i></h2>
-    <div class="tabs" role="tablist" id="tb"></div>
+    <h2 class="mk" style="--d:1;margin-top:16px"><span data-t="c1">Tre piani, un grande <i>tavolo.</i></span></h2>
+    <div class="tabs rv" style="--d:2" role="tablist" id="tb"></div>
     <div class="fl">
-      <div class="fl__ph" id="fp"><div class="ph"><img alt="" id="f1"></div><div class="ph"><img alt="" id="f2"></div><div class="ph"><img alt="" id="f3"></div></div>
-      <div aria-live="polite"><h3 id="fh"></h3><ul id="fu"></ul></div>
+      <div class="fl__ph rv" style="--d:3" id="fp"><div class="ph"><img alt="" id="f1"></div><div class="ph"><img alt="" id="f2"></div><div class="ph"><img alt="" id="f3"></div></div>
+      <div aria-live="polite">
+        <svg class="hs" id="hs" viewBox="0 0 300 190" aria-hidden="true">
+          <g data-f="3"><path class="z" d="M4 164h292v22H4z"/><path class="dec" d="M232 164v-26M232 138c-16 0-20-14-12-22 2-12 22-12 24 0 10 6 6 22-12 22M250 170h34v10h-34z"/></g>
+          <g data-f="0"><path class="z" d="M40 116h150v48H40z"/><path class="dec" d="M58 164v-30h20v30M104 128h22v18h-22zM146 128h22v18h-22z"/></g>
+          <g data-f="1"><path class="z" d="M40 68h150v48H40z"/><path class="dec" d="M58 82h22v18H58zM104 82h22v18h-22zM146 82h22v18h-22z"/></g>
+          <g data-f="2"><path class="z" d="M28 68L115 14l87 54z"/><path class="dec" d="M104 42h22v16h-22z"/></g>
+        </svg>
+        <h3 id="fh"></h3><ul id="fu"></ul>
+      </div>
     </div>
   </div>
-  <div class="gal" data-native aria-label="Fotografie" id="gal"></div>
+</section>
+
+<section class="gl lt" id="galleria">
+  <div class="gl__st">
+    <div class="w gl__h"><div><span class="k rv" data-t="gl0">La galleria</span><h2 class="mk" style="--d:1;margin-top:16px"><span data-t="gl1">Guardatela <i>con calma.</i></span></h2></div><p data-t="gl2">Toccate una foto per ingrandirla.</p></div>
+    <div class="gal" data-native aria-label="Fotografie" id="gal"></div>
+    <div class="gl__bar" aria-hidden="true"><i></i></div>
+  </div>
 </section>
 
 <section class="sec dk" id="prosecco" data-dark style="padding-bottom:clamp(40px,6vw,80px)">
   <div class="w">
     <span class="k rv" data-t="v0">Fuori dal cancello</span>
-    <h2 class="rv" style="--d:1;margin-top:16px" data-t="v1">Cantine la mattina, colline <i>in sella</i> il pomeriggio.</h2>
+    <h2 class="mk" style="--d:1;margin-top:16px"><span data-t="v1">Cantine la mattina, colline <i>in sella</i> il pomeriggio.</span></h2>
     <div class="duo">
-      <article class="cardp rv"><div class="ph"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/529b1f59-4813-4a25-9bb4-ae1a9f97dd7c.jpeg?im_w=960" alt="Una degustazione in una cantina del Prosecco"></div><div><h3 data-t="v2">Le cantine del Prosecco</h3><p data-t="v3">Siete a pochissimi minuti da piccoli produttori artigianali e grandi etichette. Vi consigliamo noi i migliori per visite e degustazioni. E in casa c'è la cantina, per un brindisi privato prima di cena.</p></div></article>
-      <article class="cardp rv" style="--d:2"><div class="ph"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/a4fe0a2a-0518-46a4-a9b2-6da528130029.jpeg?im_w=960" alt="Due ciclisti tra i filari in autunno"></div><div><h3 data-t="v4">In bici tra le colline UNESCO</h3><p data-t="v5">Strade panoramiche, borghi antichi e saliscendi tra i filari, partendo direttamente dalla villa. Con la vostra bici, o con una a noleggio consegnata qui.</p></div></article>
+      <article class="cardp rv" data-p><img loading="lazy" src="https://a0.muscache.com/im/pictures/miso/Hosting-26103444/original/ef2be224-d85e-4d67-8b51-d1eddee5ad63.jpeg?im_w=960" alt="La cantina della villa"><div><h3 data-t="v2">Le cantine del Prosecco</h3><p data-t="v3">Siete a pochissimi minuti da piccoli produttori artigianali e grandi etichette. Vi consigliamo noi i migliori per visite e degustazioni. E in casa c'è la cantina, per un brindisi privato prima di cena.</p></div></article>
+      <article class="cardp rv" data-p style="--d:2"><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-26103444/original/a4fe0a2a-0518-46a4-a9b2-6da528130029.jpeg?im_w=960" alt="Due ciclisti tra i filari in autunno"><div><h3 data-t="v4">In bici tra le colline UNESCO</h3><p data-t="v5">Strade panoramiche, borghi antichi e saliscendi tra i filari, partendo direttamente dalla villa. Con la vostra bici, o con una a noleggio consegnata qui.</p></div></article>
     </div>
     <div class="dist" id="dove" data-in>
       <ol>
-        <li style="--d:0"><b>4 km</b><span data-t="d1">supermercati, negozi, ristoranti</span></li>
-        <li style="--d:1"><b>30′</b><span data-t="d2">Treviso</span></li>
-        <li style="--d:2"><b>50′</b><span data-t="d3">Venezia</span></li>
-        <li style="--d:3"><b>1 h 40</b><span data-t="d4">Cortina e le Dolomiti</span></li>
-        <li style="--d:4"><b>0 m</b><span data-t="d5">i vigneti: sono intorno alla casa</span></li>
+        <li style="--d:0"><b>0 m</b><span data-t="d5">i vigneti: sono intorno alla casa</span></li>
+        <li style="--d:1"><b>4 km</b><span data-t="d1">supermercati, negozi, ristoranti</span></li>
+        <li style="--d:2"><b>30′</b><span data-t="d2">Treviso</span></li>
+        <li style="--d:3"><b>50′</b><span data-t="d3">Venezia</span></li>
+        <li style="--d:4"><b>1 h 40</b><span data-t="d4">Cortina e le Dolomiti</span></li>
       </ol>
     </div>
   </div>
@@ -334,7 +472,7 @@ dialog.pv::backdrop{background:#0d140cb8}
   <div class="w rq">
     <div>
       <span class="k rv" data-t="r0">Prenotazione diretta</span>
-      <h2 class="rv" style="--d:1;margin-top:16px" data-t="r1">Scriveteci le date. Vi rispondiamo <i>noi.</i></h2>
+      <h2 class="mk" style="--d:1;margin-top:16px"><span data-t="r1">Scriveteci le date. Vi rispondiamo <i>noi.</i></span></h2>
       <p class="lead rv" style="--d:2" data-t="r2">La richiesta arriva direttamente alla proprietà, su WhatsApp o per email. Vi confermiamo disponibilità e prezzo in giornata.</p>
       <p class="rdir rv" style="--d:3" data-t="r4">Prezzo riservato a chi prenota qui, senza le commissioni dei portali.</p>
       <div class="rat rv" style="--d:3"><b>4,9</b><span data-t="r3">su 5, da 48 recensioni degli ospiti su Airbnb. Host da 8 anni.</span></div>
@@ -357,19 +495,20 @@ dialog.pv::backdrop{background:#0d140cb8}
 <section class="sec lt" style="padding-block:clamp(56px,7vw,100px)">
   <div class="w">
     <span class="k rv" data-t="s0">Da sapere prima</span>
-    <div class="nb rv" style="--d:1">
-      <div><b data-t="s1">Auto consigliata</b><span data-t="s2">La zona non è servita dai mezzi pubblici e i servizi sono a circa 4 km.</span></div>
-      <div><b data-t="s3">Piscina d'estate</b><span data-t="s4">Fuori terra, a uso esclusivo. La montiamo nei mesi caldi, su richiesta: ditecelo quando prenotate.</span></div>
-      <div><b data-t="s5">Caminetto</b><span data-t="s6">La scorta iniziale di legna è compresa nel prezzo.</span></div>
-      <div><b data-t="s7">Pulizie finali</b><span data-t="s8">130 €, da pagare in contanti all'arrivo.</span></div>
-      <div><b data-t="s9">Famiglie</b><span data-t="s10">Casa adatta ai bambini, con ampi spazi verdi sicuri dove giocare.</span></div>
+    <div class="nb">
+      <div class="rv" style="--d:1"><b data-t="s1">Auto consigliata</b><span data-t="s2">La zona non è servita dai mezzi pubblici e i servizi sono a circa 4 km.</span></div>
+      <div class="rv" style="--d:2"><b data-t="s3">Piscina d'estate</b><span data-t="s4">Fuori terra, a uso esclusivo. La montiamo nei mesi caldi, su richiesta: ditecelo quando prenotate.</span></div>
+      <div class="rv" style="--d:3"><b data-t="s5">Caminetto</b><span data-t="s6">La scorta iniziale di legna è compresa nel prezzo.</span></div>
+      <div class="rv" style="--d:4"><b data-t="s7">Pulizie finali</b><span data-t="s8">130 €, da pagare in contanti all'arrivo.</span></div>
+      <div class="rv" style="--d:5"><b data-t="s9">Famiglie</b><span data-t="s10">Casa adatta ai bambini, con ampi spazi verdi sicuri dove giocare.</span></div>
     </div>
   </div>
 </section>
 </main>
 <footer class="ft"><div class="w"><span>Villa Sebastiana · Collalto di Susegana (TV)</span><span>CIN IT026083C28SUFWDDV</span><button type="button" class="lk" data-pv data-t="fp">Privacy e cookie</button></div></footer>
 <div class="ck" id="ck" hidden><p data-t="ck1">Questo sito usa solo cookie tecnici, necessari per farlo funzionare e per ricordare la lingua. Niente statistiche né pubblicità.</p><button type="button" class="btn o" data-pv data-t="ck3">Privacy e cookie</button><button type="button" class="btn g" id="ckOk" data-t="ck2">Va bene</button></div>
-<dialog class="pv" id="pv"><div class="pv__in"><h2 id="pvT"></h2><dl id="pvL"></dl><button type="button" class="btn d" id="pvX"></button></div></dialog>
+<dialog class="pv" id="pv" data-native><div class="pv__in"><h2 id="pvT"></h2><dl id="pvL"></dl><button type="button" class="btn d" id="pvX"></button></div></dialog>
+<dialog class="lb" id="lb" data-native><div class="lb__in"><img alt="" id="lbI"><button type="button" class="x" id="lbX" aria-label="Chiudi">×</button><button type="button" class="pv" id="lbP" aria-label="Foto precedente">‹</button><button type="button" class="nx" id="lbN" aria-label="Foto successiva">›</button><small id="lbC"></small></div></dialog>
 <div class="mb"><a class="btn g" href="#richiesta" data-t="cta">Chiedi disponibilità</a></div>
 
 <aside class="u-end">
@@ -378,8 +517,8 @@ dialog.pv::backdrop{background:#0d140cb8}
     <h2>La pagina della villa, per farsi scrivere direttamente.</h2>
     <ul>
       <li><b>Tre lingue, scritte bene</b>Italiano, inglese e tedesco curati a mano. La pagina si apre nella lingua dell'ospite.</li>
-      <li><b>Richiesta diretta</b>Date, ospiti e note arrivano su WhatsApp o per email, già scritti nella lingua di chi prenota.</li>
-      <li><b>Con i vostri appunti</b>Deposito bici, noleggio con consegna in villa, kit di benvenuto, telefono nella richiesta, sconto per chi prenota diretto.</li>
+      <li><b>Richiesta diretta</b>Date, ospiti, telefono e note arrivano su WhatsApp o per email, già scritti nella lingua di chi prenota.</li>
+      <li><b>Con i vostri appunti</b>Deposito bici, noleggio con consegna in villa, kit di benvenuto, sconto per chi prenota diretto, privacy e cookie.</li>
       <li><b>Sul vostro indirizzo</b>Un dominio vostro da mettere su Instagram, nei biglietti e nelle risposte agli ospiti che tornano.</li>
     </ul>
     <div class="u-end__f"><span>Anteprima preparata da Umbra per Villa Sebastiana. Fotografie dell'annuncio, usate con il vostro permesso.</span><a href="https://umbragency.it">umbragency.it</a></div>
@@ -424,6 +563,7 @@ dialog.pv::backdrop{background:#0d140cb8}
     r0:'Book direct',r1:'Send us your dates. <i>We</i> answer.',r2:'Your request goes straight to the owners, on WhatsApp or by email. We confirm availability and price the same day.',r4:'A reserved price for guests who book here, without booking-site fees.',r3:'out of 5, from 48 guest reviews on Airbnb. Hosting for 8 years.',
     q1:'Arrival',q2:'Departure',q3:'Guests',q4:'Your name',q7:'Phone',q5:'Anything we should know? (bikes, electric car, pool, children…)',q6:'Your message opens ready to send: you read it and send it yourself.',q8:'By sending the request you give us your details only so that we can reply. <button type="button" class="lk" data-pv>Privacy notice</button>',
     s0:'Good to know',s1:'A car is recommended',s2:'There is no public transport nearby, and shops and services are about 4 km away.',s3:'Summer pool',s4:'Above ground, for your group only. We set it up in the warm months, on request: tell us when you book.',s5:'Fireplace',s6:'The first supply of firewood is included in the price.',s7:'Final cleaning',s8:'€130, paid in cash on arrival.',s9:'Families',s10:'A child-friendly house, with large, safe green spaces to play in.',
+    g0:'A day at Villa Sebastiana',g1h:'Off by bike, from the gate.',g1p:'In the morning you ride out between the vines, straight from the villa.',g2h:'A glass at the winery.',g2p:'Minutes away: small family producers and famous Prosecco labels.',g3h:'A swim and some sun in the garden.',g3p:'In summer the pool is yours alone, with sun loungers beside it.',g4h:'The fireplace, lit.',g4p:'In the evening: the fire, a good wine and talk until late.',m1:'bike rides, from the villa',m2:'rental bikes, delivered here',m3:'Not to scale.',gl0:'The gallery',gl1:'Take your <i>time.</i>',gl2:'Tap a photo to enlarge it.',
     fp:'Privacy & cookies',ck1:'This site uses only technical cookies, needed to make it work and to remember your language. No statistics, no advertising.',ck2:'OK',ck3:'Privacy & cookies'},
    de:{n1:'Das Haus',n2:'Fahrrad & Elektroauto',n3:'Prosecco & Weingüter',n4:'Lage',cta:'Verfügbarkeit anfragen',cta2:'Das Haus ansehen',
     h0:'Collalto di Susegana · UNESCO-Hügel des Prosecco',h1a:'Eine Villa ganz für Sie allein,',h1b:'mitten in den <i>Weinbergen</i> des Prosecco.',h2:'Ein Glas Prosecco, das Lachen der Freunde und die UNESCO-Hügel, die bei Sonnenuntergang golden leuchten. Elf Schlafplätze, Pool im Sommer, Kamin und Weinkeller.',hd:'Wer hier direkt bei uns bucht, erhält einen Vorzugspreis.',
@@ -437,6 +577,7 @@ dialog.pv::backdrop{background:#0d140cb8}
     r0:'Direkt buchen',r1:'Schreiben Sie uns Ihre Daten. <i>Wir</i> antworten.',r2:'Ihre Anfrage geht direkt an die Gastgeber, per WhatsApp oder E-Mail. Verfügbarkeit und Preis bestätigen wir noch am selben Tag.',r4:'Vorzugspreis für alle, die hier buchen, ohne Portalgebühren.',r3:'von 5, aus 48 Gästebewertungen auf Airbnb. Gastgeber seit 8 Jahren.',
     q1:'Anreise',q2:'Abreise',q3:'Gäste',q4:'Ihr Name',q7:'Telefon',q5:'Was sollten wir wissen? (Fahrräder, Elektroauto, Pool, Kinder…)',q6:'Die Nachricht öffnet sich fertig formuliert: Sie lesen sie und senden sie selbst ab.',q8:'Mit der Anfrage geben Sie uns Ihre Daten nur, damit wir Ihnen antworten können. <button type="button" class="lk" data-pv>Datenschutzhinweis</button>',
     s0:'Gut zu wissen',s1:'Auto empfohlen',s2:'Es gibt keine öffentlichen Verkehrsmittel, Geschäfte und Restaurants sind etwa 4 km entfernt.',s3:'Pool im Sommer',s4:'Aufstellpool, nur für Ihre Gruppe. Wir bauen ihn in den warmen Monaten auf Wunsch auf: Bitte sagen Sie es uns bei der Buchung.',s5:'Kamin',s6:'Der erste Holzvorrat ist im Preis inbegriffen.',s7:'Endreinigung',s8:'130 €, bar bei der Ankunft zu zahlen.',s9:'Familien',s10:'Ein kinderfreundliches Haus mit großen, sicheren Grünflächen zum Spielen.',
+    g0:'Ein Tag in der Villa Sebastiana',g1h:'Im Sattel, direkt ab dem Tor.',g1p:'Morgens geht es mit dem Rad durch die Reben, direkt von der Villa aus.',g2h:'Ein Glas im Weingut.',g2p:'Nur wenige Minuten entfernt: kleine Familienbetriebe und große Namen des Prosecco.',g3h:'Baden und Sonne im Garten.',g3p:'Im Sommer gehört der Pool Ihnen allein, mit Liegen daneben.',g4h:'Der Kamin brennt.',g4p:'Abends das Feuer, ein guter Wein und Gespräche bis spät.',m1:'Radtouren, direkt ab der Villa',m2:'Leihräder, hierher geliefert',m3:'Nicht maßstabsgetreu.',gl0:'Die Galerie',gl1:'Schauen Sie <i>in Ruhe.</i>',gl2:'Tippen Sie auf ein Foto, um es zu vergrößern.',
     fp:'Datenschutz & Cookies',ck1:'Diese Website verwendet nur technisch notwendige Cookies, damit sie funktioniert und sich Ihre Sprache merkt. Keine Statistik, keine Werbung.',ck2:'In Ordnung',ck3:'Datenschutz & Cookies'}};
   T.it={};Q('[data-t]').forEach(function(e){T.it[e.getAttribute('data-t')]=e.innerHTML});
   var M={it:{g:['ospite','ospiti'],n:['notte','notti'],hi:'Buongiorno! Vorrei sapere se Villa Sebastiana è disponibile.',a:'Arrivo',b:'Partenza',o:'Ospiti',nm:'Nome',ph:'Telefono',no:'Note',th:'Grazie!',sub:'Richiesta di disponibilità · Villa Sebastiana',pick:'Scegliete le date per vedere il riepilogo.',dd:'date da definire'},
@@ -448,15 +589,46 @@ dialog.pv::backdrop{background:#0d140cb8}
     de:['Datenschutz & Cookies','Schließen',[['Verantwortlicher','Villa Sebastiana, Collalto di Susegana (TV), Italien. Die vollständigen Angaben der Eigentümer werden mit der Veröffentlichung ergänzt.'],['Welche Daten','Das, was Sie in der Anfrage schreiben: Name, Telefon, Daten und Hinweise. Sie senden sie selbst, über Ihr WhatsApp oder Ihre E-Mail: Diese Website speichert sie nicht.'],['Wozu','Nur, um Ihre Verfügbarkeitsanfrage zu beantworten. Wir verwenden sie nicht für Werbung und geben sie an niemanden weiter.'],['Cookies','Nur technisch notwendige: die gewählte Sprache und Ihre Antwort auf diesen Hinweis. Keine Statistik- oder Profiling-Cookies. Die Fotos werden von den Servern von Airbnb geladen.'],['Ihre Rechte','Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie den Eigentümern schreiben.']]]};
   var L='it',fl=0;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
-  Q('.rv').forEach(function(e){io.observe(e)});
+  Q('.rv,.mk').forEach(function(e){io.observe(e)});
 
   /* galleria: le migliori dell'annuncio, senza i bagni */
-  ['42b071d7-48ed-48f0-b2cf-d187f67b62ac','d5eefd26-0d46-4a70-bfe6-97455898f6d1','f15cef65-69a4-40d2-b35f-6e4c38542a3b','9b60faad-3def-467b-a520-efbb0977b509','60882401-cbf6-47fd-aeb6-8b5c1fbb6632','ef2be224-d85e-4d67-8b51-d1eddee5ad63','0cb73701-f182-42a3-9a4e-ff9139675730','6a865137-2d65-4071-a9e8-be991e2f52ae','35cf1b21-eaa0-43e9-b1d1-6954a149a358','66ad1cbd-0c7c-41cf-b734-052f25e48031','72d692f3-eac6-4a62-9ca2-2893760e37ff','2882a6ea-0b32-4b29-9cbb-5c98a3d34645','7391b2e4-fd86-470b-a198-a6ab13ad9e78','773f7eb9-4bf7-4e95-bdc7-c62c24a3e114'].forEach(function(id){
-    var f=d.createElement('div');f.className='ph';f.innerHTML='<img loading="lazy" alt="" src="'+P(id,720)+'">';$('gal').appendChild(f)});
+  var LB=['42b071d7-48ed-48f0-b2cf-d187f67b62ac','d5eefd26-0d46-4a70-bfe6-97455898f6d1','f15cef65-69a4-40d2-b35f-6e4c38542a3b','9b60faad-3def-467b-a520-efbb0977b509','60882401-cbf6-47fd-aeb6-8b5c1fbb6632','ef2be224-d85e-4d67-8b51-d1eddee5ad63','0cb73701-f182-42a3-9a4e-ff9139675730','6a865137-2d65-4071-a9e8-be991e2f52ae','35cf1b21-eaa0-43e9-b1d1-6954a149a358','66ad1cbd-0c7c-41cf-b734-052f25e48031','72d692f3-eac6-4a62-9ca2-2893760e37ff','2882a6ea-0b32-4b29-9cbb-5c98a3d34645','7391b2e4-fd86-470b-a198-a6ab13ad9e78','773f7eb9-4bf7-4e95-bdc7-c62c24a3e114'],TALL='d5eefd26|72d692f3|60882401|6a865137|773f7eb9';
+  var gal=$('gal'),gl=$('galleria'),lb=$('lb'),li=0;
+  LB.forEach(function(id,i){var f=d.createElement('button');f.type='button';f.setAttribute('data-i',i);f.setAttribute('aria-label','Foto '+(i+1));if(TALL.indexOf(id.slice(0,8))>=0)f.className='p';f.innerHTML='<img loading="lazy" alt="" src="'+P(id,720)+'">';gal.appendChild(f)});
+  function lbShow(i){li=(i+LB.length)%LB.length;$('lbI').src=P(LB[li],1200);$('lbC').textContent=(li+1)+' / '+LB.length}
+  gal.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lbShow(+b.getAttribute('data-i'));if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+  function lbClose(){if(lb.close)lb.close();else lb.removeAttribute('open')}
+  $('lbX').onclick=lbClose;$('lbP').onclick=function(){lbShow(li-1)};$('lbN').onclick=function(){lbShow(li+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.className==='lb__in')lbClose()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1)});
+  var tx0=null;lb.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx0===null)return;var dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>44)lbShow(li+(dx<0?1:-1))});
+  /* su computer la galleria scorre di lato mentre si scende */
+  function glSize(){var pin=U.fine&&!U.reduce&&innerWidth>=900;gl.classList.toggle('pin',pin);if(pin)gl.style.setProperty('--ex',Math.max(0,gal.scrollWidth-innerWidth+40)+'px');else gl.style.removeProperty('--ex')}
+  glSize();addEventListener('resize',glSize);addEventListener('load',glSize);U.pin(gl,function(){});
+
+  /* la barra in alto dice a che punto siete */
+  U.onScroll(function(y){$('bar').style.setProperty('--sp',(y/Math.max(1,d.documentElement.scrollHeight-innerHeight)).toFixed(4))});
+
+  /* una giornata: la pagina resta ferma, il sole attraversa il cielo e cambiano foto, ora e didascalia */
+  var dimg=Q('.day__ph img'),caps=Q('.cap'),dots=Q('.day__dots i'),TINT=['#8fc4e8','#fff0b8','#f2a94d','#22305c'],cur=-1,sun=$('sun');
+  U.pin($('giornata'),function(t){var i=Math.min(3,Math.floor(t*4));
+    if(i!==cur){cur=i;dimg.forEach(function(m,k){m.classList.toggle('on',k===i)});caps.forEach(function(c,k){c.classList.toggle('on',k===i)});$('tint').style.background=TINT[i]}
+    dots.forEach(function(o,k){o.style.setProperty('--f',U.clamp(t*4-k,0,1).toFixed(3))});
+    sun.style.left=(4+92*t).toFixed(2)+'%';sun.style.top=((280-800*t*(1-t))/3).toFixed(2)+'%';sun.classList.toggle('moon',t>.8);
+    var m=Math.round((510+t*780)/5)*5;$('clk').textContent=Math.floor(m/60)+':'+(m%60<10?'0':'')+m%60});
+
+  /* le bici del deposito si accendono una alla volta */
+  var BI='<svg viewBox="0 0 26 18"><circle cx="5" cy="13" r="4"/><circle cx="21" cy="13" r="4"/><path d="M5 13l5-9h7l4 9M10 4l4 9M9 2h3"/></svg>';
+  function bikes(id,n,o){var h='';for(var k=0;k<n;k++)h+=BI.replace('<svg','<svg style="--n:'+(k+o)+'"');$(id).innerHTML=h}
+  bikes('bk4',4,0);bikes('bk8',8,4);
+  if(U.reduce){var mv=$('mv');if(mv)mv.parentNode.removeChild(mv)}
 
   /* i piani */
   F.forEach(function(f,i){var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.onclick=function(){fl=i;floor(true)};$('tb').appendChild(b)});
+  Q('#hs g').forEach(function(g){g.addEventListener('click',function(){fl=+g.getAttribute('data-f');floor(true)})});
   function floor(anim){var f=F[fl],x=f[L];[].forEach.call($('tb').children,function(b,i){b.textContent=F[i][L][0];b.setAttribute('aria-selected',i===fl)});
+    Q('#hs g').forEach(function(g){g.classList.toggle('on',+g.getAttribute('data-f')===fl)});
     $('fh').textContent=x[1];$('fu').innerHTML=x[2].map(function(t){return '<li>'+t+'</li>'}).join('');
     function set(){['f1','f2','f3'].forEach(function(id,k){$(id).src=P(f.p[k],k?720:1200)});$('fp').classList.remove('sw')}
     if(anim){$('fp').classList.add('sw');setTimeout(set,320)}else set()}
@@ -478,7 +650,7 @@ dialog.pv::backdrop{background:#0d140cb8}
   $('pvX').onclick=function(){var dg=$('pv');if(dg.close)dg.close();else dg.removeAttribute('open')};
   $('pv').addEventListener('click',function(e){if(e.target===this&&this.close)this.close()});
   var seen=false;try{seen=localStorage.getItem('vs-ck')==='1'}catch(e){}
-  if(!seen)setTimeout(function(){$('ck').hidden=false},2600);
+  if(!seen){var ckShow=function(){setTimeout(function(){$('ck').hidden=false},2200)};if(d.documentElement.classList.contains('u3d'))addEventListener('umbra:intro-end',ckShow);else ckShow()}
   $('ckOk').onclick=function(){$('ck').hidden=true;try{localStorage.setItem('vs-ck','1')}catch(e){}};
 
   /* lingua: dall'indirizzo, poi dal browser */
