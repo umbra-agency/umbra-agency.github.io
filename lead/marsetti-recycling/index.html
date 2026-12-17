@@ -2,238 +2,526 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Marsetti Recycling · Un'auto entra, quaranta ricambi vanno online</title>
+<title>Marsetti Recycling · Dal pezzo smontato all'annuncio, in un minuto</title>
+<meta property="og:title" content="Marsetti Recycling · Dal pezzo smontato all'annuncio, in un minuto">
+<meta property="og:description" content="Toccate un pezzo dell'auto, fate sei foto dal telefono e l'annuncio è pronto per sito, Subito ed eBay. Provatelo: funziona.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/marsetti-recycling/og.jpg">
+<meta name="theme-color" content="#1F2428">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../lib/u2.css">
 <style>
 @font-face{font-family:SpaceG;src:url(../lib/fonts/space-grotesk-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Onest;src:url(../lib/fonts/onest-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 :root{
-  /* acciaio, il bianco del banco foto, il cartellino arancio del ricambio, il verde del riciclo */
-  --acc:#24282C; --acc2:#33393F; --banco:#F1F1EE; --cart:#FF8A1F; --ric:#2F8F5B; --riga:#24282c22;
-  --g:SpaceG,system-ui,sans-serif; --o:Onest,system-ui,sans-serif; --pad:clamp(16px,4vw,60px);
+  /* l'officina: acciaio, il bianco del banco foto, il cartellino arancio del ricambio, il verde del riciclo */
+  --acc:#1F2428;--acc2:#2A3137;--acc3:#39424A;--banco:#F1F1EE;--carta:#fff;--cart:#FF8A1F;--cart2:#FFB067;--ric:#2F8F5B;--ricbg:#E2F2E9;--riga:#1f242822;--mut:#667079;
+  --g:SpaceG,system-ui,sans-serif;--o:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(16px,4vw,56px);--r:14px;
 }
-body{font:400 16px/1.6 var(--o);color:var(--acc);background:var(--banco)}
-h1,h2,h3{font-family:var(--g);font-weight:700;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cart);outline-offset:3px}
-.wrap{padding-inline:var(--pad);max-width:1400px;margin-inline:auto}
+html{scroll-padding-top:16px}
+[hidden]{display:none!important}
+body{font:400 16.5px/1.55 var(--o);color:var(--acc);background:var(--banco)}
+h1,h2,h3{font-family:var(--g);font-weight:700;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,76px)}
+p{text-wrap:pretty}
+button,select,input{cursor:pointer}
+input[type=text],input[type=number]{cursor:text}
+:focus-visible{outline:3px solid var(--cart);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
+.sub{max-width:60ch;font-size:clamp(16.5px,1.4vw,19px);color:var(--mut);margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 15.5px/1 var(--o);text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.c{background:var(--cart);color:var(--acc)}
+.btn.w{background:#fff;color:var(--acc)}
+.btn.l{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.35;cursor:default}
 
-/* ---------- l'auto esplosa ---------- */
-.top{background:var(--acc);color:#fff;padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
-.top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:22px 22px}
-.bar{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
+/* ---------- il piazzale: l'auto che si apre ---------- */
+.top{background:var(--acc);color:#fff;position:relative;padding-bottom:clamp(30px,5vw,64px)}
+.top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff12 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--pad);max-width:1360px;margin-inline:auto}
 .bar b{font:700 20px/1 var(--g);letter-spacing:-.02em}
 .bar b span{color:var(--cart)}
-.bar a{color:var(--acc);background:var(--cart);font-weight:700;font-size:14px;padding:10px 16px;border-radius:4px;text-decoration:none}
-.tt{position:relative;padding:clamp(10px,2vw,30px) var(--pad) 10px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
-.tt h1{font-size:clamp(40px,5.6vw,92px);margin:0;max-width:15ch}
-.tt h1 em{font-style:normal;color:var(--cart)}
-.cnt{text-align:right}
-.cnt b{display:block;font:700 clamp(56px,7vw,110px)/1 var(--g);font-variant-numeric:tabular-nums}
-.cnt span{font-size:14px;opacity:.75}
-.ex{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:clamp(16px,3vw,40px);padding:0 var(--pad);align-items:start}
-.ex svg{width:100%;height:auto;display:block}
-.pz{cursor:pointer;outline:none}
-.pz .s{fill:#3D454C;stroke:#ffffff59;stroke-width:1.5;transition:fill .25s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.pz:hover .s,.pz:focus-visible .s{fill:#4E5861}
-.pz.sel .s{fill:var(--cart);stroke:#fff}
-.pz.done .s{fill:var(--ric)}
-.pz text{font:600 12px var(--o);fill:#ffffffb3;pointer-events:none}
-.lead{color:#fff;opacity:.85;font-size:15px;margin:0 0 10px}
-/* la scheda */
-.card{background:#fff;color:var(--acc);border-radius:10px;overflow:hidden;position:sticky;top:16px}
-.card__h{background:var(--cart);padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.card__h b{font:700 22px/1.05 var(--g)}
-.card__h span{font:600 13px var(--o);white-space:nowrap}
-.card__b{padding:16px 18px 18px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
-.shots button{aspect-ratio:1;border:1.5px dashed #24282c40;border-radius:6px;background:#f6f6f3;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;text-align:center}
-.shots button svg{width:28px;height:28px}
-.shots button.ok{border-style:solid;border-color:var(--ric);background:#2f8f5b14;color:var(--ric)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0 0 14px}
-.kv dt{opacity:.6}
-.kv dd{margin:0;font-weight:600}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.badges span{font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:#24282c10}
-.badges span.g{background:var(--ric);color:#fff}
-.pub{width:100%;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;padding:13px;cursor:pointer}
-.pub[disabled]{opacity:.35;cursor:default}
-.pub.done{background:var(--ric)}
+.bar nav{display:flex;gap:4px;align-items:center}
+.bar nav a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;padding:9px 12px;border-radius:8px}
+.bar nav a:hover{background:#ffffff14}
+.bar nav a.p{background:var(--cart);color:var(--acc)}
+.tt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 30px;align-items:end;padding-top:clamp(8px,2vw,26px)}
+.tt h1{font-size:clamp(32px,4.7vw,70px)}
+.tt h1 span{display:block}
+.tt h1 .q{color:var(--cart)}
+.cnt{text-align:right;white-space:nowrap}
+.cnt b{display:block;font:700 clamp(46px,6vw,92px)/1 var(--g);font-variant-numeric:tabular-nums}
+.cnt b small{font-size:.36em;color:#ffffff8c;letter-spacing:0}
+.cnt>span{font-size:14px;color:#ffffffb3}
+.lead{position:relative;color:#ffffffc7;max-width:62ch;margin-top:14px;font-size:clamp(16px,1.3vw,18.5px)}
+.st{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:clamp(14px,2.4vw,34px);margin-top:clamp(18px,2.6vw,30px);align-items:start}
+.st>*{min-width:0}
+.view{position:relative;border:1px solid #ffffff24;border-radius:var(--r);background:radial-gradient(120% 90% at 50% 20%,#2f373e,#1a1e22);overflow:hidden}
+.view canvas{display:block;width:100%;height:clamp(380px,56vw,640px);touch-action:pan-y;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.nogl .view canvas{display:none}
+.nogl .view::after{content:"La vista 3D non è disponibile su questo dispositivo: scegliete un pezzo dall'elenco qui sotto.";display:block;padding:40px 20px;color:#ffffffb3;text-align:center}
+.view__c{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.view__h{position:absolute;right:12px;top:12px;font-size:12.5px;color:#ffffff99;background:#00000059;border-radius:99px;padding:5px 11px;pointer-events:none}
+.tagl{position:absolute;left:0;top:0;transform:translate(-50%,-135%);background:var(--cart);color:var(--acc);font:700 13px/1.15 var(--g);padding:7px 10px 7px 22px;border-radius:5px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 18px -8px #000c;opacity:0;transition:opacity .25s}
+.tagl::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--acc)}
+.tagl::after{content:"";position:absolute;left:50%;bottom:-18px;width:1.5px;height:18px;background:var(--cart)}
+.tagl small{display:block;font:500 11px var(--o);opacity:.75}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 12px;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000;border-top:1px solid #ffffff1f}
+.chips button{flex:none;border:1px solid #ffffff33;background:none;color:#fff;border-radius:99px;padding:8px 13px;font:600 13.5px/1 var(--o);white-space:nowrap;display:flex;gap:7px;align-items:center}
+.chips button i{width:8px;height:8px;border-radius:50%;background:#ffffff55}
+.chips button[aria-pressed=true]{background:var(--cart);border-color:var(--cart);color:var(--acc)}
+.chips button[aria-pressed=true] i{background:var(--acc)}
+.chips button.dn i{background:#6fd6a0}
+.chips button.dn{border-color:#6fd6a066}
 
-/* ---------- la postazione ---------- */
-.pos{padding-block:clamp(70px,9vw,130px)}
-.pos__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.pos h2{font-size:clamp(40px,5vw,80px);margin:0 0 18px}
-.pos p{font-size:clamp(16.5px,1.4vw,19px);margin:0 0 14px;max-width:50ch}
-.pos ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:p}
-.pos li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--riga);font-size:15.5px}
-.pos li::before{content:counter(p);font:700 22px/1 var(--g);color:var(--cart)}
-.pos svg{width:100%;height:auto;display:block;background:#fff;border-radius:12px}
+/* la scheda del ricambio */
+.card{background:var(--carta);color:var(--acc);border-radius:var(--r);overflow:hidden}
+.card__h{background:var(--cart);padding:14px 16px 13px 44px;position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.card__h::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--acc)}
+.card__h b{font:700 clamp(19px,1.7vw,23px)/1.05 var(--g);letter-spacing:-.02em;display:block}
+.card__h small{font-size:13px;font-weight:600;display:block;margin-top:3px}
+.tm{font:700 21px/1 var(--g);font-variant-numeric:tabular-nums;background:var(--acc);color:#fff;border-radius:6px;padding:7px 9px;white-space:nowrap}
+.tm.go{background:#fff;color:var(--acc)}
+.tm.ok{background:var(--ric)}
+.blk{padding:14px 16px;border-top:1px solid var(--riga)}
+.blk:first-of-type{border-top:0}
+.blk h3{font-size:16px;letter-spacing:-.01em;display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.blk h3 i{font-style:normal;width:23px;height:23px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px/23px var(--g);text-align:center;flex:none}
+.blk h3 span{margin-left:auto;font:600 12.5px var(--o);color:var(--mut)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.shots button{position:relative;aspect-ratio:1;border:1.5px dashed #1f242840;border-radius:8px;background:#f6f6f3;color:var(--acc);font:600 12px/1.2 var(--o);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px;overflow:hidden}
+.shots button svg{width:26px;height:26px}
+.shots button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shots button.ok{border:1.5px solid var(--ric)}
+.shots button.ok::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ric);color:#fff;font:700 11px/18px var(--o);text-align:center}
+.shots button.ok span{position:absolute;left:0;right:0;bottom:0;background:#1f2428c7;color:#fff;font-size:11px;padding:3px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row .btn{flex:1 1 150px}
+.fd{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fd label{display:block;font:600 12.5px/1 var(--o);color:var(--mut)}
+.fd label.full{grid-column:1/-1}
+.fd input,.fd select{display:block;width:100%;margin-top:6px;height:44px;border-radius:8px;border:1.5px solid #1f242833;background:#fff;color:var(--acc);padding:0 11px;font:600 15px var(--o)}
+.fd .oe{display:flex;gap:6px;margin-top:6px}.fd .oe input{margin:0}.fd .oe button{flex:none;height:44px}
+.tabs{display:flex;gap:4px;background:#1f242812;border-radius:8px;padding:3px}
+.tabs button{flex:1;border:0;background:none;border-radius:6px;padding:8px 6px;font:700 13.5px var(--o);color:var(--acc)}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 5px -2px #0006}
+.ad{margin-top:10px;border:1px solid var(--riga);border-radius:10px;padding:12px;font-size:14px;display:grid;grid-template-columns:76px 1fr;gap:12px;min-height:118px}
+.ad img,.ad .noimg{width:76px;height:76px;border-radius:6px;object-fit:cover;background:#f1f1ee}
+.ad b{font:700 15.5px/1.2 var(--g);letter-spacing:-.01em;display:block}
+.ad em{font-style:normal;font-size:12px;color:var(--mut);display:block;margin:3px 0}
+.ad p{font-size:13px;color:#3f474e;margin-top:5px;white-space:pre-line;grid-column:1/-1}
+.ad strong{font:700 19px var(--g)}
+.ad .len{font-size:11.5px;font-weight:700;color:var(--ric)}
+.pub{width:100%;margin-top:0;min-height:54px;font-size:16.5px}
+.pub.done{background:var(--ric);color:#fff}
+.note{font-size:12.5px;color:var(--mut);margin-top:9px}
+.res{background:var(--ricbg);color:#12452b;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:10px}
+.res b{font-weight:700}
 
-/* ---------- il percorso ---------- */
-.per{background:var(--acc2);color:#fff;padding-block:clamp(70px,9vw,130px)}
-.per h2{font-size:clamp(40px,5vw,80px);margin:0 0 clamp(30px,4vw,56px);max-width:16ch}
-.line{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:2px solid var(--cart)}
-.line div{padding:18px 16px 0 0}
-.line i{font-style:normal;font:700 13px var(--g);color:var(--cart)}
-.line b{display:block;font:700 22px/1.05 var(--g);margin:6px 0}
-.line span{font-size:14.5px;opacity:.78}
-.ph3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-top:clamp(40px,5vw,64px)}
-.ph3 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+/* ---------- il conto ---------- */
+.conto{padding-block:clamp(60px,9vw,120px)}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);margin-top:clamp(26px,4vw,46px);align-items:start}
+.cg>*{min-width:0}
+.knobs{background:var(--carta);border-radius:var(--r);padding:clamp(16px,2.4vw,26px);display:grid;gap:20px}
+.kn label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:16px}
+.kn output{font:700 24px/1 var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kn input[type=range]{width:100%;margin-top:8px;accent-color:var(--cart);height:28px}
+.kn small{color:var(--mut);font-size:13.5px;display:block}
+.out{display:grid;gap:12px}
+.bars{background:var(--acc);color:#fff;border-radius:var(--r);padding:clamp(16px,2.4vw,26px)}
+.bars h3{font-size:19px;letter-spacing:-.02em;margin-bottom:12px}
+.br{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;margin-top:10px;font-size:14.5px}
+.br div{height:38px;border-radius:6px;background:#ffffff14;position:relative;overflow:hidden}
+.br i{position:absolute;inset:0 auto 0 0;background:var(--cart);border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1);min-width:4px}
+.br.n i{background:#6fd6a0}
+.br b{position:absolute;left:11px;line-height:38px;font:700 15px/38px var(--g);white-space:nowrap;color:#fff;text-shadow:0 1px 2px #0008}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed #ffffff33}
+.big b{display:block;font:700 clamp(34px,4.6vw,60px)/1 var(--g);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big span{font-size:14px;color:#ffffffb3;display:block;margin-top:5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs article{background:var(--carta);border-radius:var(--r);padding:clamp(15px,2vw,22px)}
+.vs article.u{background:var(--cart)}
+.vs h3{font-size:18px;letter-spacing:-.02em}
+.vs b.n{display:block;font:700 clamp(30px,3.6vw,48px)/1 var(--g);letter-spacing:-.04em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.vs p{font-size:14px;color:#3f474e;margin-top:6px}
+.vs .u p{color:#1F2428}
+.onesto{background:#fff;border-left:5px solid var(--acc);border-radius:0 var(--r) var(--r) 0;padding:15px 18px;font-size:15.5px}
 
-.foot{background:var(--cart);color:var(--acc);padding-block:clamp(36px,5vw,64px)}
-.foot__g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;align-items:end}
-.foot h2{font-size:clamp(30px,3.8vw,58px);margin:0}
-.foot p{margin:0;font-size:15px;line-height:1.7}
-.foot a{color:inherit;font-weight:700}
+/* ---------- postazione e passi ---------- */
+.pos{background:var(--acc2);color:#fff;padding-block:clamp(60px,9vw,120px)}
+.pos .sub{color:#ffffffb8}
+.pos__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5vw,70px);align-items:center;margin-top:clamp(24px,4vw,44px)}
+.pos svg{width:100%;height:auto;display:block;background:#fff;border-radius:var(--r)}
+.pos ol{counter-reset:p}
+.pos li{counter-increment:p;display:grid;grid-template-columns:38px 1fr;gap:10px;padding:13px 0;border-top:1px solid #ffffff26;font-size:16px}
+.pos li:last-child{border-bottom:1px solid #ffffff26}
+.pos li::before{content:counter(p);font:700 22px/1.1 var(--g);color:var(--cart)}
+.passi{padding-block:clamp(60px,9vw,120px)}
+.tl{margin-top:clamp(26px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.tl li{counter-increment:s;background:var(--carta);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--cart)}
+.tl li::before{content:counter(s);font:700 40px/1 var(--g);color:var(--cart)}
+.tl small{font-size:13px;font-weight:700;color:var(--mut)}
+.tl h3{font-size:22px}
+.tl p{font-size:15px;color:#3f474e}
+.tl dl{margin-top:auto;padding-top:10px;border-top:1px dashed var(--riga);font-size:13.5px}
+.tl dt{font-weight:700;display:inline}.tl dd{display:inline;margin:0;color:var(--mut)}
+.faq{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(18px,4vw,56px)}
+.faq h2{font-size:clamp(30px,3.8vw,52px)}
+.faq details{border-top:2px solid var(--acc);padding:15px 0}
+.faq details:last-child{border-bottom:2px solid var(--acc)}
+.faq summary{font:700 clamp(17px,1.7vw,21px)/1.2 var(--g);letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:24px;line-height:.9}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:8px;color:#3f474e;max-width:62ch}
+.fine{background:var(--cart);color:var(--acc);padding-block:clamp(44px,6vw,84px)}
+.fine__g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:end}
+.fine h2{font-size:clamp(34px,5vw,70px)}
+.fine p{margin-top:12px;max-width:52ch;font-size:17px}
+.fine .btn{justify-self:start}
+.foot{background:var(--acc);color:#ffffffb3;font-size:14px;padding:26px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+.foot a{color:#fff}
 
 @media (max-width:1000px){
-  .ex,.pos__g{grid-template-columns:1fr}
-  .card{position:relative;top:auto}
-  .line{grid-template-columns:repeat(3,1fr);row-gap:20px}
-  .foot__g{grid-template-columns:1fr}
+  .st,.cg,.pos__g,.faq,.fine__g{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){
+@media (max-width:640px){
+  .bar nav a:not(.p){display:none}
   .tt{grid-template-columns:1fr}
-  .cnt{text-align:left}
-  .line{grid-template-columns:1fr 1fr}
-  .ph3{grid-template-columns:1fr}
+  .cnt{text-align:left;display:flex;align-items:baseline;gap:10px}
+  .cnt b{font-size:40px}
+  .view canvas{height:min(96vw,460px)}
+  .view__h{display:none}
+  .tl,.vs{grid-template-columns:1fr}
+  .br{grid-template-columns:88px 1fr;font-size:13.5px}
+  .fd{grid-template-columns:1fr}
 }
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body data-dark data-umbra="un'anteprima per Marsetti Recycling" data-note="Anteprima preparata da Umbra per Marsetti Recycling, a partire dal vostro annuncio per foto e catalogazione dei ricambi. Servizi, garanzia, spedizione e contatti vengono dal vostro sito e dalle vostre pagine; l'auto è disegnata, codici e compatibilità sono di esempio.">
+<body data-dark data-umbra="dal pezzo all'annuncio, per Marsetti Recycling" data-note="Anteprima preparata da Umbra per Marsetti Recycling, a partire dal vostro annuncio per foto e catalogazione dei ricambi. Categorie, indirizzo e telefoni vengono dal vostro sito. L'auto è un disegno. Codici, compatibilità, prezzi e veicoli sono un esempio. Le foto che caricate restano sul vostro telefono: qui non viene inviato nulla.">
 
 <section class="top" id="top">
-  <header class="bar"><b>MARSETTI <span>RECYCLING</span></b><a href="tel:+390444977209">0444 977209</a></header>
-  <div class="tt">
-    <h1>Un'auto entra in piazzale. <em>Quaranta ricambi vanno online.</em></h1>
-    <div class="cnt"><b id="cnt">0</b><span>pezzi pubblicati da questa auto</span></div>
-  </div>
-  <div class="ex">
-    <div>
-      <p class="lead">Toccate un pezzo dell'auto: si apre la sua scheda, con le sei foto da fare e i dati da compilare.</p>
-      <svg id="car" viewBox="0 0 900 480" role="group" aria-label="Auto in vista esplosa"></svg>
+  <header class="bar"><b>MARSETTI <span>RECYCLING</span></b><nav aria-label="Sezioni"><a href="#conto">Il conto</a><a href="#postazione">La postazione</a><a href="#passi">Come si fa</a><a class="p" href="tel:+390444977209">0444 977209</a></nav></header>
+  <div class="wrap">
+    <div class="tt">
+      <h1><span class="ln"><span class="li">Un'auto entra in piazzale.</span></span><span class="ln"><span class="li q" style="--i:1">I suoi ricambi sono online</span></span><span class="ln"><span class="li q" style="--i:2">prima di sera.</span></span></h1>
+      <div class="cnt fx" style="--i:3"><b><span id="cN">0</span><small> di <span id="cT">25</span></small></b><span>ricambi online da questa auto</span></div>
     </div>
-    <aside class="card" aria-live="polite">
-      <div class="card__h"><b id="cT"></b><span id="cC"></span></div>
-      <div class="card__b">
-        <div class="shots" id="shots"></div>
-        <dl class="kv" id="kv"></dl>
-        <div class="badges"><span class="g">Selezionato e provato</span><span>Garanzia</span><span>Spedizione 24/48h</span></div>
-        <button class="pub" id="pub" disabled>Fate le sei foto per pubblicare</button>
+    <p class="lead fx" style="--i:4">Toccate un pezzo dell'auto. Fate le sei foto dal telefono, oppure usate quelle d'esempio. La scheda si compila da sola e l'annuncio esce pronto per il vostro sito, per Subito e per eBay. Il cronometro vi dice quanto ci avete messo.</p>
+    <div class="st">
+      <div class="view fx" style="--i:5">
+        <canvas id="gl" aria-label="L'auto in vista esplosa: trascinate per girarla, toccate un pezzo per aprire la sua scheda"></canvas>
+        <div class="view__c"><button class="btn sm w" id="exp" type="button">Rimonta l'auto</button></div>
+        <span class="view__h">Trascinate per girarla · toccate un pezzo</span>
+        <div class="tagl" id="tagl"></div>
+        <div class="chips" id="chips" role="group" aria-label="I ricambi di questa auto" data-native></div>
       </div>
-    </aside>
+
+      <aside class="card fx" style="--i:6" aria-live="polite">
+        <div class="card__h"><div><b id="cName"></b><small id="cMeta"></small></div><span class="tm" id="tm">0:00</span></div>
+        <div class="blk">
+          <h3><i>1</i>Le sei foto<span id="shN">0 di 6</span></h3>
+          <div class="shots" id="shots"></div>
+          <div class="row"><button class="btn c" id="take" type="button">Scatta o carica</button><button class="btn l" id="demoPh" type="button">Usa foto d'esempio</button></div>
+          <input type="file" id="file" accept="image/*" multiple hidden>
+        </div>
+        <div class="blk">
+          <h3><i>2</i>I dati del pezzo</h3>
+          <div class="fd">
+            <label class="full">Auto di provenienza<select id="veh"></select></label>
+            <label class="full">Codice originale<span class="oe"><input type="text" id="oe" placeholder="si legge sul pezzo" autocomplete="off"><button class="btn sm" id="oeB" type="button">Leggi dalla foto</button></span></label>
+            <label>Condizione<select id="cond"><option>Ottimo</option><option selected>Buono</option><option>Segni d'uso</option></select></label>
+            <label>Prezzo, €<input type="number" id="pr" inputmode="numeric" min="1" step="1"></label>
+          </div>
+        </div>
+        <div class="blk">
+          <h3><i>3</i>L'annuncio, già scritto</h3>
+          <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-c="sito">Vostro sito</button><button role="tab" aria-selected="false" data-c="subito">Subito</button><button role="tab" aria-selected="false" data-c="ebay">eBay</button></div>
+          <div class="ad" id="ad"></div>
+          <div class="row"><button class="btn sm l" id="copy" type="button">Copia il testo</button><button class="btn sm l" id="dl" type="button">Scarica le foto</button></div>
+        </div>
+        <div class="blk">
+          <button class="btn c pub" id="pub" type="button" disabled>Mancano 6 foto</button>
+          <div class="res" id="res" hidden></div>
+          <p class="note">Codici, compatibilità e prezzi sono d'esempio. Nel sistema vero la scheda si compila dal codice originale e dal vostro archivio.</p>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
-<section class="pos">
-  <div class="wrap pos__g">
-    <div>
-      <h2>Una postazione, sei foto, un minuto a pezzo.</h2>
-      <p>Il vostro annuncio chiede foto chiare e dettagliate, codici rilevati e corrispondenza tra pezzo e scheda. Con un angolo fisso del magazzino e una regola sempre uguale, lo fa chiunque, dal primo giorno.</p>
+<section class="conto" id="conto">
+  <div class="wrap">
+    <h2>Il conto, con i numeri del vostro piazzale.</h2>
+    <p class="sub">Fotografare un ricambio è questione di un minuto. Il tempo se ne va dopo: sistemare le foto, cercare il codice, scrivere la scheda, ricopiarla su ogni sito. Spostate i cursori sulla vostra realtà.</p>
+    <div class="cg">
+      <div class="knobs">
+        <div class="kn"><label for="k1">Auto smontate al mese<output id="o1"></output></label><input id="k1" type="range" min="2" max="80" step="1" value="20"></div>
+        <div class="kn"><label for="k2">Ricambi vendibili per auto<output id="o2"></output></label><input id="k2" type="range" min="5" max="120" step="5" value="40"></div>
+        <div class="kn"><label for="k3">Minuti per metterne online uno, a mano<output id="o3"></output></label><input id="k3" type="range" min="4" max="25" step="1" value="12"><small>Foto, ritaglio, codice, scheda, pubblicazione su ogni canale.</small></div>
+        <div class="kn"><label for="k4">Quanto vi costa un'ora di lavoro<output id="o4"></output></label><input id="k4" type="range" min="10" max="26" step="1" value="16"><small>Costo per l'azienda: lordo, contributi e TFR. La cifra esatta ve la dà il vostro consulente.</small></div>
+      </div>
+      <div class="out">
+        <div class="bars">
+          <h3>Ore al mese per mettere online tutto</h3>
+          <div class="br"><span>Oggi, a mano</span><div><i id="b1"></i><b id="b1t"></b></div></div>
+          <div class="br n"><span>Con il sistema</span><div><i id="b2"></i><b id="b2t"></b></div></div>
+          <div class="big"><div><b id="r1"></b><span>ore liberate ogni mese</span></div><div><b id="r2"></b><span>il loro costo, ogni mese</span></div></div>
+        </div>
+        <div class="vs">
+          <article><h3>Una persona part-time, a mano</h3><b class="n" id="v1"></b><p>ricambi online al mese, con 20 ore a settimana. Costo per l'azienda: <span id="v1c"></span> al mese.</p></article>
+          <article class="u"><h3>La stessa persona, con il sistema</h3><b class="n" id="v2"></b><p>ricambi online al mese, nelle stesse ore. <b id="v2x"></b></p></article>
+        </div>
+        <p class="onesto"><b>Detto chiaramente:</b> le foto le fa sempre una persona, in piazzale. Il sistema toglie tutto quello che viene dopo, contando due minuti a ricambio tra foto e controllo della scheda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pos" id="postazione" data-dark>
+  <div class="wrap">
+    <h2>Una postazione, sei foto, sempre uguali.</h2>
+    <p class="sub">Il vostro annuncio chiedeva foto chiare, codici rilevati e corrispondenza tra pezzo e scheda. Con un angolo fisso del magazzino e una regola sola lo fa chiunque, dal primo giorno.</p>
+    <div class="pos__g">
+      <svg viewBox="0 0 560 400" role="img" aria-label="La postazione foto: piano bianco, due luci, telefono fisso e cartellino">
+        <rect width="560" height="400" fill="#fff"/>
+        <path d="M60 310H500L470 240H90Z" fill="#F1F1EE" stroke="#1f242833"/>
+        <path d="M90 240Q280 50 470 240" fill="#F7F7F5" stroke="#1f242822"/>
+        <rect x="228" y="228" width="112" height="48" rx="7" fill="#39424A"/><circle cx="260" cy="252" r="15" fill="#55616c"/><circle cx="308" cy="252" r="15" fill="#55616c"/><circle cx="260" cy="252" r="5" fill="#1F2428"/><circle cx="308" cy="252" r="5" fill="#1F2428"/>
+        <path d="M340 244l30-9v30l-30-7z" fill="#FF8A1F"/><text x="376" y="254" font-family="SpaceG,sans-serif" font-size="13" font-weight="700" fill="#1F2428">MR-1042</text>
+        <path d="M285 34V132M285 34H150" stroke="#1F2428" stroke-width="5" fill="none"/><rect x="262" y="132" width="46" height="82" rx="8" fill="#1F2428"/><circle cx="285" cy="194" r="8" fill="#55616c"/>
+        <path d="M82 96l42-22 10 32z" fill="#FFD9A8"/><path d="M478 96l-42-22-10 32z" fill="#FFD9A8"/>
+        <path d="M128 92L212 222M432 92L348 222" stroke="#FFD9A8" stroke-width="2" stroke-dasharray="5 6"/>
+        <text x="40" y="366" font-family="SpaceG,sans-serif" font-weight="700" font-size="15.5" fill="#1F2428">piano bianco · due luci · telefono fisso · cartellino</text>
+      </svg>
       <ol>
         <li>Il pezzo sul piano bianco, sempre nello stesso punto.</li>
         <li>Il telefono sul braccio, sempre alla stessa altezza.</li>
-        <li>Il cartellino col numero di pezzo in ogni foto.</li>
-        <li>Prima il codice, poi le sei viste, poi i difetti se ci sono.</li>
-        <li>La scheda si compila dal codice: marca, modello, compatibilità.</li>
+        <li>Il cartellino con il numero di magazzino in ogni foto.</li>
+        <li>Prima il codice, poi fronte, retro, lato, attacchi e difetti.</li>
+        <li>Il telefono dice quale foto manca: non si salta niente.</li>
       </ol>
     </div>
-    <svg viewBox="0 0 560 420" aria-label="La postazione foto">
-      <rect x="0" y="0" width="560" height="420" fill="#fff"/>
-      <path d="M60 320 L500 320 L470 250 L90 250Z" fill="#F1F1EE" stroke="#24282c33"/>
-      <path d="M90 250 Q280 60 470 250" fill="#F7F7F5" stroke="#24282c22"/>
-      <rect x="230" y="240" width="110" height="46" rx="6" fill="#33393F"/><circle cx="262" cy="262" r="14" fill="#4E5861"/><circle cx="310" cy="262" r="14" fill="#4E5861"/>
-      <path d="M340 252 l26 -8 l0 26 l-26 -6" fill="#FF8A1F"/><text x="370" y="262" font-family="Onest" font-size="12" font-weight="700" fill="#24282C">MR-0418</text>
-      <line x1="285" y1="40" x2="285" y2="140" stroke="#24282C" stroke-width="5"/><line x1="285" y1="40" x2="160" y2="40" stroke="#24282C" stroke-width="5"/><rect x="262" y="140" width="46" height="80" rx="8" fill="#24282C"/><circle cx="285" cy="200" r="8" fill="#4E5861"/>
-      <path d="M90 100 l40 -20 l10 30 z" fill="#FFE2B8"/><path d="M470 100 l-40 -20 l-10 30 z" fill="#FFE2B8"/>
-      <line x1="130" y1="96" x2="210" y2="230" stroke="#FFE2B8" stroke-width="2" stroke-dasharray="5 6"/><line x1="430" y1="96" x2="350" y2="230" stroke="#FFE2B8" stroke-width="2" stroke-dasharray="5 6"/>
-      <text x="40" y="380" font-family="SpaceG" font-weight="700" font-size="16" fill="#24282C">piano bianco · due luci · telefono fisso · cartellino</text>
-    </svg>
   </div>
 </section>
 
-<section class="per">
+<section class="passi" id="passi">
   <div class="wrap">
-    <h2>Dal piazzale al cliente, senza perdere un pezzo.</h2>
-    <div class="line">
-      <div><i>01</i><b>Smontaggio</b><span>Ogni pezzo riceve il suo cartellino.</span></div>
-      <div><i>02</i><b>Prova</b><span>Selezionato e provato, come scrivete voi.</span></div>
-      <div><i>03</i><b>Foto</b><span>Sei viste, sempre uguali.</span></div>
-      <div><i>04</i><b>Scheda</b><span>Codice, compatibilità, garanzia.</span></div>
-      <div><i>05</i><b>Vendita</b><span>Sito, Subito e marketplace dallo stesso archivio.</span></div>
-      <div><i>06</i><b>Spedizione</b><span>In 24/48 ore, con il numero di pezzo sul pacco.</span></div>
+    <h2>Come lo costruiamo, passo per passo.</h2>
+    <p class="sub">Sei passi, circa tre settimane. Nel frattempo il piazzale lavora come sempre.</p>
+    <ol class="tl">
+      <li><small>Giorno 1 · mezza giornata da voi</small><h3>Veniamo in piazzale</h3><p>Guardiamo come smontate, dove finiscono i pezzi e come li vendete oggi. Scegliamo insieme l'angolo per la postazione.</p><dl><dt>Da voi serve: </dt><dd>mezza giornata e l'accesso al sito.</dd></dl></li>
+      <li><small>Giorni 2–5</small><h3>La postazione e i cartellini</h3><p>Piano bianco, due luci, braccio per il telefono. Ogni pezzo prende un cartellino con numero e codice da inquadrare.</p><dl><dt>Da voi serve: </dt><dd>due metri di parete e una presa.</dd></dl></li>
+      <li><small>Giorni 5–10</small><h3>L'archivio dei ricambi</h3><p>Un elenco solo, con le categorie che avete già sul sito: Carrozzeria, Motori, Trasmissione, Meccanica, Sterzo, Cerchi, Serbatoio.</p><dl><dt>Da voi serve: </dt><dd>l'elenco dei pezzi che avete già, anche su carta.</dd></dl></li>
+      <li><small>Giorni 8–14</small><h3>Le sei foto guidate</h3><p>Sul telefono di chi fotografa: sceglie l'auto, inquadra il cartellino, fa le sei foto. La scheda si compila dal codice originale.</p><dl><dt>Da voi serve: </dt><dd>un telefono, anche vecchio.</dd></dl></li>
+      <li><small>Giorni 12–17</small><h3>L'uscita sui canali</h3><p>Sul vostro sito il ricambio esce da solo. Per Subito ed eBay l'annuncio esce nel loro formato, pronto da caricare. Venduto un pezzo, sparisce dall'elenco.</p><dl><dt>Da voi serve: </dt><dd>gli accessi ai vostri account.</dd></dl></li>
+      <li><small>Dal giorno 18</small><h3>Prima auto vera, insieme</h3><p>Smontate un'auto e la mettiamo online fianco a fianco. Poi trenta giorni di assistenza e i numeri del piazzale: pezzi per auto, venduti, tempi.</p><dl><dt>Da voi serve: </dt><dd>un'auto da smontare.</dd></dl></li>
+    </ol>
+    <div class="faq">
+      <h2>Le domande che fareste voi.</h2>
+      <div>
+        <details open><summary>Chi fa le foto?</summary><p>Una persona vostra, in piazzale. Non serve che sappia usare il computer: il telefono le dice quale foto fare e quale manca.</p></details>
+        <details><summary>Subito ed eBay si aggiornano da soli?</summary><p>Il vostro sito sì. Per Subito ed eBay dipende dal tipo di account che avete: lo verifichiamo nel primo passo. Dove il caricamento automatico non è previsto, l'annuncio esce comunque nel loro formato e si pubblica con un copia e incolla.</p></details>
+        <details><summary>E se il codice sul pezzo non si legge?</summary><p>La scheda resta aperta con la casella del codice evidenziata. Si scrive a mano oppure si lascia vuota: l'annuncio esce lo stesso, con marca, modello e anni dell'auto di provenienza.</p></details>
+        <details><summary>I ricambi che abbiamo già a scaffale?</summary><p>Si caricano a blocchi, uno scaffale alla volta, con le stesse sei foto. Nel conto qui sopra potete contarli come un'auto in più al mese.</p></details>
+        <details><summary>Dobbiamo rifare il sito?</summary><p>No. Il catalogo che avete resta e si riempie. Se serve una pagina ricambi più comoda da telefono ve la proponiamo a parte.</p></details>
+      </div>
     </div>
-    <div class="ph3"><img src="img/magazzino.jpg" alt="Un magazzino di ricambi" loading="lazy"><img src="img/motore.jpg" alt="Un vano motore" loading="lazy"><img src="img/alternatore.jpg" alt="Il dettaglio di un alternatore" loading="lazy"></div>
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap foot__g">
-    <h2>Il ricambio originale al miglior prezzo.</h2>
-    <p>Marsetti Recycling srls<br>Via Europa 45 F<br>36033 Isola Vicentina (VI)</p>
-    <p><a href="tel:+390444977209">0444 977209</a> · <a href="tel:+393312321094">331 2321094</a><br><a href="https://marsettirecycling.it">marsettirecycling.it</a></p>
+<section class="fine">
+  <div class="wrap fine__g">
+    <div><h2>Tempi e costi, per scritto.</h2><p>Vi mandiamo la proposta completa su WhatsApp: cosa facciamo, in quanto tempo e quanto costa. Si legge in tre minuti, senza chiamate.</p></div>
+    <a class="btn" id="wa" href="#">Chiedeteli su WhatsApp</a>
   </div>
-</footer>
+</section>
+<footer class="foot"><div class="wrap"><span>Marsetti Recycling srls · Via Europa 45 F, 36033 Isola Vicentina (VI)</span><span><a href="tel:+390444977209">0444 977209</a> · <a href="tel:+393312321094">331 232 1094</a> · <a href="https://marsettirecycling.it">marsettirecycling.it</a></span></div></footer>
 
 <aside class="u-end">
   <div class="u-end__in">
     <div class="u-end__m"><i></i>umbra</div>
-    <h2>Il catalogo online che si riempie da solo, un pezzo al minuto.</h2>
+    <h2>Il catalogo che si riempie mentre smontate.</h2>
     <ul>
-      <li><b>La regola delle sei foto</b>Una postazione e una sequenza fissa: chi fotografa non deve decidere niente, e ogni scheda sembra uguale alle altre.</li>
-      <li><b>Schede che si compilano dal codice</b>Marca, modello, anni e compatibilità si riempiono dal numero di ricambio; resta solo da controllare.</li>
-      <li><b>Un archivio, tutti i canali</b>Lo stesso pezzo esce sul vostro sito, su Subito e sui marketplace, e sparisce da tutti quando è venduto.</li>
-      <li><b>I numeri del piazzale</b>Quanti pezzi per auto, quanti venduti, in quanto tempo: per sapere quali auto conviene ritirare.</li>
+      <li><b>Sei foto, sempre uguali</b>Una postazione e una sequenza fissa: chi fotografa non deve decidere niente.</li>
+      <li><b>La scheda si scrive da sola</b>Marca, modello, anni, codice e categoria arrivano dall'auto di provenienza e dal cartellino.</li>
+      <li><b>Un annuncio, tre canali</b>Sul vostro sito in automatico, per Subito ed eBay nel loro formato.</li>
+      <li><b>La costruiamo noi, da esterni</b>Postazione, archivio, telefono e prima auto insieme, con trenta giorni di assistenza.</li>
     </ul>
-    <div class="u-end__f"><span>Anteprima preparata da Umbra per Marsetti Recycling. Codici e dati di esempio, foto da Unsplash.</span><a href="https://umbragency.it">umbragency.it</a></div>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Marsetti Recycling. Auto disegnata, codici, prezzi e compatibilità d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
   </div>
 </aside>
 
+<script src="../lib/three.min.js"></script>
 <script src="../lib/u2.js"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  /* pezzi: id, nome, categoria, forma svg (posizione esplosa), dx, dy, etichetta */
-  var P=[
-    ['faro','Faro anteriore destro','Carrozzeria','<path class="s" d="M100 210 q20 -26 70 -24 l6 34 q-44 6 -76 -10z"/>',-40,-30,[100,180]],
-    ['paraurti','Paraurti anteriore','Carrozzeria','<path class="s" d="M70 250 q0 -30 40 -32 l100 0 0 60 -120 0 q-20 0 -20 -28z"/>',-50,20,[70,300]],
-    ['cofano','Cofano motore','Carrozzeria','<path class="s" d="M150 176 L330 160 L360 196 L176 210Z"/>',-10,-50,[180,140]],
-    ['motore','Motore completo','Motori','<rect class="s" x="190" y="214" width="130" height="70" rx="8"/><path class="s" d="M206 214 v-14 h40 v14 M268 214 v-14 h40 v14" style="fill:none"/>',0,-6,[210,300]],
-    ['alt','Alternatore','Meccanica','<circle class="s" cx="350" cy="260" r="22"/><circle class="s" cx="350" cy="260" r="8"/>',30,40,[330,310]],
-    ['specchio','Specchietto retrovisore','Carrozzeria','<path class="s" d="M380 176 l30 -6 l8 22 l-30 6z"/>',10,-60,[380,100]],
-    ['porta','Portiera anteriore','Carrozzeria','<path class="s" d="M400 190 L540 180 L548 290 L404 296Z"/><path d="M420 200 L530 194 L534 232 L424 236Z" fill="#24282C" opacity=".5"/>',0,-14,[440,330]],
-    ['cambio','Cambio manuale','Trasmissione','<path class="s" d="M410 310 h90 l20 30 h-130z"/>',0,50,[420,400]],
-    ['cerchio','Cerchio in lega','Meccanica','<circle class="s" cx="200" cy="350" r="46"/><circle cx="200" cy="350" r="16" fill="#24282C"/>',-30,40,[150,440]],
-    ['stop','Fanale posteriore','Carrozzeria','<path class="s" d="M770 200 l40 6 l-4 40 l-40 -4z"/>',40,-20,[780,180]],
-    ['portellone','Portellone','Carrozzeria','<path class="s" d="M640 170 L760 190 L762 280 L650 284Z"/>',30,-10,[640,320]],
-    ['cerchio2','Cerchio posteriore','Meccanica','<circle class="s" cx="690" cy="350" r="46"/><circle cx="690" cy="350" r="16" fill="#24282C"/>',30,40,[690,440]]
-  ];
-  var SH=[['codice','<path d="M4 8h20v12H4z" stroke="currentColor" fill="none" stroke-width="2"/><path d="M8 11v6M11 11v6M15 11v6M19 11v6" stroke="currentColor" stroke-width="1.5"/>'],['fronte','<rect x="6" y="6" width="16" height="16" rx="2" stroke="currentColor" fill="none" stroke-width="2"/>'],['retro','<rect x="6" y="6" width="16" height="16" rx="2" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="3 2"/>'],['lato','<path d="M8 6l12 4v8L8 22z" stroke="currentColor" fill="none" stroke-width="2"/>'],['attacchi','<circle cx="10" cy="14" r="3" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="18" cy="14" r="3" stroke="currentColor" fill="none" stroke-width="2"/>'],['difetti','<circle cx="12" cy="12" r="6" stroke="currentColor" fill="none" stroke-width="2"/><path d="M17 17l5 5" stroke="currentColor" stroke-width="2"/>']];
-  var CAR='<path d="M60 290 Q60 220 140 200 L300 150 Q360 120 470 120 L620 130 Q700 140 790 200 Q830 230 830 290 L830 320 L60 320Z" fill="none" stroke="#ffffff26" stroke-width="2" stroke-dasharray="6 6"/>'+
-          '<path d="M60 330 H840" stroke="#ffffff26"/>';
-  var sel=null,done={},shots={},n=0;
-  function code(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9000;return 'MR-'+(1000+h)}
-  function draw(t){var e=U.ease(U.clamp(t,0,1));var h=CAR;
-    P.forEach(function(p){h+='<g class="pz'+(sel==p[0]?' sel':'')+(done[p[0]]?' done':'')+'" data-k="'+p[0]+'" tabindex="0" role="button" aria-label="'+p[1]+'" transform="translate('+(p[4]*e)+' '+(p[5]*e)+')">'+p[3]+'<text x="'+p[6][0]+'" y="'+p[6][1]+'" opacity="'+e+'">'+p[1].split(' ')[0]+'</text></g>'});
-    $('car').innerHTML=h}
-  var tE=0;U.onScroll(function(y){tE=U.clamp(.55+y/400,0,1);draw(tE)});
-  function card(){var p=P.filter(function(x){return x[0]==sel})[0];if(!p){$('cT').textContent='Scegliete un pezzo';$('cC').textContent='';$('shots').innerHTML='';$('kv').innerHTML='';$('pub').disabled=true;return}
-    var s=shots[sel]||{};$('cT').textContent=p[1];$('cC').textContent=code(sel);
-    $('shots').innerHTML=SH.map(function(x){return '<button class="'+(s[x[0]]?'ok':'')+'" data-s="'+x[0]+'"><svg viewBox="0 0 28 28" aria-hidden="true">'+x[1]+'</svg>'+(s[x[0]]?'fatta':x[0])+'</button>'}).join('');
-    $('kv').innerHTML='<dt>Categoria</dt><dd>'+p[2]+'</dd><dt>Auto</dt><dd>Fiat Grande Punto 1.3 Multijet</dd><dt>Anni</dt><dd>2005 – 2012</dd><dt>Codice</dt><dd>'+code(sel)+' · cod. orig. in foto</dd>';
-    var c=Object.keys(s).length,pb=$('pub');
-    if(done[sel]){pb.disabled=true;pb.className='pub done';pb.textContent='Pubblicato su sito, Subito e marketplace'}
-    else{pb.className='pub';pb.disabled=c<6;pb.textContent=c<6?'Mancano '+(6-c)+' foto per pubblicare':'Pubblica il ricambio'}}
-  $('car').addEventListener('click',function(e){var g=e.target.closest('.pz');if(!g)return;sel=g.dataset.k;draw(tE);card();if(innerWidth<1001)U.scrollTo(document.querySelector('.card'),-10)});
-  $('car').addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){var g=e.target.closest('.pz');if(g){e.preventDefault();sel=g.dataset.k;draw(tE);card();var n2=$('car').querySelector('[data-k="'+sel+'"]');if(n2)n2.focus()}}});
-  $('shots').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!sel)return;shots[sel]=shots[sel]||{};shots[sel][b.dataset.s]=1;card()});
-  $('pub').addEventListener('click',function(){if(!sel||done[sel])return;done[sel]=1;n++;$('cnt').textContent=n;draw(tE);card()});
-  sel='alt';draw(.55);card();
-  window.__mr=function(){shots.alt={codice:1,fronte:1,retro:1,lato:1,attacchi:1,difetti:1};card()};
+'use strict';
+var $=function(i){return document.getElementById(i)},RM=U.reduce;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function eur(n){n=Math.round(n);return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'}
+$('wa').href='https://wa.me/393514618847?text='+encodeURIComponent('Buongiorno, siamo Marsetti Recycling: abbiamo visto la pagina dei ricambi, ci mandate tempi e costi?');
+
+/* ---------- i ricambi di questa auto ---------- */
+/* id, nome, categoria del vostro sito, prezzo d'esempio (da, a), codice originale d'esempio */
+var DEF=[['faro_dx','Faro anteriore destro','Carrozzeria',45,70,'51701593'],['faro_sx','Faro anteriore sinistro','Carrozzeria',45,70,'51701594'],['paraurti_a','Paraurti anteriore','Carrozzeria',80,130,'735410714'],['cofano','Cofano motore','Carrozzeria',90,140,'51701124'],['radiatore','Radiatore acqua','Meccanica anteriore',40,65,'55700447'],['motore','Motore completo','Motori',650,950,'199A2000'],['alternatore','Alternatore','Motori',60,90,'51859041'],['cambio','Cambio manuale 5 marce','Trasmissione',280,420,'55241434'],['sterzo','Scatola sterzo','Organi di sterzo',90,150,'51879376'],['porta_ad','Portiera anteriore destra','Carrozzeria',120,180,'51810682'],['porta_as','Portiera anteriore sinistra','Carrozzeria',120,180,'51810683'],['porta_pd','Portiera posteriore destra','Carrozzeria',110,160,'51778442'],['porta_ps','Portiera posteriore sinistra','Carrozzeria',110,160,'51778443'],['specchio_dx','Specchietto retrovisore destro','Carrozzeria',35,55,'735496091'],['specchio_sx','Specchietto retrovisore sinistro','Carrozzeria',35,55,'735496092'],['cerchio_ad','Cerchio in lega 15″ ant. destro','Cerchi ruota',40,60,'51787645'],['cerchio_as','Cerchio in lega 15″ ant. sinistro','Cerchi ruota',40,60,'51787645'],['cerchio_pd','Cerchio in lega 15″ post. destro','Cerchi ruota',40,60,'51787645'],['cerchio_ps','Cerchio in lega 15″ post. sinistro','Cerchi ruota',40,60,'51787645'],['assale','Assale posteriore','Meccanica posteriore',120,180,'51810024'],['serbatoio','Serbatoio carburante','Serbatoio',60,90,'51762378'],['portellone','Portellone posteriore','Carrozzeria',110,170,'51701170'],['fanale_dx','Fanale posteriore destro','Carrozzeria',30,50,'51701589'],['fanale_sx','Fanale posteriore sinistro','Carrozzeria',30,50,'51701590'],['paraurti_p','Paraurti posteriore','Carrozzeria',70,110,'735411246']];
+var VEH=[['Fiat','Grande Punto','1.3 Multijet','2005','2012','1.3 MJT','Fiat Punto Evo 1.3 Multijet (2009–2012), Lancia Ypsilon 1.3 Multijet (2011–2015)'],['Volkswagen','Golf VI','1.6 TDI','2008','2013','1.6 TDI','Volkswagen Golf Plus 1.6 TDI (2009–2014), Seat León 1.6 TDI (2010–2012)'],['Ford','Fiesta','1.4 TDCi','2008','2012','1.4 TDCi','Mazda 2 1.4 CD (2008–2010)'],['Peugeot','208','1.2 VTi','2012','2019','1.2','Citroën C3 1.2 VTi (2012–2016)']];
+var SH=[['codice','Codice'],['fronte','Fronte'],['retro','Retro'],['lato','Lato'],['attacchi','Attacchi'],['difetti','Difetti']];
+var ICO='<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h5l2-3h6l2 3h5v13H4z"/><circle cx="14" cy="15" r="4"/></svg>';
+var ST={},sel=null,chan='sito',nPub=0;
+function hash(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%8999;return 'MR-'+(1000+h)}
+DEF.forEach(function(d){ST[d[0]]={id:d[0],n:d[1],cat:d[2],lo:d[3],hi:d[4],oeEx:d[5],code:hash(d[0]),shots:[],oe:'',cond:'Buono',pr:Math.round((d[3]+d[4])/20)*10,veh:0,pub:false,t0:0,secs:0}});
+$('cT').textContent=DEF.length;
+$('veh').innerHTML=VEH.map(function(v,i){return '<option value="'+i+'">'+v[0]+' '+v[1]+' '+v[2]+' ('+v[3]+'–'+v[4]+')</option>'}).join('');
+
+/* ---------- la scena: l'auto in vista esplosa ---------- */
+var PARTS={},meshes=[],G=null,T=window.THREE,car,ghost,ef=0,efT=1,yaw=-.72,pitch=.34,auto=true,ORANGE=0xFF8A1F,GREEN=0x3aa86e;
+function build(){
+  G=U.three($('gl'),{fov:30,dpr:2,exposure:1});if(!G)return;
+  var sc=G.scene;G.renderer.toneMapping=T.NoToneMapping;sc.add(new T.HemisphereLight(0xffffff,0x39424a,.62));var dl=new T.DirectionalLight(0xffffff,.62);dl.position.set(4,7,5);sc.add(dl);var d2=new T.DirectionalLight(0xffd9a8,.22);d2.position.set(-5,2,-4);sc.add(d2);
+  car=new T.Group();sc.add(car);
+  var EL=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.42}),ED=new T.LineBasicMaterial({color:0x14181b,transparent:true,opacity:.6});function lum(c){return ((c>>16&255)*.3+(c>>8&255)*.59+(c&255)*.11)/255}
+  function add(id,geo,pos,ex,color,rot){var p=PARTS[id];if(!p){p=PARTS[id]=new T.Group();p.userData={id:id,ex:new T.Vector3(ex[0],ex[1],ex[2]),ms:[]};car.add(p)}
+    var m=new T.Mesh(geo,new T.MeshLambertMaterial({color:color}));m.position.set(pos[0],pos[1],pos[2]);if(rot)m.rotation.set(rot[0],rot[1],rot[2]);m.userData={pid:id,base:color};
+    var e=new T.LineSegments(new T.EdgesGeometry(geo,24),lum(color)>.45?ED:EL);m.add(e);p.add(m);p.userData.ms.push(m);meshes.push(m);return m}
+  function box(w,h,d){return new T.BoxGeometry(w,h,d)}
+  function cyl(r,h,s){return new T.CylinderGeometry(r,r,h,s||20)}
+  function ext(pts,depth,hole){var s=new T.Shape();pts.forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])});s.closePath();if(hole){var h=new T.Path();hole.forEach(function(p,i){i?h.lineTo(p[0],p[1]):h.moveTo(p[0],p[1])});h.closePath();s.holes.push(h)}
+    var g=new T.ExtrudeGeometry(s,{depth:depth,bevelEnabled:false});g.translate(0,0,-depth/2);return g}
+  var PAINT=0xc3c9cf,STEEL=0x5d6872,DARK=0x2c3238,RUB=0x15181b;
+  /* la sagoma dell'auto intera resta come traccia di dove stavano i pezzi */
+  var prof=[[-1.98,.3],[-2.02,.78],[-1.9,1.02],[-1.52,1.43],[.22,1.46],[.98,1.0],[1.92,.84],[2.02,.56],[1.96,.3],[1.7,.3],[1.62,.62],[1.3,.74],[.98,.62],[.9,.3],[-.9,.3],[-.98,.62],[-1.3,.74],[-1.62,.62],[-1.7,.3]];
+  ghost=new T.LineSegments(new T.EdgesGeometry(ext(prof,1.66),20),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.16}));car.add(ghost);
+  var SH=0x7d8790,shell=new T.Group();car.add(shell);
+  function fix(geo,pos,color,rot,op){var m=new T.Mesh(geo,new T.MeshLambertMaterial({color:color,transparent:!!op,opacity:op||1}));m.position.set(pos[0],pos[1],pos[2]);if(rot)m.rotation.set(rot[0],rot[1],rot[2]);m.add(new T.LineSegments(new T.EdgesGeometry(geo,24),lum(color)>.45?ED:EL));shell.add(m)}
+  fix(box(3.62,.07,1.58),[0,.33,0],0x2c3238);
+  fix(box(1.8,.05,1.5),[-.64,1.44,0],SH);
+  fix(box(.84,.03,1.44),[.6,1.225,0],0x8fb4cf,[0,0,-.56],.4);
+  [1,-1].forEach(function(z){fix(box(.98,.3,.06),[1.44,.74,z*.82],SH);fix(box(.5,.52,.06),[-1.68,.82,z*.82],SH);fix(box(.07,.44,.07),[.62,1.21,z*.76],SH,[0,0,-.56]);fix(box(.07,.4,.07),[-1.42,1.25,z*.76],SH,[0,0,.72])});
+  var grid=new T.GridHelper(14,28,0x55616c,0x39424a);grid.position.y=-.02;grid.material.transparent=true;grid.material.opacity=.45;sc.add(grid);
+  /* carrozzeria */
+  add('cofano',box(.98,.05,1.52),[1.45,.93,0],[.5,1.9,0],PAINT,[0,0,-.165]);
+  add('paraurti_a',box(.16,.3,1.7),[2.0,.46,0],[1.25,-.05,0],DARK);add('paraurti_a',box(.06,.1,1.1),[2.09,.5,0],[0,0,0],RUB);
+  add('paraurti_p',box(.16,.32,1.7),[-2.0,.5,0],[-1.25,-.05,0],DARK);
+  add('faro_dx',box(.16,.15,.4),[1.9,.76,.58],[.95,.35,.7],0xf3efd9);add('faro_sx',box(.16,.15,.4),[1.9,.76,-.58],[.95,.35,-.7],0xf3efd9);
+  add('fanale_dx',box(.09,.26,.26),[-1.95,.95,.68],[-1.0,.3,.7],0xc23b32);add('fanale_sx',box(.09,.26,.26),[-1.95,.95,-.68],[-1.0,.3,-.7],0xc23b32);
+  var dA=[[-.27,.38],[.82,.38],[.9,.98],[.3,1.4],[-.27,1.4]],hA=[[-.2,1.02],[.76,1.02],[.34,1.33],[-.2,1.33]],dP=[[-1.22,.56],[-.31,.38],[-.31,1.4],[-1.26,1.4],[-1.46,1.06]],hP=[[-1.2,1.06],[-.38,1.02],[-.38,1.33],[-1.12,1.33]];
+  add('porta_ad',ext(dA,.07,hA),[0,0,.83],[.1,.05,1.35],PAINT);add('porta_as',ext(dA,.07,hA),[0,0,-.83],[.1,.05,-1.35],PAINT);
+  add('porta_pd',ext(dP,.07,hP),[0,0,.83],[-.25,.05,1.35],PAINT);add('porta_ps',ext(dP,.07,hP),[0,0,-.83],[-.25,.05,-1.35],PAINT);
+  add('specchio_dx',box(.12,.1,.17),[.84,1.02,.96],[.35,.6,1.75],DARK);add('specchio_sx',box(.12,.1,.17),[.84,1.02,-.96],[.35,.6,-1.75],DARK);
+  add('portellone',box(.6,.05,1.46),[-1.72,1.22,0],[-1.05,.95,0],PAINT,[0,0,.86]);add('portellone',box(.36,.02,1.2),[-1.7,1.25,0],[0,0,0],0x3a4852,[0,0,.86]);
+  /* meccanica */
+  add('motore',box(.62,.4,.64),[1.38,.52,-.05],[.15,1.05,0],STEEL);add('motore',box(.56,.13,.5),[1.38,.78,-.05],[0,0,0],0x7b8791);add('motore',cyl(.045,.5),[1.38,.87,-.05],[0,0,0],DARK,[Math.PI/2,0,0]);add('motore',box(.12,.3,.5),[1.74,.56,-.05],[0,0,0],0x4a545d);
+  add('alternatore',cyl(.12,.15,18),[1.52,.6,.44],[.55,.55,1.55],0xa9b2ba,[Math.PI/2,0,0]);add('alternatore',cyl(.07,.05,14),[1.52,.6,.54],[0,0,0],DARK,[Math.PI/2,0,0]);
+  add('radiatore',box(.05,.38,1.04),[1.8,.6,0],[.8,1.0,0],0x848f99);add('radiatore',box(.06,.3,.9),[1.8,.6,0],[0,0,0],0x39424a);
+  add('cambio',box(.42,.3,.36),[.95,.42,.32],[-.1,-.95,.55],0x6c7781);add('cambio',cyl(.1,.3,12),[.72,.42,.32],[0,0,0],0x55616c,[0,0,Math.PI/2]);
+  add('sterzo',cyl(.035,1.36,10),[.98,.36,0],[.25,-1.2,-.3],0x8f9aa4,[Math.PI/2,0,0]);add('sterzo',cyl(.03,.62,8),[.72,.62,.34],[0,0,0],0x8f9aa4,[0,0,-.9]);
+  add('assale',cyl(.05,1.5,10),[-1.3,.33,0],[-.2,-1.0,0],0x6c7781,[Math.PI/2,0,0]);add('assale',box(.5,.06,.1),[-1.08,.33,.55],[0,0,0],0x55616c);add('assale',box(.5,.06,.1),[-1.08,.33,-.55],[0,0,0],0x55616c);
+  add('serbatoio',box(.62,.2,.9),[-.72,.3,0],[.1,-1.15,0],0x3d464e);
+  [['cerchio_ad',1.3,.86],['cerchio_as',1.3,-.86],['cerchio_pd',-1.3,.86],['cerchio_ps',-1.3,-.86]].forEach(function(w){var s=w[2]>0?1:-1;
+    add(w[0],cyl(.34,.2,28),[w[1],.34,w[2]],[w[1]>0?.45:-.45,-.12,s*1.25],RUB,[Math.PI/2,0,0]);add(w[0],cyl(.21,.22,10),[w[1],.34,w[2]],[0,0,0],0xbcc4cb,[Math.PI/2,0,0]);add(w[0],cyl(.06,.24,8),[w[1],.34,w[2]],[0,0,0],DARK,[Math.PI/2,0,0])});
+  Object.keys(PARTS).forEach(function(k){var p=PARTS[k];p.userData.box=new T.Box3().setFromObject(p);p.userData.c=p.userData.box.getCenter(new T.Vector3())});
+  /* camera e gesti */
+  var cv=$('gl'),cam=G.camera,tgt=new T.Vector3(0,.75,0),dn=null,ray=new T.Raycaster(),v2=new T.Vector2(),tv=new T.Vector3();
+  cv.addEventListener('pointerdown',function(e){dn={x:e.clientX,y:e.clientY,yaw:yaw,pitch:pitch,mv:false};auto=false;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+  cv.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.abs(dx)>6||Math.abs(dy)>6)dn.mv=true;if(dn.mv){yaw=dn.yaw-dx*.008;if(e.pointerType!=='touch')pitch=Math.max(.05,Math.min(1.1,dn.pitch+dy*.006))}});
+  function up(e){if(!dn)return;var was=dn;dn=null;if(was.mv)return;var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v2,cam);var hit=ray.intersectObjects(meshes,false)[0];if(hit)select(hit.object.userData.pid,true)}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){dn=null});
+  var tagl=$('tagl');
+  G.frame(function(t){ef+=(efT-ef)*.06;var e=U.ease(U.clamp(ef,0,1)),a=cv.clientWidth/Math.max(1,cv.clientHeight),r=(8.8+e*3.4)/Math.min(1,Math.max(.5,a/1.4));tgt.y=.75+e*.25;
+    if(auto&&!RM)yaw+=.0016;
+    cam.position.set(tgt.x+r*Math.cos(pitch)*Math.sin(yaw),tgt.y+r*Math.sin(pitch),tgt.z+r*Math.cos(pitch)*Math.cos(yaw));cam.lookAt(tgt);
+    for(var k in PARTS){var p=PARTS[k],x=p.userData.ex,s=k===sel?1.16:1;p.position.set(x.x*e*s,x.y*e*s,x.z*e*s)}
+    ghost.material.opacity=.06+.2*e;
+    if(sel&&PARTS[sel]){var q=PARTS[sel];tv.copy(q.userData.c).add(q.position);tv.y+=(q.userData.box.max.y-q.userData.box.min.y)/2;tv.project(cam);tagl.style.left=((tv.x+1)/2*cv.clientWidth)+'px';tagl.style.top=((1-tv.y)/2*cv.clientHeight)+'px';tagl.style.opacity=tv.z<1?1:0}});
+}
+function paint(){for(var k in PARTS){var st=ST[k];PARTS[k].userData.ms.forEach(function(m){m.material.color.setHex(k===sel?ORANGE:st.pub?GREEN:m.userData.base)})}}
+
+/* ---------- le foto: vere dal telefono, o d'esempio dal modello ---------- */
+var R2,S2,C2;
+function stamp(ctx,st,i,W){ctx.fillStyle='#1f2428d9';ctx.fillRect(0,0,W,W*.085);ctx.fillStyle='#fff';ctx.font='700 '+Math.round(W*.045)+'px SpaceG,Arial';ctx.textBaseline='middle';ctx.fillText((i+1)+' di 6 · '+SH[i][1],W*.035,W*.045);
+  var w=W*.34,h=W*.11,x=W*.035,y=W-h-W*.035;ctx.fillStyle='#FF8A1F';ctx.beginPath();ctx.moveTo(x+h*.3,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x+h*.3,y+h);ctx.lineTo(x,y+h/2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1f2428';ctx.beginPath();ctx.arc(x+h*.36,y+h/2,h*.09,0,7);ctx.fill();ctx.font='700 '+Math.round(h*.5)+'px SpaceG,Arial';ctx.fillText(st.code,x+h*.62,y+h*.54)}
+function renderShots(st){var p=PARTS[st.id];if(!p||!T)return null;
+  if(!R2){try{R2=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})}catch(e){return null}R2.setPixelRatio(1);R2.setSize(480,480,false);S2=new T.Scene();S2.background=new T.Color(0xf3f3f0);S2.add(new T.HemisphereLight(0xffffff,0xa3a9ae,1.05));var d=new T.DirectionalLight(0xffffff,.75);d.position.set(2,4,3);S2.add(d);C2=new T.PerspectiveCamera(28,1,.05,60)}
+  var h=new T.Group();p.userData.ms.forEach(function(m){var c=new T.Mesh(m.geometry,new T.MeshLambertMaterial({color:m.userData.base}));c.position.copy(m.position);c.rotation.copy(m.rotation);c.add(new T.LineSegments(m.children[0].geometry,new T.LineBasicMaterial({color:0x1f2428,transparent:true,opacity:.35})));h.add(c)});
+  var bx=new T.Box3().setFromObject(h),ce=bx.getCenter(new T.Vector3()),sz=bx.getSize(new T.Vector3()).length();h.position.sub(ce);S2.add(h);
+  var D=[[1,.55,1.3,.62],[1,.5,1.4,1],[-1,.5,-1.4,1],[.05,.3,1.9,1],[.6,-1.1,.9,1],[-1.2,.7,.5,.6]],out=[],cv=document.createElement('canvas');cv.width=cv.height=480;var cx=cv.getContext('2d');
+  D.forEach(function(d,i){C2.position.set(d[0],d[1],d[2]).normalize().multiplyScalar(Math.max(.9,sz*2.05*d[3]));C2.lookAt(0,0,0);R2.render(S2,C2);cx.drawImage(R2.domElement,0,0,480,480);
+    if(i===0){cx.fillStyle='#fff';cx.fillRect(150,196,180,62);cx.strokeStyle='#1f2428';cx.lineWidth=2;cx.strokeRect(150,196,180,62);cx.fillStyle='#1f2428';cx.font='700 26px SpaceG,Arial';cx.textBaseline='middle';cx.textAlign='center';cx.fillText(st.oeEx,240,228);cx.textAlign='left'}
+    stamp(cx,st,i,480);out.push(cv.toDataURL('image/jpeg',.86))});
+  S2.remove(h);return out}
+function fromFile(f,st,i){return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var W=900,cv=document.createElement('canvas');cv.width=cv.height=W;var cx=cv.getContext('2d');cx.fillStyle='#f3f3f0';cx.fillRect(0,0,W,W);var k=Math.min(W/im.width,W/im.height),w=im.width*k,h=im.height*k;cx.drawImage(im,(W-w)/2,(W-h)/2,w,h);stamp(cx,st,i,W);URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',.84))};im.onerror=function(){URL.revokeObjectURL(u);res(null)};im.src=u})}
+function startClock(st){if(!st.t0&&!st.pub)st.t0=Date.now()}
+var pickSlot=null;
+$('take').addEventListener('click',function(){pickSlot=null;$('file').click()});
+$('file').addEventListener('change',function(){var st=ST[sel],fs=[].slice.call(this.files||[]);this.value='';if(!st||!fs.length)return;startClock(st);
+  var slots=[],i;if(pickSlot!==null)slots=[pickSlot];else for(i=0;i<6&&slots.length<fs.length;i++)if(!st.shots[i])slots.push(i);
+  Promise.all(slots.map(function(s,j){return fs[j]?fromFile(fs[j],st,s):null})).then(function(a){a.forEach(function(d,j){if(d)st.shots[slots[j]]=d});draw()})});
+$('demoPh').addEventListener('click',function(){var st=ST[sel];if(!st)return;startClock(st);var a=renderShots(st);
+  if(!a){a=SH.map(function(s,i){var cv=document.createElement('canvas');cv.width=cv.height=480;var cx=cv.getContext('2d');cx.fillStyle='#f3f3f0';cx.fillRect(0,0,480,480);cx.fillStyle='#8b949c';cx.font='700 30px Arial';cx.textAlign='center';cx.fillText(st.n,240,230);cx.textAlign='left';stamp(cx,st,i,480);return cv.toDataURL('image/jpeg',.8)})}
+  var i=0;(function nx(){if(i>=6){draw();return}if(!st.shots[i])st.shots[i]=a[i];i++;draw();setTimeout(nx,RM?0:170)})()});
+$('shots').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pickSlot=+b.dataset.i;$('file').click()});
+$('oeB').addEventListener('click',function(){var st=ST[sel];if(!st)return;st.oe=st.oeEx;draw()});
+
+/* ---------- l'annuncio ---------- */
+function ad(st){var v=VEH[st.veh],yrs=v[3]+'–'+v[4],base=st.n.replace(/ant\. |post\. /,''),full=base+' '+v[0]+' '+v[1]+' '+v[2]+' '+yrs,oe=st.oe||'da leggere sul pezzo';
+  var sub=(base+' '+v[0]+' '+v[1]+' '+v[5]+' '+v[3].slice(2)+'-'+v[4].slice(2));if(sub.length>50)sub=(base.replace(/ (destro|destra)$/,' dx').replace(/ (sinistro|sinistra)$/,' sx').replace('anteriore','ant.').replace('posteriore','post.')+' '+v[1]+' '+v[5]+' '+v[3].slice(2)+'-'+v[4].slice(2)).slice(0,50);
+  var eb=(full+(st.oe?' '+st.oe:'')+' usato originale').slice(0,80);
+  var d='Ricambio usato originale, smontato da '+v[0]+' '+v[1]+' '+v[2]+' ('+yrs+').\nCodice originale: '+oe+'. Condizione: '+st.cond.toLowerCase()+'. Numero di magazzino '+st.code+'.\nCompatibile anche con: '+v[6]+'.\nPrima dell\'acquisto confrontate il codice con quello del vostro pezzo.\nRitiro a Isola Vicentina (VI) o spedizione. Marsetti Recycling, 0444 977209.';
+  return {sito:[full,st.cat+' · '+st.code,d],subito:[sub,'Subito · titolo di '+sub.length+' caratteri su 50',d],ebay:[eb,'eBay · titolo di '+eb.length+' caratteri su 80','Marca: '+v[0]+' · Modello: '+v[1]+' · Anno: '+yrs+'\nNumero OE: '+oe+' · Stato: usato · SKU: '+st.code+'\n'+d]}}
+function clock(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60}
+function draw(){var st=ST[sel];if(!st)return;var n=st.shots.filter(Boolean).length,a=ad(st)[chan];
+  $('cName').textContent=st.n;$('cMeta').textContent=st.code+' · '+st.cat;
+  $('shots').innerHTML=SH.map(function(s,i){var d=st.shots[i];return '<button type="button" data-i="'+i+'" class="'+(d?'ok':'')+'" aria-label="Foto '+s[1]+(d?', fatta':', da fare')+'">'+(d?'<img alt="" src="'+d+'"><span>'+s[1]+'</span>':ICO+s[1])+'</button>'}).join('');
+  $('shN').textContent=n+' di 6';$('veh').value=st.veh;$('oe').value=st.oe;$('cond').value=st.cond;$('pr').value=st.pr;
+  $('ad').innerHTML=(st.shots[1]||st.shots[0]?'<img alt="" src="'+(st.shots[1]||st.shots[0])+'">':'<div class="noimg"></div>')+'<div><b>'+esc(a[0])+'</b><em>'+esc(a[1])+'</em><strong>'+eur(st.pr||0)+'</strong></div><p>'+esc(a[2])+'</p>';
+  var pb=$('pub');pb.className='btn c pub'+(st.pub?' done':'');pb.disabled=st.pub||n<6;pb.textContent=st.pub?'Online su sito, Subito ed eBay':n<6?'Mancano '+(6-n)+' foto':'Pubblica il ricambio';
+  var r=$('res');r.hidden=!st.pub;if(st.pub)r.innerHTML='<b>Scheda pronta in '+clock(st.secs)+'.</b> A mano, tra foto da sistemare, scheda e tre siti, ci vogliono circa 12 minuti. <button class="btn sm" id="nxt" type="button" style="margin-top:8px">Prossimo pezzo</button>';
+  tick()}
+function tick(){var st=ST[sel],t=$('tm');if(!st)return;var s=st.pub?st.secs:st.t0?(Date.now()-st.t0)/1000:0;t.textContent=clock(s);t.className='tm'+(st.pub?' ok':st.t0?' go':'')}
+setInterval(tick,500);
+function chips(){$('chips').innerHTML=DEF.map(function(d){var st=ST[d[0]];return '<button type="button" data-id="'+d[0]+'" aria-pressed="'+(d[0]===sel)+'" class="'+(st.pub?'dn':'')+'"><i></i>'+esc(d[1])+'</button>'}).join('')}
+function select(id,fromCar){if(!ST[id])return;sel=id;paint();chips();draw();var st=ST[id];$('tagl').innerHTML=esc(st.n)+'<small>'+st.code+(st.pub?' · online':'')+'</small>';
+  var b=$('chips').querySelector('[aria-pressed=true]');if(b)$('chips').scrollTo({left:b.offsetLeft-$('chips').clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'});
+  if(fromCar&&innerWidth<=1000)setTimeout(function(){U.scrollTo(document.querySelector('.card'))},350)}
+$('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(b)select(b.dataset.id)});
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;chan=b.dataset.c;[].forEach.call(this.children,function(x){x.setAttribute('aria-selected',x===b)});draw()});
+$('veh').addEventListener('change',function(){ST[sel].veh=+this.value;draw()});
+$('cond').addEventListener('change',function(){ST[sel].cond=this.value;draw()});
+$('oe').addEventListener('change',function(){ST[sel].oe=this.value.trim();draw()});
+$('pr').addEventListener('change',function(){ST[sel].pr=Math.max(0,+this.value||0);draw()});
+$('pub').addEventListener('click',function(){var st=ST[sel];if(!st||st.pub)return;st.pub=true;st.secs=st.t0?(Date.now()-st.t0)/1000:0;nPub++;$('cN').textContent=nPub;paint();chips();draw();$('tagl').innerHTML=esc(st.n)+'<small>'+st.code+' · online</small>'});
+$('res').addEventListener('click',function(e){if(!e.target.closest('#nxt'))return;var i=DEF.map(function(d){return d[0]}).indexOf(sel),k;for(k=1;k<=DEF.length;k++){var id=DEF[(i+k)%DEF.length][0];if(!ST[id].pub){select(id);if(innerWidth<=1000)U.scrollTo(document.querySelector('.view'));return}}});
+$('copy').addEventListener('click',function(){var a=ad(ST[sel])[chan],t=a[0]+'\n'+eur(ST[sel].pr)+'\n\n'+a[2],b=this;function ok(){b.textContent='Copiato';setTimeout(function(){b.textContent='Copia il testo'},1400)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb()});else fb();
+  function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){}x.remove()}});
+$('dl').addEventListener('click',function(){var st=ST[sel],ph=st.shots.filter(Boolean);if(!ph.length){this.textContent='Prima le foto';var b=this;setTimeout(function(){b.textContent='Scarica le foto'},1400);return}
+  var W=480,cv=document.createElement('canvas');cv.width=W*3;cv.height=W*2;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);var left=0;
+  st.shots.forEach(function(d,i){if(!d)return;left++;var im=new Image();im.onload=function(){cx.drawImage(im,(i%3)*W,Math.floor(i/3)*W,W,W);if(--left===0){var a=document.createElement('a');a.href=cv.toDataURL('image/jpeg',.88);a.download=st.code+'-foto.jpg';document.body.appendChild(a);a.click();a.remove()}};im.src=d})});
+$('exp').addEventListener('click',function(){efT=efT?0:1;this.textContent=efT?'Rimonta l\'auto':'Smonta l\'auto'});
+
+/* ---------- il conto ---------- */
+function fh(x){return x<10?(Math.round(x*10)/10+'').replace('.',',')+' h':Math.round(x)+' h'}
+function calc(){var au=+$('k1').value,pz=+$('k2').value,mn=+$('k3').value,h=+$('k4').value,tot=au*pz,man=tot*mn/60,sy=tot*2/60,sv=Math.max(0,man-sy),pt=20*4.33;
+  $('o1').textContent=au;$('o2').textContent=pz;$('o3').textContent=mn+' min';$('o4').textContent=h+' €';
+  $('b1').style.width='100%';$('b2').style.width=Math.max(3,sy/Math.max(man,1)*100)+'%';$('b1t').textContent=fh(man)+' · '+tot+' ricambi';$('b2t').textContent=fh(sy);
+  $('r1').textContent=Math.round(sv);$('r2').textContent=eur(Math.round(sv*h/10)*10);
+  var a=Math.round(pt*60/mn/10)*10,b=Math.round(pt*60/2/10)*10;$('v1').textContent=String(a).replace(/\B(?=(\d{3})+(?!\d))/g,'.');$('v1c').textContent=eur(Math.round(pt*h/10)*10);$('v2').textContent=String(b).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  $('v2x').textContent=(Math.round(b/a*10)/10+'').replace('.',',')+' volte tanto, con lo stesso costo.'}
+['k1','k2','k3','k4'].forEach(function(k){$(k).addEventListener('input',calc)});
+
+/* ---------- avvio ---------- */
+if(T)build();else document.documentElement.classList.add('nogl');
+calc();select('alternatore');
+window.__mr={ST:ST,select:select,demo:function(){$('demoPh').click()},pub:function(){$('pub').click()}};
 })();
 </script>
 </body>
