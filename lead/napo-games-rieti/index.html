@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Napo Games Rieti · I tornei, con l'iscrizione dal telefono</title>
+<meta property="og:title" content="Napo Games Rieti · I tornei, con l'iscrizione dal telefono">
+<meta property="og:description" content="Calendario dei tornei, posto preso in dieci secondi, lista iscritti e primo turno già pronti. Il pezzo che manca a napogames.com: provatelo.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/napo-games-rieti/og.jpg">
+<meta name="theme-color" content="#07070A">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css">
+<style>
+@font-face{font-family:Tek;src:url(../lib/fonts/tektur-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Rd;src:url(../lib/fonts/reddit-sans-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Px;src:url(../lib/fonts/silkscreen-400-normal.woff2) format("woff2");font-display:swap}
+:root{
+  /* i colori del loro logo: nero, fiamma, e il blu dei fulmini delle locandine */
+  --bk:#07070A;--bk2:#101016;--bk3:#191922;--ln:#ffffff1f;--tx:#F3F1EC;--mu:#A7A6B3;
+  --fi:#FF6A1A;--fi2:#FFB02E;--re:#E5261F;--el:#3DB8FF;--ok:#4BD68A;
+  --d:Tek,system-ui,sans-serif;--b:Rd,system-ui,-apple-system,"Segoe UI",sans-serif;--px:Px,monospace;--pad:clamp(16px,4.4vw,56px);--r:16px;
+  --fire:linear-gradient(100deg,#FFD23F,#FF6A1A 45%,#E5261F);
+}
+html{scroll-padding-top:120px}
+[hidden]{display:none!important}
+body{font:400 16.5px/1.55 var(--b);color:var(--tx);background:var(--bk)}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;letter-spacing:-.01em;text-wrap:balance;text-transform:uppercase}
+h2{font-size:clamp(32px,6vw,68px)}
+p{text-wrap:pretty}
+button,select{cursor:pointer;font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fi2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.sub{color:var(--mu);max-width:58ch;margin-top:14px;font-size:clamp(16.5px,1.5vw,19px)}
+.px{font:400 11px/1.3 var(--px);letter-spacing:.06em;text-transform:uppercase;color:var(--fi2)}
+.fg{background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:var(--fire);color:#160600;font:800 16px/1 var(--d);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.96)}.btn:hover{filter:brightness(1.1)}
+.btn.g{background:none;color:var(--tx);box-shadow:inset 0 0 0 1.5px #ffffff59}
+.btn.s{min-height:42px;padding:0 15px;font-size:14px}
+.btn:disabled{filter:grayscale(1);opacity:.45;cursor:default}
+.sec{padding-block:clamp(56px,9vw,120px)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*80ms)}
+.rv.in{opacity:1;transform:none}
+
+/* barra e cambio vista */
+.top{position:sticky;top:0;z-index:40;background:#07070ae6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.lg{font:900 19px/1 var(--d);letter-spacing:.01em;white-space:nowrap}
+.lg small{display:block;font:400 10px var(--px);color:var(--mu);margin-top:3px}
+.vw{margin-left:auto;display:flex;background:var(--bk3);border-radius:10px;padding:3px}
+.vw button{border:0;background:none;border-radius:8px;padding:9px 13px;font:700 13.5px/1 var(--d);text-transform:uppercase;color:var(--mu)}
+.vw button[aria-pressed=true]{background:var(--fire);color:#160600}
+body[data-v=n] .pl,body[data-v=g] .ng{display:none!important}
+
+/* apertura: il pass del torneo */
+.hero{position:relative;overflow:hidden;padding-block:clamp(26px,5vw,60px) clamp(44px,7vw,90px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:90%;background:radial-gradient(50% 60% at 70% 30%,#ff6a1a38,#0000 70%),radial-gradient(40% 50% at 20% 60%,#3db8ff24,#0000 70%);pointer-events:none}
+.hero__g{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,82px)}
+.hero h1 span{display:block}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stage{perspective:1100px;display:grid;place-items:center;min-height:clamp(300px,44vw,460px);touch-action:pan-y}
+.pass{--rx:8deg;--ry:-16deg;--mx:50%;--my:30%;position:relative;width:min(78vw,330px);aspect-ratio:5/7;border-radius:22px;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;background:linear-gradient(160deg,#22222e,#0b0b10);box-shadow:0 40px 70px -30px #ff6a1a66,0 0 0 1.5px #ffffff26,inset 0 0 0 7px #0b0b10,inset 0 0 0 8.5px #ffb02e80;animation:idle 7s ease-in-out infinite}
+.pass.live{animation:none}
+@keyframes idle{0%,100%{transform:rotateX(8deg) rotateY(-16deg)}50%{transform:rotateX(-4deg) rotateY(14deg)}}
+.pass::before{content:"";position:absolute;inset:8px;border-radius:15px;background:conic-gradient(from 210deg at var(--mx) var(--my),#ff6a1a,#ffd23f,#4bd68a,#3db8ff,#b56bff,#ff4d8d,#ff6a1a);opacity:.34;mix-blend-mode:color-dodge;filter:blur(6px)}
+.pass::after{content:"";position:absolute;inset:8px;border-radius:15px;background:linear-gradient(115deg,#0000 30%,#ffffff40 48%,#0000 62%);background-size:260% 260%;background-position:var(--mx) var(--my);mix-blend-mode:overlay}
+.pass__in{position:absolute;inset:8px;border-radius:15px;padding:18px;display:flex;flex-direction:column;z-index:1;transform:translateZ(26px)}
+.pass__in b{font:900 clamp(26px,7vw,34px)/1 var(--d);text-transform:uppercase;margin-top:8px}
+.pass__in .when{font:700 16px var(--d);color:var(--fi2);margin-top:6px}
+.pass__n{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.pass__n strong{font:900 clamp(60px,16vw,84px)/.8 var(--d)}
+.pass__n span{font-size:13px;color:var(--mu);text-align:right;line-height:1.3}
+.bolt{position:absolute;right:16px;top:14px;width:44px;opacity:.9}
+.tick{margin-top:clamp(30px,5vw,50px);border-block:1px solid var(--ln);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:11px 0;font:400 12px var(--px);color:var(--mu);animation:mq 36s linear infinite}
+.tick b{color:var(--fi2);font-weight:400;margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* calendario */
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px calc(var(--pad)*-1) 0;padding:2px var(--pad) 6px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:62px;padding:10px 0 9px;border-radius:14px;border:1px solid var(--ln);background:var(--bk2);text-align:center;position:relative}
+.days small{display:block;font:400 10px var(--px);color:var(--mu)}
+.days b{font:800 23px/1.1 var(--d)}
+.days button[aria-pressed=true]{background:var(--fire);border-color:#0000;color:#160600}
+.days button[aria-pressed=true] small{color:#160600}
+.days button.ev::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--fi)}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+.ev{position:relative;background:var(--bk2);border:1px solid var(--ln);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:border-color .3s,transform .3s}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.ev.dim{opacity:.38}
+.ev.hit{border-color:var(--fi2);transform:translateY(-3px)}
+.ev h3{font-size:23px}
+.ev .gm{font:400 11px var(--px);color:var(--c)}
+.ev .wh{font:700 15.5px var(--d);color:var(--tx)}
+.ev .meta{display:flex;gap:14px;font-size:14px;color:var(--mu)}
+.seats{height:9px;border-radius:5px;background:#ffffff14;overflow:hidden}
+.seats i{display:block;height:100%;background:var(--c);border-radius:5px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ev .left{font-size:14px;display:flex;justify-content:space-between}
+.ev .left b{color:var(--fi2)}
+.ev .mine{background:#4bd68a1f;color:var(--ok);border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:600}
+.note{font-size:13px;color:var(--mu);margin-top:14px}
+
+/* scheda di iscrizione e pass */
+dialog{border:0;padding:0;background:none;color:var(--tx);max-width:100vw;width:min(440px,100vw)}
+dialog::backdrop{background:#000000c7;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sh{background:var(--bk2);border:1px solid var(--ln);border-radius:22px;padding:22px;margin:12px}
+.sh h3{font-size:26px}
+.sh label{display:block;margin-top:14px;font:600 13px var(--b);color:var(--mu)}
+.sh input,.sh select,.fd input,.fd select{display:block;width:100%;height:50px;margin-top:6px;border-radius:12px;border:1.5px solid #ffffff2e;background:var(--bk);color:var(--tx);padding:0 14px;font:600 16px var(--b)}
+.sh .row{display:flex;gap:8px;margin-top:18px}.sh .row .btn{flex:1}
+.tk{margin-top:16px;border-radius:16px;background:linear-gradient(160deg,#22222e,#0b0b10);box-shadow:inset 0 0 0 1.5px #ffb02e80;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.tk b{font:900 44px/1 var(--d)}
+.tk span{display:block;font-size:13.5px;color:var(--mu)}
+.qr{width:92px;height:92px;background:#fff;border-radius:8px;padding:7px;display:grid;grid-template-columns:repeat(9,1fr);gap:1px}
+.qr i{background:#0b0b10;border-radius:1px}.qr i.o{background:#fff}
+
+/* vista negozio */
+.shop{background:var(--bk2);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(14px,2.4vw,24px)}
+.shop__h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.shop select{height:46px;border-radius:12px;border:1.5px solid #ffffff2e;background:var(--bk);padding:0 12px;font:700 15px var(--d);max-width:100%}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kp div{background:var(--bk);border-radius:12px;padding:12px}
+.kp b{display:block;font:900 30px/1 var(--d)}
+.kp span{font-size:12.5px;color:var(--mu)}
+.pls{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.pls label{display:flex;align-items:center;gap:10px;background:var(--bk);border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer;min-height:46px}
+.pls input{width:20px;height:20px;accent-color:var(--ok)}
+.pls i{font:400 10px var(--px);font-style:normal;color:var(--mu);margin-left:auto}
+.pls .me{box-shadow:inset 0 0 0 1.5px var(--fi2)}
+.prs{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.prs div{background:var(--bk);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px;align-items:center;font-size:14.5px;animation:pop .4s backwards;animation-delay:calc(var(--n)*60ms)}
+.prs i{font:400 10px var(--px);font-style:normal;color:var(--fi2)}
+.prs em{font:800 12px var(--d);font-style:normal;color:var(--mu)}
+.prs span:last-child{text-align:right}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.rqs{margin-top:8px;display:grid;gap:6px}
+.rqs div{background:var(--bk);border-radius:10px;padding:10px 12px;font-size:14.5px;display:flex;justify-content:space-between;gap:10px}
+.rqs small{color:var(--mu)}
+
+/* cerco una carta */
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+.fd{background:var(--bk2);border:1px solid var(--ln);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fd label{font:600 13px var(--b);color:var(--mu)}.fd .full{grid-column:1/-1}
+.fd .ok{grid-column:1/-1;color:var(--ok);font-weight:600;font-size:15px}
+
+/* il conto */
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);margin-top:clamp(24px,4vw,44px);align-items:start}
+.kn{background:var(--bk2);border:1px solid var(--ln);border-radius:var(--r);padding:18px;display:grid;gap:18px}
+.kn label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+.kn output{font:900 24px/1 var(--d);white-space:nowrap;color:var(--fi2)}
+.kn input{width:100%;margin-top:8px;accent-color:var(--fi);height:28px}
+.out{background:linear-gradient(160deg,#1c1c26,#0d0d12);border:1px solid #ffb02e59;border-radius:var(--r);padding:clamp(16px,2.6vw,28px)}
+.br{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.br div{height:38px;border-radius:8px;background:#ffffff12;position:relative;overflow:hidden}
+.br i{position:absolute;inset:0 auto 0 0;background:var(--fire);border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1);min-width:4px}
+.br.n i{background:var(--ok)}
+.br b{position:absolute;left:11px;font:800 15px/38px var(--d);white-space:nowrap;text-shadow:0 1px 3px #000}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--ln)}
+.big b{display:block;font:900 clamp(40px,7vw,68px)/1 var(--d)}
+.big span{font-size:14px;color:var(--mu);display:block;margin-top:4px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.why div{background:var(--bk2);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.why b{display:block;font:800 18px/1.15 var(--d);text-transform:uppercase;margin-bottom:6px}
+.why span{font-size:14.5px;color:var(--mu)}
+
+/* passi */
+.st{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(24px,4vw,44px)}
+.st li{counter-increment:s;background:var(--bk2);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.st li::before{content:"LV " counter(s);font:400 11px var(--px);color:var(--fi2)}
+.st h3{font-size:20px;margin:8px 0}
+.st p{font-size:14.5px;color:var(--mu)}
+.end{text-align:center}
+.end h2{max-width:16ch;margin-inline:auto}
+.end .btn{margin-top:24px}
+.ft{border-top:1px solid var(--ln);padding:24px 0 40px;font-size:13.5px;color:var(--mu)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+.ft a{color:var(--tx)}
+@media (max-width:900px){.hero__g,.find,.cg{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:1fr 1fr}.why{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.st{grid-template-columns:minmax(0,1fr)}.fd{grid-template-columns:minmax(0,1fr)}.lg small{display:none}.br{grid-template-columns:84px 1fr}}
+@media (prefers-reduced-motion:reduce){.pass,.tick div{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body data-dark data-v="g" data-umbra="i tornei con iscrizione dal telefono, per Napo Games" data-note="Anteprima preparata da Umbra per Napo Games. Indirizzo, orari, telefono e quello che fate in negozio vengono dal vostro Instagram e da napogames.com. Date, formati, quote, posti, giocatori e richieste di carte sono un esempio. Qui non viene inviato nulla: i pulsanti WhatsApp aprono un messaggio già scritto.">
+<script>window.UMBRA_INTRO={name:"Napo Games",sub:"I tornei, con l'iscrizione dal telefono. Provateli."}</script>
+<script src="../lib/intro3d.js"></script>
+
+<header class="top"><div class="wrap">
+  <div class="lg">NAPO <span class="fg">GAMES</span><small>Rieti · via Oreste di Fazio 30</small></div>
+  <div class="vw" role="group" aria-label="Chi guarda la pagina"><button type="button" data-v="g" aria-pressed="true">Giocatore</button><button type="button" data-v="n" aria-pressed="false">Negozio</button></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="hero__g">
+    <div>
+      <span class="px fx">Il pezzo che manca a napogames.com</span>
+      <h1><span class="ln"><span class="li">Sabato</span></span><span class="ln"><span class="li" style="--i:1">c'è torneo.</span></span><span class="ln"><span class="li fg" style="--i:2">Posto preso</span></span><span class="ln"><span class="li fg" style="--i:3">in 10 secondi.</span></span></h1>
+      <p class="sub fx" style="--i:5">Il calendario dei tornei sta in pagina, ci si iscrive dal telefono e voi trovate la lista già fatta. Niente più messaggi da rincorrere il venerdì sera.</p>
+      <div class="cta fx" style="--i:6"><a class="btn" href="#tornei">Prendi un posto</a><button class="btn g" type="button" id="toShop">Guardala da negozio</button></div>
+    </div>
+    <div class="stage fx" style="--i:4" id="stage" aria-hidden="true">
+      <div class="pass" id="pass">
+        <svg class="bolt" viewBox="0 0 40 60"><path d="M24 2 6 34h12l-4 24 20-34H22z" fill="#FFD23F"/></svg>
+        <div class="pass__in"><span class="px">Pass torneo</span><b id="pT"></b><span class="when" id="pW"></span>
+          <div class="pass__n"><strong id="pN"></strong><span>posti<br>rimasti</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="tick" aria-hidden="true"><div>carte collezionabili<b>✦</b>tornei ogni settimana<b>✦</b>zona gaming<b>✦</b>funko pop e action figure<b>✦</b>aperti tutti i giorni 15–20<b>✦</b>carte collezionabili<b>✦</b>tornei ogni settimana<b>✦</b>zona gaming<b>✦</b>funko pop e action figure<b>✦</b>aperti tutti i giorni 15–20<b>✦</b></div></div>
+</section>
+
+<section class="sec pl" id="tornei" style="padding-top:clamp(36px,6vw,70px)"><div class="wrap">
+  <span class="px rv">Giocatore</span>
+  <h2 class="rv" style="--i:1">I tornei della <span class="fg">settimana.</span></h2>
+  <p class="sub rv" style="--i:2">Toccate un giorno, scegliete il torneo e prendete il posto. Quando è pieno si entra in lista d'attesa: se qualcuno rinuncia, tocca a voi.</p>
+  <div class="days" id="days" data-native></div>
+  <div class="evs" id="evs"></div>
+  <p class="note">Date, formati, quote e posti sono d'esempio: nel calendario vero li scrivete voi.</p>
+</div></section>
+
+<section class="sec ng" id="negozio" style="padding-top:clamp(36px,6vw,70px)"><div class="wrap">
+  <span class="px rv">Negozio</span>
+  <h2 class="rv" style="--i:1">Il torneo, <span class="fg">già in ordine.</span></h2>
+  <p class="sub rv" style="--i:2">Questa parte la vedete solo voi. Gli iscritti arrivano qui da soli. Il giorno del torneo spuntate chi è presente e fate uscire il primo turno con un tocco.</p>
+  <div class="shop rv" style="--i:3;margin-top:22px">
+    <div class="shop__h"><select id="sel" aria-label="Torneo"></select><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" type="button" id="pair">Genera il primo turno</button><button class="btn s g" type="button" id="cpy">Copia la lista</button></div></div>
+    <div class="kp"><div><b id="k1">0</b><span>iscritti</span></div><div><b id="k2">0</b><span>presenti</span></div><div><b id="k3">0 €</b><span>quote da incassare</span></div></div>
+    <div class="pls" id="pls"></div>
+    <div class="prs" id="prs"></div>
+  </div>
+  <h3 style="font-size:24px;margin-top:34px" class="rv">Carte richieste <span class="fg" id="rqN"></span></h3>
+  <div class="rqs" id="rqs"></div>
+</div></section>
+
+<section class="sec" id="carta" style="background:var(--bk2)"><div class="wrap find">
+  <div>
+    <span class="px rv">Le introvabili</span>
+    <h2 class="rv" style="--i:1">Cerchi una carta? <span class="fg">Dillo a Matteo.</span></h2>
+    <p class="sub rv" style="--i:2">Vent'anni di collezionismo servono a questo. Chi cerca una carta la scrive qui, e in negozio le richieste stanno tutte in un elenco solo, invece che sparse tra chat e bigliettini.</p>
+  </div>
+  <form class="fd rv" style="--i:2" id="fr" autocomplete="off">
+    <label>Gioco<select id="fg1"><option>Pokémon</option><option>Yu-Gi-Oh!</option><option>Magic</option><option>Altro</option></select></label>
+    <label>Condizione<select id="fg3"><option>Qualsiasi</option><option>Near mint</option><option>Gradata</option></select></label>
+    <label class="full">Che carta cerchi<input id="fg2" type="text" maxlength="60" placeholder="nome, espansione, numero" required></label>
+    <label>Budget, €<input id="fg4" type="number" inputmode="numeric" min="1" placeholder="facoltativo"></label>
+    <label>Il tuo nome<input id="fg5" type="text" maxlength="30" required></label>
+    <button class="btn full" type="submit" style="grid-column:1/-1">Manda la richiesta</button>
+    <p class="ok" id="frOk" hidden></p>
+  </form>
+</div></section>
+
+<section class="sec" id="conto"><div class="wrap">
+  <span class="px rv">Perché farlo</span>
+  <h2 class="rv" style="--i:1">Quante ore vi <span class="fg">restituisce.</span></h2>
+  <p class="sub rv" style="--i:2">Ogni torneo oggi vuol dire messaggi avanti e indietro, una lista ricopiata e gli accoppiamenti fatti al banco. Mettete i vostri numeri.</p>
+  <div class="cg">
+    <div class="kn">
+      <div><label for="c1">Tornei a settimana<output id="o1"></output></label><input id="c1" type="range" min="1" max="7" value="3"></div>
+      <div><label for="c2">Iscritti a torneo, in media<output id="o2"></output></label><input id="c2" type="range" min="4" max="32" value="14"></div>
+      <div><label for="c3">Minuti di messaggi per ogni iscritto<output id="o3"></output></label><input id="c3" type="range" min="1" max="6" value="3"></div>
+      <div><label for="c4">Minuti per lista e accoppiamenti<output id="o4"></output></label><input id="c4" type="range" min="5" max="40" step="5" value="20"></div>
+    </div>
+    <div>
+      <div class="out">
+        <div class="br"><span>Oggi, a mano</span><div><i id="b1"></i><b id="b1t"></b></div></div>
+        <div class="br n"><span>Con la pagina</span><div><i id="b2"></i><b id="b2t"></b></div></div>
+        <div class="big"><div><b class="fg" id="r1"></b><span>ore al mese che tornano a voi</span></div><div><b id="r2"></b><span>messaggi al mese che non dovete più scrivere</span></div></div>
+      </div>
+      <div class="why">
+        <div><b>Posti chiari</b><span>Si vede quanti ne restano. Chi arriva tardi va in lista d'attesa, non vi scrive per chiedere.</span></div>
+        <div><b>Niente doppioni</b><span>Un nome, un posto, un numero. La lista non si ricopia da nessuna parte.</span></div>
+        <div><b>Si aggiunge al sito</b><span>napogames.com resta com'è. Questa diventa la pagina «Tornei».</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--bk2)"><div class="wrap">
+  <span class="px rv">Come si fa</span>
+  <h2 class="rv" style="--i:1">Quattro livelli, <span class="fg">una settimana.</span></h2>
+  <ol class="st">
+    <li class="rv"><h3>Ci dite i vostri tornei</h3><p>Giochi, giorni, quote e posti. Basta un messaggio vocale.</p></li>
+    <li class="rv" style="--i:1"><h3>Costruiamo la pagina</h3><p>Con i vostri colori, collegata a napogames.com e al vostro WhatsApp.</p></li>
+    <li class="rv" style="--i:2"><h3>La provate voi</h3><p>Aggiungete un torneo dal telefono e vi iscrivete per finta. Sistemiamo quello che non torna.</p></li>
+    <li class="rv" style="--i:3"><h3>Primo torneo vero</h3><p>Il link va in bio su Instagram. Quel giorno ci siamo anche noi, a distanza.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec end"><div class="wrap">
+  <h2 class="rv">Lo mettiamo su <span class="fg">napogames.com?</span></h2>
+  <p class="sub rv" style="--i:1;margin-inline:auto">Tempi e costi ve li scriviamo in due righe, senza chiamate.</p>
+  <a class="btn rv" style="--i:2" id="wa" href="#">Scriveteci su WhatsApp</a>
+</div></section>
+<footer class="ft"><div class="wrap"><span>Napo Games · Via Oreste di Fazio 30, Rieti · aperti tutti i giorni 15–20</span><span><a href="tel:+393888768721">388 876 8721</a> · <a href="https://www.napogames.com">napogames.com</a></span></div></footer>
+
+<dialog id="dg" data-native><div class="sh" id="dgIn"></div></dialog>
+
+<aside class="u-end">
+  <div class="u-end__in">
+    <div class="u-end__m"><i></i>umbra</div>
+    <h2>I tornei di Napo Games, senza una chat da rincorrere.</h2>
+    <ul>
+      <li><b>Calendario in pagina</b>Le date dei tornei si leggono dal telefono, senza dovervi scrivere.</li>
+      <li><b>Iscrizione in dieci secondi</b>Nome, posto, numero. Con la lista d'attesa quando è pieno.</li>
+      <li><b>Lista e primo turno pronti</b>Spuntate i presenti e gli accoppiamenti escono da soli.</li>
+      <li><b>Si aggiunge al vostro sito</b>Non lo sostituisce: diventa la pagina dei tornei di napogames.com.</li>
+    </ul>
+    <div class="u-end__f"><span>Anteprima preparata da Umbra per Napo Games. Tornei, giocatori e richieste d'esempio.</span><a href="https://umbragency.it">umbragency.it</a></div>
+  </div>
+</aside>
+
+<script src="../lib/u2.js"></script>
+<script>
+(function(){
+'use strict';
+var d=document,$=function(i){return d.getElementById(i)},Q=function(s){return [].slice.call(d.querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SHOP='393888768721',UM='393514618847';
+$('wa').href='https://wa.me/'+UM+'?text='+encodeURIComponent('Ciao, siamo Napo Games: abbiamo visto la pagina dei tornei. Ci scrivete tempi e costi?');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+Q('.rv').forEach(function(e){io.observe(e)});
+
+/* ---------- i tornei d'esempio, messi sui prossimi sette giorni ---------- */
+var NM=['Ale_R','Dav1de','Marti','Kira92','Simo','Gabri','Fede','Luca B.','Nico','Tommy','Sara','Edo','Pietro','Vale','Giò','Richi','Manu','Chri','Lollo','Bea','Ste','Mirko','Dani','Fra','Leo','Andre','Giuli','Teo'];
+var DEF=[{wd:3,g:'Yu-Gi-Oh!',t:'Locals del mercoledì',h:'16:30',q:5,cap:16,n:9,c:'#B56BFF'},{wd:5,g:'Magic',t:'Commander night',h:'17:00',q:5,cap:16,n:12,c:'#3DB8FF'},{wd:6,g:'Pokémon',t:'Torneo Standard',h:'15:30',q:8,cap:24,n:23,c:'#FFD23F'},{wd:0,g:'Zona gaming',t:'Torneo retro alla console',h:'16:00',q:0,cap:8,n:5,c:'#4BD68A'}];
+var WD=['dom','lun','mar','mer','gio','ven','sab'],MO=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],now=new Date(),DAYS=[],EV=[],me=null,selDay=null;
+for(var i=0;i<7;i++){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);DAYS.push(x)}
+DEF.forEach(function(e,k){var day=DAYS.filter(function(x){return x.getDay()===e.wd})[0],pl=[];for(var j=0;j<e.n;j++)pl.push({n:NM[(k*7+j)%NM.length],in:false});
+  EV.push({id:k,g:e.g,t:e.t,h:e.h,q:e.q,cap:e.cap,c:e.c,day:day,pl:pl,wait:[],pairs:null})});
+EV.sort(function(a,b){return a.day-b.day});
+function dl(x){return WD[x.getDay()]+' '+x.getDate()+' '+MO[x.getMonth()]}
+function eur(n){return n?n+' €':'gratis'}
+
+/* il pass in apertura mostra il torneo più pieno */
+function hot(){return EV.slice().sort(function(a,b){return (a.cap-a.pl.length)-(b.cap-b.pl.length)})[0]}
+function drawPass(){var e=hot();$('pT').textContent=e.g+' · '+e.t;$('pW').textContent=dl(e.day)+', ore '+e.h;$('pN').textContent=Math.max(0,e.cap-e.pl.length)}
+var pass=$('pass'),stage=$('stage');
+if(!U.reduce){stage.addEventListener('pointermove',function(ev){var r=stage.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;pass.classList.add('live');pass.style.setProperty('--ry',((x-.5)*34).toFixed(1)+'deg');pass.style.setProperty('--rx',((.5-y)*26).toFixed(1)+'deg');pass.style.setProperty('--mx',(x*100).toFixed(0)+'%');pass.style.setProperty('--my',(y*100).toFixed(0)+'%')});
+  stage.addEventListener('pointerleave',function(){pass.classList.remove('live');pass.style.removeProperty('--rx');pass.style.removeProperty('--ry')})}
+
+/* ---------- giocatore ---------- */
+function drawDays(){$('days').innerHTML=DAYS.map(function(x,i){var has=EV.some(function(e){return +e.day===+x});return '<button type="button" data-i="'+i+'" class="'+(has?'ev':'')+'" aria-pressed="'+(selDay===i)+'"><small>'+(i===0?'oggi':WD[x.getDay()])+'</small><b>'+x.getDate()+'</b></button>'}).join('')}
+function drawEvs(hit){$('evs').innerHTML=EV.map(function(e){var left=e.cap-e.pl.length,mine=me&&e.pl.some(function(p){return p.me}),w=me&&e.wait.some(function(p){return p.me}),dim=selDay!==null&&+DAYS[selDay]!==+e.day;
+  return '<article class="ev'+(dim?' dim':'')+(hit===e.id?' hit':'')+'" style="--c:'+e.c+'"><span class="gm">'+esc(e.g)+'</span><h3>'+esc(e.t)+'</h3><span class="wh">'+dl(e.day)+' · ore '+e.h+'</span><div class="meta"><span>Quota '+eur(e.q)+'</span><span>'+e.cap+' posti</span></div><div class="seats"><i style="width:'+(e.pl.length/e.cap*100)+'%"></i></div><div class="left"><span>'+e.pl.length+' iscritti'+(e.wait.length?' · '+e.wait.length+' in attesa':'')+'</span><b>'+(left>0?(left===1?'ultimo posto':left+' posti liberi'):'al completo')+'</b></div>'+
+    (mine?'<div class="mine">Sei dentro, posto n. '+(e.pl.findIndex(function(p){return p.me})+1)+'. <button class="btn s g" type="button" data-pass="'+e.id+'" style="margin-top:8px;width:100%">Vedi il pass</button></div>':w?'<div class="mine" style="background:#ffb02e1f;color:var(--fi2)">Sei in lista d\'attesa, n. '+(e.wait.findIndex(function(p){return p.me})+1)+'.</div>':'<button class="btn" type="button" data-join="'+e.id+'">'+(left>0?'Iscrivimi':'Lista d\'attesa')+'</button>')+'</article>'}).join('')}
+$('days').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var i=+b.dataset.i;selDay=selDay===i?null:i;drawDays();drawEvs()});
+var dg=$('dg');
+function open(h){$('dgIn').innerHTML=h;if(dg.showModal)dg.showModal();else dg.setAttribute('open','')}
+function close(){if(dg.close)dg.close();else dg.removeAttribute('open')}
+dg.addEventListener('click',function(ev){if(ev.target===dg)close()});
+function qr(seed){var h=0,o='',i;for(i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;for(i=0;i<81;i++){var r=Math.floor(i/9),c=i%9,corner=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);h=(h*1103515245+12345)>>>0;o+='<i class="'+(corner?((r%3===1&&c%3===1)||r===0||c===0||r===2||c===2||r===6||r===8||c===6||c===8?'':'o'):(h>>16)%2?'':'o')+'"></i>'}return o}
+function showPass(e){var n=e.pl.findIndex(function(p){return p.me})+1,nm=me.n;
+  open('<span class="px">Iscrizione confermata</span><h3 style="margin-top:6px">'+esc(e.g)+' · '+esc(e.t)+'</h3><div class="tk"><div><span>Posto</span><b class="fg">#'+(n<10?'0':'')+n+'</b><span>'+esc(nm)+' · '+dl(e.day)+', ore '+e.h+'<br>Quota '+eur(e.q)+', si paga in negozio</span></div><div class="qr">'+qr(nm+e.id+n)+'</div></div><p class="note">Fai vedere questo pass al banco. Se non puoi venire, libera il posto: tocca al primo in attesa.</p><div class="row"><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/'+SHOP+'?text='+encodeURIComponent('Ciao! Mi sono iscritto a '+e.g+' · '+e.t+' di '+dl(e.day)+' ('+nm+', posto '+n+').')+'">Avvisa il negozio</a><button class="btn s g" type="button" data-x>Chiudi</button></div>')}
+$('evs').addEventListener('click',function(ev){var j=ev.target.closest('[data-join]'),p=ev.target.closest('[data-pass]');
+  if(p){showPass(EV.filter(function(e){return e.id===+p.dataset.pass})[0]);return}
+  if(!j)return;var e=EV.filter(function(x){return x.id===+j.dataset.join})[0],full=e.pl.length>=e.cap;
+  open('<span class="px">'+(full?'Lista d\'attesa':'Iscrizione')+'</span><h3 style="margin-top:6px">'+esc(e.g)+' · '+esc(e.t)+'</h3><p class="note" style="margin-top:6px">'+dl(e.day)+', ore '+e.h+' · quota '+eur(e.q)+'</p><form id="jf" autocomplete="off"><label>Nome o nickname<input id="jn" type="text" maxlength="24" required value="'+(me?esc(me.n):'')+'"></label><label>ID giocatore, se ce l\'hai<input id="ji" type="text" maxlength="20" inputmode="numeric"></label><div class="row"><button class="btn" type="submit">'+(full?'Mettimi in attesa':'Conferma il posto')+'</button><button class="btn g" type="button" data-x>Annulla</button></div></form>');
+  setTimeout(function(){var n=$('jn');if(n)n.focus()},60);
+  $('jf').addEventListener('submit',function(s){s.preventDefault();var nm=$('jn').value.trim();if(!nm)return;me={n:nm};var rec={n:nm,me:true,in:false};
+    if(e.pl.length<e.cap){e.pl.push(rec);e.pairs=null;all(e.id);showPass(e)}else{e.wait.push(rec);all(e.id);close()}})});
+dg.addEventListener('click',function(ev){if(ev.target.closest('[data-x]'))close()});
+
+/* ---------- negozio ---------- */
+var cur=null,REQ=[{g:'Pokémon',t:'Box dell\'ultima espansione',n:'Gabri',b:''},{g:'Magic',t:'Mazzo Commander precostruito',n:'Sara',b:'60'},{g:'Yu-Gi-Oh!',t:'Carta promo del torneo',n:'Tommy',b:''}];
+function drawSel(){$('sel').innerHTML=EV.map(function(e){return '<option value="'+e.id+'">'+esc(e.g)+' · '+dl(e.day)+' · '+e.pl.length+'/'+e.cap+'</option>'}).join('');if(cur===null)cur=hot().id;$('sel').value=cur}
+function drawShop(){var e=EV.filter(function(x){return x.id===cur})[0],inn=e.pl.filter(function(p){return p.in}).length;
+  $('k1').textContent=e.pl.length;$('k2').textContent=inn;$('k3').textContent=(e.pl.length*e.q)+' €';
+  $('pls').innerHTML=e.pl.map(function(p,i){return '<label class="'+(p.me?'me':'')+'"><input type="checkbox" data-i="'+i+'"'+(p.in?' checked':'')+'><span>'+esc(p.n)+'</span><i>#'+(i<9?'0':'')+(i+1)+(p.me?' · nuovo':'')+'</i></label>'}).join('');
+  $('prs').innerHTML=e.pairs?e.pairs.map(function(p,i){return '<div style="--n:'+i+'"><i>T'+(i+1)+'</i><span>'+esc(p[0])+'</span><em>'+(p[1]?'vs':'')+'</em><span>'+(p[1]?esc(p[1]):'riposo')+'</span></div>'}).join(''):''}
+$('sel').addEventListener('change',function(){cur=+this.value;drawShop()});
+$('pls').addEventListener('change',function(ev){var e=EV.filter(function(x){return x.id===cur})[0];e.pl[+ev.target.dataset.i].in=ev.target.checked;e.pairs=null;drawShop()});
+$('pair').addEventListener('click',function(){var e=EV.filter(function(x){return x.id===cur})[0],a=e.pl.filter(function(p){return p.in});if(a.length<2){a=e.pl.slice();a.forEach(function(p){p.in=true})}
+  a=a.map(function(p){return p.n});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  e.pairs=[];for(i=0;i<a.length;i+=2)e.pairs.push([a[i],a[i+1]||null]);drawShop()});
+$('cpy').addEventListener('click',function(){var e=EV.filter(function(x){return x.id===cur})[0],t=e.g+' · '+e.t+' · '+dl(e.day)+'\n'+e.pl.map(function(p,i){return (i+1)+'. '+p.n}).join('\n'),b=this;
+  function ok(){b.textContent='Copiata';setTimeout(function(){b.textContent='Copia la lista'},1300)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,ok);else ok()});
+function drawReq(){$('rqN').textContent='('+REQ.length+')';$('rqs').innerHTML=REQ.map(function(r){return '<div><span><b>'+esc(r.t)+'</b> <small>· '+esc(r.g)+(r.c&&r.c!=='Qualsiasi'?' · '+esc(r.c):'')+'</small></span><small>'+esc(r.n)+(r.b?' · fino a '+esc(r.b)+' €':'')+'</small></div>'}).join('')}
+$('fr').addEventListener('submit',function(ev){ev.preventDefault();var t=$('fg2').value.trim(),n=$('fg5').value.trim();if(!t||!n)return;REQ.unshift({g:$('fg1').value,t:t,c:$('fg3').value,b:$('fg4').value,n:n});drawReq();this.reset();var o=$('frOk');o.hidden=false;o.textContent='Richiesta registrata. Matteo ti scrive appena la trova. Guardala nella vista «Negozio».'});
+
+/* ---------- vista ---------- */
+function view(v,go){d.body.setAttribute('data-v',v);Q('.vw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});if(v==='n'){drawSel();drawShop()}if(go)U.scrollTo($(v==='n'?'negozio':'tornei'));Q('.rv').forEach(function(e){io.observe(e)})}
+Q('.vw button').forEach(function(b){b.addEventListener('click',function(){view(b.dataset.v,true)})});
+$('toShop').addEventListener('click',function(){view('n',true)});
+function all(hit){drawPass();drawDays();drawEvs(hit);drawSel();drawShop()}
+
+/* ---------- il conto ---------- */
+function fh(x){return x<10?(Math.round(x*10)/10+'').replace('.',',')+' h':Math.round(x)+' h'}
+function calc(){var t=+$('c1').value,n=+$('c2').value,m=+$('c3').value,l=+$('c4').value,W=4.33,man=t*W*(n*m+l)/60,neo=t*W*4/60;
+  $('o1').textContent=t;$('o2').textContent=n;$('o3').textContent=m+' min';$('o4').textContent=l+' min';
+  $('b1').style.width='100%';$('b2').style.width=Math.max(3,neo/man*100)+'%';$('b1t').textContent=fh(man)+' al mese';$('b2t').textContent=fh(neo);
+  $('r1').textContent=Math.round(man-neo);$('r2').textContent=Math.round(t*W*n*3)}
+['c1','c2','c3','c4'].forEach(function(k){$(k).addEventListener('input',calc)});
+all();drawReq();calc();
+window.__ng={EV:EV,view:view};
+})();
+</script>
+</body>
+</html>
