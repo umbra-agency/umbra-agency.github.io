@@ -54,6 +54,15 @@ button.btn{background:none}
 .ph.rv img{transform:scale(1.18);transition:transform 2.2s var(--e)}
 .ph.rv.in img{transform:none}
 
+/* le parole in corsivo dei titoli si sottolineano da sole */
+.mk i{background:linear-gradient(currentColor,currentColor) 0 97%/0 1.5px no-repeat;transition:background-size 1.3s var(--e) .75s}
+.mk.in i{background-size:100% 1.5px}
+/* su telefono la richiesta resta a portata di pollice */
+.fab{position:fixed;right:14px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:40;display:none;min-height:50px;padding:0 22px;box-shadow:0 16px 34px -12px #0d140cb3;transform:translateY(260%);transition:transform .7s var(--e),background .3s}
+.fab.on{transform:none}
+@media(max-width:980px){.fab{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){.mk i{transition:none}.fab{transition:none}}
+
 /* barra */
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:16px var(--pad);color:#fff;transition:background .4s,color .4s,transform .5s var(--e),padding .4s}
 .scrolled .top{background:#f6f1e4f0;color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #1e241c1a;padding-block:10px}
@@ -74,11 +83,13 @@ button.btn{background:none}
 .hero__bg{position:absolute;inset:-6% 0;transform:translateY(calc((var(--p,.5) - .5)*22%))}
 .hero__bg img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-out both}
 @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1.02)}}
-.hero__sh{position:absolute;inset:0;background:linear-gradient(180deg,#0d140c8c 0%,#0d140c1f 34%,#0d140ccc 100%)}
+.hero__sh{position:absolute;inset:0;background:linear-gradient(180deg,#0d140c99 0%,#0d140c4d 26%,#0d140c94 52%,#0d140cdb 100%)}
 .hero__sun{position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 12%,#ffbe55,#e0782a00 62%),linear-gradient(180deg,#0000 30%,#8a35128c);opacity:calc((var(--p,.5) - .5)*2.4);mix-blend-mode:soft-light;pointer-events:none}
 .hero .w{position:relative;z-index:1;width:100%;padding-block:150px clamp(34px,6vw,70px);transform:translateY(calc((var(--p,.5) - .5)*-90px))}
 .hero h1{font-size:clamp(44px,8.6vw,124px);margin-top:18px}
-.hero .k{color:var(--go2)}
+.hero .k{color:#fff;font-weight:600;text-shadow:0 1px 14px #0d140ce6,0 0 3px #0d140cb3}
+.hero .k::before{background:#fff}
+.hero h1 i{color:var(--go2)}
 .hero p{max-width:33em;margin-top:20px;font-size:clamp(17px,1.6vw,21px);color:#fffffff0}
 .hero__c{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .dir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 16px 9px 12px;border-radius:999px;background:#0d140cb3;border:1px solid #e6cc8a80;color:var(--go2);font-size:15px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -289,7 +300,7 @@ dialog.pv::backdrop{background:#0d140cb8}
 @media(prefers-reduced-motion:reduce){.rv,.dist li,.mk>span{opacity:1;transform:none}.ph.rv{clip-path:none}.ph.rv img,.day__ph img{transform:none}.hero__bg img{animation:none}.scr::after{animation:none}}
 </style>
 </head>
-<body data-umbra="per Villa Sebastiana" data-note="Anteprima preparata da Umbra per Villa Sebastiana, aggiornata con i vostri appunti del 17 dicembre. Testi e fotografie vengono dal vostro annuncio. La richiesta apre WhatsApp o l'email con il messaggio già scritto nella lingua dell'ospite. Sconto per chi prenota diretto, dati della proprietà e numero a cui arrivano le richieste: da completare insieme.">
+<body data-umbra="per Villa Sebastiana" data-note="Anteprima preparata da Umbra per Villa Sebastiana, aggiornata con i vostri appunti del 17 dicembre e con la correzione del 18. Testi e fotografie vengono dal vostro annuncio. La richiesta apre WhatsApp o l'email con il messaggio già scritto nella lingua dell'ospite. Sconto per chi prenota diretto, dati della proprietà e numero a cui arrivano le richieste: da completare insieme.">
 <script>window.UMBRA_INTRO={name:"Villa Sebastiana",lang:(location.search.match(/[?&]lang=(it|en|de)/)||[])[1]||(function(n){return n==='de'||n==='en'||n==='it'?n:'en'})((navigator.language||'it').slice(0,2).toLowerCase())}</script>
 <script src="../../lead/lib/intro3d.js"></script>
 <i class="bar" id="bar" aria-hidden="true"></i>
@@ -504,6 +515,7 @@ dialog.pv::backdrop{background:#0d140cb8}
     </div>
   </div>
 </section>
+<a class="btn g fab" id="fab" href="#richiesta" data-t="cta">Chiedi disponibilità</a>
 </main>
 <footer class="ft"><div class="w"><span>Villa Sebastiana · Collalto di Susegana (TV)</span><span>CIN IT026083C28SUFWDDV</span><button type="button" class="lk" data-pv data-t="fp">Privacy e cookie</button></div></footer>
 <div class="ck" id="ck" hidden><p data-t="ck1">Questo sito usa solo cookie tecnici, necessari per farlo funzionare e per ricordare la lingua. Niente statistiche né pubblicità.</p><button type="button" class="btn o" data-pv data-t="ck3">Privacy e cookie</button><button type="button" class="btn g" id="ckOk" data-t="ck2">Va bene</button></div>
@@ -659,6 +671,15 @@ dialog.pv::backdrop{background:#0d140cb8}
   Q('.lng button').forEach(function(b){b.onclick=function(){lang(b.getAttribute('data-l'));try{history.replaceState(null,'','?lang='+L+location.hash)}catch(e){}}});
   var q=(location.search.match(/[?&]lang=(it|en|de)/)||[])[1],nv=(navigator.language||'it').slice(0,2).toLowerCase();
   lang(q||(nv==='de'||nv==='en'?nv:nv==='it'?'it':'en'));
+
+  /* i numeri dell'apertura salgono quando la pagina si apre */
+  (function(){var bs=Q('.facts b[data-n]'),done=false;function run(){if(done)return;done=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      bs.forEach(function(b,k){var to=+b.dataset.n,t0=null;b.textContent='0';setTimeout(function(){(function f(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/1300);b.textContent=Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)})(performance.now())},900+k*140)})}
+    if(d.documentElement.classList.contains('u3d'))addEventListener('umbra:intro-end',run,{once:true});else run();setTimeout(run,9000)})();
+  /* su telefono il pulsante della richiesta compare dopo l'apertura e sparisce davanti al modulo */
+  (function(){var f=$('fab'),r=$('richiesta'),h=d.querySelector('.hero');if(!f||!r||!h||!('IntersectionObserver' in window))return;var past=false,at=false;function up(){f.classList.toggle('on',past&&!at)}
+    new IntersectionObserver(function(e){past=!e[0].isIntersecting;up()}).observe(h);
+    new IntersectionObserver(function(e){at=e[0].isIntersecting;up()}).observe(r)})();
 })();
 </script>
 </body>
