@@ -1,5 +1,16 @@
 /* Immobildream · Lavora con noi: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Provvigioni tra le più alte del settore sulle tue vendite, incentivi provvigionali sul fatturato del gruppo che hai portato o formato e che coordini, un fisso mensile, incentivi economici per ogni incarico acquisito e un filo diretto con la direzione.":"Comisiones entre las más altas del sector sobre tus ventas, incentivos sobre la facturación del grupo que has traído o formado y que coordinas, un fijo mensual, incentivos económicos por cada encargo captado y línea directa con la dirección.",
+"Sì, è previsto un fisso mensile. Il guadagno deriva anche dalle provvigioni e dagli incentivi. Del fisso mensile si parla al colloquio, di persona.":"Sí, está previsto un fijo mensual. Las ganancias proceden también de las comisiones y de los incentivos. Del fijo mensual se habla en la entrevista, en persona.",
+"Un importante portafoglio immobiliare, una postazione accanto al cantiere per ricevere i clienti, un fisso mensile e provvigioni sulle vendite.":"Una importante cartera inmobiliaria, un puesto junto a la obra para recibir a los clientes, un fijo mensual y comisiones sobre las ventas.",
+"Un'ampia zona riservata, provvigioni tra le più alte del settore, incentivi per ogni incarico acquisito, un fisso mensile e l'Academy, con un tutor a disposizione.":"Una amplia zona reservada, comisiones entre las más altas del sector, incentivos por cada encargo captado, un fijo mensual y la Academy, con un tutor a disposición.",
+"È previsto un fisso mensile?":"¿Está previsto un fijo mensual?",
+"Il presente annuncio è rivolto ad entrambi i sessi, ai sensi delle leggi 903/77 e 125/91, e a persone di tutte le età e tutte le nazionalità, ai sensi dei decreti legislativi 215/03 e 216/03.":"El presente anuncio se dirige a ambos sexos, conforme a las leyes italianas 903/77 y 125/91, y a personas de todas las edades y nacionalidades, conforme a los decretos legislativos 215/03 y 216/03.",
+"Inviando la candidatura dichiari di aver letto l'informativa sulla privacy.":"Al enviar la candidatura declaras haber leído la política de privacidad.",
+"Privacy":"Privacidad",
+"Cookie policy":"Política de cookies",
+"Preferenze cookie":"Preferencias de cookies",
+"Informativa privacy":"Política de privacidad",
 "4 RUOLI":"4 ROLES",
 "Il Dott. Roberto Carlino alla scrivania, con i collaboratori di Immobildream":"Roberto Carlino en su escritorio, con los colaboradores de Immobildream",
 "Il Dott. Roberto Carlino alla sua scrivania":"Roberto Carlino en su escritorio",

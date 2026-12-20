@@ -1,5 +1,16 @@
 /* Immobildream · Lavora con noi: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Provvigioni tra le più alte del settore sulle tue vendite, incentivi provvigionali sul fatturato del gruppo che hai portato o formato e che coordini, un fisso mensile, incentivi economici per ogni incarico acquisito e un filo diretto con la direzione.":"Des commissions parmi les plus élevées du secteur sur vos ventes, des primes sur le chiffre d'affaires du groupe que vous avez amené ou formé et que vous coordonnez, un fixe mensuel, des primes pour chaque mandat rentré et un lien direct avec la direction.",
+"Sì, è previsto un fisso mensile. Il guadagno deriva anche dalle provvigioni e dagli incentivi. Del fisso mensile si parla al colloquio, di persona.":"Oui, un fixe mensuel est prévu. Les revenus proviennent aussi des commissions et des primes. Le fixe mensuel est abordé lors de l'entretien, en personne.",
+"Un importante portafoglio immobiliare, una postazione accanto al cantiere per ricevere i clienti, un fisso mensile e provvigioni sulle vendite.":"Un important portefeuille immobilier, un poste à côté du chantier pour recevoir les clients, un fixe mensuel et des commissions sur les ventes.",
+"Un'ampia zona riservata, provvigioni tra le più alte del settore, incentivi per ogni incarico acquisito, un fisso mensile e l'Academy, con un tutor a disposizione.":"Une vaste zone réservée, des commissions parmi les plus élevées du secteur, des primes pour chaque mandat rentré, un fixe mensuel et l'Academy, avec un tuteur à disposition.",
+"È previsto un fisso mensile?":"Un fixe mensuel est-il prévu ?",
+"Il presente annuncio è rivolto ad entrambi i sessi, ai sensi delle leggi 903/77 e 125/91, e a persone di tutte le età e tutte le nazionalità, ai sensi dei decreti legislativi 215/03 e 216/03.":"La présente annonce s'adresse aux deux sexes, conformément aux lois italiennes 903/77 et 125/91, et aux personnes de tout âge et de toute nationalité, conformément aux décrets législatifs 215/03 et 216/03.",
+"Inviando la candidatura dichiari di aver letto l'informativa sulla privacy.":"En envoyant votre candidature, vous déclarez avoir lu la politique de confidentialité.",
+"Privacy":"Confidentialité",
+"Cookie policy":"Politique de cookies",
+"Preferenze cookie":"Préférences cookies",
+"Informativa privacy":"Politique de confidentialité",
 "4 RUOLI":"4 RÔLES",
 "Il Dott. Roberto Carlino alla scrivania, con i collaboratori di Immobildream":"Roberto Carlino à son bureau, avec les collaborateurs d'Immobildream",
 "Il Dott. Roberto Carlino alla sua scrivania":"Roberto Carlino à son bureau",

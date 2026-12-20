@@ -1,5 +1,10 @@
 /* Immobildream · Vendere: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Privacy":"Privacidad",
+"Cookie policy":"Política de cookies",
+"Preferenze cookie":"Preferencias de cookies",
+"Informativa privacy":"Política de privacidad",
+"Leggi l'informativa":"Leer la política de privacidad",
 "Un agente immobiliare in abito blu, con la cartella dei documenti":"Un agente inmobiliario con traje azul y la cartera de documentos",
 "Il centro storico, Parioli, Pinciano, Prati, Trastevere, Testaccio, Aventino, Vigna Clara, Fleming, Camilluccia, Trieste, Nomentano/Bologna, Monteverde, l'EUR e non solo: questi palazzi li conosciamo uno per uno. E seguiamo case di pregio anche fuori Roma: Cortina d'Ampezzo, Capri, Porto Ercole, Porto Cervo, il centro di Milano e di Firenze.":"El centro histórico, Parioli, Pinciano, Prati, Trastevere, Testaccio, el Aventino, Vigna Clara, Fleming, Camilluccia, Trieste, Nomentano/Bologna, Monteverde, el EUR y no solo: estos edificios los conocemos uno a uno. Y también llevamos casas de prestigio fuera de Roma: Cortina d'Ampezzo, Capri, Porto Ercole, Porto Cervo, el centro de Milán y de Florencia.",
 "Il mio indirizzo preciso compare negli annunci?":"¿Aparece mi dirección exacta en los anuncios?",

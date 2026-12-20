@@ -1,5 +1,10 @@
 /* Immobildream · Vendere: dizionario italiano → inglese per il pulsante IT/EN (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Privacy":"Privacy",
+"Cookie policy":"Cookie policy",
+"Preferenze cookie":"Cookie preferences",
+"Informativa privacy":"Privacy notice",
+"Leggi l'informativa":"Read the privacy notice",
 "Un agente immobiliare in abito blu, con la cartella dei documenti":"An estate agent in a blue suit, holding a document folder",
 "Il centro storico, Parioli, Pinciano, Prati, Trastevere, Testaccio, Aventino, Vigna Clara, Fleming, Camilluccia, Trieste, Nomentano/Bologna, Monteverde, l'EUR e non solo: questi palazzi li conosciamo uno per uno. E seguiamo case di pregio anche fuori Roma: Cortina d'Ampezzo, Capri, Porto Ercole, Porto Cervo, il centro di Milano e di Firenze.":"The historic centre, Parioli, Pinciano, Prati, Trastevere, Testaccio, Aventino, Vigna Clara, Fleming, Camilluccia, Trieste, Nomentano/Bologna, Monteverde, EUR and beyond: we know these buildings one by one. And we handle fine homes outside Rome too: Cortina d'Ampezzo, Capri, Porto Ercole, Porto Cervo, central Milan and Florence.",
 "Il mio indirizzo preciso compare negli annunci?":"Does my exact address appear in the listings?",

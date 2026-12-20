@@ -52,12 +52,7 @@
    '.lng__l{display:flex;align-items:center;gap:7px;padding:9px 10px;cursor:pointer}.lng__l::before{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box;background:linear-gradient(currentColor,currentColor) 50% 0/1.5px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1.5px no-repeat;opacity:.8}'+
    '.lng__l::after{content:"";width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}'+
    '.lng select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}'+
-   '.nav .lng{margin-left:12px}'+
-   '.ck-b{position:fixed;left:16px;right:16px;bottom:16px;z-index:3000;max-width:560px;margin:0 auto;background:#fff;color:#1a1c1f;border-radius:8px;box-shadow:0 30px 80px -20px #0008;padding:18px 18px 16px;font:500 14px/1.5 Manrope,system-ui,sans-serif;transform:translateY(130%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}'+
-   '.ck-b.on{transform:none}.ck-b h4{margin:0 0 6px;font:700 15px/1.3 Manrope,system-ui,sans-serif}.ck-b p{margin:0 0 12px}.ck-b a{color:inherit}'+
-   '.ck-b .ck-r{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ck-b button{font:700 13px/1 Manrope,system-ui,sans-serif;padding:11px 14px;border-radius:4px;border:1px solid #1a1c1f;background:#fff;color:#1a1c1f;cursor:pointer}'+
-   '.ck-b button.ok{background:#1a1c1f;color:#fff}.ck-b .ck-o{display:none;margin:0 0 12px;padding:10px 12px;background:#f3f1ec;border-radius:6px}.ck-b.open .ck-o{display:block}'+
-   '.ck-b label{display:flex;gap:8px;align-items:center;margin:4px 0}.ck-b small{display:block;color:#6d6f74;font-size:12px;margin-top:10px}';
+   '.nav .lng{margin-left:12px}';
   d.head.appendChild(css);
 
   function ready(){
@@ -66,17 +61,6 @@
           ['it'].concat(LIST).map(function(l){return '<option value="'+l+'">'+l.toUpperCase()+' · '+NAMES[l]+'</option>'}).join('')+'</select>';
         nav.appendChild(g);g.querySelector('select').addEventListener('change',function(){set(this.value)})}
       var m=location.search.match(/[?&]lang=([a-z]{2})/),want=m?m[1]:get('idr-lang');if(want&&want!='it'&&LIST.indexOf(want)>=0)setTimeout(function(){set(want)},50)}
-    /* banner cookie d'esempio */
-    if(get('idr-ck'))return;
-    var c=d.createElement('div');c.className='ck-b';c.setAttribute('role','dialog');c.setAttribute('aria-label','Cookie e privacy');
-    c.innerHTML='<h4>Cookie e privacy</h4><p>Usiamo cookie tecnici e, solo con il suo consenso, cookie di statistica e di marketing (Google e Facebook). <a href="#" onclick="return false">Informativa privacy e cookie</a></p>'+
-      '<div class="ck-o"><label><input type="checkbox" checked disabled> Tecnici, sempre attivi</label><label><input type="checkbox" class="s"> Statistica (Google Analytics)</label><label><input type="checkbox" class="m"> Marketing (Facebook, Google Ads)</label></div>'+
-      '<div class="ck-r"><button type="button" data-a="no">Rifiuta</button><button type="button" data-a="pers">Personalizza</button><button type="button" class="ok" data-a="si">Accetta</button></div>'+
-      '<small>Esempio del banner che si apre sul sito vero.</small>';
-    d.body.appendChild(c);setTimeout(function(){c.classList.add('on')},2500);
-    c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');
-      if(a=='pers'){if(c.classList.contains('open')){a='salva'}else{c.classList.add('open');b.firstChild.nodeValue=(lang!='it'&&tr('Salva le scelte'))||'Salva le scelte';return}}
-      put('idr-ck',a);c.classList.remove('on');setTimeout(function(){c.remove()},700)});
   }
   if(d.readyState=='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
 })();

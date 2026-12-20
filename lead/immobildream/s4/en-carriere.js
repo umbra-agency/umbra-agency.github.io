@@ -1,5 +1,16 @@
 /* Immobildream · Lavora con noi: dizionario italiano → inglese (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Provvigioni tra le più alte del settore sulle tue vendite, incentivi provvigionali sul fatturato del gruppo che hai portato o formato e che coordini, un fisso mensile, incentivi economici per ogni incarico acquisito e un filo diretto con la direzione.":"Commissions on your own sales among the highest in the industry, commission bonuses on the turnover of the group you brought or trained and coordinate, a fixed monthly amount, cash bonuses for every listing won and a direct line to the management.",
+"Sì, è previsto un fisso mensile. Il guadagno deriva anche dalle provvigioni e dagli incentivi. Del fisso mensile si parla al colloquio, di persona.":"Yes, there is a fixed monthly amount. Earnings also come from commissions and bonuses. The fixed monthly amount is discussed at the interview, in person.",
+"Un importante portafoglio immobiliare, una postazione accanto al cantiere per ricevere i clienti, un fisso mensile e provvigioni sulle vendite.":"A substantial property portfolio, a desk next to the building site to receive clients, a fixed monthly amount and commissions on sales.",
+"Un'ampia zona riservata, provvigioni tra le più alte del settore, incentivi per ogni incarico acquisito, un fisso mensile e l'Academy, con un tutor a disposizione.":"A large reserved area, commissions among the highest in the industry, a bonus for every listing you win, a fixed monthly amount and the Academy, with a tutor on hand.",
+"È previsto un fisso mensile?":"Is there a fixed monthly amount?",
+"Il presente annuncio è rivolto ad entrambi i sessi, ai sensi delle leggi 903/77 e 125/91, e a persone di tutte le età e tutte le nazionalità, ai sensi dei decreti legislativi 215/03 e 216/03.":"This advertisement is addressed to both sexes, pursuant to Italian laws 903/77 and 125/91, and to people of all ages and nationalities, pursuant to legislative decrees 215/03 and 216/03.",
+"Inviando la candidatura dichiari di aver letto l'informativa sulla privacy.":"By sending your application you confirm you have read the privacy notice.",
+"Privacy":"Privacy",
+"Cookie policy":"Cookie policy",
+"Preferenze cookie":"Cookie preferences",
+"Informativa privacy":"Privacy notice",
 "4 RUOLI":"4 ROLES",
 "Il Dott. Roberto Carlino alla scrivania, con i collaboratori di Immobildream":"Roberto Carlino at his desk, with the Immobildream team",
 "Il Dott. Roberto Carlino alla sua scrivania":"Roberto Carlino at his desk",

@@ -1,5 +1,10 @@
 /* Immobildream · Vendere: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Privacy":"Confidentialité",
+"Cookie policy":"Politique de cookies",
+"Preferenze cookie":"Préférences cookies",
+"Informativa privacy":"Politique de confidentialité",
+"Leggi l'informativa":"Lire la politique de confidentialité",
 "Un agente immobiliare in abito blu, con la cartella dei documenti":"Un agent immobilier en costume bleu, avec sa serviette de documents",
 "Il centro storico, Parioli, Pinciano, Prati, Trastevere, Testaccio, Aventino, Vigna Clara, Fleming, Camilluccia, Trieste, Nomentano/Bologna, Monteverde, l'EUR e non solo: questi palazzi li conosciamo uno per uno. E seguiamo case di pregio anche fuori Roma: Cortina d'Ampezzo, Capri, Porto Ercole, Porto Cervo, il centro di Milano e di Firenze.":"Le centre historique, Parioli, Pinciano, Prati, Trastevere, Testaccio, l'Aventin, Vigna Clara, Fleming, Camilluccia, Trieste, Nomentano/Bologna, Monteverde, l'EUR et pas seulement : ces immeubles, nous les connaissons un par un. Et nous suivons aussi des biens d'exception hors de Rome : Cortina d'Ampezzo, Capri, Porto Ercole, Porto Cervo, le centre de Milan et de Florence.",
 "Il mio indirizzo preciso compare negli annunci?":"Mon adresse précise apparaît-elle dans les annonces ?",

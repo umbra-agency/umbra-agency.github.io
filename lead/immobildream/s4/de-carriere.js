@@ -1,5 +1,16 @@
 /* Immobildream · Lavora con noi: dizionario italiano → tedesco (usato da s4/lingua.js) */
 window.IDR_DE = {
+"Provvigioni tra le più alte del settore sulle tue vendite, incentivi provvigionali sul fatturato del gruppo che hai portato o formato e che coordini, un fisso mensile, incentivi economici per ogni incarico acquisito e un filo diretto con la direzione.":"Provisionen auf Ihre Verkäufe, die zu den höchsten der Branche zählen, Provisionsprämien auf den Umsatz der Gruppe, die Sie mitgebracht oder ausgebildet haben und koordinieren, ein monatliches Fixum, Prämien für jeden akquirierten Auftrag und einen direkten Draht zur Geschäftsleitung.",
+"Sì, è previsto un fisso mensile. Il guadagno deriva anche dalle provvigioni e dagli incentivi. Del fisso mensile si parla al colloquio, di persona.":"Ja, ein monatliches Fixum ist vorgesehen. Der Verdienst ergibt sich auch aus Provisionen und Prämien. Über das monatliche Fixum sprechen wir im persönlichen Gespräch.",
+"Un importante portafoglio immobiliare, una postazione accanto al cantiere per ricevere i clienti, un fisso mensile e provvigioni sulle vendite.":"Ein bedeutendes Immobilienportfolio, einen Arbeitsplatz neben der Baustelle für Kundengespräche, ein monatliches Fixum und Verkaufsprovisionen.",
+"Un'ampia zona riservata, provvigioni tra le più alte del settore, incentivi per ogni incarico acquisito, un fisso mensile e l'Academy, con un tutor a disposizione.":"Ein großes reserviertes Gebiet, Provisionen, die zu den höchsten der Branche zählen, Prämien für jeden akquirierten Auftrag, ein monatliches Fixum und die Academy mit einem Tutor an Ihrer Seite.",
+"È previsto un fisso mensile?":"Ist ein monatliches Fixum vorgesehen?",
+"Il presente annuncio è rivolto ad entrambi i sessi, ai sensi delle leggi 903/77 e 125/91, e a persone di tutte le età e tutte le nazionalità, ai sensi dei decreti legislativi 215/03 e 216/03.":"Diese Anzeige richtet sich an beide Geschlechter gemäß den italienischen Gesetzen 903/77 und 125/91 sowie an Personen jeden Alters und jeder Nationalität gemäß den gesetzesvertretenden Dekreten 215/03 und 216/03.",
+"Inviando la candidatura dichiari di aver letto l'informativa sulla privacy.":"Mit dem Absenden der Bewerbung bestätigen Sie, die Datenschutzerklärung gelesen zu haben.",
+"Privacy":"Datenschutz",
+"Cookie policy":"Cookie-Richtlinie",
+"Preferenze cookie":"Cookie-Einstellungen",
+"Informativa privacy":"Datenschutzerklärung",
 "4 RUOLI":"4 ROLLEN",
 "Il Dott. Roberto Carlino alla scrivania, con i collaboratori di Immobildream":"Roberto Carlino an seinem Schreibtisch, mit den Mitarbeitern von Immobildream",
 "Il Dott. Roberto Carlino alla sua scrivania":"Roberto Carlino an seinem Schreibtisch",
