@@ -1,5 +1,10 @@
 /* Immobildream · Vendere: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Le zone più belle di Roma. E le località di prestigio in Italia.":"Les plus beaux quartiers de Rome. Et les lieux de prestige en Italie.",
+"In tutta Roma: Prati, Parioli, Trieste, Piazza Bologna, Aventino, Balduina, Camilluccia, EUR, Fleming, San Giovanni, Vigna Clara e le altre zone che trova in questa pagina.":"Dans tout Rome : Prati, Parioli, Trieste, Piazza Bologna, Aventino, Balduina, Camilluccia, EUR, Fleming, San Giovanni, Vigna Clara et les autres quartiers que vous trouvez sur cette page.",
+"Si concorda di persona, dopo il sopralluogo e la valutazione: la conosce prima dell'inizio dell'incarico e la scriviamo nell'incarico.":"Elle se convient en personne, après la visite et l'estimation : vous la connaissez avant le début du mandat et nous l'inscrivons dans le mandat.",
+"Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, le visure aggiornate, catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a trovarlo.":"Pour l'estimation en ligne et la visite, rien. Pour le mandat, il faut le plan, les extraits cadastraux et d'urbanisme à jour, l'acte de propriété et le DPE (diagnostic de performance énergétique). S'il manque un document, nous sommes là pour vous aider à le trouver.",
+"Sui maggiori portali immobiliari nazionali e internazionali e sui social.":"Sur les principaux portails immobiliers nationaux et internationaux et sur les réseaux sociaux.",
 "Privacy":"Confidentialité",
 "Cookie policy":"Politique de cookies",
 "Preferenze cookie":"Préférences cookies",

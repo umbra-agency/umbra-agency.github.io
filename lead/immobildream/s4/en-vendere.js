@@ -1,5 +1,10 @@
 /* Immobildream · Vendere: dizionario italiano → inglese per il pulsante IT/EN (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Le zone più belle di Roma. E le località di prestigio in Italia.":"The finest areas of Rome. And the most prestigious places in Italy.",
+"In tutta Roma: Prati, Parioli, Trieste, Piazza Bologna, Aventino, Balduina, Camilluccia, EUR, Fleming, San Giovanni, Vigna Clara e le altre zone che trova in questa pagina.":"All over Rome: Prati, Parioli, Trieste, Piazza Bologna, Aventino, Balduina, Camilluccia, EUR, Fleming, San Giovanni, Vigna Clara and the other areas you find on this page.",
+"Si concorda di persona, dopo il sopralluogo e la valutazione: la conosce prima dell'inizio dell'incarico e la scriviamo nell'incarico.":"It is agreed in person, after the viewing and the valuation: you know it before the mandate begins, and we write it into the mandate.",
+"Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, le visure aggiornate, catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a trovarlo.":"For the online valuation and the viewing, nothing. For the mandate we need the floor plan, up-to-date land registry and planning records, the deed of provenance and the EPC (energy performance certificate). If a document is missing, we are here to help you find it.",
+"Sui maggiori portali immobiliari nazionali e internazionali e sui social.":"On the leading national and international property portals and on social media.",
 "Privacy":"Privacy",
 "Cookie policy":"Cookie policy",
 "Preferenze cookie":"Cookie preferences",

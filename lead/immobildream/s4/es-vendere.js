@@ -1,5 +1,10 @@
 /* Immobildream · Vendere: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Le zone più belle di Roma. E le località di prestigio in Italia.":"Las zonas más bonitas de Roma. Y los lugares de prestigio de Italia.",
+"In tutta Roma: Prati, Parioli, Trieste, Piazza Bologna, Aventino, Balduina, Camilluccia, EUR, Fleming, San Giovanni, Vigna Clara e le altre zone che trova in questa pagina.":"En toda Roma: Prati, Parioli, Trieste, Piazza Bologna, Aventino, Balduina, Camilluccia, EUR, Fleming, San Giovanni, Vigna Clara y las demás zonas que encuentra en esta página.",
+"Si concorda di persona, dopo il sopralluogo e la valutazione: la conosce prima dell'inizio dell'incarico e la scriviamo nell'incarico.":"Se acuerda en persona, tras la visita y la valoración: la conoce antes del inicio del encargo y la escribimos en el encargo.",
+"Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, le visure aggiornate, catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a trovarlo.":"Para la valoración online y la visita, nada. Para el encargo se necesitan el plano, las certificaciones catastrales y urbanísticas actualizadas, la escritura de procedencia y el certificado energético. Si falta algún documento, estamos a su disposición para ayudarle a encontrarlo.",
+"Sui maggiori portali immobiliari nazionali e internazionali e sui social.":"En los principales portales inmobiliarios nacionales e internacionales y en las redes sociales.",
 "Privacy":"Privacidad",
 "Cookie policy":"Política de cookies",
 "Preferenze cookie":"Preferencias de cookies",
