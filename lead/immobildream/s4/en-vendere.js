@@ -1,5 +1,6 @@
 /* Immobildream · Vendere: dizionario italiano → inglese per il pulsante IT/EN (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Si concorda di persona, dopo il sopralluogo e la valutazione: la conosce prima dell'inizio dell'incarico e la inseriamo nell'incarico.":"It is agreed in person, after the viewing and the valuation: you know it before the mandate begins, and we write it into the mandate.",
 "Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, le visure aggiornate, catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"For the online valuation and the viewing, nothing. For the mandate we need the floor plan, up-to-date land registry and planning records, the deed of provenance and the EPC (energy performance certificate). If a document is missing, we are here to help you find it.",
 "Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, la visura catastale aggiornata, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"For the online valuation and the viewing, nothing. For the mandate we need the floor plan, an up-to-date land registry extract, the deed of title and the APE (energy performance certificate). If a document is missing, we are happy to help you find it.",
 "Le zone più belle di Roma. E le località di prestigio in Italia.":"The finest areas of Rome. And the most prestigious places in Italy.",
@@ -30,7 +31,7 @@ window.IDR_EN = {
 "Un agente immobiliare che conosce bene la sua zona.":"An estate agent who knows your area well.",
 "La sua casa va sui portali immobiliari nazionali e internazionali e sui social, Facebook e Instagram, con annunci a pagamento che gestiamo noi. Una casa di pregio a Roma può interessare anche a chi la cerca da New York e non solo.":"Your home goes on national and international property portals and on social media, Facebook and Instagram, with paid ads that we manage. A fine home in Rome can also interest buyers searching from New York and beyond.",
 "Costa la vostra valutazione?":"Is there a charge for your valuation?",
-"Dà un minimo, un massimo e un prezzo stimato, costruiti sulle compravendite fatte nella sua zona. Alla valutazione online segue il sopralluogo effettuato da un nostro agente immobiliare senior, per darle una valutazione più precisa.":"It gives a minimum, a maximum and an estimated price, based on the sales completed in your area. The online valuation is followed by a viewing carried out by one of our senior estate agents, to give you a more precise valuation.",
+"Dà un minimo e un massimo, costruiti sulle compravendite fatte nella sua zona. Alla valutazione online segue il sopralluogo effettuato da un nostro agente immobiliare senior, per darle una valutazione più precisa.":"It gives a minimum and a maximum, based on the sales completed in your area. The online valuation is followed by a viewing carried out by one of our senior estate agents, to give you a more precise valuation.",
 "Sì certo, si può vendere anche con l'inquilino, cambiano i tempi e il prezzo. Ne parliamo al sopralluogo.":"Yes, of course: it can be sold with the tenant in place too; the timing and the price change. We discuss it during the viewing.",
 "Sui portali immobiliari nazionali e internazionali e sui social, con annunci a pagamento a nostro carico.":"On national and international property portals and on social media, with paid ads at our expense.",
 "Le spese dell'atto notarile di compravendita sono a carico di chi compra, salvo accordi diversi, ed è lui a scegliere il notaio. Noi vi seguiamo fino al rogito.":"The costs of the notarial deed of sale are paid by the buyer, unless agreed otherwise, and it is the buyer who chooses the notary. We are with you until the final deed.",
@@ -89,7 +90,7 @@ window.IDR_EN = {
 "Quanto vale,":"What is your home",
 "oggi, la sua casa?":"worth today?",
 "Decine e decine di migliaia di immobili valutati e venduti. Il prossimo può essere il suo.":"Tens of thousands of properties valued and sold. The next one could be yours.",
-"Una stima online in due minuti: ottiene un valore minimo, un massimo e il prezzo stimato della sua casa, poi un agente immobiliare Immobildream viene a vederla, di persona. Il marchio di prestigio che in Italia conoscono tutti, al suo servizio.":"An online estimate in two minutes: you get a minimum, a maximum and the estimated price of your home, then an Immobildream estate agent comes to see it in person. The prestigious name everyone in Italy knows, at your service.",
+"Una stima online in due minuti: ottiene una stima minima e massima della sua casa, gratuita e senza impegno, poi un agente immobiliare Immobildream viene a vederla, di persona. Il marchio di prestigio che in Italia conoscono tutti, al suo servizio.":"An online estimate in two minutes: you get a minimum and maximum estimate for your home, free and with no obligation, then an Immobildream estate agent comes to see it in person. The prestigious name everyone in Italy knows, at your service.",
 "Scopra quanto vale":"Find out what it's worth",
 "Gratuita · riservata · senza impegno":"Free · confidential · no obligation",
 "Fotografie":"Photographs",
@@ -102,7 +103,7 @@ window.IDR_EN = {
 "Cortina, Capri, Porto Ercole, Porto Cervo":"Cortina, Capri, Porto Ercole, Porto Cervo",
 "Si accomodi":"Please come in",
 "Una casa di pregio merita chi la sa valutare.":"A fine home deserves someone who knows how to value it.",
-"La stima online è il primo passo: ottiene in due minuti un valore minimo, un massimo e il prezzo stimato della sua casa. La valutazione la fa un nostro agente immobiliare, di persona, sul posto, guardando quello che una stima online non vede: la luce, l'affaccio, il palazzo e il suo ingresso, eventuali terrazzi, balconi, giardino e box auto.":"The online estimate is the first step: in two minutes you get a minimum, a maximum and the estimated price of your home. The valuation itself is done by one of our estate agents, in person, on site, looking at what an online estimate cannot see: the light, the view, the building and its entrance, and any terraces, balconies, garden and garage.",
+"La stima online è il primo passo: ottiene in due minuti una stima minima e massima della sua casa. La valutazione la fa un nostro agente immobiliare, di persona, sul posto, guardando quello che una stima online non vede: la luce, l'affaccio, il palazzo e il suo ingresso, eventuali terrazzi, balconi, giardino e box auto.":"The online estimate is the first step: in two minutes you get a minimum and maximum estimate for your home. The valuation itself is done by one of our estate agents, in person, on site, looking at what an online estimate cannot see: the light, the view, the building and its entrance, and any terraces, balconies, garden and garage.",
 "La consulenza è gratuita e senza impegno. È così che cominciamo a lavorare con chi ha deciso di vendere bene la propria casa.":"The consultation is free and without obligation. This is how we start working with owners who have decided to sell their home well.",
 "Un agente immobiliare in giacca e cravatta":"An estate agent in a jacket and tie",
 "Foto d'esempio":"Example photo",
@@ -120,7 +121,7 @@ window.IDR_EN = {
 "Una valutazione online: un minimo e un massimo costruiti sulle compravendite fatte nella sua zona. Poi un nostro agente immobiliare la richiama e viene a vedere la casa, per darle una valutazione più precisa.":"An online valuation: a minimum and a maximum based on the sales made in your area. Then one of our estate agents calls you back and comes to see the property, to give you a more precise valuation.",
 "Risponde alle domande sulla casa: l'indirizzo, la superficie, il piano, lo stato.":"You answer questions about the home: address, size, floor, condition.",
 "Ci lascia nome, telefono ed email e riceve un codice per email.":"You leave your name, phone and email and receive a code by email.",
-"Scritto il codice, vede subito la valutazione online: un minimo, un massimo e il prezzo stimato.":"Once you enter the code, you immediately see the online valuation: a minimum, a maximum and the estimated price.",
+"Scritto il codice, vede subito la valutazione online: un minimo e un massimo.":"Once you enter the code, you immediately see the online valuation: a minimum and a maximum.",
 "Un nostro agente immobiliare la richiama quando preferisce lei e viene a vedere la casa, senza impegno, per darle una valutazione più precisa.":"One of our estate agents calls you back when it suits you and comes to see the property, with no obligation, to give you a more precise valuation.",
 "La cupola di San Pietro vista dall'alto":"The dome of St Peter's seen from above",
 "Perché affidarla a noi":"Why entrust it to us",
@@ -319,7 +320,7 @@ window.IDR_EN = {
 "Quanto costa la valutazione?":"How much does the valuation cost?",
 "La valutazione online e il sopralluogo sono gratuiti e senza impegno.":"The online valuation and the viewing are free and without obligation.",
 "Quanto è affidabile la valutazione online?":"How reliable is the online valuation?",
-"Dà un minimo, un massimo e un prezzo stimato, costruiti sulle compravendite fatte nella sua zona. Poi un nostro agente immobiliare senior viene a vedere la casa, per darle una valutazione più precisa.":"It gives a minimum, a maximum and an estimated price, based on the sales made in your area. Then one of our senior estate agents comes to see the home, to give you a more precise valuation.",
+"Dà un minimo e un massimo, costruiti sulle compravendite fatte nella sua zona. Poi un nostro agente immobiliare senior viene a vedere la casa, per darle una valutazione più precisa.":"It gives a minimum and a maximum, based on the sales made in your area. Then one of our senior estate agents comes to see the home, to give you a more precise valuation.",
 "Perché mi chiedete la email e il telefono?":"Why do you ask for my email and phone number?",
 "Per mandarle il codice con cui vede la valutazione. E per essere ricontattato da un agente immobiliare, che fisserà con lei il sopralluogo quando è disponibile.":"To send you the code that lets you see the valuation. And so that an estate agent can call you back to arrange the viewing when you are available.",
 "Come ricevo il codice?":"How do I receive the code?",
@@ -499,7 +500,7 @@ window.IDR_EN = {
 window.IDR_EN_RX = [
 [/^(\d+) di (\d+)$/, "$1 of $2"],
 [/^(.+), ecco quanto può valere\.$/, "$1, here is what it could be worth."],
-[/^Minimo, prezzo stimato e massimo per (.+) di (\d+) m² · (.+)$/, function(m,a,b,c){var t={'appartamento':'apartment','villa':'villa','villa a schiera':'terraced villa'};var x=t[a]||a;return 'Minimum, estimated price and maximum for '+(/^[aeiou]/.test(x)?'an ':'a ')+x+' of '+b+' m² · '+c}],
+[/^Minimo e massimo per (.+) di (\d+) m² · (.+)$/, function(m,a,b,c){var t={'appartamento':'apartment','villa':'villa','villa a schiera':'terraced villa'};var x=t[a]||a;return 'Minimum and maximum for '+(/^[aeiou]/.test(x)?'an ':'a ')+x+' of '+b+' m² · '+c}],
 [/^Foto (\d+) di (\d+)$/, "Photo $1 of $2"],
 [/^Grazie\. La richiamiamo di (mattina|pomeriggio|sera)(.*)$/i, function(m,q,r){return 'Thank you. We will call you back in the '+({mattina:'morning',pomeriggio:'afternoon',sera:'evening'}[q.toLowerCase()])+r}]
 ];

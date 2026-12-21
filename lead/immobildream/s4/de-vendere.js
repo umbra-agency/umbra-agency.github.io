@@ -1,5 +1,6 @@
 /* Immobildream · Vendere: dizionario italiano → tedesco (usato da s4/lingua.js) */
 window.IDR_DE = {
+"Si concorda di persona, dopo il sopralluogo e la valutazione: la conosce prima dell'inizio dell'incarico e la inseriamo nell'incarico.":"Sie wird persönlich vereinbart, nach der Besichtigung und der Bewertung: Sie kennen sie vor Beginn des Auftrags, und wir schreiben sie in den Auftrag.",
 "Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, le visure aggiornate, catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"Für die Online-Bewertung und die Besichtigung nichts. Für den Auftrag brauchen wir den Grundriss, aktuelle Kataster- und Bauauszüge, die Herkunftsurkunde und den Energieausweis. Fehlt ein Dokument, helfen wir Ihnen gern, es zu finden.",
 "Per la valutazione online e il sopralluogo, niente. Per l'incarico servono la planimetria, la visura catastale aggiornata, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"Für die Online-Bewertung und die Besichtigung nichts. Für den Auftrag braucht es Grundriss, einen aktuellen Katasterauszug, den Eigentumsnachweis und den Energieausweis (APE). Fehlt ein Dokument, helfen wir Ihnen gern, es zu beschaffen.",
 "Le zone più belle di Roma. E le località di prestigio in Italia.":"Die schönsten Viertel Roms. Und die exklusivsten Orte Italiens.",
@@ -30,7 +31,7 @@ window.IDR_DE = {
 "Un agente immobiliare che conosce bene la sua zona.":"Ein Immobilienmakler, der Ihr Viertel gut kennt.",
 "La sua casa va sui portali immobiliari nazionali e internazionali e sui social, Facebook e Instagram, con annunci a pagamento che gestiamo noi. Una casa di pregio a Roma può interessare anche a chi la cerca da New York e non solo.":"Ihre Immobilie erscheint auf nationalen und internationalen Immobilienportalen und in den sozialen Medien, Facebook und Instagram, mit bezahlten Anzeigen, die wir betreuen. Eine besondere Immobilie in Rom kann auch für jemanden interessant sein, der sie von New York aus sucht, und nicht nur.",
 "Costa la vostra valutazione?":"Kostet Ihre Bewertung etwas?",
-"Dà un minimo, un massimo e un prezzo stimato, costruiti sulle compravendite fatte nella sua zona. Alla valutazione online segue il sopralluogo effettuato da un nostro agente immobiliare senior, per darle una valutazione più precisa.":"Sie nennt einen Mindestwert, einen Höchstwert und einen Schätzpreis auf Grundlage der in Ihrer Gegend abgeschlossenen Verkäufe. Auf die Online-Bewertung folgt die Besichtigung durch einen unserer Senior-Immobilienmakler, um Ihnen eine genauere Bewertung zu geben.",
+"Dà un minimo e un massimo, costruiti sulle compravendite fatte nella sua zona. Alla valutazione online segue il sopralluogo effettuato da un nostro agente immobiliare senior, per darle una valutazione più precisa.":"Sie nennt einen Mindest- und einen Höchstwert auf Grundlage der in Ihrer Gegend abgeschlossenen Verkäufe. Auf die Online-Bewertung folgt die Besichtigung durch einen unserer Senior-Immobilienmakler, um Ihnen eine genauere Bewertung zu geben.",
 "Sì certo, si può vendere anche con l'inquilino, cambiano i tempi e il prezzo. Ne parliamo al sopralluogo.":"Ja, natürlich: Sie kann auch mit dem Mieter verkauft werden; Dauer und Preis ändern sich. Wir besprechen das bei der Besichtigung.",
 "Sui portali immobiliari nazionali e internazionali e sui social, con annunci a pagamento a nostro carico.":"Auf nationalen und internationalen Immobilienportalen und in den sozialen Medien, mit bezahlten Anzeigen auf unsere Kosten.",
 "Le spese dell'atto notarile di compravendita sono a carico di chi compra, salvo accordi diversi, ed è lui a scegliere il notaio. Noi vi seguiamo fino al rogito.":"Die Kosten des notariellen Kaufvertrags trägt der Käufer, sofern nichts anderes vereinbart ist, und er wählt auch den Notar. Wir begleiten Sie bis zur Beurkundung.",
@@ -89,7 +90,7 @@ window.IDR_DE = {
 "Quanto vale,":"Was ist Ihre Immobilie",
 "oggi, la sua casa?":"heute wert?",
 "Decine e decine di migliaia di immobili valutati e venduti. Il prossimo può essere il suo.":"Zehntausende bewertete und verkaufte Immobilien. Die nächste kann Ihre sein.",
-"Una stima online in due minuti: ottiene un valore minimo, un massimo e il prezzo stimato della sua casa, poi un agente immobiliare Immobildream viene a vederla, di persona. Il marchio di prestigio che in Italia conoscono tutti, al suo servizio.":"Eine Online-Bewertung in zwei Minuten: Sie erhalten einen Mindestwert, einen Höchstwert und den geschätzten Preis Ihrer Immobilie, danach kommt ein Immobildream-Makler persönlich vorbei. Die Prestigemarke, die in Italien jeder kennt, zu Ihren Diensten.",
+"Una stima online in due minuti: ottiene una stima minima e massima della sua casa, gratuita e senza impegno, poi un agente immobiliare Immobildream viene a vederla, di persona. Il marchio di prestigio che in Italia conoscono tutti, al suo servizio.":"Eine Online-Bewertung in zwei Minuten: Sie erhalten eine Mindest- und eine Höchstschätzung Ihrer Immobilie, kostenlos und unverbindlich, danach kommt ein Immobildream-Makler persönlich vorbei. Die Prestigemarke, die in Italien jeder kennt, zu Ihren Diensten.",
 "Scopra quanto vale":"Wert jetzt ermitteln",
 "Gratuita · riservata · senza impegno":"Kostenlos · vertraulich · unverbindlich",
 "Fotografie":"Fotos",
@@ -102,7 +103,7 @@ window.IDR_DE = {
 "Cortina, Capri, Porto Ercole, Porto Cervo":"Cortina, Capri, Porto Ercole, Porto Cervo",
 "Si accomodi":"Treten Sie ein",
 "Una casa di pregio merita chi la sa valutare.":"Eine besondere Immobilie verdient jemanden, der sie zu bewerten weiß.",
-"La stima online è il primo passo: ottiene in due minuti un valore minimo, un massimo e il prezzo stimato della sua casa. La valutazione la fa un nostro agente immobiliare, di persona, sul posto, guardando quello che una stima online non vede: la luce, l'affaccio, il palazzo e il suo ingresso, eventuali terrazzi, balconi, giardino e box auto.":"Die Online-Bewertung ist der erste Schritt: In zwei Minuten erhalten Sie einen Mindestwert, einen Höchstwert und den geschätzten Preis Ihrer Immobilie. Die eigentliche Bewertung macht einer unserer Makler, persönlich und vor Ort, mit Blick auf das, was eine Online-Bewertung nicht sieht: das Licht, die Aussicht, das Gebäude und seinen Eingang, eventuelle Terrassen, Balkone, Garten und Garage.",
+"La stima online è il primo passo: ottiene in due minuti una stima minima e massima della sua casa. La valutazione la fa un nostro agente immobiliare, di persona, sul posto, guardando quello che una stima online non vede: la luce, l'affaccio, il palazzo e il suo ingresso, eventuali terrazzi, balconi, giardino e box auto.":"Die Online-Bewertung ist der erste Schritt: In zwei Minuten erhalten Sie eine Mindest- und eine Höchstschätzung Ihrer Immobilie. Die eigentliche Bewertung macht einer unserer Makler, persönlich und vor Ort, mit Blick auf das, was eine Online-Bewertung nicht sieht: das Licht, die Aussicht, das Gebäude und seinen Eingang, eventuelle Terrassen, Balkone, Garten und Garage.",
 "La consulenza è gratuita e senza impegno. È così che cominciamo a lavorare con chi ha deciso di vendere bene la propria casa.":"Die Beratung ist kostenlos und unverbindlich. So beginnen wir die Zusammenarbeit mit allen, die ihre Immobilie gut verkaufen möchten.",
 "Un agente immobiliare in giacca e cravatta":"Ein Immobilienmakler in Anzug und Krawatte",
 "Foto d'esempio":"Beispielfoto",
@@ -120,7 +121,7 @@ window.IDR_DE = {
 "Una valutazione online: un minimo e un massimo costruiti sulle compravendite fatte nella sua zona. Poi un nostro agente immobiliare la richiama e viene a vedere la casa, per darle una valutazione più precisa.":"Eine Online-Bewertung: ein Mindest- und ein Höchstwert auf Basis der Verkäufe in Ihrem Viertel. Danach ruft Sie einer unserer Makler an und besichtigt die Immobilie, um Ihnen eine genauere Bewertung zu geben.",
 "Risponde alle domande sulla casa: l'indirizzo, la superficie, il piano, lo stato.":"Sie beantworten Fragen zur Immobilie: Adresse, Fläche, Etage, Zustand.",
 "Ci lascia nome, telefono ed email e riceve un codice per email.":"Sie hinterlassen Namen, Telefon und E-Mail und erhalten einen Code per E-Mail.",
-"Scritto il codice, vede subito la valutazione online: un minimo, un massimo e il prezzo stimato.":"Sobald Sie den Code eingegeben haben, sehen Sie sofort die Online-Bewertung: einen Mindestwert, einen Höchstwert und den geschätzten Preis.",
+"Scritto il codice, vede subito la valutazione online: un minimo e un massimo.":"Sobald Sie den Code eingegeben haben, sehen Sie sofort die Online-Bewertung: einen Mindest- und einen Höchstwert.",
 "Un nostro agente immobiliare la richiama quando preferisce lei e viene a vedere la casa, senza impegno, per darle una valutazione più precisa.":"Einer unserer Makler ruft Sie an, wann es Ihnen passt, und besichtigt die Immobilie unverbindlich, um Ihnen eine genauere Bewertung zu geben.",
 "La cupola di San Pietro vista dall'alto":"Die Kuppel des Petersdoms von oben",
 "Perché affidarla a noi":"Warum Sie sie uns anvertrauen sollten",
@@ -319,7 +320,7 @@ window.IDR_DE = {
 "Quanto costa la valutazione?":"Was kostet die Bewertung?",
 "La valutazione online e il sopralluogo sono gratuiti e senza impegno.":"Die Online-Bewertung und die Besichtigung sind kostenlos und unverbindlich.",
 "Quanto è affidabile la valutazione online?":"Wie zuverlässig ist die Online-Bewertung?",
-"Dà un minimo, un massimo e un prezzo stimato, costruiti sulle compravendite fatte nella sua zona. Poi un nostro agente immobiliare senior viene a vedere la casa, per darle una valutazione più precisa.":"Sie liefert einen Mindestwert, einen Höchstwert und einen geschätzten Preis auf Basis der Verkäufe in Ihrem Viertel. Danach besichtigt einer unserer erfahrenen Makler die Immobilie, um Ihnen eine genauere Bewertung zu geben.",
+"Dà un minimo e un massimo, costruiti sulle compravendite fatte nella sua zona. Poi un nostro agente immobiliare senior viene a vedere la casa, per darle una valutazione più precisa.":"Sie liefert einen Mindest- und einen Höchstwert auf Basis der Verkäufe in Ihrem Viertel. Danach besichtigt einer unserer erfahrenen Makler die Immobilie, um Ihnen eine genauere Bewertung zu geben.",
 "Perché mi chiedete la email e il telefono?":"Warum fragen Sie nach E-Mail und Telefonnummer?",
 "Per mandarle il codice con cui vede la valutazione. E per essere ricontattato da un agente immobiliare, che fisserà con lei il sopralluogo quando è disponibile.":"Um Ihnen den Code zu senden, mit dem Sie die Bewertung sehen. Und damit ein Makler Sie zurückruft und mit Ihnen die Besichtigung vereinbart, wann es Ihnen passt.",
 "Come ricevo il codice?":"Wie erhalte ich den Code?",
@@ -499,7 +500,7 @@ window.IDR_DE = {
 window.IDR_DE_RX = [
 [/^(\d+) di (\d+)$/, "$1 von $2"],
 [/^(.+), ecco quanto può valere\.$/, "$1, so viel kann sie wert sein."],
-[/^Minimo, prezzo stimato e massimo per (.+) di (\d+) m² · (.+)$/, function(m,a,b,c){var t={'appartamento':'eine Wohnung','villa':'eine Villa','villa a schiera':'ein Reihenhaus'};return 'Minimum, geschätzter Preis und Maximum für '+(t[a]||a)+' mit '+b+' m² · '+c}],
+[/^Minimo e massimo per (.+) di (\d+) m² · (.+)$/, function(m,a,b,c){var t={'appartamento':'eine Wohnung','villa':'eine Villa','villa a schiera':'ein Reihenhaus'};return 'Minimum und Maximum für '+(t[a]||a)+' mit '+b+' m² · '+c}],
 [/^Foto (\d+) di (\d+)$/, "Foto $1 von $2"],
 [/^Grazie\. La richiamiamo di (mattina|pomeriggio|sera)(.*)$/i, function(m,q,r){return 'Danke. Wir rufen Sie '+({mattina:'vormittags',pomeriggio:'nachmittags',sera:'abends'}[q.toLowerCase()])+' zurück'+r}]
 ];
