@@ -125,6 +125,11 @@ h2{font-size:clamp(36px,6.6vw,74px)}
 .csv__b{padding:16px}
 .csv__b .bt{width:100%}
 
+/* viti */
+.vi{background:var(--y)}.vi .lead{color:var(--n);margin:0 0 22px}.vi .bt{background:var(--b);color:#fff}.vi .bt:hover{background:var(--b2)}
+.vi__g{display:grid;gap:22px}
+@media(min-width:820px){.vi__g{grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}}
+
 /* da dove si parte */
 .pa{background:var(--l)}
 .pa__l{list-style:none;display:grid;gap:9px;margin-top:clamp(24px,3.4vw,46px)}
@@ -193,12 +198,12 @@ h2{font-size:clamp(36px,6.6vw,74px)}
   <div class="w">
     <h2>Cose trovate leggendo</h2>
     <ul>
+      <li><b>456 pagine si chiamano «Product»</b><p>Sono vuote ma pubbliche: si aprono, e Google può trovarle. Conviene nasconderle subito, senza cancellarle.</p></li>
       <li><b>L'ancora Hall da 3 kg costa più di quella da 6</b><p>62,90 € la 3 kg, 32,90 € la 4 kg, 42,90 € la 6 kg. È giusto così o è un errore?</p></li>
       <li><b>Il Cupron 3.0 bianco da 2,5 litri c'è due volte</b><p>Una scheda a 105 €, l'altra a 89,90 €. Sembra lo stesso barattolo: quale prezzo vale?</p></li>
       <li><b>«Araganello 900 kg»</b><p>C'è una lettera di troppo. Chi cerca «arganello» finisce solo su quello da 640 kg.</p></li>
       <li><b>237 nomi finiscono con il segno &lt;</b><p>Sembra rimasto da un'importazione, per esempio «CATENA D8 SPEZZONE 2MT&lt;». Si toglie da tutti in un colpo.</p></li>
-      <li><b>467 prodotti hanno lo stesso nome di un altro</b><p>In parte sono doppioni, in parte misure diverse che dal nome non si capiscono.</p></li>
-      <li><b>458 prodotti sono a prezzo zero</b><p>Quasi tutti hanno solo il nome. Finché restano così conviene nasconderli.</p></li>
+            <li><b>Un nome è una riga di importazione</b><p>«Sacca stagno 5LT.;sacca-stagno-5lt;;4609;…». Nel nome è finito un pezzo del file.</p></li>
     </ul>
   </div>
 </section>
@@ -221,6 +226,13 @@ h2{font-size:clamp(36px,6.6vw,74px)}
       <table><thead><tr><th>ID</th><th>Nome nuovo</th></tr></thead><tbody id="tb"></tbody></table>
       <div class="csv__b"><button class="bt" id="scar" type="button">Scarica il file</button></div>
     </div>
+  </div>
+</section>
+
+<section class="s vi">
+  <div class="w vi__g">
+    <h2>E una categoria l'abbiamo già rimessa in ordine</h2>
+    <div><p class="lead">Le viti: 323 schede diventano 20 prodotti, dove si sceglie la misura invece di cercarla in un elenco.</p><a class="bt" href="../elleppi-nautica-viti/">Guardate le viti</a></div>
   </div>
 </section>
 
@@ -247,15 +259,15 @@ function es(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repla
 function pz(n){return n.toFixed(2).replace(".",",")+" €"}
 
 /* i 1.952 prodotti, contati per quello che hanno: F foto, D descrizione, P prezzo, C categoria */
-var GR=[["PC",383],["P",74],["FPC",991],["FDPC",35],["",457],["FC",1],["FP",11]],Z=[];
+var GR=[["PC",383],["P",74],["FPC",991],["FDPC",35],["X",456],["",1],["FC",1],["FP",11]],Z=[];
 GR.forEach(function(g){for(var i=0;i<g[1];i++)Z.push(g[0])});
 var sd=7;function rn(){sd=(sd*16807)%2147483647;return sd/2147483647}
 for(var i=Z.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=Z[i];Z[i]=Z[j];Z[j]=t}
-var FI=[["Solo il nome",457,function(z){return z===""},"<strong>457 prodotti</strong> hanno solo il nome: niente foto, descrizione, prezzo o categoria."],
-["Senza foto",914,function(z){return z.indexOf("F")<0},"<strong>914 prodotti</strong>, quasi uno su due, non hanno nemmeno una foto."],
-["Senza descrizione",1917,function(z){return z.indexOf("D")<0},"<strong>1.917 prodotti</strong> non dicono niente oltre al nome. È il lavoro più grosso e quello che si vede di più."],
-["Senza categoria",542,function(z){return z.indexOf("C")<0},"<strong>542 prodotti</strong> non stanno in nessuna categoria: chi cerca per reparto non li vede."],
-["Senza prezzo",458,function(z){return z.indexOf("P")<0},"<strong>458 prodotti</strong> sono a prezzo zero."],
+var FI=[["Si chiamano «Product»",456,function(z){return z==="X"},"<strong>456 pagine</strong> si chiamano tutte «Product». Niente nome, foto, prezzo o categoria, ma sono pubbliche lo stesso."],
+["Senza foto",914,function(z){return z.indexOf("F")<0},"<strong>914 senza foto</strong>: le 456 pagine «Product» e altri 458 prodotti."],
+["Senza descrizione",1917,function(z){return z.indexOf("D")<0},"<strong>1.917 senza descrizione</strong>. Tolte le pagine «Product», sono 1.461 prodotti che non dicono niente oltre al nome."],
+["Senza categoria",542,function(z){return z.indexOf("C")<0},"<strong>542 senza categoria</strong>: le pagine «Product» e altri 86 prodotti, che chi cerca per reparto non vede."],
+["Senza prezzo",458,function(z){return z.indexOf("P")<0},"<strong>458 a prezzo zero</strong>: le pagine «Product» e altri due prodotti."],
 ["Complete",35,function(z){return z==="FDPC"},"<strong>35 schede</strong> hanno già tutto. Si parte da qui per scrivere le altre allo stesso modo."]];
 var cv=$("#cv"),cx=cv.getContext("2d"),N=Z.length,col=0,ce=0,at=null,onda=-1,fine=false;
 function misura(){var W=cv.parentNode.clientWidth;col=W<560?44:W<900?72:104;ce=W/col;var h=Math.ceil(N/col)*ce,r=Math.min(devicePixelRatio||1,2);cv.style.height=h+"px";cv.width=W*r;cv.height=h*r;cx.setTransform(r,0,0,r,0,0)}
@@ -269,12 +281,12 @@ function dis(){
     if(at!==null&&acceso){cx.fillStyle=at===5?"#FFB700":"#FFFFFF";cx.fillRect(px,py,l,l);continue}
     if(z==="FDPC"){cx.fillStyle="#FFB700";cx.fillRect(px,py,l,l)}
     else if(z.indexOf("F")>=0){cx.fillStyle="#4F7BBB";cx.fillRect(px,py,l,l)}
-    else if(z===""){cx.fillStyle="#2E5592";cx.fillRect(px+l*.32,py+l*.32,l*.36,l*.36)}
+    else if(z==="X"||z===""){cx.fillStyle="#2E5592";cx.fillRect(px+l*.32,py+l*.32,l*.36,l*.36)}
     else{cx.strokeStyle="#4F7BBB";cx.lineWidth=1;cx.strokeRect(px+.5,py+.5,l-1,l-1)}
   }
   cx.globalAlpha=1;
 }
-var LEG0="Giallo: completa. Azzurro pieno: ha la foto ma non la descrizione. Vuoto: senza foto. Puntino: solo il nome.";
+var LEG0="Giallo: completa. Azzurro pieno: ha la foto ma non la descrizione. Vuoto: senza foto. Puntino: pagina vuota.";
 $("#fi").innerHTML=FI.map(function(f,i){return'<button class="fi" type="button" aria-pressed="false" data-i="'+i+'">'+f[0]+"<b>"+String(f[1]).replace(/\B(?=(\d{3})+$)/g,".")+"</b></button>"}).join("");
 $("#leg").textContent=LEG0;
 function filtro(i){at=at===i?null:i;fine=false;onda=-1;$$(".fi").forEach(function(b,k){b.setAttribute("aria-pressed",at===k)});$("#leg").innerHTML=at===null?LEG0:FI[at][3];$("#dopo").textContent="Fate vedere come diventa";dis()}
