@@ -1,5 +1,15 @@
 /* Immobildream · Lavora con noi: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Anteprima di Umbra":"Vista previa de Umbra",
+"Una agente immobiliare fa il sopralluogo con i proprietari":"Una agente inmobiliaria visita la casa con los propietarios",
+"Una stretta di mano in ufficio":"Un apretón de manos en la oficina",
+"Il quartiere Coppedè, dove si trova la sede di via Dora":"El barrio Coppedè, donde está la sede de via Dora",
+"Una candidata al colloquio in ufficio":"Una candidata en la entrevista en la oficina",
+"Un agente immobiliare in cantiere, con il casco":"Un agente inmobiliario en una obra, con casco",
+"Un colloquio in ufficio, con una stretta di mano":"Una entrevista en la oficina, con un apretón de manos",
+"Una responsabile accoglie una candidata in ufficio":"Una responsable recibe a una candidata en la oficina",
+"I palazzi del centro di Roma al tramonto":"Los edificios del centro de Roma al atardecer",
+"Roma al tramonto, con le cupole":"Roma al atardecer, con sus cúpulas",
 "Il presente annuncio è rivolto a candidati di entrambi i sessi, ai sensi del D.Lgs. 198/2006 (Codice delle pari opportunità) e del D.Lgs. 96/2026, e a persone di tutte le età e di tutte le nazionalità, ai sensi dei D.Lgs. 215/2003 e 216/2003.":"El presente anuncio se dirige a candidatos de ambos sexos, según el Decreto Legislativo italiano 198/2006 (Código de igualdad de oportunidades) y el Decreto Legislativo 96/2026, y a personas de todas las edades y nacionalidades, según los Decretos Legislativos 215/2003 y 216/2003.",
 "Quattro ruoli, quattro modi di lavorare con il marchio Immobildream. Scegli quello che fa per te e candidati da qui: ogni ruolo ha le sue domande.":"Cuatro puestos, cuatro formas de trabajar con la marca Immobildream. Elige el que va contigo y preséntate desde aquí: cada puesto tiene sus preguntas.",
 "Ho letto l'":"He leído la",

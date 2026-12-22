@@ -1,5 +1,15 @@
 /* Immobildream · Lavora con noi: dizionario italiano → inglese (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Anteprima di Umbra":"Preview by Umbra",
+"Una agente immobiliare fa il sopralluogo con i proprietari":"An estate agent visiting the home with the owners",
+"Una stretta di mano in ufficio":"A handshake in the office",
+"Il quartiere Coppedè, dove si trova la sede di via Dora":"The Coppedè district, home to the via Dora office",
+"Una candidata al colloquio in ufficio":"A candidate at her interview in the office",
+"Un agente immobiliare in cantiere, con il casco":"An estate agent on a building site, wearing a hard hat",
+"Un colloquio in ufficio, con una stretta di mano":"An interview in the office, with a handshake",
+"Una responsabile accoglie una candidata in ufficio":"A manager welcomes a candidate to the office",
+"I palazzi del centro di Roma al tramonto":"The buildings of central Rome at sunset",
+"Roma al tramonto, con le cupole":"Rome at sunset, with its domes",
 "Il presente annuncio è rivolto a candidati di entrambi i sessi, ai sensi del D.Lgs. 198/2006 (Codice delle pari opportunità) e del D.Lgs. 96/2026, e a persone di tutte le età e di tutte le nazionalità, ai sensi dei D.Lgs. 215/2003 e 216/2003.":"This advertisement is addressed to candidates of both sexes, pursuant to Italian Legislative Decree 198/2006 (Equal Opportunities Code) and Legislative Decree 96/2026, and to people of all ages and nationalities, pursuant to Legislative Decrees 215/2003 and 216/2003.",
 "Quattro ruoli, quattro modi di lavorare con il marchio Immobildream. Scegli quello che fa per te e candidati da qui: ogni ruolo ha le sue domande.":"Four roles, four ways of working with the Immobildream brand. Choose the one that suits you and apply from here: each role has its own questions.",
 "Ho letto l'":"I have read the",

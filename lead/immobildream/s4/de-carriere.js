@@ -1,5 +1,15 @@
 /* Immobildream · Lavora con noi: dizionario italiano → tedesco (usato da s4/lingua.js) */
 window.IDR_DE = {
+"Anteprima di Umbra":"Vorschau von Umbra",
+"Una agente immobiliare fa il sopralluogo con i proprietari":"Eine Maklerin besichtigt die Immobilie mit den Eigentümern",
+"Una stretta di mano in ufficio":"Ein Händedruck im Büro",
+"Il quartiere Coppedè, dove si trova la sede di via Dora":"Das Coppedè-Viertel mit dem Sitz in der Via Dora",
+"Una candidata al colloquio in ufficio":"Eine Bewerberin beim Gespräch im Büro",
+"Un agente immobiliare in cantiere, con il casco":"Ein Immobilienmakler auf der Baustelle mit Helm",
+"Un colloquio in ufficio, con una stretta di mano":"Ein Gespräch im Büro mit Händedruck",
+"Una responsabile accoglie una candidata in ufficio":"Eine Leiterin empfängt eine Bewerberin im Büro",
+"I palazzi del centro di Roma al tramonto":"Die Palazzi im Zentrum Roms bei Sonnenuntergang",
+"Roma al tramonto, con le cupole":"Rom bei Sonnenuntergang mit seinen Kuppeln",
 "Il presente annuncio è rivolto a candidati di entrambi i sessi, ai sensi del D.Lgs. 198/2006 (Codice delle pari opportunità) e del D.Lgs. 96/2026, e a persone di tutte le età e di tutte le nazionalità, ai sensi dei D.Lgs. 215/2003 e 216/2003.":"Diese Anzeige richtet sich an Bewerberinnen und Bewerber beider Geschlechter gemäß dem italienischen Gesetzesdekret 198/2006 (Gesetz über die Chancengleichheit) und dem Gesetzesdekret 96/2026 sowie an Menschen jeden Alters und jeder Nationalität gemäß den Gesetzesdekreten 215/2003 und 216/2003.",
 "Quattro ruoli, quattro modi di lavorare con il marchio Immobildream. Scegli quello che fa per te e candidati da qui: ogni ruolo ha le sue domande.":"Vier Rollen, vier Arten, mit der Marke Immobildream zu arbeiten. Wähle die passende und bewirb dich von hier aus: Jede Rolle hat ihre eigenen Fragen.",
 "Ho letto l'":"Ich habe die",

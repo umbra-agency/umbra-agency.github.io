@@ -1,5 +1,15 @@
 /* Immobildream · Lavora con noi: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Anteprima di Umbra":"Aperçu réalisé par Umbra",
+"Una agente immobiliare fa il sopralluogo con i proprietari":"Une agente immobilière visite le bien avec les propriétaires",
+"Una stretta di mano in ufficio":"Une poignée de main au bureau",
+"Il quartiere Coppedè, dove si trova la sede di via Dora":"Le quartier Coppedè, où se trouve le siège de via Dora",
+"Una candidata al colloquio in ufficio":"Une candidate en entretien au bureau",
+"Un agente immobiliare in cantiere, con il casco":"Un agent immobilier sur un chantier, avec son casque",
+"Un colloquio in ufficio, con una stretta di mano":"Un entretien au bureau, avec une poignée de main",
+"Una responsabile accoglie una candidata in ufficio":"Une responsable accueille une candidate au bureau",
+"I palazzi del centro di Roma al tramonto":"Les immeubles du centre de Rome au coucher du soleil",
+"Roma al tramonto, con le cupole":"Rome au coucher du soleil, avec ses coupoles",
 "Il presente annuncio è rivolto a candidati di entrambi i sessi, ai sensi del D.Lgs. 198/2006 (Codice delle pari opportunità) e del D.Lgs. 96/2026, e a persone di tutte le età e di tutte le nazionalità, ai sensi dei D.Lgs. 215/2003 e 216/2003.":"La présente annonce s'adresse aux candidats des deux sexes, conformément au décret législatif italien 198/2006 (Code de l'égalité des chances) et au décret législatif 96/2026, et aux personnes de tous âges et de toutes nationalités, conformément aux décrets législatifs 215/2003 et 216/2003.",
 "Quattro ruoli, quattro modi di lavorare con il marchio Immobildream. Scegli quello che fa per te e candidati da qui: ogni ruolo ha le sue domande.":"Quatre rôles, quatre façons de travailler avec la marque Immobildream. Choisis celui qui te correspond et postule d'ici : chaque rôle a ses questions.",
 "Ho letto l'":"J'ai lu la",
