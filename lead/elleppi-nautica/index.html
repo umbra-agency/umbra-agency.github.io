@@ -196,7 +196,7 @@ h2{font-size:clamp(36px,6.6vw,74px)}
       <li><b>L'ancora Hall da 3 kg costa più di quella da 6</b><p>62,90 € la 3 kg, 32,90 € la 4 kg, 42,90 € la 6 kg. È giusto così o è un errore?</p></li>
       <li><b>Il Cupron 3.0 bianco da 2,5 litri c'è due volte</b><p>Una scheda a 105 €, l'altra a 89,90 €. Sembra lo stesso barattolo: quale prezzo vale?</p></li>
       <li><b>«Araganello 900 kg»</b><p>C'è una lettera di troppo. Chi cerca «arganello» finisce solo su quello da 640 kg.</p></li>
-      <li><b>237 nomi finiscono con il segno &lt;</b><p>È rimasto dall'importazione, per esempio «CATENA D8 SPEZZONE 2MT&lt;». Si toglie da tutti in un colpo.</p></li>
+      <li><b>237 nomi finiscono con il segno &lt;</b><p>Sembra rimasto da un'importazione, per esempio «CATENA D8 SPEZZONE 2MT&lt;». Si toglie da tutti in un colpo.</p></li>
       <li><b>467 prodotti hanno lo stesso nome di un altro</b><p>In parte sono doppioni, in parte misure diverse che dal nome non si capiscono.</p></li>
       <li><b>458 prodotti sono a prezzo zero</b><p>Quasi tutti hanno solo il nome. Finché restano così conviene nasconderli.</p></li>
     </ul>
@@ -278,14 +278,15 @@ var LEG0="Giallo: completa. Azzurro pieno: ha la foto ma non la descrizione. Vuo
 $("#fi").innerHTML=FI.map(function(f,i){return'<button class="fi" type="button" aria-pressed="false" data-i="'+i+'">'+f[0]+"<b>"+String(f[1]).replace(/\B(?=(\d{3})+$)/g,".")+"</b></button>"}).join("");
 $("#leg").textContent=LEG0;
 function filtro(i){at=at===i?null:i;fine=false;onda=-1;$$(".fi").forEach(function(b,k){b.setAttribute("aria-pressed",at===k)});$("#leg").innerHTML=at===null?LEG0:FI[at][3];$("#dopo").textContent="Fate vedere come diventa";dis()}
-$$(".fi").forEach(function(b){b.onclick=function(){filtro(+b.dataset.i)}});
+$$(".fi").forEach(function(b){b.onclick=function(){filtro(+b.dataset.i);vedi()}});
 $("#dopo").onclick=function(){
   var b=this;if(fine){fine=false;onda=-1;at=null;$("#leg").textContent=LEG0;b.textContent="Fate vedere come diventa";dis();return}
-  at=null;$$(".fi").forEach(function(x){x.setAttribute("aria-pressed",false)});
-  function ok(){fine=true;onda=-1;dis();b.textContent="Torna a com'è oggi";$("#leg").innerHTML="<strong>1.952 schede complete</strong>: foto, descrizione, prezzo e categoria. Qui sotto ne trovate dodici già fatte."}
+  at=null;vedi();$$(".fi").forEach(function(x){x.setAttribute("aria-pressed",false)});
+  function ok(){fine=true;onda=-1;dis();b.textContent="Torna a com'è oggi";$("#leg").innerHTML="<strong>Così a lavoro finito.</strong> Le foto che mancano si chiedono ai fornitori o si scattano in negozio. Qui sotto trovate dodici schede già fatte."}
   if(RM){ok();return}
   var t0=performance.now();(function f(t){onda=(t-t0)/2100*1.12;dis();if(onda<1.12)requestAnimationFrame(f);else ok()})(t0);
 };
+function vedi(){var r=cv.getBoundingClientRect();if(r.top<0)cv.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})}
 var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){misura();dis()},120)});
 misura();dis();
 
