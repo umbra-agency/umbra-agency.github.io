@@ -146,7 +146,9 @@ $('b3').onclick=giu;
 $('b1').onclick=function(){var v=document.body.dataset.v==='c'?'v':'c';document.body.dataset.v=v;this.textContent=v==='c'?'Anteprima':'Torna al modulo';if(v==='v'){disegna();scrollTo(0,0)}};
 var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;disegna()}});
 /* ---------- via ---------- */
-try{if(location.hash.length>3){S=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(!S.cl||!S.A)S=null;history.replaceState(null,'',location.pathname)}}catch(e){S=null}
+/* #p=… apre qui un preventivo già mandato come pagina, per cambiarlo */
+function daPagina(t){var L=window.PREV_LINK.leggi(t),n=nuovo(L.k);n.off=L.off;n.fo=L.fo;n.cl={n:L.n,r:L.r,d:''};n.demo=L.demo;n.co=L.co;['A','B'].forEach(function(q){n[q]={t:L[q].t,p:L[q].p,m:L[q].m,x:L[q].x,i:L[q].i.join('\n')}});n.pe=L.pe;n.fr=L.fr;n.gg=L.gg;n.ac=L.ac;if(L.en)n.en=L.en;if(L.va)n.va=L.va;n.dal=L.dal;n.pen=L.pen;n.max=L.max;n.G=L.G;Object.keys(n.G).forEach(function(k){n.G[k]=n.G[k]?1:0});n.zona=L.zona;n.pg.cp=0;S=n;S.num=numero();return S}
+try{if(/^#p=/.test(location.hash)){daPagina(location.hash.slice(3));history.replaceState(null,'',location.pathname)}else if(location.hash.length>3){S=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(!S.cl||!S.A)S=null;history.replaceState(null,'',location.pathname)}}catch(e){S=null}
 if(!S){S=tutti()[0]||null}if(S&&!S.mm)S.mm='p';if(!S){S=nuovo('sito');S.num=numero()}
 riempi();elenco();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){Promise.all(['400 14px Archivo','640 14px Archivo','400 30px "Instrument Serif"','italic 400 30px "Instrument Serif"','500 10px "Plex Mono"'].map(function(f){return document.fonts.load(f)})).then(disegna,disegna)});
 window.__q={libero:function(){return fogli.map(function(o){return [o.firstChild.className,Math.round(libero(o.firstChild)*10)/10,o.className]})},stato:function(){return S},set:function(k,v){scrivi(k,v);riempi();disegna()},pdf:pdf,disegna:disegna,tipo:function(k){S=nuovo(k);S.num=numero();riempi();disegna()}};
