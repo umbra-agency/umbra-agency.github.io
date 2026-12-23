@@ -1457,7 +1457,9 @@ function PIANO(A,M){
   tela.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!de.classList.contains('no3d'))senza()});
   scorri();
   de.classList.add('si3d');
-  if(qs.has('no3d'))senza();else mostrata.then(()=>new Promise(ok=>document.readyState==='loading'?addEventListener('DOMContentLoaded',ok):ok())).then(()=>pausa(30)).then(()=>{if(!window.THREE||!prova())throw new Error('niente WebGL2');return parti()}).catch(e=>{console.warn('scena non disponibile:',e&&e.message||e);senza()});
+  /* three.min.js è «defer» e pesa più delle immagini dell'apertura: in rete arriva dopo. Si aspetta che ci sia davvero (l'evento del suo <script>), non lo stato del documento, che è già «interactive» prima che gli script defer girino */
+  const libreria=new Promise(ok=>{if(window.THREE)return ok();const s=document.querySelector('script[src$="three.min.js"]');if(s){s.addEventListener('load',ok);s.addEventListener('error',ok)}addEventListener('load',ok)});
+  if(qs.has('no3d'))senza();else Promise.all([mostrata,libreria]).then(()=>pausa(30)).then(()=>{if(!window.THREE||!prova())throw new Error('niente WebGL2');return parti()}).catch(e=>{console.warn('scena non disponibile:',e&&e.message||e);senza()});
   /* per le prove e per le fotografie della pagina */
   Object.defineProperties(C,Object.getOwnPropertyDescriptors({ferma(un,tt){ap=null;de.classList.add('aperta');u=uT=un;applica();mo.k=1;const st=RG.stato(un);disegna(st,tt===undefined?st.time:tt);return{u:un,t:min2(st.time),r:st.r}},get pronta(){return scena},get u(){return u},get q(){return q},leggi,modo,get apDa(){return apDa},ora(){return{u,uT,ap:!!ap,q}}}));
 })();
