@@ -81,6 +81,7 @@ Utili: `B.eur(n)`, `B.usd(n)`, `B.data(d,{g:1,a:1})` (giorno e anno), `B.iso(d)`
 - `intro3d.js`: l'intro con i puntini. Obbligatoria nelle pagine per i lead.
 - `annunci.js`: dieci annunci per imprese edili disegnati su canvas (`ANN.lista`, `ANN.disegna(id,canvas,T,'4:5'|'9:16')`).
 - `qrcode.js`: codici QR.
+- `cielo.js`: sole e luna veri per un posto e una data (tramonto, ora blu, fase, quando sorge). Ore italiane, ora legale compresa. Esempio intero: `lead/luna/`.
 
 ## Trappole già pagate
 

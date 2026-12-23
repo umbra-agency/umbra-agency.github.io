@@ -131,7 +131,7 @@ La pagina è il muro: l'oggetto ci sta appeso sopra, senza riquadro intorno.
 | Uvetta che galleggia | punti messi a caso fuori dalla superficie | metterli con la stessa funzione della superficie, o toglierli |
 | Ombra a macchie sull'oggetto | `bias` | `bias -.0008`, `normalBias .02` |
 
-## Sei ricette del 23/12, già pronte da copiare
+## Sette ricette del 23/12, già pronte da copiare
 
 **Nome inciso a fuoco** (`lead/barbino-giuria/tre.js`, `cucchiara`). Il nome si disegna una volta in un canvas: rosso il segno, verde l'alone. Nel materiale una riga lo scopre da sinistra a destra, e il fronte è incandescente. Così si aggiorna un numero per fotogramma, non una texture.
 ```glsl
@@ -146,7 +146,9 @@ Faville e fumo partono dal punto `x=fract(P*righe)`, `riga=floor(P*righe)`.
 
 **Disegno ad acquerello con il contorno a penna** (`lead/ca-vecchia-2027/portico.js`). `MeshLambertMaterial` con una sola macchia grigia per tutti, niente tone mapping, uscita lineare. Contorno: lo stesso oggetto visto da dietro, gonfiato lungo le normali (`BackSide`, spessore che cresce con la distanza); per le scatole `EdgesGeometry`. Regge otto oggetti fatti di forme semplici, e nasconde che sono semplici.
 
-**Luna e sole veri** (`lead/parco-del-principe-2027/cielo.js`). `CIELO.fai(lat,lon)` dà posizione, fase, tramonto, ora blu e il minuto in cui la luna passa sopra un punto dell'orizzonte. Controllato: due minuti di errore al massimo.
+**Luna e sole veri** (`lead/lib/cielo.js`). `CIELO.fai(lat,lon)` dà posizione, fase, tramonto, ora blu, quando la luna sorge e cala, e il minuto in cui passa sopra un punto dell'orizzonte. Confrontato con `ephem` in cinque posti e sette date: un minuto di errore al massimo.
+
+**Mare aperto con la luna che sorge** (`lead/luna/luna.js`). Cielo, stelle, disco con la fase giusta, scia nell'acqua, pontile con le candele: basta cambiare quello che sta sul pontile. Due cose da tenere: l'altezza sopra i 13 gradi va compressa, se no la luna esce dal quadro; la camera si gira verso la luna mentre è ancora 6 gradi sotto l'orizzonte, se no il momento più bello succede mentre sta girando. Il disco è grande quattro volte il vero, ed è giusto così: al vero sarebbe un puntino.
 
 **Oggetti che arrivano in scena.** Cadono in mezzo secondo, un rimbalzo piccolo, poi fermi. La camera ci va da sola e torna indietro dopo tre secondi e mezzo: chi guarda capisce dove è andato quello che ha toccato.
 
