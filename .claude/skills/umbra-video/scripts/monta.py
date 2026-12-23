@@ -13,6 +13,9 @@
  "suono":"/percorso/traccia.wav"}
 
 clip: il nome della storia girata. da: da che secondo della ripresa si parte. velo: velocità (1 = com'è).
+vista: "vicina" ingrandisce un punto ("fuoco":[0.5,0.6], "zoom":1.75). monitor: {"clip":"dentista-pc","da":0} mette lo schermo grande dietro il telefono.
+giostra: [["dentista",20],["barca",120]] al posto di clip: i telefoni girano, ognuno fermo su quel fotogramma. timbro: {"t":1.2,"h":"Concept","rosso":true}.
+"pillola":"DM us *PREVIEW* · it’s free" resta in basso fino alla scheda finale (con "telefono":500).
 titoli: | va a capo, *…* in corsivo argento. camera: [secondo, ingrandimento, spostamento in verticale].
 "stile":"pieno" toglie telefono e testi: resta la pagina a tutto schermo, per il video da mandare al titolare ("firma": riga in fondo).
 """
@@ -36,6 +39,7 @@ async def main(D,prova):
             f=[x for x in os.listdir('/tmp/gira/'+s['clip']) if x.endswith('.jpg')] if os.path.isdir('/tmp/gira/'+s['clip']) else []
             if not f and prova is None:raise SystemExit('Manca la ripresa «%s»: prima gira.py'%s['clip'])
             s['max']=max(0,len(f)-1)
+        if 'monitor' in s:s['monitor']['max']=max(0,len([x for x in os.listdir('/tmp/gira/'+s['monitor']['clip']) if x.endswith('.jpg')])-1)
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--font-render-hinting=none','--hide-scrollbars']);W=1080
         if D.get('stile')=='pieno':                                        # la forma del telefono, non 9:16: la pagina non si deforma
