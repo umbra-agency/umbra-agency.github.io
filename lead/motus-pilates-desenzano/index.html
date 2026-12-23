@@ -342,7 +342,7 @@ var DIDA=['Muovete il cursore: le gambe spingono.','Muovete il cursore: la barra
 var VISTA=[[150,296,860,706],[132,60,868,668],[236,6,764,668],[214,300,826,668]],EROE=[166,300,700,650];
 var W=0,H=0,DPR=1,qual=1,largo=false;
 var S={m:0,p:0,k:1,t:0,tp:0,tu:0,hold:0,auto:true,t0:0,eroe:1,nato:0,partito:false,et:1};
-var OM=2*Math.PI/5200,visibile=true,raf=0,ultimo=0,trascina=false;
+var OM=2*Math.PI/5200,visibile=true,raf=0,ultimo=0,trascina=false,SU=150;S.nb=0;
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
 function fuori(x){x=clamp(x,0,1);return 1-Math.pow(1-x,3)}
@@ -478,8 +478,7 @@ function vista(m){if(m!==0||S.eroe<=0)return VISTA[m];var a=VISTA[0],b=EROE,k=ea
 function disegna(now){
   cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
   var e=ease(S.k),va=vista(S.p),vb=vista(S.m),v=[L(va[0],vb[0],e),L(va[1],vb[1],e),L(va[2],vb[2],e),L(va[3],vb[3],e)];
-  var su=largo?0:parseFloat(getComputedStyle(root).getPropertyValue('--su'))||0,alto=su*(1-(S.m===0?ease(S.eroe):0)*(1-e*0+0));
-  if(S.m!==0)alto=su;
+  var su=largo?0:SU,alto=S.m===0?L(su,Math.min(S.nb,H*.5),ease(S.eroe)):su;
   var hh=H-alto-6,s=Math.min((W-12)/(v[2]-v[0]),hh/(v[3]-v[1])),ox=(W-(v[2]-v[0])*s)/2-v[0]*s,oy=H-2-v[3]*s;
   var nas=S.nato,aa=fuori(nas/.34),ab=fuori((nas-.18)/.3),sal=(1-aa)*46;
   var Pa=e<1?posa(S.p,S.tp,now):null,Pb=posa(S.m,S.t,now),P=Pa?mescola(Pa,Pb,e):Pb;
@@ -501,6 +500,7 @@ function misura(){
   W=r.width;H=r.height;cv.width=Math.max(2,Math.round(W*DPR));cv.height=Math.max(2,Math.round(H*DPR));
   /* la parola a tutta misura */
   var disp=nome.clientWidth;if(disp>0){parola.style.fontSize='100px';var wp=parola.getBoundingClientRect().width||360;parola.style.fontSize=Math.floor(Math.min(largo?250:170,100*disp/wp*.995))+'px'}
+  S.nb=nome.offsetTop+nome.offsetHeight-(largo?0:14);
   if(!raf)disegna(performance.now());
 }
 var lenti=0,contati=0;
@@ -509,7 +509,7 @@ function giro(now){
   var dt=Math.min(60,now-(ultimo||now));ultimo=now;
   if(contati<40&&S.partito){contati++;if(dt>34)lenti++;if(contati===40&&lenti>22&&qual===1){qual=.7;misura()}}
   if(S.partito&&S.nato<1){S.nato=Math.min(1,S.nato+dt/(RM?1:2400));
-    if(!RM){S.t=ease((S.nato-.5)/.5);parola.style.setProperty('--r',(fuori((S.nato-.08)/.5)*100)+'%')}
+    if(!RM){S.t=ease((S.nato-.5)/.5);parola.style.setProperty('--r',(fuori((S.nato-.05)/.42)*100)+'%')}
     if(S.nato>=1){S.t0=now-Math.PI/OM;S.auto=true;parola.style.setProperty('--r','100%');$('barra').classList.add('su')}
   }else if(S.partito&&!RM){
     if(now>S.hold&&!trascina){if(!S.auto){S.auto=true;S.t0=now-Math.acos(1-2*clamp(S.t,0,1))/OM}S.t+=((.5-.5*Math.cos(OM*(now-S.t0)))-S.t)*Math.min(1,dt/140)}
