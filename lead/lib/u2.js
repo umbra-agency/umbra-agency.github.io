@@ -61,9 +61,11 @@
     addEventListener('keydown',function(){going=0});addEventListener('pointerdown',function(){going=0})}
   d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),el=id?d.getElementById(id):null;if(id&&!el)return;e.preventDefault();U.scrollTo(el||0)});
 
+  /* senza WebGL la scena diventa una foto: data-foto="scena-cv-g.webp" (sul telefono prende scena-cv-p.webp). Le fa prova.py scena */
+  U.foto=function(cv){var f=cv.getAttribute('data-foto');if(!f)return;if(innerWidth<821)f=f.replace(/-g\.(\w+)$/,'-p.$1');cv.style.background='url('+f+') center/cover no-repeat'};
   /* frammento a tutto schermo */
   U.shader=function(cv,frag,o){o=o||{};var gl;try{gl=cv.getContext('webgl',{antialias:false,alpha:!!o.alpha,premultipliedAlpha:false})}catch(e){}
-    if(!gl){de.classList.add('nogl');return null}
+    if(!gl){de.classList.add('nogl');U.foto(cv);return null}
     function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x}
     var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform vec2 u_res;uniform float u_time;'+frag));gl.linkProgram(p);gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
@@ -78,7 +80,7 @@
 
   /* scena three.js con ridimensionamento, pausa fuori vista e riflessi */
   U.three=function(cv,o){var T=window.THREE;o=o||{};var r;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:o.alpha!==false,powerPreference:'high-performance'})}catch(e){}
-    if(!r){de.classList.add('nogl');return null}
+    if(!r){de.classList.add('nogl');U.foto(cv);return null}
     r.setPixelRatio(Math.min(o.dpr||2,devicePixelRatio||1));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1;
     if(o.shadows){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
     var sc=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||30,1,.1,300),vis=true,fr=[],t0=performance.now(),pw=0,ph=0;

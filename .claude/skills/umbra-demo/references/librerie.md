@@ -52,6 +52,8 @@ Percorso dalle pagine in `lead/<nome>/`: `../lib/`. Da cartelle più profonde (`
 
 `html.on-dark` quando una sezione con `data-dark` è in alto.
 
+**Chi non ha il 3D** (telefoni vecchi, browser con la grafica spenta) vede `html.nogl`. `prova.py scena lead/nome` fotografa ogni canvas 3D con un `id` e aggiunge `data-foto`: `u2.js` mette la foto al posto della scena. Le etichette che seguono la scena vanno nascoste con `.nogl .etichetta{display:none}`.
+
 ## b4.js → `B` (dopo u2.js)
 
 ```js
@@ -89,4 +91,5 @@ Utili: `B.eur(n)`, `B.usd(n)`, `B.data(d,{g:1,a:1})` (giorno e anno), `B.iso(d)`
 | Un blocco nascosto si vede | `display:grid` vince su `hidden` | `[hidden]{display:none!important}` |
 | L'immagine di anteprima dice «oggi siamo a…» | è una foto di oggi, resta per sempre | per `og` mettere un titolo che vale ogni giorno |
 | Titolo tagliato sui telefoni stretti | `overflow:hidden` lo nasconde e lo scroll sembra a posto | `prova.py stress` guarda anche a 360 px |
+| Il primo schermo è vuoto e le etichette stanno in un angolo | il browser non ha WebGL | `prova.py scena`, poi `prova.py senza3d` per guardarla |
 | `it-IT` scrive 1290 senza punto | il separatore parte da 10.000 | `B.eur` |

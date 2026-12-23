@@ -5,10 +5,13 @@
   prova.py passi   <cartella> "js1||js2||js3" [largh alt]   una foto dopo ogni azione (vuoto = solo guardare)
   prova.py stress  <cartella>                               riempie i campi con i dati peggiori e guarda cosa si rompe
   prova.py og      <cartella> ["js"]                        fa og.jpg 1200x630, l'immagine che si vede su WhatsApp
+  prova.py scena   <cartella>                               fotografa le scene 3D e le mette al posto del 3D dove il telefono non lo regge
+  prova.py senza3d <cartella>                               guarda la pagina come la vede chi non ha il 3D
 
 La cartella parte dalla radice del repo: lead/nome-locale. Le immagini finiscono in /tmp/prova.
 ATTESA=ms cambia la pausa tra i passi (di serie 1500). ROOT=percorso se il repo non viene trovato da solo."""
-import sys, os, io, math, asyncio, threading, functools, http.server, socketserver
+import sys, os, io, math, base64, signal, asyncio, threading, functools, http.server, socketserver
+if hasattr(signal, 'SIGPIPE'): signal.signal(signal.SIGPIPE, signal.SIG_DFL)      # «| head» non lo fa cadere
 from PIL import Image
 from playwright.async_api import async_playwright
 
@@ -41,9 +44,9 @@ def servi():
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
     threading.Thread(target=s.serve_forever, daemon=True).start(); return s.server_address[1]
-async def browser(pw):
+async def browser(pw, gl=GL):
     for x in (None, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'):
-        try: return await pw.chromium.launch(executable_path=x, args=GL) if x else await pw.chromium.launch(args=GL)
+        try: return await pw.chromium.launch(executable_path=x, args=gl) if x else await pw.chromium.launch(args=gl)
         except Exception: continue
     sys.exit('Manca Chromium: python3 -m playwright install chromium')
 async def apri(b, port, cart, W, Hh, scala=1.0, tel=False):
@@ -70,7 +73,7 @@ async def main():
     cmd, cart = sys.argv[1], sys.argv[2].strip('/'); A = sys.argv[3:]; att = int(os.environ.get('ATTESA', '1500')); port = servi(); nome = cart.replace('/', '_')
     if not os.path.exists(f'{ROOT}/{cart}/index.html'): sys.exit(f'Non trovo {cart}/index.html in {ROOT}')
     async with async_playwright() as pw:
-        b = await browser(pw)
+        b = await browser(pw, ['--disable-3d-apis', '--hide-scrollbars'] if cmd == 'senza3d' else GL)
         if cmd == 'provini':
             modi = A[0] if A else 'md'; n = int(A[1]) if len(A) > 1 else 8; js = A[2] if len(A) > 2 else ''
             for m in modi:
@@ -104,6 +107,25 @@ async def main():
             c, pg, er = await apri(b, port, cart, 1200, 630); await pg.add_style_tag(content='.u-tag{display:none!important}'); await pg.wait_for_timeout(900)
             if A: await pg.evaluate(A[0]); await pg.wait_for_timeout(att)
             f = f'{ROOT}/{cart}/og.jpg'; await pg.screenshot(path=f, type='jpeg', quality=84); k = os.path.getsize(f) // 1024; print('guarda', f, k, 'KB', '· SOSPETTA: quasi vuota' if k < 18 else '', er[:3] or '')
+        elif cmd == 'scena':
+            html = open(f'{ROOT}/{cart}/index.html').read(); fatti = set()
+            for W, Hh, tel, k in ((390, 844, True, 'p'), (1440, 900, False, 'g')):
+                c = await b.new_context(viewport={'width': W, 'height': Hh}, device_scale_factor=2 if tel else 1, is_mobile=tel, has_touch=tel, locale='it-IT', timezone_id='Europe/Rome')
+                await c.add_init_script("const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(/webgl/.test(t)){this.dataset.gl=1;o=Object.assign({},o,{preserveDrawingBuffer:true})}return g.call(this,t,o)}")
+                pg = await c.new_page(); await pg.goto(f'http://127.0.0.1:{port}/{cart}/?nointro', wait_until='load'); await pg.wait_for_timeout(1700)
+                for i in await pg.evaluate("[...document.querySelectorAll('canvas[data-gl]')].filter(e=>e.id&&e.isConnected).map(e=>e.id)"):
+                    await pg.evaluate("i=>document.getElementById(i).scrollIntoView({block:'center'})", i); await pg.wait_for_timeout(att + 900)
+                    d = await pg.evaluate("i=>document.getElementById(i).toDataURL('image/webp',.86)", i); f = f'{ROOT}/{cart}/scena-{i}-{k}.webp'; open(f, 'wb').write(base64.b64decode(d.split(',')[1])); print('fatta', f, os.path.getsize(f) // 1024, 'KB'); fatti.add(i)
+                await c.close()
+            for i in fatti:
+                if f'id="{i}"' in html and f'scena-{i}-g.webp' not in html: html = html.replace(f'id="{i}"', f'id="{i}" data-foto="scena-{i}-g.webp"', 1)
+            open(f'{ROOT}/{cart}/index.html', 'w').write(html); print('data-foto messo su:', ', '.join(sorted(fatti)) or 'niente: nessuna scena con un id')
+        elif cmd == 'senza3d':
+            for W, Hh, tel in ((390, 844, True), (1440, 900, False)):
+                c, pg, er = await apri(b, port, cart, W, Hh, 1, tel); h = await rapporto(pg, er, W, f'senza 3D {W}'); ims = []
+                for i in range(5):
+                    await pg.evaluate(f'scrollTo(0,{round(i * max(0, h - Hh) / 4)})'); await pg.wait_for_timeout(380); ims.append(await scatto(pg))
+                griglia(ims, 5 if tel else 3, 320 if tel else 620, f'{OUT}/senza3d_{W}.jpg'); await c.close()
         else: sys.exit(__doc__)
         await b.close()
 asyncio.run(main())

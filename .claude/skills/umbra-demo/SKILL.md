@@ -28,6 +28,8 @@ python3 $S/prova.py passi   lead/nome "||azione1||azione2" 390 844
 python3 $S/prova.py provini lead/nome md 8
 python3 $S/prova.py stress  lead/nome
 python3 $S/prova.py og      lead/nome
+python3 $S/prova.py scena   lead/nome     # se c'è il 3D: la foto per chi non ce l'ha
+python3 $S/prova.py senza3d lead/nome
 ```
 
 6. `bash $S/pubblica.sh "Nome: cosa fa la pagina" lead/nome`, poi aprire il link vero dopo circa cinque minuti.
@@ -37,6 +39,6 @@ python3 $S/prova.py og      lead/nome
 - Primo schermo del telefono: oggetto intero, titolo non sopra l'oggetto, bottone visibile.
 - L'azione principale fatta fino in fondo e il messaggio finale riletto ad alta voce.
 - Quello che è d'esempio è dichiarato in `data-note`. Niente inventato presentato come vero.
-- `noindex`, intro e `og.jpg` ci sono.
+- `noindex`, intro e `og.jpg` ci sono. Con il 3D c'è anche la foto di riserva.
 
 Una trappola nuova si aggiunge alla tabella di `references/librerie.md` o `references/tre-d.md`, nello stesso commit. Se si può controllare da soli, si aggiunge il controllo a `scripts/prova.py`.
