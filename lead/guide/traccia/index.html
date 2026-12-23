@@ -833,8 +833,11 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
   function iniziali(s,cosa){if(/^\S+\.\S{2,}$/.test(s)||cosa&&/^\S{1,4}$/.test(s))return s;var l=s.replace(/[^\p{L}]/gu,'');if(cosa&&l!==l.toUpperCase()){s=s.replace(/(^|[^\p{L}'])(\p{Lu})(\p{Lu}{4,})(?!\p{L})/gu,function(m,a,b,c){return a+b+c.toLowerCase()});l=s.replace(/[^\p{L}]/gu,'')}if(l.length<3||(l!==l.toUpperCase()&&l.slice(1)!==l.slice(1).toLowerCase())||l.slice(1)===l.slice(1).toLowerCase()&&l[0]!==l[0].toLowerCase()&&!/ /.test(s))return s;
     s=s.toLowerCase().replace(/(^|[\s'.&-])(\p{L})/gu,function(m,a,b){return a+b.toUpperCase()});return cosa?s.replace(/ (Di|Del|Della|Dei|Degli|Delle|Da|E|In|A|Al|Von|Im|Und)(?= )/g,function(m){return m.toLowerCase()}).replace(/ D'/g," d'"):s}
 
+  /* segnaposto rimasti in un elenco: valgono come «non lo so» */
+  function vuoto(s){return/^(?:zona non scritta|non (?:scritta|scritto|indicata|indicato|nota|noto|trovata|trovato|disponibile)|n ?d|n ?a|sconosciut[ao]|undefined|null|none|nan|nome|cognome|localita|italia|italy|italien)$/.test(norma(s))}
+
   /* ——— dove ——— */
-  var luogo=puro('l').split(' | '),L=null,LT='';
+  var luogo=puro('l').split(' | ').filter(function(s){return !vuoto(s)}),L=null,LT='';
   (function(){if(!luogo[0])return;var righe=LOCALITA.split('\n').map(function(r){var p=r.split(';'),n=p[0].split('=');return{it:n[0],de:n[1]||n[0],k:[norma(n[0])].concat((p[1]||'').split(',').map(norma),n[1]?[norma(n[1])]:[]).filter(Boolean),la:+p[2],lo:+p[3],q:+p[4],z:p[5],dove:p[6]||'',f:+p[7]||0,dd:p[8]||''}});
     function cerca(x){x=norma(x).replace(/^(?:s|san|santa|st|sankt)\s(?=\w)/,function(m){return m});var v=[x];if(/^s /.test(x))v=[x.replace(/^s /,'san '),x.replace(/^s /,'santa '),x.replace(/^s /,'sant ')];
       for(var i=0;i<v.length;i++)for(var j=0;j<righe.length;j++)if(righe[j].k.indexOf(v[i])>=0)return righe[j];
@@ -847,7 +850,7 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
   function tedesco(s){return(/^(Passo|Monte|Corno) /.test(s)?'am ':'in ')+s}
 
   /* ——— chi ——— */
-  var scuola=si('s'),n=puro('n'),nome='',grandi=[],breve='',soloLuogo=false;
+  var scuola=si('s'),n=puro('n').split(' | ').filter(function(s){return !vuoto(s)}).join(' | '),nome='',grandi=[],breve='',soloLuogo=false;
   function santi(x){return norma(x).replace(/^(?:s|santa|sant|st|sankt) /,'san ')}
   var chiavi=LT?[santi(LT)].concat(L&&L.de!==L.it?[santi(L.de)]:[]):[];chiavi.slice().forEach(function(k){var a=k.split(' ')[0];if(a!==k&&a.length>4&&a!=='passo'&&a!=='monte'&&a!=='valle'&&a!=='piani')chiavi.push(a)});
   var posti={};LOCALITA.split('\n').forEach(function(r){var p=r.split(';');p[0].split('=').concat((p[1]||'').split(',')).forEach(function(k){if(k)posti[santi(k)]=1})});
@@ -872,13 +875,17 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
     corto=iniziali(corto,true);tutto=iniziali(lucida(tutto.replace(C,' '))||tutto,true);
     /* la località in coda si toglie: è già scritta sotto */
     chiavi.slice().sort(function(a,b){return b.length-a.length}).some(function(k){var a=corto.split(' ');for(var j=1;j<a.length;j++){if(santi(a.slice(-j).join(' '))===k){var g0=a.slice(0,-j).join(' '),r=lucida(g0);if(r&&!generico(r)&&!/(?:^| )(?:alta|alto|val|valle|monte|passo|alpe|san|santa|campo|piani|di|del|della|dello)$/i.test(g0)){corto=r;return true}}}return false});
-    soloLuogo=eLuogo(corto);if(soloLuogo&&L)corto=santi(corto)===santi(L.it)?L.it:santi(corto)===santi(L.de)?L.de:corto;nome=tutto.length>40?taglia((/^skischul/i.test(tutto)?'Skischule ':'Scuola Sci ')+corto):tutto;breve=nome;grandi=[taglia(corto)]
+    soloLuogo=eLuogo(corto);if(soloLuogo&&L)corto=santi(corto)===santi(L.it)?L.it:santi(corto)===santi(L.de)?L.de:corto;/* i 40 caratteri valgono per il nome che arriva dal link: «Scuola Sci» davanti lo mettiamo noi, e mai due volte */
+    corto=taglia(corto);var doppia=(tutto.match(/\bscuol[ae]\b|\bskischul[e]?\b|\bskischool\b/gi)||[]).length>1;nome=tutto.length>40||doppia?(/\b(?:club|academy|school|scuola|skischule|team)\b/i.test(corto)?'':/^skischul/i.test(tutto)?'Skischule ':'Scuola Sci ')+corto:tutto;breve=nome;grandi=[taglia(corto)]
   }
+
+  /* scuola senza nome nel link: basta la località */
+  if(scuola&&!nome&&LT){nome=breve='Scuola Sci '+LT;grandi=[LT];soloLuogo=true}
 
   /* ——— si scrive in SITO ——— */
   if(!nome&&!LT&&!scuola&&!si('b')&&!si('f')&&!q.get('g'))return;
   var g=q.get('g');SITO.prova=true;SITO.scuola=scuola;SITO.sport=si('f')?'fondo':si('b')?'snowboard':'sci';
-  if(nome){SITO.nome=nome;SITO.breve=breve;SITO.grandi=grandi;SITO.soloLuogo=soloLuogo;SITO.genere=g==='m'||g==='f'?g:'n'}else{SITO.breve=SITO.nome;if(g==='m'||g==='f')SITO.genere=g}
+  if(nome){SITO.nome=nome;SITO.breve=breve;SITO.grandi=grandi;SITO.soloLuogo=soloLuogo;SITO.genere=g==='m'||g==='f'?g:'n'}else SITO.breve=SITO.nome
   if(nome||LT){SITO.luogo=L?{it:L.it,en:L.it,de:L.de}:LT;SITO.inluogo=LT?{it:L&&L.dove||regola(LT),en:inglese(L?L.it:LT),de:L&&L.dd||(L&&L.de!==L.it?'in '+L.de:tedesco(LT))}:{it:'',en:'',de:''};
     var z=L&&ZONE[L.z]?ZONE[L.z].split('|'):null;SITO.zona=z?{it:z[0],en:z[1],de:z[2]}:{it:'',en:'',de:''};SITO.lat=L?L.la:null;SITO.lon=L?L.lo:null;SITO.quota=L?L.q:null;
     /* di solito alle 9: 0,6 gradi ogni cento metri, più mite scendendo verso sud */
@@ -1766,7 +1773,7 @@ var Pista=(function(){
     filo.setAttribute('viewBox','0 0 '+P.w+' '+P.h);filo.style.height=P.h+'px';filo.innerHTML='<path class="om" pathLength="1" d="'+s1+s2+'"/><path class="lu" pathLength="1" d="'+s1+s2+'"/>';P.fine=fi;var u=$$('path',filo);
     function agg(){var k=fermoMoto?1:cl((scrollY-P.su+P.vh*.72)/fi,0,1);P.k=Math.max(P.k||0,k)}addEventListener('scroll',agg,{passive:true});agg()}
 
-  function senza(){N=null;pronta=false;de.dataset.neve='no';de.classList.add('aperta','accesa');firma='';$$('.nome,.saluto').forEach(function(e){P.w=main.clientWidth;var lar=main.clientWidth-40,m=adatta(grande(e,lar,200),main.clientWidth-(innerWidth<760?34:2*parseFloat(getComputedStyle($('#cima')).paddingLeft)),innerWidth<760?210:innerHeight*.46,1);e.style.fontSize=m.fs.toFixed(1)+'px';e.textContent='';m.r.forEach(function(r,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(r.s))})});misura(true)}
+  function senza(){N=null;pronta=false;de.dataset.neve='no';de.classList.add('aperta','accesa');firma='';$$('.nome,.saluto').forEach(function(e){P.w=main.clientWidth;var lar=main.clientWidth-40,m=adatta(grande(e,lar,200),main.clientWidth-(innerWidth<760?34:2*parseFloat(getComputedStyle($('#cima')).paddingLeft)),innerWidth<760?210:innerHeight*.46,1);e.style.fontSize=m.fs.toFixed(1)+'px';e.textContent='';m.r.forEach(function(r){var s=document.createElement('span');s.style.cssText='display:block;margin-left:'+(r.l*m.fs).toFixed(1)+'px';s.textContent=r.s;e.appendChild(s)})});misura(true)}
   function avvia(fatto){main=$('#pagina');cv=$('#neve');
     function via(ok){if(!ok){senza();fatto&&fatto(false);return}P.w=main.clientWidth;P.vh=innerHeight;P.S=risol();misura(true);pronta=true;
       cv.addEventListener('webglcontextlost',function(e){e.preventDefault();senza()});dito();
