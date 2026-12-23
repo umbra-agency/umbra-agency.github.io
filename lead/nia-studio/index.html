@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>NIA STUDIO · anteprima del negozio</title>
+<meta name="description" content="Prototipo navigabile del negozio Shopify di NIA STUDIO: home, scheda prodotto con varianti, carrello a cassetto e lista d’attesa. Preparato da Umbra per la candidatura.">
+<meta property="og:title" content="NIA STUDIO · anteprima">
+<meta property="og:description" content="Il vostro negozio Shopify, già navigabile: home, scheda prodotto, carrello, lista d’attesa.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/nia-studio/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ECEDEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317191C'/%3E%3Cpath d='M8 26V14a8 8 0 0 1 16 0v12h-5V14a3 3 0 0 0-6 0v12z' fill='%23FFE500'/%3E%3C/svg%3E">
+<link rel="preload" href="../lib/fonts/host-grotesk-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Host;src:url(../lib/fonts/host-grotesk-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--ges:#ECEDEA;--car:#FAFAF8;--ink:#17191C;--mez:#565C62;--filo:#17191c26;--ev:#FFE500;--campo:#F6F6F3;--f:Host,"Helvetica Neue",Arial,sans-serif;--pad:20px;--max:1344px}
+@media(min-width:900px){:root{--pad:48px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ges);scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font:400 17px/1.5 var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+html.fermo{overflow:hidden}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}ul,ol{list-style:none}img,svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,h4{font-weight:560;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+p{text-wrap:pretty}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nota{font-size:16px;line-height:1.45;color:var(--mez)}
+mark{background:var(--ev);color:var(--ink);padding:2px 8px 3px;font-size:15px;line-height:1.2;white-space:nowrap}
+
+.of{fill:var(--fin,#DCD9D0);stroke:#17191C;stroke-opacity:.32;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .45s}
+.od{fill:#000;opacity:.17}.od2{fill:#000;opacity:.32}.ol{fill:#fff;opacity:.26}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;background:var(--ink);color:#fff;font:500 17px/1.15 var(--f);border:1.5px solid var(--ink);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,color .2s}
+.bt:hover{background:#000}
+.bt.l2{background:transparent;color:var(--ink)}
+.bt.l2:hover{background:var(--ink);color:#fff}
+.bt.ev{background:var(--ev);color:var(--ink)}
+.bt.ev:hover{background:#fff06a}
+.bt.ch{background:#fff;color:var(--ink);border-color:#fff}
+.bt.ch:hover{background:var(--ev);border-color:var(--ev)}
+.bt:disabled{background:transparent;color:var(--mez);border-color:var(--filo);cursor:not-allowed}
+.num{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.bt .num{background:#fff;color:var(--ink)}
+
+/* ---------- il negozio ---------- */
+.ann{background:var(--ink);color:#fff;font-size:16px;line-height:1.3;padding:10px var(--pad);text-align:center}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:22px;min-height:60px;padding:0 var(--pad);background:#ecedeaf2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--filo)}
+.mk{margin-right:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:19px;letter-spacing:.015em;text-decoration:none}
+.top nav{display:none;gap:30px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:760px){.top nav{display:flex}}
+.cb{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+
+.hero{position:relative;padding:20px var(--pad) 40px;overflow:hidden}
+.nat{--h:min(31svh,276px);position:relative;height:var(--h);width:min(100%,calc(var(--h)*1.28));margin:0 auto}
+.nat .ob{position:absolute;bottom:0;transform:translateX(calc(var(--sy,0)*var(--k,0)*1px));will-change:transform}
+.nat svg{width:100%;height:auto}
+.n1{left:20%;width:54%;z-index:2}.n2{left:1%;width:27%;z-index:3}.n3{left:52%;width:47%;z-index:1}.n4{left:74%;width:26%;z-index:4}
+.hero .ln{display:block;height:2px;background:var(--ink);transform-origin:0 50%}
+.wm{display:block;margin-top:16px;font-size:22vw;font-weight:560;letter-spacing:-.035em;line-height:.84}
+.wm .r{display:inline-block;white-space:nowrap}
+.wm b{display:block;font-weight:inherit}
+.dopo{margin-top:20px}
+.lead{font-size:18px;line-height:1.38;max-width:34ch}
+.cta{display:flex;gap:10px;margin-top:18px}
+.cta .bt{flex:1;padding:0 12px}
+@media(min-width:900px){
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dopo nat" "ln ln" "wm wm";column-gap:48px;align-items:end;padding-top:30px;padding-bottom:52px}
+.nat{--h:min(46svh,430px);grid-area:nat;margin:0;width:calc(var(--h)*1.28)}
+.hero .ln{grid-area:ln}
+.wm{grid-area:wm;font-size:14vw;margin-top:20px}
+.wm b{display:inline}
+.dopo{grid-area:dopo;margin:0;padding-bottom:30px}
+.lead{font-size:clamp(22px,2.1vw,31px);line-height:1.22;letter-spacing:-.012em;max-width:22ch}
+.cta{margin-top:26px}.cta .bt{flex:none;padding:0 26px}
+}
+
+.coll{padding:52px var(--pad) 60px;scroll-margin-top:60px}
+.st{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;margin-bottom:22px}
+.st h2{font-size:clamp(38px,5.4vw,72px)}
+.st p{color:var(--mez)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px}
+.card{display:block;text-decoration:none}
+.card .ph{position:relative;display:block;aspect-ratio:4/5;background:var(--campo);border-bottom:2px solid var(--ink)}
+.card .ph svg{position:absolute;left:16%;top:13%;width:68%;height:87%;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.card:hover .ph svg{transform:scale(1.045)}
+.card .cn{display:block;margin-top:12px;font-weight:600;font-size:20px;letter-spacing:-.01em}
+.card .cp{display:block;color:var(--mez)}
+.g4 .card:first-child,.g4 .card:nth-child(4){grid-column:1/-1}
+.g4 .card:first-child .ph,.g4 .card:nth-child(4) .ph{aspect-ratio:16/11}
+@media(min-width:900px){
+.grid{grid-template-columns:repeat(4,1fr);gap:32px 26px}
+.g4 .card:first-child,.g4 .card:nth-child(4){grid-column:auto}
+.g4 .card:first-child .ph,.g4 .card:nth-child(4) .ph{aspect-ratio:4/5}
+.g4 .card:nth-child(even){margin-top:68px}
+.g3{grid-template-columns:repeat(3,1fr)}
+}
+
+.racc{display:grid;gap:26px;padding:52px var(--pad) 56px;background:var(--car)}
+.rf{display:grid;place-items:center;aspect-ratio:4/3;padding:24px;text-align:center;color:var(--mez);background:repeating-linear-gradient(135deg,#0000 0 15px,#17191c12 15px 16px),var(--campo)}
+.rf span{background:var(--campo);padding:6px 12px;max-width:22ch}
+.racc h2{font-size:clamp(34px,4.6vw,62px);max-width:14ch}
+.racc p{margin-top:16px;max-width:48ch}
+@media(min-width:900px){.racc{grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding-block:84px}.rf{aspect-ratio:5/4}}
+
+.lista{padding:60px var(--pad) 64px;background:var(--ink);color:#fff;scroll-margin-top:60px}
+.lista h2{font-size:clamp(50px,9.4vw,136px);letter-spacing:-.045em;line-height:.88}
+.lista .lp{margin-top:18px;max-width:40ch;font-size:18px;color:#E3E5E0}
+.wl{display:flex;flex-direction:column;gap:10px;margin-top:26px;max-width:600px}
+.wl input{flex:1;min-width:0;min-height:56px;padding:0 16px;background:transparent;border:1.5px solid #fff;color:#fff;font-size:18px}
+.wl input::placeholder{color:#A4A8A1}
+.wl input:focus-visible,.lista .bt:focus-visible,.lista button:focus-visible{outline-color:var(--ev)}
+@media(min-width:600px){.wl{flex-direction:row}}
+.lista .nota{margin-top:12px;color:#B6BAB3}
+#wl-m{margin-top:16px;max-width:52ch}
+#wl-m:empty{display:none}
+#wl-m button{text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--ev)}
+
+.pie{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 30px;padding:34px var(--pad) 40px;color:var(--mez)}
+.pie b{color:var(--ink);font-weight:600;letter-spacing:.015em}
+
+/* ---------- scheda prodotto ---------- */
+.bc{display:flex;align-items:center;gap:8px;padding:10px var(--pad) 0;color:var(--mez)}
+.bc a{display:inline-flex;align-items:center;min-height:44px}
+.pp{display:grid;gap:22px;padding:6px var(--pad) 52px}
+.stage{position:relative;aspect-ratio:1/1;background:var(--campo);border-bottom:2px solid var(--ink)}
+.stage svg{position:absolute;left:19%;top:9%;width:62%;height:91%;transform:scale(var(--sc,1));transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.stage .fn{position:absolute;left:14px;top:12px;font-size:16px;color:var(--mez)}
+.quote{margin-top:10px;color:var(--mez);font-variant-numeric:tabular-nums}
+.info h1{font-size:clamp(52px,7vw,96px);letter-spacing:-.04em;line-height:.9}
+.prz{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:23px;font-variant-numeric:tabular-nums}
+.pd{margin-top:14px;max-width:46ch;color:var(--mez)}
+fieldset{border:0;margin-top:26px;min-width:0}
+legend{margin-bottom:10px;color:var(--mez)}
+legend b{color:var(--ink);font-weight:600}
+.sw{display:flex;gap:12px}
+.sw button{width:50px;height:50px;background:var(--c);border:1px solid #17191c59}
+.sw button[aria-checked=true]{outline:2px solid var(--ink);outline-offset:3px}
+.seg{display:flex;border:1.5px solid var(--ink)}
+.seg button{flex:1;min-height:50px}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-checked=true]{background:var(--ink);color:#fff}
+.meta{margin-top:16px;color:var(--mez);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:500}
+.buy{display:flex;gap:10px;margin-top:18px}
+.buy .bt{flex:1;padding:0 12px}
+.qt{display:inline-flex;align-items:center;border:1.5px solid var(--ink)}
+.qt button{width:46px;min-height:51px;font-size:21px;line-height:1}
+.qt output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+#p-out{margin-top:12px}
+#p-out button{display:block;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--ink);font-weight:500}
+.acc{margin-top:30px;border-bottom:1px solid var(--filo)}
+details{border-top:1px solid var(--filo)}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 18px;max-width:52ch;color:var(--mez)}
+.altri{padding:8px var(--pad) 60px}
+.altri h2{font-size:clamp(30px,4vw,48px);margin-bottom:20px}
+.altri .grid{grid-template-columns:repeat(3,1fr);gap:10px}
+.altri .cn{font-size:17px}.altri .cp{font-size:16px}
+@media(min-width:900px){
+.pp{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:72px;align-items:start;padding-top:10px;padding-bottom:84px}
+.gal{position:sticky;top:84px}
+.stage{aspect-ratio:1/.86}
+.info{padding-top:12px;max-width:520px}
+.altri .grid{gap:26px}.altri .cn{font-size:20px}
+}
+
+/* ---------- cassetto ---------- */
+.ov{position:fixed;inset:0;z-index:70;background:#17191c70;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.ov.on{opacity:1;visibility:visible;transition:opacity .3s}
+.dr{position:fixed;top:0;right:0;bottom:0;z-index:80;display:flex;flex-direction:column;width:min(440px,92vw);background:var(--car);transform:translateX(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.1,1),visibility 0s .38s}
+.dr.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.1,1)}
+.dr>header{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 12px 18px;border-bottom:1px solid var(--filo)}
+.dr h2{font-size:26px}
+#dr-x{width:48px;height:48px;font-size:26px;line-height:1}
+#dr-l{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 18px}
+.rg{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--filo)}
+.rg .mini{position:relative;display:block;aspect-ratio:1;background:var(--ges)}
+.rg .mini svg{position:absolute;left:18%;top:12%;width:64%;height:88%}
+.rg .va{display:block;color:var(--mez);font-size:16px}
+.rg .qt{margin-top:10px}
+.rg .qt button{width:42px;min-height:42px}
+.rg .via{margin-left:12px;min-height:44px;color:var(--mez);text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.rg .pz{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vuoto{padding:26px 0;color:var(--mez)}
+.dr>footer{padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:2px solid var(--ink)}
+.sub{display:flex;justify-content:space-between;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.dr footer .bt{width:100%;margin-top:14px}
+.dr footer .nota{margin-top:6px}
+#dr-msg{margin-top:12px;padding:12px 14px;background:var(--ev);color:var(--ink)}
+
+/* ---------- barra in basso ---------- */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#ecedeaf2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--filo)}
+.barra .bt{flex:1;min-height:52px;padding:0 10px}
+@media(min-width:900px){.barra{left:auto;right:24px;bottom:24px;width:auto;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.barra [data-carrello]{display:none}.barra .bt{padding:0 26px;box-shadow:0 0 0 4px var(--car)}}
+
+/* ---------- vista editor ---------- */
+.edtop{position:fixed;top:0;left:0;right:0;z-index:60;display:none;align-items:center;gap:14px;height:66px;padding:8px var(--pad);background:var(--ink);color:#fff;font-size:16px;line-height:1.25}
+.edtop p{flex:1}
+.edtop button{flex:none;min-height:44px;padding:0 16px;background:var(--ev);color:var(--ink);font-weight:500}
+.edb{display:none}
+html.ed .edtop{display:flex}
+html.ed body{padding-top:66px}
+html.ed .top{position:relative}
+html.ed [data-sez]{position:relative;padding-top:64px;outline:1.5px dashed var(--ink);outline-offset:-5px}
+html.ed .edb{position:absolute;top:5px;left:5px;right:5px;z-index:6;display:flex;align-items:center;gap:4px;min-height:48px;padding:0 4px 0 12px;background:var(--ev);color:var(--ink);font-size:15px;line-height:1.15;text-align:left}
+.edb .chi{flex:1;min-width:0}
+.edb .chi b{display:block;font-weight:600;font-size:16px}
+.edb .chi small{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edb button{flex:none;min-height:44px;min-width:44px;padding:0 10px;font-weight:500;font-size:15px;border-left:1px solid #17191c40}
+.edb button:hover{background:#17191c14}
+.edb em{font-style:normal;padding-right:10px}
+[data-sez].nasc{display:none}
+html.ed [data-sez].nasc{display:block;padding-bottom:5px}
+html.ed [data-sez].nasc>:not(.edb){display:none}
+html.ed #h-lead{outline:1.5px dashed var(--ink);outline-offset:6px;cursor:text}
+.mosso{animation:mosso .9s}
+@keyframes mosso{0%{box-shadow:inset 0 0 0 300px #ffe50066}100%{box-shadow:inset 0 0 0 300px #ffe50000}}
+
+/* ---------- chi si candida ---------- */
+.cand{padding:68px var(--pad) 76px;background:var(--car);border-top:2px solid var(--ink)}
+.cw{max-width:var(--max);margin:0 auto}
+.cand h2{font-size:clamp(40px,6.4vw,92px);letter-spacing:-.04em;line-height:.98;max-width:13ch}
+.cand h2 span{background:linear-gradient(var(--ev),var(--ev)) 0 86%/100% .36em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cand .apre{margin-top:24px;max-width:56ch;font-size:19px;line-height:1.45}
+.bl{display:grid;gap:16px;margin-top:40px;padding-top:30px;border-top:1px solid var(--filo);scroll-margin-top:20px}
+.bl h3{font-size:clamp(28px,3vw,40px);line-height:1.02}
+.bl p{max-width:60ch}
+.bl p+p{margin-top:12px}
+.bl .bt{margin-top:18px}
+.file{margin-top:22px;border-top:1px solid var(--filo)}
+.file div{display:grid;grid-template-columns:1fr;gap:0 20px;padding:10px 0;border-bottom:1px solid var(--filo)}
+.file dt{font-weight:500;overflow-wrap:anywhere}
+.file dd{color:var(--mez)}
+@media(min-width:900px){
+.cand{padding-block:104px 110px}
+.bl{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;margin-top:56px;padding-top:36px}
+.bl.largo{grid-template-columns:1fr;gap:30px}
+.file div{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+.mesi{display:grid;gap:34px}
+.mesi h4{font-size:clamp(40px,4.6vw,64px);font-weight:400;letter-spacing:-.04em;color:var(--ink)}
+.sett{margin-top:10px;border-top:2px solid var(--ink)}
+.sett li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--filo)}
+.sett time{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sett b{font-weight:600}
+.sett .loro{background:var(--ev);margin-inline:-8px;padding-inline:8px}
+@media(min-width:900px){.mesi{grid-template-columns:repeat(3,1fr);gap:44px}}
+.ck{border-top:2px solid var(--ink)}
+.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--filo)}
+.ck b{display:block;font-weight:600}
+.ck span{display:block;color:var(--mez);font-size:16px;line-height:1.4}
+.ck button{width:134px;min-height:46px;border:1.5px solid var(--ink);font-size:16px;font-weight:500}
+.ck button[aria-pressed=true]{background:var(--ev)}
+.adm{background:var(--ges);padding:6px 16px 10px}
+.adh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px;font-weight:600;border-bottom:2px solid var(--ink)}
+.adm li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--filo)}
+.adm li b{font-weight:500;overflow-wrap:anywhere}
+.adm li span{color:var(--mez)}
+.adm li.vuoto{padding:14px 0;color:var(--mez)}
+.adm li:last-child{border-bottom:0}
+
+.firma{padding:60px var(--pad) calc(118px + env(safe-area-inset-bottom));background:var(--ink);color:#fff}
+.firma .f1{font-size:clamp(30px,4.4vw,60px);font-weight:560;letter-spacing:-.035em;line-height:1.02;max-width:17ch}
+.f2{display:grid;gap:20px;margin-top:36px;max-width:var(--max)}
+.f2 p{max-width:46ch;color:#DADCD7}
+.f2 b{display:block;color:#fff;font-weight:600}
+.f3{margin-top:38px;font-size:20px;max-width:40ch}
+.f3 a{display:inline-flex;align-items:center;min-height:44px;color:var(--ev);text-underline-offset:5px}
+.firma :focus-visible{outline-color:var(--ev)}
+@media(min-width:900px){.firma{padding-top:92px}.f2{grid-template-columns:repeat(4,1fr);gap:36px}}
+
+/* ---------- regia d’apertura ---------- */
+@media(prefers-reduced-motion:no-preference){
+html.js:not(.ap) .hero .ln{transform:scaleX(0)}
+html.js:not(.ap) .nat svg{transform:translateY(-64px);opacity:0}
+html.js:not(.ap) .wm{clip-path:inset(0 -5% 100% -5%);transform:translateY(-24%)}
+html.js:not(.ap) .dopo{opacity:0}
+html.js:not(.ap) .barra{transform:translateY(115%)}
+.hero .ln{transition:transform .6s cubic-bezier(.3,.7,.1,1)}
+.nat svg{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .22s}
+.n1 svg{transition-delay:.2s}.n3 svg{transition-delay:.32s}.n2 svg{transition-delay:.44s}.n4 svg{transition-delay:.56s}
+.wm{clip-path:inset(-12% -5% -22% -5%);transition:clip-path .7s cubic-bezier(.2,.7,.1,1) .62s,transform .7s cubic-bezier(.2,.7,.1,1) .62s}
+.dopo{transition:opacity .5s 1.02s}
+.barra{transition:transform .45s cubic-bezier(.2,.7,.1,1) 1.1s}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.nat .ob{transform:none}}
+</style>
+</head>
+<body>
+<script>window.UMBRA_INTRO={name:"NIA STUDIO"}</script><script src="../lib/intro3d.js"></script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="o-arco" viewBox="0 0 200 240"><path class="of" d="M24 240V96a76 76 0 0 1 152 0v144h-54V104a22 22 0 0 0-44 0v136z"/><path class="od" d="M134 240V100a34 34 0 0 0-68 0v140h12V104a22 22 0 0 1 44 0v136z"/></symbol>
+<symbol id="o-colonna" viewBox="0 0 200 240"><path class="of" d="M52 44v180a48 16 0 0 0 96 0V44z"/><ellipse class="of" cx="100" cy="44" rx="48" ry="16"/><ellipse class="ol" cx="100" cy="44" rx="48" ry="16"/><ellipse class="od2" cx="100" cy="44" rx="35" ry="10"/></symbol>
+<symbol id="o-disco" viewBox="0 0 200 240"><path class="of" d="M62 240v-34h76v34z"/><path class="od" d="M62 240v-34h76v34z"/><circle class="of" cx="100" cy="118" r="96"/><circle class="ol" cx="100" cy="118" r="68"/></symbol>
+<symbol id="o-gradino" viewBox="0 0 200 240"><path class="of" d="M20 240v-70h160v70z"/><path class="of" d="M48 170v-70h104v70z"/><path class="od" d="M48 170v-70h104v70z"/><path class="of" d="M76 100V30h48v70z"/><path class="ol" d="M76 100V30h48v70z"/></symbol>
+</svg>
+
+<div class="edtop" role="region" aria-label="Vista editor"><p>Vista editor: spostate, nascondete, riscrivete la frase d’apertura.</p><button type="button" id="ed-x">Uscite</button></div>
+
+<div class="negozio" id="negozio">
+<div class="ann" data-sez="Barra annuncio" data-file="sections/header-group.json">Prototipo del negozio. Prodotti, nomi e prezzi sono d’esempio.</div>
+<header class="top" data-sez="Intestazione" data-file="sections/header-group.json">
+  <a class="mk" href="#/" data-vai="negozio">NIA STUDIO</a>
+  <nav aria-label="Negozio"><a href="#/" data-vai="oggetti">Prodotti</a><a href="#/" data-vai="lista">Lista d’attesa</a></nav>
+  <button type="button" class="cb" data-carrello aria-label="Aprite il carrello">Carrello <b class="num" data-n>0</b></button>
+</header>
+
+<main id="v-home">
+<section class="hero" data-sez="Apertura" data-file="sections/hero.liquid" data-mov>
+  <div class="nat" aria-hidden="true">
+    <div class="ob n1" style="--fin:#2C49B5;--k:-.03"><svg viewBox="0 0 200 240"><use href="#o-arco"/></svg></div>
+    <div class="ob n2" style="--fin:#C9982B;--k:-.14"><svg viewBox="0 0 200 240"><use href="#o-colonna"/></svg></div>
+    <div class="ob n3" style="--fin:#3B3E43;--k:.07"><svg viewBox="0 0 200 240"><use href="#o-disco"/></svg></div>
+    <div class="ob n4" style="--fin:#DCD9D0;--k:.17"><svg viewBox="0 0 200 240"><use href="#o-gradino"/></svg></div>
+  </div>
+  <i class="ln"></i>
+  <h1 class="wm" aria-label="NIA STUDIO"><span class="r" aria-hidden="true"><b>NIA</b> <b>STUDIO</b></span></h1>
+  <div class="dopo">
+    <p class="lead" id="h-lead">Il negozio apre con il lancio del brand. Intanto i prodotti si guardano da qui, e chi lascia la mail lo sa per primo.</p>
+    <div class="cta"><button type="button" class="bt" data-vai="lista">Lista d’attesa</button><button type="button" class="bt l2" data-vai="oggetti">I prodotti</button></div>
+  </div>
+</section>
+
+<section class="coll" id="oggetti" data-sez="Prodotti in evidenza" data-file="sections/featured-collection.liquid" data-mov>
+  <div class="st"><h2>I prodotti</h2><p>Quattro forme d’esempio, al posto dei vostri.</p></div>
+  <div class="grid g4">
+    <a class="card" href="#/prodotto/arco" style="--fin:#2C49B5"><span class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#o-arco"/></svg></span><span class="cn">Arco</span><span class="cp">da 120 €</span></a>
+    <a class="card" href="#/prodotto/colonna" style="--fin:#C9982B"><span class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#o-colonna"/></svg></span><span class="cn">Colonna</span><span class="cp">da 90 €</span></a>
+    <a class="card" href="#/prodotto/disco" style="--fin:#3B3E43"><span class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#o-disco"/></svg></span><span class="cn">Disco</span><span class="cp">da 140 €</span></a>
+    <a class="card" href="#/prodotto/gradino" style="--fin:#DCD9D0"><span class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#o-gradino"/></svg></span><span class="cn">Gradino</span><span class="cp">da 160 €</span></a>
+  </div>
+</section>
+
+<section class="racc" data-sez="Testo e immagine" data-file="sections/text-with-image.liquid" data-mov>
+  <div class="rf"><span>Qui va una vostra foto, grande.</span></div>
+  <div><h2>Qui raccontate il brand, con le vostre parole.</h2><p>Chi siete, come nasce un prodotto, dove lo fate. Questa sezione tiene una foto grande e poche righe: il testo lo scrivete voi dall’editor, il tema gli lascia lo spazio.</p></div>
+</section>
+
+<section class="lista" id="lista" data-sez="Lista d’attesa" data-file="sections/waitlist.liquid" data-mov>
+  <h2>Lista d’attesa</h2>
+  <p class="lp">Lasciate la mail: vi scriviamo il giorno del lancio, una volta sola.</p>
+  <form class="wl" id="wl" novalidate>
+    <label class="vh" for="wl-e">La vostra mail</label>
+    <input id="wl-e" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nome@esempio.it">
+    <button class="bt ch">Entrate in lista</button>
+  </form>
+  <p class="nota">È una prova: l’indirizzo resta su questo dispositivo, non parte nessuna mail.</p>
+  <p id="wl-m" role="status"></p>
+</section>
+</main>
+
+<main id="v-prod" hidden>
+  <nav class="bc" aria-label="Percorso"><a href="#/" data-vai="oggetti">Prodotti</a><span aria-hidden="true">/</span><span id="p-bc"></span></nav>
+  <div class="pp">
+    <div class="gal">
+      <div class="stage" id="p-stage"><span class="fn" id="p-fs"></span><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use id="p-use" href="#o-arco"/></svg></div>
+      <p class="quote" id="p-q"></p>
+    </div>
+    <div class="info">
+      <h1 id="p-n" tabindex="-1"></h1>
+      <p class="prz"><span id="p-prz"></span><mark>prezzo d’esempio</mark></p>
+      <p class="pd">Qui va la descrizione vera: che cos’è, di che cosa è fatto, come si usa. Tre righe bastano.</p>
+      <fieldset><legend>Finitura: <b id="p-fn"></b></legend><div class="sw" id="p-fin" role="radiogroup" aria-label="Finitura"></div></fieldset>
+      <fieldset><legend>Misura: <b id="p-mn"></b></legend><div class="seg" id="p-mis" role="radiogroup" aria-label="Misura"></div></fieldset>
+      <p class="meta">Codice <b id="p-cod"></b>, <span id="p-disp"></span></p>
+      <div class="buy">
+        <div class="qt"><button type="button" id="q-m" aria-label="Uno in meno">−</button><output id="q-n" aria-label="Quantità">1</output><button type="button" id="q-p" aria-label="Uno in più">+</button></div>
+        <button type="button" class="bt" id="p-add">Aggiungete al carrello</button>
+      </div>
+      <p class="nota" id="p-out" hidden>Questa variante è segnata esaurita apposta, per farvi vedere come si comporta la scheda. <button type="button" data-vai="lista">Lista d’attesa</button></p>
+      <div class="acc">
+        <details><summary>Materiali e cura</summary><p>Testo d’esempio. Nel negozio vero materiali, misure e cura sono campi del prodotto: li compilate una volta, la scheda li impagina da sola.</p></details>
+        <details><summary>Spedizione e resi</summary><p>Testo d’esempio. Tempi, costi e condizioni di reso li decidete voi: stanno in una pagina sola e la scheda li richiama qui.</p></details>
+      </div>
+    </div>
+  </div>
+  <section class="altri"><h2>Altri prodotti</h2><div class="grid g3" id="p-altri"></div></section>
+</main>
+
+<footer class="pie" data-sez="Piè di pagina" data-file="sections/footer-group.json"><b>NIA STUDIO</b><span>Milano</span><span>Contatti, spedizioni, resi e privacy arrivano con il tema.</span></footer>
+</div>
+
+<section class="cand" id="candidato" aria-labelledby="c-t">
+<div class="cw">
+  <h2 id="c-t"><span>Da qui in giù parla chi si candida.</span></h2>
+  <p class="apre">Cercate uno sviluppatore Shopify da gennaio, con consegna entro marzo. Invece di raccontarvi come lavoro, il vostro negozio l’ho cominciato: quello qui sopra è un prototipo, ma è già diviso come un tema Shopify. Qui sotto trovate come lo costruisco, i tempi settimana per settimana e che cosa mi serve da voi.</p>
+
+  <div class="bl">
+    <h3>Sezioni che cambiate voi</h3>
+    <div>
+      <p>Ogni fascia della home è una sezione del tema. Dall’editor di Shopify la spostate, la nascondete, ne cambiate testi e foto, senza toccare il codice e senza aspettare me.</p>
+      <p>Provatelo sul prototipo: la vista editor mostra i confini delle sezioni e il file del tema che c’è dietro a ognuna.</p>
+      <button type="button" class="bt ev" data-editor>Accendete la vista editor</button>
+      <dl class="file">
+        <div><dt>templates/index.json</dt><dd>l’ordine delle sezioni in home, quello che cambiate dall’editor</dd></div>
+        <div><dt>sections/hero.liquid</dt><dd>l’apertura con il nome e la frase</dd></div>
+        <div><dt>sections/featured-collection.liquid</dt><dd>i prodotti in evidenza</dd></div>
+        <div><dt>sections/waitlist.liquid</dt><dd>la lista d’attesa</dd></div>
+        <div><dt>templates/product.json</dt><dd>la scheda, una sola per tutti i prodotti</dd></div>
+        <div><dt>config/settings_schema.json</dt><dd>caratteri e colori del brand, in un posto solo</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="bl">
+    <h3>Varianti vere</h3>
+    <div>
+      <p>Finitura e misura sono le opzioni del prodotto. Ogni combinazione è una variante con codice, prezzo, giacenza e foto suoi: nella scheda cambiano tutti insieme, e una variante finita si dichiara esaurita da sola.</p>
+      <p>Materiali, misure e cura stanno in campi dedicati del prodotto. Li compilate una volta, il tema li impagina.</p>
+      <a class="bt l2" href="#/prodotto/arco">Aprite la scheda di Arco</a>
+    </div>
+  </div>
+
+  <div class="bl">
+    <h3>Leggero</h3>
+    <div>
+      <p>Un carattere solo, immagini servite nella misura dello schermo, nessuna app dove basta il tema. Più il negozio è leggero, prima si vede il prodotto.</p>
+      <p>Questo prototipo è fatto così: un file di circa 50 KB con dentro stile, disegni e comportamento, più 20 KB di carattere. Nessuna chiamata verso altri siti. L’animazione d’ingresso è di Umbra, pesa a parte e nel negozio non c’è.</p>
+    </div>
+  </div>
+
+  <div class="bl largo" id="tempi">
+    <h3>I tempi, da gennaio a marzo</h3>
+    <ol class="mesi">
+      <li><h4>Gennaio</h4><ol class="sett">
+        <li class="loro"><time>4–8</time><p><b>Tocca a voi.</b> Raccogliete i materiali della lista qui sotto.</p></li>
+        <li><time>11–15</time><p><b>Avvio.</b> Accessi al negozio, elenco di prodotti e varianti, mappa delle pagine decisa insieme.</p></li>
+        <li><time>18–22</time><p><b>Struttura del tema.</b> Intestazione, piè di pagina, i vostri caratteri e colori come impostazioni.</p></li>
+        <li><time>25–29</time><p><b>Home a sezioni.</b> La pagina d’attesa va online: la lista comincia a raccogliere mail.</p></li>
+      </ol></li>
+      <li><h4>Febbraio</h4><ol class="sett">
+        <li><time>1–5</time><p><b>Scheda prodotto.</b> Galleria, varianti, disponibilità, campi per materiali e misure.</p></li>
+        <li><time>8–12</time><p><b>Collezione e carrello.</b> Elenco dei prodotti, ricerca, carrello a cassetto.</p></li>
+        <li><time>15–19</time><p><b>Prodotti veri.</b> Caricati con le vostre foto. Prima revisione insieme.</p></li>
+        <li><time>22–26</time><p><b>Vendita.</b> Pagamenti, spedizioni, imposte, mail d’ordine con la vostra grafica.</p></li>
+      </ol></li>
+      <li><h4>Marzo</h4><ol class="sett">
+        <li><time>1–5</time><p><b>Pagine di servizio.</b> Chi siete, contatti, resi, privacy e cookie.</p></li>
+        <li><time>8–12</time><p><b>Prove.</b> Velocità, telefoni veri, ordini di prova dall’inizio alla fine.</p></li>
+        <li><time>15–19</time><p><b>Seconda revisione.</b> Correzioni, e vi mostro come cambiare sezioni e prodotti.</p></li>
+        <li><time>22–26</time><p><b>Consegna.</b> Dominio collegato, negozio aperto venerdì 26, prima di Pasqua.</p></li>
+        <li><time>30–31</time><p><b>Margine</b> per gli imprevisti.</p></li>
+      </ol></li>
+    </ol>
+  </div>
+
+  <div class="bl" id="serve">
+    <h3>Che cosa mi serve da voi</h3>
+    <div>
+      <p>Segnate quello che avete già. Poi mandatevi la lista: si apre una mail già scritta, indirizzata a voi, da tenere come promemoria o da girare a chi vi segue la grafica.</p>
+      <ul class="ck" id="ck" style="margin-top:20px">
+        <li data-t="Accesso al negozio Shopify"><div><b>Accesso al negozio Shopify</b><span>Da collaboratore. Se il negozio non c’è ancora, lo apriamo insieme a nome vostro.</span></div><button type="button" aria-pressed="false">Da preparare</button></li>
+        <li data-t="Logo, caratteri e colori"><div><b>Logo, caratteri e colori</b><span>Da chi vi segue la grafica: file vettoriali e licenze dei caratteri per il web.</span></div><button type="button" aria-pressed="false">Da preparare</button></li>
+        <li data-t="Elenco di prodotti e varianti"><div><b>Elenco di prodotti e varianti</b><span>Nomi, prezzi, codici, giacenze. Va bene un foglio di calcolo.</span></div><button type="button" aria-pressed="false">Da preparare</button></li>
+        <li data-t="Foto dei prodotti"><div><b>Foto dei prodotti</b><span>Stesso fondo e stesse proporzioni per tutte.</span></div><button type="button" aria-pressed="false">Da preparare</button></li>
+        <li data-t="Testi"><div><b>Testi</b><span>Descrizioni, chi siete, spedizioni e resi.</span></div><button type="button" aria-pressed="false">Da preparare</button></li>
+        <li data-t="Pagamenti e dominio"><div><b>Pagamenti e dominio</b><span>Partita IVA e conto li inserite voi in Shopify. Del dominio mi dite chi lo gestisce.</span></div><button type="button" aria-pressed="false">Da preparare</button></li>
+      </ul>
+      <a class="bt" id="mail" href="mailto:vemencell@vemencell.com?subject=NIA%20STUDIO%2C%20negozio%20Shopify%3A%20materiali%20e%20tempi">Mandatevi la lista</a>
+      <p class="nota" style="margin-top:10px">Arriva a vemencell@vemencell.com, con i tempi in tre righe.</p>
+    </div>
+  </div>
+
+  <div class="bl" id="voi">
+    <h3>Che cosa vedete voi</h3>
+    <div>
+      <p>Chi entra in lista d’attesa finisce tra i clienti di Shopify con la sua etichetta. Il giorno del lancio scrivete a tutta la lista dallo stesso pannello. Gli ordini arrivano accanto, già con variante e codice.</p>
+      <div class="adm" style="margin-top:20px">
+        <div class="adh"><span>Clienti con etichetta «lista d’attesa»</span><b class="num" id="adm-n">0</b></div>
+        <ul id="adm-l"></ul>
+        <div class="adh"><span>Ordini di prova</span><b class="num" id="ord-n">0</b></div>
+        <ul id="ord-l"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer class="firma">
+  <p class="f1">Prototipo preparato da Umbra per NIA STUDIO.</p>
+  <div class="f2">
+    <p><b>Che cosa è vostro</b>Il nome, Milano e i tempi del vostro annuncio: inizio a gennaio, consegna entro marzo 2027.</p>
+    <p><b>Che cosa è d’esempio</b>Forme, nomi, prezzi, finiture, misure e testi dei pulsanti: al loro posto vanno i vostri prodotti e le vostre parole. Caratteri e colori sono neutri apposta, li porta chi vi segue la grafica.</p>
+    <p><b>Che cosa comprende il lavoro</b>Il tema con le vostre sezioni. Prodotti e varianti caricati, pagamenti e spedizioni configurati. Un passaggio di consegne, perché il negozio poi lo gestiate da soli.</p>
+    <p><b>Chi è Umbra</b>Una persona sola, Matteo. Parlate sempre con chi costruisce.</p>
+  </div>
+  <p class="f3">Per proseguire rispondete alla mail di candidatura. <a href="https://umbragency.it">umbragency.it</a></p>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dr-t">
+  <header><h2 id="dr-t">Carrello</h2><button type="button" id="dr-x" aria-label="Chiudete il carrello">×</button></header>
+  <div id="dr-l"></div>
+  <footer id="dr-f">
+    <p class="sub"><span>Subtotale</span><span id="dr-s"></span></p>
+    <p class="nota">Spedizione e imposte si calcolano al pagamento.</p>
+    <button type="button" class="bt" id="dr-pay">Andate al pagamento</button>
+    <p id="dr-msg" role="status" hidden>Qui il prototipo si ferma. Nel negozio vero parte il pagamento di Shopify: carte, spedizione e ricevuta li gestisce lui, con il vostro logo e i vostri colori.</p>
+  </footer>
+</aside>
+
+<div class="barra" id="barra">
+  <button type="button" class="bt ev" id="b-ed" data-editor aria-pressed="false">Vista editor</button>
+  <button type="button" class="bt" data-carrello aria-label="Aprite il carrello">Carrello <b class="num" data-n>0</b></button>
+</div>
+
+<script>
+(function(){
+var d=document,H=d.documentElement;
+function $(s,r){return (r||d).querySelector(s)}
+function $$(s,r){return [].slice.call((r||d).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function eur(n){return n.toLocaleString('it-IT')+'\u00a0€'}
+
+var FIN={gesso:['Gesso','#DCD9D0','GES'],grafite:['Grafite','#3B3E43','GRA'],cobalto:['Cobalto','#2C49B5','COB'],ocra:['Ocra','#C9982B','OCR']};
+var MIS={P:['Piccolo',.76,0],M:['Medio',.88,40],G:['Grande',1,90]};
+var P={arco:{n:'Arco',cod:'ARC',b:120,f:'cobalto',dim:[20,24,7]},colonna:{n:'Colonna',cod:'COL',b:90,f:'ocra',dim:[11,24,11]},disco:{n:'Disco',cod:'DIS',b:140,f:'grafite',dim:[22,26,7]},gradino:{n:'Gradino',cod:'GRD',b:160,f:'gesso',dim:[18,24,18]}};
+var OUT={'arco|cobalto|G':1,'colonna|grafite|G':1,'disco|ocra|P':1,'gradino|cobalto|G':1};
+var cur={id:'arco',f:'cobalto',m:'M',q:1},cart=[],WL=[];
+var vH=$('#v-home'),vP=$('#v-prod'),stage=$('#p-stage'),add=$('#p-add'),dr=$('#dr'),ov=$('#ov'),drL=$('#dr-l');
+
+/* nome a tutta larghezza */
+var wm=$('.wm'),wr=$('.wm .r');
+function fit(){wm.style.fontSize='100px';var w=wm.clientWidth,m=wr.getBoundingClientRect().width;wm.style.fontSize=m>0?(Math.floor(w/m*990)/10)+'px':''}
+fit();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+var rz=0;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(fit)});
+
+/* scheda prodotto */
+function card(id){var p=P[id];return '<a class="card" href="#/prodotto/'+id+'" style="--fin:'+FIN[p.f][1]+'"><span class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#o-'+id+'"/></svg></span><span class="cn">'+p.n+'</span><span class="cp">da '+eur(p.b)+'</span></a>'}
+$('#p-fin').innerHTML=Object.keys(FIN).map(function(k){return '<button type="button" role="radio" data-f="'+k+'" aria-label="'+FIN[k][0]+'" style="--c:'+FIN[k][1]+'"></button>'}).join('');
+$('#p-mis').innerHTML=Object.keys(MIS).map(function(k){return '<button type="button" role="radio" data-m="'+k+'">'+MIS[k][0]+'</button>'}).join('');
+function prod(nuovo){var p=P[cur.id],f=FIN[cur.f],m=MIS[cur.m],out=!!OUT[cur.id+'|'+cur.f+'|'+cur.m];
+  $('#p-use').setAttribute('href','#o-'+cur.id);stage.style.setProperty('--fin',f[1]);stage.style.setProperty('--sc',m[1]);
+  $('#p-n').textContent=p.n;$('#p-bc').textContent=p.n;$('#p-prz').textContent=eur(p.b+m[2]);
+  $('#p-fn').textContent=f[0];$('#p-mn').textContent=m[0];$('#p-fs').textContent=f[0]+', '+m[0].toLowerCase();
+  $('#p-q').textContent='Larghezza '+Math.round(p.dim[0]*m[1])+', altezza '+Math.round(p.dim[1]*m[1])+', profondità '+Math.round(p.dim[2]*m[1])+' cm. Misure d’esempio.';
+  $('#p-cod').textContent='NIA-'+p.cod+'-'+f[2]+'-'+cur.m;$('#p-disp').textContent=out?'esaurito in questa variante':'disponibile';
+  add.disabled=out;add.textContent=out?'Esaurito':'Aggiungete al carrello';$('#p-out').hidden=!out;
+  $$('#p-fin button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-f')===cur.f)});
+  $$('#p-mis button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-m')===cur.m)});
+  $('#q-n').textContent=cur.q;
+  if(nuovo){$('#p-altri').innerHTML=Object.keys(P).filter(function(x){return x!==cur.id}).map(card).join('');$$('.acc details').forEach(function(x){x.open=false})}
+}
+$('#p-fin').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur.f=b.getAttribute('data-f');prod()}});
+$('#p-mis').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur.m=b.getAttribute('data-m');prod()}});
+$('#q-m').addEventListener('click',function(){cur.q=Math.max(1,cur.q-1);prod()});
+$('#q-p').addEventListener('click',function(){cur.q=Math.min(9,cur.q+1);prod()});
+
+/* carrello a cassetto */
+function disegna(){var n=0,t=0;
+  drL.innerHTML=cart.length?cart.map(function(l,i){var p=P[l.id],u=p.b+MIS[l.m][2];n+=l.q;t+=u*l.q;
+    return '<div class="rg" style="--fin:'+FIN[l.f][1]+'"><span class="mini"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#o-'+l.id+'"/></svg></span><div><b>'+p.n+'</b><span class="va">'+FIN[l.f][0]+', '+MIS[l.m][0].toLowerCase()+'</span><div class="qt"><button type="button" data-q="-1" data-i="'+i+'" aria-label="Uno in meno">−</button><output>'+l.q+'</output><button type="button" data-q="1" data-i="'+i+'" aria-label="Uno in più">+</button></div><button type="button" class="via" data-rm="'+i+'">Togliete</button></div><span class="pz">'+eur(u*l.q)+'</span></div>'}).join(''):'<p class="vuoto">Il carrello è vuoto. Scegliete un prodotto e una variante: lo ritrovate qui.</p>';
+  $('#dr-s').textContent=eur(t);$('#dr-f').hidden=!cart.length;$('#dr-msg').hidden=true;
+  $$('[data-n]').forEach(function(x){x.textContent=n});
+  $('#ord-n').textContent=cart.length?1:0;
+  $('#ord-l').innerHTML=cart.length?'<li><b>Ordine di prova, '+eur(t)+'</b>'+cart.map(function(l){return '<span>'+l.q+' × '+P[l.id].n+', '+FIN[l.f][0].toLowerCase()+', '+MIS[l.m][0].toLowerCase()+' (NIA-'+P[l.id].cod+'-'+FIN[l.f][2]+'-'+l.m+')</span>'}).join('')+'</li>':'<li class="vuoto">Ancora nessuno. Mettete un prodotto nel carrello: lo vedete qui come lo vedreste tra gli ordini.</li>';
+}
+var prima=null;
+function apriC(){prima=d.activeElement;dr.classList.add('on');ov.classList.add('on');H.classList.add('fermo');setTimeout(function(){$('#dr-x').focus()},60)}
+function chiudiC(){dr.classList.remove('on');ov.classList.remove('on');H.classList.remove('fermo');if(prima&&prima.focus)prima.focus()}
+add.addEventListener('click',function(){var k=cur.id+'|'+cur.f+'|'+cur.m,l=cart.filter(function(x){return x.k===k})[0];if(l)l.q+=cur.q;else cart.push({k:k,id:cur.id,f:cur.f,m:cur.m,q:cur.q});cur.q=1;prod();disegna();apriC()});
+drL.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-rm'))cart.splice(+b.getAttribute('data-rm'),1);
+  else if(b.hasAttribute('data-q')){var l=cart[+b.getAttribute('data-i')];l.q+=+b.getAttribute('data-q');if(l.q<1)cart.splice(cart.indexOf(l),1)}
+  disegna();var x=$('#dr-l button')||$('#dr-x');x.focus()});
+$('#dr-x').addEventListener('click',chiudiC);ov.addEventListener('click',chiudiC);
+$('#dr-pay').addEventListener('click',function(){$('#dr-msg').hidden=false});
+d.addEventListener('keydown',function(e){if(!dr.classList.contains('on'))return;
+  if(e.key==='Escape'){chiudiC();return}
+  if(e.key==='Tab'){var f=$$('button:not([disabled]),a[href]',dr).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* lista d’attesa */
+function elenco(){$('#adm-n').textContent=WL.length;
+  $('#adm-l').innerHTML=WL.length?WL.map(function(x){return '<li><b>'+esc(x.e)+'</b><span>iscritta alle '+x.t+'</span><mark>lista d’attesa</mark></li>'}).join(''):'<li class="vuoto">Ancora nessuno. Iscrivetevi alla lista d’attesa con una mail qualsiasi: compare qui.</li>'}
+$('#wl').addEventListener('submit',function(e){e.preventDefault();var i=$('#wl-e'),v=i.value.trim(),m=$('#wl-m');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent='Controllate la mail: manca qualcosa, di solito la chiocciola o il punto.';i.focus();return}
+  if(WL.some(function(x){return x.e===v})){m.textContent='Questa mail è già nella lista di prova.';return}
+  var t=new Date();WL.push({e:v,t:('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)});i.value='';elenco();
+  m.innerHTML=esc(v)+' è nella lista di prova. <button type="button" data-vai="voi">Guardate dove arriva nel vostro Shopify</button>'});
+
+/* navigazione */
+function mostra(id){var era=!vP.hidden;
+  if(id){spegni();cur={id:id,f:P[id].f,m:'M',q:1};prod(true);vH.hidden=true;vP.hidden=false;d.title=P[id].n+' · NIA STUDIO, anteprima';scrollTo({top:0,behavior:'instant'})}
+  else{vP.hidden=true;vH.hidden=false;d.title='NIA STUDIO · anteprima del negozio';fit()}
+  return era}
+function rotta(){var m=location.hash.match(/^#\/prodotto\/([a-z]+)/),id=m&&P[m[1]]?m[1]:null,era=mostra(id);
+  if(!id&&era){var o=$('#oggetti');if(o)o.scrollIntoView({behavior:'instant',block:'start'})}}
+addEventListener('hashchange',rotta);
+function vai(k){var el=d.getElementById(k);if(!el)return;
+  if(vH.contains(el)||k==='negozio'){if(!vP.hidden){history.pushState(null,'','#/');mostra(null)}}
+  if(el.classList.contains('nasc'))el.classList.remove('nasc');
+  requestAnimationFrame(function(){if(k==='negozio')scrollTo({top:0,behavior:'smooth'});else el.scrollIntoView({behavior:'smooth',block:'start'})})}
+d.addEventListener('click',function(e){var a=e.target.closest('[data-vai]');
+  if(a){e.preventDefault();if(dr.classList.contains('on'))chiudiC();vai(a.getAttribute('data-vai'));return}
+  if(e.target.closest('[data-carrello]')){apriC();return}
+  if(e.target.closest('[data-editor]')){editor(!H.classList.contains('ed'))}});
+
+/* vista editor */
+var lead=$('#h-lead'),bEd=$('#b-ed');
+$$('[data-sez]').forEach(function(s){var b=d.createElement('div'),n=s.getAttribute('data-sez');b.className='edb';
+  b.innerHTML='<span class="chi"><b>'+n+'</b><small>'+s.getAttribute('data-file')+'</small></span>'+(s.hasAttribute('data-mov')?'<button type="button" data-ed="su" aria-label="Spostate su: '+n+'">Su</button><button type="button" data-ed="giu" aria-label="Spostate giù: '+n+'">Giù</button><button type="button" data-ed="via" aria-label="Nascondete o mostrate: '+n+'">Nascondete</button>':'<em>fissa</em>');
+  s.insertBefore(b,s.firstChild)});
+function spegni(){if(H.classList.contains('ed'))editor(false)}
+function editor(on){
+  if(on&&!vP.hidden){history.pushState(null,'','#/');mostra(null)}
+  H.classList.toggle('ed',on);bEd.setAttribute('aria-pressed',on);bEd.textContent=on?'Uscite dall’editor':'Vista editor';
+  if(on){try{lead.contentEditable='plaintext-only'}catch(x){lead.contentEditable='true'}}else lead.contentEditable='false';
+  if(on)scrollTo({top:0,behavior:'smooth'});fit()}
+$('#ed-x').addEventListener('click',function(){editor(false)});
+vH.addEventListener('click',function(e){var b=e.target.closest('[data-ed]');if(!b)return;var s=b.closest('[data-sez]'),a=b.getAttribute('data-ed'),o;
+  if(a==='via'){var n=s.classList.toggle('nasc');b.textContent=n?'Mostrate':'Nascondete';return}
+  if(a==='su'){o=s.previousElementSibling;while(o&&!o.hasAttribute('data-mov'))o=o.previousElementSibling;if(o)vH.insertBefore(s,o)}
+  else{o=s.nextElementSibling;while(o&&!o.hasAttribute('data-mov'))o=o.nextElementSibling;if(o)vH.insertBefore(o,s)}
+  if(o){s.classList.remove('mosso');void s.offsetWidth;s.classList.add('mosso');s.scrollIntoView({behavior:'smooth',block:'nearest'});b.focus()}});
+
+/* lista dei materiali che si spedisce da sola */
+var mail=$('#mail');
+function posta(){var r=$$('#ck li').map(function(li){return '- '+li.getAttribute('data-t')+': '+(li.querySelector('button').getAttribute('aria-pressed')==='true'?'pronto':'da preparare')}).join('\r\n');
+  var c="Promemoria dal prototipo del negozio NIA STUDIO, preparato da Umbra.\r\n\r\nMateriali:\r\n"+r+"\r\n\r\nTempi proposti:\r\n4-8 gennaio: raccolta dei materiali\r\nGennaio: struttura del tema, home, pagina d'attesa online\r\nFebbraio: scheda prodotto, carrello, prodotti veri, pagamenti e spedizioni\r\nMarzo: pagine di servizio, prove, revisioni. Consegna venerdì 26 marzo 2027\r\n\r\nPrototipo: https://umbra-agency.github.io/lead/nia-studio/\r\nPer proseguire basta rispondere alla mail di candidatura di Matteo (Umbra).";
+  mail.href='mailto:vemencell@vemencell.com?subject='+encodeURIComponent('NIA STUDIO, negozio Shopify: materiali e tempi')+'&body='+encodeURIComponent(c)}
+$('#ck').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Pronto':'Da preparare';posta()});
+
+/* la mensola si apre con lo scorrimento */
+var hero=$('.hero'),tk=0;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var y=scrollY;if(y<1000)hero.style.setProperty('--sy',Math.round(y))})},{passive:true});
+
+disegna();elenco();posta();rotta();
+function apri(){H.classList.add('ap')}
+if(H.classList.contains('u3d')){addEventListener('umbra:intro-end',apri,{once:true});setTimeout(apri,15000)}else setTimeout(apri,80);
+})();
+</script>
+</body>
+</html>
