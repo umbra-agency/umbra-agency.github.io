@@ -69,6 +69,26 @@ Case, alberi e strada in un gruppo ruotato di `-.42`, camera alta. I nomi sono `
 
 Un piano 14×10 mosso a mano: per ogni punto `y=attacco-s*cos(th)`, `z=s*sin(th)+increspatura*v`, poi `computeVertexNormals()`. Fino a 15 pezzi va liscio. `frustumCulled=false`. Il vento cresce con mouse e scroll e poi si spegne: `vento*=Math.exp(-dt*.9)`.
 
+## Acqua con il riflesso vero (`us/halyard-and-co/`)
+
+La scena si disegna due volte: prima da una camera specchiata sotto il pelo dell'acqua, a mezza misura, in un `WebGLRenderTarget`; poi da quella vera. Il piano dell'acqua legge quella foto con le coordinate dello schermo, spostate dal rumore delle onde. Il cielo è un gradiente con quattro o cinque orari e si mescola tra i due più vicini.
+
+## Pietra tagliata (`us/maren-vale/`)
+
+Niente trasparenza di three.js: uno shader segue il raggio dentro la pietra per 5–6 rimbalzi contro i piani delle sfaccettature, con tre indici diversi per rosso, verde e blu. Le facce si calcolano dal taglio (tondo, ovale, smeraldo, goccia). Il colore viene da un ambiente per ogni luce: più contrasto ha l'ambiente, più la pietra brilla.
+
+## Vetro che piega quello che c'è dietro (`us/copper-fenn/`)
+
+Lo sfondo con il numero grande è un canvas 2D. Il vetro lo rilegge spostando le coordinate in base alla normale, di più verso i bordi. Il liquido è un tornio a parte, con il menisco e un anello chiaro in alto. Uno shader dentro un altro vetro vuole `depthTest:false`.
+
+## Stanza da comporre (`us/ottoline-moss/`)
+
+La finestra è un buco vero nel muro: così il sole cade sul pavimento da solo. Tessuti, legni e tappeti sono texture disegnate su canvas e tenute in memoria la prima volta. Il colore nuovo della parete entra a strisce, come con il rullo: `onBeforeCompile` con una soglia per colonna. Mobili morbidi: superellissoidi, non scatole smussate.
+
+## Manopole e cursori (`us/low-street-dental/`)
+
+Una linea fatta girare (`SplineCurve`, 120 × 480 punti) con le scanalature tagliate nel raggio. Piano dell'ombra trasparente (`ShadowMaterial` con il colore scuro della pagina). La camera guarda da sotto in su di 20–25 gradi. Ogni oggetto si mette al centro del suo riquadro HTML lanciando un raggio: le scritte restano testo vero. Senza WebGL gli stessi comandi li disegna il CSS, e funzionano.
+
 ## Cambio oggetto
 
 `tr` da 0 a 1; l'oggetto cambia a metà, mentre è di taglio o piccolo. Mai comparire da `scale(0)`: partire da .9 con opacità. Uscita più veloce dell'entrata.

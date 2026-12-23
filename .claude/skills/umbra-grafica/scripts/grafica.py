@@ -129,4 +129,4 @@ async def main():
     tw = 300 if W <= Alt else 620; th = round(tw * Alt / W); col = min(len(piccole), 5 if W <= Alt else 2); o = Image.new('RGB', (col * (tw + 12) + 12, -(-len(piccole) // col) * (th + 12) + 12), '#8a8a8a')
     for i, (n, im) in enumerate(piccole): o.paste(im.resize((tw, th), Image.LANCZOS), (12 + i % col * (tw + 12), 12 + i // col * (th + 12)))
     o.save(f'{out}/foglio.jpg', quality=86); print('guarda', f'{out}/foglio.jpg')
-asyncio.run(main())
+if __name__ == '__main__': asyncio.run(main())

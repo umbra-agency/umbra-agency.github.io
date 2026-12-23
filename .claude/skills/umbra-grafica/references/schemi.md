@@ -48,3 +48,20 @@ I caratteri sono quelli in `lead/lib/fonts` del repo: `grafica.py --caratteri pa
 ## Avvisi
 
 `NON CI STA`, `titolo di N righe`, `N parole`: si accorcia. `foto sgranata`: serve una foto larga almeno come la tavola. `parola vuota`, `promessa`: si riscrive.
+
+## Carosello unito (`striscia.py`)
+
+```json
+{"nome":"umbra-siti","etichetta":"Siti d'esempio","piede":"Umbra · web design","tavole":[ … ]}
+```
+
+| Schema | Campi suoi |
+|---|---|
+| `copertina` | `sopra`, `titolo`, `testo`, `invito` («Scorri →») |
+| `telefono` | i campi della pagina, più `riquadro` (un ritaglio sotto il testo) e `riga` (la scritta nel riquadro: solo se lì sotto non c'è già del testo) |
+| `testo` | `blocchi`: uno o due, ognuno con `sopra`, `titolo`, `testo` |
+| `elenco` | `titolo`, `voci` |
+| `chiusura` | `titolo`, `testo`, `bottone`, `sotto`, `sfondo` (una pagina o una foto che entra in dissolvenza dalla tavola prima) |
+
+Il telefono sta sul taglio a sinistra della sua tavola, quindi la prima pagina si vede già dalla copertina. Da cinque a otto tavole. Alternare i colori delle pagine: due verdi di fila sembrano la stessa cosa.
+`zona` del riquadro: `[x, y, larghezza, altezza]` in pixel dello schermo da 390, due volte più largo che alto. `js` si esegue prima di scorrere, `js2` dopo.

@@ -17,6 +17,14 @@ I link partono da `https://umbra-agency.github.io/`.
 | **E se piove?**: la paura detta per prima, con la risposta | location all'aperto, sport, gite | `lead/parco-dei-platani-2027/` | confronto prima/dopo |
 | **Fai tu il cliente**: il titolare percorre la strada dall'annuncio alla richiesta che gli arriva | chi compra un servizio, non un sito | `lead/cesarini-due-mesi/` | telefono finto, `B.passi` |
 | **Dal caos all'ordine**: entrano messaggi alla rinfusa, esce il file che usa già | negozi in diretta, magazzini, segreterie | `lead/biancabi-store-easyfatt/` | coda animata, file scaricabile |
+| **Abbassa il volume**: la paura si vede e si sente, poi si spegne con un gesto | dentisti, studi medici, aerei, tatuaggi | `us/low-street-dental/` | manopola 3D, suono da codice, carattere che dimagrisce |
+| **Prepara la visita**: cinque comandi, e il racconto di come andrà si riscrive | cliniche, spa, parrucchieri, chi riceve su appuntamento | `us/low-street-dental/#desk` | tavolo di comandi 3D, scheda da salvare |
+| **La luce giusta**: lo stesso oggetto in tre momenti della giornata | gioielli, tessuti, ottici, vernici | `us/maren-vale/` | pietra calcolata raggio per raggio, tre ambienti |
+| **La misura con una moneta**: il telefono diventa un metro | anelli, bracciali, cornici, occhiali | `us/maren-vale/#size` | SVG in millimetri tarato su una moneta |
+| **Il tempo che passa scorrendo**: anni in un dito | distillerie, cantine, formaggi, restauri | `us/copper-fenn/` | `U.pin`, vetro che piega lo sfondo |
+| **Sposta il sole**: si sceglie l'ora guardando com'è | barche, terrazze, ville, stabilimenti | `us/halyard-and-co/` | mare con riflesso, cielo a orari |
+| **La carta fa i conti**: si toccano le tappe, esce il programma con gli orari | escursioni, barche, tour, NCC | `us/halyard-and-co/#day` | SVG, distanze vere, avviso se si fa tardi |
+| **Lui ti risponde**: a ogni scelta un parere, con la voce del titolare | arredatori, sarti, fioristi, chef | `us/ottoline-moss/` | stanza 3D, regole scritte a mano |
 | **Il garage**: mezzo in 3D, date, preventivo in tre tocchi | noleggi, officine, barche | `lead/supercar/stz-luxury-rent/` | 3D + `B.cal` |
 
 ## Scegliere tra tre idee
@@ -30,3 +38,7 @@ Scriverne tre in una riga l'una, poi dare un punto per ogni sì:
 5. È diversa dalle ultime tre demo fatte?
 
 Sotto quattro punti si cerca ancora. A pari punti vince quella che si fa in meno tempo.
+
+## Per gli americani
+
+Le basi in inglese stanno in `us/<nome>/`, non in `lead/`: il link lo leggono loro. Marchi inventati, `BIZ={…}` in cima allo script per cambiarle in fretta. La vetrina con tutte e cinque è `us/five/`.

@@ -13,6 +13,17 @@ python3 $G --esempio > /tmp/lavoro.json      # poi si cambia
 python3 $G /tmp/lavoro.json                  # immagini più foglio.jpg
 ```
 
+## I caroselli si fanno uniti
+
+Matteo li vuole come una striscia sola: scorrendo, la linea e i telefoni passano da una tavola all'altra.
+
+```bash
+python3 .claude/skills/umbra-grafica/scripts/striscia.py --esempio > /tmp/lavoro.json
+python3 .claude/skills/umbra-grafica/scripts/striscia.py /tmp/lavoro.json    # tavole numerate più intera.jpg
+```
+
+Lo script ferma i testi a cavallo di un taglio. Chi pubblica carica le tavole in ordine, tutte 4:5, senza ingrandirne o spostarne nessuna: basta poco e la linea si spezza. `grafica.py` resta per i post singoli, le storie, le copertine e i caroselli di un cliente.
+
 Schemi e campi: `references/schemi.md`. Misure e zone coperte dalle app: `references/formati.md`.
 
 1. **Una cosa sola**: chi la vede e cosa deve fare dopo. Se le cose sono due, sono due grafiche.
