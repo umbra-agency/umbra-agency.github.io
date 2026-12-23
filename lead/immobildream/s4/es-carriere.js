@@ -1,5 +1,7 @@
 /* Immobildream · Lavora con noi: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Una donna in giacca bianca":"Una mujer con chaqueta blanca",
+"Un agente immobiliare in giacca e cravatta":"Un agente inmobiliario con traje y corbata",
 "Il presente annuncio è rivolto a tutte le persone, senza distinzione di sesso, genere e identità di genere, età, nazionalità, origine etnica, religione, convinzioni personali, disabilità e orientamento sessuale, nel rispetto del D.Lgs. 198/2006 (Codice delle pari opportunità), del D.Lgs. 96/2026 e dei D.Lgs. 215/2003 e 216/2003.":"El presente anuncio se dirige a todas las personas, sin distinción de sexo, género e identidad de género, edad, nacionalidad, origen étnico, religión, convicciones personales, discapacidad u orientación sexual, de conformidad con el Decreto Legislativo italiano 198/2006 (Código de igualdad de oportunidades), el Decreto Legislativo 96/2026 y los Decretos Legislativos 215/2003 y 216/2003.",
 "Una agente immobiliare sorridente":"Una agente inmobiliaria sonriente",
 "Una consulente immobiliare in tailleur nero":"Una consultora inmobiliaria con traje negro",

@@ -1,5 +1,8 @@
 /* Immobildream · Vendere: dizionario italiano → spagnolo (usato da s4/lingua.js) */
 window.IDR_ES = {
+"Una agente immobiliare in giacca blu":"Una agente inmobiliaria con chaqueta azul",
+"Una agente immobiliare durante il sopralluogo, in una casa":"Una agente inmobiliaria durante la visita, en una casa",
+"Un agente immobiliare illustra la valutazione alla proprietaria":"Un agente inmobiliario explica la valoración a la propietaria",
 "Per la valutazione online e il sopralluogo non c'è bisogno di nulla. Per l'incarico servono la planimetria, le visure aggiornate, le conformità catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"Para la valoración online y la visita, nada. Para el encargo se necesitan el plano, las notas registrales actualizadas, las conformidades catastrales y urbanísticas, la escritura de procedencia y el certificado energético. Si falta algún documento, estamos a su disposición para ayudarle a encontrarlo.",
 "I tetti di Roma e la cupola di Sant'Agnese, nella luce del tramonto":"Los tejados de Roma y la cúpula de Sant'Agnese a la luz del atardecer",
 "La stima online di Immobildream aperta sul computer":"La valoración online de Immobildream abierta en un ordenador",

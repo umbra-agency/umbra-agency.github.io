@@ -1,5 +1,7 @@
 /* Immobildream · Lavora con noi: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Una donna in giacca bianca":"Une femme en veste blanche",
+"Un agente immobiliare in giacca e cravatta":"Un agent immobilier en costume et cravate",
 "Il presente annuncio è rivolto a tutte le persone, senza distinzione di sesso, genere e identità di genere, età, nazionalità, origine etnica, religione, convinzioni personali, disabilità e orientamento sessuale, nel rispetto del D.Lgs. 198/2006 (Codice delle pari opportunità), del D.Lgs. 96/2026 e dei D.Lgs. 215/2003 e 216/2003.":"La présente annonce s'adresse à toutes les personnes, sans distinction de sexe, de genre et d'identité de genre, d'âge, de nationalité, d'origine ethnique, de religion, de convictions personnelles, de handicap ou d'orientation sexuelle, dans le respect du décret législatif italien 198/2006 (Code de l'égalité des chances), du décret législatif 96/2026 et des décrets législatifs 215/2003 et 216/2003.",
 "Una agente immobiliare sorridente":"Une agente immobilière souriante",
 "Una consulente immobiliare in tailleur nero":"Une conseillère immobilière en tailleur noir",

@@ -1,5 +1,8 @@
 /* Immobildream · Vendere: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+"Una agente immobiliare in giacca blu":"Une agente immobilière en veste bleue",
+"Una agente immobiliare durante il sopralluogo, in una casa":"Une agente immobilière pendant la visite, dans une maison",
+"Un agente immobiliare illustra la valutazione alla proprietaria":"Un agent immobilier présente l'estimation à la propriétaire",
 "Per la valutazione online e il sopralluogo non c'è bisogno di nulla. Per l'incarico servono la planimetria, le visure aggiornate, le conformità catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"Pour l'estimation en ligne et la visite, rien. Pour le mandat, il faut le plan, les extraits à jour, les attestations de conformité cadastrale et urbanistique, l'acte de propriété et le DPE (diagnostic de performance énergétique). S'il manque un document, nous sommes là pour vous aider à le trouver.",
 "I tetti di Roma e la cupola di Sant'Agnese, nella luce del tramonto":"Les toits de Rome et la coupole de Sant'Agnese dans la lumière du couchant",
 "La stima online di Immobildream aperta sul computer":"L'estimation en ligne d'Immobildream ouverte sur un ordinateur",

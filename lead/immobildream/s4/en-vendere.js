@@ -1,5 +1,8 @@
 /* Immobildream · Vendere: dizionario italiano → inglese per il pulsante IT/EN (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Una agente immobiliare in giacca blu":"A real estate agent in a navy blazer",
+"Una agente immobiliare durante il sopralluogo, in una casa":"A real estate agent during the visit, inside a home",
+"Un agente immobiliare illustra la valutazione alla proprietaria":"A real estate agent explains the valuation to the owner",
 "Per la valutazione online e il sopralluogo non c'è bisogno di nulla. Per l'incarico servono la planimetria, le visure aggiornate, le conformità catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"For the online valuation and the viewing, nothing. For the mandate we need the floor plan, up-to-date title searches, the land registry and planning compliance certificates, the deed of provenance and the EPC (energy performance certificate). If a document is missing, we are here to help you find it.",
 "I tetti di Roma e la cupola di Sant'Agnese, nella luce del tramonto":"The rooftops of Rome and the dome of Sant'Agnese in the light of sunset",
 "La stima online di Immobildream aperta sul computer":"The Immobildream online estimate open on a computer",

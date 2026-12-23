@@ -1,5 +1,7 @@
 /* Immobildream · Lavora con noi: dizionario italiano → tedesco (usato da s4/lingua.js) */
 window.IDR_DE = {
+"Una donna in giacca bianca":"Eine Frau im weißen Blazer",
+"Un agente immobiliare in giacca e cravatta":"Ein Immobilienmakler in Anzug und Krawatte",
 "Il presente annuncio è rivolto a tutte le persone, senza distinzione di sesso, genere e identità di genere, età, nazionalità, origine etnica, religione, convinzioni personali, disabilità e orientamento sessuale, nel rispetto del D.Lgs. 198/2006 (Codice delle pari opportunità), del D.Lgs. 96/2026 e dei D.Lgs. 215/2003 e 216/2003.":"Diese Anzeige richtet sich an alle Menschen, ohne Unterschied von Geschlecht und Geschlechtsidentität, Alter, Staatsangehörigkeit, ethnischer Herkunft, Religion, Weltanschauung, Behinderung oder sexueller Orientierung, im Einklang mit dem italienischen Gesetzesdekret 198/2006 (Gesetz über die Chancengleichheit), dem Gesetzesdekret 96/2026 und den Gesetzesdekreten 215/2003 und 216/2003.",
 "Una agente immobiliare sorridente":"Eine lächelnde Immobilienmaklerin",
 "Una consulente immobiliare in tailleur nero":"Eine Immobilienberaterin im schwarzen Kostüm",

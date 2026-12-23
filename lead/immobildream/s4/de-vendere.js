@@ -1,5 +1,8 @@
 /* Immobildream · Vendere: dizionario italiano → tedesco (usato da s4/lingua.js) */
 window.IDR_DE = {
+"Una agente immobiliare in giacca blu":"Eine Immobilienmaklerin im blauen Blazer",
+"Una agente immobiliare durante il sopralluogo, in una casa":"Eine Immobilienmaklerin bei der Besichtigung, in einem Haus",
+"Un agente immobiliare illustra la valutazione alla proprietaria":"Ein Immobilienmakler erläutert der Eigentümerin die Bewertung",
 "Per la valutazione online e il sopralluogo non c'è bisogno di nulla. Per l'incarico servono la planimetria, le visure aggiornate, le conformità catastali e urbanistiche, l'atto di provenienza e l'APE (attestato di prestazione energetica). Se manca qualche documento, siamo a disposizione per aiutarla a reperirlo.":"Für die Online-Bewertung und die Besichtigung nichts. Für den Auftrag brauchen wir den Grundriss, aktuelle Registerauszüge, die Kataster- und Baukonformitätsbescheinigungen, die Herkunftsurkunde und den Energieausweis. Fehlt ein Dokument, helfen wir Ihnen gern, es zu finden.",
 "I tetti di Roma e la cupola di Sant'Agnese, nella luce del tramonto":"Die Dächer Roms und die Kuppel von Sant'Agnese im Abendlicht",
 "La stima online di Immobildream aperta sul computer":"Die Online-Bewertung von Immobildream, auf einem Computer geöffnet",
