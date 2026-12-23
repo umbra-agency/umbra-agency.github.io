@@ -15,7 +15,7 @@ La storia:
            "morbido":false su scorri, trascina e arco: velocità costante, per far leggere quello che cambia strada facendo
  "segna":"document.querySelector('#ma').getAttribute('aria-valuenow')"}   un valore letto a ogni fotogramma (serve per il suono)
 
-Campi in più: "larga" 390, "alta" 844, "scala" 1.6, "fps" 30, "lingua" "it-IT", "prima" (js da eseguire prima di girare),
+Campi in più: "data" "2027-01-08T11:20" (la pagina crede che sia quel giorno), "larga" 390, "alta" 844, "scala" 1.6, "fps" 30, "lingua" "it-IT", "prima" (js da eseguire prima di girare),
 "nomi" {"Nome vero":"Nome inventato"}, "dito" false per non mostrarlo, "avvio" secondi di pagina prima del primo fotogramma (1.5).
 """
 import sys,os,json,asyncio,io,math,time,threading,functools,http.server,socketserver,shutil
@@ -63,12 +63,16 @@ async def gira(S,prova=None):
     if prova is None:shutil.rmtree(D,ignore_errors=True);os.makedirs(D)
     else:os.makedirs('/tmp/gira',exist_ok=True)
     srv=Srv(('127.0.0.1',0),functools.partial(H,directory=R));threading.Thread(target=srv.serve_forever,daemon=True).start()
-    pag=S['pagina'];url=pag if pag.startswith('http') else 'http://127.0.0.1:%d/%s/'%(srv.server_address[1],pag.strip('/'));url+=('&' if '?' in url else '?')+'nointro'
+    pag=S['pagina'];url=pag if pag.startswith('http') else 'http://127.0.0.1:%d/%s'%(srv.server_address[1],pag.strip('/')+('' if pag.endswith('.html') else '/'));url+=('&' if '?' in url else '?')+'nointro'
     segni=[];err=[];foto={}
     async with async_playwright() as p:
         li=S.get('lingua','it-IT')                                    # le date si scrivono come sul telefono di chi guarda
         b=await p.chromium.launch(args=GL+['--lang='+li],env=dict(os.environ,LANGUAGE=li.replace('-','_'),LANG=li.replace('-','_')+'.UTF-8'));c=await b.new_context(viewport={'width':W,'height':A},device_scale_factor=sc,is_mobile=W<600,has_touch=W<600,locale=S.get('lingua','it-IT'),timezone_id=S.get('fuso','Europe/Rome'))
-        await c.add_init_script(OROLOGIO);g=await c.new_page()
+        oro=OROLOGIO
+        if S.get('data'):                                            # la pagina crede che sia quel giorno: utile per i video da mandare più avanti
+            import datetime,zoneinfo
+            ms=int(datetime.datetime.fromisoformat(S['data']).replace(tzinfo=zoneinfo.ZoneInfo(S.get('fuso','Europe/Rome'))).timestamp()*1000);oro=oro.replace('D0=Date.now()','D0=%d'%ms)
+        await c.add_init_script(oro);g=await c.new_page()
         g.on('pageerror',lambda e:err.append(str(e)[:160]));g.on('console',lambda m:err.append(m.text[:160]) if m.type=='error' and 'favicon' not in m.text else None)
         await g.goto(url,wait_until='load')
         try:await g.wait_for_load_state('networkidle',timeout=8000)

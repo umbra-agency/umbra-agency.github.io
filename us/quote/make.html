@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Umbra · Preventivo per gli americani</title>
+<meta name="theme-color" content="#e8e5df"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../lead/proposta/p.css">
+<style>
+body{padding-bottom:110px}
+.w{max-width:680px}
+h1{padding:44px 0 6px;font-size:clamp(44px,12vw,72px)}
+.d{color:var(--mut);max-width:46ch;margin-bottom:26px}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+label,.f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:560;min-width:0}
+input,select,textarea{font:400 17px/1.35 Archivo,sans-serif;color:var(--ink);background:var(--lastra);border:1.5px solid rgba(23,23,27,.28);border-radius:5px;padding:13px 14px;width:100%;min-height:50px;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+textarea{min-height:210px;line-height:1.5}
+.r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+fieldset{border:0;border-top:1px solid var(--riga);padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+legend{font:400 29px/1.1 var(--se);padding-right:14px}
+.ck{display:flex!important;gap:11px;align-items:center;font-weight:480}.ck input{width:22px;min-height:22px;height:22px;padding:0;flex:none;accent-color:var(--ink);-webkit-appearance:auto;appearance:auto}
+.no{color:#8d2f22;font-weight:560}
+.gi{display:flex;gap:12px}.gi button{flex:1;min-height:54px;border-radius:5px;font-weight:600}.gi .n{background:var(--ink);color:#fff}.gi .v{border:1.5px solid var(--ink)}
+.li{font-size:15px;color:var(--mut);line-height:1.5}.li b{color:var(--ink)}
+</style>
+<script src="base.js"></script><script src="../../lead/kit-preventivi/link.js"></script>
+</head>
+<body>
+<main class="w">
+<h1>Preventivo <i>per gli americani.</i></h1>
+<p class="d">Tu compili in italiano, loro leggono in inglese. I prezzi già scritti sono solo un punto di partenza: decidili tu.</p>
+<form id="fm" autocomplete="off">
+ <label>Che attività è<select id="k"></select></label>
+ <div class="r"><label>Nome dell’attività<input id="n" placeholder="Low Street Dental"></label><label>Chi lo legge<input id="r" placeholder="Nora"></label></div>
+ <label>La demo che gli abbiamo mandato<input id="demo" autocapitalize="off" placeholder="us/low-street-dental"></label>
+ <fieldset><legend>I prezzi, in dollari</legend>
+  <div class="r3"><label>A<input id="Ap" type="number" inputmode="numeric"></label><label>B<input id="Bp" type="number" inputmode="numeric"></label><label>Al mese<input id="m" type="number" inputmode="numeric"></label></div>
+  <div class="r3"><label>Consigliata<select id="co"><option>B</option><option>A</option></select></label><label>Mesi inclusi<input id="x" type="number" inputmode="numeric"></label><label>Acconto %<input id="ac" type="number" inputmode="numeric"></label></div>
+  <p class="li" id="li"></p></fieldset>
+ <fieldset><legend>Le date</legend>
+  <div class="r"><label>Risposta entro<input id="en" type="date"></label><label>Vale fino a<input id="va" type="date"></label></div>
+  <div class="r"><label>Giorni lavorativi<input id="gg" type="number" inputmode="numeric"></label><label>Non prima di<input id="dal" type="date"></label></div></fieldset>
+ <fieldset><legend>Le garanzie</legend><div id="ga" style="display:grid;gap:12px"></div><p class="li">«First thirty days» promette i soldi indietro entro 30 giorni dalla messa online, come sul sito e nel kit Instagram. Se per gli Stati Uniti non la vuoi, toglila qui.</p></fieldset>
+ <fieldset><legend>Da incollare nella chat</legend><p class="no" id="no"></p><textarea id="msg" readonly aria-label="Il messaggio"></textarea><div class="gi"><button type="button" class="n" id="cop">Copia</button><button type="button" class="v" id="apr">Apri la pagina</button></div></fieldset>
+</form>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},B=window.PREV_BASE,GA=window.PREV_GAR,CH='umbra-quote-us',C=['k','n','r','demo','Ap','Bp','m','co','x','ac','en','va','gg','dal'];
+function fra(n){var d=new Date();d.setDate(d.getDate()+n);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+$('k').innerHTML=Object.keys(B).map(function(k){return '<option value="'+k+'">'+B[k].n+'</option>'}).join('');
+$('ga').innerHTML=Object.keys(GA).filter(function(k){return k!=='zona'&&k!=='spesa'}).map(function(k){return '<label class="ck"><input type="checkbox" data-g="'+k+'"'+(GA[k].on?' checked':'')+'><span>'+GA[k].t+'</span></label>'}).join('');
+var DEMO={dentist:'us/low-street-dental',yacht:'us/halyard-and-co',jeweler:'us/maren-vale',distillery:'us/copper-fenn',designer:'us/ottoline-moss'};
+function tipo(){var b=B[$('k').value];$('Ap').value=b.A.p;$('Bp').value=b.B.p;$('m').value=b.A.m;$('demo').placeholder=DEMO[$('k').value]||'us/…'}
+$('x').value=0;$('ac').value=25;$('gg').value=7;$('en').value=fra(14);$('va').value=fra(28);var o=new Date();if(o.getMonth()===11&&o.getDate()>18||o.getMonth()===0&&o.getDate()<7)$('dal').value=(o.getFullYear()+(o.getMonth()===11?1:0))+'-01-07';tipo();
+try{var v=JSON.parse(localStorage.getItem(CH)||'null');if(v)C.forEach(function(c){if(v[c]!=null)$(c).value=v[c]})}catch(e){}
+function fai(){var k=$('k').value,b=B[k],G={};[].forEach.call(document.querySelectorAll('[data-g]'),function(e){G[e.dataset.g]=e.checked});
+ var S={k:k,fo:2,cl:{n:$('n').value.trim(),r:$('r').value.trim()},demo:$('demo').value,co:$('co').value,A:{t:b.A.t,i:b.A.i,p:+$('Ap').value,m:+$('m').value,x:+$('x').value},B:{t:b.B.t,i:b.B.i,p:+$('Bp').value,m:+$('m').value,x:+$('x').value},pe:b.per,fr:b.frase,gg:+$('gg').value||7,ac:+$('ac').value||25,en:$('en').value,va:$('va').value,dal:$('dal').value,pen:50,max:300,G:G,zona:''};
+ return location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'#'+window.PREV_LINK.fai(S)}
+function dol(n){return '$'+String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function agg(){var b=B[$('k').value],m=[],n=$('n').value.trim(),r=$('r').value.trim();if(!n)m.push('Manca il nome dell’attività.');if(!$('demo').value.trim())m.push('Manca la demo: senza, il telefono con il sito non si vede.');if(+$('Bp').value<=+$('Ap').value)m.push('La B costa meno della A, o uguale.');if($('en').value&&$('va').value&&$('va').value<$('en').value)m.push('La validità finisce prima della risposta.');
+ $('no').textContent=m.join(' ');$('no').hidden=!m.length;
+ $('li').innerHTML='<b>A.</b> '+b.A.i.filter(function(x){return x[0]!=='-'}).join('. ')+'.<br><b>B.</b> '+b.B.i.join('. ')+'.';
+ $('msg').value='Hi'+(r?' '+r:'')+', your quote is here:\n'+fai()+'\n\nThere’s a sundial on it. Slide the shadow to the day you want to be live, and the dates move with it.\n\nTwo prices, '+dol($('Ap').value)+' or '+dol($('Bp').value)+'. We’d pick '+$('co').value+', and it says why. Any questions, just ask.';
+ try{var s={};C.forEach(function(c){s[c]=$(c).value});localStorage.setItem(CH,JSON.stringify(s))}catch(e){}}
+$('k').addEventListener('change',function(){tipo();agg()});$('fm').addEventListener('input',agg);$('fm').addEventListener('submit',function(e){e.preventDefault()});
+$('apr').onclick=function(){window.open(fai(),'_blank')};
+$('cop').onclick=function(){var b=this,t=$('msg').value;function ok(){b.textContent='Copiato';setTimeout(function(){b.textContent='Copia'},1500)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,v);else v();function v(){$('msg').select();try{document.execCommand('copy');ok()}catch(e){}}};
+agg();window.__mk={fai:fai};
+})();
+</script>
+</body>
+</html>
