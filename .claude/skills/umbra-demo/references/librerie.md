@@ -88,6 +88,8 @@ Utili: `B.eur(n)`, `B.usd(n)`, `B.data(d,{g:1,a:1})` (giorno e anno), `B.iso(d)`
 |---|---|---|
 | Il link dà 404 | la prima cartella non è nell'elenco di `.github/workflows/pages.yml` | `scripts/pubblica.sh` si ferma da solo; usare `lead/` |
 | `…is not defined` e metà pagina ferma | variabile dichiarata in un'altra funzione | `prova.py passi` stampa l'errore |
+| Testi del colore sbagliato, bottone trasparente dentro una traccia che resta ferma | `U.pin` scrive `--t` (da 0 a 1) sull'elemento e `data-p` scrive `--p`: un colore con lo stesso nome salta | chiamare i colori in un altro modo, per esempio `--tx` |
+| `Cannot read properties of undefined (reading 'st')` | `B.passi` chiama `on` anche mentre si costruisce, prima che la variabile esista | prima riga della funzione: `if(!P)return` |
 | Un blocco nascosto si vede | `display:grid` vince su `hidden` | `[hidden]{display:none!important}` |
 | L'immagine di anteprima dice «oggi siamo a…» | è una foto di oggi, resta per sempre | per `og` mettere un titolo che vale ogni giorno |
 | Titolo tagliato sui telefoni stretti | `overflow:hidden` lo nasconde e lo scroll sembra a posto | `prova.py stress` guarda anche a 360 px |
