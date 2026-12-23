@@ -861,7 +861,9 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
     var senza=!pezzi[0];nome=pezzi[0]||n.replace(/ ?\| ?/g,' ');var t0=nome.split(' ');if(t0.length>2&&eLuogo(t0[0]))nome=t0.slice(1).join(' ');
     nome=taglia(iniziali(nome));
     if(nome){var w=nome.split(' '),k=1;if(w.length>2&&/^(gian|pier|piero|maria|anna|rosa|carlo|giovanni|marco|luigi|hans|karl|franz|jean|anne)$/i.test(w[0])&&/^(luca|paolo|carlo|marco|franco|piero|pietro|mario|maria|grazia|teresa|rosa|chiara|laura|paola|alberto|battista|antonio|giacomo|peter|josef|jörg|marie|pierre|luc)$/i.test(w[1]))k=2;
-      breve=senza?'':w.slice(0,k).join(' ');grandi=senza?[LT||nome]:[nome,breve]}
+      breve=w.slice(0,k).join(' ');grandi=[nome,breve];
+      /* nell'elenco c'era solo il mestiere («Maestro di sci»): si preme la località e si saluta senza nome; senza neppure quella resta l'esempio */
+      if(senza){if(LT){nome=LT;breve='';grandi=[LT];soloLuogo=true}else nome=breve=''}}
   }else if(n){
     var GEN=/^(?:ski|sci|snow|snowboard|snowboarding|school|scuola|academy|club|team|center|centro|fondo|lessons|lezioni|di|e|the|italiana|asilo|neve|noleggio)$/,
       A=/\b(?:associazione\s+)?scuol[ae](?:\s+e\s+noleggio)?(?:\s+(?:italiana|nazionale))?(?:\s+(?:di|dello))?(?:\s*(?:sci|ski|snowboard|snow))?(?:\s*(?:&|\+|-|\be\b)\s*(?:di\s+)?(?:snowboard|snow|sci|telemark)\b)*(?:\s+(?:di\s+)?fondo\b|\s+nordico\b)?/gi,
@@ -1882,9 +1884,9 @@ function bimbo(x0,l,cx,cy,rot,col,B){
     for(var i=0;i<2;i++)s=s.replace(/\{(\w+)\}/g,function(z,k){return o&&o[k]!==undefined?o[k]:b[k]!==undefined?b[k]:z});return s.replace(/ +([,.])/g,'$1').replace(/ {2,}/g,' ').trim()}
   function dove1(v,l){return v&&typeof v==='object'?v[l||L]:v||''}
   /* come ci si firma: titolo della pagina e diploma */
-  function firma(){if(!sc)return t('titolo');var lu=dove1(SITO.luogo),n=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};return!lu||n(SITO.nome).indexOf(n(lu).split(' ')[0])>=0?SITO.nome:SITO.nome+', '+lu}
+  function firma(){if(!sc)return SITO.soloLuogo?riempi('{Mestiere} {inluogo}'):t('titolo');var lu=dove1(SITO.luogo),n=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};return!lu||n(SITO.nome).indexOf(n(lu).split(' ')[0])>=0?SITO.nome:SITO.nome+', '+lu}
   /* se nel link non c'è un nome di persona si saluta senza nome */
-  function saluta(k,l){var v=prendi(k,l);return t(SITO.breve===''&&!sc?v[1]:v,null,l)}
+  function saluta(k,l){var v=prendi(k,l);return SITO.breve===''&&!sc?riempi(v[1],null,l):t(v,null,l)}
   /* elenchi fatti di solo testo */
   function elenco(e,tag,v,dentro){e.textContent='';v.forEach(function(s){var n=document.createElement(tag),z=dentro?n.appendChild(document.createElement(dentro)):n;z.textContent=s;e.appendChild(n)})}
   /* testo: una voce doppia ["io","noi"] sceglie da sola */
@@ -2076,6 +2078,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
   function lingua(l){L=window.LINGUA=l;de.lang=l;document.title=firma();$('meta[name=description]').content=t('descr');
     $$('[data-t],[data-tv]').forEach(function(e){e.textContent=t(e.dataset.t||e.dataset.tv)});$$('[data-foto]').forEach(function(e){e.alt=t('alt.'+e.dataset.foto)});$$('[data-ta]').forEach(function(e){e.setAttribute('aria-label',t(e.dataset.ta))});
     $$('[data-s]').forEach(function(e){e.textContent=dove1(SITO[e.dataset.s])});if(!dove1(SITO.luogo))$('.dove b').textContent=SITO.nome;
+    if(SITO.soloLuogo&&!sc)$('[data-t="gg.due"]').textContent=riempi(prendi('gg.due')[1]);
     /* si va a capo tra mestiere e luogo, non in mezzo */
     var me=$('.mest'),m1=riempi('{Mestiere}'),m2=SITO.soloLuogo?'':riempi('{inluogo}');me.textContent=m1.replace(/ /g,'\u00a0')+(m2?' '+(m2.length<21?m2.replace(/ /g,'\u00a0'):m2):'');me.classList.toggle('lungo',me.textContent.length>25);
     $$('.lingue button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
