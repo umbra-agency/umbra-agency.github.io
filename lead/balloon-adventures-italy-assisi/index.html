@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Balloon Adventures Italy · Regala Assisi da sopra</title>
+<meta property="og:title" content="Regala Assisi da sopra">
+<meta property="og:description" content="Tieni premuto il bruciatore, sali sopra la nebbia e scrivi il buono: volo in mongolfiera e degustazione in cantina.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/balloon-adventures-italy-assisi/og.jpg">
+<meta name="theme-color" content="#141f5c">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../lib/fonts/josefin-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../lib/u2.css">
+<link rel="stylesheet" href="../lib/b4.css">
+<style>
+@font-face{font-family:Jos;src:url(../lib/fonts/josefin-sans-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Mul;src:url(../lib/fonts/mulish-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Pen;src:url(../lib/fonts/playwrite-it-moderna-normal.woff2) format("woff2");font-weight:100 400;font-display:swap}
+:root{
+  /* i tre colori loro, ognuno con la sua parete: blu il cielo, rosso il vino, verde il prato. In mezzo, la nebbia */
+  --notte:#141f5c;--blu:#2c4297;--inch:#1b2864;--rosso:#d13c44;--vino:#a81f30;--verde:#237a43;--nebbia:#fff7ee;--mut:#5b628c;--oro:#ffd98c;
+  --h:Jos,"Josefin Sans","Century Gothic",sans-serif;--f:Mul,Mulish,system-ui,sans-serif;--p:Pen,"Segoe Print",cursive;--pad:clamp(20px,5vw,84px);
+  --bi:var(--inch);--bs:#fff;--bl:#1b286436;--ba:var(--blu);--bat:#fff;--bm:var(--mut);--br:6px}
+[hidden]{display:none!important}
+body{font:400 17px/1.5 var(--f);color:var(--inch);background:var(--nebbia)}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(44px,12.6vw,104px);line-height:.92}
+h3{font-size:clamp(27px,3.2vw,40px);line-height:1}
+.w{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:32em;color:var(--mut);margin-top:16px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:6px;background:var(--rosso);color:#fff;font:800 16.5px/1.1 var(--f);text-decoration:none;border:0;cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- il volo ---------- */
+.vo{--v:0;position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--notte);color:#fff;isolation:isolate}
+.vo>canvas{position:absolute;inset:0;width:100%;height:100%}
+#dietro{z-index:0}
+#davanti{z-index:2;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.vo__t{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;padding:4px var(--pad) 0}
+.vo__t b{font:700 17px/1 var(--h);padding-top:.2em}
+.su-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 0 0 12px;border:0;background:none;color:inherit;font:600 14px/1 var(--f);cursor:pointer}
+.su-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.su-b .on{display:none}.su-b[aria-pressed=true] .on{display:block}.su-b[aria-pressed=true] .of{display:none}
+.vo.giorno .vo__t{color:var(--inch)}
+.vo h1{position:absolute;z-index:1;left:0;right:0;top:54px;padding-inline:var(--pad);pointer-events:none;opacity:calc(1 - var(--v)*1.15);transform:translateY(calc(var(--v)*-46px))}
+.vo h1 .pi{font-size:8.6vw;font-size:min(8.6vw,4.7svh);line-height:1.12}
+.vo h1 .as{text-transform:uppercase;font-size:29.3vw;font-size:min(29.3vw,15.6svh);line-height:.74;letter-spacing:-.012em;padding:.3em 0 0;margin:-.2em 0 0 -.02em}
+.vo h1 .ln:last-child{margin-top:-.02em}
+.pl.a{-webkit-user-select:none;user-select:none}
+.pl{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 var(--pad) 66px;transition:opacity .4s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.pl__g{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pl__x{flex:1;min-width:0;padding:10px 0;border-radius:6px;transition:background .3s,padding .3s}
+.pl__x b{display:block;font:700 clamp(25px,7vw,31px)/1 var(--h);padding-top:.12em}
+.pl__x p{font-size:15px;line-height:1.38;margin-top:4px;min-height:2.76em;white-space:pre-line}
+.vo.su .pl__x{background:#141f5ceb;padding:10px 15px}
+.br{position:relative;flex:none;width:94px;height:94px;border:0;border-radius:50%;background:var(--rosso);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .16s,box-shadow .3s}
+.br::before{content:"";position:absolute;inset:-9px;border-radius:50%;box-shadow:0 0 0 2px #ffffff8c;animation:chi 2.4s ease-out infinite}
+@keyframes chi{0%{transform:scale(.9);opacity:0}25%{opacity:1}100%{transform:scale(1.34);opacity:0}}
+.br.gia::before{animation:none;opacity:0}
+.br.giu{transform:scale(.93);box-shadow:0 0 0 12px #ff9d4c40,0 0 44px 12px #ff9d4c80}
+.br svg{position:absolute;pointer-events:none}
+.br .an{inset:-6px;width:106px;height:106px;transform:rotate(-90deg)}
+.br .an circle{fill:none;stroke-width:4}
+.br .an circle:first-child{stroke:#ffffff47}.br .an circle:last-child{stroke:#fff;stroke-linecap:round;stroke-dasharray:314.2;stroke-dashoffset:314.2}
+.br .fi{left:50%;top:50%;width:46px;height:56px;margin:-31px 0 0 -23px;transform-origin:50% 92%;transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.br.giu .fi{transform:scale(1.22)}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;transition:opacity .25s,transform .35s}
+.bi button{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 8px;padding:9px 13px 8px;border:1.5px solid #ffffff7a;border-radius:6px;background:none;color:inherit;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.bi span{grid-column:1/-1;font:600 14px/1.2 var(--f)}
+.bi b{font:700 25px/1 var(--h);padding-top:.14em;white-space:nowrap}
+.bi s{font:500 14.5px/1 var(--f);opacity:.8;text-decoration-thickness:1.5px;white-space:nowrap}
+.bi button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--inch)}
+.vo.su .bi,.vo.su .dr{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+.dr{position:absolute;right:var(--pad);bottom:15px;display:flex;align-items:center;min-height:38px;color:#fff;font:600 15px/1 var(--f);text-underline-offset:4px;transition:opacity .25s,visibility .25s}
+.vo.su .cx .dr{opacity:1;visibility:inherit;transform:none;pointer-events:auto}
+.cx .dr{right:16px;padding:0;border:0;background:none;color:var(--inch);text-decoration:underline;cursor:pointer}
+.vo.arr .a{opacity:0;transform:translateY(40px);pointer-events:none;visibility:hidden}
+.pl.b{padding-bottom:0;transform:translateY(112%);visibility:hidden;transition:transform .8s cubic-bezier(.16,1,.3,1),visibility .8s}
+.vo.arr .b{transform:none;visibility:visible}
+.cx{position:relative;max-width:470px;margin-inline:auto;padding:15px 16px 66px;background:#fff;color:var(--inch);border-radius:5px 5px 0 0;box-shadow:0 -14px 44px -16px #1b286466}
+.cx__t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--mut)}
+.cx__t b{font:700 21px/1 var(--h);color:var(--rosso)}
+.cx .rg{margin:3px 0 13px}
+.cx .bt{width:100%}
+
+/* le righe da scrivere a penna, uguali sul cartoncino e sul buono */
+.rg{display:flex;align-items:baseline;gap:11px;border-bottom:1.5px solid #1b286466}
+.rg>span{font:600 17px/1 var(--f);flex:none}
+.rg input,.rg textarea{flex:1;min-width:0;width:100%;height:58px;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--blu);font:300 27px/58px var(--p);-webkit-appearance:none;appearance:none}
+.rg input::placeholder,.rg textarea::placeholder{color:#b4bcda;opacity:1}
+.rg:focus-within{border-color:var(--rosso)}
+.rg input:focus-visible,.rg textarea:focus-visible{outline:none}
+
+@media(min-width:821px){
+  .vo{min-height:620px}
+  .vo__t{height:72px}.vo__t b{font-size:21px}
+  .vo h1{right:auto;top:clamp(84px,12svh,132px)}
+  .vo h1 .pi{font-size:4.4vw;font-size:min(4.4vw,7.6svh)}.vo h1 .as{font-size:15.4vw;font-size:min(15.4vw,27svh)}
+  .pl{right:auto;width:min(560px,46vw);padding-right:0;padding-bottom:74px}
+  .pl__g{flex-direction:row-reverse;justify-content:flex-end;gap:26px}
+  .pl__x p{font-size:16.5px;max-width:25em}
+  .br{width:112px;height:112px}.br .an{width:124px;height:124px}.br .fi{width:54px;height:66px;margin:-37px 0 0 -27px}
+  .bi{max-width:400px;margin-top:22px}
+  .dr{left:var(--pad);right:auto;bottom:20px;margin-left:176px}.cx .dr{left:auto;right:16px;margin:0;bottom:12px}
+  .pl.b{width:min(500px,38vw);min-width:380px}.cx{margin:0;padding-bottom:58px;border-radius:5px;max-width:none}.vo.arr .pl.b{transform:translateY(-78px)}
+}
+@media(min-width:821px) and (max-width:1179px){.pl.a{display:flex;flex-direction:column-reverse}.bi{margin:0 0 16px}}
+@media(min-width:600px) and (max-height:540px){.vo{height:max(100svh,350px);min-height:0}.vo h1{top:50px}.vo__t{height:46px}.pl{padding-bottom:50px}.pl.a .bi{display:none}.br{width:80px;height:80px}.br .an{width:92px;height:92px}.br .fi{width:38px;height:47px;margin:-26px 0 0 -19px}.vo.arr .pl.b{transform:none}.dr{bottom:9px}}
+@media(min-width:1180px){.pl.a{display:flex;align-items:center;gap:28px;width:auto;max-width:64vw;padding-bottom:72px}.pl.a .pl__g{flex:none;width:384px}.pl.a .bi{margin:0;width:350px}.dr{margin-left:0;left:192px}}
+@media(max-height:720px) and (max-width:820px){.br{width:84px;height:84px}.br .an{width:96px;height:96px}.bi{margin-top:11px}.pl__x{padding:4px 0}}
+@media(max-height:620px) and (max-width:820px){.br{width:80px;height:80px}.br .an{width:92px;height:92px}.br .fi{width:38px;height:47px;margin:-26px 0 0 -19px}.pl{padding-bottom:58px}.bi{margin-top:10px}.pl__x{padding:4px 0}}
+@media(prefers-reduced-motion:reduce){.br::before{animation:none}.pl,.pl.b{transition:none}}
+
+/* ---------- il buono ---------- */
+.bu{position:relative;padding-block:clamp(56px,9vw,120px)}
+.bu::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='14'%3E%3Cpath fill='%23fff7ee' d='M0 14V9q14-6 32-5 14-6 34-2 16-4 30 3 18-5 38-1 12-5 30-3 20-3 34 3 14-5 32-2 18-4 34 1 14-4 22 0 8 2 14 6V14Z'/%3E%3C/svg%3E") repeat-x left bottom}
+.bu__g{display:grid;gap:34px;margin-top:clamp(26px,4vw,46px)}
+.bu .bi button{border-color:#1b286447}.bu .bi button[aria-pressed=true]{background:var(--blu);border-color:var(--blu);color:#fff}
+.bu .bi{margin:0 0 18px}
+.vc{position:relative;background:#fff;border-radius:5px;box-shadow:0 1px 2px #1b286430,0 26px 50px -26px #1b286480;-webkit-mask:radial-gradient(circle 9px at 0 var(--ta,60%),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% var(--ta,60%),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 var(--ta,60%),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% var(--ta,60%),#0000 98%,#000) right/51% 100% no-repeat}
+.om{filter:drop-shadow(0 1px 1px #1b286438) drop-shadow(0 20px 26px #1b28642e)}
+.vc canvas{display:block;width:calc(100% - 24px);margin:0 12px;padding:0;aspect-ratio:326/376;background:#e9b79c}
+.vc__a{padding-top:12px}.vc canvas,.ca>canvas{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vc__s{padding:0 18px 16px;margin-top:14px;border-top:2px dashed #1b28643d}
+.vc__h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:18px}
+.vc__h b{font:700 clamp(28px,8.4vw,34px)/1 var(--h);white-space:nowrap;letter-spacing:-.015em;color:var(--rosso)}
+.vc__h em{font:600 13px/1 var(--f);font-style:normal;color:var(--mut)}
+.vc__v{margin:13px 0 0;font-size:16.5px;line-height:1.42}
+.vc .rg--a{margin-top:2px}
+.vc .rg--a textarea{height:auto;min-height:56px;padding:12px 0 6px;font-size:19px;line-height:38px;resize:none;overflow:hidden;display:block}
+.vc__f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:16px;font-size:14px;color:var(--mut)}
+.vc__f b{color:var(--inch);font-weight:800}
+.gr{border:0;margin:0;padding:0;min-width:0}
+.gr>legend,.gr>h3{font:700 17px/1.25 var(--f);padding:0;letter-spacing:0}
+.fr{display:grid;gap:8px;margin-top:11px}
+.fr button{padding:11px 15px;border:1.5px solid var(--bl);border-radius:6px;background:none;color:var(--inch);font:300 15px/1.6 var(--p);text-align:left;cursor:pointer}.fr span{display:inline-block}
+.fr button[aria-pressed=true]{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}
+.te{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+.te button{display:grid;justify-items:center;gap:5px;padding:9px 2px 8px;border:1.5px solid #0000;border-radius:6px;background:none;color:var(--inch);font:600 13.5px/1.15 var(--f);cursor:pointer}
+.te canvas{width:58px;height:92px}
+.te button[aria-pressed=true]{border-color:var(--blu);background:#fff}
+.bu .b-passi{gap:30px}.bu .b-o{border-radius:6px;padding-inline:13px;font-size:15px}.bu .b-in{border-radius:6px}
+.ms{margin-top:8px}
+#mg{--ba:var(--rosso);margin-top:16px}
+#mg .b-msg__f a,#mg .b-msg__f button{border-radius:6px}
+#mg .b-msg__f a{min-height:56px;font-size:17px;flex-basis:100%}#mg .b-msg__f button{flex:1}
+.ml{display:block;margin-top:13px;font-size:15.5px;color:var(--mut)}.ml a{color:var(--inch);font-weight:700;text-underline-offset:3px}
+@media(min-width:900px){
+  .bu__g{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:76px;align-items:start}
+  .bu__s{position:sticky;top:24px}
+  .vc canvas{aspect-ratio:326/300}
+  .vc__s{padding-inline:26px}
+}
+
+/* ---------- la cantina ---------- */
+.ca{position:relative;background:var(--vino);color:#fff;overflow:hidden;isolation:isolate}
+.ca>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}.ca .w{position:relative;z-index:1;pointer-events:none}.ca .bt,.ca__x{pointer-events:auto}
+.ca .w{padding-block:clamp(60px,9vw,120px) 0;display:grid}
+.ca .lead{color:#fff}.ca h2{font-size:clamp(44px,12.6vw,78px)}
+.ca dl{margin-top:26px;border-top:1.5px solid #ffffff73;max-width:520px}
+.ca dl div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0 11px;border-bottom:1.5px solid #ffffff73}
+.ca dt{font-weight:700}.ca dd{margin:0;text-align:right}
+.ca dd b{font:700 30px/1 var(--h);white-space:nowrap}.ca dd s{margin-left:8px;opacity:.85}
+.ca .bt{background:#fff;color:var(--vino);margin-top:26px;justify-self:start}
+.ca__b{height:580px}
+@media(min-width:900px){.ca .w{grid-template-columns:1fr 1fr;gap:60px;padding-block:0}.ca__x{align-self:center;padding-block:110px}.ca__b{height:680px}}
+
+/* ---------- la fotografia ---------- */
+.fo{padding-block:clamp(56px,9vw,120px)}
+.fo figure{margin-top:clamp(22px,3vw,40px)}
+.fo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--blu)}
+.fo figcaption{padding:12px var(--pad) 0;font-size:15.5px;color:var(--mut);max-width:1180px;margin-inline:auto}
+@media(min-width:900px){.fo figure{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}.fo figcaption{padding-inline:0}}
+
+/* ---------- Bevagna ---------- */
+.dv{background:var(--verde);color:#fff}
+.dv canvas{display:block;width:100%;height:clamp(360px,50vw,470px);background:#9fc0e4}
+.dv .w{padding-block:26px clamp(60px,8vw,110px)}
+.dv p{max-width:31em;margin-top:14px;font-size:clamp(17px,1.5vw,20px)}
+.dv__a{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.dv__a .bt{background:#fff;color:#1c6637}.dv__a .bt--l{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb0}
+</style>
+</head>
+<body data-umbra="un volo da fare con un dito sopra Assisi e il buono regalo da scrivere, dall'annuncio di Natale di Balloon Adventures Italy" data-note="Anteprima di Umbra per Balloon Adventures Italy. Offerta, prezzi e contatti vengono dal vostro annuncio e dal vostro sito, da cui arriva anche la fotografia. Paesaggio, alba e nebbia sono un disegno. «Giulia» e «Marco» sono nomi d'esempio, il buono qui è un'anteprima: quello valido lo mandate voi. Dal 26 dicembre la pagina torna da sola ai prezzi pieni.">
+<script>window.UMBRA_INTRO={name:"Balloon Adventures Italy",sub:"Tenete premuto: si sale sopra Assisi."}</script>
+<script src="../lib/intro3d.js"></script>
+
+<section class="vo" id="volo">
+  <canvas id="dietro" aria-hidden="true"></canvas>
+  <h1><span class="ln pi"><span class="li" id="t1">Sotto l'albero,</span></span><span class="ln as"><span class="li" style="--i:1">Assisi</span></span><span class="ln pi"><span class="li" style="--i:2">da sopra.</span></span></h1>
+  <canvas id="davanti" role="img" aria-label="Una mongolfiera in un uliveto prima dell'alba, con Assisi sul colle: tenendo premuto il bruciatore sale sopra la Basilica di San Francesco e poi sopra la nebbia"></canvas>
+  <header class="vo__t"><b>Balloon Adventures Italy</b><button type="button" class="su-b" id="suo" aria-pressed="false" aria-label="Suono del bruciatore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18V6L7.600 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="of" d="m16 9.500 5 5m0-5-5 5"/></svg><span>Suono</span></button></header>
+  <div class="pl a fx" id="pa" style="--i:4">
+    <div class="pl__g">
+      <div class="pl__x"><b id="ti">Tieni premuto.</b><p id="di" aria-live="polite"></p></div>
+      <button type="button" class="br" id="br" aria-label="Bruciatore: tieni premuto per salire" aria-describedby="di"><svg class="an" viewBox="0 0 106 106" aria-hidden="true"><circle cx="53" cy="53" r="50"/><circle id="an" cx="53" cy="53" r="50"/></svg><svg class="fi" viewBox="0 0 46 56" aria-hidden="true"><path d="M23 2C25 15 42 22 42 38 42 48 34 55 23 55S4 48 4 38C4 30 9 26 12 19c3 4 4 6 5 9C21 21 23 13 23 2Z" fill="#fff"/><path d="M24 24c1 8 9 11 9 19 0 6-4 10-10 10s-10-4-10-9c0-5 3-7 5-11 1 2 2 3 2 5 3-3 4-8 4-14Z" fill="#ffb14a"/></svg></button>
+    </div>
+    <div class="bi" role="group" aria-label="Che volo regali?"></div>
+    <a class="dr" href="#buono">Vado dritto al buono</a>
+  </div>
+  <div class="pl b" id="pb">
+    <form class="cx" id="fb"><div class="cx__t"><b>Buono regalo</b><span data-tipo></span></div>
+      <label class="rg"><span>Per</span><input type="text" id="n0" maxlength="32" placeholder="Giulia" autocomplete="off" autocapitalize="words" enterkeyhint="next"></label>
+      <button type="submit" class="bt">Scrivo il resto</button><button type="button" class="dr" id="ri">Rifaccio il volo</button></form>
+  </div>
+</section>
+
+<section class="bu" id="buono">
+  <div class="w">
+    <h2>Scrivi sul buono.</h2>
+    <p class="lead">Per chi è, due parole, da parte di chi. Quello vero è digitale e te lo mandiamo noi.</p>
+    <div class="bu__g">
+      <div class="bu__s">
+        <div class="bi" role="group" aria-label="Che volo regali?"></div>
+        <div class="om"><div class="vc" id="vc">
+          <div class="vc__a"><canvas id="mq" role="img" aria-label="Il manifesto del buono: la mongolfiera con il nome sul telo, sopra Assisi all'alba"></canvas></div>
+          <div class="vc__s" id="vs">
+            <div class="vc__h"><b>Buono regalo</b><em>anteprima</em></div>
+            <label class="rg"><span>Per</span><input type="text" id="fP" maxlength="32" placeholder="Giulia" autocomplete="off" autocapitalize="words"></label>
+            <p class="vc__v" id="vv"></p>
+            <label class="rg rg--a"><span class="vh">Due parole</span><textarea id="fF" rows="1" maxlength="110" placeholder="Due parole tue"></textarea></label>
+            <label class="rg"><span>Da</span><input type="text" id="fD" maxlength="32" placeholder="Marco" autocomplete="off" autocapitalize="words"></label>
+            <div class="vc__f"><b>Vale 12 mesi</b><span>Balloon Adventures Italy, Bevagna</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="bu__d">
+        <div class="b-passi">
+          <fieldset class="gr"><legend>Non ti vengono le parole?</legend><div class="fr" id="fr"></div></fieldset>
+          <fieldset class="gr"><legend>Di che colore la vuoi?</legend><div class="te" id="te"></div></fieldset>
+          <div id="ps"></div>
+        </div>
+        <div class="ms" id="msg"><h3 style="margin-top:38px">Il messaggio è pronto.</h3><div id="mg"></div><p class="ml">Preferisci la posta? <a id="ma" href="mailto:info@balloonadventures.it">Mandalo per email</a>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ca" id="cantina" data-dark>
+  <canvas id="cv" role="img" aria-label="Un calice di vino rosso: dentro si vedono Assisi e la mongolfiera, capovolte"></canvas>
+  <div class="w">
+    <div class="ca__x"><h2>Poi si scende.<br>In cantina.</h2>
+      <p class="lead">Dopo il volo c'è la degustazione, ed è già nel buono: singolo o di coppia.</p>
+      <dl id="pz"></dl>
+      <a class="bt" href="#buono">Torno al buono</a></div>
+    <div class="ca__b" id="cb"></div>
+  </div>
+</section>
+
+<section class="fo" id="foto">
+  <div class="w"><h2>Questa invece è vera.</h2></div>
+  <figure><img src="https://www.balloonadventures.it/wp-content/uploads/2019/10/balloon-adventures-italy-volo-in-mongolfiera.jpg" width="1200" height="800" alt="Un volo in mongolfiera di Balloon Adventures Italy" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Una nostra fotografia: fin qui era tutto disegnato.</figcaption></figure>
+</section>
+
+<section class="dv" id="dove">
+  <canvas id="at" role="img" aria-label="La mongolfiera a terra su un prato verde, con gli ulivi e Assisi sullo sfondo"></canvas>
+  <div class="w">
+    <h2>Siamo a Bevagna.</h2>
+    <p>Via Madonna della Pia 17, Bevagna (PG).</p>
+    <p>Da dove si parte, a che ora e quanto si sta in aria te lo diciamo noi. Se vuoi saperlo prima, chiedilo nel messaggio.</p>
+    <div class="dv__a"><a class="bt" href="https://wa.me/393663140558" target="_blank" rel="noopener">WhatsApp 366 314 0558</a><a class="bt bt--l" href="mailto:info@balloonadventures.it">info@balloonadventures.it</a><a class="bt bt--l" href="https://www.google.com/maps/search/?api=1&query=Via+Madonna+della+Pia+17+Bevagna+PG" target="_blank" rel="noopener">Apri la strada</a></div>
+  </div>
+</section>
+
+<aside class="u-end"><div class="u-end__in">
+  <div class="u-end__m"><i></i>umbra</div>
+  <h2>Chi tocca il vostro annuncio vuole fare un regalo. Qui lo fa.</h2>
+  <ul>
+    <li><b>Prima si sale</b>Un dito sul bruciatore e Assisi passa sotto. Si capisce cosa si regala senza leggere una riga.</li>
+    <li><b>Poi si scrive</b>Il nome finisce sul telo, le due parole sul buono. Chi arriva in fondo ha già scelto.</li>
+    <li><b>A voi arriva completo</b>Tipo di volo, prezzo, testo del buono e per quando serve, sul WhatsApp che usate già.</li>
+    <li><b>Passato Natale cambia da sola</b>Dal 26 dicembre spariscono le lucine e la promo, tornano i prezzi pieni e resta un buono per compleanni e anniversari.</li>
+  </ul>
+  <div class="u-end__f"><span>Anteprima di Umbra per Balloon Adventures Italy, Bevagna.</span><a href="https://umbragency.it">umbragency.it</a></div>
+</div></aside>
+
+<script src="../lib/u2.js"></script>
+<script src="../lib/b4.js"></script>
+<script src="paese.js"></script>
+<script src="pallone.js"></script>
+<script src="volo.js"></script>
+<script src="buono.js"></script>
+</body>
+</html>
