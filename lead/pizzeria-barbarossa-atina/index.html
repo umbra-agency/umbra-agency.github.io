@@ -194,6 +194,7 @@ input[type=text]::placeholder{color:#01000199}
 .barra .btn{flex:1;min-height:52px;padding:8px 10px;font-size:20px}
 .barra .btn.o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;flex:.8}
 .torna{position:fixed;z-index:21;left:12px;right:12px;top:10px;background:var(--lume);color:var(--ink);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;box-shadow:0 6px 20px #0006}
+.prova .sera{padding-top:70px}
 .torna button{min-height:44px;border:2px solid var(--ink);border-radius:8px;background:none;padding:0 14px;font-weight:700;white-space:nowrap}
 
 @media (min-width:900px){
@@ -217,6 +218,7 @@ input[type=text]::placeholder{color:#01000199}
   .barra{justify-content:flex-end;padding-inline:var(--pad)}
   .barra .btn,.barra .btn.o{flex:none;min-width:230px}
   .torna{left:auto;right:20px;max-width:520px}
+  .prova .sera{padding-top:0}
   .umbra{padding-bottom:130px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -481,7 +483,7 @@ input[type=text]::placeholder{color:#01000199}
   </div>
 </footer>
 
-<div class="torna" id="torna" hidden><span>State guardando la pagina com'è dal 31 dicembre</span><button type="button" id="tornaB">Tornate a oggi</button></div>
+<div class="torna" id="torna" hidden><span>Così dal 31 dicembre</span><button type="button" id="tornaB">Tornate a oggi</button></div>
 <nav class="barra" id="barra" aria-label="Azioni rapide">
   <a class="btn t-ult" href="#ultima">Tavolo del 30</a>
   <a class="btn t-tras" href="#lista">Lista prima sera</a>
@@ -535,7 +537,7 @@ $$('.quanti button').forEach(b=>b.addEventListener('click',()=>{S.n=Math.max(1,M
 $$('.nome-in').forEach(i=>i.addEventListener('input',()=>{S.nome=i.value.replace(/\s+/g,' ').trimStart();$$('.nome-in').forEach(j=>{if(j!==i)j.value=i.value});$('#errU').textContent='';$('#errP').textContent='';disegna()}));
 $('#avv').addEventListener('change',e=>{S.avvisa=e.target.checked;disegna()});
 
-const pers=n=>n===1?'1 persona':n+' persone';
+const pers=n=>n===1?'1 persona':n+' persone',cod=t=>encodeURIComponent(t).replace(/'/g,'%27');
 function msgU(){
   const r=["Ciao Barbarossa, vorrei un tavolo per l'ultima serata ad Atina.",
     'Mercoledì 30 dicembre alle '+S.ora,
@@ -559,8 +561,8 @@ function disegna(){
   const su=$('#solU');su.textContent=S.solita;su.hidden=!S.solita;$('#solVia').hidden=!S.solita;$('#solVai').textContent=S.solita?'Cambiatela dal menu':'Sceglietela dal menu';
   $('#riepU').textContent='Mercoledì 30 dicembre, ore '+S.ora+', tavolo per '+S.n;
   const u=msgU(),p=msgP();
-  $('#waU').href=WA+'?text='+encodeURIComponent(u);
-  $('#waP').href=WA+'?text='+encodeURIComponent(p);
+  $('#waU').href=WA+'?text='+cod(u);
+  $('#waP').href=WA+'?text='+cod(p);
   $('#fumU').textContent=u;$('#fumP').textContent=p;
 }
 function senzaNome(e,err,inp){if(S.nome.trim().length>1)return;e.preventDefault();$(err).textContent='Manca il nome: scrivetelo qui sopra.';$(inp).focus()}
@@ -580,7 +582,7 @@ disegna();
 
 /* prima e dopo il trasloco */
 function tempo(t,prova){
-  R.dataset.tempo=t;$('#torna').hidden=!prova;
+  R.dataset.tempo=t;$('#torna').hidden=!prova;R.classList.toggle('prova',!!prova);
   if(prova!==undefined){const b=R.style.scrollBehavior;if(RID)R.style.scrollBehavior='auto';scrollTo(0,0);R.style.scrollBehavior=b;adatta()}
 }
 $('#prova31').addEventListener('click',()=>tempo('trasloco',true));
