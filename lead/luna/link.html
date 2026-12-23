@@ -28,7 +28,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   <div class="bt" id="pa" role="group" aria-label="Il paesaggio"><button type="button" data-m="0" aria-pressed="true">Colline</button><button type="button" data-m="1" aria-pressed="false">Mare o lago</button></div>
   <label>WhatsApp del posto <small>se lo lasci vuoto resta «Manda il link»</small><input id="t" inputmode="tel" autocomplete="off" placeholder="333 123 4567"></label>
   <section id="ris"><div class="li" id="li"></div><div class="bt"><button type="button" class="p" id="co">Copia il link</button><a id="ap" target="_blank" rel="noopener">Apri</a></div></section>
-  <section><label>Il messaggio<textarea id="m"></textarea></label><div class="bt"><button type="button" class="p" id="cm">Copia il messaggio</button></div><p>Lo mandi tu, uno per volta, a posti scelti. Prima apri la pagina e guarda che il paese sia giusto.</p></section>
+  <section><label>Il primo messaggio <small>senza link: si chiede se la vogliono</small><textarea id="m"></textarea></label><div class="bt"><button type="button" class="p" id="cm">Copia</button></div><label>Dopo il sì<textarea id="m2"></textarea></label><div class="bt"><button type="button" class="p" id="cm2">Copia</button></div><p>Prima apri la pagina e guarda che il paese sia giusto. Uno per volta, a posti scelti.</p></section>
 </main>
 <script src="posti.js"></script><script src="../lib/cielo.js"></script>
 <script>
@@ -44,13 +44,14 @@ $('su').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;post
 function mare(m){ma=m;$('pa').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===m)})}$('pa').onclick=function(e){var b=e.target.closest('button');if(b){mare(+b.dataset.m);fai()}};
 /* il sabato più bello: luna quasi piena che sorge intorno al tramonto */
 function bella(){var y=new Date().getFullYear()+(new Date().getMonth()>8?1:0),X=CIELO.fai(posto.la,posto.lo),d=new Date(y,4,1,12),b=null;while(d.getDay()!==6)d.setDate(d.getDate()+1);for(;d<new Date(y,10,1);d.setDate(d.getDate()+7)){var iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),n=X.notte(iso);if(!n.sorge)continue;var q=X.fase(X.roma(y,d.getMonth()+1,d.getDate(),22,0)).q,k=(n.sorge-n.giu)/36e5;if(q<.8||k<-.75||k>2.6)continue;var v=q-(k<.12?.12-k:k>1.3?(k-1.3)*.3:0);if(!b||v>b.v)b={v:v,t:'sabato '+d.getDate()+' '+ME[d.getMonth()],o:X.ora(n.sorge),q:q,y:y}}return b}
-function fai(){$('ris').hidden=!posto;if(!posto){$('m').value='';return}var n=$('n').value.trim()||'La vostra villa',t=$('t').value.replace(/\D/g,'');t=t.replace(/^00/,'');if(t[0]==='0'||(t[0]==='3'&&t.length<=10))t='39'+t;if(t.length<8)t='';
+function fai(){$('ris').hidden=!posto;if(!posto){$('m').value=$('m2').value='';return}var n=$('n').value.trim()||'La vostra villa',t=$('t').value.replace(/\D/g,'');t=t.replace(/^00/,'');if(t[0]==='0'||(t[0]==='3'&&t.length<=10))t='39'+t;if(t.length<8)t='';
   var u='https://umbra-agency.github.io/lead/luna/#v='+encodeURIComponent(n.replace(/~|\//g,' ').replace(/ /g,'_')).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+'~'+(+posto.la.toFixed(2))+','+(+posto.lo.toFixed(2))+(ma?'m':'')+(t?'~'+t:''),b=bella();
   $('li').textContent=u;$('ap').href=u.replace('https://umbra-agency.github.io/lead/luna/',location.protocol==='file:'?'index.html':'./');
-  $('m').value='Buongiorno, vi lascio una cosa da girare alle coppie che stanno scegliendo la data: la luna di ogni sabato del '+(b?b.y:'')+', calcolata per '+n+'.\n\n'+(b?'La più bella è '+b.t+': '+(b.q>.965?'piena':'quasi piena')+', sorge alle '+b.o+'.\n\n':'')+u+'\n\nÈ gratis e potete usarla quanto volete. Se vi piace, la stessa idea può stare sul vostro sito, sopra le vostre foto.'}
+  var l=posto.n;$('m').value=b?'Buongiorno! Vi abbiamo preparato una cosa per le coppie che stanno scegliendo la data da voi: la luna di ogni sabato del '+b.y+(l?' sopra '+l:'')+'. La più bella è '+b.t+', sorge alle '+b.o+'. Ve la mando qui?':'';
+  $('m2').value='Eccola: '+u+'\nSpostate l’ora e la vedete salire. È gratis, potete girarla alle coppie. Oggi la data ve la chiedono più per telefono o per messaggio?'}
 ['n','t'].forEach(function(i){$(i).oninput=fai});$('p').oninput=function(){cerca()};$('p').onfocus=function(){this.select()};
 function copia(t,b){var o=b.textContent,f=function(){b.textContent='Copiato';setTimeout(function(){b.textContent=o},1500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(f,function(){b.textContent='Tienilo premuto e copialo'});else b.textContent='Tienilo premuto e copialo'}
-$('co').onclick=function(){copia($('li').textContent,this)};$('cm').onclick=function(){copia($('m').value,this)};cerca(1);
+$('co').onclick=function(){copia($('li').textContent,this)};$('cm').onclick=function(){copia($('m').value,this)};$('cm2').onclick=function(){copia($('m2').value,this)};cerca(1);
 })();
 </script>
 </body>
