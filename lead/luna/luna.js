@@ -72,7 +72,8 @@ if(U3)(function(){
  var T=U3.T,sc=U3.scene,cam=U3.camera,cv=$('cv'),re=U3.renderer,R=Math.PI/180;re.toneMapping=T.NoToneMapping;re.outputEncoding=T.LinearEncoding;function col(h){return new T.Color(h)}
  var KC=K.map(function(k){return k.map(function(v,i){return i>0&&i<5?col(v):v})});function mix(i,h){for(var k=0;k<KC.length-2&&h>KC[k+1][0];k++);var a=KC[k],b=KC[k+1],t=U.clamp((h-a[0])/(b[0]-a[0]),0,1);return i===5?U.lerp(a[5],b[5],t):a[i].clone().lerp(b[i],t)}
  /* fino a 13 gradi il cielo è in scala, sopra si stringe perché la luna resti nel quadro */
- function gy(a){return a<13?a:13+Math.min(12,(a-13)*.36)}
+ var ex=0;/* sugli schermi bassi si guarda più in giù: l'orizzonte sale e il testo non copre la luna */
+ function gy(a){return a<13?a:13+Math.min(12-ex*1.5,(a-13)*.36)}
  function dir(az,al,v){var x=az*R;al=gy(al)*R;return v.set(Math.sin(x)*Math.cos(al),Math.sin(al),-Math.cos(x)*Math.cos(al))}
  var Sx={top:{value:col('#fff')},hor:{value:col('#fff')},hof:{value:col('#fff')},deep:{value:col('#fff')},sol:{value:col('#fff')},dir:{value:new T.Vector3()},lun:{value:new T.Vector3()},cl:{value:col('#fff')},ll:{value:0},t:{value:0},luce:{value:1},ref:{value:null},tm:{value:new T.Matrix4()}};
  var UNI='uniform vec3 top,hor,hof,deep,sol,dir,lun,cl;uniform float t,luce,ll;',CIEL='vec3 cielo(vec3 d){float h=clamp(d.y,0.,1.);vec2 a=normalize(d.xz+1e-4),b=normalize(dir.xz+1e-4);float w=pow(dot(a,b)*.5+.5,1.9);vec3 c=mix(mix(hof,hor,w),top,pow(h,.44));float s=max(dot(d,dir),0.);c+=sol*(pow(s,1400.)*.8+pow(s,90.)*.2+pow(s,6.)*.15)*luce;float m=max(dot(d,lun),0.);c+=cl*(pow(m,900.)*.36+pow(m,80.)*.15+pow(m,10.)*.055)*ll;return c;}';
@@ -132,7 +133,7 @@ if(U3)(function(){
   fr.intensity=.16+nt*.3;fr.color.set('#fff3e4').lerp(col('#ffb670'),nt);GL.forEach(function(o,i){o.material.opacity=nt*(.86+.1*Math.sin(t*7+i*2.1))});
   /* si guarda il tramonto, poi la luna; se non c'è, si resta a ovest */
   var mira2=s.al>-3.4||l.al<-6||S.q<.03?s.az:l.az;if(yaw===null)yaw=mira2;if(!tr){mv=Math.max(0,mv-dt);if(!mv)gi*=Math.exp(-dt*1.1)}yaw+=giro(yaw,mira2)*(RM?1:1-Math.exp(-dt*1.9));var a=yaw*R+gi,w=cv.clientWidth,h=cv.clientHeight,tel=w<900||scheda;
-  cam.fov=tel?60:48;cam.aspect=w/h;if(tel)cam.clearViewOffset();else cam.setViewOffset(w,h,-w*.17,0,w,h);cam.updateProjectionMatrix();cam.position.set(0,1.9,0);var gu=(tel?(scheda?-3.4:-4.6):-1.2)*R;mira.set(Math.sin(a)*Math.cos(gu),1.9+Math.sin(gu),-Math.cos(a)*Math.cos(gu));cam.lookAt(mira);G.rotation.y=-a;
+  cam.fov=tel?60:48;cam.aspect=w/h;if(tel)cam.clearViewOffset();else cam.setViewOffset(w,h,-w*.17,0,w,h);cam.updateProjectionMatrix();cam.position.set(0,1.9,0);ex=tel&&!scheda?U.clamp((720-h)/40,0,4):0;var gu=(tel?(scheda?-3.4:-4.6-ex):-1.2)*R;mira.set(Math.sin(a)*Math.cos(gu),1.9+Math.sin(gu),-Math.cos(a)*Math.cos(gu));cam.lookAt(mira);G.rotation.y=-a;
   var az=((a/R)%360+360)%360;if(!scheda){$('bu').textContent=_('verso ','facing ')+verso(az);var fu=Math.abs(giro(az,l.az))>(tel?17:36)&&l.al>0;$('vs').textContent=fu&&s.al<-3.4?(giro(az,l.az)<0?_('‹ la luna è a sinistra','‹ the moon’s to the left'):_('la luna è a destra ›','the moon’s to the right ›')):''}
   RC.projectionMatrix.copy(cam.projectionMatrix);RC.position.set(0,-1.9,0);RC.up.set(0,-1,0);RC.lookAt(mira.x,-mira.y,mira.z);RC.updateMatrixWorld();RC.matrixWorldInverse.copy(RC.matrixWorld).invert();Sx.tm.value.copy(bias).multiply(RC.projectionMatrix).multiply(RC.matrixWorldInverse);
   var ma=!!posto.m;asse.visible=iso.visible=ma;terra.visible=prato.visible=!ma;luc.visible=!ma&&nt>.3&&S.d.getMonth()>3&&S.d.getMonth()<7;acq.visible=ma;
