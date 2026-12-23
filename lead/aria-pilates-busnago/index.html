@@ -69,10 +69,10 @@ p{text-wrap:pretty}
 .reformer .f{stroke-width:1.3}
 .reformer .suolo{stroke:var(--rigab);stroke-width:2;vector-effect:non-scaling-stroke}
 /* regia: il testo entra come un respiro, da sinistra */
-.js .ap-su,.js .ap h1,.js .lead,.js .quando,.js .ap .btn{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
-.js .reformer,.js .fiato{opacity:0;transition:opacity .9s ease .5s}
+.js .ap-su,.js .ap h1,.js .lead,.js .quando,.js .ap .btn{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.2,.7,.2,1)}
+.js .reformer,.js .fiato{opacity:0;transition:opacity .8s ease .3s}
 .js.via .ap-su,.js.via .ap h1,.js.via .lead,.js.via .quando,.js.via .ap .btn{clip-path:inset(-4% -2% -14% -2%)}
-.js.via .ap h1{transition-delay:.2s}.js.via .lead{transition-delay:.38s}.js.via .quando{transition-delay:.52s}.js.via .ap .btn{transition-delay:.62s}
+.js.via .ap h1{transition-delay:.1s}.js.via .lead{transition-delay:.24s}.js.via .quando{transition-delay:.36s}.js.via .ap .btn{transition-delay:.44s}
 .js.via .reformer,.js.via .fiato{opacity:1}
 .js:not(.via) .nome span{opacity:0}
 
@@ -177,7 +177,7 @@ p{text-wrap:pretty}
 
 /* barra in basso */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 20px;background:rgba(19,15,11,.95);color:var(--avorio);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(220,176,118,.35);transform:translateY(115%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.via .barra{transform:none;transition-delay:1.35s}
+.via .barra{transform:none;transition-delay:.85s}
 .via .barra.giu{transform:translateY(115%);transition-delay:0s}
 .barra p{flex:1;min-width:0;font-size:15.5px;line-height:1.25;font-weight:500}
 .barra .btn{flex:none;min-height:52px;padding:0 22px}
@@ -189,10 +189,10 @@ p{text-wrap:pretty}
   .ap-nome{align-self:center;margin-top:0;padding-top:0}
   .fiato{font-size:18px;margin-top:22px}
   .ap-testo{align-self:center;margin-top:0}
-  .ap h1{font-size:clamp(46px,4.6vw,74px)}
+  .ap h1{font-size:clamp(44px,4.3vw,68px)}
   .lead{font-size:20px}
   .ap .btn{display:inline-flex}
-  .reformer{grid-column:1/-1;width:min(100%,900px);margin:0 auto;padding-top:0}
+  .reformer{grid-column:1/-1;width:min(100%,720px);margin:0;padding-top:0}
   .fascia{grid-template-columns:96px minmax(0,1fr);padding:16px 0}
   .f-ora{font-size:34px}
   .f-lez.coppia{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
@@ -418,7 +418,7 @@ var L=$$('#nome span'),FI=$$('#fiato span'),carro=$('#carro'),m1=$('#m1'),m2=$('
 function molla(x1,x2,y){var n=11,s=(x2-x1-12)/n,d='M'+x1+' '+y+'L'+(x1+6)+' '+y;for(var i=0;i<n;i++)d+='L'+(x1+6+s*(i+.5)).toFixed(1)+' '+(y+(i%2?4.5:-4.5));return d+'L'+(x2-6)+' '+y+'L'+x2+' '+y}
 function macchina(c){var x=136+c;carro.setAttribute('transform','translate('+x.toFixed(1)+' 0)');m1.setAttribute('d',molla(102,x,93));m2.setAttribute('d',molla(102,x,100));corda.setAttribute('d','M552 35L'+(x+166).toFixed(1)+' 55')}
 function lettera(i,w,g,ls,o){var s=L[i].style;s.fontVariationSettings='"wdth" '+w.toFixed(1)+',"wght" '+g.toFixed(0);s.letterSpacing=ls.toFixed(3)+'em';if(o!=null)s.opacity=o}
-var CICLO=9600,ESP=5400,APE=1700,T1=APE+450+500,ap=0,vis=true,raf=0,fase=-1,lenti=0,salto=1,quadri=0,ult=0;
+var CICLO=9600,ESP=5400,APE=1500,T1=APE+450+500,ap=0,vis=true,raf=0,fase=-1,lenti=0,salto=1,quadri=0,ult=0;
 function fiato(t){if(t<=0)return 1;var m=t%CICLO;return m<ESP?.5+.5*Math.cos(Math.PI*m/ESP):.5-.5*Math.cos(Math.PI*(m-ESP)/(CICLO-ESP))}
 function parola(i){if(i===fase)return;fase=i;FI[0].classList.toggle('on',i===0);FI[1].classList.toggle('on',i===1)}
 function quadro(now){
@@ -441,7 +441,7 @@ function parti(){
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&vis&&!raf){ult=performance.now();raf=requestAnimationFrame(quadro)}});
 }
 macchina(150);
-if(R.classList.contains('u3d')){addEventListener('umbra:intro-end',function(){setTimeout(parti,250)},{once:true});setTimeout(parti,16000)}else parti();
+if(R.classList.contains('u3d')){addEventListener('umbra:intro-end',function(){setTimeout(parti,120)},{once:true});setTimeout(parti,16000)}else parti();
 })();
 </script>
 </body>
