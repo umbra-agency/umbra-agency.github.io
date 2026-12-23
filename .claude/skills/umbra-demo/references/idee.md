@@ -24,6 +24,7 @@ I link partono da `https://umbra-agency.github.io/`.
 | **Il tempo che passa scorrendo**: anni in un dito | distillerie, cantine, formaggi, restauri | `us/copper-fenn/` | `U.pin`, vetro che piega lo sfondo |
 | **Sposta il sole**: si sceglie l'ora guardando com'è | barche, terrazze, ville, stabilimenti | `us/halyard-and-co/` | mare con riflesso, cielo a orari |
 | **La carta fa i conti**: si toccano le tappe, esce il programma con gli orari | escursioni, barche, tour, NCC | `us/halyard-and-co/#day` | SVG, distanze vere, avviso se si fa tardi |
+| **La meridiana**: si sposta l'ombra su un giorno, e sotto cambiano date e pagamenti | preventivi, consegne, lavori con una scadenza, prenotazioni | `lead/proposta/#esempio` | ombra calcolata, la stessa luce su tutta la pagina |
 | **Lui ti risponde**: a ogni scelta un parere, con la voce del titolare | arredatori, sarti, fioristi, chef | `us/ottoline-moss/` | stanza 3D, regole scritte a mano |
 | **Il garage**: mezzo in 3D, date, preventivo in tre tocchi | noleggi, officine, barche | `lead/supercar/stz-luxury-rent/` | 3D + `B.cal` |
 

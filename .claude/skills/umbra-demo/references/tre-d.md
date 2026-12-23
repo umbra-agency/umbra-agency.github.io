@@ -89,6 +89,17 @@ La finestra è un buco vero nel muro: così il sole cade sul pavimento da solo. 
 
 Una linea fatta girare (`SplineCurve`, 120 × 480 punti) con le scanalature tagliate nel raggio. Piano dell'ombra trasparente (`ShadowMaterial` con il colore scuro della pagina). La camera guarda da sotto in su di 20–25 gradi. Ogni oggetto si mette al centro del suo riquadro HTML lanciando un raggio: le scritte restano testo vero. Senza WebGL gli stessi comandi li disegna il CSS, e funzionano.
 
+## Un oggetto che esce dalla pagina (`lead/proposta/`)
+
+La pagina è il muro: l'oggetto ci sta appeso sopra, senza riquadro intorno.
+
+- Un solo triangolo a tutto schermo con lo shader. Il piano è lo sfondo della pagina: il colore si calcola in JS e va sia nello shader sia in `--muro`, così non si vede dove finisce il disegno.
+- **Proiezione obliqua**, non prospettiva: un punto alto `z` si sposta di `z*(vx,vy)`. Quello che è inciso sul muro resta dritto e nitido, l'oggetto sembra uscire. `vx` che cambia scorrendo dà la profondità.
+- L'ombra di un'asta è una distanza fra due rette (`rs()`): niente mappa delle ombre, e la penombra cresce da sola con la distanza.
+- Le incisioni si disegnano su una tela 2D alla misura vera e si leggono come profondità: la luce radente le scava.
+- **Tutta la pagina prende la stessa luce**: `--tx` è la tangente dell'angolo del sole. Ogni riquadro ha `--h`, la sua altezza dal muro, e `.al` ne fa l'ombra. Quello scelto si alza.
+- Senza WebGL la stessa meridiana è disegnata piatta. Se la scheda grafica non risponde al primo colpo si riprova con una tela nuova: una tela già usata in 2D non torna in 3D.
+
 ## Cambio oggetto
 
 `tr` da 0 a 1; l'oggetto cambia a metà, mentre è di taglio o piccolo. Mai comparire da `scale(0)`: partire da .9 con opacità. Uscita più veloce dell'entrata.
