@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Nives, maestra di sci a Folgarida</title>
-<meta name="description" content="Lezioni private a Folgarida, da soli o in due. Scegli da dove parti e quando: esce la lezione ora per ora, con prezzo e ritrovo.">
-<meta property="og:title" content="Nives, maestra di sci a Folgarida">
-<meta property="og:description" content="La pagina è una pista appena battuta: la si scende, e intanto si trova la lezione giusta.">
-<meta property="og:image" content="https://umbra-agency.github.io/lead/guide/traccia/og.jpg">
+<title>La tua pagina per le lezioni di sci</title>
+<meta name="description" content="Una prova di Umbra: scegli da dove parti e quando, esce la lezione ora per ora con prezzo e ritrovo.">
+<meta property="og:title" content="La tua pagina per le lezioni di sci">
+<meta property="og:site_name" content="Umbra">
+<meta property="og:description" content="Una prova di Umbra: la pista, la lezione ora per ora, i prezzi, il diploma per i bambini.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/guide/traccia/og-lezioni.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#EDEFF2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF7A1A'/%3E%3Cpath d='M9 3c0 9 9 9 9 16s-6 6-6 10M15 3c0 9 9 9 9 16s-6 6-6 10' fill='none' stroke='%2310253F' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -72,6 +76,7 @@ section{position:relative}
 .cima h1{display:contents}
 .nome{display:block;height:clamp(150px,24svh,220px);margin:0 -4px;color:transparent;font-size:120px;line-height:1;overflow:hidden;white-space:nowrap}
 .mest{align-self:end;justify-self:start;max-width:300px;font-size:clamp(38px,10.4vw,46px);line-height:1;margin-top:26px}
+.mest.lungo{font-size:clamp(31px,8.5vw,38px);max-width:334px}
 .sotto{justify-self:start;font-size:19px;line-height:1.38;margin-top:14px;max-width:296px}
 .cima .az{display:grid;gap:4px;margin-top:22px;justify-items:center}
 .cima .az .bt{width:100%}
@@ -267,6 +272,9 @@ legend{font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.012em;mar
 .listino tbody th{padding-top:20px;vertical-align:top}
 .listino td b{display:block;font-weight:800;font-size:33px;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 .listino td small{font-size:14.5px;color:var(--ink2)}
+.listino .mini{padding:12px 0 10px;border-top:1.5px solid #dde5ef;color:var(--ink);font-weight:650}
+.pv{margin-top:12px;text-align:center}
+#notaRit{margin-top:14px}
 .nt{margin-top:24px;display:grid;gap:11px;padding-right:var(--col)}
 
 /* chi è */
@@ -329,6 +337,7 @@ legend{font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.012em;mar
   .cima{padding:92px var(--pad) 34px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;column-gap:48px;max-width:none;touch-action:auto}
   .nome{grid-column:1/-1;height:min(46svh,33vw);margin:0}
   .mest{grid-column:1;grid-row:3;max-width:none;font-size:clamp(46px,5.4vw,82px);margin-top:20px}
+  .mest.lungo{max-width:none;font-size:clamp(42px,4.6vw,70px)}
   .sotto{grid-column:1;grid-row:4;font-size:23px;max-width:25em;margin-top:14px}
   .cima .az{grid-column:2;grid-row:3/5;align-self:end;justify-items:stretch;gap:4px;margin:0}
   .cima .az .lk{justify-content:center}
@@ -559,14 +568,334 @@ const SITO = {
 if(/[?&]esempio=/.test(location.search))document.write('<script src="esempi.js"><\/script>');
 </script>
 <script>
+/* ══════════════════════════════════════════════════════════════════════
+   LOCALITÀ · servono per alba, tramonto, temperature e zona.
+   Una per riga: nome (se in tedesco cambia: it=de) ; altri modi di scriverla ; lat ; lon ; quota del ritrovo ; zona ; «dove» in italiano se non è «a …» ; gradi in più o in meno (conche fredde)
+   Le coordinate delle località più grandi vengono dalle schede di noleggi e scuole; la quota è quella plausibile del campo scuola.
+   ══════════════════════════════════════════════════════════════════════ */
+var ZONE={av:"Alta Valtellina|Upper Valtellina|Oberes Veltlin",va:"Valtellina|Valtellina|Veltlin",vm:"Valmalenco|Valmalenco|Valmalenco",vs:"Valle Spluga|Valle Spluga|Valle Spluga",vc:"Alta Valle Camonica|Upper Val Camonica|Oberes Val Camonica",cm:"Valle Camonica|Val Camonica|Val Camonica",ad:"Adamello|Adamello|Adamello",vt:"Val Trompia|Val Trompia|Val Trompia",sc:"Val di Scalve|Val di Scalve|Val di Scalve",pr:"Presolana|Presolana|Presolana",se:"Val Seriana|Val Seriana|Val Seriana",br:"Val Brembana|Val Brembana|Val Brembana",sa:"Valsassina|Valsassina|Valsassina",
+ch:"Val Chisone|Val Chisone|Val Chisone",su:"Alta Val di Susa|Upper Susa Valley|Oberes Susatal",ge:"Val Germanasca|Val Germanasca|Val Germanasca",po:"Valle Po|Po Valley, Monviso|Valle Po, Monviso",vv:"Val Varaita|Val Varaita|Val Varaita",mm:"Alpi Marittime|Maritime Alps|Seealpen",mo:"Alpi Liguri|Ligurian Alps|Ligurische Alpen",vl:"Valsesia|Valsesia|Valsesia",bi:"Alpi Biellesi|Biella Alps|Bielleser Alpen",an:"Valle Anzasca|Valle Anzasca|Valle Anzasca",os:"Val d'Ossola|Ossola Valley|Ossolatal",fo:"Val Formazza|Val Formazza|Pomatt",vi:"Val Vigezzo|Val Vigezzo|Val Vigezzo",lm:"Lago Maggiore|Lake Maggiore|Lago Maggiore",
+mb:"Monte Bianco|Mont Blanc|Montblanc",ao:"Valle d'Aosta|Aosta Valley|Aostatal",ct:"Cervino|Matterhorn|Matterhorn",ay:"Val d'Ayas|Ayas Valley|Ayastal",ly:"Valle del Lys|Lys Valley|Lystal",gp:"Gran Paradiso|Gran Paradiso|Gran Paradiso",gb:"Gran San Bernardo|Great St Bernard|Großer St. Bernhard",
+db:"Dolomiti di Brenta|Brenta Dolomites|Brenta-Dolomiten",so:"Val di Sole|Val di Sole|Val di Sole",re:"Val Rendena|Val Rendena|Val Rendena",pa:"Paganella|Paganella|Paganella",tn:"Trentino|Trentino|Trentino",ci:"Alpe Cimbra|Alpe Cimbra|Alpe Cimbra",ba:"Monte Baldo|Monte Baldo|Monte Baldo",pm:"Pale di San Martino|Pale di San Martino|Palagruppe",fa:"Val di Fassa|Val di Fassa|Fassatal",fi:"Val di Fiemme|Val di Fiemme|Fleimstal",lg:"Lagorai|Lagorai|Lagorai",
+ga:"Val Gardena|Val Gardena|Gröden",si:"Altopiano dello Sciliar|Schlern plateau|Schlerngebiet",ab:"Alta Badia|Alta Badia|Alta Badia",pc:"Plan de Corones|Kronplatz|Kronplatz",pu:"Val Pusteria|Puster Valley|Pustertal",st:"Dolomiti di Sesto|Sexten Dolomites|Sextner Dolomiten",au:"Valle Aurina|Ahrntal|Ahrntal",aa:"Alto Adige|South Tyrol|Südtirol",is:"Valle Isarco|Eisack Valley|Eisacktal",ai:"Alta Val d'Isarco|Upper Eisack Valley|Wipptal",eg:"Val d'Ega|Eggental|Eggental",me:"Burgraviato|Merano area|Meraner Land",ps:"Val Passiria|Passeier Valley|Passeiertal",vn:"Val Venosta|Vinschgau|Vinschgau",
+am:"Dolomiti Ampezzane|Ampezzo Dolomites|Ampezzaner Dolomiten",ca:"Cadore|Cadore|Cadore",co:"Comelico|Comelico|Comelico",cr:"Alpi Carniche|Carnic Alps|Karnische Alpen",ag:"Agordino|Agordino|Agordino",be:"Dolomiti bellunesi|Belluno Dolomites|Belluneser Dolomiten",mr:"Marmolada|Marmolada|Marmolada",s7:"Altopiano dei Sette Comuni|Asiago plateau|Hochebene von Asiago",pv:"Prealpi vicentine|Vicenza Prealps|Vizentiner Voralpen",pd:"Piccole Dolomiti|Little Dolomites|Kleine Dolomiten",le:"Lessinia|Lessinia|Lessinien",df:"Dolomiti Friulane|Friulian Dolomites|Friauler Dolomiten",cn:"Carnia|Carnia|Karnien",gi:"Alpi Giulie|Julian Alps|Julische Alpen",
+at:"Appennino toscano|Tuscan Apennines|Toskanischer Apennin",mn:"Appennino modenese|Modena Apennines|Modeneser Apennin",bo:"Appennino bolognese|Bologna Apennines|Bologneser Apennin",rg:"Appennino reggiano|Reggio Apennines|Apennin bei Reggio Emilia",pp:"Appennino parmense|Parma Apennines|Apennin bei Parma",to:"Toscana|Tuscany|Toskana",sb:"Monti Sibillini|Sibillini Mountains|Sibillinische Berge",rt:"Monti Reatini|Reatini Mountains|Reatiner Berge",sm:"Monti Simbruini|Simbruini Mountains|Simbruiner Berge",er:"Monti Ernici|Ernici Mountains|Hernikerberge",ro:"Altopiano delle Rocche|Rocche plateau|Rocche-Hochebene",gs:"Gran Sasso|Gran Sasso|Gran Sasso",ma:"Maiella|Maiella|Maiella",as:"Alto Sangro|Alto Sangro|Alto Sangro",mz:"Marsica|Marsica|Marsica",ml:"Alto Molise|Upper Molise|Oberes Molise",mt:"Matese|Matese|Matese",ir:"Irpinia|Irpinia|Irpinien",sl:"Sila|Sila|Sila",ap:"Aspromonte|Aspromonte|Aspromonte",et:"Etna|Mount Etna|Ätna",md:"Madonie|Madonie|Madonie",gn:"Gennargentu|Gennargentu|Gennargentu",do:"Dolomiti|Dolomites|Dolomiten",lo:"Lombardia|Lombardy|Lombardei",ve:"Veneto|Veneto|Venetien",pi:"Piemonte|Piedmont|Piemont",az:"Abruzzo|Abruzzo|Abruzzen",sc2:"Sicilia|Sicily|Sizilien"};
+var LOCALITA=`Livigno;;46.537;10.137;1816;av;;-4
+Bormio;san nicolo valfurva,valdisotto;46.463;10.374;1225;av
+Santa Caterina Valfurva;santa caterina,valfurva,sant antonio valfurva;46.411;10.496;1740;av;;-2
+Valdidentro;isolaccia;46.489;10.295;1350;av
+Aprica;;46.153;10.154;1180;va;ad Aprica
+Chiesa in Valmalenco;chiesa valmalenco;46.27;9.85;2010;vm
+Lanzada;;46.27;9.87;2010;vm
+Valmalenco;;46.27;9.86;2010;va;in Valmalenco
+Valtellina;;46.17;10.0;1500;lo;in Valtellina
+Madesimo;;46.436;9.358;1550;vs
+Campodolcino;motta campodolcino;46.402;9.353;1720;vs
+Ponte di Legno;;46.259;10.51;1260;vc
+Passo Tonale=Tonalepass;tonale,passo del tonale,passo del tonale vermiglio,vermiglio;46.259;10.584;1885;ad;al Passo Tonale;-1
+Temù;temu;46.248;10.468;1155;vc
+Borno;;45.945;10.199;1000;cm
+Montecampione;artogne;45.827;10.188;1780;cm
+Passo Maniva;maniva,bagolino,collio;45.83;10.388;1665;vt;al Passo Maniva
+Colere;polzone;45.974;10.084;1570;sc
+Schilpario;campelli;46.01;10.155;1130;sc
+Castione della Presolana;passo della presolana,presolana,bratto;45.908;10.035;1290;pr
+Monte Pora;;45.889;10.087;1500;pr;al Monte Pora
+Gromo;spiazzi di gromo,spiazzi,gandellino;45.956;9.975;1200;se
+Lizzola;valbondione,bondione;46.02;10.03;1256;se
+Foppolo;;46.042;9.757;1650;br
+Carona;;46.02;9.78;1110;br
+Valtorta;;45.975;9.535;1390;br
+Piani di Bobbio;bobbio;45.961;9.489;1660;sa;ai Piani di Bobbio
+Barzio;;45.945;9.466;1660;sa
+Pescegallo;gerola alta,ornica;46.045;9.567;1454;va
+Sestriere;sestriere borgata,borgata;44.958;6.881;2035;ch
+Pragelato;;45.017;6.94;1600;ch
+Sauze d'Oulx;sauze d oulx,sauze,sportinia;45.027;6.859;1700;su
+Bardonecchia;;45.078;6.703;1312;su
+Claviere;;44.939;6.751;1760;su
+Cesana Torinese;cesana,san sicario,sansicario;44.953;6.793;1700;su
+Prali;;44.888;7.049;1450;ge
+Crissolo;;44.7;7.157;1333;po
+Pontechianale;;44.62;7.027;1614;vv
+Limone Piemonte;limone;44.201;7.577;1400;mm
+Prato Nevoso;frabosa sottana;44.254;7.781;1500;mo
+Artesina;;44.247;7.758;1300;mo;ad Artesina
+Frabosa Soprana;;44.287;7.807;1000;mo
+San Giacomo di Roburent;roburent,cardini;44.275;7.887;1010;mo
+Alagna Valsesia;alagna;45.854;7.936;1212;vl;ad Alagna Valsesia
+Alpe di Mera;mera,scopello,scopa;45.79;8.07;1570;vl;all'Alpe di Mera
+Bielmonte;oasi zegna,trivero;45.66;8.09;1500;bi
+Oropa;;45.63;7.97;1200;bi;ad Oropa
+Macugnaga;staffa;45.969;7.966;1327;an
+Domobianca;domodossola;46.11;8.24;1100;os
+San Domenico di Varzo;san domenico,varzo,trasquera,san domenico varzo;46.25;8.193;1420;os
+Formazza;riale,val formazza;46.376;8.426;1280;fo
+Santa Maria Maggiore;val vigezzo,piana di vigezzo,craveggia;46.14;8.46;1720;vi
+Mottarone;stresa,gignese,omegna;45.88;8.451;1385;lm;al Mottarone
+Courmayeur;plan checrouit,checrouit,val ferret;45.791;6.969;1700;mb
+La Thuile;;45.712;6.948;1450;mb
+Pila;gressan,charvensod,pila aosta;45.688;7.311;1800;ao
+Breuil-Cervinia;cervinia,breuil,breuil cervinia,paquier;45.936;7.631;2050;ct
+Valtournenche;;45.883;7.622;1530;ct
+Torgnon;mongnod,chantorne;45.803;7.569;1800;ct
+Chamois;;45.838;7.62;1815;ct
+Champoluc;;45.837;7.731;1570;ay
+Antagnod;;45.82;7.69;1710;ay;ad Antagnod
+Ayas;;45.82;7.7;1710;ay;ad Ayas
+Brusson;;45.757;7.72;1340;ay
+Gressoney;monterosa,monterosa ski,gressoney monte rosa;45.8;7.822;1630;ly
+Gressoney-La-Trinité;gressoney la trinite;45.83;7.822;1630;ly
+Gressoney-Saint-Jean;gressoney saint jean,gressoney st jean,weissmatten;45.777;7.824;1385;ly
+Cogne;;45.608;7.355;1534;gp;;-1
+Champorcher;chardonney;45.62;7.62;1450;ao
+Crévacol;crevacol,saint rhemy en bosses,saint rhemy;45.834;7.18;1650;gb
+Valle d'Aosta;val d aosta,aosta;45.73;7.32;1600;ao;in Valle d'Aosta
+Folgarida;dimaro,dimaro folgarida;46.298;10.868;1860;db
+Marilleva;mezzana,marilleva 1400;46.303;10.804;1400;so
+Commezzadura;daolasa;46.323;10.84;2040;so
+Val di Sole;;46.31;10.8;1500;tn;in Val di Sole
+Pejo;peio,peio fonti,cogolo,val di pejo,val di peio;46.356;10.663;1400;so
+Madonna di Campiglio;campiglio,campo carlo magno;46.232;10.827;1650;db
+Pinzolo;prodont,pra rodont;46.161;10.766;1530;re
+Andalo;;46.163;11.005;1040;pa;ad Andalo
+Fai della Paganella;fai,santel;46.178;11.07;1030;pa
+Molveno;pradel;46.142;10.963;1350;pa
+Paganella;;46.16;11.02;1040;tn;in Paganella
+Monte Bondone;bondone,viote,vason,garniga nuova;46.039;11.058;1500;tn;sul Monte Bondone
+Folgaria;costa di folgaria,fondo grande;45.915;11.17;1300;ci
+Lavarone;;45.935;11.27;1170;ci
+Luserna;lusern,millegrobbe;45.92;11.32;1420;ci
+Alpe Cimbra;;45.92;11.2;1300;tn;all'Alpe Cimbra
+Brentonico;polsa,san valentino di brentonico,polsa san valentino;45.783;10.941;1240;ba
+San Martino di Castrozza;san martino,primiero,siror;46.263;11.799;1450;pm
+Passo Rolle;;46.297;11.787;1980;pm;al Passo Rolle
+Canazei;belvedere canazei,alba di canazei;46.474;11.773;1465;fa
+Campitello di Fassa;campitello;46.476;11.741;1445;fa
+Pozza di Fassa;san giovanni di fassa,pozza;46.428;11.692;1320;fa
+Vigo di Fassa;ciampedie;46.419;11.673;2000;fa
+Moena;;46.377;11.66;1380;fa
+Passo San Pellegrino;san pellegrino;46.378;11.785;1918;fa;al Passo San Pellegrino
+Val di Fassa=Fassatal;fassa;46.43;11.69;1400;do;in Val di Fassa
+Predazzo;gardone,latemar;46.313;11.6;1650;fi
+Cavalese;alpe cermis,cermis;46.29;11.46;1280;fi
+Tesero;pampeago,alpe di pampeago,panchia,ziano di fiemme;46.34;11.54;1750;fi
+Bellamonte;;46.31;11.66;1380;fi
+Passo Lavazè;lavaze,passo lavaze,varena;46.357;11.495;1808;fi;al Passo Lavazè
+Passo Oclini=Jochgrimm;oclini,jochgrimm;46.345;11.455;1990;fi;al Passo Oclini
+Val di Fiemme=Fleimstal;fiemme;46.31;11.55;1300;do;in Val di Fiemme
+Passo Brocon;brocon,castello tesino;46.118;11.69;1616;lg;al Passo Brocon
+Ortisei=St. Ulrich;st ulrich,urtijei,sankt ulrich;46.574;11.672;1240;ga;ad Ortisei
+Selva di Val Gardena=Wolkenstein;selva,wolkenstein,selva val gardena,selva gardena;46.556;11.759;1570;ga
+Santa Cristina Valgardena=St. Christina;santa cristina,santa cristina val gardena,st christina,monte pana;46.559;11.72;1630;ga
+Val Gardena=Gröden;gardena,groden,groeden;46.56;11.72;1550;do;in Val Gardena
+Alpe di Siusi=Seiser Alm;seiser alm,compatsch;46.543;11.632;1850;si;all'Alpe di Siusi;;auf der Seiser Alm
+Siusi allo Sciliar=Seis am Schlern;siusi,seis;46.545;11.563;1850;si
+Castelrotto=Kastelruth;kastelruth;46.567;11.561;1850;si
+Corvara in Badia=Corvara;corvara;46.55;11.873;1570;ab
+Colfosco=Kolfuschg;kolfuschg;46.553;11.857;1645;ab
+La Villa=Stern;la villa in badia,stern,la ila;46.586;11.901;1430;ab
+San Cassiano=St. Kassian;st kassian;46.57;11.93;1540;ab
+Badia=Abtei;abtei,pedraces,badia pedraces;46.61;11.895;1325;ab
+Alta Badia;;46.56;11.89;1550;do;in Alta Badia
+San Vigilio di Marebbe=St. Vigil;san vigilio,st vigil,marebbe,al plan;46.699;11.931;1200;pc
+Brunico=Bruneck;bruneck,riscone,reischach,brunico riscone;46.771;11.942;940;pc
+Plan de Corones=Kronplatz;kronplatz;46.74;11.95;1000;pu;a Plan de Corones;;am Kronplatz
+Valdaora=Olang;olang,valdaora di sotto;46.757;12.03;1180;pc
+San Candido=Innichen;innichen,baranci;46.731;12.28;1175;pu;;-2
+Sesto=Sexten;sexten,sesto pusteria,moso;46.7;12.35;1310;st
+Dobbiaco=Toblach;toblach;46.73;12.22;1250;pu;;-2
+Val Pusteria=Pustertal;alta pusteria,pustertal,hochpustertal;46.75;12.1;1100;aa;in Val Pusteria;;im Pustertal
+Valle Aurina=Ahrntal;ahrntal,klausberg,cadipietra,steinhaus,san giovanni valle aurina;46.99;11.99;1055;aa;in Valle Aurina;;im Ahrntal
+Campo Tures=Sand in Taufers;sand in taufers,speikboden;46.92;11.955;1960;au
+Riva di Tures=Rein in Taufers;rein in taufers,rein;46.945;12.07;1600;au
+Rio Pusteria=Mühlbach;muhlbach,gitschberg,maranza,meransen;46.8;11.67;1414;is
+Valles=Vals;jochtal,vals;46.84;11.63;1355;is
+Bressanone=Brixen;brixen,plose,sant andrea bressanone;46.7;11.7;2050;is
+Racines=Ratschings;ratschings,racines giovo;46.88;11.38;1300;ai
+Vipiteno=Sterzing;sterzing,monte cavallo;46.897;11.433;950;ai
+Colle Isarco=Gossensass;gossensass,ladurns,brennero;46.94;11.44;1130;ai
+Obereggen;ega;46.38;11.53;1550;eg;ad Obereggen
+Carezza=Karersee;karersee,passo costalunga;46.408;11.591;1620;eg
+Nova Levante=Welschnofen;welschnofen;46.43;11.54;1190;eg
+Merano 2000=Meran 2000;meran 2000,avelengo,hafling,falzeben;46.671;11.242;1900;me
+Val d'Ultimo=Ultental;ultental,santa valburga,schwemmalm;46.55;11.0;1150;me;in Val d'Ultimo;;im Ultental
+Plan=Pfelders;pfelders,plan in passiria;46.795;11.085;1630;ps
+Solda=Sulden;sulden,solda all ortles;46.524;10.59;1900;vn;;;in Sulden
+Trafoi;;46.55;10.505;1570;vn
+Resia=Reschen;reschen,belpiano,schoneben,san valentino alla muta;46.83;10.51;1490;vn
+Malles=Mals;mals,watles,burgusio;46.7;10.51;1750;vn
+Val Senales=Schnalstal;schnalstal,maso corto,kurzras,senales;46.757;10.784;2010;vn;in Val Senales;;im Schnalstal
+Val Sarentino=Sarntal;sarentino,sarntal,reinswald,san martino in sarentino;46.68;11.41;1570;aa;in Val Sarentino;;im Sarntal
+Renon=Ritten;ritten,corno del renon,rittner horn;46.6;11.45;1530;aa;sul Renon;;am Ritten
+Alto Adige=Südtirol;sudtirol,suedtirol;46.65;11.6;1500;do;in Alto Adige
+Cortina d'Ampezzo;cortina,cortina d ampezzo,socrepes,faloria;46.538;12.135;1250;am
+Misurina;;46.583;12.254;1756;ca
+Auronzo di Cadore;auronzo;46.555;12.44;870;ca;ad Auronzo di Cadore
+San Vito di Cadore;san vito;46.46;12.205;1011;ca
+Padola;comelico superiore,comelico;46.6;12.48;1215;co
+Cadore;;46.45;12.35;1000;do;in Cadore
+Sappada;;46.566;12.685;1250;cr
+Alleghe;;46.406;12.023;1470;ag;ad Alleghe
+Val di Zoldo;zoldo,pecol,palafavera,fusine,zoldo alto;46.393;12.101;1450;be;in Val di Zoldo
+Falcade;falcade alto,pie falcade,piè falcade;46.355;11.871;1150;ag
+Arabba;;46.498;11.874;1600;be;ad Arabba
+Rocca Pietore;malga ciapela,marmolada;46.435;11.98;1450;mr
+Livinallongo del Col di Lana;livinallongo;46.48;11.95;1470;be
+Nevegal;nevegal belluno,belluno;46.09;12.29;1050;be;al Nevegal
+Asiago;;45.875;11.51;1050;s7;ad Asiago;-2
+Gallio;melette,le melette,campomulo,campomuletto;45.896;11.564;1400;s7;;-2
+Roana;canove,canove di roana,mezzaselva,verena,san pietro valdastico;45.875;11.46;1100;s7;;-2
+Val Formica;cima larici,larici,novaledo;45.96;11.43;1650;s7;in Val Formica
+Tonezza del Cimone;tonezza,lastebasse,fiorentini;45.89;11.29;1400;pv
+Recoaro Mille;recoaro,recoaro terme;45.69;11.2;1000;pd
+Bosco Chiesanuova;malga san giorgio,san giorgio,alta lessinia;45.69;11.06;1500;le
+Piancavallo;aviano,budoia;46.108;12.517;1280;df
+Ravascletto;;46.517;12.937;950;cn
+Zoncolan;sutrio,ravascletto zoncolan;46.5;12.93;1750;cn;sullo Zoncolan
+Forni di Sopra;;46.42;12.58;900;df
+Sauris;;46.466;12.71;1300;cn
+Tarvisio;;46.505;13.565;750;gi
+Sella Nevea;;46.388;13.474;1190;gi
+Abetone;abetone cutigliano;44.144;10.657;1388;at;all'Abetone
+Val di Luce;;44.13;10.63;1500;at;in Val di Luce
+Cutigliano;doganaccia;44.11;10.77;1540;at
+Sestola;passo del lupo;44.23;10.77;1550;mn
+Monte Cimone;cimone,cimone sestola,montecreto,riolunato,le polle;44.215;10.719;1450;mn;sul Monte Cimone
+Fanano;cimoncino,fanano cimoncino;44.21;10.79;1500;mn
+Piane di Mocogno;lama mocogno;44.28;10.66;1300;mn;alle Piane di Mocogno
+Corno alle Scale;lizzano in belvedere,vidiciatico;44.129;10.814;1470;bo;al Corno alle Scale
+Cerreto Laghi;cerreto,collagna,ventasso;44.298;10.243;1350;rg
+Schia;monte caio;44.475;10.205;1245;pp
+Monte Amiata;amiata,abbadia san salvatore;42.89;11.62;1650;to;sul Monte Amiata
+Ussita;frontignano,frontignano di ussita;42.93;13.12;1340;sb;ad Ussita
+Bolognola;pintura di bolognola;42.99;13.23;1310;sb
+Sarnano;sassotetto,santa maria maddalena;43.01;13.24;1300;sb
+Terminillo;monte terminillo,leonessa,rieti;42.458;12.976;1620;rt;al Terminillo
+Campo Staffi;filettino;41.92;13.32;1750;sm
+Livata;monte livata,subiaco;41.935;13.15;1400;sm
+Campocatino;guarcino;41.83;13.33;1800;er
+Ovindoli;monte magnola,magnola;42.145;13.497;1410;ro;ad Ovindoli
+Campo Felice;rocca di cambio,rocca di mezzo;42.213;13.457;1410;ro
+Campo Imperatore;gran sasso,assergi,fonte cerreto;42.44;13.56;2125;gs
+Prati di Tivo;pietracamela;42.5;13.56;1450;gs;ai Prati di Tivo
+Passo Lanciano;majelletta,maielletta,pretoro;42.18;14.1;1310;ma;al Passo Lanciano
+Roccaraso;aremogna,pizzalto,castel di sangro,roccaraso aremogna;41.846;14.076;1500;as
+Rivisondoli;monte pratello,montepratello;41.866;14.055;1370;as
+Pescocostanzo;vallefura;41.888;14.066;1395;as
+Pescasseroli;;41.815;13.764;1250;mz
+Scanno;passo godi;41.88;13.88;1600;az
+Capracotta;prato gentile;41.834;14.265;1420;ml
+Campitello Matese;matese,san massimo;41.46;14.39;1430;mt
+Laceno;lago laceno,bagnoli irpino;40.8;15.1;1100;ir;al Laceno
+Camigliatello Silano;camigliatello,celico,spezzano della sila;39.332;16.447;1350;sl
+Lorica;;39.24;16.51;1400;sl
+Gambarie;gambarie d aspromonte;38.166;15.837;1310;ap
+Nicolosi;etna sud,rifugio sapienza,etna nicolosi;37.7;15.0;1910;et
+Linguaglossa;etna nord,piano provenzana,milo;37.797;15.04;1800;et
+Etna=Ätna;monte etna;37.75;15.0;1850;sc2;sull'Etna;;am Ätna
+Piano Battaglia;petralia sottana;37.88;14.03;1600;md;a Piano Battaglia
+Fonni;bruncu spina;40.03;9.3;1570;gn
+Lagorai;;46.2;11.55;1600;tn;sul Lagorai
+Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den Dolomiten`;
+
+/* ══════════════════════════════════════════════════════════════════════
+   LA PAGINA SU MISURA DAL LINK
+   ?n=Luca+Bianchi&l=Livigno&g=m
+     n  nome che si preme nella neve e nei testi        l  località
+     g  m maestro, f maestra (se manca: testi neutri)   s=1 scuola   b=1 snowboard
+     lang  it, en, de
+   I parametri sono solo testo: restano lettere, cifre e pochi segni, al massimo 40 caratteri.
+   Senza parametri la pagina resta quella di Nives a Folgarida.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+  var q;try{q=new URLSearchParams(location.search)}catch(e){return}
+  if(!['n','l','g','s','b'].some(function(k){return q.has(k)}))return;
+  function si(k){var v=q.get(k);return v!==null&&v!=='0'&&v!=='no'}
+  /* testo pulito: i separatori diventano «|», tutto quello che non è scrittura sparisce */
+  function puro(k){var v=(q.get(k)||'').normalize('NFC').slice(0,140);
+    return v.replace(/[\u2018\u2019\u02BC`\u00B4]/g,"'").replace(/\.{2,}|\u2026/g,' ').replace(/\s+[-\u2013\u2014]+\s*|\s*[-\u2013\u2014]+\s+|[|\/\u2022\u00B7:,;()\[\]\u2013\u2014]/g,' | ').replace(/[^\p{L}\p{M}\p{N} '.&+|-]/gu,' ').replace(/ {2,}/g,' ').trim()}
+  function taglia(s){s=s.trim();if(s.length<=40)return s;var p=s.slice(0,41),i=p.lastIndexOf(' ');return (i>12?p.slice(0,i):s.slice(0,40)).replace(/\s+(?:di|da|del|della|e|&|a|in|de|d')$/i,'').trim()}
+  function norma(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim()}
+  /* TUTTO MAIUSCOLO o tutto minuscolo: si rimettono le iniziali */
+  function iniziali(s,cosa){if(/^\S+\.\S{2,}$/.test(s)||cosa&&/^\S{1,4}$/.test(s))return s;var l=s.replace(/[^\p{L}]/gu,'');if(cosa&&l!==l.toUpperCase()){s=s.replace(/(^|[^\p{L}'])(\p{Lu})(\p{Lu}{4,})(?!\p{L})/gu,function(m,a,b,c){return a+b+c.toLowerCase()});l=s.replace(/[^\p{L}]/gu,'')}if(l.length<3||(l!==l.toUpperCase()&&l.slice(1)!==l.slice(1).toLowerCase())||l.slice(1)===l.slice(1).toLowerCase()&&l[0]!==l[0].toLowerCase()&&!/ /.test(s))return s;
+    s=s.toLowerCase().replace(/(^|[\s'.&-])(\p{L})/gu,function(m,a,b){return a+b.toUpperCase()});return cosa?s.replace(/ (Di|Del|Della|Dei|Degli|Delle|Da|E|In|A|Al|Von|Im|Und)(?= )/g,function(m){return m.toLowerCase()}).replace(/ D'/g," d'"):s}
+
+  /* ——— dove ——— */
+  var luogo=puro('l').split(' | '),L=null,LT='';
+  (function(){if(!luogo[0])return;var righe=LOCALITA.split('\n').map(function(r){var p=r.split(';'),n=p[0].split('=');return{it:n[0],de:n[1]||n[0],k:[norma(n[0])].concat((p[1]||'').split(',').map(norma),n[1]?[norma(n[1])]:[]).filter(Boolean),la:+p[2],lo:+p[3],q:+p[4],z:p[5],dove:p[6]||'',f:+p[7]||0,dd:p[8]||''}});
+    function cerca(x){x=norma(x).replace(/^(?:s|san|santa|st|sankt)\s(?=\w)/,function(m){return m});var v=[x];if(/^s /.test(x))v=[x.replace(/^s /,'san '),x.replace(/^s /,'santa '),x.replace(/^s /,'sant ')];
+      for(var i=0;i<v.length;i++)for(var j=0;j<righe.length;j++)if(righe[j].k.indexOf(v[i])>=0)return righe[j];
+      /* «Cortina d'Ampezzo Faloria», «Livigno centro»: vale la località con cui comincia */
+      var m=null;righe.forEach(function(r){r.k.forEach(function(k){if(k.length>4&&(x.indexOf(k+' ')===0||k.indexOf(x+' ')===0&&x.length>4)&&(!m||k.length>m.n))m={n:k.length,r:r}})});return m&&m.r}
+    for(var i=0;i<luogo.length&&!L;i++){if(/^[A-Z]{2}$/.test(luogo[i]))continue;luogo[i].split(/ e (?=\p{Lu})/u).some(function(x){return L=cerca(x)})}
+    LT=L?L.it:taglia(iniziali(luogo[0],true))})();
+  function regola(s){return /^(?:Lombardia|Piemonte|Veneto|Trentino|Abruzzo|Friuli|Toscana|Lazio|Sicilia|Calabria|Molise|Umbria|Liguria|Campania|Basilicata|Sardegna|Emilia|Romagna)$/.test(s)?'in '+s:s==='Alpi'?'sulle Alpi':/^(Val|Valle|Alta|Alto) /.test(s)?'in '+s:/^(Passo|Monte|Colle|Corno|Lago) /.test(s)?'al '+s:/^Alpe /.test(s)?"all'"+s:/^(Piani|Prati) /.test(s)?'ai '+s:/^A/.test(s)?'ad '+s:'a '+s}
+  function inglese(s){return(/^(Passo|Monte|Piani|Prati|Alpe|Corno|Piano|Campo) /.test(s)?'at ':/^Dolomiti$/.test(s)?'in the ':'in ')+(s==='Dolomiti'?'Dolomites':s)}
+  function tedesco(s){return(/^(Passo|Monte|Corno) /.test(s)?'am ':'in ')+s}
+
+  /* ——— chi ——— */
+  var scuola=si('s'),n=puro('n'),nome='',grandi=[],breve='',soloLuogo=false;
+  function santi(x){return norma(x).replace(/^(?:s|santa|sant|st|sankt) /,'san ')}
+  var chiavi=LT?[santi(LT)].concat(L&&L.de!==L.it?[santi(L.de)]:[]):[];chiavi.slice().forEach(function(k){var a=k.split(' ')[0];if(a!==k&&a.length>4&&a!=='passo'&&a!=='monte'&&a!=='valle'&&a!=='piani')chiavi.push(a)});
+  var posti={};LOCALITA.split('\n').forEach(function(r){var p=r.split(';');p[0].split('=').concat((p[1]||'').split(',')).forEach(function(k){if(k)posti[santi(k)]=1})});
+  function eLuogo(s){return chiavi.indexOf(santi(s))>=0}
+  if(n&&!scuola){
+    var MESTIERE=/\b(?:maestr[oaie]|istruttore|istruttrice|insegnante|guida)\b(?:\s+(?:di|da|del|sci|ski|snowboard|telemark|fondo|alpino|nordico|freelance|e|&)\b)*|\b(?:ski|snowboard|sci)\s*(?:&\s*snowboard\s*)?(?:instructor|teacher|coach|guide|lessons?)\b|\b(?:ski|snowboard|langlauf)lehrer(?:in)?\b|\blezioni(?:\s+(?:di|private|sci|snowboard))*/gi;
+    var pezzi=n.split(/ ?\| ?/).map(function(s){return s.replace(MESTIERE,' ').replace(/[&+|]/g,' ').replace(/\s+/g,' ').replace(/^[\s.'-]+|[\s'-]+$/g,'')}).filter(function(s){return /\p{L}{2}/u.test(s)&&!eLuogo(s)&&!posti[santi(s.replace(/^(?:a|in|ad) /i,''))]&&!/whatsapp|noleggio|presso|prenota|\bapp\b/i.test(s)});
+    var senza=!pezzi[0];nome=pezzi[0]||n.replace(/ ?\| ?/g,' ');var t0=nome.split(' ');if(t0.length>2&&eLuogo(t0[0]))nome=t0.slice(1).join(' ');
+    nome=taglia(iniziali(nome));
+    if(nome){var w=nome.split(' '),k=1;if(w.length>2&&/^(gian|pier|piero|maria|anna|rosa|carlo|giovanni|marco|luigi|hans|karl|franz|jean|anne)$/i.test(w[0])&&/^(luca|paolo|carlo|marco|franco|piero|pietro|mario|maria|grazia|teresa|rosa|chiara|laura|paola|alberto|battista|antonio|giacomo|peter|josef|jörg|marie|pierre|luc)$/i.test(w[1]))k=2;
+      breve=senza?'':w.slice(0,k).join(' ');grandi=senza?[LT||nome]:[nome,breve]}
+  }else if(n){
+    var GEN=/^(?:ski|sci|snow|snowboard|snowboarding|school|scuola|academy|club|team|center|centro|fondo|lessons|lezioni|di|e|the|italiana|asilo|neve|noleggio)$/,
+      A=/\b(?:associazione\s+)?scuol[ae](?:\s+e\s+noleggio)?(?:\s+(?:italiana|nazionale))?(?:\s+(?:di|dello))?(?:\s*(?:sci|ski|snowboard|snow))?(?:\s*(?:&|\+|-|\be\b)\s*(?:di\s+)?(?:snowboard|snow|sci|telemark)\b)*(?:\s+(?:di\s+)?fondo\b|\s+nordico\b)?/gi,
+      B=/\b(?:ski\s*(?:&|\+|and|und|e)?\s*(?:snowboard|snow|board)?\s*-?school|skischool|skischule|ski\s+schule|langlauf\s*skischule|langlaufzentrum|snowboard\s+school|snowboardschule)\b/gi,
+      M=/\b(?:associazione\s+)?maestri\s+(?:di\s+)?sci\b/gi,C=/\bitaly$|\b(?:a\.?s\.?d|s\.?n\.?c|s\.?r\.?l|official|infopoint|fisi|amsi)\b\.?/gi;
+    function lucida(s){return s.replace(/^[\s.&+'-]+|[\s&+'-]+$/g,'').replace(/^(?:di|e|a|in|dello|della|del)\s+/i,'').replace(/\s+(?:di|e|a|in|&)$/i,'').replace(/\s{2,}/g,' ').trim()}
+    function generico(s){return norma(s).split(' ').every(function(x){return!x||GEN.test(x)})}
+    var parti=n.split(/ ?\| ?/).filter(Boolean),corto='',tutto='';
+    for(var i=0;i<parti.length&&!corto;i++){var p=parti[i],s=lucida(p.replace(C,' ').replace(M,' ').replace(A,' ')),s2=lucida(s.replace(B,' '));if(s2&&norma(s2).replace(/ /g,'').length>3||/^\d+$/.test(s2))s=s2;else if(!s2&&s!==s2)s='';if(!s||generico(s)&&!/ /.test(s)&&i<parti.length-1)continue;corto=s;tutto=i&&!/scuol|school|schul|academy|club/i.test(p)&&/scuol/i.test(parti[0])?'Scuola Sci '+p:p}
+    if(!corto){tutto=parti[0]||n;corto=LT&&generico(tutto)?LT:taglia(lucida(tutto));if(corto===LT)tutto+=' '+LT}
+    corto=iniziali(corto,true);tutto=iniziali(lucida(tutto.replace(C,' '))||tutto,true);
+    /* la località in coda si toglie: è già scritta sotto */
+    chiavi.slice().sort(function(a,b){return b.length-a.length}).some(function(k){var a=corto.split(' ');for(var j=1;j<a.length;j++){if(santi(a.slice(-j).join(' '))===k){var g0=a.slice(0,-j).join(' '),r=lucida(g0);if(r&&!generico(r)&&!/(?:^| )(?:alta|alto|val|valle|monte|passo|alpe|san|santa|campo|piani|di|del|della|dello)$/i.test(g0)){corto=r;return true}}}return false});
+    soloLuogo=eLuogo(corto);if(soloLuogo&&L)corto=santi(corto)===santi(L.it)?L.it:santi(corto)===santi(L.de)?L.de:corto;nome=tutto.length>40?taglia((/^skischul/i.test(tutto)?'Skischule ':'Scuola Sci ')+corto):tutto;breve=nome;grandi=[taglia(corto)]
+  }
+
+  /* ——— si scrive in SITO ——— */
+  if(!nome&&!LT&&!scuola&&!si('b')&&!q.get('g'))return;
+  var g=q.get('g');SITO.prova=true;SITO.scuola=scuola;SITO.sport=si('b')?'snowboard':'sci';
+  if(nome){SITO.nome=nome;SITO.breve=breve;SITO.grandi=grandi;SITO.soloLuogo=soloLuogo;SITO.genere=g==='m'||g==='f'?g:'n'}else{SITO.breve=SITO.nome;if(g==='m'||g==='f')SITO.genere=g}
+  if(nome||LT){SITO.luogo=L?{it:L.it,en:L.it,de:L.de}:LT;SITO.inluogo=LT?{it:L&&L.dove||regola(LT),en:inglese(L?L.it:LT),de:L&&L.dd||(L&&L.de!==L.it?'in '+L.de:tedesco(LT))}:{it:'',en:'',de:''};
+    var z=L&&ZONE[L.z]?ZONE[L.z].split('|'):null;SITO.zona=z?{it:z[0],en:z[1],de:z[2]}:{it:'',en:'',de:''};SITO.lat=L?L.la:null;SITO.lon=L?L.lo:null;SITO.quota=L?L.q:null;
+    /* di solito alle 9: 0,6 gradi ogni cento metri, più mite scendendo verso sud */
+    if(L){var d=(1860-L.q)*.006+(46.3-L.la)*.7+L.f,f={};Object.keys(SITO.freddo).forEach(function(m){f[m]=SITO.freddo[m].map(function(v){return Math.round(v+d)})});SITO.freddo=f}else SITO.freddo=null;
+    SITO.stagione={apre:'12-05',chiude:'04-11'}}
+  SITO.ritrovo={titolo:{it:'Dove ci si trova, senza cercarsi',en:'Where we meet, without hunting for each other',de:'Wo wir uns treffen, ohne langes Suchen'},
+    mappa:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L?L.it:LT||'Alpi'),
+    breve:{it:'alla partenza della seggiovia del campo scuola',en:'at the bottom of the chairlift on the nursery slope',de:'an der Talstation des Sessellifts am Übungshang'},
+    passi:{it:['Parcheggi alla partenza degli impianti e passi in biglietteria. Con gli scarponi già ai piedi fai prima.','Cerchi il campo scuola: è il pendio corto, con il tapis roulant e i coni colorati.',scuola?'Ci si trova alla partenza della seggiovia del campo scuola. Siamo lì dieci minuti prima, con la giacca {giacca}.':'Ci si trova alla partenza della seggiovia del campo scuola. Sono lì dieci minuti prima: giacca {giacca}, bastoncini in mano.'],
+      en:['Park at the bottom of the lifts and stop at the ticket office. It is quicker with your boots already on.','Look for the nursery slope: the short one, with the magic carpet and the coloured cones.',scuola?'We meet at the bottom of the chairlift on the nursery slope. We are there ten minutes early, in {giacca} jackets.':'We meet at the bottom of the chairlift on the nursery slope. I am there ten minutes early: {giacca} jacket, poles in hand.'],
+      de:['Park an der Talstation und geh zur Kasse. Mit den Skischuhen an den Füßen geht es schneller.','Such den Übungshang: der kurze Hang mit dem Förderband und den bunten Hütchen.',scuola?'Wir treffen uns an der Talstation des Sessellifts am Übungshang. Wir sind zehn Minuten früher da, Jacke {giacca}.':'Wir treffen uns an der Talstation des Sessellifts am Übungshang. Ich bin zehn Minuten früher da: Jacke {giacca}, Stöcke in der Hand.']}};
+  SITO.chi=scuola?{it:['Qui la vostra storia, con parole vostre: da quanti inverni ci siete, in quanti insegnate, che cosa vi chiedono più spesso. Bastano quattro righe.','Se volete, qui sotto compare un riquadro per ogni maestro, con la foto e le lingue che parla.'],
+      en:['Your story goes here, in your own words: how many winters you have been running, how many of you teach, what people ask for most. Four lines are enough.','If you like, a card for each instructor appears below, with a photo and the languages they speak.'],
+      de:['Hier steht eure Geschichte, in euren Worten: seit wie vielen Wintern es euch gibt, zu wievielt ihr unterrichtet, wonach am häufigsten gefragt wird. Vier Zeilen reichen.','Wenn ihr wollt, steht darunter ein Feld für jeden Lehrer, mit Foto und Sprachen.']}
+    :{it:['Qui la tua storia, con parole tue: dove hai imparato, da quanti inverni insegni, con chi lavori più volentieri. Bastano quattro righe.','E la tua foto al posto di questa: chi prenota vuole sapere che faccia cercare al ritrovo.'],
+      en:['Your story goes here, in your own words: where you learned, how many winters you have been teaching, who you like working with most. Four lines are enough.','And your photo instead of this one: people booking want to know which face to look for.'],
+      de:['Hier steht deine Geschichte, in deinen Worten: wo du es gelernt hast, seit wie vielen Wintern du unterrichtest, mit wem du am liebsten arbeitest. Vier Zeilen reichen.','Und dein Foto anstelle von diesem: Wer bucht, will wissen, welches Gesicht er am Treffpunkt suchen soll.']};
+  SITO.maestri=[];SITO.contatto='';
+})();
+
 if(SITO.sport==='snowboard')document.write('<script src="snowboard.js"><\/script>');
 /* la lingua: ?lang=en la forza, altrimenti quella del browser, altrimenti italiano */
 window.LINGUA=(function(){var q=/[?&]lang=(it|en|de)/.exec(location.search);if(q)return q[1];var n=(navigator.languages||[navigator.language||'it']);for(var i=0;i<n.length;i++){var l=String(n[i]).slice(0,2);if(l==='it'||l==='en'||l==='de')return l}return'it'})();
 document.documentElement.lang=LINGUA;document.documentElement.classList.add('js');
-window.UMBRA_INTRO={name:SITO.nome+(SITO.scuola?'':', '+({sci:{it:{f:'maestra di sci',m:'maestro di sci'},en:{f:'ski instructor',m:'ski instructor'},de:{f:'Skilehrerin',m:'Skilehrer'}},snowboard:{it:{f:'maestra di snowboard',m:'maestro di snowboard'},en:{f:'snowboard instructor',m:'snowboard instructor'},de:{f:'Snowboardlehrerin',m:'Snowboardlehrer'}}})[SITO.sport][LINGUA][SITO.genere]),lang:LINGUA};
+window.UMBRA_INTRO=SITO.prova?{name:SITO.nome,lang:LINGUA}:{name:SITO.nome+(SITO.scuola?'':', '+({sci:{it:{f:'maestra di sci',m:'maestro di sci'},en:{f:'ski instructor',m:'ski instructor'},de:{f:'Skilehrerin',m:'Skilehrer'}},snowboard:{it:{f:'maestra di snowboard',m:'maestro di snowboard'},en:{f:'snowboard instructor',m:'snowboard instructor'},de:{f:'Snowboardlehrerin',m:'Snowboardlehrer'}}})[SITO.sport][LINGUA][SITO.genere]),lang:LINGUA};
+if(SITO.prova&&!SITO.scuola){var UI=UMBRA_INTRO,G=SITO.genere;UI.hi={it:G==='m'?'Benvenuto,':G==='f'?'Benvenuta,':'Ecco la tua pagina,',en:'Welcome,',de:'Willkommen,'}[LINGUA];UI.sub={it:'La tua anteprima è pronta. Guardala.',en:'Your preview is ready. Take a look.',de:'Deine Vorschau ist fertig. Schau sie dir an.'}[LINGUA]}
 </script>
 <script src="../../lib/intro3d.js"></script>
-<noscript><p style="padding:24px;font:18px/1.5 sans-serif">Nives, maestra di sci a Folgarida. Per prenotare: <a href="https://wa.me/393514618847">WhatsApp</a>. Questa anteprima ha bisogno di JavaScript.</p></noscript>
+<noscript><p style="padding:24px;font:18px/1.5 sans-serif">Per prenotare: <a href="https://wa.me/393514618847">WhatsApp</a>. Questa anteprima ha bisogno di JavaScript.</p></noscript>
 <main id="pagina">
 <div id="pista" aria-hidden="true"><canvas id="neve"></canvas><svg id="filo" preserveAspectRatio="none"></svg></div>
 
@@ -671,7 +1000,7 @@ window.UMBRA_INTRO={name:SITO.nome+(SITO.scuola?'':', '+({sci:{it:{f:'maestra di
 <section id="ritrovo" class="se ritrovo">
   <figure class="piena"><img data-foto="cabina" alt=""></figure>
   <i class="porta" style="--x:97%;--y:58%;--xm:98%;--ym:52%"></i>
-  <div class="cx" data-liscia="16"><h2 data-t="rit.h"></h2><ol id="passiR"></ol><p><a class="lk" id="mappa" target="_blank" rel="noopener" data-t="rit.mappa"></a></p></div>
+  <div class="cx" data-liscia="16"><h2 data-t="rit.h"></h2><ol id="passiR"></ol><p><a class="lk" id="mappa" target="_blank" rel="noopener" data-t="rit.mappa"></a></p><p class="mini" id="notaRit" hidden></p></div>
 </section>
 
 <section id="ese" class="se ese">
@@ -685,7 +1014,7 @@ window.UMBRA_INTRO={name:SITO.nome+(SITO.scuola?'':', '+({sci:{it:{f:'maestra di
 <section id="prezzi" class="se prezzi">
   <i class="porta" style="--x:3%;--y:14%;--xm:4%;--ym:5%"></i>
   <div class="tst" data-liscia="16"><h2 data-t="prz.h"></h2></div>
-  <div class="listino foglio" data-buca><table id="tab"></table></div>
+  <div class="listino foglio" data-buca><table id="tab"></table><p class="mini" id="notaPrz" hidden></p></div>
   <ul class="nt" id="noteP" data-liscia="14"></ul>
   <i class="porta" style="--x:92%;--y:84%;--xm:100%;--ym:74%"></i>
 </section>
@@ -723,16 +1052,16 @@ window.UMBRA_INTRO={name:SITO.nome+(SITO.scuola?'':', '+({sci:{it:{f:'maestra di
    ══════════════════════════════════════════════════════════════════════ */
 const TX = {
 it:{
-  mestiere:{sci:{f:"maestra di sci",m:"maestro di sci",s:"scuola di sci"},snowboard:{f:"maestra di snowboard",m:"maestro di snowboard",s:"scuola di snowboard"}},
-  lei:{f:"la maestra",m:"il maestro",s:"il maestro"},
-  titolo:["{nome}, {mestiere} a {luogo}","{nome}, {luogo}"],
-  descr:"Lezioni private a {luogo}, da soli o in due. Scegli da dove parti e quando: esce la lezione ora per ora, con prezzo e ritrovo.",
-  h1:"{Mestiere} a {luogo}",
+  mestiere:{sci:{f:"maestra di sci",m:"maestro di sci",s:"scuola di sci",n:"lezioni di sci"},snowboard:{f:"maestra di snowboard",m:"maestro di snowboard",s:"scuola di snowboard",n:"lezioni di snowboard"}},
+  lei:{f:"la maestra",m:"il maestro",s:"il maestro",n:"chi insegna"},
+  titolo:["{nomec}, {mestiere} {inluogo}","{nomec}, {luogo}"],
+  descr:"Lezioni private {inluogo}, da soli o in due. Scegli da dove parti e quando: esce la lezione ora per ora, con prezzo e ritrovo.",
+  h1:"{Mestiere} {inluogo}",
   sotto:"Lezioni private, da soli o in due. Dal primo spazzaneve alla curva sulle lamine.",
   nav:{lezione:"La tua lezione",giorni:"I primi tre giorni",diploma:"Il diploma",prezzi:"Prezzi"},
   trova:"Trova la tua lezione", wa:["Scrivimi su WhatsApp","Scrivici su WhatsApp"],
   dito:"Passa il dito di lato sulla neve: resta la tua traccia.", mouse:"Passa il puntatore sulla neve: resta la tua traccia.", gatto:"Ripassa il gatto",
-  sole:"Domani il sole sorge alle {alba}. Impianti dalle {imp}.", soleChiuso:"La stagione apre il {data}.",
+  sole:"Domani il sole sorge alle {alba}. Impianti dalle {imp}.", soleSolo:"Domani {inluogo} il sole sorge alle {alba}.", soleChiuso:"La stagione apre il {data}.",
   perche:{h:"Due ore sono centoventi righe", p:"Ogni riga qui sotto è un minuto di lezione. Cambia quanti siete e conta le tue: sono quelle in cui {lei} guarda te e nessun altro.",
     q:"In quanti?", n:{1:"Da soli",2:"In due",3:"In tre",4:"In quattro",8:"Collettivo da otto"}, min:"minuti guardano te",
     c:{1:"Il resto è seggiovia, e anche lì si parla di sci.",2:"Mentre scia l'altro riprendi fiato e vedi dove sbaglia. Costa poco più che da soli.",3:"Funziona se siete allo stesso livello.",4:"È il massimo per una lezione privata. Oltre diventa una gita.",8:"Il resto è fila, attesa e turno degli altri. Per imparare in fretta è poco, per farsi degli amici è perfetto."},
@@ -747,7 +1076,7 @@ it:{
     fascia:"In che fascia?", fa:{mattina:"Mattina",pranzo:"Pausa pranzo",pomeriggio:"Pomeriggio"}, faP:{mattina:"Righe intere e poca gente",pranzo:"Piste mezze vuote, costa meno",pomeriggio:"Per chi non si alza presto"},
     quando:"Quando?", quandoP:"Tocca il primo giorno.", alta:"alta stagione", mesePrima:"Mese prima", meseDopo:"Mese dopo",
     ris:"La tua lezione", ora2:"Ora per ora", primo:"Il primo giorno", poi:"Dal giorno dopo si riprende da dove siamo arrivati.",
-    prezzo:"Quanto costa", ritrovo:"Dove e quando", skip:"Skipass", porta:"Cosa portare", manda:["Manda a {nome} su WhatsApp","Manda su WhatsApp"], leggi:"Leggi il messaggio prima di mandarlo", consiglio:"Un consiglio onesto",
+    prezzo:"Quanto costa", ritrovo:"Dove e quando", skip:"Skipass", porta:"Cosa portare", manda:["Manda a {nome} su WhatsApp","Manda su WhatsApp"], leggi:"Leggi il messaggio prima di mandarlo", prova:["In questa prova il messaggio arriva a Umbra. Con il tuo numero arriva a te.","In questa prova il messaggio arriva a Umbra. Con il vostro numero arriva a voi."], consiglio:"Un consiglio onesto",
     att:"Si parte alle {ora}. Ci si trova alle {prima}: {dove}.", sole:"Quel giorno il sole sorge alle {alba} e tramonta alle {tram}.", aTesta:"{e} a testa", conto:"{n} ore a {e}", contoU:"1 ora a {e}", sconto:"{p}% in meno, da {o} ore in su", pr:"pausa pranzo già scontata",
     previ:"Previsione alle {ora}: {t} gradi, {c}.", tipico:"A {mese} alle 9 di solito fa tra {a} e {b} gradi. Le previsioni vere escono due settimane prima."},
   consigli:{coll:["Con {g} giorni di fila e {e} anni il collettivo è una buona idea: costa meno e si fanno amici. La combinazione che funziona è corso tutta la settimana e un'ora con me a metà.","Con {g} giorni di fila e {e} anni il collettivo è una buona idea: costa meno e si fanno amici. La combinazione che funziona è corso tutta la settimana e un'ora privata a metà."],
@@ -767,13 +1096,13 @@ it:{
     rossa:["Una blu per scaldarsi. Guardo la curva: quasi sempre il peso resta indietro.","Derapata. Chi sa scivolare di lato non ha più paura del ripido.","La chiusura della curva, che è quella che toglie velocità.","La prima rossa a pezzi: tre curve, ci si ferma, si riparte.","La stessa rossa senza soste, con lo stesso ritmo.","Una rossa mai vista. È lì che si capisce se è fatta."],
     nera:["Due discese libere. Guardo e non dico niente.","Angoli e lamine su una blu veloce: la curva deve tagliare, non grattare.","Curva corta su una rossa, a ritmo fisso.","Il ripido: spalle a valle, gambe che girano, una curva per volta.","La nera, se neve e gambe dicono di sì. Se no si resta dove si impara.","Ultima discesa senza fermarsi. Poi se ne parla."],
     pausaA:"Pausa vera: qualcosa di caldo e ganci degli scarponi aperti.", pausaB:"Pausa: cioccolata, bagno, guanti asciutti.", noi:[["nella mia traccia","nella traccia del maestro"],["verso di me","verso il maestro"],["ai miei bastoncini","ai bastoncini del maestro"],["dietro io","dietro il maestro"],["Guardo e decido","Il maestro guarda e decide"],["Guardo la curva","Si guarda la curva"],["Guardo e non dico niente","Il maestro guarda e non dice niente"]]},
-  skip:{campo:"Non ancora. Per il campo scuola di solito basta il biglietto della telecabina: lo skipass si compra quando si passa alle blu.",altro:"Sì, serve. Per {o} ore basta quello a ore, il giornaliero conviene se poi resti a sciare."},
-  porta:{casco:"Casco: in Italia è obbligatorio a ogni età",rc:"Assicurazione RC, obbligatoria: si aggiunge allo skipass o al biglietto",guanti:"Guanti impermeabili, non di lana",guantiB:"Due paia di guanti impermeabili: il primo si bagna",calze:"Un solo paio di calze lunghe e sottili. Con due i piedi si gelano",maschera:"Maschera e crema solare, anche a gennaio",collo:"Scaldacollo al posto della sciarpa, che sugli impianti si impiglia",freddo:"Maglia termica, pile e giacca: in seggiovia {t} gradi si sentono",caldo:"Strati sottili: a mezzogiorno si suda",nolo:"Se noleggi, ritira tutto la sera prima. La mattina c'è coda",merenda:"Una barretta in tasca, per chi ha fame sempre"},
+  skip:{campo:"Non subito. Per il campo scuola spesso basta un biglietto a corse: lo skipass serve quando si passa alle blu.",altro:"Sì, serve. Per {o} ore basta quello a ore, il giornaliero conviene se poi resti a sciare."},
+  porta:{strati:"Maglia termica, pile e giacca: in seggiovia si sta fermi e fa freddo",casco:"Casco: in Italia è obbligatorio a ogni età",rc:"Assicurazione RC, obbligatoria: si aggiunge allo skipass o al biglietto",guanti:"Guanti impermeabili, non di lana",guantiB:"Due paia di guanti impermeabili: il primo si bagna",calze:"Un solo paio di calze lunghe e sottili. Con due i piedi si gelano",maschera:"Maschera e crema solare, anche a gennaio",collo:"Scaldacollo al posto della sciarpa, che sugli impianti si impiglia",freddo:"Maglia termica, pile e giacca: in seggiovia {t} gradi si sentono",caldo:"Strati sottili: a mezzogiorno si suda",nolo:"Se noleggi, ritira tutto la sera prima. La mattina c'è coda",merenda:"Una barretta in tasca, per chi ha fame sempre"},
   tipi:{campo:["sul campo scuola","sul campo scuola"],blu:["sulla blu","sulle blu"],rossa:["sulla rossa","sulle rosse"],nera:["sulla nera","sulla nera"]},
   quante:["","Una","Due","Tre","Quattro","Cinque","Sei","Sette"], quantiM:["","Un","Due","Tre","Quattro","Cinque","Sei","Sette"],
   fasce:{mattina:["mattina","mattine","f"],pranzo:["pausa pranzo","pause pranzo","f"],pomeriggio:["pomeriggio","pomeriggi","m"]},
   persone:{bambino:function(n,e){return n>1?n+" bambini, il più piccolo ha "+e+" anni":"un bambino di "+e+" anni"},adulto:function(n){return n>1?n+" adulti":"un adulto"},famiglia:function(n,e){return "una famiglia di "+n+", il più piccolo ha "+e+" anni"},gruppo:function(n){return "un gruppo di "+n}},
-  msg:{ciao:["Ciao {nome}, vorrei prenotare.","Buongiorno, vorrei prenotare."],chi:"Chi",liv:"Livello",quando:"Quando",prezzo:"Prezzo visto sulla pagina",fine:["Va bene? Se hai già preso, dimmi quando saresti libera.","Va bene? Se è pieno, ditemi quando c'è posto."],fineM:"Va bene? Se hai già preso, dimmi quando saresti libero.",semplice:["Ciao {nome}, vorrei informazioni su una lezione.","Buongiorno, vorrei informazioni su una lezione."],dalle:"dalle {a} alle {b}"},
+  msg:{prova:"(Prova dalla pagina di {nomec})",ciao:["Ciao {nome}, vorrei prenotare.","Buongiorno, vorrei prenotare."],chi:"Chi",liv:"Livello",quando:"Quando",prezzo:"Prezzo visto sulla pagina",fine:["Va bene? Se hai già preso, dimmi quando saresti libera.","Va bene? Se è pieno, ditemi quando c'è posto."],fineM:"Va bene? Se hai già preso, dimmi quando saresti libero.",fineN:"Va bene? Se hai già preso, dimmi quando hai posto.",semplice:["Ciao {nome}, vorrei informazioni su una lezione.","Buongiorno, vorrei informazioni su una lezione."],dalle:"dalle {a} alle {b}"},
   gg:{h:"I primi tre giorni, per come vanno davvero", p:"Per chi non ha mai messo gli sci. Adulti e bambini: cambia la merenda, non il percorso.",
     d:[["Primo giorno","Si impara a camminare","Gli scarponi sono duri e sembrano sbagliati. Non lo sono. Prima si cammina, poi uno sci solo, poi due. A fine lezione scivoli dritto per venti metri e ti fermi a spazzaneve. Sembra poco. È la parte più difficile di tutte."],
        ["Secondo giorno","Si cade","Quasi sempre va peggio del primo: gambe dure e la testa convinta di aver già capito. Si cade quattro o cinque volte, il più delle volte da fermi. Poi, a metà mattina, giri a sinistra perché lo hai deciso tu."],
@@ -783,30 +1112,30 @@ it:{
     nome:"Il nome", es:"Matilde", scegli:"La traccia di oggi", scarica:"Scarica il diploma", manda:"Manda ai nonni", nota:"Immagine A4 a 300 punti per pollice: si stampa e si appende.", faccio:"Un momento, lo sto incidendo.", fatto:"Fatto. È nei tuoi download.",pronto:"È pronto: tocca di nuovo per mandarlo.",contatto:"Qui il tuo numero o il tuo sito",
     testata:"Diploma di sci", data:"{luogo}, {data}", anteprima:"Anteprima del diploma di {n}, livello {l}",
     l:[["Riga","ha lasciato in neve la sua prima Riga","Va dritto e si ferma a spazzaneve, dove vuole."],["Virgola","ha lasciato in neve la sua prima Virgola","La prima curva voluta, non capitata."],["Esse","ha lasciato in neve la sua prima Esse","Due curve attaccate, a destra e a sinistra."],["Biscia","ha lasciato in neve la sua prima Biscia","Una pista blu intera, curva dopo curva, senza fermarsi."],["Binario","ha lasciato in neve il suo primo Binario","Sci paralleli anche in curva. La rossa non fa più paura."],["Filo","ha lasciato in neve il suo primo Filo","Curve sulle lamine: in neve restano due righe sottili e basta."]]},
-  rit:{h:"Ci si trova in cima, dove finisce la cabina", mappa:"Apri in Google Maps"},
-  se:{h:"E se…", d:[["nevica forte?",["Si scia. La neve fresca sul campo scuola è morbida e si cade bene. Quello che ferma tutto è il vento: se chiudono la cabina spostiamo la lezione, o non paghi.","Si scia. La neve fresca sul campo scuola è morbida e si cade bene. Quello che ferma tutto è il vento: se chiudono la cabina spostiamo la lezione, o non paghi."]],
+  rit:{h:"Ci si trova in cima, dove finisce la cabina", nota:["Ritrovo d'esempio: qui va il tuo, con la mappa giusta.","Ritrovo d'esempio: qui va il vostro, con la mappa giusta."], mappa:"Apri in Google Maps"},
+  se:{h:"E se…", lin:["Qui le lingue in cui insegni. Ai bambini piccoli la lingua serve meno di quanto si pensa: guardano e copiano.","Qui le lingue che parlate. Ai bambini piccoli la lingua serve meno di quanto si pensa: guardano e copiano."], d:[["nevica forte?",["Si scia. La neve fresca sul campo scuola è morbida e si cade bene. Quello che ferma tutto è il vento: se chiudono gli impianti spostiamo la lezione, o non paghi.","Si scia. La neve fresca sul campo scuola è morbida e si cade bene. Quello che ferma tutto è il vento: se chiudono gli impianti spostiamo la lezione, o non paghi."]],
       ["il bambino piange?",["Succede, di solito nei primi dieci minuti. Tu saluti, vai a bere un caffè e tieni il telefono acceso: con i genitori a bordo pista dura il doppio. Se dopo mezz'ora non passa si smette, e paghi solo quella.","Succede, di solito nei primi dieci minuti. Tu saluti, vai a bere un caffè e tieni il telefono acceso: con i genitori a bordo pista dura il doppio. Se dopo mezz'ora non passa si smette, e paghi solo quella."]],
       ["qualcuno si fa male?",["Mi fermo, chiamo il soccorso piste e resto lì finché arriva. La RC è obbligatoria per chi scia in Italia, ma copre i danni che fai agli altri. Per le tue ossa e per il trasporto serve anche la polizza infortuni: si aggiunge allo skipass e costa pochi euro al giorno.","Il maestro si ferma, chiama il soccorso piste e resta lì finché arriva. La RC è obbligatoria per chi scia in Italia, ma copre i danni che fai agli altri. Per le tue ossa e per il trasporto serve anche la polizza infortuni: si aggiunge allo skipass e costa pochi euro al giorno."]],
       ["non puoi più venire?",["Fino alla sera prima basta un messaggio e non paghi niente. La mattina stessa mi devi la prima ora.","Fino alla sera prima basta un messaggio e non paghi niente. La mattina stessa si paga la prima ora."]],
       ["non parli italiano?",["Insegno in {lingue}. Ai bambini piccoli la lingua serve meno di quanto pensi: guardano e copiano.","Insegniamo in {lingue}. Ai bambini piccoli la lingua serve meno di quanto pensi: guardano e copiano."]]]},
-  prz:{h:"Quanto costa un'ora", bassa:"Bassa stagione", alta:"Alta stagione", n:["","1 persona","2 persone","3 persone","4 persone"], testa:"{e} a testa", altaQ:"Alta stagione: {q}.", dal:"{n} dal {a} al {b}",
+  prz:{h:"Quanto costa un'ora", nota:["Prezzi ed esempi da cambiare con i tuoi.","Prezzi ed esempi da cambiare con i vostri."], bassa:"Bassa stagione", alta:"Alta stagione", n:["","1 persona","2 persone","3 persone","4 persone"], testa:"{e} a testa", altaQ:"Alta stagione: {q}.", dal:"{n} dal {a} al {b}",
     note:["Tra le 12 e le 14 costa {p} in meno all'ora: le piste sono vuote e {lei} mangia dopo.","Da {o} ore in su, anche divise in più giorni, {s}% in meno.","Skipass, noleggio e assicurazione non sono compresi.","Si paga a fine lezione, in contanti, con la carta o con un bonifico."]},
-  chiH:["Chi ti aspetta in cima","Chi ti aspetta in cima"], chiN:"Testo d'esempio: qui va la tua storia, con la tua foto.", rec:"Qui le tue recensioni di Google", recP:"Le più recenti, con nome e data, prese dalla scheda e aggiornate da sole.", maestri:"I maestri",
+  chiH:["Chi ti aspetta in pista","Chi ti aspetta in pista"], chiN:"Testo d'esempio: qui va la tua storia, con la tua foto.", rec:["Qui le tue recensioni di Google","Qui le vostre recensioni di Google"], recP:"Le più recenti, con nome e data, prese dalla scheda e aggiornate da sole.", maestri:"I maestri",
   fine:{imp:"A domani", h:["Scrivimi chi scia, da dove parte e che giorni ci sei","Scrivici chi scia, da dove parte e che giorni ci sei"], p:["Rispondo la sera, quando ho tolto gli scarponi.","Rispondiamo la sera, quando gli scarponi sono ad asciugare."], tel:"Chiama",notte:"Stanotte ripassa il gatto."},
-  umbra:{h:"Anteprima preparata da Umbra", l:["Chi cerca di sera trova lezione, prezzo e ritrovo senza dover telefonare.","Il messaggio arriva già completo. Se scrive uno straniero, sotto c'è la versione in italiano.","Ogni diploma mandato ai nonni porta in fondo il nome di chi ha insegnato."], c:"Per averla con il tuo nome, le tue foto e i tuoi prezzi basta rispondere al messaggio con cui è arrivata.", e:"Nome, prezzi e date sono d'esempio. Le foto sono di repertorio."},
+  umbra:{h:"Anteprima preparata da Umbra", l:["Chi cerca di sera trova lezione, prezzo e ritrovo senza dover telefonare.","Il messaggio arriva già completo. Se scrive uno straniero, sotto c'è la versione in italiano.","Ogni diploma mandato ai nonni porta in fondo il nome di chi ha insegnato."], c:"Per averla con il tuo nome, le tue foto e i tuoi prezzi basta rispondere al messaggio con cui è arrivata.", c2:["Il tuo nome c'è già. Per metterci le tue foto, i tuoi prezzi e il tuo numero basta rispondere al messaggio con cui è arrivata.","Il vostro nome c'è già. Per metterci le vostre foto, i vostri prezzi e il vostro numero basta rispondere al messaggio con cui è arrivata."], e2:["Prezzi ed esempi da cambiare con i tuoi: anche ritrovo, orari, condizioni e numero di telefono sono inventati per la prova. Le foto sono di repertorio.","Prezzi ed esempi da cambiare con i vostri: anche ritrovo, orari, condizioni e numero di telefono sono inventati per la prova. Le foto sono di repertorio."], e:"Nome, prezzi e date sono d'esempio. Le foto sono di repertorio."},
   barra:{wa:"WhatsApp",manda:"Manda su WhatsApp"}, alt:{lezione:"Un maestro tiene per mano una bambina che impara lo spazzaneve",discesa:"Il maestro davanti, due bambini lo seguono in pista",cabina:"Una telecabina con il portasci pieno",bambino:"Un bambino con il casco sale tenendosi alla fune",ritratto:"In curva sulla neve fresca, con la giacca arancione"}, lingua:"Lingua", meteo:{0:"sereno",1:"poco nuvoloso",3:"coperto",45:"nebbia",51:"pioggia debole",71:"neve",75:"neve forte",95:"temporale"}, e:"e"
 },
 en:{
-  mestiere:{sci:{f:"ski instructor",m:"ski instructor",s:"ski school"},snowboard:{f:"snowboard instructor",m:"snowboard instructor",s:"snowboard school"}},
-  lei:{f:"the instructor",m:"the instructor",s:"the instructor"},
-  titolo:["{nome}, {mestiere} in {luogo}","{nome}, {luogo}"],
-  descr:"Private lessons in {luogo}, alone or in pairs. Pick where you start and when: you get the lesson hour by hour, with price and meeting point.",
-  h1:"{Mestiere} in {luogo}",
+  mestiere:{sci:{f:"ski instructor",m:"ski instructor",s:"ski school",n:"ski lessons"},snowboard:{f:"snowboard instructor",m:"snowboard instructor",s:"snowboard school",n:"snowboard lessons"}},
+  lei:{f:"the instructor",m:"the instructor",s:"the instructor",n:"the instructor"},
+  titolo:["{nomec}, {mestiere} {inluogo}","{nomec}, {luogo}"],
+  descr:"Private lessons {inluogo}, alone or in pairs. Pick where you start and when: you get the lesson hour by hour, with price and meeting point.",
+  h1:"{Mestiere} {inluogo}",
   sotto:"Private lessons, on your own or in pairs. From the first snowplough to a clean carved turn.",
   nav:{lezione:"Your lesson",giorni:"The first three days",diploma:"The diploma",prezzi:"Prices"},
   trova:"Find your lesson", wa:["Message me on WhatsApp","Message us on WhatsApp"],
   dito:"Swipe sideways on the snow: your track stays.", mouse:"Move across the snow: your track stays.", gatto:"Groom it again",
-  sole:"Sunrise tomorrow at {alba}. Lifts open at {imp}.", soleChiuso:"The season opens on {data}.",
+  sole:"Sunrise tomorrow at {alba}. Lifts open at {imp}.", soleSolo:"Tomorrow {inluogo} the sun rises at {alba}.", soleChiuso:"The season opens on {data}.",
   perche:{h:"Two hours are 120 lines", p:"Every line below is one minute of the lesson. Change how many you are and count yours: the ones when {lei} is watching you and nobody else.",
     q:"How many?", n:{1:"On your own",2:"Two",3:"Three",4:"Four",8:"Group of eight"}, min:"minutes watching you",
     c:{1:"The rest is chairlift, and we talk skiing there too.",2:"While the other one skis you catch your breath and see their mistakes. It costs little more than going alone.",3:"It works if you are at the same level.",4:"The most a private lesson can take. Beyond that it is an outing.",8:"The rest is queueing, waiting and other people's turns. Not much for learning fast, perfect for making friends."},
@@ -821,7 +1150,7 @@ en:{
     fascia:"What time of day?", fa:{mattina:"Morning",pranzo:"Lunch break",pomeriggio:"Afternoon"}, faP:{mattina:"Fresh corduroy, few people",pranzo:"Half-empty slopes, lower price",pomeriggio:"For late risers"},
     quando:"When?", quandoP:"Tap the first day.", alta:"high season", mesePrima:"Previous month", meseDopo:"Next month",
     ris:"Your lesson", ora2:"Hour by hour", primo:"The first day", poi:"The next day we pick up where we left off.",
-    prezzo:"What it costs", ritrovo:"Where and when", skip:"Ski pass", porta:"What to bring", manda:["Send to {nome} on WhatsApp","Send on WhatsApp"], leggi:"Read the message before sending it", consiglio:"Honest advice",
+    prezzo:"What it costs", ritrovo:"Where and when", skip:"Ski pass", porta:"What to bring", manda:["Send to {nome} on WhatsApp","Send on WhatsApp"], leggi:"Read the message before sending it", prova:["In this preview the message goes to Umbra. With your number it comes to you.","In this preview the message goes to Umbra. With your number it comes to you."], consiglio:"Honest advice",
     att:"We start at {ora}. Meet at {prima}: {dove}.", sole:"That day the sun rises at {alba} and sets at {tram}.", aTesta:"{e} each", conto:"{n} hours at {e}", contoU:"1 hour at {e}", sconto:"{p}% off, from {o} hours up", pr:"lunch-break discount included",
     previ:"Forecast for {ora}: {t} degrees, {c}.", tipico:"In {mese} at 9 am it is usually between {a} and {b} degrees Celsius. Real forecasts come out two weeks ahead."},
   consigli:{coll:["With {g} days in a row at age {e}, a group course is a good idea: it costs less and they make friends. What works best is the course all week plus one hour with me halfway through.","With {g} days in a row at age {e}, a group course is a good idea: it costs less and they make friends. What works best is the course all week plus one private hour halfway through."],
@@ -841,13 +1170,13 @@ en:{
     rossa:["One blue to warm up. I watch the turn: nearly always the weight stays back.","Side-slipping. Once you can slide sideways, steep ground stops being scary.","Finishing the turn, which is what takes the speed off.","The first red in pieces: three turns, stop, go again.","The same red without stopping, at the same rhythm.","A red you have never seen. That is where you find out if it stuck."],
     nera:["Two free runs. I watch and say nothing.","Angles and edges on a fast blue: the turn should cut, not scrape.","Short turns on a red, fixed rhythm.","Steep ground: shoulders downhill, legs turning, one turn at a time.","The black run, if snow and legs say yes. If not, we stay where you learn.","Last run without stopping. Then we talk it over."],
     pausaA:"A real break: something hot, boot buckles open.", pausaB:"Break: hot chocolate, toilet, dry gloves.", noi:[["in my track","in the instructor's track"],["towards me","towards the instructor"],["to my poles","to the instructor's poles"],["me behind","the instructor behind"],["I watch and decide","The instructor watches and decides"],["I watch the turn","We look at the turn"],["I watch and say nothing","The instructor watches and says nothing"]]},
-  skip:{campo:"Not yet. For the nursery slope the gondola ticket is usually enough: buy a ski pass when you move on to the blues.",altro:"Yes, you need one. For {o} hours an hourly pass is enough; a day pass makes sense if you stay on to ski."},
-  porta:{casco:"Helmet: compulsory in Italy at any age",rc:"Third-party liability insurance, compulsory: add it to your ski pass or ticket",guanti:"Waterproof gloves, not wool",guantiB:"Two pairs of waterproof gloves: the first gets wet",calze:"One pair of long thin socks. With two your feet freeze",maschera:"Goggles and sunscreen, even in January",collo:"A neck warmer instead of a scarf, which catches on lifts",freddo:"Thermal top, fleece and jacket: on a chairlift you feel {t} degrees",caldo:"Thin layers: by midday you sweat",nolo:"If you rent, pick everything up the evening before. In the morning there is a queue",merenda:"A snack bar in the pocket, for whoever is always hungry"},
+  skip:{campo:"Not straight away. For the nursery slope a few single rides are often enough: you need a ski pass when you move on to the blues.",altro:"Yes, you need one. For {o} hours an hourly pass is enough; a day pass makes sense if you stay on to ski."},
+  porta:{strati:"Thermal top, fleece and jacket: on a chairlift you sit still and get cold",casco:"Helmet: compulsory in Italy at any age",rc:"Third-party liability insurance, compulsory: add it to your ski pass or ticket",guanti:"Waterproof gloves, not wool",guantiB:"Two pairs of waterproof gloves: the first gets wet",calze:"One pair of long thin socks. With two your feet freeze",maschera:"Goggles and sunscreen, even in January",collo:"A neck warmer instead of a scarf, which catches on lifts",freddo:"Thermal top, fleece and jacket: on a chairlift you feel {t} degrees",caldo:"Thin layers: by midday you sweat",nolo:"If you rent, pick everything up the evening before. In the morning there is a queue",merenda:"A snack bar in the pocket, for whoever is always hungry"},
   tipi:{campo:["on the nursery slope","on the nursery slope"],blu:["on the blues","on the blues"],rossa:["on the reds","on the reds"],nera:["on the black run","on the black run"]},
   quante:["","One","Two","Three","Four","Five","Six","Seven"], quantiM:["","One","Two","Three","Four","Five","Six","Seven"],
   fasce:{mattina:["morning","mornings","f"],pranzo:["lunch break","lunch breaks","f"],pomeriggio:["afternoon","afternoons","m"]},
   persone:{bambino:function(n,e){return n>1?n+" children, the youngest is "+e:"one child aged "+e},adulto:function(n){return n>1?n+" adults":"one adult"},famiglia:function(n,e){return "a family of "+n+", the youngest is "+e},gruppo:function(n){return "a group of "+n}},
-  msg:{ciao:["Hi {nome}, I would like to book.","Hello, I would like to book."],chi:"Who",liv:"Level",quando:"When",prezzo:"Price shown on the page",fine:["Does that work? If you are taken, tell me when you are free.","Does that work? If you are full, tell me when there is space."],fineM:"Does that work? If you are taken, tell me when you are free.",semplice:["Hi {nome}, I would like some information about a lesson.","Hello, I would like some information about a lesson."],dalle:"{a} to {b}"},
+  msg:{prova:"(Test from the page of {nomec})",ciao:["Hi {nome}, I would like to book.","Hello, I would like to book."],chi:"Who",liv:"Level",quando:"When",prezzo:"Price shown on the page",fine:["Does that work? If you are taken, tell me when you are free.","Does that work? If you are full, tell me when there is space."],fineM:"Does that work? If you are taken, tell me when you are free.",fineN:"Does that work? If you are taken, tell me when you are free.",semplice:["Hi {nome}, I would like some information about a lesson.","Hello, I would like some information about a lesson."],dalle:"{a} to {b}"},
   gg:{h:"The first three days, as they really go", p:"For anyone who has never been on skis. Adults and children alike: the snack changes, the path does not.",
     d:[["Day one","You learn to walk","The boots are stiff and feel wrong. They are not. First you walk, then one ski, then two. By the end you glide straight for twenty metres and stop in a snowplough. It sounds like nothing. It is the hardest part of all."],
        ["Day two","You fall","It nearly always goes worse than the first: stiff legs and a head that thinks it has got it. You fall four or five times, mostly standing still. Then, halfway through the morning, you turn left because you decided to."],
@@ -857,30 +1186,30 @@ en:{
     nome:"The name", es:"Matilda", scegli:"Today's track", scarica:"Download the diploma", manda:"Send to the grandparents", nota:"A4 image at 300 dots per inch: print it and hang it up.", faccio:"One moment, carving it now.", fatto:"Done. It is in your downloads.",pronto:"Ready: tap again to send it.",contatto:"Your number or website goes here",
     testata:"Ski diploma", data:"{luogo}, {data}", anteprima:"Preview of the diploma for {n}, level {l}",
     l:[["Line","left a first Line in the snow","Goes straight and stops in a snowplough, exactly where planned."],["Comma","left a first Comma in the snow","The first turn made on purpose, not by accident."],["Ess","left a first Ess in the snow","Two linked turns, one right and one left."],["Snake","left a first Snake in the snow","A whole blue run, turn after turn, without stopping."],["Rails","left the first Rails in the snow","Parallel skis, even through the turn. Red runs are no longer scary."],["Thread","left a first Thread in the snow","Carved turns: just two thin lines left in the snow."]]},
-  rit:{h:"We meet at the top, where the gondola ends", mappa:"Open in Google Maps"},
-  se:{h:"What if…", d:[["it snows hard?",["We ski. Fresh snow on the nursery slope is soft and good to fall on. What stops everything is wind: if they close the gondola we move the lesson, or you do not pay.","We ski. Fresh snow on the nursery slope is soft and good to fall on. What stops everything is wind: if they close the gondola we move the lesson, or you do not pay."]],
+  rit:{h:"We meet at the top, where the gondola ends", nota:["Sample meeting point: yours goes here, with the right map.","Sample meeting point: yours goes here, with the right map."], mappa:"Open in Google Maps"},
+  se:{h:"What if…", lin:["The languages you teach in go here. Small children need the language less than people think: they watch and copy.","The languages you speak go here. Small children need the language less than people think: they watch and copy."], d:[["it snows hard?",["We ski. Fresh snow on the nursery slope is soft and good to fall on. What stops everything is wind: if they close the lifts we move the lesson, or you do not pay.","We ski. Fresh snow on the nursery slope is soft and good to fall on. What stops everything is wind: if they close the lifts we move the lesson, or you do not pay."]],
       ["my child cries?",["It happens, usually in the first ten minutes. You say goodbye, go and have a coffee and keep your phone on: with parents watching from the side it lasts twice as long. If it has not passed after half an hour we stop, and you only pay for that.","It happens, usually in the first ten minutes. You say goodbye, go and have a coffee and keep your phone on: with parents watching from the side it lasts twice as long. If it has not passed after half an hour we stop, and you only pay for that."]],
       ["someone gets hurt?",["I stop, call piste rescue and stay until they arrive. Third-party insurance is compulsory for everyone skiing in Italy, but it covers damage you do to others. For your own bones and the ride down you also need accident cover: add it to the ski pass, it costs a few euros a day.","The instructor stops, calls piste rescue and stays until they arrive. Third-party insurance is compulsory for everyone skiing in Italy, but it covers damage you do to others. For your own bones and the ride down you also need accident cover: add it to the ski pass, it costs a few euros a day."]],
       ["you can no longer come?",["Until the evening before, a message is enough and you pay nothing. On the same morning you owe me the first hour.","Until the evening before, a message is enough and you pay nothing. On the same morning the first hour is due."]],
       ["you do not speak Italian?",["I teach in {lingue}. Small children need the language less than you think: they watch and copy.","We teach in {lingue}. Small children need the language less than you think: they watch and copy."]]]},
-  prz:{h:"What an hour costs", bassa:"Low season", alta:"High season", n:["","1 person","2 people","3 people","4 people"], testa:"{e} each", altaQ:"High season: {q}.", dal:"{n} from {a} to {b}",
+  prz:{h:"What an hour costs", nota:["Sample prices, to be replaced with yours.","Sample prices, to be replaced with yours."], bassa:"Low season", alta:"High season", n:["","1 person","2 people","3 people","4 people"], testa:"{e} each", altaQ:"High season: {q}.", dal:"{n} from {a} to {b}",
     note:["Between 12 and 2 pm it is {p} less per hour: the slopes are empty and {lei} eats later.","From {o} hours up, even spread over several days, {s}% off.","Ski pass, rental and insurance are not included.","You pay after the lesson, in cash, by card or by bank transfer."]},
-  chiH:["Who is waiting at the top","Who is waiting at the top"], chiN:"Sample text: your own story goes here, with your own photo.", rec:"Your Google reviews go here", recP:"The most recent ones, with name and date, taken from your profile and updated on their own.", maestri:"The instructors",
+  chiH:["Who is waiting on the slope","Who is waiting on the slope"], chiN:"Sample text: your own story goes here, with your own photo.", rec:["Your Google reviews go here","Your Google reviews go here"], recP:"The most recent ones, with name and date, taken from your profile and updated on their own.", maestri:"The instructors",
   fine:{imp:"See you tomorrow", h:["Tell me who is skiing, where they start and which days you are here","Tell us who is skiing, where they start and which days you are here"], p:["I answer in the evening, once my boots are off.","We answer in the evening, once the boots are drying."], tel:"Call",notte:"Tonight the groomer comes through."},
-  umbra:{h:"Preview prepared by Umbra", l:["People searching in the evening find lesson, price and meeting point without having to phone.","The message arrives complete. If a foreign guest writes, the Italian version is underneath.","Every diploma sent to the grandparents carries the name of the person who taught."], c:"To have it with your name, your photos and your prices, just reply to the message it came with.", e:"Name, prices and dates are examples. Photos are stock images."},
+  umbra:{h:"Preview prepared by Umbra", l:["People searching in the evening find lesson, price and meeting point without having to phone.","The message arrives complete. If a foreign guest writes, the Italian version is underneath.","Every diploma sent to the grandparents carries the name of the person who taught."], c:"To have it with your name, your photos and your prices, just reply to the message it came with.", c2:["Your name is already here. To add your photos, your prices and your number, just reply to the message it came with.","Your name is already here. To add your photos, your prices and your number, just reply to the message it came with."], e2:["Prices and examples are there to be replaced with yours: meeting point, times, terms and phone number are made up for this preview too. Photos are stock images.","Prices and examples are there to be replaced with yours: meeting point, times, terms and phone number are made up for this preview too. Photos are stock images."], e:"Name, prices and dates are examples. Photos are stock images."},
   barra:{wa:"WhatsApp",manda:"Send on WhatsApp"}, alt:{lezione:"An instructor holds the hand of a girl learning the snowplough",discesa:"The instructor in front, two children following down the slope",cabina:"A gondola cabin with a full ski rack",bambino:"A child in a helmet riding up on the rope tow",ritratto:"Turning in fresh snow, in an orange jacket"}, lingua:"Language", meteo:{0:"clear",1:"partly cloudy",3:"overcast",45:"fog",51:"light rain",71:"snow",75:"heavy snow",95:"thunderstorm"}, e:"and"
 },
 de:{
-  mestiere:{sci:{f:"Skilehrerin",m:"Skilehrer",s:"Skischule"},snowboard:{f:"Snowboardlehrerin",m:"Snowboardlehrer",s:"Snowboardschule"}},
-  lei:{f:"die Lehrerin",m:"der Lehrer",s:"der Lehrer"},
-  titolo:["{nome}, {mestiere} in {luogo}","{nome}, {luogo}"],
-  descr:"Privatstunden in {luogo}, allein oder zu zweit. Wähl, wo du anfängst und wann: Du bekommst die Stunde im Detail, mit Preis und Treffpunkt.",
-  h1:"{Mestiere} in {luogo}",
+  mestiere:{sci:{f:"Skilehrerin",m:"Skilehrer",s:"Skischule",n:"Skiunterricht"},snowboard:{f:"Snowboardlehrerin",m:"Snowboardlehrer",s:"Snowboardschule",n:"Snowboardunterricht"}},
+  lei:{f:"die Lehrerin",m:"der Lehrer",s:"der Lehrer",n:"die Lehrkraft"},
+  titolo:["{nomec}, {mestiere} {inluogo}","{nomec}, {luogo}"],
+  descr:"Privatstunden {inluogo}, allein oder zu zweit. Wähl, wo du anfängst und wann: Du bekommst die Stunde im Detail, mit Preis und Treffpunkt.",
+  h1:"{Mestiere} {inluogo}",
   sotto:"Privatstunden, allein oder zu zweit. Vom ersten Pflug bis zum sauber geschnittenen Schwung.",
   nav:{lezione:"Deine Stunde",giorni:"Die ersten drei Tage",diploma:"Die Urkunde",prezzi:"Preise"},
   trova:"Finde deine Stunde", wa:["Schreib mir auf WhatsApp","Schreib uns auf WhatsApp"],
   dito:"Wisch seitlich über den Schnee: Deine Spur bleibt.", mouse:"Fahr mit der Maus über den Schnee: Deine Spur bleibt.", gatto:"Neu präparieren",
-  sole:"Morgen geht die Sonne um {alba} auf. Lifte ab {imp} Uhr.", soleChiuso:"Die Saison beginnt am {data}.",
+  sole:"Morgen geht die Sonne um {alba} auf. Lifte ab {imp} Uhr.", soleSolo:"Morgen geht {inluogo} die Sonne um {alba} auf.", soleChiuso:"Die Saison beginnt am {data}.",
   perche:{h:"Zwei Stunden sind 120 Rillen", p:"Jede Rille hier unten ist eine Minute Unterricht. Ändere, wie viele ihr seid, und zähl deine: die, in denen {lei} nur dich anschaut.",
     q:"Wie viele?", n:{1:"Allein",2:"Zu zweit",3:"Zu dritt",4:"Zu viert",8:"Gruppenkurs zu acht"}, min:"Minuten nur für dich",
     c:{1:"Der Rest ist Sessellift, und auch dort wird übers Skifahren geredet.",2:"Während der andere fährt, holst du Luft und siehst, was er falsch macht. Kostet nur wenig mehr als allein.",3:"Klappt, wenn ihr auf dem gleichen Stand seid.",4:"Das Maximum für eine Privatstunde. Darüber wird es ein Ausflug.",8:"Der Rest ist Anstehen, Warten und die anderen sind dran. Wenig, um schnell zu lernen. Perfekt, um Freunde zu finden."},
@@ -895,7 +1224,7 @@ de:{
     fascia:"Zu welcher Zeit?", fa:{mattina:"Vormittag",pranzo:"Mittagspause",pomeriggio:"Nachmittag"}, faP:{mattina:"Frische Rillen, wenig Leute",pranzo:"Halb leere Pisten, günstiger",pomeriggio:"Für Langschläfer"},
     quando:"Wann?", quandoP:"Tippe auf den ersten Tag.", alta:"Hochsaison", mesePrima:"Voriger Monat", meseDopo:"Nächster Monat",
     ris:"Deine Stunde", ora2:"Stunde für Stunde", primo:"Der erste Tag", poi:"Am nächsten Tag machen wir dort weiter, wo wir aufgehört haben.",
-    prezzo:"Was es kostet", ritrovo:"Wo und wann", skip:"Skipass", porta:"Was du mitbringst", manda:["An {nome} auf WhatsApp senden","Auf WhatsApp senden"], leggi:"Nachricht vor dem Senden lesen", consiglio:"Ein ehrlicher Rat",
+    prezzo:"Was es kostet", ritrovo:"Wo und wann", skip:"Skipass", porta:"Was du mitbringst", manda:["An {nome} auf WhatsApp senden","Auf WhatsApp senden"], leggi:"Nachricht vor dem Senden lesen", prova:["In dieser Vorschau geht die Nachricht an Umbra. Mit deiner Nummer kommt sie zu dir.","In dieser Vorschau geht die Nachricht an Umbra. Mit eurer Nummer kommt sie zu euch."], consiglio:"Ein ehrlicher Rat",
     att:"Wir starten um {ora}. Treffpunkt um {prima}: {dove}.", sole:"An dem Tag geht die Sonne um {alba} auf und um {tram} unter.", aTesta:"{e} pro Kopf", conto:"{n} Stunden zu {e}", contoU:"1 Stunde zu {e}", sconto:"{p} % weniger ab {o} Stunden", pr:"Mittagsrabatt schon abgezogen",
     previ:"Vorhersage für {ora}: {t} Grad, {c}.", tipico:"Im {mese} hat es um 9 Uhr meist zwischen {a} und {b} Grad. Echte Vorhersagen gibt es zwei Wochen vorher."},
   consigli:{coll:["Bei {g} Tagen am Stück und {e} Jahren ist der Gruppenkurs eine gute Idee: Er kostet weniger und es gibt neue Freunde. Am besten klappt der Kurs die ganze Woche und in der Mitte eine Stunde mit mir.","Bei {g} Tagen am Stück und {e} Jahren ist der Gruppenkurs eine gute Idee: Er kostet weniger und es gibt neue Freunde. Am besten klappt der Kurs die ganze Woche und in der Mitte eine Privatstunde."],
@@ -915,13 +1244,13 @@ de:{
     rossa:["Eine blaue zum Aufwärmen. Ich schaue auf die Kurve: Fast immer bleibt das Gewicht hinten.","Seitrutschen. Wer seitlich rutschen kann, hat keine Angst mehr vor dem Steilen.","Die Kurve zu Ende fahren, das nimmt das Tempo heraus.","Die erste rote in Stücken: drei Kurven, anhalten, weiter.","Dieselbe rote ohne Pause, im selben Rhythmus.","Eine unbekannte rote. Dort zeigt sich, ob es sitzt."],
     nera:["Zwei freie Abfahrten. Ich schaue zu und sage nichts.","Winkel und Kanten auf einer schnellen blauen: Die Kurve soll schneiden, nicht kratzen.","Kurzschwung auf einer roten, fester Rhythmus.","Das Steile: Schultern talwärts, die Beine drehen, eine Kurve nach der anderen.","Die schwarze, wenn Schnee und Beine ja sagen. Sonst bleiben wir dort, wo man lernt.","Letzte Abfahrt ohne Anhalten. Danach reden wir."],
     pausaA:"Richtige Pause: etwas Warmes, Schnallen auf.", pausaB:"Pause: Kakao, Toilette, trockene Handschuhe.", noi:[["in meiner Spur","in der Spur des Lehrers"],["zu mir gleiten","zum Lehrer gleiten"],["bei meinen Stöcken","bei den Stöcken des Lehrers"],["ich hinten","der Lehrer hinten"],["Ich schaue zu und entscheide, wo wir anfangen","Der Lehrer schaut zu und entscheidet, wo es losgeht"],["Ich schaue auf die Kurve","Wir schauen auf die Kurve"],["Ich schaue zu und sage nichts","Der Lehrer schaut zu und sagt nichts"]]},
-  skip:{campo:"Noch nicht. Für den Übungshang reicht meist das Ticket der Gondelbahn: Den Skipass kaufst du, wenn es auf die blauen geht.",altro:"Ja, den brauchst du. Für {o} Stunden reicht der Stundenpass, die Tageskarte lohnt sich, wenn du danach weiterfährst."},
-  porta:{casco:"Helm: in Italien Pflicht in jedem Alter",rc:"Haftpflichtversicherung, Pflicht: zum Skipass oder Ticket dazubuchen",guanti:"Wasserdichte Handschuhe, keine aus Wolle",guantiB:"Zwei Paar wasserdichte Handschuhe: Das erste wird nass",calze:"Ein Paar lange, dünne Socken. Mit zwei frieren die Füße",maschera:"Skibrille und Sonnencreme, auch im Januar",collo:"Schlauchschal statt Schal, der sich am Lift verfängt",freddo:"Thermoshirt, Fleece und Jacke: Im Sessellift spürt man {t} Grad",caldo:"Dünne Schichten: Mittags schwitzt man",nolo:"Wenn du leihst, hol alles am Vorabend. Morgens steht man an",merenda:"Ein Riegel in der Tasche, für alle, die immer Hunger haben"},
+  skip:{campo:"Nicht gleich. Für den Übungshang reichen oft Einzelfahrten: Den Skipass brauchst du, wenn es auf die blauen geht.",altro:"Ja, den brauchst du. Für {o} Stunden reicht der Stundenpass, die Tageskarte lohnt sich, wenn du danach weiterfährst."},
+  porta:{strati:"Thermoshirt, Fleece und Jacke: Im Sessellift sitzt man still und friert",casco:"Helm: in Italien Pflicht in jedem Alter",rc:"Haftpflichtversicherung, Pflicht: zum Skipass oder Ticket dazubuchen",guanti:"Wasserdichte Handschuhe, keine aus Wolle",guantiB:"Zwei Paar wasserdichte Handschuhe: Das erste wird nass",calze:"Ein Paar lange, dünne Socken. Mit zwei frieren die Füße",maschera:"Skibrille und Sonnencreme, auch im Januar",collo:"Schlauchschal statt Schal, der sich am Lift verfängt",freddo:"Thermoshirt, Fleece und Jacke: Im Sessellift spürt man {t} Grad",caldo:"Dünne Schichten: Mittags schwitzt man",nolo:"Wenn du leihst, hol alles am Vorabend. Morgens steht man an",merenda:"Ein Riegel in der Tasche, für alle, die immer Hunger haben"},
   tipi:{campo:["am Übungshang","am Übungshang"],blu:["auf der blauen Piste","auf den blauen Pisten"],rossa:["auf der roten Piste","auf den roten Pisten"],nera:["auf der schwarzen Piste","auf der schwarzen Piste"]},
   quante:["","Eine","Zwei","Drei","Vier","Fünf","Sechs","Sieben"], quantiM:["","Ein","Zwei","Drei","Vier","Fünf","Sechs","Sieben"],
   fasce:{mattina:["Vormittag","Vormittage","m"],pranzo:["Mittagspause","Mittagspausen","f"],pomeriggio:["Nachmittag","Nachmittage","m"]},
   persone:{bambino:function(n,e){return n>1?n+" Kinder, das jüngste ist "+e:"ein Kind, "+e+" Jahre"},adulto:function(n){return n>1?n+" Erwachsene":"ein Erwachsener"},famiglia:function(n,e){return "eine Familie zu "+["","","zweit","dritt","viert"][n]+", das jüngste Kind ist "+e},gruppo:function(n){return "eine Gruppe zu "+["","","zweit","dritt","viert"][n]}},
-  msg:{ciao:["Hallo {nome}, ich möchte buchen.","Guten Tag, ich möchte buchen."],chi:"Wer",liv:"Niveau",quando:"Wann",prezzo:"Preis auf der Seite",fine:["Passt das? Wenn du schon vergeben bist, sag mir, wann du frei bist.","Passt das? Wenn alles voll ist, sagt mir, wann Platz ist."],fineM:"Passt das? Wenn du schon vergeben bist, sag mir, wann du frei bist.",semplice:["Hallo {nome}, ich hätte gern Informationen zu einer Stunde.","Guten Tag, ich hätte gern Informationen zu einer Stunde."],dalle:"{a} bis {b} Uhr"},
+  msg:{prova:"(Test von der Seite von {nomec})",ciao:["Hallo {nome}, ich möchte buchen.","Guten Tag, ich möchte buchen."],chi:"Wer",liv:"Niveau",quando:"Wann",prezzo:"Preis auf der Seite",fine:["Passt das? Wenn du schon vergeben bist, sag mir, wann du frei bist.","Passt das? Wenn alles voll ist, sagt mir, wann Platz ist."],fineM:"Passt das? Wenn du schon vergeben bist, sag mir, wann du frei bist.",fineN:"Passt das? Wenn du schon vergeben bist, sag mir, wann du frei bist.",semplice:["Hallo {nome}, ich hätte gern Informationen zu einer Stunde.","Guten Tag, ich hätte gern Informationen zu einer Stunde."],dalle:"{a} bis {b} Uhr"},
   gg:{h:"Die ersten drei Tage, wie sie wirklich laufen", p:"Für alle, die noch nie auf Ski standen. Ob groß oder klein: Das Pausenbrot ändert sich, der Weg nicht.",
     d:[["Erster Tag","Gehen lernen","Die Schuhe sind hart und fühlen sich falsch an. Sind sie nicht. Erst gehen, dann ein Ski, dann zwei. Am Ende gleitest du zwanzig Meter geradeaus und hältst im Pflug an. Klingt nach wenig. Es ist der schwerste Teil von allen."],
        ["Zweiter Tag","Hinfallen","Fast immer läuft er schlechter als der erste: schwere Beine und ein Kopf, der glaubt, er hätte es schon. Man fällt vier- oder fünfmal, meistens im Stehen. Dann, mitten am Vormittag, fährst du nach links, weil du es so willst."],
@@ -931,17 +1260,17 @@ de:{
     nome:"Der Name", es:"Mathilda", scegli:"Die Spur von heute", scarica:"Urkunde herunterladen", manda:"An die Großeltern schicken", nota:"Bild in A4 mit 300 dpi: ausdrucken und aufhängen.", faccio:"Einen Moment, sie wird gerade gezogen.", fatto:"Fertig. Sie liegt in deinen Downloads.",pronto:"Fertig: Tippe noch einmal, um sie zu schicken.",contatto:"Hier steht deine Nummer oder deine Website",
     testata:"Ski-Urkunde", data:"{luogo}, {data}", anteprima:"Vorschau der Urkunde für {n}, Stufe {l}",
     l:[["Strich","hat den ersten Strich in den Schnee gezogen","Fährt geradeaus und hält im Pflug an, genau wo geplant."],["Komma","hat das erste Komma in den Schnee gezogen","Die erste Kurve mit Absicht, nicht aus Zufall."],["Ess","hat das erste Ess in den Schnee gezogen","Zwei Kurven hintereinander, rechts und links."],["Schlange","hat die erste Schlange in den Schnee gezogen","Eine ganze blaue Piste, Kurve um Kurve, ohne Halt."],["Gleis","hat das erste Gleis in den Schnee gezogen","Parallele Ski, auch in der Kurve. Rot macht keine Angst mehr."],["Faden","hat den ersten Faden in den Schnee gezogen","Geschnittene Schwünge: Im Schnee bleiben nur zwei feine Linien."]]},
-  rit:{h:"Wir treffen uns oben, wo die Gondel endet", mappa:"In Google Maps öffnen"},
-  se:{h:"Was, wenn …", d:[["es stark schneit?",["Wir fahren. Neuschnee am Übungshang ist weich, da fällt man gut. Was alles stoppt, ist der Wind: Wenn die Gondelbahn schließt, verschieben wir die Stunde, oder du zahlst nichts.","Wir fahren. Neuschnee am Übungshang ist weich, da fällt man gut. Was alles stoppt, ist der Wind: Wenn die Gondelbahn schließt, verschieben wir die Stunde, oder du zahlst nichts."]],
+  rit:{h:"Wir treffen uns oben, wo die Gondel endet", nota:["Treffpunkt als Beispiel: Hier steht deiner, mit der richtigen Karte.","Treffpunkt als Beispiel: Hier steht eurer, mit der richtigen Karte."], mappa:"In Google Maps öffnen"},
+  se:{h:"Was, wenn …", lin:["Hier stehen die Sprachen, in denen du unterrichtest. Kleine Kinder brauchen die Sprache weniger, als man denkt: Sie schauen und machen nach.","Hier stehen eure Sprachen. Kleine Kinder brauchen die Sprache weniger, als man denkt: Sie schauen und machen nach."], d:[["es stark schneit?",["Wir fahren. Neuschnee am Übungshang ist weich, da fällt man gut. Was alles stoppt, ist der Wind: Wenn die Lifte schließen, verschieben wir die Stunde, oder du zahlst nichts.","Wir fahren. Neuschnee am Übungshang ist weich, da fällt man gut. Was alles stoppt, ist der Wind: Wenn die Lifte schließen, verschieben wir die Stunde, oder du zahlst nichts."]],
       ["mein Kind weint?",["Kommt vor, meistens in den ersten zehn Minuten. Du verabschiedest dich, gehst einen Kaffee trinken und lässt das Handy an: Mit Eltern am Pistenrand dauert es doppelt so lang. Ist es nach einer halben Stunde nicht vorbei, hören wir auf, und du zahlst nur die.","Kommt vor, meistens in den ersten zehn Minuten. Du verabschiedest dich, gehst einen Kaffee trinken und lässt das Handy an: Mit Eltern am Pistenrand dauert es doppelt so lang. Ist es nach einer halben Stunde nicht vorbei, hören wir auf, und du zahlst nur die."]],
       ["sich jemand verletzt?",["Ich halte an, rufe die Pistenrettung und bleibe, bis sie da ist. Die Haftpflicht ist für alle Skifahrer in Italien Pflicht, sie deckt aber nur Schäden, die du anderen zufügst. Für deine eigenen Knochen und den Transport brauchst du zusätzlich eine Unfallversicherung: zum Skipass dazubuchen, kostet ein paar Euro am Tag.","Der Lehrer hält an, ruft die Pistenrettung und bleibt, bis sie da ist. Die Haftpflicht ist für alle Skifahrer in Italien Pflicht, sie deckt aber nur Schäden, die du anderen zufügst. Für deine eigenen Knochen und den Transport brauchst du zusätzlich eine Unfallversicherung: zum Skipass dazubuchen, kostet ein paar Euro am Tag."]],
       ["du doch nicht kommen kannst?",["Bis zum Vorabend reicht eine Nachricht, und du zahlst nichts. Am selben Morgen schuldest du mir die erste Stunde.","Bis zum Vorabend reicht eine Nachricht, und du zahlst nichts. Am selben Morgen wird die erste Stunde fällig."]],
       ["du kein Italienisch sprichst?",["Ich unterrichte auf {lingue}. Kleine Kinder brauchen die Sprache weniger, als man denkt: Sie schauen und machen nach.","Wir unterrichten auf {lingue}. Kleine Kinder brauchen die Sprache weniger, als man denkt: Sie schauen und machen nach."]]]},
-  prz:{h:"Was eine Stunde kostet", bassa:"Nebensaison", alta:"Hochsaison", n:["","1 Person","2 Personen","3 Personen","4 Personen"], testa:"{e} pro Kopf", altaQ:"Hochsaison: {q}.", dal:"{n} vom {a} bis {b}",
+  prz:{h:"Was eine Stunde kostet", nota:["Preise als Beispiel: Hier stehen dann deine.","Preise als Beispiel: Hier stehen dann eure."], bassa:"Nebensaison", alta:"Hochsaison", n:["","1 Person","2 Personen","3 Personen","4 Personen"], testa:"{e} pro Kopf", altaQ:"Hochsaison: {q}.", dal:"{n} vom {a} bis {b}",
     note:["Zwischen 12 und 14 Uhr kostet die Stunde {p} weniger: Die Pisten sind leer und {lei} isst später.","Ab {o} Stunden, auch auf mehrere Tage verteilt, {s} % weniger.","Skipass, Verleih und Versicherung sind nicht dabei.","Bezahlt wird nach der Stunde, bar, mit Karte oder per Überweisung."]},
-  chiH:["Wer oben auf dich wartet","Wer oben auf dich wartet"], chiN:"Beispieltext: Hier steht deine Geschichte, mit deinem Foto.", rec:"Hier stehen deine Google-Bewertungen", recP:"Die neuesten, mit Name und Datum, direkt aus deinem Profil und immer aktuell.", maestri:"Die Lehrer",
+  chiH:["Wer auf der Piste auf dich wartet","Wer auf der Piste auf dich wartet"], chiN:"Beispieltext: Hier steht deine Geschichte, mit deinem Foto.", rec:["Hier stehen deine Google-Bewertungen","Hier stehen eure Google-Bewertungen"], recP:"Die neuesten, mit Name und Datum, direkt aus deinem Profil und immer aktuell.", maestri:"Die Lehrer",
   fine:{imp:"Bis morgen", h:["Schreib mir, wer fährt, wo ihr anfangt und an welchen Tagen ihr da seid","Schreib uns, wer fährt, wo ihr anfangt und an welchen Tagen ihr da seid"], p:["Ich antworte am Abend, wenn die Skischuhe aus sind.","Wir antworten am Abend, wenn die Skischuhe trocknen."], tel:"Anrufen",notte:"Heute Nacht wird neu präpariert."},
-  umbra:{h:"Vorschau von Umbra", l:["Wer abends sucht, findet Stunde, Preis und Treffpunkt, ohne anrufen zu müssen.","Die Nachricht kommt vollständig an. Schreibt ein Gast aus dem Ausland, steht die italienische Version darunter.","Jede Urkunde, die an die Großeltern geht, trägt unten den Namen von dem, der unterrichtet hat."], c:"Um sie mit deinem Namen, deinen Fotos und deinen Preisen zu bekommen, antworte einfach auf die Nachricht, mit der sie kam.", e:"Name, Preise und Daten sind Beispiele. Die Fotos sind Archivbilder."},
+  umbra:{h:"Vorschau von Umbra", l:["Wer abends sucht, findet Stunde, Preis und Treffpunkt, ohne anrufen zu müssen.","Die Nachricht kommt vollständig an. Schreibt ein Gast aus dem Ausland, steht die italienische Version darunter.","Jede Urkunde, die an die Großeltern geht, trägt unten den Namen von dem, der unterrichtet hat."], c:"Um sie mit deinem Namen, deinen Fotos und deinen Preisen zu bekommen, antworte einfach auf die Nachricht, mit der sie kam.", c2:["Dein Name steht schon da. Für deine Fotos, deine Preise und deine Nummer antworte einfach auf die Nachricht, mit der sie kam.","Euer Name steht schon da. Für eure Fotos, eure Preise und eure Nummer antwortet einfach auf die Nachricht, mit der sie kam."], e2:["Preise und Beispiele ersetzt du durch deine: Auch Treffpunkt, Zeiten, Bedingungen und Telefonnummer sind für diese Vorschau erfunden. Die Fotos sind Archivbilder.","Preise und Beispiele ersetzt ihr durch eure: Auch Treffpunkt, Zeiten, Bedingungen und Telefonnummer sind für diese Vorschau erfunden. Die Fotos sind Archivbilder."], e:"Name, Preise und Daten sind Beispiele. Die Fotos sind Archivbilder."},
   barra:{wa:"WhatsApp",manda:"Auf WhatsApp senden"}, alt:{lezione:"Ein Skilehrer hält ein Mädchen an der Hand, das den Pflug lernt",discesa:"Der Lehrer vorn, zwei Kinder folgen auf der Piste",cabina:"Eine Gondel mit vollem Skiköcher",bambino:"Ein Kind mit Helm fährt am Seillift hinauf",ritratto:"Im Schwung durch Neuschnee, in oranger Jacke"}, lingua:"Sprache", meteo:{0:"klar",1:"leicht bewölkt",3:"bedeckt",45:"Nebel",51:"leichter Regen",71:"Schnee",75:"starker Schneefall",95:"Gewitter"}, e:"und"
 }};
 
@@ -1247,6 +1576,8 @@ var Pista=(function(){
   function adatta(t,bw,bh,smax,peso,max){var c=document.createElement('canvas').getContext('2d'),m=null,k,W2;c.font=(peso||800)+' 200px '+FAM;W2=t.split(' ').length;
     for(k=1;k<=Math.min(max||3,W2);k++)spezza(t,k).forEach(function(r){var ms=r.map(function(s){var a=c.measureText(s);return{s:s,l:a.actualBoundingBoxLeft/200,w:(a.actualBoundingBoxLeft+a.actualBoundingBoxRight)/200,a:a.actualBoundingBoxAscent/200,d:a.actualBoundingBoxDescent/200}});
       var mw=Math.max.apply(0,ms.map(function(x){return x.w})),as=ms[0].a,ds=ms[k-1].d,il=.86,alt=as+(k-1)*il+ds,fs=Math.min(bw/mw,bh/alt),st=cl(bh/(alt*fs),1,smax);if(k>1)st=Math.min(st,1.12);var area=fs*fs*st*(k===1?1.05:1);if(!m||area>m.area)m={area:area,fs:fs,st:st,r:ms,w:mw*fs,h:alt*fs*st,il:il,as:as}});return m}
+  /* nome e cognome se restano leggibili, altrimenti solo il nome */
+  function grande(e,w,h){var s=e.dataset.scelte,v;if(!s)return e.dataset.impronta;v=JSON.parse(s);for(var i=0;i<v.length-1;i++)if(adatta(v[i],w,h,+e.dataset.stira||1).fs>=(P.w<760?62:P.w*.085))return v[i];return v[v.length-1]}
   function disegnaForma(nome,x,w,h){x.fillStyle='#000';x.strokeStyle='#000';x.lineCap='round';x.lineJoin='round';
     if(nome==='@caduta'){ /* la buca di chi si è seduto: fianco, gomito, una mano e i due sci di traverso */
       function o(cx,cy,rx,ry,a){x.beginPath();x.ellipse(cx*w,cy*h,rx*w,ry*w,a,0,7);x.fill()}
@@ -1271,10 +1602,12 @@ var Pista=(function(){
     if(!main)return;var b=main.getBoundingClientRect(),i;P.w=main.clientWidth;P.h=Math.ceil(main.offsetHeight);P.vh=Math.max(innerHeight,320);P.su=b.top+scrollY;
     porte=$$('.porta',main).filter(function(e){return e.offsetParent!==null}).map(function(e){var r=riq(e,b);return{x:r.x+r.w/2,y:r.y+r.h/2,b:e.classList.contains('b')}}).sort(function(a,c){return a.y-c.y});
     var h=$('#cima');hero=riq(h,b);
+    /* sulla scrivania la curva attraversa il nome solo se è grande e su una riga: gli altri nomi restano puliti e la traccia passa sotto */
+    var ng=$('.nome'),nr=ng&&riq(ng,b);if(P.w>=760&&nr&&nr.h>20&&porte.length>2){var am=adatta(grande(ng,nr.w,nr.h),nr.w,nr.h,+ng.dataset.stira||1,0,3);if(am.r.length>1||am.fs<P.w*.178){porte[0].x=P.w*1.05;porte[0].y=hero.h*.50;porte[1].x=P.w*.715;porte[1].y=hero.h*.765}}
     if(!N){if(de.dataset.neve==='no')filoSVG();return}
     var mob=P.w<760,lisci=[],
         buche=$$('[data-buca]',main).filter(function(e){return e.offsetParent!==null}).map(function(e){var r=riq(e,b);return[r.x,r.y,r.w,r.h]}),
-        im=$$('[data-impronta]',main).filter(function(e){return e.offsetParent!==null}).map(function(e){var r=riq(e,b);return{e:e,t:e.dataset.impronta,r:r}});
+        im=$$('[data-impronta]',main).filter(function(e){return e.offsetParent!==null}).map(function(e){var r=riq(e,b);return{e:e,t:grande(e,r.w,r.h),r:r}});
     /* la neve si liscia sotto le righe di testo, non sotto tutto il blocco */
     $$('[data-liscia]',main).forEach(function(e){if(e.offsetParent===null)return;var p=Math.max(12,+e.dataset.liscia||16),r;if(e.dataset.piena!==undefined){r=riq(e,b);lisci.push([r.x-p,r.y-p,r.w+p*2,r.h+p*2]);return}
       var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,g=document.createRange();while(n=w.nextNode()){if(!n.nodeValue.trim())continue;g.selectNodeContents(n);[].forEach.call(g.getClientRects(),function(c){if(c.width>2)lisci.push([Math.round(c.left-b.left-p-4),Math.round(c.top-b.top-p*.6),Math.round(c.width+p*2+8),Math.round(c.height+p*1.2)])})}});
@@ -1415,7 +1748,7 @@ var Pista=(function(){
     filo.setAttribute('viewBox','0 0 '+P.w+' '+P.h);filo.style.height=P.h+'px';filo.innerHTML='<path class="om" pathLength="1" d="'+s1+s2+'"/><path class="lu" pathLength="1" d="'+s1+s2+'"/>';P.fine=fi;var u=$$('path',filo);
     function agg(){var k=fermoMoto?1:cl((scrollY-P.su+P.vh*.72)/fi,0,1);P.k=Math.max(P.k||0,k)}addEventListener('scroll',agg,{passive:true});agg()}
 
-  function senza(){N=null;pronta=false;de.dataset.neve='no';de.classList.add('aperta','accesa');firma='';$$('.nome,.saluto').forEach(function(e){var m=adatta(e.dataset.impronta,main.clientWidth-(innerWidth<760?34:2*parseFloat(getComputedStyle($('#cima')).paddingLeft)),innerWidth<760?210:innerHeight*.46,1);e.style.fontSize=m.fs.toFixed(1)+'px';e.innerHTML=m.r.map(function(r){return r.s}).join('<br>')});misura(true)}
+  function senza(){N=null;pronta=false;de.dataset.neve='no';de.classList.add('aperta','accesa');firma='';$$('.nome,.saluto').forEach(function(e){P.w=main.clientWidth;var lar=main.clientWidth-40,m=adatta(grande(e,lar,200),main.clientWidth-(innerWidth<760?34:2*parseFloat(getComputedStyle($('#cima')).paddingLeft)),innerWidth<760?210:innerHeight*.46,1);e.style.fontSize=m.fs.toFixed(1)+'px';e.textContent='';m.r.forEach(function(r,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(r.s))})});misura(true)}
   function avvia(fatto){main=$('#pagina');cv=$('#neve');
     function via(ok){if(!ok){senza();fatto&&fatto(false);return}P.w=main.clientWidth;P.vh=innerHeight;P.S=risol();misura(true);pronta=true;
       cv.addEventListener('webglcontextlost',function(e){e.preventDefault();senza()});dito();
@@ -1446,7 +1779,7 @@ function Diploma(c,px,nome,liv,tx){
   /* la traccia del livello: posizione, semiscarto, larghezza, spigolo, profondità lungo il foglio */
   var B=SITO.sport==='snowboard',fine=[600,690,790,800,800,780,760][l],F=[
     function(y){return 620},
-    function(y){return y<210?740:740-210*Math.sin(Math.min(1,(y-210)/480)*Math.PI*.60)},
+    function(y){var u=Math.max(0,Math.min(1,(y-150)/560));return 745-235*u*u*(1.7-.7*u)},
     function(y){return 620+215*Math.sin((y-20)/800*Math.PI*2)},
     function(y){return 620+84*Math.sin(y/800*Math.PI*5)},
     function(y){return 620+165*Math.sin(y/800*Math.PI*2.05+.35)},
@@ -1477,10 +1810,10 @@ function Diploma(c,px,nome,liv,tx){
   x.fillStyle=ink;x.textBaseline='alphabetic';x.textAlign='left';
   function font(p,q){x.font=p+' '+q+'px Parco, sans-serif'}
   function righe(s,m){var r=[],a='';s.split(' ').forEach(function(p){var b=a?a+' '+p:p;if(x.measureText(b).width>m&&a){r.push(a);a=p}else a=b});r.push(a);return r}
-  font(800,38);x.fillText(tx.testata,72,98);font(500,31);x.textAlign='right';x.fillText(tx.data,LW-72,98);x.textAlign='left';
+  font(800,38);x.fillText(tx.testata,72,98);var qd=31;font(500,qd);while(qd>20&&x.measureText(tx.data).width>800){qd--;font(500,qd)}x.textAlign='right';x.fillText(tx.data,LW-72,98);x.textAlign='left';
   var fr2=66;font(800,fr2);while(x.measureText(tx.frase).width>1096&&fr2>50){fr2-=2;font(800,fr2)}var y2=1300;righe(tx.frase,1096).forEach(function(s){x.fillText(s,72,y2);y2+=fr2*1.04});
   font(450,36);y2+=10;righe(tx.desc,740).forEach(function(s){x.fillText(s,72,y2);y2+=49});
-  font(750,32);x.fillText(tx.firma,72,1640);font(450,30);x.fillText(tx.tel,72,1682);
+  var qf=32;font(750,qf);while(qf>23&&x.measureText(tx.firma).width>815){qf--;font(750,qf)}var ff=righe(tx.firma,815);ff.forEach(function(s,i){x.fillText(s,72,1640-(ff.length-1-i)*qf*1.15)});font(450,30);x.fillText(tx.tel,72,1682);
   bimbo(x,l,F(fine-6),fine-30,Math.atan((F(fine)-F(fine-40))/40),tx.giacca,B);
   /* il disco, come quello delle paline: l'unico colore del foglio */
   x.save();x.beginPath();x.arc(1040,1560,122,0,7);x.fillStyle=tx.giacca;x.fill();x.clip();x.lineCap='round';x.lineJoin='round';
@@ -1520,8 +1853,15 @@ function bimbo(x0,l,cx,cy,rot,col,B){
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function prendi(k,l){return k.split('.').reduce(function(o,p){return o==null?o:o[p]},TX[l||L])}
   function met(l){return TX[l].mestiere[SITO.sport==='snowboard'?'snowboard':'sci'][SITO.scuola?'s':SITO.genere]}
-  function riempi(s,o,l){l=l||L;var m=met(l),b={nome:SITO.nome,luogo:SITO.luogo,mestiere:m,Mestiere:m.charAt(0).toUpperCase()+m.slice(1),lei:TX[l].lei[SITO.scuola?'s':SITO.genere],giacca:SITO.giacca.nome[l],lingue:SITO.lingue[l],quota:SITO.quota};
-    for(var i=0;i<2;i++)s=s.replace(/\{(\w+)\}/g,function(z,k){return o&&o[k]!==undefined?o[k]:b[k]!==undefined?b[k]:z});return s}
+  function riempi(s,o,l){l=l||L;var m=met(l),b={nome:SITO.breve||SITO.nome,nomec:SITO.nome,luogo:dove1(SITO.luogo,l),inluogo:SITO.inluogo?SITO.inluogo[l]:(l==='it'?/^A/.test(SITO.luogo)?'ad ':'a ':'in ')+dove1(SITO.luogo,l),mestiere:m,Mestiere:m.charAt(0).toUpperCase()+m.slice(1),lei:TX[l].lei[SITO.scuola?'s':SITO.genere],giacca:SITO.giacca.nome[l],lingue:SITO.lingue[l],quota:SITO.quota};
+    for(var i=0;i<2;i++)s=s.replace(/\{(\w+)\}/g,function(z,k){return o&&o[k]!==undefined?o[k]:b[k]!==undefined?b[k]:z});return s.replace(/ +([,.])/g,'$1').replace(/ {2,}/g,' ').trim()}
+  function dove1(v,l){return v&&typeof v==='object'?v[l||L]:v||''}
+  /* come ci si firma: titolo della pagina e diploma */
+  function firma(){if(!sc)return t('titolo');var lu=dove1(SITO.luogo),n=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};return!lu||n(SITO.nome).indexOf(n(lu).split(' ')[0])>=0?SITO.nome:SITO.nome+', '+lu}
+  /* se nel link non c'è un nome di persona si saluta senza nome */
+  function saluta(k,l){var v=prendi(k,l);return t(SITO.breve===''&&!sc?v[1]:v,null,l)}
+  /* elenchi fatti di solo testo */
+  function elenco(e,tag,v,dentro){e.textContent='';v.forEach(function(s){var n=document.createElement(tag),z=dentro?n.appendChild(document.createElement(dentro)):n;z.textContent=s;e.appendChild(n)})}
   /* testo: una voce doppia ["io","noi"] sceglie da sola */
   function t(k,o,l){var v=typeof k==='string'?prendi(k,l):k;if(Array.isArray(v))v=v[sc]||v[0];return v==null?'':riempi(String(v),o,l)}
   function eur(n){return Math.round(n)+' €'}
@@ -1548,7 +1888,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
 
   /* ——— WhatsApp ——— */
   function wa(msg){return'https://wa.me/'+SITO.telefono+'?text='+encodeURIComponent(msg)}
-  function conItaliano(f){return L==='it'?f('it'):f(L)+'\n\n(In italiano)\n'+f('it')}
+  function conItaliano(f){return(L==='it'?f('it'):f(L)+'\n\n(In italiano)\n'+f('it'))+(SITO.prova?'\n\n'+t('msg.prova',null,'it'):'')}
 
   /* ——— scelte tra più voci, usabili da tastiera ——— */
   function gruppo(el,voci,val,cb,html){el.innerHTML='';voci.forEach(function(v){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.v=v[0];b.innerHTML=html?html(v):esc(v[1]);el.appendChild(b);b.onclick=function(){segna(v[0]);cb(v[0])}});
@@ -1628,18 +1968,20 @@ function bimbo(x0,l,cx,cy,rot,col,B){
   var meteo=null;
   function previsione(){var h=Math.floor(orario()[0]);if(!meteo)return null;var g=S.d,k=g.getFullYear()+'-'+('0'+(g.getMonth()+1)).slice(-2)+'-'+('0'+g.getDate()).slice(-2)+'T'+('0'+h).slice(-2)+':00',i=meteo.time.indexOf(k);if(i<0||meteo.temperature_2m[i]==null)return null;
     var c=meteo.weather_code[i],m=c<1?0:c<3?1:c<45?3:c<51?45:c<71&&!(c===66||c===67)?51:c<75||c===77||c===85?71:c===75||c===86?75:c>=95?95:51;return{t:Math.round(meteo.temperature_2m[i]),c:t('meteo.'+m)}}
-  function cosaPorta(p){var k=kid(),m=S.d.getMonth()+1,f=SITO.freddo[m]||[-5,0],tt=p?p.t:Math.round(f[0]),r=['casco','rc',k?'guantiB':'guanti'];if(tt<=-6)r.push('freddo');else if(tt>=2||m===3&&S.fascia!=='mattina'||m===4)r.push('caldo');if(k)r.push('collo');r.push('calze');if(r.length<7)r.push('maschera');if(r.length<7)r.push('nolo');return r.map(function(x){return t('porta.'+x,{t:meno(tt)})})}
-  function messaggio(l){var o=orario(),p=prezzo(),x=TX[l];return[t('msg.ciao',null,l),x.msg.chi+': '+persone(l),x.msg.liv+': '+x.lez.liv[S.liv]+' ('+frase(l).replace(/\.$/,'')+')',x.msg.quando+': '+quando(l)+', '+riempi(x.msg.dalle,{a:ora(o[0]),b:ora(o[1])}),x.msg.prezzo+': '+eur(p.tot),t(SITO.genere==='m'&&!sc?'msg.fineM':'msg.fine',null,l)].join('\n')}
-  function esito(){var e=$('#esito'),o=orario(),p=prezzo(),pl=piano(),pv=previsione(),f=SITO.freddo[S.d.getMonth()+1]||[-5,0],co=consiglio(),v=Object.keys(p.v),x=TX[L],ap=$('details',e),aperto=ap&&ap.open;
+  function cosaPorta(p){var k=kid(),m=S.d.getMonth()+1,f=SITO.freddo?SITO.freddo[m]||[-5,0]:null,tt=p?p.t:f?Math.round(f[0]):null,r=['casco','rc',k?'guantiB':'guanti'];if(tt===null)r.push('strati');else if(tt<=-6)r.push('freddo');else if(tt>=2||m===3&&S.fascia!=='mattina'||m===4)r.push('caldo');if(k)r.push('collo');r.push('calze');if(r.length<7)r.push('maschera');if(r.length<7)r.push('nolo');return r.map(function(x){return t('porta.'+x,{t:meno(tt||0)})})}
+  function messaggio(l){var o=orario(),p=prezzo(),x=TX[l];return[saluta('msg.ciao',l),x.msg.chi+': '+persone(l),x.msg.liv+': '+x.lez.liv[S.liv]+' ('+frase(l).replace(/\.$/,'')+')',x.msg.quando+': '+quando(l)+', '+riempi(x.msg.dalle,{a:ora(o[0]),b:ora(o[1])}),x.msg.prezzo+': '+eur(p.tot),t(sc||SITO.genere==='f'?'msg.fine':SITO.genere==='m'?'msg.fineM':'msg.fineN',null,l)].join('\n')}
+  function esito(){var e=$('#esito'),o=orario(),p=prezzo(),pl=piano(),pv=previsione(),f=SITO.freddo?SITO.freddo[S.d.getMonth()+1]||[-5,0]:null,co=consiglio(),v=Object.keys(p.v),x=TX[L],ap=$('details',e),aperto=ap&&ap.open;
     var conti=v.map(function(b){return p.v[b]===1?t('lez.contoU',{e:eur(b)}):t('lez.conto',{n:p.v[b],e:eur(b)})});if(p.pr)conti.push(t('lez.pr'));if(p.sc)conti.push(t('lez.sconto',{p:SITO.tariffe.pacchetto.sconto,o:SITO.tariffe.pacchetto.ore}));
     var u=wa(conItaliano(messaggio));
     e.innerHTML='<h3 class="ti">'+esc(titolo(L))+'</h3><p class="chi2">'+esc(persone(L).replace(/^./,function(c){return c.toUpperCase()}))+'<br>'+esc(quando(L).replace(/^./,function(c){return L==='it'?c.toUpperCase():c}))+', '+esc(riempi(x.msg.dalle,{a:ora(o[0]),b:ora(o[1])}))+'</p>'+
       '<h4>'+esc(t('lez.ora2'))+(p.h>S.ore?', '+esc(t('lez.primo').toLowerCase().replace(/^der erste tag/,'der erste Tag')):'')+'</h4><div class="piano"><svg aria-hidden="true"></svg><ol>'+pl.map(function(r){return r.f?'':'<li'+(r.p?' class="p"':'')+'><time>'+r.o+'</time><p>'+esc(r.t)+'</p></li>'}).join('')+'</ol></div>'+(giorni().length>1?'<p class="mini">'+esc(t('lez.poi'))+'</p>':'')+
       '<h4>'+esc(t('lez.prezzo'))+'</h4><p class="eu"><b>'+eur(p.tot)+'</b><span>'+esc(conti.join(', '))+(S.n>1?'<br>'+esc(t('lez.aTesta',{e:eur(p.tot/S.n)})):'')+'</span></p>'+
-      '<div class="inf"><div><h4>'+esc(t('lez.ritrovo'))+'</h4><p>'+esc(t('lez.att',{ora:ora(o[0]),prima:ora(o[0]-1/6),dove:SITO.ritrovo.breve[L]}))+' '+esc(t('lez.sole',{alba:sole(S.d,true),tram:sole(S.d,false)}))+' <a href="'+SITO.ritrovo.mappa+'" target="_blank" rel="noopener" class="mp">Maps</a></p>'+
+      '<div class="inf"><div><h4>'+esc(t('lez.ritrovo'))+'</h4><p>'+esc(t('lez.att',{ora:ora(o[0]),prima:ora(o[0]-1/6),dove:SITO.ritrovo.breve[L]}))+(SITO.lat==null?'':' '+esc(t('lez.sole',{alba:sole(S.d,true),tram:sole(S.d,false)})))+' <a href="'+SITO.ritrovo.mappa+'" target="_blank" rel="noopener" class="mp">Maps</a></p>'+
       '<h4>'+esc(t('lez.skip'))+'</h4><p>'+esc(t(S.liv==='campo'?'skip.campo':'skip.altro',{o:S.ore}))+'</p>'+
-      (co?'<div class="cons"><b>'+esc(t('lez.consiglio'))+'</b>'+esc(co)+'</div>':'')+'</div><div><h4>'+esc(t('lez.porta'))+'</h4><p>'+esc(pv?t('lez.previ',{ora:ora(Math.floor(o[0])),t:meno(pv.t),c:pv.c}):t('lez.tipico',{mese:fd(S.d,{month:'long'}),a:meno(f[0]),b:meno(f[1])}))+'</p><ul>'+cosaPorta(pv).map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ul></div></div>'+
-      '<a class="bt" target="_blank" rel="noopener" href="'+esc(u)+'">'+esc(t('lez.manda'))+'</a><details'+(aperto?' open':'')+'><summary>'+esc(t('lez.leggi'))+'</summary><pre>'+esc(conItaliano(messaggio))+'</pre></details>';
+      (co?'<div class="cons"><b>'+esc(t('lez.consiglio'))+'</b>'+esc(co)+'</div>':'')+'</div><div><h4>'+esc(t('lez.porta'))+'</h4>'+(pv||f?'<p>'+esc(pv?t('lez.previ',{ora:ora(Math.floor(o[0])),t:meno(pv.t),c:pv.c}):t('lez.tipico',{mese:fd(S.d,{month:'long'}),a:meno(f[0]),b:meno(f[1])}))+'</p>':'')+'<ul>'+cosaPorta(pv).map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ul></div></div>'+
+      '<a class="bt" target="_blank" rel="noopener"></a>'+(SITO.prova?'<p class="mini pv">'+esc(t('lez.prova'))+'</p>':'')+'<details'+(aperto?' open':'')+'><summary>'+esc(t('lez.leggi'))+'</summary><pre></pre></details>';
+    /* il nome arriva dal link: entra solo come testo */
+    var bo=$('.bt',e);bo.href=u;bo.textContent=saluta('lez.manda');$('pre',e).textContent=conItaliano(messaggio);
     $('details',e).addEventListener('toggle',Pista.ricalcola);curvaPiano();S.tocco&&barra();Pista.ricalcola()}
   /* la traccia che lega le tappe della lezione: una curva per ogni passaggio */
   function curvaPiano(){var o=$('.piano'),s=$('svg',o),b=o.getBoundingClientRect(),h=b.height;if(!h)return;var y=$$('li',o).map(function(l){var r=l.getBoundingClientRect();return r.top-b.top+18}),p=[[22,0]].concat(y.map(function(v,i){return[i%2?33:11,v]}),[[22,h-6]]),d=['',''];
@@ -1685,13 +2027,13 @@ function bimbo(x0,l,cx,cy,rot,col,B){
   /* ═════ il diploma ═════ */
   var D={nome:'',l:2};
   function traccia2(l){l=FORME[l];/* piccolo disegno della traccia, 60×100 */
-    var f=[function(y){return 30},function(y){return 30-17*Math.sin(Math.max(0,(y-30)/70)*Math.PI*.62)},function(y){return 30+15*Math.sin(y/100*Math.PI*2)},function(y){return 30+13*Math.sin(y/100*Math.PI*5)},function(y){return 30+12*Math.sin(y/100*Math.PI*1.7+.5)},function(y){return 30+17*Math.sin(y/100*Math.PI*1.35+.1)},function(y){return 30+18*Math.asin(Math.sin(y/100*Math.PI*3))/1.57}][l],nb=SITO.sport==='snowboard',g=nb?0:[5,5,5,4.6,6.5,7][l],w=[5,4.6,4.6,4.2,4.2,1.7,8][l]*(nb?1.5:1),d='',y,k;
+    var f=[function(y){return 30},function(y){var u=Math.max(0,(y-14)/86);return 38-21*u*u*(1.7-.7*u)},function(y){return 30+15*Math.sin(y/100*Math.PI*2)},function(y){return 30+13*Math.sin(y/100*Math.PI*5)},function(y){return 30+12*Math.sin(y/100*Math.PI*1.7+.5)},function(y){return 30+17*Math.sin(y/100*Math.PI*1.35+.1)},function(y){return 30+18*Math.asin(Math.sin(y/100*Math.PI*3))/1.57}][l],nb=SITO.sport==='snowboard',g=nb?0:[5,5,5,4.6,6.5,7][l],w=[5,4.6,4.6,4.2,4.2,1.7,8][l]*(nb?1.5:1),d='',y,k;
     (nb?[0]:[-1,1]).forEach(function(s){for(y=-6;y<=106;y+=4){k=l===0&&y>58?1+(y-58)/16:1;d+=(y===-6?'M':'L')+(f(y)+s*g*k).toFixed(1)+' '+y}});return'<svg viewBox="0 0 60 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round"><path class="a" d="'+d+'" stroke-width="'+w+'"/><path class="b" d="'+d+'" stroke-width="'+w*.36+'" transform="translate('+w*.24+' .6)"/></svg>'}
   function livelliD(){gruppo($('#livelli'),prendi('dip.l').map(function(x,i){return[i,x[0]]}),D.l,function(v){D.l=+v;livD();anteprima()},function(v){return traccia2(+v[0])+'<span>'+esc(v[1])+'</span>'});livD()}
   function livD(){var x=prendi('dip.l')[D.l];$('#livD').innerHTML='<b>'+esc(x[0])+'.</b> '+esc(x[2])}
   function nomeD(){return(D.nome||t('dip.es')).trim()||t('dip.es')}
   var dt2,db=0;function anteprima(subito){clearTimeout(dt2);dt2=setTimeout(function(){var c=$('#dip');Diploma(c,620,nomeD(),D.l,testiD());c.setAttribute('aria-label',t('dip.anteprima',{n:nomeD(),l:prendi('dip.l')[D.l][0]}))},subito?0:140)}
-  function testiD(){var x=prendi('dip.l')[D.l];return{testata:t('dip.testata'),data:t('dip.data',{data:fd(oggi,{day:'numeric',month:'long',year:'numeric'})}),frase:x[1],desc:x[2],firma:t('titolo'),tel:SITO.contatto||t('dip.contatto'),giacca:SITO.giacca.colore}}
+  function testiD(){var x=prendi('dip.l')[D.l];return{testata:t('dip.testata'),data:t('dip.data',{data:fd(oggi,{day:'numeric',month:'long',year:'numeric'})}),frase:x[1],desc:x[2],firma:firma(),tel:SITO.contatto||t('dip.contatto'),giacca:SITO.giacca.colore}}
   function file(cb){var c=document.createElement('canvas'),n=$('#dipNota');n.textContent=t('dip.faccio');setTimeout(function(){Diploma(c,2480,nomeD(),D.l,testiD());c.toBlob(function(b){cb(b,(t('dip.testata')+' '+nomeD()).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')+'.jpg',n)},'image/jpeg',.93)},60)}
   function salva(b,nome){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
   $('#nomeB').addEventListener('input',function(){D.nome=this.value;anteprima()});
@@ -1702,18 +2044,24 @@ function bimbo(x0,l,cx,cy,rot,col,B){
     file(function(b,nome){var f=null;try{f=new File([b],nome,{type:'image/jpeg'})}catch(e){}if(f&&navigator.canShare&&navigator.canShare({files:[f]})){pronto={k:k,f:f};n.textContent=t('dip.nota');condividi(f,n)}else{salva(b,nome);n.textContent=t('dip.fatto')}})};
 
   /* ═════ testi, lingua ═════ */
-  function lingua(l){L=window.LINGUA=l;de.lang=l;document.title=t('titolo');$('meta[name=description]').content=t('descr');
+  function lingua(l){L=window.LINGUA=l;de.lang=l;document.title=firma();$('meta[name=description]').content=t('descr');
     $$('[data-t],[data-tv]').forEach(function(e){e.textContent=t(e.dataset.t||e.dataset.tv)});$$('[data-foto]').forEach(function(e){e.alt=t('alt.'+e.dataset.foto)});$$('[data-ta]').forEach(function(e){e.setAttribute('aria-label',t(e.dataset.ta))});
-    $$('[data-s]').forEach(function(e){var v=SITO[e.dataset.s];e.textContent=typeof v==='object'?v[L]:v});
+    $$('[data-s]').forEach(function(e){e.textContent=dove1(SITO[e.dataset.s])});if(!dove1(SITO.luogo))$('.dove b').textContent=SITO.nome;
+    /* si va a capo tra mestiere e luogo, non in mezzo */
+    var me=$('.mest'),m1=riempi('{Mestiere}'),m2=SITO.soloLuogo?'':riempi('{inluogo}');me.textContent=m1.replace(/ /g,'\u00a0')+(m2?' '+(m2.length<21?m2.replace(/ /g,'\u00a0'):m2):'');me.classList.toggle('lungo',me.textContent.length>25);
     $$('.lingue button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
-    var no=$('.nome');no.textContent=SITO.nome;no.dataset.impronta=SITO.nome;var sa=$('.saluto');sa.dataset.impronta=t('fine.imp');
+    var no=$('.nome');no.textContent=SITO.nome;no.dataset.impronta=SITO.nome;no.dataset.scelte=JSON.stringify(SITO.grandi||[SITO.nome]);var sa=$('.saluto');sa.dataset.impronta=t('fine.imp');
     $('.nota-dito').textContent=t(matchMedia('(hover:hover) and (pointer:fine)').matches?'mouse':'dito');
-    var dom=piu(oggi,1);$('.sole').textContent=dom>=ST.a&&dom<=ST.b?t('sole',{alba:sole(dom,true),imp:ora(SITO.impianti.apre)}):t('soleChiuso',{data:fd(ST.a,{day:'numeric',month:'long'})});
-    $$('[data-wa]').forEach(function(a){a.href=wa(conItaliano(function(z){return t('msg.semplice',null,z)}));a.target='_blank';a.rel='noopener'});
-    var tl=$('#tel');tl.href='tel:+'+SITO.telefono;tl.textContent=t('fine.tel');
-    $('#mappa').href=SITO.ritrovo.mappa;$('#passiR').innerHTML=SITO.ritrovo.passi[L].map(function(s){return'<li><span>'+esc(riempi(s))+'</span></li>'}).join('');
-    $('#domande').innerHTML=prendi('se.d').map(function(d){return'<div data-liscia="14"><h3>'+esc(d[0])+'</h3><p>'+esc(t(d[1]))+'</p></div>'}).join('');
-    $('#storia').innerHTML=SITO.chi[L].map(function(s){return'<p>'+esc(s)+'</p>'}).join('');
+    var dom=piu(oggi,1);$('.sole').textContent=SITO.prova?(SITO.lat==null?'':t('soleSolo',{alba:sole(dom,true)})):dom>=ST.a&&dom<=ST.b?t('sole',{alba:sole(dom,true),imp:ora(SITO.impianti.apre)}):t('soleChiuso',{data:fd(ST.a,{day:'numeric',month:'long'})});
+    $$('[data-wa]').forEach(function(a){a.href=wa(conItaliano(function(z){return saluta('msg.semplice',z)}));a.target='_blank';a.rel='noopener'});
+    var tl=$('#tel');tl.href='tel:+'+SITO.telefono;tl.textContent=t('fine.tel');tl.hidden=!!SITO.prova;
+    /* quello che non sappiamo resta un esempio, e la pagina lo dice */
+    if(SITO.ritrovo.titolo)$('#ritrovo h2').textContent=SITO.ritrovo.titolo[L];
+    [['#notaRit','rit.nota'],['#notaPrz','prz.nota']].forEach(function(n){var e=$(n[0]);e.hidden=!SITO.prova;e.textContent=t(n[1])});$('[data-t="chiN"]').hidden=!!SITO.prova;
+    if(SITO.prova){$('[data-t="umbra.c"]').textContent=t('umbra.c2');$('[data-t="umbra.e"]').textContent=t('umbra.e2')}
+    $('#mappa').href=SITO.ritrovo.mappa;elenco($('#passiR'),'li',SITO.ritrovo.passi[L].map(function(s){return riempi(s)}),'span');
+    $('#domande').innerHTML=prendi('se.d').map(function(d,i,v){return'<div data-liscia="14"><h3>'+esc(d[0])+'</h3><p>'+esc(t(SITO.prova&&i===v.length-1?'se.lin':d[1]))+'</p></div>'}).join('');
+    elenco($('#storia'),'p',SITO.chi[L]);
     $('#squadra').innerHTML=SITO.maestri.length?'<div data-liscia="14"><h3>'+esc(t('maestri'))+'</h3><ul class="squadra">'+SITO.maestri.map(function(m){return'<li><b>'+esc(m.nome)+'</b>'+esc(m.cosa[L])+'<br><span class="mini">'+esc(m.lingue)+'</span></li>'}).join('')+'</ul></div>':'';
     $('#umbraL').innerHTML=prendi('umbra.l').map(function(s){return'<li>'+esc(s)+'</li>'}).join('');
     gruppo($('#quanti'),[1,2,3,4,8].map(function(n){return[n,t('perche.n.'+n)]}),quantiN,function(v){quantiN=+v;minuti()});minuti();
@@ -1735,7 +2083,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
   /* si parte quando il carattere è pronto: serve per premere il nome nella neve */
   function via(){lingua(L);Pista.avvia(function(ok){anteprima(true);if(!de.classList.contains('u3d'))setTimeout(Pista.apri,120)});
     addEventListener('umbra:intro-end',function(){setTimeout(Pista.apri,420)});
-    if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();fetch('https://api.open-meteo.com/v1/forecast?latitude='+SITO.lat+'&longitude='+SITO.lon+'&elevation='+SITO.quota+'&hourly=temperature_2m,weather_code&timezone=Europe%2FRome&forecast_days=16').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.hourly){meteo=j.hourly;esito()}}).catch(function(){})},{rootMargin:'600px'});o.observe($('#lezione'))}
+    if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();if(SITO.lat!=null)fetch('https://api.open-meteo.com/v1/forecast?latitude='+SITO.lat+'&longitude='+SITO.lon+'&elevation='+SITO.quota+'&hourly=temperature_2m,weather_code&timezone=Europe%2FRome&forecast_days=16').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.hourly){meteo=j.hourly;esito()}}).catch(function(){})},{rootMargin:'600px'});o.observe($('#lezione'))}
     if('ResizeObserver'in window)new ResizeObserver(Pista.ricalcola).observe($('#pagina'))}
   if(document.fonts&&document.fonts.load)Promise.race([Promise.all([document.fonts.load('800 80px Parco'),document.fonts.load('450 18px Parco')]),new Promise(function(r){setTimeout(r,2500)})]).then(via,via);else via();
   window.TRACCIA={S:S,D:D,lingua:lingua,messaggio:function(){return conItaliano(messaggio)},prezzo:prezzo};
