@@ -1,0 +1,10 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>Foto dei siti</title>
+<style>html,body{margin:0;height:100%;background:#fff;overflow:hidden}#t,#p{position:absolute;border:0;background:#fff;transform-origin:0 0}#t{left:0;top:0;width:390px}#p{width:1280px;height:800px}input{position:absolute;left:-300px;top:0}#s{position:absolute;right:6px;bottom:4px;font:12px/1.2 sans-serif;color:#888;max-width:500px}</style></head><body>
+<input type="file" id="f" aria-label="zzfoto"><div id="s"></div>
+<script>
+let H=innerHeight,W=innerWidth,sc=(W-390-8)/1280,L=[],F={},A={},cur='';
+function box(k,u){const i=document.createElement('iframe');i.referrerPolicy='no-referrer';i.dataset.k=k;i.className=k;i.id=k;i.src=u;if(k=='t')i.style.height=H+'px';else{i.style.left='398px';i.style.top='0';i.style.transform='scale('+sc+')'}return i}
+function mostra(d,u){document.querySelectorAll('iframe').forEach(x=>x.remove());cur=d;document.title=d;s.textContent=d+' '+W+'x'+H+' dpr'+devicePixelRatio;document.body.append(box('t',u),box('p',u));return d}
+async function salva(d){const x=f.files[0];if(!x)return 'niente';const b=await createImageBitmap(x);A[d]={w:b.width,h:b.height,f:x};F[d]=await new Promise(r=>{const c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);r(c.toDataURL('image/jpeg',.9))});f.value='';return d+' '+b.width+'x'+b.height+' '+Math.round(F[d].length/1024)+'KB'}
+function scarica(n){const z=new Blob([JSON.stringify({W,H,sc,dpr:devicePixelRatio,F})],{type:'application/json'});const a=document.createElement('a');a.download=n;a.href=URL.createObjectURL(z);a.textContent='SCARICA';a.id='dl';a.style.cssText='position:fixed;left:40px;top:40px;width:400px;height:80px;background:#222;color:#fff;font-size:30px;z-index:9';document.getElementById('dl')?.remove();document.body.append(a);return Object.keys(F).length+' foto '+Math.round(z.size/1024)+'KB'}
+</script></body></html>
