@@ -570,10 +570,15 @@ button,input{font:inherit;color:inherit}
   }else bar.classList.add('on');
 
   /* ---- regia d'apertura: parte quando l'intro se ne va ---- */
-  function via(){de.classList.add('via')}
+  var partita=false,mo=null;
+  function via(){
+    if(partita)return;partita=true;
+    if(mo){try{mo.disconnect()}catch(_){ }mo=null}   /* prima si stacca l'osservatore, poi si tocca la classe */
+    de.classList.add('via');
+  }
   if(de.classList.contains('u3d')){
     window.addEventListener('umbra:intro-end',via);
-    try{new MutationObserver(function(){if(!de.classList.contains('u3d'))via()}).observe(de,{attributes:true,attributeFilter:['class']})}catch(_){ }
+    try{mo=new MutationObserver(function(){if(!de.classList.contains('u3d'))via()});mo.observe(de,{attributes:true,attributeFilter:['class']})}catch(_){ }
     setTimeout(via,16000);
   }else requestAnimationFrame(function(){requestAnimationFrame(via)});
 
