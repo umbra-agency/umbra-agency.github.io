@@ -22,7 +22,7 @@
 
   /* etichetta con la nota */
   var note=b.getAttribute('data-note');
-  if(note){var tg=d.createElement('div');tg.className='u-tag';tg.innerHTML='<p></p><button type="button" aria-expanded="false"><i></i>Anteprima Umbra</button>';tg.querySelector('p').textContent=note;
+  if(note){var tg=d.createElement('div');tg.className='u-tag';tg.innerHTML='<p></p><button type="button" aria-expanded="false"><i></i>'+({en:'Umbra preview',de:'Umbra-Vorschau'}[(de.lang||'it').slice(0,2)]||'Anteprima Umbra')+'</button>';tg.querySelector('p').textContent=note;
     var tb=tg.querySelector('button'),tog=function(o){tg.classList.toggle('is-open',o);tb.setAttribute('aria-expanded',o)};
     tb.onclick=function(){tog(!tg.classList.contains('is-open'))};
     setTimeout(function(){b.appendChild(tg);requestAnimationFrame(function(){requestAnimationFrame(function(){tog(true)})});setTimeout(function(){tog(false)},5500)},hold+1600)}

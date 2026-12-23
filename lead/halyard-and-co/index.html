@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Halyard & Co. · A day on the bay, hour by hour</title>
+<meta property="og:title" content="Halyard & Co. · Pick the hour, we'll bring the boat"><meta property="og:description" content="Drag the sun across the bay, tap a few coves on the chart, and the day plans itself.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/halyard-and-co/og.jpg">
+<meta name="theme-color" content="#0b2a44"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lib/u2.css"><link rel="stylesheet" href="../lib/b4.css">
+<style>
+@font-face{font-family:Br;src:url(../lib/fonts/bricolage-grotesque-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--navy:#0a2238;--flag:#e8f24a;--pad:clamp(20px,5vw,84px);--bi:var(--navy);--bs:#fff;--bl:rgba(10,34,56,.2);--ba:var(--navy);--bat:#fff;--bm:#4d6272;--br:14px}
+[hidden]{display:none!important}
+body{font:400 17px/1.5 Br,system-ui,sans-serif;color:var(--navy);background:#e9f1f3;font-optical-sizing:auto}
+h1,h2{font-weight:600;letter-spacing:-.045em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,92px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:0;border-radius:12px;background:var(--flag);color:var(--navy);font:650 17px/1 Br,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none}
+.btn:focus-visible,.stop:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* the sea */
+.sea{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#12507a;color:#fff}
+.sea canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.sea header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);z-index:2;font-weight:650;font-size:20px;letter-spacing:-.03em}
+.sea header a{color:#fff;text-decoration:none;font-size:14.5px;letter-spacing:0;padding:10px 16px;border-radius:99px;background:rgba(7,23,38,.34)}
+.sea__b{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(74px,9vh,92px);z-index:2;background:linear-gradient(0deg,rgba(5,18,32,.62),rgba(5,18,32,.34) 58%,transparent)}
+.sea h1{font-size:clamp(42px,6vw,96px);min-height:1.88em;display:flex;align-items:flex-end}
+.sea__r{display:grid;gap:14px;margin-top:20px}
+.hr{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.hr b{font-size:26px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hr span{font-size:15.5px;line-height:1.35;text-align:right;color:#dbe8f0;max-width:26ch}
+.sun{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;display:block}
+.sun::-webkit-slider-runnable-track{height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/15)) 0 100%/100% 9px no-repeat,linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)) 0 100%/100% 1.5px no-repeat}
+.sun::-moz-range-track{height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/15)) 0 100%/100% 9px no-repeat}
+.sun::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--flag);margin-top:-14px;box-shadow:0 0 0 7px rgba(232,242,74,.24)}
+.sun::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--flag);box-shadow:0 0 0 7px rgba(232,242,74,.24)}
+.hs{display:flex;justify-content:space-between;font-size:13px;color:#cfe0ea;margin-top:-12px}
+@media(min-width:900px){.sea__r{grid-template-columns:1fr auto;align-items:end;gap:20px 60px}.sea__t{grid-column:1/-1}.hr span{max-width:none}.sea h1{max-width:14ch}}
+
+/* the chart */
+.map{padding:clamp(76px,11vw,150px) var(--pad);display:grid;gap:clamp(30px,5vw,80px)}
+.map__h p{max-width:44ch;margin-top:20px;font-size:18px;color:#3c5262}
+.ch{position:relative;border-radius:6px;overflow:hidden;background:#fbfdfc;box-shadow:0 0 0 1px #9fb3bd,0 0 0 9px #fbfdfc,0 0 0 10px #9fb3bd,0 26px 60px rgba(10,34,56,.16);margin:10px}
+.ch svg{display:block;width:100%;height:auto}
+.stop{cursor:pointer}.stop circle{fill:#fff;stroke:var(--navy);stroke-width:1.6;transition:fill .2s}.stop text{font:700 12px Br,sans-serif;fill:var(--navy);text-anchor:middle}.stop .nm{font-weight:600;font-size:11.5px;text-anchor:start;paint-order:stroke;stroke:#fbfdfc;stroke-width:3.4px;stroke-linejoin:round}
+.stop .nm.e{text-anchor:end}
+.stop[aria-pressed=true] circle{fill:var(--flag);stroke-width:2.4}
+.stop .hit{fill:transparent!important;stroke:none!important}.stop[aria-pressed=true] .hit{fill:rgba(232,242,74,.42)!important}
+.rt{fill:none;stroke:#c2185b;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 5.5}
+.sd{font:italic 400 9.5px Br,sans-serif;fill:#6d8794}
+.wt{font:italic 500 13px Br,sans-serif;fill:#3f6d86;letter-spacing:.06em}
+.ld{font:600 10.5px Br,sans-serif;fill:#7a6530}
+.pl{display:grid;gap:30px;align-content:start}
+.log{list-style:none;padding:0;margin:0;border-top:2px solid var(--navy)}
+.log li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(10,34,56,.18);font-size:16.5px;line-height:1.35}
+.log b{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.log small{display:block;color:#4d6272;font-size:14.5px}
+.log li.no{grid-template-columns:1fr;color:#4d6272}
+.tot{font-size:clamp(25px,2.6vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.14}
+.tot em{font-style:normal;display:block;font-size:16px;letter-spacing:0;font-weight:500;color:#a3124b;margin-top:8px;line-height:1.4}
+@media(min-width:960px){.map{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.map__h{grid-column:1/-1;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end}.map__h p{margin:0 0 8px}.map__c{position:sticky;top:30px;align-self:start}}
+
+/* on board */
+.ob{background:var(--navy);color:#fff;padding:clamp(76px,10vw,140px) var(--pad)}
+.fl{display:flex;gap:clamp(6px,1.2vw,16px);margin-bottom:clamp(40px,6vw,80px)}.fl svg{flex:1 1 0;min-width:0;height:auto;transform-origin:0 50%;animation:fl 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.45s)}
+@keyframes fl{from{transform:skewY(-2.4deg)}to{transform:skewY(2.4deg)}}
+.ob__g{display:grid;gap:34px 60px;margin-top:clamp(34px,5vw,64px)}
+.ob__g div{border-top:1px solid rgba(255,255,255,.3);padding-top:16px;font-size:18px;color:#c7d8e3;line-height:1.45}.ob__g b{display:block;color:#fff;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:8px;line-height:1.1}
+@media(min-width:820px){.ob__g{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.fl svg{animation:none}}
+</style></head>
+<body data-umbra="a concept for a yacht charter" data-note="A concept by Umbra. Halyard & Co. is an invented charter company: the bay, the boat, times and prices are samples.">
+<script>window.UMBRA_INTRO={name:"Halyard & Co.",sub:"A day on the bay",lang:"en"}</script><script src="../lib/intro3d.js"></script>
+
+<section class="sea" id="sea" data-dark>
+  <canvas id="cv" data-foto="scena-cv-g.webp" aria-label="A sailboat on the bay. The light changes with the hour you pick."></canvas>
+  <header><span data-b="name">Halyard &amp; Co.</span><a href="#day">Plan a day</a></header>
+  <div class="sea__b">
+    <h1 class="sea__t"><span id="h1">Everybody gets quiet about now.</span></h1>
+    <div class="sea__r">
+      <div><div class="hr"><b id="hh">6:30 PM</b><span id="hs">Golden hour. Flat water, long shadows.</span></div>
+      <input class="sun" id="sun" type="range" min="6" max="21" step=".25" value="18.5" aria-label="What time do you want to be out there?">
+      <div class="hs" aria-hidden="true"><span>6 AM</span><span>noon</span><span>9 PM</span></div></div>
+      <button class="btn" id="go" type="button">Cast off at 6:30 PM</button>
+    </div>
+  </div>
+</section>
+
+<section class="map" id="day">
+  <div class="map__h"><h2>Tap where you’d like to stop.</h2><p>Every cove takes its own time. The chart adds it up, tells you when you’re back at the dock, and says so if you’d be coming home in the dark.</p></div>
+  <div class="map__c"><div class="ch" id="ch"></div></div>
+  <div class="pl"><ol class="log" id="log"></ol><p class="tot" id="tot"></p><div id="ps"></div><div id="mg"></div></div>
+</section>
+
+<section class="ob" data-dark>
+  <div class="fl" id="fl" role="img" aria-label="Signal flags spelling HALYARD"></div>
+  <h2>Come as you are. Leave the hard soles at the dock.</h2>
+  <div class="ob__g"><div><b>We bring</b>A captain, a mate, lunch if you asked for it, blankets for the ride home, and more ice than you’d think.</div><div><b>You bring</b>Soft shoes, a layer, sunglasses. Kids and well-behaved dogs are welcome. Both get a life jacket.</div><div><b>If it blows</b>Over twenty-five knots we don’t go. We call you the evening before, and you pick another day.</div></div>
+</section>
+
+<aside class="u-end"><div class="u-end__in"><div class="u-end__m"><i></i>umbra</div><h2>People don’t charter a boat. They charter an afternoon. So we let them pick it.</h2>
+<ul><li><b>Pick the hour</b>The light sells the trip before a single photo loads.</li><li><b>Tap the coves</b>Guests plan the day themselves, and it’s a day you can actually sail.</li><li><b>One clean text</b>Date, guests, start time and stops, in one message. No back and forth.</li></ul>
+<div class="u-end__f"><span>A concept by Umbra. The company is invented, the site works.</span><a href="https://umbra-agency.github.io/us/">umbra</a></div></div></aside>
+
+<script src="../lib/three.min.js"></script><script src="../lib/u2.js"></script><script src="../lib/b4.js"></script>
+<script>
+/* ---- change this and the page becomes someone else's ---- */
+var BIZ={name:'Halyard & Co.',sms:'12075550148',knots:6,sunset:20.2,rate:290,
+ dock:{n:'Halyard dock',x:74,y:398,a:[104,366]},
+ stops:[
+  {id:'seals',n:'Gull Ledge',x:128,y:214,a:[150,236],m:30,d:'Seals on the rocks. We drift, they stare.'},
+  {id:'swim',n:'The Basin',x:300,y:352,a:[262,330],m:60,d:'Warmest water on the bay. Swim off the ladder.'},
+  {id:'light',n:'Merritt Light',x:206,y:66,a:[212,98],m:20,d:'We pass under the lighthouse, close enough to wave.'},
+  {id:'sand',n:'Long Sand',x:338,y:176,a:[300,186],m:75,d:'A mile of beach and no road to it.',e:1},
+  {id:'lunch',n:'Quarry Cove',x:64,y:112,a:[104,132],m:75,d:'Lunch at anchor, out of the wind.'},
+  {id:'oyster',n:'Tinker’s Wharf',x:330,y:264,a:[288,262],m:60,d:'Tie up, order a dozen, stay for another.',e:1}]};
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},RM=U.reduce;
+document.querySelectorAll('[data-b=name]').forEach(function(e){e.textContent=BIZ.name});
+function ora(h){var m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60;if(m===720)return 'noon';return (H%12||12)+':'+(M<10?'0':'')+M+' '+(H<12?'AM':'PM')}
+var DI=[[6,'Coffee, then nothing at all.','Mist on the water. Bring a sweater.'],[8,'The bay before anyone’s up.','Calm, clear, and mostly yours.'],[10.75,'Lunch is wherever we anchor.','Sun straight up. Good for swimming.'],[14,'The breeze shows up on time.','The best sailing of the day.'],[17,'Everybody gets quiet about now.','Golden hour. Flat water, long shadows.'],[19.6,'Home under the first stars.','Lamps on, blankets out.']],ora0=18.5,H=18.5,piano;
+function dici(h){var q=DI[0];DI.forEach(function(d){if(h>=d[0])q=d});if($('h1').textContent!==q[1])$('h1').textContent=q[1];$('hs').textContent=q[2];$('hh').textContent=ora(h);$('go').textContent='Cast off at '+ora(h);$('sun').setAttribute('aria-valuetext',ora(h))}
+$('sun').oninput=function(){ora0=+this.value;dici(ora0);if(piano)piano()};
+$('go').onclick=function(){U.scrollTo($('day'))};
+dici(ora0);
+
+/* ---------- the sea ---------- */
+var K=[[6,'#7f97c4','#f9d3b4','#2b4a68','#ffcf9f',.75],[8,'#78b6e4','#e4f2f4','#155a84','#fff0d6',1],[12,'#2f8dd6','#cfe9f4','#0b5c8a','#ffffff',1.15],[16,'#4397d2','#e8efdc','#0e5179','#fff6e0',1.05],[18.4,'#5c7fb8','#ffc985','#20476a','#ffb766',.95],[19.9,'#333d74','#f58a6c','#1a2751','#ff7f50',.6],[21,'#0c1233','#3b3a70','#070d26','#93a5ff',.28]];
+var U3=window.THREE&&U.three($('cv'),{alpha:false,fov:27,exposure:1,dpr:1.6});
+if(U3){(function(){
+ var T=U3.T,sc=U3.scene,cam=U3.camera,cv=$('cv'),re=U3.renderer;re.toneMapping=T.NoToneMapping;re.outputEncoding=T.LinearEncoding;
+ function col(h){return new T.Color(h)}
+ function mix(i,h){for(var k=0;k<K.length-2&&h>K[k+1][0];k++);var a=K[k],b=K[k+1],t=U.clamp((h-a[0])/(b[0]-a[0]),0,1);return i===5?U.lerp(a[5],b[5],t):col(a[i]).lerp(col(b[i]),t)}
+ var S={top:{value:col('#fff')},hor:{value:col('#fff')},deep:{value:col('#fff')},sol:{value:col('#fff')},dir:{value:new T.Vector3()},t:{value:0},luce:{value:1},ref:{value:null},tm:{value:new T.Matrix4()}};
+ var CIELO='vec3 cielo(vec3 d){float h=clamp(d.y,0.,1.);vec3 c=mix(hor,top,pow(h,.52));float s=max(dot(normalize(d),dir),0.);c+=sol*(pow(s,900.)*1.6+pow(s,60.)*.34+pow(s,7.)*.2)*luce;return c;}';
+ var vol=new T.Mesh(new T.SphereGeometry(180,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:S,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,hor,sol,dir;uniform float luce;varying vec3 p;'+CIELO+'void main(){gl_FragColor=vec4(cielo(normalize(p)),1.);}'}));vol.renderOrder=-2;sc.add(vol);
+ /* stars */
+ var sg=new T.BufferGeometry(),sp=[];for(var i=0;i<520;i++){var r1=Math.sin(i*127.1)*43758.5453,r2=Math.sin(i*311.7)*24634.6345;r1-=Math.floor(r1);r2-=Math.floor(r2);var az=(r1-.5)*2.4,el=.08+r2*.7;sp.push(Math.sin(az)*150*Math.cos(el),Math.sin(el)*150,-Math.cos(az)*150*Math.cos(el))}sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));var stelle=new T.Points(sg,new T.PointsMaterial({color:'#ffffff',size:1.7,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false}));sc.add(stelle);
+ /* water with a real reflection of the boat */
+ var RT=new T.WebGLRenderTarget(640,640);S.ref.value=RT.texture;
+ var acqua=new T.Mesh(new T.PlaneGeometry(360,220,1,1),new T.ShaderMaterial({uniforms:S,vertexShader:'uniform mat4 tm;varying vec4 q;varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;q=tm*p;gl_Position=projectionMatrix*viewMatrix*p;}',
+  fragmentShader:'uniform vec3 top,hor,deep,sol,dir;uniform float t,luce;uniform sampler2D ref;varying vec4 q;varying vec3 w;'+CIELO+
+  'vec2 on(vec2 p,vec2 d,float k,float s){float a=dot(p,d)*k+t*s;return d*cos(a)*k;}'+
+  'void main(){vec2 p=w.xz;float L=length(cameraPosition-w),f=1./(1.+L*L*.0009);vec2 g=on(p,vec2(.83,.55),.9,1.1)*.05+on(p,vec2(-.6,.8),1.55,1.5)*.03+on(p,vec2(.2,.98),2.7,2.1)*.02+on(p,vec2(-.93,.36),4.3,2.6)*.012+on(p,vec2(.5,-.86),7.1,3.6)*.008+on(p,vec2(.97,-.2),11.,4.6)*.0055+on(p,vec2(-.3,.95),17.,6.)*.0035;g*=mix(.35,1.,f);'+
+  'vec3 n=normalize(vec3(-g.x,1.,-g.y)),v=normalize(cameraPosition-w),r=reflect(-v,n);r.y=abs(r.y);float fr=.05+.95*pow(1.-max(dot(n,v),0.),4.2);'+
+  'vec3 s=mix(hor,top,pow(clamp(r.y,0.,1.),.52));vec2 uv=q.xy/q.w+g*vec2(.55,.9)*(.35+.65*f);vec4 b=texture2D(ref,uv);s=mix(s,b.rgb,b.a);'+
+  'vec3 c=mix(deep*(.72+.5*max(n.x*.6+n.z*.4+.5,0.)),s,clamp(fr*1.05+b.a*.34,0.,1.));float k=max(dot(r,dir),0.);c+=sol*(pow(k,420.)*2.4+pow(k,46.)*.3)*luce*(1.-b.a*.7);'+
+  'c=mix(c,hor,smoothstep(38.,125.,L)*.92);gl_FragColor=vec4(c,1.);}'}));acqua.rotation.x=-Math.PI/2;acqua.position.z=-60;sc.add(acqua);
+ /* light on the boat */
+ var so=new T.DirectionalLight(0xffffff,1),ci=new T.HemisphereLight(0xffffff,0x335577,.8);sc.add(so,ci);
+ function M(h,r,x){return new T.MeshStandardMaterial(Object.assign({color:col(h),roughness:r==null?.6:r,metalness:0,side:T.DoubleSide},x||{}))}
+ function sup(nu,nv,f,m){var p=[],uv=[],ix=[];for(var j=0;j<=nv;j++)for(var i=0;i<=nu;i++){var q=f(i/nu,j/nv);p.push(q[0],q[1],q[2]);uv.push(i/nu,j/nv);if(i<nu&&j<nv){var a=j*(nu+1)+i;ix.push(a,a+1,a+nu+1,a+1,a+nu+2,a+nu+1)}}var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return new T.Mesh(g,m)}
+ var B0=new T.Group(),B=new T.Group();B0.add(B);sc.add(B0);
+ function be(t){return t>.42?.7*(1-Math.pow((t-.42)/.58,2.3)):.7*(1-.42*Math.pow((.42-t)/.42,2))}
+ function sh(t){return .56+.26*Math.pow(t,2.1)+.07*Math.pow(1-t,2)}
+ function hull(k0,k1,off){return function(u,v){var a=U.lerp(k0,k1,v),t=u,s=sh(t),lo=-.42*Math.sin(Math.PI*U.clamp(t*.86+.1,0,1)),sn=Math.sin(a),cs=Math.cos(a),y=s-(s-lo)*Math.pow(sn,1.25),z=(be(t)+off)*(cs<0?-1:1)*Math.pow(Math.abs(cs),.62),x=-3.1+t*6.2+(t>.8?(t-.8)/.2*.34*(y/s):0)-(t<.12?(.12-t)/.12*.3*(y/s):0);return [x,y,z]}}
+ B.add(sup(60,40,hull(0,Math.PI,0),M('#10314f',.32)));B.add(sup(60,2,hull(.0,.13,.006),M('#f4ead2',.5)));B.add(sup(60,2,hull(Math.PI-.13,Math.PI,.006),M('#f4ead2',.5)));
+ B.add(sup(50,8,function(u,v){var w=v*2-1;return [-3.05+u*6.35-(u>.98?.02:0),sh(u)-.03+.035*(1-w*w),be(u)*.97*w]},M('#c99a63',.7)));
+ function box(x,y,z,a,b,c,m,r){var s=new T.Shape(),q=Math.min(r||.08,a/2,c/2);s.moveTo(-a/2+q,-c/2);s.lineTo(a/2-q,-c/2);s.quadraticCurveTo(a/2,-c/2,a/2,-c/2+q);s.lineTo(a/2,c/2-q);s.quadraticCurveTo(a/2,c/2,a/2-q,c/2);s.lineTo(-a/2+q,c/2);s.quadraticCurveTo(-a/2,c/2,-a/2,c/2-q);s.lineTo(-a/2,-c/2+q);s.quadraticCurveTo(-a/2,-c/2,-a/2+q,-c/2);var g=new T.Mesh(new T.ExtrudeGeometry(s,{depth:b,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2}),m);g.rotation.x=-Math.PI/2;g.position.set(x,y,z);B.add(g);return g}
+ var fin=M('#12222e',.2,{emissive:col('#ffb45e'),emissiveIntensity:0});
+ box(.35,.6,0,1.9,.24,.78,M('#fbf6ea',.45),.2);box(.35,.7,0,1.55,.07,.8,fin,.1);box(-1.55,.56,0,1.3,.07,.72,M('#8a5c34',.8),.16);box(-1.55,.59,0,1.05,.06,.44,M('#5b3a20',.9),.1);
+ function cil(a,b,r,m){var d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,l,8),m);c.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());B.add(c);return c}
+ var le=M('#b98650',.5),ca=M('#8a9aa5',.5);cil([.5,.6,0],[.42,7.9,0],.042,le);cil([.46,1.32,0],[-2.55,1.2,.42],.034,le);
+ cil([3.2,.86,0],[.43,7.2,0],.009,ca);cil([-3.2,.68,0],[.42,7.85,0],.008,ca);cil([.4,.68,.66],[.42,6.2,0],.008,ca);cil([.4,.68,-.66],[.42,6.2,0],.008,ca);
+ /* sails: cut lines drawn on a canvas */
+ function tela(){var c=document.createElement('canvas');c.width=512;c.height=1024;var x=c.getContext('2d');x.fillStyle='#fffaf0';x.fillRect(0,0,512,1024);x.strokeStyle='rgba(120,100,70,.3)';x.lineWidth=2;for(var i=1;i<11;i++){x.beginPath();x.moveTo(0,i*93);x.quadraticCurveTo(256,i*93+26,512,i*93-10);x.stroke()}var t=new T.CanvasTexture(c);t.anisotropy=8;return t}
+ var ve=M('#ffffff',.85,{map:tela(),emissive:col('#ffffff'),emissiveIntensity:0});
+ B.add(sup(26,40,function(u,v){var c=2.86*Math.pow(1-v,.82)+.07,x=.4-c*u,b=Math.sin(Math.PI*Math.pow(u,.8))*(1-v*.55)*.5;return [x,1.42+v*6.1+u*(1-v)*-.08,.44*u*(1-v)+b]},ve));
+ B.add(sup(22,36,function(u,v){var lx=U.lerp(3.05,.62,v),ly=U.lerp(1.02,6.7,v),c=2.5*Math.pow(1-v,.92)+.03,b=Math.sin(Math.PI*Math.pow(u,.72))*(1-v*.5)*.46;return [lx-c*u*.96,ly+u*(1-v)*.34,b+.34*u*(1-v)]},ve));
+ var pe=new T.Mesh(new T.PlaneGeometry(.5,.26,8,1),new T.MeshBasicMaterial({color:col('#e8f24a'),side:T.DoubleSide}));pe.position.set(.16,8.02,0);B.add(pe);
+ var lu=new T.PointLight(0xffc070,0,9);lu.position.set(-1.4,1.5,.2);B.add(lu);var la=new T.Mesh(new T.SphereGeometry(.05,12,12),new T.MeshBasicMaterial({color:col('#ffe2b0')}));la.position.set(-1.2,1.03,.19);B.add(la);cil([-1.2,1.26,.19],[-1.2,1.06,.19],.007,ca);
+ /* the coast, and a light on the point */
+ function costa(z,h,s,k){var p=new T.Shape(),n=60,w=190;p.moveTo(-w,-2);for(var i=0;i<=n;i++){var x=-w+2*w*i/n,y=h*(.42+.3*Math.sin(i*.33+s)+.2*Math.sin(i*.91+s*2)+.1*Math.sin(i*2.3+s));if(s===2)y*=U.clamp((x-6)/40,0,1);p.lineTo(x,Math.max(.05,y))}p.lineTo(w,-2);var m=new T.Mesh(new T.ShapeGeometry(p),new T.MeshBasicMaterial({color:0xffffff}));m.position.z=z;m.userData.k=k;sc.add(m);return m}
+ var CO=[costa(-120,6.4,1,.3),costa(-84,4.6,2,.46)],fa=new T.Group(),bi=new T.MeshBasicMaterial({color:0xffffff});[[.5,.62,3,1.5],[.42,.42,.7,3.35]].forEach(function(q){var m=new T.Mesh(new T.CylinderGeometry(q[0],q[1],q[2],12),bi);m.position.y=q[3];fa.add(m)});var te=new T.Mesh(new T.ConeGeometry(.6,.6,12),new T.MeshBasicMaterial({color:col('#b5323c')}));te.position.y=4;fa.add(te);var iso=new T.Mesh(new T.SphereGeometry(1,24,12),new T.MeshBasicMaterial({color:0xffffff}));iso.scale.set(4.6,.72,1.6);iso.position.y=-.35;fa.add(iso);var fl=new T.Mesh(new T.SphereGeometry(.62,16,16),new T.MeshBasicMaterial({color:col('#fff3c4'),transparent:true,opacity:0,depthWrite:false}));fl.position.y=3.4;fa.add(fl);fa.position.set(-15.5,.6,-80);sc.add(fa);
+ var RC=new T.PerspectiveCamera(),bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),pl=[new T.Plane(new T.Vector3(0,1,0),-.02)],no=[],mira=new T.Vector3(),pt=0,mx=0,trascina=0,giro=0,vg=0;
+ cv.addEventListener('pointerdown',function(e){trascina=e.clientX||1});addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;if(trascina){vg=(e.clientX-trascina)*.006;giro+=vg;trascina=e.clientX}},{passive:true});addEventListener('pointerup',function(){trascina=0});
+ U3.frame(function(t){var dt=Math.min(.05,t-pt);pt=t;H+=(ora0-H)*(RM?1:1-Math.exp(-dt*4.6));S.t.value=RM?2:t;
+  S.top.value.copy(mix(1,H));S.hor.value.copy(mix(2,H));S.deep.value.copy(mix(3,H));S.sol.value.copy(mix(4,H));var li=mix(5,H),no_=U.clamp((H-19.3)/1.1,0,1);S.luce.value=U.lerp(1,.5,no_);
+  var e=Math.sin(Math.PI*U.clamp((H-5.5)/15,0,1)),az=U.lerp(-1.05,.42,(H-6)/15);if(H>20.1){e=.2+(H-20.1)*.22;az=-.35}S.dir.value.set(Math.sin(az)*Math.cos(e*1.02),Math.sin(e*1.02)*.96+.015,-Math.cos(az)*Math.cos(e*1.02)).normalize();
+  so.color.copy(S.sol.value);so.intensity=li*(1.12-.3*(1-e));so.position.set(S.dir.value.x*30-6,Math.max(3,S.dir.value.y*30),12-(1-e)*6);ci.color.copy(S.hor.value).lerp(col('#ffffff'),.35);ci.groundColor.copy(S.deep.value);ci.intensity=.34+li*.5;
+  ve.emissive.copy(S.sol.value);ve.emissiveIntensity=.1*(1-e)*(1-no_)+.04;fin.emissiveIntensity=no_*1.5;lu.intensity=no_*2.2;la.visible=no_>.05;la.scale.setScalar(.4+no_);stelle.material.opacity=Math.pow(no_,1.6)*.95;
+  CO.forEach(function(m){m.material.color.copy(S.deep.value).lerp(S.hor.value,1-m.userData.k)});iso.material.color.copy(S.deep.value).lerp(S.hor.value,.42);bi.color.copy(col('#ffffff')).lerp(S.hor.value,.3).multiplyScalar(1-no_*.6);var gi=Math.pow(Math.max(0,Math.sin(t*1.25)),14);fl.material.opacity=no_*gi*.95;
+  if(!trascina){giro+=vg;vg*=Math.exp(-dt*3);giro*=Math.exp(-dt*.18)}
+  B.rotation.set(-.13+Math.sin(t*.62)*.022,0,Math.sin(t*.78+.6)*.018);B.position.y=-.06+Math.sin(t*.9)*.035;B0.rotation.y=.5+giro+Math.sin(t*.13)*.06;pe.rotation.y=Math.sin(t*3)*.3;
+  var a=cv.clientWidth/cv.clientHeight,tel=cv.clientWidth<821,D=tel?17.6/Math.max(.46,a)*.74:23;fa.visible=!tel;cam.fov=tel?34:27;cam.updateProjectionMatrix();cam.position.set((RM?0:mx*1.2),tel?2.1:1.75,D);mira.set(tel?.1:-4.3,tel?.25:2.75,0);cam.lookAt(mira);
+  B0.position.set(tel?.1:0,0,0);
+  /* reflection pass */
+  RC.projectionMatrix.copy(cam.projectionMatrix);RC.position.set(cam.position.x,-cam.position.y,cam.position.z);RC.up.set(0,-1,0);RC.lookAt(mira.x,-mira.y,mira.z);RC.updateMatrixWorld();RC.matrixWorldInverse.copy(RC.matrixWorld).invert();S.tm.value.copy(bias).multiply(RC.projectionMatrix).multiply(RC.matrixWorldInverse);
+  acqua.visible=vol.visible=stelle.visible=false;var fv=fa.visible;fa.visible=false;CO.forEach(function(m){m.visible=false});re.clippingPlanes=pl;re.setRenderTarget(RT);re.setClearColor(0,0);re.clear();re.render(sc,RC);re.setRenderTarget(null);re.clippingPlanes=no;acqua.visible=vol.visible=stelle.visible=true;fa.visible=fv;CO.forEach(function(m){m.visible=true});
+ });
+})()}
+
+/* ---------- the chart ---------- */
+var LD=['M-10 330C20 322 44 338 50 362C56 388 40 404 46 430C50 448 30 470 34 480L-10 480Z','M-10 -10L150 -10C144 14 116 20 100 40C84 60 62 58 40 74C20 90 14 132 -10 140Z','M410 -10L410 480L300 480C296 452 318 436 344 420C366 406 352 384 346 366C338 342 372 322 378 290C384 262 366 246 372 214C378 184 392 170 380 138C370 110 340 96 338 60C336 30 352 14 350 -10Z','M186 46C194 34 220 32 230 44C240 58 226 70 208 70C192 70 178 60 186 46Z','M112 204C116 194 134 196 138 206C142 218 130 226 120 222C112 219 108 212 112 204Z','M196 420C214 404 252 410 254 430C256 448 226 456 208 450C190 446 184 432 196 420Z','M222 226C230 218 244 220 246 230C248 240 236 246 228 242C220 239 216 232 222 226Z'];
+var land=LD.join(''),SO=[[92,168,18],[70,212,24],[86,258,31],[128,290,27],[182,182,44],[172,132,52],[246,132,38],[282,80,22],[290,140,19],[196,268,49],[160,340,36],[222,372,22],[286,300,17],[150,410,28],[108,318,20],[262,196,33],[142,82,41],[266,40,26],[122,440,19],[178,226,55]];
+$('ch').innerHTML='<svg viewBox="0 0 390 470" role="group" aria-label="Chart of the bay with six stops"><rect width="390" height="470" fill="#fbfdfc"/>'+
+ '<path d="'+land+'" fill="none" stroke="#dcedf4" stroke-width="58" stroke-linejoin="round"/><path d="'+land+'" fill="none" stroke="#c3e1ec" stroke-width="28" stroke-linejoin="round"/><path d="'+land+'" fill="#f2dfa9" stroke="#8b7840" stroke-width="1.1"/>'+
+ '<g stroke="#9db7c3" stroke-width=".5">'+[78,156,234,312].map(function(x){return '<path d="M'+x+' 0V470"/>'}).join('')+[94,188,282,376].map(function(y){return '<path d="M0 '+y+'H390"/>'}).join('')+'</g>'+
+ SO.map(function(s){return '<text class="sd" x="'+s[0]+'" y="'+s[1]+'">'+s[2]+'</text>'}).join('')+
+ '<text class="wt" x="150" y="306" transform="rotate(-16 150 306)">Fenwick Bay</text><text class="ld" x="16" y="30">Quarry Head</text><text class="ld" x="350" y="452" text-anchor="middle">Fenwick</text><text class="ld" x="225" y="434" text-anchor="middle">Hen Island</text>'+
+ '<g transform="translate(66 262)" fill="none" stroke="#c2185b" stroke-width=".8" opacity=".85"><circle r="30"/><circle r="22"/>'+Array.apply(0,Array(24)).map(function(_,i){return '<path d="M0 -30V-'+(i%6?26.500:22)+'" transform="rotate('+i*15+')"/>'}).join('')+'<path d="M0 -21L3.500 0L0 21L-3.500 0Z" fill="#c2185b" fill-opacity=".18"/><text y="-33" text-anchor="middle" stroke="none" fill="#c2185b" style="font:700 9px Br">N</text></g>'+
+ '<path class="rt" id="rt"/><g id="st"></g><g transform="translate('+BIZ.dock.x+' '+BIZ.dock.y+')"><path d="M-8 -8H8V8H-8Z" fill="#0a2238"/><path d="M0 5V-5M-4 1C-4 5 4 5 4 1M-2.500 -2H2.500" stroke="#e8f24a" stroke-width="1.500" fill="none"/><text x="14" y="5" class="ld" style="fill:#0a2238;paint-order:stroke;stroke:#fbfdfc;stroke-width:3px">'+BIZ.dock.n+'</text></g></svg>';
+var G=$('st');BIZ.stops.forEach(function(s,i){var g=B.svg('g',{'class':'stop',tabindex:0,role:'button','aria-pressed':false,'data-id':s.id,'aria-label':s.n,transform:'translate('+s.x+' '+s.y+')'},G);g.innerHTML='<circle class="hit" r="24"/><circle r="11"/><text y="4.300">'+(i+1)+'</text><text class="nm'+(s.e?' e':'')+'" x="'+(s.e?-16:16)+'" y="4">'+s.n+'</text>'});
+var scelti=['seals','lunch'];
+function tocca(id){var i=scelti.indexOf(id);if(i>=0)scelti.splice(i,1);else scelti.push(id);piano()}
+G.addEventListener('click',function(e){var g=e.target.closest('.stop');if(g)tocca(g.dataset.id)});G.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var g=e.target.closest('.stop');if(g){e.preventDefault();tocca(g.dataset.id)}}});
+function curva(p){var d='M'+p[0];for(var i=0;i<p.length-1;i++){var a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];d+='C'+[b[0]+(c[0]-a[0])/7,b[1]+(c[1]-a[1])/7,c[0]-(e[0]-b[0])/7,c[1]-(e[1]-b[1])/7,c[0],c[1]].map(function(v){return v.toFixed(1)}).join(' ')}return d}
+function sosta(id){return BIZ.stops.filter(function(s){return s.id===id})[0]}
+var R={},P,m;
+piano=function(){
+ [].forEach.call(G.children,function(g){g.setAttribute('aria-pressed',scelti.indexOf(g.dataset.id)>=0)});
+ var D=BIZ.dock,p=[[D.x,D.y],D.a],L=[[ora0,'Cast off',BIZ.dock.n]],t=ora0,mi=0,pr=[D.x,D.y],w=D.a;
+ function mg(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])*.0145}
+ scelti.forEach(function(id){var s=sosta(id),q=[s.x,s.y],k=mg(pr,w)+mg(w,s.a)+mg(s.a,q);mi+=k;t+=k/BIZ.knots;L.push([t,s.n,s.d]);t+=s.m/60;p.push(s.a,[s.x+(s.a[0]-s.x)*.42,s.y+(s.a[1]-s.y)*.42],s.a);pr=q;w=s.a});
+ if(scelti.length){var k=mg(pr,w)+mg(w,D.a)+mg(D.a,[D.x,D.y]);mi+=k;t+=k/BIZ.knots;p.push(D.a,[D.x,D.y]);L.push([t,'Back at the dock',mi.toFixed(1)+' nautical miles behind you'])}
+ $('rt').setAttribute('d',scelti.length?curva(p):'');
+ $('log').innerHTML=scelti.length?L.map(function(l){return '<li><b>'+ora(l[0])+'</b><span>'+l[1]+'<small>'+l[2]+'</small></span></li>'}).join(''):'<li class="no">Nothing picked yet. Tap a number on the chart.</li>';
+ var h=t-ora0,or=Math.max(2,Math.round(h*2)/2);R={ok:!!scelti.length,ore:or,fine:t,buio:t>BIZ.sunset+.35};
+ $('tot').innerHTML=scelti.length?'About '+(or%1?Math.floor(or)+'½':or)+' hours on the water. '+B.usd(Math.round(or*BIZ.rate/10)*10)+' for the whole boat, crew included.'+(R.buio?'<em>That’s '+ora(t)+', after dark. Lovely, but cold: start earlier or drop a stop.</em>':''):'';if(m)m.agg()};
+var d0=new Date();d0=new Date(d0.getFullYear()+(d0.getMonth()>6?1:0),6,1);while(d0.getDay()!==6)d0.setDate(d0.getDate()+1);
+P=B.passi($('ps'),{gruppi:[{id:'d',t:'Which day?',tipo:'data',val:B.iso(d0),min:B.iso(new Date())},{id:'n',t:'How many of you?',tipo:'num',min:1,max:10,val:6},{id:'c',t:'Anything we should know?',tipo:'piu',op:[{v:'It’s a birthday',t:'It’s a birthday'},{v:'Someone gets seasick',t:'Someone gets seasick'},{v:'Lunch on board, please',t:'Lunch on board'},{v:'There’s a dog',t:'There’s a dog'}],val:['It’s a birthday']}],on:function(){if(m)m.agg()}});
+function e(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+m=B.msg($('mg'),{sms:BIZ.sms,nome:BIZ.name,sotto:'Usually answers within the hour',testo:function(){var s=P.st;return 'Hi! Is the boat free on '+B.data(s.d)+'? We’re '+s.n+(s.n>1?' people':' person')+' and we’d like to cast off at '+ora(ora0)+'.\n\n'+(R.ok?'Stops: '+e(scelti.map(function(i){return sosta(i).n}))+'. Back around '+ora(R.fine)+'.':'We’ll follow the captain’s advice on where to stop.')+(s.c.length?'\n\n'+s.c.join('. ')+'.':'')}});
+piano();
+
+/* ---------- HALYARD, in signal flags ---------- */
+var F={H:'<path fill="#fff" d="M0 0h30v44H0z"/><path fill="#d2232a" d="M30 0h30v44H30z"/>',A:'<path fill="#fff" d="M0 0h30v44H0z"/><path fill="#1c5fb0" d="M30 0h30L48 22L60 44H30z"/>',L:'<path fill="#f7d417" d="M0 0h60v44H0z"/><path fill="#111" d="M30 0h30v22H30zM0 22h30v22H0z"/>',Y:'<path fill="#f7d417" d="M0 0h60v44H0z"/><path stroke="#d2232a" stroke-width="7" d="M-4 12L12 -4M-4 32L32 -4M-4 52L52 -4M14 54L66 2M34 54L66 22"/>',R:'<path fill="#d2232a" d="M0 0h60v44H0z"/><path fill="#f7d417" d="M24 0h12v44H24zM0 16h60v12H0z"/>',D:'<path fill="#f7d417" d="M0 0h60v44H0z"/><path fill="#1c5fb0" d="M0 11h60v22H0z"/>'};
+$('fl').innerHTML='HALYARD'.split('').map(function(c,i){return '<svg viewBox="0 0 60 44" style="--i:'+i+'" aria-hidden="true"><clipPath id="k'+i+'"><path d="'+(c==='A'?'M0 0H60L48 22L60 44H0Z':'M0 0H60V44H0Z')+'"/></clipPath><g clip-path="url(#k'+i+')">'+F[c]+'</g></svg>'}).join('');
+})();
+</script>
+</body></html>
