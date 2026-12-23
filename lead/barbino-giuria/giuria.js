@@ -96,7 +96,7 @@ function busta(){var x=bu.c[bu.i],p=bu.i;bu.f=0;$('bq').textContent=p?POS[p]+' p
 function tocca(){if(!bu)return;var x=bu.c[bu.i];if(bu.f===0){bu.f=1;$('env').classList.add('a');$('bn').style.visibility='hidden';var a=U.reduce?0:1;setTimeout(function(){if(!bu||bu.f!==1)return;$('env').classList.add('b');bu.f=2;if(!bu.i)$('vb').classList.add('pronta');setTimeout(function(){if(!bu||bu.f!==2)return;$('bd').textContent=vg(x.m)+' su 20. '+resta(x);if(bu.i){$('bn').textContent=bu.i===1?'L’ultima busta':'La seconda busta';$('bn').style.visibility='';bu.f=3}else setTimeout(vince,a*1500)},a*700)},a*1900)}
   else if(bu.f===3){bu.i--;busta()}}
 $('env').onclick=tocca;$('bn').onclick=tocca;
-function vince(){if(!bu)return;var x=bu.c[0],n=x.nome||'Numero '+x.n;$('vb').classList.add('finito');$('vh').textContent='Vince '+n+'.';$('vp').textContent='Numero '+x.n+', '+vg(x.m)+' su 20. '+resta(x);
+function vince(){if(!bu||bu.v)return;bu.v=1;var x=bu.c[0],n=x.nome||'Numero '+x.n;$('vb').classList.add('finito');$('vh').textContent='Vince '+n+'.';$('vp').textContent='Numero '+x.n+', '+vg(x.m)+' su 20. '+resta(x);
   var al=[];for(var i=0;i<S.n;i++){var q=(S.nomi[i]||'').trim();if(q&&q!==x.nome)al.push(q)}al.sort(function(a,b){return a.localeCompare(b,'it')});$('vg').textContent=al.length?'Grazie a '+al.join(', ')+'.':'';if(C3){C3.spingi(.024);C3.attesa=700;C3.incidi(n,2300);C3.attesa=0}}
 $('bx').onclick=function(){bu=null;if(C3)C3.incidi($('nome').value.trim(),0);casa(1)};
 /* la foto da pubblicare, 1080 per 1350 */

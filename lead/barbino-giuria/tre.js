@@ -80,7 +80,7 @@ X.cucchiara=function(cv){
     fermo:function(){return !ini},spingi:function(a){osc=a;ot=0},posa:function(){osc=0;tira=0;ry=0}};
   var prima=0;
   U3.frame(function(t){var dt=Math.min(.05,t-prima);prima=t;u.tt.value=t;ot+=dt;
-    var w=cv.clientWidth,h=cv.clientHeight,tel=w<820,fin=X.modo==='fine',hu=fin?(tel?5.7:5.5):tel?6.7:4.7,by=fin?(tel?.36:.35):tel?.31:.53;
+    var w=cv.clientWidth,h=cv.clientHeight,tel=w<820,fin=X.modo!=='casa',hu=fin?(tel?5.7:5.5):tel?6.7:4.7,by=fin?(tel?.36:.35):tel?.31:.53;
     if(!tel&&!fin)hu=Math.max(4.4,Math.min(5.4,7.4/(w/h)));
     if(X.modo==='foto'){hu=4.5;by=.385}
     var d=hu/(2*Math.tan(cam.fov*PI/360)),cy2=YB-hu*(by-.5)*-1;cy2=YB+hu*(by-.5);
