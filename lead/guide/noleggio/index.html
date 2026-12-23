@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="it" class="chiusa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Noleggio sci: gli sci vi aspettano col nome sopra</title>
+<meta name="description" content="Taglie e giorni si scelgono dal telefono, per tutta la famiglia. In negozio si ritira soltanto, anche la sera prima.">
+<meta property="og:title" content="Noleggio sci: gli sci vi aspettano col nome sopra">
+<meta property="og:description" content="Taglie e giorni si scelgono dal telefono, per tutta la famiglia. In negozio si ritira soltanto, anche la sera prima.">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/guide/noleggio/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F1F2F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFC629'/%3E%3Cpath d='M9 28V9a3 3 0 0 1 6 0v19zM18 28V13a3 3 0 0 1 6 0v15z' fill='%230E3B43'/%3E%3C/svg%3E">
+<link rel="preload" href="../../lib/fonts/anybody-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Serigrafia;src:url(../../lib/fonts/anybody-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Corsivo;src:url(../../lib/fonts/playwrite-it-moderna-normal.woff2) format("woff2");font-weight:100 400;font-display:swap}
+:root{--giallo:#FFC629;--gesso:#F1F2F0;--petrolio:#0E3B43;--p2:#4C6A70;--rosso:#D3301F;--riga:#0e3b4330;--f:Serigrafia,"Arial Black",system-ui,sans-serif;--mano:Corsivo,"Segoe Script",cursive;--pad:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--gesso)}
+body{font:450 17px/1.45 var(--f);color:var(--petrolio);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit}ul,ol,dl{list-style:none}fieldset{border:0;min-width:0}img,canvas,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--petrolio);outline-offset:3px}
+h1,h2,h3{font-weight:850;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(38px,10.6vw,46px)}h3{font-size:24px;line-height:1.08;letter-spacing:-.005em}
+p{text-wrap:pretty}
+.nota{font-size:15px;line-height:1.38;color:var(--p2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* bottoni: rettangoli netti, come etichette serigrafate */
+.bt{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 24px 6px;background:var(--giallo);color:var(--petrolio);font-weight:800;font-size:18.5px;line-height:1.1;text-decoration:none;text-align:center;border-radius:6px;transition:transform .15s,background-color .15s}
+.bt:hover{background:#ffd453}.bt:active{transform:translateY(2px)}
+.bt.sc{background:var(--petrolio);color:#fff}.bt.sc:hover{background:#15505b}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--giallo)}
+.lk:hover{text-decoration-color:currentColor}
+
+/* ---------- il muro ---------- */
+.negozio{position:relative}
+.muro{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;background:linear-gradient(#F1F2F0 0 45%,#0E3B43 45% 45.4%,#FFC629 45.4% 86%,#125260 86%)}
+.muro canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.muro .foto{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.piatto .muro .foto{display:block;transition:transform .5s}.piatto .vuoto p{display:none}.piatto .muro canvas,.piatto .presa{display:none}
+.piatto .vuoto{height:auto;padding-bottom:12px;background:var(--gesso)}
+.presa{position:absolute;left:0;top:0;height:56px;margin-top:-38px;touch-action:none;cursor:ns-resize;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;will-change:transform}
+.presa::before{content:"";position:absolute;left:0;right:0;top:36px;height:4px;border-radius:2px;background:var(--rosso)}
+.presa svg{position:absolute;left:-23px;top:21px;width:30px;height:34px;padding:5px 7px;border-radius:15px;background:var(--rosso);color:#fff}
+.presa.on{opacity:1;visibility:visible}.presa:active svg{transform:scale(1.18)}
+.sopra{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.sopra>*{pointer-events:none}.sopra a,.sopra button,.sopra input,.sopra .foglio{pointer-events:auto}
+
+.testa{display:flex;align-items:flex-start;gap:14px;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 0}
+.testa .chi{margin-right:auto;min-width:0;line-height:1.04;padding-top:6px}
+.testa .chi b{display:block;font-weight:850;font-size:19px;letter-spacing:-.005em;overflow-wrap:anywhere}
+.testa .chi span{display:block;font-size:15.5px;margin-top:3px}
+.lungo1 .testa .chi b{font-stretch:80%;font-size:18px}.lungo2 .testa .chi b{font-stretch:66%;font-size:17.5px}
+.testa nav{display:none}
+.lingue{display:flex;margin:-2px -9px 0 0;flex:none}
+.lingue button{min-width:40px;height:44px;font-weight:650;font-size:15px}
+.lingue button[aria-pressed=true]{font-weight:850;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:var(--giallo)}
+
+.cima{height:100vh;height:100svh;display:flex;flex-direction:column;min-height:560px}
+.cima .tit{padding:18px var(--pad) 0}
+.cima h1{font-size:clamp(36px,11.3vw,46px);line-height:.94;max-width:9.4em}
+.cima .tit p{margin-top:12px;font-size:16.5px;line-height:1.36;max-width:21.5em}
+.cima .az{margin-top:auto;padding:0 var(--pad) calc(16px + env(safe-area-inset-bottom))}
+.cima .az .bt{width:100%}
+.mano{display:none}
+.testa,.cima .tit,.cima .az{transition:opacity .7s}
+.cima.via .az{opacity:0;transition-duration:.25s}
+.chiusa .testa,.chiusa .cima .tit,.chiusa .cima .az{opacity:0}
+
+/* la sera: il muro si fa scuro ai bordi */
+.muro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 82% at 40% 26%,#0a2a3a00 42%,#0a2a3ab0 100%);opacity:0;transition:opacity .9s}
+.muro.sera::after{opacity:1}
+.pronti{height:112vh;height:112svh;color:var(--petrolio)}
+.pronti>div{padding:calc(28px + env(safe-area-inset-top)) var(--pad) 0;opacity:0;transition:opacity .4s}.pronti.on>div,.piatto .pronti>div{opacity:1}
+.vuoto>*{opacity:0;transition:opacity .35s}.vuoto.on>*,.piatto .vuoto>*{opacity:1}
+.piatto .pronti{height:auto;background:var(--gesso);padding-bottom:26px}
+.pronti h2{font-size:clamp(38px,10.8vw,50px);line-height:.95;max-width:8.6em}.pronti p{margin-top:11px;max-width:19em;font-weight:550}
+.due2 .passo{padding-top:44px}
+/* ---------- comandi ---------- */
+.solo-largo{display:none}
+.vuoto{height:42vh;height:42svh;padding:10px var(--pad) 0}
+.vuoto.dx{text-align:right}.vuoto.dx p{margin-left:auto}
+.vuoto h2{font-size:clamp(32px,9vw,40px)}
+.vuoto p{font-size:15px;line-height:1.22;margin-top:3px;max-width:10.5em}
+.foglio{position:relative;background:var(--gesso);border-top:5px solid var(--petrolio);padding:0 var(--pad) 26px}
+.gente{display:flex;gap:5px;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:9px var(--pad) 5px;scrollbar-width:none}.gente::-webkit-scrollbar{display:none}
+.gente button{flex:none;min-width:48px;min-height:46px;padding:1px 12px 7px;font-weight:700;font-size:16.5px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--riga);background:linear-gradient(var(--c),var(--c)) 0 100%/100% 7px no-repeat #fff}
+.gente button[aria-pressed=true]{background-color:var(--petrolio);color:#fff;box-shadow:none}
+.gente .piu{width:46px;display:grid;padding:0;gap:0;position:sticky;right:0;outline:6px solid var(--gesso);background:#fff}
+.gente .piu:focus-visible{outline:3px solid var(--petrolio)}
+.rigan{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.rigan input,.campo input{width:100%;height:46px;border:0;border-bottom:3px solid var(--petrolio);background:none;font-family:var(--mano);font-size:23px;line-height:1.5;padding:0 2px;border-radius:0}
+.rigan input:focus,.campo input:focus{outline:0;border-bottom-color:var(--rosso)}
+.rigan button{min-height:44px;padding:0 4px;font-weight:650;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--riga)}
+.sceg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--riga);background:#fff}
+.sceg button{min-height:46px;padding:4px 2px 2px;font-weight:650;font-size:15px;line-height:1.08;font-stretch:88%;position:relative}
+.sceg button+button::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;background:var(--riga)}
+.sceg button[aria-checked=true]{background:var(--petrolio);color:#fff}
+.sceg button[aria-checked=true]::before,.sceg button[aria-checked=true]+button::before{opacity:0}
+.sceg button:focus-visible{outline-offset:-6px;outline-color:var(--giallo)}
+.sceg button:disabled{opacity:.4;cursor:default}
+.cosa{margin-top:9px}
+:lang(de) .cosa button{font-stretch:76%}:lang(de) .lvl button{font-stretch:64%;white-space:nowrap}
+.lvl{margin-top:8px}.lvl button i{display:block;width:11px;height:11px;border-radius:50%;margin:0 auto 4px;background:var(--d);box-shadow:0 0 0 2px #fff,0 0 0 3px #0e3b4333}
+
+/* righello: si fa scorrere il metro sotto il segno */
+.rl{display:grid;grid-template-columns:84px 40px 1fr 40px;align-items:center;height:47px;border-bottom:2px solid var(--riga)}
+.rl .et{line-height:1.02;font-size:14.5px;color:var(--p2)}
+.rl .et b{display:block;font-weight:850;font-size:22px;color:var(--petrolio);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.rl .et b small{font-size:14px;font-weight:600;letter-spacing:0}
+.rl.no .et b{font-size:15px;font-weight:700;color:var(--rosso);line-height:1.45}
+.pm{display:grid;place-items:center}.pm::before,.pm::after{content:"";grid-area:1/1;width:17px;height:3.5px;border-radius:1px;background:currentColor}.pm.mn::after{display:none}.pm.pl::after{transform:rotate(90deg)}
+.rl>button{height:46px}
+.metro{position:relative;height:47px;overflow:hidden}
+.metro .st{height:100%;overflow-x:scroll;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;cursor:grab}.metro .st::-webkit-scrollbar{display:none}
+.metro .st:active{cursor:grabbing}
+.metro .in{position:relative;height:100%;background:repeating-linear-gradient(90deg,#0e3b4366 0 1.5px,#0000 1.5px var(--u)) var(--o) 100%/auto 13px repeat-x}
+.metro .in i{position:absolute;bottom:16px;width:40px;margin-left:-20px;text-align:center;font-style:normal;font-size:14px;font-weight:600;color:var(--p2);font-variant-numeric:tabular-nums}
+.metro .in i::after{content:"";position:absolute;left:19px;top:100%;width:2.5px;height:13px;margin-top:3px;background:var(--petrolio)}
+.metro::after{content:"";position:absolute;left:50%;bottom:0;width:5px;margin-left:-2.5px;height:17px;background:var(--rosso);border-radius:2px 2px 0 0;pointer-events:none}
+.metro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--gesso),#f1f2f000 22%,#f1f2f000 78%,var(--gesso))}
+
+.sw{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:56px;cursor:pointer;border-bottom:2px solid var(--riga);line-height:1.2;padding:6px 0 5px}
+.sw b{font-weight:750;font-size:17px;display:block}.sw small{font-size:14.5px;color:var(--p2);display:block}
+.sw input{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:6px;background:#c5d0d1;position:relative;transition:background-color .18s;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:4px;background:#fff;transition:transform .18s}
+.sw input:checked{background:var(--petrolio)}.sw input:checked::after{transform:translateX(24px);background:var(--giallo)}
+.esito{margin-top:14px}.esito b{display:block;font-weight:850;font-size:21px;line-height:1.15}
+.avanti{margin-top:18px;width:100%}
+
+/* giorni */
+.passo{padding-top:52px}
+.passo h2+p{margin-top:8px}
+.et2{font-weight:800;font-size:19px;margin:26px 0 8px}
+.giorni{display:flex;gap:4px;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:2px var(--pad) 6px;scrollbar-width:none;scroll-padding-left:var(--pad)}.giorni::-webkit-scrollbar{display:none}
+.giorni button{flex:none;width:54px;height:72px;padding-top:4px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px var(--riga);font-size:14.5px;line-height:1.05;font-weight:600}
+.giorni button b{display:block;font-weight:850;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.giorni button small{font-size:13.5px;font-weight:600;color:var(--p2);display:block}
+.giorni button.in{background:var(--giallo);box-shadow:none}.giorni button.in small{color:inherit}
+.giorni button[aria-pressed=true]{background:var(--petrolio);color:#fff}.giorni button[aria-pressed=true] small{color:#fff}
+.sette{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;height:236px;align-items:end;margin-top:20px;border-bottom:7px solid var(--petrolio)}
+.sette button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;border-radius:4px}
+.sette button span{font-weight:800;font-size:15.5px;margin-bottom:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sette svg{width:auto;height:var(--h);overflow:visible;transition:height .35s cubic-bezier(.2,.9,.3,1.2)}
+.sette svg .t{fill:#fff;stroke:var(--petrolio);stroke-width:2;vector-effect:non-scaling-stroke;transition:fill .2s}
+.sette svg .a{fill:var(--petrolio)}
+.sette button[aria-checked=true] svg .t{fill:var(--giallo)}
+.sette button[aria-checked=true] span{font-size:20px}
+.sette+.num{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-weight:800;font-size:17px;padding-top:7px}
+.num i{font-style:normal;color:var(--p2)}.num i.on{color:var(--petrolio);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px;text-decoration-color:var(--giallo)}
+.prezzog{margin-top:14px;min-height:3em}
+.prezzog b{font-weight:850;font-size:26px;display:block;line-height:1.1;margin-bottom:3px}
+.ore{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ore button{min-width:66px;min-height:46px;padding:2px 10px 0;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px var(--riga);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.ore button[aria-checked=true]{background:var(--petrolio);color:#fff;box-shadow:none}
+.ore button:disabled{opacity:.35;cursor:default}
+.passo .nota{margin-top:10px}
+
+/* ordine */
+.conto{margin-top:14px;border-top:5px solid var(--petrolio)}
+.conto li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:11px 0 9px;border-bottom:2px solid var(--riga);align-items:baseline}
+.conto li i{width:9px;height:30px;border-radius:5px 5px 2px 2px;background:var(--c);box-shadow:0 0 0 1.5px #0e3b4338;align-self:center;grid-row:1/3}
+.conto li b{font-family:var(--mano);font-weight:400;font-size:21px;line-height:1.35}
+.conto li span{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.conto li small{grid-column:2/4;font-size:15.5px;line-height:1.3;color:var(--p2)}
+.campo{display:block;margin-top:18px}.campo span{font-weight:750;font-size:16px}
+.totale{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:22px}
+.totale span{font-weight:800;font-size:19px;line-height:1.1}.totale b{font-weight:850;font-size:56px;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.manda{width:100%;padding-inline:8px;margin-top:14px;min-height:68px;font-size:19.5px}
+.tempo{margin-top:12px;font-weight:700}.tempo:empty{display:none}
+.foglio details{margin-top:4px}.foglio summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--giallo)}.foglio summary::-webkit-details-marker{display:none}
+pre{font:450 15.5px/1.42 var(--f);white-space:pre-wrap;overflow-wrap:anywhere}
+.foglio pre{background:#fff;padding:14px 16px;border-radius:6px;margin-top:6px}
+
+/* ---------- sabato mattina, lassù ---------- */
+.lassu{position:relative;z-index:2;overflow:hidden;background:#dcd6ea;min-height:112vw}
+.lassu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 100%}
+.lassu div{position:relative;padding:44px var(--pad) 0}
+.lassu h2{font-size:clamp(33px,9.8vw,58px);line-height:.95}.lassu h2 span{display:block}
+.lassu p{margin-top:12px;max-width:19em;font-weight:550}
+
+/* ---------- l'altra parte del banco ---------- */
+.banco{position:relative;z-index:2;background:var(--giallo);padding:0 var(--pad)}
+.panca{width:calc(100% + var(--pad)*2);max-width:none;margin:26px calc(var(--pad)*-1) 0;height:auto;-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}
+.soloL{display:none!important}
+.banco::before{content:"";display:block;height:20px;margin:0 calc(var(--pad)*-1);background:var(--petrolio)}
+.banco .in{padding-top:54px}
+.banco h2+p{margin-top:14px;max-width:32em}
+.bl{margin-top:56px}.bl h3{font-size:29px;line-height:1.02;letter-spacing:-.012em}.bl h3+p{margin-top:9px;max-width:31em}
+#comp:empty{display:none}#comp{margin-top:8px}
+.tel{margin:22px auto 0;width:min(100%,370px);background:var(--petrolio);border-radius:34px;padding:12px 10px}
+.tel .ch{display:flex;align-items:center;gap:10px;color:#fff;padding:6px 10px 12px;line-height:1.1}
+.tel .ch i{width:38px;height:38px;border-radius:50%;background:var(--giallo);flex:none;display:grid;place-items:center;font-style:normal;font-weight:850;color:var(--petrolio);font-size:18px}
+.tel .ch b{display:block;font-weight:750;font-size:16.5px}.tel .ch small{font-size:13.5px;opacity:.8}
+.tel .co{background:#e6ece9;border-radius:6px 6px 25px 25px;padding:14px 10px 18px;height:440px;overflow-y:auto;scrollbar-width:thin}
+.tel pre{background:#fff;border-radius:3px 12px 12px 12px;padding:11px 13px 8px;font-size:14.8px;line-height:1.4;box-shadow:0 1px 1px #0e3b4326;width:fit-content;max-width:96%}
+.tel pre b{font-weight:800}.tel time{display:block;text-align:right;font-size:12.5px;color:var(--p2);margin:4px 12px 0 0;width:fit-content;margin-left:auto}
+.filo{position:relative;margin:30px calc(var(--pad)*-1) 0;padding:0 var(--pad) 12px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:var(--pad)}.filo::-webkit-scrollbar{display:none}
+.cart{flex:none;width:262px;background:#fff;color:var(--petrolio);clip-path:polygon(16% 0,84% 0,100% 44px,100% 100%,0 100%,0 44px);padding:16px 18px 0;scroll-snap-align:start;display:flex;flex-direction:column}
+.cart .oc{width:26px;height:26px;border-radius:50%;margin:0 auto 6px;border:7px solid #d9a21b;background:var(--giallo)}
+.cart .no{font-family:var(--mano);font-size:36px;line-height:1.35;text-align:center;overflow:hidden;white-space:nowrap}
+.cart .gr{display:grid;grid-template-columns:1.42fr 1fr;margin-top:4px;border-top:3px solid var(--petrolio)}
+.cart .gr div{padding:8px 0 6px;line-height:1}.cart .gr div+div{padding-left:12px;border-left:3px solid var(--petrolio)}
+.cart .gr b{display:block;font-weight:850;font-size:26px;padding-top:2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.cart .gr small{font-size:14px}
+.cart dl{border-top:3px solid var(--petrolio);display:grid;grid-template-columns:1fr auto;font-size:14.5px;line-height:1.25;padding:8px 0;gap:3px 8px}
+.cart dt{color:var(--p2)}.cart dd{font-weight:750;text-align:right}
+.cart .bi{border-top:3px solid var(--petrolio);padding:8px 0 10px;display:grid;gap:9px;font-size:14px}
+.cart .bi span{display:flex;gap:8px;align-items:flex-end;color:var(--p2);white-space:nowrap}.cart .bi span::after{content:"";flex:1;border-bottom:1.5px solid var(--petrolio)}
+.cart .pi{margin:auto -18px 0;background:var(--c);color:var(--ct);padding:9px 18px 8px;font-size:14.5px;line-height:1.2;font-weight:700}
+.cart .pi span{display:block}.cart .pi small{display:block;margin-top:3px;font-size:13px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banco .bt{margin-top:18px}
+.ritiri{margin-top:20px;border-top:5px solid var(--petrolio)}
+.ritiri li{display:grid;grid-template-columns:62px 1fr auto;gap:0 10px;align-items:baseline;padding:12px 0 10px;border-bottom:2px solid #0e3b4333;line-height:1.2}
+.ritiri time{font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}.ritiri b{font-weight:700;font-size:18px;overflow-wrap:anywhere}.ritiri span{font-size:15.5px}
+.ritiri li.v{background:var(--petrolio);color:#fff;margin:-2px -10px 0;padding:14px 10px 12px;border-radius:6px;border:0}
+.prep{margin-top:18px;font-weight:800;font-size:21px;line-height:1.25}
+.prep+.nota,.coda .nota{color:#3c5257}
+.coda .cm{display:grid;gap:4px;margin-top:18px}
+.cont{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:54px;border-bottom:2px solid #0e3b4333}
+.cont span{font-weight:650;line-height:1.15;text-wrap:balance}
+.cont div{display:flex;align-items:center}.cont div button{width:46px;height:46px}.cont output{min-width:38px;text-align:center;font-weight:850;font-size:23px;font-variant-numeric:tabular-nums}
+.slit{margin-top:20px}.slit label{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:19px}.slit label b{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:48px;background:linear-gradient(var(--petrolio),var(--petrolio)) 0 50%/100% 5px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:44px;border-radius:13px 13px 5px 5px;background:var(--rosso);border:3px solid #fff}
+input[type=range]::-moz-range-thumb{width:22px;height:40px;border-radius:13px 13px 5px 5px;background:var(--rosso);border:3px solid #fff}
+.strada{margin:22px calc(var(--pad)*-1) 0;background:var(--gesso);border-top:5px solid var(--petrolio);padding:16px 0 8px}
+.strada svg{width:100%;max-width:none;overflow:visible}
+.ris{display:grid;gap:8px;margin-top:18px}.ris b{font-weight:850;font-size:clamp(38px,11vw,64px);line-height:.98;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ris b+b{font-size:clamp(25px,7vw,34px)}
+.coda .nota{margin-top:12px;max-width:34em}
+
+/* ---------- prima di venire, prezzi, dove ---------- */
+.se{position:relative;z-index:2;background:var(--gesso);padding:76px var(--pad) 0}
+.faq{margin-top:26px;border-top:5px solid var(--petrolio)}
+.faq div{padding:17px 0 16px;border-bottom:2px solid var(--riga)}.faq h3{font-size:22px}.faq p{margin-top:6px}
+.lis{margin-top:22px;width:100%;border-collapse:collapse}
+.lis th,.lis td{text-align:right;padding:13px 0 10px 6px;border-bottom:2px solid var(--riga);vertical-align:baseline;font-variant-numeric:tabular-nums}
+.lis th:first-child{text-align:left;padding-left:0;font-weight:650;line-height:1.15;font-size:16.5px}
+.lis thead th{font-size:14px;font-weight:650;color:var(--p2);border-bottom:5px solid var(--petrolio);padding-top:0}
+.lis td{font-weight:850;font-size:20px;letter-spacing:-.02em;white-space:nowrap}.lis thead th+th{white-space:nowrap}
+.lis td small{font-size:14px;font-weight:600;letter-spacing:0}
+.se .nota{margin-top:14px}
+.dv{padding-bottom:84px}
+.dv p{margin-top:12px;font-size:19px;max-width:26em}
+.dv .az{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:12px}
+.rec{margin-top:40px;color:var(--p2)}.rec svg{width:100%;max-width:420px}.dv .rec p{font-size:17px;font-weight:700;margin-top:14px}
+
+/* ---------- il pavimento: fascia Umbra ---------- */
+.umbra{position:relative;z-index:2;background:#0E3B43;color:#fff;border-top:14px solid #c99b66;padding:0 var(--pad)}
+.umbra::after{content:"";display:block;height:calc(132px + env(safe-area-inset-bottom));margin:0 calc(var(--pad)*-1);background-image:radial-gradient(circle at 50% 42%,#1c5965 0 7px,#092b32 8.4px,#092b3200 10px),radial-gradient(circle at 50% 42%,#1c5965 0 7px,#092b32 8.4px,#092b3200 10px);background-size:44px 44px;background-position:0 0,22px 22px}
+.umbra .in{padding:38px 0 30px}
+.umbra h2{font-size:32px}.umbra ol{margin-top:18px;display:grid;gap:12px;max-width:36em}.umbra li{padding-left:22px;position:relative}.umbra li::before{content:"";position:absolute;left:0;top:.18em;width:8px;height:22px;border-radius:4px 4px 1px 1px;background:var(--giallo)}
+.umbra .uc{margin-top:22px;font-weight:750;font-size:19px;line-height:1.35;max-width:30em}.umbra .ue{margin-top:14px;font-size:15px;color:#b9cdd0}
+
+/* barra sul telefono */
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(120%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;pointer-events:none}
+.barra.su{transform:none;visibility:visible}.barra>*{pointer-events:auto}
+.barra .bt{flex:1;min-height:56px;padding-inline:14px;font-size:17.5px;box-shadow:0 0 0 3px #fff,0 8px 24px #0e3b4359}
+.barra .bt b{margin-left:auto;font-size:21px;font-variant-numeric:tabular-nums;padding-left:10px;white-space:nowrap}
+.barra .wa{width:56px;flex:none;border-radius:6px;background:var(--petrolio);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 8px 24px #0e3b4359}
+
+/* telefoni bassi */
+@media(max-width:899px) and (max-height:700px){.cima .tit{padding-top:12px}.cima h1{font-size:clamp(32px,10vw,40px)}.cima .tit p{font-size:15.5px;line-height:1.3;margin-top:8px;max-width:24em}.cima .az{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(max-width:899px) and (max-height:580px){.cima{min-height:520px}.cima h1{font-size:33px}.cima .az .bt{min-height:54px}}
+/* nomi lunghi nell'intro */
+.parola #uPortal .u-h1,.lungo2 #uPortal .u-h1{font-size:clamp(29px,5.6vw,64px);text-wrap:balance}
+
+@media(min-width:900px){
+ :root{--pad:clamp(36px,5vw,84px);--col:clamp(440px,37vw,560px)}
+ body{font-size:18px}
+ h2{font-size:clamp(50px,4.8vw,76px)}
+ .testa{padding-top:26px;gap:30px;align-items:center}.testa .chi{padding:0}.testa .chi b{font-size:23px}.testa .chi span{font-size:16.5px}
+ .lungo1 .testa .chi b{font-size:22px}.lungo2 .testa .chi b{font-size:21px;font-stretch:75%}
+ .testa nav{display:flex;gap:26px;font-weight:650;font-size:17px}.testa nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}.testa nav a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px;text-decoration-color:var(--giallo)}
+ .cima .tit{padding-top:min(9vh,84px)}
+ .cima h1{font-size:min(6.1vw,11.6vh);max-width:7.2em;line-height:.92}
+ .cima .tit p{font-size:clamp(20px,1.5vw,29px);margin-top:20px;max-width:21em;line-height:1.36}
+ .cima .az{display:flex;align-items:center;gap:28px;padding-bottom:26px}.cima .az .bt{width:auto;min-height:70px;font-size:22px;padding-inline:36px}
+ .mano{display:block;color:#fff;font-size:16.5px;max-width:17em;line-height:1.3}
+ .piatto.sotto .muro .foto{transform:translateX(-37vw)}
+ .vuoto,.pronti{display:none}.solo-largo{display:block}.due2{min-height:100vh}.due2 .passo{padding-top:40px}
+ .foglio{width:var(--col);margin-left:auto;border-top:0;border-left:5px solid var(--petrolio);padding:0 clamp(26px,2.6vw,42px) 60px}
+ .foglio>.cap{padding-top:40px}
+ .gente{flex-wrap:wrap;margin:14px 0 0;padding:0 0 10px;overflow:visible}
+ .rigan input,.campo input{height:54px;font-size:26px}
+ .sceg button{font-size:16px;min-height:50px}
+ .rl{height:60px;grid-template-columns:112px 44px 1fr 44px}.metro{height:60px}.rl .et{font-size:15.5px}.rl .et b{font-size:26px}
+ .passo{padding-top:96px}
+ .giorni{margin:0;padding:2px 0 8px;scrollbar-width:thin;scroll-padding-left:0}.giorni::-webkit-scrollbar{display:block;height:6px}.giorni::-webkit-scrollbar-thumb{background:var(--riga)}
+ .sette{height:290px}
+ .totale b{font-size:76px}
+ .lassu{min-height:min(100vh,62vw)}.lassu div{padding-top:min(9vh,90px)}.lassu h2{font-size:clamp(70px,8.4vw,136px)}.lassu p{font-size:22px;margin-top:18px}
+ .panca{margin-top:0}.soloL{display:inline-flex!important;margin-top:30px}.banco .in{padding-top:92px;max-width:1280px;margin:0 auto}.banco h2+p{font-size:21px}
+ .due{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 clamp(50px,7vw,120px);align-items:start}
+ .bl{margin-top:84px}.bl h3{font-size:clamp(34px,3vw,46px)}
+ .tel{width:100%;max-width:400px;margin-left:0}.tel .co{height:560px}
+ .filo{margin:30px calc((100vw - min(1280px,100vw - 2*var(--pad)))/-2) 0 0;padding:0 var(--pad) 14px 0;scrollbar-width:thin}
+ .banco .bt{display:inline-flex}
+ .coda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:0 clamp(50px,7vw,120px)}.coda .cm{margin-top:4px}.coda .strada,.coda .ris,.coda>.nota{grid-column:1/-1}.coda .strada{margin:44px calc(50% - 50vw) 0;padding:30px 0 12px}.ris b{font-size:clamp(40px,5.4vw,66px);white-space:nowrap}.ris{grid-template-columns:auto auto;justify-content:start;align-items:baseline;gap:0 min(44px,2.6vw);margin-top:26px}
+ .se{padding:120px max(var(--pad),calc((100vw - 1280px)/2)) 0}
+ .faq{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(50px,7vw,120px)}.faq h3{font-size:27px}.faq div{padding:24px 0 22px}
+ .pr{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 clamp(50px,7vw,120px)}.lis{margin-top:8px}.lis td{font-size:30px}.lis th:first-child{font-size:19px}.pr .nota{grid-column:2}
+ .dv{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 clamp(50px,7vw,120px);padding-bottom:130px}.dv p{font-size:23px;margin-top:10px}.dv h2{font-size:clamp(44px,4.3vw,66px)}.rec{grid-column:2}.dv .rec p{font-size:19px}
+.umbra .in{max-width:1280px;margin:0 auto;padding:60px 0 50px}.umbra h2{font-size:44px}
+ .umbra .gd{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(50px,7vw,120px)}
+ .barra{display:none}
+}
+@media(min-width:900px) and (max-width:1199px){.mano{display:none}.cima .tit p{font-size:19px;max-width:18.5em}.testa nav{gap:20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ---------- stampa: quattro cartellini per foglio A4 ---------- */
+#stampa{display:none}
+@media print{@page{size:A4;margin:8mm}
+ html,body{background:#fff}body>*{display:none!important}body>#stampa{display:grid!important;grid-template-columns:1fr 1fr;gap:0}
+ #stampa .cart{width:auto;height:139mm;clip-path:none;border:1px dashed #888;padding:6mm 7mm 0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #stampa .cart .oc{background:none;border:1.5px solid #888;width:7mm;height:7mm}#stampa .cart .no{font-size:44px}#stampa .cart .gr b{font-size:34px}#stampa .cart .pi{margin:auto -7mm 0;padding:3mm 7mm}
+}
+</style>
+</head>
+<body>
+<script>
+/* nome e località dal link: testo puro, 40 caratteri al massimo */
+window.GENERICO=function(x){return !x.split(/[\s\/&,]+/).some(function(w){return w.length>1&&!/^(noleggio|noleggi|nolo|lezioni|scuola|sci|snow|snowboa?r?d?|ski|skis|rent|rentals?|hire|service|skiverleih|verleih|e-?bikes?|bikes?|bici|abbigliamento|negozio|articoli|sportivi|riparazione|vendita|deposito|depot|outlet|shop|elettriche|e|ed|and|und|di|da|del|della|a|al|il|la|partner)$/i.test(w)})};
+(function(){var q=new URLSearchParams(location.search);function p(k){var v=(q.get(k)||'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g,' ').replace(/\s+/g,' ').trim();
+if(v.length>40)v=v.replace(/\s*\([^)]*\)?/g,'');
+if(v.length>40){var a=v.split(/\s+[-–|•]\s+/).filter(function(x){return x&&!GENERICO(x)});if(a.length)v=a[0]}
+if(v.length>40){v=v.slice(0,41);var i=v.lastIndexOf(' ');v=(i>4?v.slice(0,i):v.slice(0,40)).replace(/( (e|ed|and|und|di|del|della|da|a|in|con|by|&))+$/i,'').replace(/[\s\-|,&/(•–]+$/,'')}return v}
+window.LINK={n:p('n'),l:p('l')};var L=(LINK.n||'Pettirosso'),h=document.documentElement;if(L.length>25)h.classList.add('lungo2');else if(L.length>15)h.classList.add('lungo1');
+if(Math.max.apply(0,L.split(' ').map(function(x){return x.length}))>13)h.classList.add('parola');var g=q.get('lang')||navigator.language||'';window.UMBRA_INTRO={name:LINK.n||'Pettirosso',lang:/^(en|de)/i.test(g)?g.slice(0,2).toLowerCase():'it'}})();
+</script>
+<script src="../../lib/intro3d.js"></script>
+<main>
+<div class="negozio">
+  <div class="muro">
+    <picture><source media="(min-width:900px)" srcset="muro-1600.webp"><img class="foto" src="muro-900.webp" alt="" loading="lazy"></picture>
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <button class="presa" type="button" role="slider" aria-valuemin="85" aria-valuemax="205"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l6-6 6 6M4 17l6 6 6-6"/></svg></button>
+  </div>
+  <div class="sopra">
+    <section class="cima" id="su">
+      <header class="testa">
+        <div class="chi"><b data-nome></b><span data-luogo></span></div>
+        <nav><a href="#componi" data-t="nav1"></a><a href="#prima" data-t="nav2"></a><a href="#prezzi" data-t="nav3"></a><a href="#dove" data-t="nav4"></a></nav>
+        <div class="lingue"><button type="button" data-l="it" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-label="English">EN</button><button type="button" data-l="de" aria-label="Deutsch">DE</button></div>
+      </header>
+      <div class="tit"><h1 data-t="h1"></h1><p data-t="sub"></p></div>
+      <div class="az"><a class="bt" href="#componi" data-t="cta"></a><p class="mano" data-t="mano"></p></div>
+    </section>
+    <section id="componi">
+      <div class="vuoto"><h2 data-t="chi"></h2><p data-t="tira"></p></div>
+      <div class="foglio">
+        <h2 class="cap solo-largo" data-t="chi"></h2>
+        <div class="gente" id="gente" role="group"></div>
+        <div class="rigan"><label><span class="vh" data-t="nome"></span><input id="nome" maxlength="18" autocomplete="off" enterkeyhint="done"></label><button type="button" id="togli" data-t="togli"></button></div>
+        <div class="sceg cosa" id="cosa" role="radiogroup"></div>
+        <div id="righelli"></div>
+        <div class="sceg lvl" id="liv" role="radiogroup"></div>
+        <label class="sw" id="sCasco"><span><b data-t="casco"></b><small data-t="cascoN"></small></span><input type="checkbox" id="casco"></label>
+        <label class="sw" id="sScarp"><span><b data-t="scarponi"></b><small data-t="scarponiN"></small></span><input type="checkbox" id="scarp"></label>
+        <p class="esito" id="esito" aria-live="polite"></p>
+        <p class="nota" style="margin-top:12px" data-t="esempio"></p>
+
+        <div class="passo" id="quando">
+          <h2 data-t="quando"></h2><p data-t="scende"></p>
+          <div class="sette" id="sette" role="radiogroup"></div><div class="num" id="nsette" aria-hidden="true"></div>
+          <p class="prezzog" id="prezzog" aria-live="polite"></p>
+          <p class="et2" data-t="primo"></p><div class="giorni" id="giorni"></div>
+          <p class="et2" data-t="ritiro"></p>
+          <div class="sceg" id="dove" role="radiogroup"><button type="button" role="radio" data-v="sera"></button><button type="button" role="radio" data-v="matt"></button></div>
+          <div class="ore" id="ore" role="radiogroup"></div>
+          <p class="nota" id="notaR"></p>
+        </div>
+
+      </div>
+      <div class="pronti" id="pronti"><div><h2 id="prontiH"></h2><p data-t="prontiT"></p></div></div>
+      <div class="foglio due2">
+        <div class="passo" id="ordine">
+          <h2 data-t="ordine"></h2>
+          <ul class="conto" id="conto"></ul>
+          <label class="sw"><span><b data-t="assic"></b><small id="copriN"></small></span><input type="checkbox" id="copri" checked></label>
+          <label class="campo"><span data-t="anome"></span><input id="anome" maxlength="40" autocomplete="name"></label>
+          <label class="campo"><span data-t="dorme"></span><input id="dorme" maxlength="60" autocomplete="off"></label>
+          <p class="totale" aria-live="polite"><span data-t="tot"></span><b id="tot"></b></p>
+          <p class="nota" data-t="paga" style="margin-top:4px"></p>
+          <a class="bt manda" id="manda" target="_blank" rel="noopener" data-t="manda"></a>
+          <p class="tempo" id="tempo" aria-live="polite"></p>
+          <details><summary data-t="vedi"></summary><pre id="msg"></pre></details>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="lassu"><img src="lassu-900.webp" srcset="lassu-900.webp 900w,lassu-1800.webp 1800w" sizes="100vw" alt="" loading="lazy"><div><h2 id="foto"></h2><p id="fotoT"></p></div></section>
+
+<section class="banco" id="banco"><div class="in">
+  <h2 data-t="banco"></h2><p data-t="bancoT"></p>
+  <div class="due">
+    <div class="bl"><h3 data-t="b1"></h3><p data-t="b1T"></p><p id="comp" style="font-weight:800"></p>
+      <div class="tel"><div class="ch"><i>C</i><span><b id="chNome"></b><small>WhatsApp</small></span></div><div class="co" tabindex="0"><pre id="msg2"></pre></div></div></div>
+    <div class="bl"><h3 id="b3"></h3><p data-t="b3T"></p>
+      <ul class="ritiri" id="ritiri"></ul><p class="prep" id="prep"></p><p class="nota" data-t="b3e" style="margin-top:8px"></p></div>
+  </div>
+  <div class="bl"><h3 data-t="b2"></h3><p data-t="b2T"></p><div class="filo" id="filo" tabindex="0"></div><button class="bt sc" id="stampaB" type="button" data-t="stampa"></button></div>
+  <div class="bl coda"><div class="sx"><h3 data-t="b4"></h3><p data-t="b4T"></p></div>
+      <div class="cm">
+        <div class="cont"><span data-t="q1"></span><div><button type="button" data-k="n" data-d="-1" class="pm mn" aria-label="−"></button><output id="o_n"></output><button type="button" data-k="n" data-d="1" class="pm pl" aria-label="+"></button></div></div>
+        <div class="cont"><span data-t="q2"></span><div><button type="button" data-k="b" data-d="-1" class="pm mn" aria-label="−"></button><output id="o_b"></output><button type="button" data-k="b" data-d="1" class="pm pl" aria-label="+"></button></div></div>
+        <div class="cont"><span data-t="q3"></span><div><button type="button" data-k="m" data-d="-1" class="pm mn" aria-label="−"></button><output id="o_m"></output><button type="button" data-k="m" data-d="1" class="pm pl" aria-label="+"></button></div></div>
+      <div class="slit"><label for="q"><span data-t="q4"></span><b id="qv"></b></label><input type="range" id="q" min="0" max="100" step="5" value="60"></div></div>
+    <div class="strada"><svg id="strada" aria-hidden="true"></svg></div><p class="ris" aria-live="polite"><b id="qm"></b><b id="qh"></b></p><p class="nota" data-t="qn"></p></div>
+</div><picture><source media="(min-width:760px)" srcset="panca-1800.webp"><img class="panca" src="panca-900.webp" alt="" loading="lazy"></picture></section>
+
+<section class="se" id="prima"><h2 data-t="prima"></h2><div class="faq" id="faq"></div></section>
+<section class="se pr" id="prezzi"><div><h2 data-t="prezzi"></h2><p data-t="prezziT" style="margin-top:12px"></p><a class="bt soloL" href="#componi" data-t="cta"></a></div><table class="lis" id="lis"></table><p class="nota" id="soloS"></p></section>
+<section class="se dv" id="dove2"><h2 data-t="dove" id="dove"></h2><div><p id="dvI"></p><p id="dvO"></p><div class="az"><a class="lk" id="mappa" target="_blank" rel="noopener" data-t="mappa"></a><a class="lk wa" target="_blank" rel="noopener" data-t="scrivi"></a></div></div><div class="rec"><svg viewBox="0 0 330 132" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="7 6" aria-hidden="true"><g id="rc"><path d="M19 3h62l16 22v104H3V25z"/><circle cx="50" cy="21" r="5.500" stroke-dasharray="none"/><path stroke-dasharray="none" d="M18 52h64M18 72h64M18 92h38" opacity=".45"/></g><use href="#rc" x="115"/><use href="#rc" x="230"/></svg><p data-t="rec"></p></div></section>
+</main>
+
+<footer class="umbra"><div class="in"><h2 data-t="um"></h2><div class="gd"><ol><li data-t="u1"></li><li data-t="u2"></li><li data-t="u3"></li></ol><div><p class="uc" data-t="uc"></p><p class="ue" id="ue"></p></div></div></div></footer>
+
+<div class="barra"><a class="bt" id="barraA" href="#componi"><span id="barraX"></span><b id="barraT" hidden></b></a><a class="wa" target="_blank" rel="noopener"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M8.6 9.2c.2 3 3 5.900 6.200 6.200l1.500-1.500-2.200-1.300-1.100.7c-.9-.5-1.700-1.300-2.200-2.200l.7-1.100L10.100 7.700z" fill="currentColor" stroke="none"/></svg></a></div>
+<div id="stampa"></div>
+
+<script src="../../lib/three.min.js"></script>
+<script>
+/* =====================================================================
+   DATI DEL NOLEGGIO: si cambia solo questo blocco.
+   Nome e località possono arrivare anche dal link: ?n=Nome&l=Località
+   ===================================================================== */
+const SITO={
+  nome:'Pettirosso',                     // esempio inventato
+  luogo:'Andalo',
+  whatsapp:'393514618847',               // numero d'esempio, senza + e senza spazi
+  indirizzo:['Via Dossi 14, a cento metri dalla cabinovia. Si parcheggia dietro il negozio.','Via Dossi 14, a hundred metres from the gondola. Park behind the shop.','Via Dossi 14, hundert Meter von der Gondelbahn. Parken hinter dem Geschäft.'],
+  apre:'8:00',chiude:'19:30',rientro:'18:30',
+  ritiroSera:['16:30','17:00','17:30','18:00','18:30','19:00'],
+  ritiroMattina:['8:00','8:15','8:30','8:45','9:00','9:30'],
+  /* euro AL GIORNO a persona, da 1 a 7 giorni di fila */
+  prezzi:{
+    sciA:[32,30,28,26,25,24,23],         // adulti: sci, scarponi, bastoncini
+    sciB:[20,19,18,17,16,15,14],         // fino a 12 anni
+    snowboard:[34,32,30,28,27,26,25],
+    ciaspole:[12,11,10,9,9,8,8],
+    slittino:[10,9,8,8,7,7,7],
+    casco:[4,4,3,3,3,3,3]},
+  senzaScarponi:7,                       // in meno al giorno se gli scarponi sono propri
+  copertura:3,                           // rottura e furto, al giorno a persona
+  /* la famiglia con cui si apre la pagina */
+  aNome:['Famiglia Conti','The Conti family','Familie Conti'],
+  famiglia:[
+    {nome:'Paolo',tipo:'sci',altezza:178,peso:80,eu:43,eta:44,liv:2},
+    {nome:'Marta',tipo:'sci',altezza:166,peso:60,eu:38,eta:41,liv:1},
+    {nome:'Giulia',tipo:'sci',altezza:144,peso:36,eu:35,eta:11,liv:2},
+    {nome:'Leo',tipo:'sci',altezza:118,peso:22,eu:30,eta:6,liv:0}],
+  /* ordini finti accanto a quello vero, nella lista del negozio */
+  altri:[['Keller',2,{sci:2,scarponi:2,casco:2}],['Ferrante',5,{sci:4,snowboard:1,scarponi:5,casco:3}],['Nováková',3,{sci:3,scarponi:2,casco:3}],['Bassi',2,{snowboard:1,ciaspole:1,scarponi:1,casco:1}]]
+};
+if(LINK.n){SITO.nome=LINK.n;SITO.luogo=''}if(LINK.l)SITO.luogo=LINK.l.replace(/\s*\([A-Z]{2}\)$/,'');
+document.title=[SITO.nome,SITO.luogo].filter(Boolean).join(', ');
+
+/* ============ TESTI: [italiano, inglese, tedesco] ============ */
+const TX={
+ nav1:["Chi scia","Who's skiing","Wer fährt"],nav2:["Prima di venire","Before you come","Gut zu wissen"],nav3:["Prezzi","Prices","Preise"],nav4:["Dove siamo","Find us","So findet ihr uns"],
+ h1:["Gli sci vi aspettano col nome sopra","Your skis are ready, with your name on","Eure Ski warten schon, mit Namen dran"],
+ sub:["Taglie e giorni si scelgono dal telefono. In negozio ritirate soltanto, anche la sera prima.","Choose sizes and days on your phone. At the shop you just collect, even the evening before.","Größen und Tage wählt ihr am Handy. Im Laden holt ihr nur noch ab, auch am Vorabend."],
+ cta:["Preparate i vostri sci","Get your skis ready","Ski vorbereiten lassen"],
+ mano:["Tutto in scala vera. Passate la mano sugli sci.","Drawn to true scale. Run your hand along the skis.","Alles im echten Maßstab. Fahrt mit der Hand über die Ski."],
+ chi:["Chi scia?","Who's skiing?","Wer fährt?"],
+ tira:["Tirate la tacca all'altezza giusta.","Drag the pencil mark to your height.","Zieht die Marke auf eure Größe."],
+ esempio:["Famiglia d'esempio: toccate un nome e metteteci i vostri numeri.","A sample family: tap a name and put in your own numbers.","Eine Beispielfamilie: Namen antippen und eigene Maße eintragen."],
+ nome:["Nome","Name","Name"],togli:["Togli","Remove","Entfernen"],agg:["Aggiungi una persona","Add a person","Person hinzufügen"],nuovo:["Persona","Person","Person"],
+ sci:["Sci","Skis","Ski"],snowboard:["Snowboard","Snowboard","Snowboard"],ciaspole:["Ciaspole","Snowshoes","Schneeschuhe"],slittino:["Slittino","Sledge","Rodel"],
+ cosa:["Che cosa serve","What do you need","Was braucht ihr"],
+ altezza:["Altezza","Height","Größe"],peso:["Peso","Weight","Gewicht"],eu:["Scarpe","Shoe size","Schuhe"],eta:["Età","Age","Alter"],
+ meno:["meno","less","weniger"],piu:["più","more","mehr"],dachiedere:["da indicare","not set","fehlt noch"],
+ mondo:["mondopoint {m}","mondopoint {m}","Mondopoint {m}"],
+ livello:["Dove scia di solito","Usual runs","Übliche Pisten"],
+ lv:[["Prima volta","Piste blu","Piste rosse","Piste nere"],["First time","Blue runs","Red runs","Black runs"],["Erstes Mal","Blaue Pisten","Rote Pisten","Schwarze Pisten"]],
+ scliv:[["prima volta","di solito piste blu","di solito piste rosse","di solito piste nere"],["first time","usually blue runs","usually red runs","usually black runs"],["erstes Mal","meist blaue Pisten","meist rote Pisten","meist schwarze Pisten"]],
+ manca:["Mettete altezza e peso: la misura esce da sola.","Set height and weight and the size appears.","Größe und Gewicht eingeben, dann erscheint das Maß."],
+ casco:["Casco a noleggio","Rent a helmet","Leihhelm"],cascoN:["In Italia è obbligatorio a ogni età","Compulsory at every age in Italy","In Italien Pflicht in jedem Alter"],
+ scarponi:["Scarponi a noleggio","Rent boots","Leihschuhe"],scarponiN:["In negozio si provano sempre","You always try them on","Werden im Laden immer anprobiert"],
+ mis_sci:["Sci da {a} a {b} cm","Skis {a} to {b} cm","Ski {a} bis {b} cm"],mis_snowboard:["Tavola da {a} a {b} cm","Board {a} to {b} cm","Board {a} bis {b} cm"],mis_ciaspole:["Ciaspole misura {a}","Snowshoes size {a}","Schneeschuhe Größe {a}"],mis_slittino:["Slittino a un posto","Single sledge","Einsitzer-Rodel"],posto:["1 posto","1 seat","1 Sitz"],
+ indic:["Indicativo: la lunghezza la decide il tecnico con voi.","A guide only: the technician decides with you.","Richtwert: Die Länge entscheidet der Techniker mit euch."],
+ senzab:["Senza bastoncini: la prima volta servono le mani libere.","No poles: first-timers need their hands free.","Ohne Stöcke: Beim ersten Mal braucht man freie Hände."],
+ av1:["Avanti: i giorni","Next: the days","Weiter: die Tage"],av2:["Avanti: l'ordine","Next: the order","Weiter: Bestellung"],
+ quando:["Quanti giorni?","How many days?","Wie viele Tage?"],
+ primo:["Primo giorno sulla neve","First day on snow","Erster Tag im Schnee"],
+ scende:["Più giorni di fila, meno al giorno.","More days in a row, less per day.","Mehr Tage am Stück, weniger pro Tag."],
+ algiorno:["{p} € al giorno per un adulto con sci, scarponi e bastoncini.","€{p} a day for an adult with skis, boots and poles.","{p} € am Tag für Erwachsene mit Ski, Schuhen und Stöcken."],
+ g1:["1 giorno","1 day","1 Tag"],gn:["{n} giorni","{n} days","{n} Tage"],
+ ritiro:["Quando li ritirate","When you collect","Wann holt ihr ab"],
+ sera:["La sera prima","The evening before","Am Vorabend"],matt:["La mattina","In the morning","Am Morgen"],
+ seraN:["La sera prima non si paga: il noleggio parte dal mattino.","The evening before is free: the hire starts next morning.","Der Vorabend kostet nichts: Die Miete beginnt am Morgen."],
+ mattN:["Tra le 8:30 e le 9:30 c'è più gente.","Between 8:30 and 9:30 it gets busy.","Zwischen 8:30 und 9:30 Uhr ist am meisten los."],
+ rico:["Riportate tutto {g} entro le {o}.","Bring everything back {g} by {o}.","Rückgabe {g} bis {o} Uhr."],
+ pronti:["{g} alle {o} sono pronti","{g} at {o} they're ready","{g} um {o} Uhr stehen sie bereit"],prontiT:["Un cartellino per paio, col nome. Passate, provate gli scarponi e uscite.","One tag per pair, with the name. Drop in, try the boots on and off you go.","An jedem Paar ein Etikett mit Namen. Vorbeikommen, Schuhe anprobieren, fertig."],
+ ordine:["Il vostro ordine","Your order","Eure Bestellung"],
+ anome:["A nome di","In the name of","Auf den Namen"],dorme:["Dove dormite (facoltativo)","Where you're staying (optional)","Unterkunft (optional)"],
+ assic:["Rottura e furto coperti","Breakage and theft cover","Bruch- und Diebstahlschutz"],assicN:["{p} € al giorno a persona","€{p} per person per day","{p} € pro Person und Tag"],
+ tot:["Totale indicativo","Estimated total","Voraussichtlich gesamt"],paga:["Si paga in negozio.","Pay at the shop.","Bezahlt wird im Laden."],
+ manda:["Mandate l'ordine su WhatsApp","Send the order on WhatsApp","Bestellung per WhatsApp senden"],
+ vedi:["Il messaggio che parte","The message you send","Diese Nachricht geht raus"],
+ tempo:["Fatto in {s} secondi. Al banco siete già passati.","Done in {s} seconds. You've already been to the counter.","In {s} Sekunden erledigt. Die Theke habt ihr hinter euch."],
+ tempoM:["Fatto in {m} minuti e {s} secondi.","Done in {m} min {s} s.","In {m} Min. {s} Sek. erledigt."],
+ foto1:["{g}, {o}.","{g}, {o}.","{g}, {o} Uhr."],foto2:["Voi siete già qui.","You're already here.","Ihr seid schon oben."],fotoM:["In negozio due minuti: gli sci erano già pronti, col nome sopra.","Two minutes in the shop: the skis were ready, with your name on.","Zwei Minuten im Laden: Die Ski standen bereit, mit Namen dran."],
+ fotoT:["Gli sci li avete dalla sera prima. La prima seggiovia è vostra.","You've had your skis since last night. The first chair is yours.","Die Ski habt ihr seit gestern Abend. Der erste Sessel gehört euch."],
+ banco:["L'altra parte del banco","The other side of the counter","Die andere Seite der Theke"],
+ bancoT:["Fin qui l'ha visto il cliente. Da qui in giù è quello che vedete voi in negozio, con l'ordine appena composto.","Up to here, the customer's side. From here on, what you see in the shop, using the order just made.","Bis hierher die Seite des Gasts. Ab hier seht ihr, was im Laden ankommt, mit der Bestellung von eben."],
+ b1:["Il messaggio arriva già in ordine","The message arrives already sorted","Die Nachricht kommt fertig sortiert"],
+ b1T:["Nomi, taglie, giorni, ora di ritiro. Se il cliente scrive in inglese o in tedesco, sotto trovate l'italiano.","Names, sizes, days, collection time. If the customer writes in English or German, the Italian is underneath.","Namen, Größen, Tage, Abholzeit. Schreibt der Gast Englisch oder Deutsch, steht Italienisch darunter."],
+ comp:["Questo l'avete composto in {s} secondi.","You put this one together in {s} seconds.","Diese hier habt ihr in {s} Sekunden zusammengestellt."],
+ b2:["Il cartellino si stampa e si appende","Print the tag, hang it on the skis","Etikett drucken, an die Ski hängen"],
+ b2T:["Uno per persona, quattro per foglio. Le righe in bianco le scrive il tecnico: suola, numero degli sci, regolazione.","One per person, four to a sheet. The blank lines are for the technician: sole, ski number, setting.","Eines pro Person, vier pro Blatt. Die leeren Zeilen füllt der Techniker aus: Sohle, Skinummer, Einstellung."],
+ stampa:["Stampate i cartellini","Print the tags","Etiketten drucken"],
+ c_sci:["sci","skis","Ski"],c_tav:["tavola","board","Board"],c_cia:["ciaspole","snowshoes","Schneeschuhe"],c_sl:["slittino","sledge","Rodel"],c_sc:["scarponi","boots","Schuhe"],c_ca:["casco","helmet","Helm"],c_propri:["propri","own","eigene"],c_si:["sì","yes","ja"],c_proprio:["proprio","own","eigener"],
+ c_liv:["Livello","Level","Können"],c_rit:["Ritiro {g}, {o}","Collect {g}, {o}","Abholung {g}, {o}"],c_rie:["{n}, rientro {g}","{n}, back {g}","{n}, zurück {g}"],
+ c_suola:["Suola mm","Sole mm","Sohle mm"],c_num:["Sci n.","Ski no.","Ski Nr."],c_reg:["Regolati da","Set by","Eingestellt von"],
+ b3:["I ritiri di {g}","Collections, {g}","Abholungen, {g}"],
+ b3T:["La sera sapete già quante paia preparare, e a che ora vengono a prenderle.","By evening you know how many pairs to prepare, and when they'll be collected.","Am Abend wisst ihr schon, wie viele Paar ihr herrichtet und wann sie geholt werden."],
+ b3p:["{n} persone","{n} people","{n} Personen"],b3s:["Da preparare","To prepare","Herzurichten"],b3v:["questo ordine","this order","diese Bestellung"],b3e:["Gli altri ordini sono d'esempio.","The other orders are examples.","Die anderen Bestellungen sind Beispiele."],
+ pz:{sci:[["paio di sci","paia di sci"],["pair of skis","pairs of skis"],["Paar Ski","Paar Ski"]],snowboard:[["tavola","tavole"],["board","boards"],["Board","Boards"]],scarponi:[["paio di scarponi","paia di scarponi"],["pair of boots","pairs of boots"],["Paar Schuhe","Paar Schuhe"]],casco:[["casco","caschi"],["helmet","helmets"],["Helm","Helme"]],ciaspole:[["paio di ciaspole","paia di ciaspole"],["pair of snowshoes","pairs of snowshoes"],["Paar Schneeschuhe","Paar Schneeschuhe"]],slittino:[["slittino","slittini"],["sledge","sledges"],["Rodel","Rodel"]]},
+ b4:["Sabato mattina, in scala","Saturday morning, to scale","Samstagmorgen, im Maßstab"],
+ b4T:["Mettete i vostri numeri e spostate il cursore: ogni paio di sci è una persona in fila.","Put in your own numbers and move the slider: each pair of skis is a person in line.","Tragt eure Zahlen ein und schiebt den Regler: Jedes Paar Ski ist eine Person in der Schlange."],
+ q1:["Clienti tra le 8:30 e le 9:30","Customers 8:30 to 9:30","Kunden 8:30 bis 9:30"],q2:["Persone al banco","Staff at the counter","Leute an der Theke"],q3:["Minuti a testa, misure e attacchi","Minutes each, sizing and bindings","Minuten pro Kopf, Maße und Bindung"],
+ q4:["Hanno mandato l'ordine","Sent their order","Haben vorbestellt"],
+ qm:["{m} metri di coda","{m} metres of queue","{m} Meter Schlange"],qh:["L'ultimo esce alle {h}","The last one leaves at {h}","Der Letzte geht um {h} Uhr"],q0:["Nessuno in fila","Nobody in line","Niemand steht an"],
+ qn:["Conto alla buona: chi ha già ordinato ritira in un minuto e mezzo, a parte o la sera prima. Gli altri stanno in fila, 80 centimetri a testa.","Rough sums: those who ordered collect in a minute and a half, separately or the evening before. The others queue, 80 cm each.","Grob gerechnet: Wer vorbestellt hat, holt in anderthalb Minuten ab, separat oder am Vorabend. Die anderen stehen an, 80 cm pro Kopf."],
+ prima:["Prima di venire","Before you come","Gut zu wissen"],
+ fq:[
+  [["Gli attacchi","Bindings","Bindung"],["Li regola il tecnico in negozio, sullo scarpone che portate via. Per questo chiediamo peso, altezza, età e livello.","The technician sets them in the shop, on the boot you take away. That's why we ask for weight, height, age and level.","Stellt der Techniker im Laden ein, mit dem Schuh, den ihr mitnehmt. Darum fragen wir nach Gewicht, Größe, Alter und Können."]],
+  [["Lo scarpone","Boots","Skischuh"],["Il numero è un punto di partenza. In piedi le dita toccano, piegando le ginocchia si liberano: se non è così, si cambia.","The size is a starting point. Standing up, toes touch; bend your knees and they pull back. If not, we swap.","Die Größe ist ein Anfang. Im Stehen berühren die Zehen vorn, in der Hocke werden sie frei. Wenn nicht, wird getauscht."]],
+  [["Se lo sci non va","If the skis don't suit","Wenn der Ski nicht passt"],["Tornate e lo cambiamo, anche a metà giornata. Capita, soprattutto quando la neve gira.","Come back and we'll swap them, even at midday. It happens, especially when the snow changes.","Kommt vorbei, wir tauschen, auch mittags. Das kommt vor, gerade wenn der Schnee umschlägt."]],
+  [["Lamine e sciolina","Edges and wax","Kanten und Wachs"],["Ogni paio passa dal laboratorio prima di uscire. Se restate una settimana, a metà lo rifacciamo.","Every pair goes through the workshop before it leaves. Staying a week? We redo them halfway.","Jedes Paar geht vor der Ausgabe durch die Werkstatt. Bleibt ihr eine Woche, machen wir es zur Halbzeit noch einmal."]],
+  [["Il casco","Helmets","Helm"],["Dalla stagione 2025/26 sulle piste italiane è obbligatorio per tutti, non più solo sotto i 18 anni. Vale con sci, snowboard e slittino.","Since the 2025/26 season helmets are compulsory for everyone on Italian slopes, no longer just under-18s. Skis, snowboard and sledge alike.","Seit der Saison 2025/26 gilt auf Italiens Pisten Helmpflicht für alle, nicht mehr nur unter 18. Mit Ski, Snowboard und Rodel."]],
+  [["Deposito","Overnight storage","Depot"],["Sci e scarponi possono dormire da noi. La mattina gli scarponi sono asciutti e tiepidi.","Leave skis and boots with us overnight. In the morning the boots are dry and warm.","Ski und Schuhe können bei uns übernachten. Morgens sind die Schuhe trocken und warm."]],
+  [["Se si rompe","If something breaks","Wenn etwas bricht"],["Con la copertura, rottura e furto non li pagate voi; per il furto serve la denuncia. Senza, si paga la riparazione.","With the cover, breakage and theft are not on you; for theft we need the police report. Without it, you pay for the repair.","Mit dem Schutz zahlt ihr Bruch und Diebstahl nicht; bei Diebstahl brauchen wir die Anzeige. Ohne zahlt ihr die Reparatur."]],
+  [["Cauzione","Deposit","Kaution"],["Non ne chiediamo. Quando ritirate ci fate vedere un documento, e basta.","We don't ask for one. Just show us an ID when you collect.","Verlangen wir nicht. Beim Abholen zeigt ihr uns einen Ausweis, das genügt."]]],
+ prezzi:["Prezzi","Prices","Preise"],prezziT:["A persona, per tutto il periodo.","Per person, for the whole period.","Pro Person, für den ganzen Zeitraum."],
+ l_sciA:["Sci, scarponi, bastoncini","Skis, boots, poles","Ski, Schuhe, Stöcke"],l_sciB:["Lo stesso, fino a 12 anni","Same, up to age 12","Dasselbe, bis 12 Jahre"],l_tav:["Snowboard e scarponi","Snowboard and boots","Snowboard und Schuhe"],l_cia:["Ciaspole","Snowshoes","Schneeschuhe"],l_sl:["Slittino","Sledge","Rodel"],l_ca:["Casco","Helmet","Helm"],
+ soloS:["Con i vostri scarponi, {p} € in meno al giorno.","With your own boots, €{p} less per day.","Mit eigenen Schuhen {p} € weniger pro Tag."],
+ dove:["Dove siamo","Find us","So findet ihr uns"],doveV:["Qui il vostro indirizzo, come lo spieghereste al telefono.","Your address goes here, the way you'd explain it on the phone.","Hier steht eure Adresse, so wie ihr sie am Telefon erklärt."],
+ ore:["Tutti i giorni dalle {a} alle {c}, orario continuato.","Every day {a} to {c}, no lunch break.","Täglich von {a} bis {c} Uhr, durchgehend."],mappa:["Aprite la mappa","Open the map","Karte öffnen"],scrivi:["Scriveteci su WhatsApp","Message us on WhatsApp","Schreibt uns auf WhatsApp"],
+ rec:["Qui le vostre recensioni di Google","Your Google reviews go here","Hier stehen eure Google-Bewertungen"],
+ um:["Anteprima preparata da Umbra","A preview made by Umbra","Entwurf von Umbra"],
+ u1:["Gli ordini arrivano la sera prima, già scritti: niente misure prese in piedi con la fila dietro.","Orders come in the evening before, already written: no measuring people with a queue behind them.","Bestellungen kommen am Vorabend, fertig ausgefüllt: kein Maßnehmen mit der Schlange im Rücken."],
+ u2:["I cartellini escono dalla stampante e gli sci si preparano a negozio chiuso.","Tags come out of the printer and skis get prepared after closing.","Die Etiketten kommen aus dem Drucker, die Ski werden nach Ladenschluss hergerichtet."],
+ u3:["Chi parla inglese o tedesco ordina nella sua lingua, voi leggete in italiano.","English and German speakers order in their language, you read it in Italian.","Gäste bestellen auf Deutsch oder Englisch, ihr lest es auf Italienisch."],
+ uc:["Vi piace? Rispondete al messaggio che vi abbiamo mandato e la facciamo vostra: prezzi, orari, foto del negozio.","Like it? Reply to the message we sent you and we'll make it yours: prices, hours, photos of the shop.","Gefällt sie euch? Antwortet auf unsere Nachricht, dann machen wir sie zu eurer: Preise, Zeiten, Fotos vom Laden."],
+ ue:["Nome, prezzi, orari e ordini sono d'esempio. Se mandate un ordine di prova, arriva a noi.","Name, prices, hours and orders are examples. If you send a test order, it comes to us.","Name, Preise, Zeiten und Bestellungen sind Beispiele. Eine Testbestellung landet bei uns."],ueL:["Prezzi, orari e ordini sono d'esempio. Se mandate un ordine di prova, arriva a noi.","Prices, hours and orders are examples. If you send a test order, it comes to us.","Preise, Zeiten und Bestellungen sind Beispiele. Eine Testbestellung landet bei uns."],
+ barra:["Preparate i vostri sci","Get your skis ready","Ski vorbereiten lassen"],barraW:["Scrivete su WhatsApp","Message on WhatsApp","Auf WhatsApp schreiben"],
+ /* messaggio */
+ m0:["Buongiorno {n}, ecco il nostro ordine.","Hello {n}, here is our order.","Guten Tag {n}, hier unsere Bestellung."],
+ m1:["{f}, {n} persone","{f}, {n} people","{f}, {n} Personen"],m11:["{f}, 1 persona","{f}, 1 person","{f}, 1 Person"],
+ mR:["Ritiro: {g}, ore {o}","Collection: {g}, {o}","Abholung: {g}, {o} Uhr"],mG:["Noleggio: {a}","Hire: {a}","Miete: {a}"],mB:["Rientro: {g} entro le {o}","Return: {g} by {o}","Rückgabe: {g} bis {o} Uhr"],
+ dal:["da {a} a {b} ({n})","{a} to {b} ({n})","{a} bis {b} ({n})"],
+ mH:["altezza {h} cm, peso {w}, età {e}","height {h} cm, weight {w}, age {e}","Größe {h} cm, Gewicht {w}, Alter {e}"],
+ mS:["scarpe {e} (mondopoint {m} circa)","shoe size {e} (approx. mondopoint {m})","Schuhgröße {e} (ca. Mondopoint {m})"],mSp:["scarponi suoi, scarpe {e}","own boots, shoe size {e}","eigene Skischuhe, Schuhgröße {e}"],
+ mC:["casco a noleggio","helmet to rent","Leihhelm"],mCp:["casco suo","own helmet","eigener Helm"],mP:["senza bastoncini","no poles","ohne Stöcke"],
+ mA:["Copertura rottura e furto: sì","Breakage and theft cover: yes","Bruch- und Diebstahlschutz: ja"],mAn:["Copertura rottura e furto: no","Breakage and theft cover: no","Bruch- und Diebstahlschutz: nein"],
+ mT:["Totale indicativo: {t} €","Estimated total: €{t}","Voraussichtlich gesamt: {t} €"],mD:["Dormiamo: {d}","Staying at: {d}","Unterkunft: {d}"],mc:["da chiedere","to be asked","noch offen"],
+ ital:["","In italiano:","Auf Italienisch:"]
+};
+
+/* ============ IL MURO: la scena in scala vera, 1 unità = 1 centimetro ============ */
+const Muro=(()=>{
+  const T=window.THREE;let ren,scn,cam,sole,tela,ok=false,W=1,H=1,ferma=true,ombre=true,raf=0,ultimo=0;
+  const P=[];                       // una voce per persona
+  const lin=h=>new T.Color(h).convertSRGBToLinear();
+  const lim=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,liscio=t=>t*t*(3-2*t);
+  const PASSO=45;
+  const inq={x:0,y:90,s:2,tx:0,ty:90,ts:2};   // inquadratura: centro in cm e scala px/cm
+  let par={x:0,y:0,tx:0,ty:0},apre=null,rid=false,env=null,telefono=false,cb=null;
+
+  /* ---------- geometrie ---------- */
+  function scatola(w,h,d,r,s=3){
+    const N=2*s+1,g=new T.BoxGeometry(2,2,2,N,N,N),p=g.attributes.position,n=g.attributes.normal;
+    r=Math.min(r,w/2,h/2,d/2);const m=[w/2-r,h/2-r,d/2-r],v=[0,0,0],o=[0,0,0];
+    for(let i=0;i<p.count;i++){
+      for(let k=0;k<3;k++){const u=k==0?p.getX(i):k==1?p.getY(i):p.getZ(i),j=Math.round((u+1)/2*N);
+        const q=j<=s?-(s-j)/s:(j-s-1)/s;o[k]=q;v[k]=(j<=s?-m[k]:m[k])}
+      const l=Math.hypot(o[0],o[1],o[2])||1;
+      p.setXYZ(i,v[0]+o[0]/l*r,v[1]+o[1]/l*r,v[2]+o[2]/l*r);n.setXYZ(i,o[0]/l,o[1]/l,o[2]/l)}
+    return g}
+  function morbida(g,ang=42){       // normali morbide sulle estrusioni
+    g=g.index?g.toNonIndexed():g;const p=g.attributes.position,n=p.count,cs=Math.cos(ang*Math.PI/180),F=[],M=new Map();
+    const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
+    for(let i=0;i<n;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);
+      b.sub(a);c.sub(a);const f=new T.Vector3().crossVectors(b,c),l=f.length()||1;F.push([f.clone().divideScalar(l),f]);
+      for(let k=0;k<3;k++){const q=i+k,key=Math.round(p.getX(q)*50)+'_'+Math.round(p.getY(q)*50)+'_'+Math.round(p.getZ(q)*50);
+        (M.get(key)||M.set(key,[]).get(key)).push(i/3)}}
+    const N=new Float32Array(n*3);
+    for(let q=0;q<n;q++){const key=Math.round(p.getX(q)*50)+'_'+Math.round(p.getY(q)*50)+'_'+Math.round(p.getZ(q)*50),me=F[q/3|0][0];a.set(0,0,0);
+      for(const t of M.get(key))if(F[t][0].dot(me)>cs)a.add(F[t][1]);a.normalize();N[q*3]=a.x;N[q*3+1]=a.y;N[q*3+2]=a.z}
+    g.setAttribute('normal',new T.BufferAttribute(N,3));return g}
+  function estrudi(pt,prof,sm,ang){  // pt: [[x,y],...] con curve morbide
+    const c=new T.CatmullRomCurve3(pt.map(q=>new T.Vector3(q[0],q[1],0)),true,'catmullrom',sm??.5),s=new T.Shape(c.getPoints(54).map(v=>new T.Vector2(v.x,v.y)));
+    const b=Math.min(prof*.24,2.1),g=new T.ExtrudeGeometry(s,{depth:prof-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b*.8,bevelOffset:-b*.8,bevelSegments:4});
+    g.translate(0,0,-(prof-2*b)/2);return morbida(g,ang)}
+
+  /* sci: tavola con sciancratura, spatola alzata; y da 0 a 100 (si scala sulla lunghezza) */
+  const MW=6.7;
+  function profilo(t,k){const a=k.sp,b=k.ce,c=k.co;let w;
+    if(t<.45)w=b+(c-b)*Math.pow((.45-t)/.39,2);else w=b+(a-b)*Math.pow(Math.min(1,(t-.45)/.42),2);
+    if(t<.05)w=mix(w,c,1)*(1-.42*Math.pow((.05-t)/.05,3));
+    if(t>.87)w=a*Math.pow(Math.max(0,1-Math.pow((t-.87)/.13,2.3)),.56);
+    return w}
+  function geoSci(k){const N=74,A=[],B=[],ua=[],ia=[],ib=[],M=6,S=6;
+    for(let i=0;i<=N;i++){let t=i/N;t=t>.8?.8+(1-Math.pow(1-(t-.8)/.2,1.7))*.2:t;
+      const w=Math.max(.02,profilo(t,k)),h=(.9+1.15*Math.pow(Math.sin(Math.PI*lim(t,.02,.98)),.7))*(w<1?.6:1);
+      const z=(t>.83?8.2*Math.pow((t-.83)/.17,2):0)+(t<.05?1.2*Math.pow((.05-t)/.05,2):0)+1.1*Math.sin(Math.PI*lim((t-.06)/.78,0,1));
+      for(let j=0;j<=M;j++){const u=j/M*2-1,x=u*w*.955;A.push(x,t*100,z+h-.22*u*u*u*u);ua.push(x/(2*MW)+.5,t)}
+      [[-.955,h-.22],[-1,h*.62],[-1,.12],[1,.12],[1,h*.62],[.955,h-.22]].forEach(q=>B.push(q[0]*w,t*100,z+q[1]));
+      if(i<N){for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;ia.push(a,a+1,b,b,a+1,b+1)}
+        for(let j=0;j<S-1;j++){const a=i*S+j,b=a+S;ib.push(a,b,a+1,b,b+1,a+1)}}}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(A,3));g.setAttribute('uv',new T.Float32BufferAttribute(ua,2));g.setIndex(ia);g.computeVertexNormals();
+    const l=new T.BufferGeometry();l.setAttribute('position',new T.Float32BufferAttribute(B,3));l.setIndex(ib);l.computeVertexNormals();
+    return[g,l]}
+  function geoTavola(){const N=60,M=10,A=[],ua=[],ia=[],B=[],ib=[],a=14.6,b=12.4;
+    for(let i=0;i<=N;i++){let t=.5-.5*Math.cos(Math.PI*i/N);const q=Math.abs(t-.5)*2;
+      let w=b+(a-b)*Math.pow(Math.min(1,q/.8),2);if(q>.8)w=a*Math.pow(Math.max(0,1-Math.pow((q-.8)/.2,2.4)),.5);w=Math.max(.03,w);
+      const z=q>.76?6.5*Math.pow((q-.76)/.24,2):0,h=1.25;
+      for(let j=0;j<=M;j++){const u=j/M*2-1,x=u*w*.985;A.push(x,t*100,z+h);ua.push(x/30+.5,t)}
+      [[-.985,h],[-1,h*.5],[-1,.1],[1,.1],[1,h*.5],[.985,h]].forEach(s=>B.push(s[0]*w,t*100,z+s[1]));
+      if(i<N){for(let j=0;j<M;j++){const c=i*(M+1)+j,d=c+M+1;ia.push(c,c+1,d,d,c+1,d+1)}
+        for(let j=0;j<5;j++){const c=i*6+j,d=c+6;ib.push(c,d,c+1,d,d+1,c+1)}}}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(A,3));g.setAttribute('uv',new T.Float32BufferAttribute(ua,2));g.setIndex(ia);g.computeVertexNormals();
+    const l=new T.BufferGeometry();l.setAttribute('position',new T.Float32BufferAttribute(B,3));l.setIndex(ib);l.computeVertexNormals();return[g,l]}
+
+  /* calotta: superficie dal polo a un bordo che cambia con l'angolo */
+  function calotta(k,bordo,da=0,a=2*Math.PI,cima=90,N=44,M=16){const A=[],I=[],U=[];
+    for(let i=0;i<=M;i++)for(let j=0;j<=N;j++){const f=da+(a-da)*j/N,e=mix(cima,bordo(f),i/M)*Math.PI/180;
+      A.push(11*k*Math.cos(e)*Math.sin(f),11.6*k*Math.sin(e)*(Math.sin(e)>0?1:1),13.4*k*Math.cos(e)*Math.cos(f)-(Math.cos(f)<0?1:0)*1.2*k*Math.cos(e)*-Math.cos(f)*0);U.push(j/N,1-i/M);
+      if(i<M&&j<N){const p=i*(N+1)+j,q=p+N+1;I.push(p,q,p+1,q,q+1,p+1)}}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(A,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g}
+  function lente(k,fx,e0,e1,esp){const N=36,M=12,A=[],I=[];   // mascherina: rettangolo smussato sulla calotta
+    for(let i=0;i<=M;i++)for(let j=0;j<=N;j++){const u=j/N*2-1,v=i/M*2-1;
+      const m=Math.pow(Math.max(0,1-Math.pow(Math.abs(u),5)),.34),naso=Math.max(0,1-Math.pow(u/.2,2))*(v<0?.42*-v:0);
+      const f=u*fx,e=(mix(e0,e1,.5)+(e1-e0)/2*v*m+naso*(e1-e0)/2)*Math.PI/180,g=k*(1+esp*(1-.35*u*u)*(1-.5*v*v));
+      A.push(11.2*g*Math.cos(e)*Math.sin(f),11.6*g*Math.sin(e),13.5*g*Math.cos(e)*Math.cos(f));
+      if(i<M&&j<N){const p=i*(N+1)+j,q=p+N+1;I.push(p,p+1,q,q,p+1,q+1)}}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(A,3));g.setIndex(I);g.computeVertexNormals();return g}
+
+  /* ---------- materiali e grafiche ---------- */
+  const mat={};
+  const plastica=(c,r=.42,m=0,x={})=>new T.MeshStandardMaterial(Object.assign({color:lin(c),roughness:r,metalness:m,envMap:env,envMapIntensity:.8},x));
+  function foglio(w,h,f,rip){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;if(rip){t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.LinearEncoding}return t}
+  const F1=(px,w=850,s=100)=>`${w} ${px}px Serigrafia`;
+  /* scritta lungo lo sci: si allarga o si stringe per riempire lo spazio */
+  function lungo(x,txt,cx,y0,y1,alt,col,largo){                // y0 basso, y1 alto (px canvas, y verso il basso)
+    const L=Math.abs(y1-y0);x.save();x.translate(cx,y0);x.rotate(-Math.PI/2);x.fillStyle=col;x.textBaseline='middle';x.textAlign='left';
+    let px=alt*1.36;x.font=`850 ${px}px Serigrafia`;let w=x.measureText(txt).width,sx=L/w;
+    if(sx<.62){px*=sx/.62;x.font=`850 ${px}px Serigrafia`;w=x.measureText(txt).width;sx=L/w}
+    if(sx>(largo||1.7))sx=largo||1.7;x.scale(sx,1);x.fillText(txt,0,px*.045);x.restore()}
+  const TEMI=[
+    {b:'#0F4B58',t:'#FFFFFF',s:['#FFC629','#F3F4F2','#DB3A2A'],l:'#0b2f37',sc:'#20383d',ac:'#FFC629',ca:'#0F4B58',le:'#FF8A3C'},
+    {b:'#DB3A2A',t:'#FFFFFF',s:['#F3F4F2','#0F4B58','#F3F4F2'],l:'#7c1b12',sc:'#EDEFEC',ac:'#DB3A2A',ca:'#DB3A2A',le:'#7FB8C9'},
+    {b:'#F6F7F5',t:'#0E3B43',s:['#8CCBDD','#0F4B58','#DB3A2A'],l:'#0E3B43',sc:'#7FC3D6',ac:'#0E3B43',ca:'#F6F7F5',le:'#E2574A'},
+    {b:'#FF9DB4',t:'#0E3B43',s:['#FFFFFF','#DB3A2A','#FFC629'],l:'#8f2f48',sc:'#DB3A2A',ac:'#FFC629',ca:'#FF9DB4',le:'#0F6B7C',pois:1},
+    {b:'#1D2B4F',t:'#FFC629',s:['#FFC629','#8CCBDD','#FFFFFF'],l:'#0d1530',sc:'#2A2F3A',ac:'#8CCBDD',ca:'#1D2B4F',le:'#FFC629'},
+    {b:'#5FAE8B',t:'#0E3B43',s:['#0E3B43','#FFC629','#FFFFFF'],l:'#1d5a42',sc:'#F0F1EE',ac:'#5FAE8B',ca:'#5FAE8B',le:'#DB3A2A'}];
+  function soletta(tm,nome,luogo,lato,p){const L=p.lung,ka=p.bimbo?.82:1,t0=.45+21.5*ka/L+.012,t1=p.casco?Math.min(.88,(p.altezza-37*mix(.86,1,lim((p.altezza-100)/50,0,1)))/L):.88;return foglio(256,2048,(x,w,h)=>{
+      const k=w/(2*MW),cx=w/2,Y=t=>h*(1-t);x.fillStyle=tm.b;x.fillRect(0,0,w,h);
+      if(tm.pois){[[.955,2.1],[.905,3.2]].forEach(([t,r],i)=>{x.fillStyle=tm.s[i];x.beginPath();x.ellipse(cx+(i%2?1:-1)*k*1.5,Y(t),r*k,r*k*.82,0,0,7);x.fill()})
+        ;[[.05,3.2],[.1,2],[.27,1.6],[.33,2.6]].forEach(([t,r],i)=>{x.fillStyle=tm.s[2-i];x.beginPath();x.ellipse(cx+(i%2?-1:1)*k*1.6,Y(t),r*k,r*k*.82,0,0,7);x.fill()})}
+      else{const d=lato?1:-1;                 // tre strisce che piegano, come sugli sci di una volta
+        tm.s.forEach((c,i)=>{x.strokeStyle=c;x.lineWidth=k*1.55;x.beginPath();const o=(i-1)*k*1.95;
+          x.moveTo(cx+o,Y(1));x.lineTo(cx+o,Y(.955));x.lineTo(cx+o+d*k*10,Y(.905));x.stroke();
+          x.beginPath();x.moveTo(cx+o-d*k*10,Y(.40));x.lineTo(cx+o,Y(.345));x.lineTo(cx+o,Y(0));x.stroke()})}
+      const pr=nome.toUpperCase(),se=luogo.toUpperCase(),pari=p.pari;
+      lungo(x,lato?se:pr,cx,Y(t0),Y(t1),k*(lato&&!pari?3.5:4.6),tm.t,lato&&!pari?1.25:1.6);
+      const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#0003');g.addColorStop(.14,'#0000');g.addColorStop(.86,'#0000');g.addColorStop(1,'#0003');x.fillStyle=g;x.fillRect(0,0,w,h)})}
+  function tavolaGr(tm,nome){return foglio(512,2048,(x,w,h)=>{const k=w/30,cx=w/2;x.fillStyle=tm.b;x.fillRect(0,0,w,h);
+      tm.s.forEach((c,i)=>{x.strokeStyle=c;x.lineWidth=k*4;x.beginPath();const o=(i-1)*k*5;x.moveTo(cx+o,0);x.lineTo(cx+o,h*.13);x.lineTo(cx+o-w,h*.13+w*1.1);x.stroke();
+        x.beginPath();x.moveTo(cx+o,h);x.lineTo(cx+o,h*.87);x.lineTo(cx+o+w,h*.87-w*1.1);x.stroke()});
+      lungo(x,nome.toUpperCase(),cx-k*6.4,h*.622,h*.378,k*7.8,tm.t,1.5)})}
+  function cartellino(p,tm){return foglio(320,480,(x,w,h)=>{
+      x.fillStyle='#fff';x.beginPath();x.moveTo(70,0);x.lineTo(w-70,0);x.lineTo(w,62);x.lineTo(w,h);x.lineTo(0,h);x.lineTo(0,62);x.closePath();x.fill();
+      x.fillStyle=p.colore;x.fillRect(0,h-44,w,44);
+      x.fillStyle='#d9a21b';x.beginPath();x.arc(w/2,44,20,0,7);x.fill();x.fillStyle='#4a3a10';x.beginPath();x.arc(w/2,44,11,0,7);x.fill();
+      x.fillStyle='#0E3B43';let px=92;x.font=`400 ${px}px Corsivo`;let l=x.measureText(p.nome).width;if(l>w-44){px*=(w-44)/l;x.font=`400 ${px}px Corsivo`}
+      x.textAlign='center';x.fillText(p.nome,w/2,168);
+      {let q=112;x.font=`850 ${q}px Serigrafia`;const lm=x.measureText(p.misura||'').width;if(lm>w-50){q*=(w-50)/lm;x.font=`850 ${q}px Serigrafia`}x.fillText(p.misura||'',w/2,296)}x.font=`650 72px Serigrafia`;x.fillText(p.scarpa||'',w/2,386)})}
+  function matita(p){return foglio(736,288,(x,w,h)=>{
+      const s=(p.nome.length*7+p.altezza)%97;let n=s;const cas=()=>((n=(n*16807+11)%2147483647)/2147483647);
+      x.strokeStyle='#26343a';x.lineCap='round';
+      for(let r=0;r<3;r++){x.globalAlpha=.62;x.lineWidth=2.6;x.beginPath();for(let i=0;i<=20;i++){const X=mix(16,w-16,i/20)+(i==0?cas()*14:0);x.lineTo(X,h-22+Math.sin(i*.6+s+r)*1.4+cas()*1.8+r*1.6)}x.stroke()}
+      x.globalAlpha=.9;x.fillStyle='#26343a';let px=108;x.font=`400 ${px}px Corsivo`;const t=p.nome+'  '+(p.segno||p.altezza);let l=x.measureText(t).width;if(l>w-40){px*=(w-40)/l;x.font=`400 ${px}px Corsivo`}
+      x.textAlign='center';x.fillText(t,w/2,h-92);
+      x.globalCompositeOperation='destination-out';x.globalAlpha=.2;for(let i=0;i<1500;i++){x.fillRect(cas()*w,cas()*h,1+cas()*3,1+cas()*1.6)}})}
+
+  const G={};
+  function prepara(){
+    G.adulto=geoSci({sp:6.2,ce:3.75,co:5.5});G.bimbo=geoSci({sp:5.5,ce:3.55,co:4.9});G.tavola=geoTavola();
+    const LX=(a,b)=>f=>{const c=Math.cos(f);return c>0?mix(b,a,Math.pow(c,1.4)):mix(b,-34,Math.pow(-c,.8))};
+    G.guscio=calotta(1,LX(9,-9));G.dentro=calotta(.93,LX(6,-13));G.bordo=calotta(1.012,LX(6.5,-11.5),0,2*Math.PI,14,44,3);
+    G.lente=lente(1.02,1.12,-35,4,.12);G.cornice=lente(.995,1.2,-40,8,.09);
+    G.fascia=calotta(1.03,f=>-12,.95,2*Math.PI-.95,1,40,3);
+    G.riga=calotta(1.012,f=>12,-.17,.17,90,4,16);G.riga2=calotta(1.012,f=>-20,Math.PI-.17,Math.PI+.17,90,4,16);
+    G.basso=estrudi([[-12,1.6],[-4,1.5],[6,1.5],[15,1.6],[18.6,2.6],[19.2,5.4],[17.6,8.4],[13,9.7],[8.4,11.4],[5.2,15],[3.6,19.4],[-3,20.4],[-9.4,19.6],[-11.6,15],[-12.6,8]],10.4);
+    G.gambale=estrudi([[-10.9,13.6],[-3,12.8],[4.6,15.4],[6.6,21],[8.6,27.6],[9.8,32.8],[3,35.2],[-4.6,37],[-6.8,35],[-8.2,28],[-9.8,20.5]],11.6);
+    G.calza=estrudi([[-5.6,31],[2,30],[9,30],[10.8,34.6],[11.8,38.4],[7.6,39.6],[2,38],[-3.6,40],[-5.4,38]],8.4);
+    G.cinghia=estrudi([[-7.4,29.8],[1,27.6],[8.6,27.2],[9.9,31.4],[3,33],[-6.4,34.4]],12.3,.2);
+    G.suolaT=scatola(9.5,2,8.8,.5,2);G.suolaP=scatola(12.5,2,9.4,.7,2);
+    G.leva=scatola(7.4,1.5,.9,.4,2);G.perno=scatola(2.8,2.6,1.1,.4,2);
+    G.morbido=estrudi([[-11,1.6],[2,1.5],[12,1.6],[16.6,3],[17,7],[14.6,10],[9,11.6],[6,16],[6.4,24],[7.2,31.4],[1,33],[-6.4,33.4],[-8.2,30],[-8.8,20],[-10.4,10]],12);
+    G.puntale=scatola(7.4,7.6,5.4,1.6);G.ala=scatola(8.2,3,2.6,1.1);G.piastra=scatola(6.8,38,1.3,.5,2);G.tallone=scatola(6.6,8.4,7.4,1.8);G.levaT=scatola(4,10.5,1.7,.8,2);G.freno=new T.CylinderGeometry(.33,.33,13,8);G.gommino=scatola(1.1,3.6,1.2,.4,2);
+    G.canna=new T.CylinderGeometry(.78,.5,100,12);G.manopola=scatola(3,12.5,3.4,1.3);G.pomo=scatola(3.6,2.6,4.6,1.2);G.rotella=new T.CylinderGeometry(3.6,3.9,.7,24);G.laccio=new T.TorusGeometry(4.2,.42,6,26,4.5);
+    G.cart=new T.PlaneGeometry(15,22.5);G.cart.translate(0,-9.2,0);G.filo=new T.CylinderGeometry(.16,.16,1,6);
+    G.tacca=new T.PlaneGeometry(43,16.8);G.chiodo=new T.CylinderGeometry(.5,.5,9,10);
+    mat.scuro=plastica('#20282b',.5);mat.nero=plastica('#14191b',.72);mat.metallo=plastica('#c9ced0',.28,.85,{envMapIntensity:1.1});mat.gomma=plastica('#1a2022',.85);mat.legno=plastica('#c99b66',.62);mat.fodera=plastica('#171c1f',.95,0,{side:T.DoubleSide});
+    mat.allu=plastica('#aab4b7',.32,.7);mat.spago=plastica('#efe3c6',.9)}
+  const me=(g,m,x=0,y=0,z=0,s)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(s)o.scale.setScalar(s);o.castShadow=o.receiveShadow=true;return o};
+
+  /* ---------- una persona fatta di attrezzatura ---------- */
+  function sciUno(tm,g,lato,p){const o=new T.Group(),c=new T.Group();
+    const top=new T.MeshPhysicalMaterial({map:soletta(tm,p.negozio,p.luogo,lato,p),roughness:.34,clearcoat:.7,clearcoatRoughness:.16,envMap:env,envMapIntensity:.75});
+    c.add(me(g[0],top),me(g[1],plastica(tm.l,.4)));o.add(c);o.corpo=c;
+    const a=new T.Group(),ac=plastica(tm.ac,.36);
+    const f=me(G.freno,mat.metallo,4.3,-20,2);f.rotation.z=-.1;const f2=me(G.freno,mat.metallo,-4.3,-20,2);f2.rotation.z=.1;
+    a.add(me(G.piastra,mat.scuro,0,0,2.4),me(G.puntale,mat.scuro,0,16.5,5.4),me(G.ala,ac,0,12.6,7.4),me(G.tallone,mat.scuro,0,-15.6,6.2),f,f2,me(G.gommino,mat.nero,5,-26,2),me(G.gommino,mat.nero,-5,-26,2));
+    const l=me(G.levaT,ac,0,-17.6,10.4);l.rotation.x=.24;a.add(l);o.add(a);o.attacco=a;return o}
+  function scarpone(tm,soft){const o=new T.Group(),g=plastica(tm.sc,soft?.85:.3,0,{envMapIntensity:.9}),a=plastica(tm.ac,.4);
+    if(soft){o.add(me(G.morbido,g),me(G.calza,mat.nero,-1,-5,0),me(G.suolaP,mat.gomma,6,1,0,1.12),me(G.suolaT,mat.gomma,-6.5,1,0,1.12));const r=me(G.rotella,a,8.1,24.5,0,.5);r.rotation.z=Math.PI/2-.12;o.add(r);return o}
+    o.add(me(G.basso,g),me(G.gambale,g),me(G.calza,mat.nero),me(G.cinghia,mat.nero),me(G.suolaT,mat.gomma,-7.8,1,0),me(G.suolaP,mat.gomma,12.4,1,0));
+    [[11.6,7.4,-.25,4.9],[6.6,12,-.78,4.9],[2.2,20.6,-.24,5.7],[3.8,26.2,-.24,5.7]].forEach(([x,y,r,z])=>[1,-1].forEach(s=>{const b=new T.Group();b.position.set(x,y,s*z);b.rotation.z=r;b.add(me(G.perno,mat.scuro,2.6,0,0),me(G.leva,mat.metallo,0,0,s*.6));o.add(b)}));
+    return o}
+  function casco(tm){const o=new T.Group(),g=new T.MeshPhysicalMaterial({color:lin(tm.ca),roughness:.32,clearcoat:.8,clearcoatRoughness:.12,envMap:env,envMapIntensity:.9,side:T.DoubleSide}),r=plastica(tm.s[0],.35,0,{side:T.DoubleSide});
+    const ln=new T.MeshPhysicalMaterial({color:lin(tm.le),roughness:.08,metalness:.72,clearcoat:1,clearcoatRoughness:.03,envMap:env,envMapIntensity:1.7,side:T.DoubleSide});
+    const pad=new T.SphereGeometry(1,20,14);
+    o.add(me(G.guscio,g),me(G.dentro,mat.fodera),me(G.bordo,plastica('#20282b',.6,0,{side:T.DoubleSide})),me(G.riga,r),me(G.riga2,r),me(G.fascia,plastica(tm.s[1],.8,0,{side:T.DoubleSide})),me(G.cornice,plastica('#20282b',.5,0,{side:T.DoubleSide})),me(G.lente,ln));
+    [-1,1].forEach(s=>{const q=me(pad,mat.nero,s*9.7,-7.4,-1.2);q.scale.set(2.2,6,5.4);o.add(q);
+      [[.42,56],[.8,46],[.55,74]].forEach(([f,e])=>{const E=e*Math.PI/180,v=me(pad,mat.nero,11*Math.cos(E)*Math.sin(s*f),11.6*Math.sin(E),13.4*Math.cos(E)*Math.cos(f));v.scale.set(.95,.42,2.9);v.rotation.order='YXZ';v.rotation.set(Math.PI/2-E,s*f,0);o.add(v)});
+      const c=new T.QuadraticBezierCurve3(new T.Vector3(s*9.4,-12,0),new T.Vector3(s*8,-19,2),new T.Vector3(0,-19.5,5));o.add(me(new T.TubeGeometry(c,12,.42,6),mat.scuro))});
+    return o}
+  function bastoncino(tm){const o=new T.Group(),c=me(G.canna,mat.allu,0,50,0);o.canna=c;const t=new T.Group();
+    t.add(me(G.manopola,mat.scuro,0,-6,0),me(G.pomo,plastica(tm.ac,.4),0,.6,0));const l=me(G.laccio,mat.nero,0,-7,3.4,.9);l.rotation.set(.3,1.2,1.2);t.add(l);o.testa=t;const r=me(G.rotella,plastica(tm.ac,.5),0,7,0);o.add(c,t,r);return o}
+  function ciaspola(tm){const o=new T.Group(),pt=[[0,-28],[5.4,-26],[8,-14],[9.6,0],[10.4,14],[9.4,24],[5,30.5],[0,32],[-5,30.5],[-9.4,24],[-10.4,14],[-9.6,0],[-8,-14],[-5.4,-26]];
+    const c=new T.CatmullRomCurve3(pt.map(p=>new T.Vector3(p[0],p[1],p[1]>22?(p[1]-22)*.35:0)),true);
+    o.add(me(new T.TubeGeometry(c,70,1,8,true),plastica(tm.b,.4)));const sh=new T.Shape(c.getPoints(60).map(v=>new T.Vector2(v.x*.95,v.y*.95)));
+    sh.holes.push(new T.Path([[-4.6,3],[4.6,3],[3.6,14],[-3.6,14]].map(q=>new T.Vector2(q[0],q[1]))));
+    const d=me(new T.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:false}),plastica(tm.s[1]=='#0F4B58'?'#26343a':tm.s[1],.6));o.add(d);
+    o.add(me(scatola(10,16,1.6,.7),mat.scuro,0,-3,1.4),me(scatola(12.6,2.6,4.4,.9),plastica(tm.ac,.5),0,2,2.6),me(scatola(11.6,2.4,4.4,.9),mat.nero,0,-5,2.6),me(scatola(6.4,2,7,.8),plastica(tm.ac,.5),0,-10.6,3));return o}
+  function slitta(tm){const o=new T.Group(),lg=mat.legno;
+    [-1,1].forEach(s=>{const c=new T.CatmullRomCurve3([[s*16,0,2],[s*16,40,2],[s*15.4,78,2.6],[s*14,94,7],[s*12.6,103,15],[s*12,105,20]].map(q=>new T.Vector3(...q)));
+      const g=new T.TubeGeometry(c,50,1.7,8);o.add(me(g,lg));const m=new T.TubeGeometry(c,50,.7,6);const f=me(m,mat.metallo,s*1.3,0,-1);o.add(f);
+      [18,62].forEach(y=>{const q=me(scatola(2.6,3.4,15,.8),lg,s*14.6,y,9);q.rotation.y=-s*.18;o.add(q)})});
+    [18,62].forEach(y=>o.add(me(scatola(30,3.2,2.6,.8),lg,0,y,15)));
+    [-10,-5,0,5,10].forEach((x,i)=>o.add(me(scatola(3.6,74,1.5,.6),i%2?plastica(tm.b,.5):plastica(tm.s[0],.5),x,42,17.4)));
+    o.add(me(scatola(26,2.6,2.6,1),lg,0,101,14));return o}
+
+  function nuova(p,i){const tm=TEMI[p.tema%TEMI.length],o=new T.Group();
+    const v={o,p,tm,x:i*PASSO,tx:i*PASSO,h:p.altezza,th:p.altezza,L:p.lung,tL:p.lung,sw:0,vs:0,tg:0,vt:0,cs:0,vc:0,giu:0,fuori:false,pi:0};
+    v.sci=new T.Group();v.testa=new T.Group();v.piedi=new T.Group();o.add(v.sci,v.testa,v.piedi);
+    v.segno=new T.Mesh(G.tacca,new T.MeshStandardMaterial({transparent:true,roughness:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));v.segno.receiveShadow=true;o.add(v.segno);
+    v.cart=new T.Group();v.cartM=new T.Mesh(G.cart,new T.MeshStandardMaterial({roughness:.75,side:T.DoubleSide,alphaTest:.5}));v.cartM.castShadow=v.cartM.receiveShadow=true;v.cart.add(v.cartM);
+    const f1=me(G.filo,mat.spago),f2=me(G.filo,mat.spago);f1.scale.y=f2.scale.y=9;f1.position.set(-1.5,4.4,-.4);f1.rotation.z=.34;f2.position.set(1.5,4.4,-.4);f2.rotation.z=-.34;v.cart.add(f1,f2);v.cart.traverse(m=>m.renderOrder=2);o.add(v.cart);
+    scn.add(o);P.push(v);veste(v,p,true);return v}
+  let comuni=new Set();
+  function libera(g){for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];c.traverse(m=>{if(!m.isMesh)return;if(m.material.map&&m.material!==mat.legno)m.material.map.dispose();if(!comuni.has(m.geometry))m.geometry.dispose()});g.remove(c)}}
+  function veste(v,p,primo){
+    const firma=[p.tipo,p.tema,p.bimbo,p.casco,p.scarponi,p.bastoni,p.negozio,p.luogo,p.fv,Math.round(p.lung/12)].join('|');
+    if(firma!==v.firma){v.firma=firma;libera(v.sci);libera(v.testa);libera(v.piedi);v.paia=[];v.bast=[];const tm=v.tm=TEMI[p.tema%TEMI.length];
+      if(p.tipo=='sci'){const g=p.bimbo?G.bimbo:G.adulto,d=p.bimbo?5.9:6.6;[0,1].forEach(l=>{const s=sciUno(tm,g,l,p);s.position.x=(l?1:-1)*d;s.rotation.z=(l?-1:1)*.006;if(p.bimbo)s.attacco.scale.setScalar(.82);v.sci.add(s);v.paia.push(s)});
+        if(p.bastoni)[0,1].forEach(l=>{const b=bastoncino(tm);b.position.set((l?1:-1)*(d+10.4),4,17);b.rotation.set(-.07,l?.4:-.4,(l?1:-1)*.028);v.sci.add(b);v.bast.push(b)})}
+      if(p.tipo=='snowboard'){const s=new T.Group(),c=new T.Group();c.add(me(G.tavola[0],new T.MeshPhysicalMaterial({map:tavolaGr(tm,p.pari?p.negozio+' '+p.luogo:p.negozio),roughness:.36,clearcoat:.6,clearcoatRoughness:.2,envMap:env,envMapIntensity:.7})),me(G.tavola[1],plastica(tm.l,.4)));s.add(c);s.corpo=c;s.attacco=new T.Group();
+        [-1,1].forEach(k=>{const a=new T.Group();a.position.set(0,k*25,1.6);a.rotation.z=k*.24;a.add(me(scatola(25,11,1.6,.7),mat.scuro),me(scatola(1.6,10,17,1.2),plastica(tm.ac,.45),-11.6,0,8.4),me(scatola(4,15,2,.8),mat.nero,-3,0,8),me(scatola(3.6,14,2,.8),mat.nero,7,0,5.4),me(scatola(8,2,5,.8),mat.scuro,-2,6.6,4),me(scatola(8,2,5,.8),mat.scuro,-2,-6.6,4));s.attacco.add(a)});s.add(s.attacco);v.sci.add(s);v.paia.push(s)}
+      if(p.tipo=='ciaspole')[0,1].forEach(l=>{const c=ciaspola(tm);c.position.set((l?1:-1)*11,60+(l?-3:3),4);c.rotation.z=(l?-1:1)*.07;v.sci.add(c);const q=me(G.chiodo,mat.metallo,(l?1:-1)*11,88+(l?-3:3),3);q.rotation.x=Math.PI/2;v.sci.add(q)});
+      if(p.tipo=='slittino'){const s=slitta(tm);s.position.set(0,1,24);s.rotation.x=-.17;v.sci.add(s)}
+      if(p.casco){const c=casco(tm);v.testa.add(c)}
+      if(p.scarponi&&(p.tipo=='sci'||p.tipo=='snowboard'))[0,1].forEach(l=>{const b=scarpone(tm,p.tipo=='snowboard');b.position.set((l?1:-1)*8.4,0,l?41:44);b.rotation.y=-Math.PI/2+(l?1:-1)*(l?.52:.6);v.piedi.add(b)});
+      ombre=true}
+    v.th=p.altezza;v.tL=p.lung;v.kc=mix(.86,1,lim((p.altezza-100)/50,0,1));v.ks=(p.mondo||26)/27.5;if(primo){v.h=v.th;v.L=v.tL}
+    const fs=[p.nome,p.altezza,p.segno,p.fv].join('|');if(fs!==v.fs){v.fs=fs;if(v.segno.material.map)v.segno.material.map.dispose();v.segno.material.map=matita(p);v.segno.material.needsUpdate=true}
+    const fc=[p.nome,p.misura,p.scarpa,p.colore,p.fv].join('|');if(fc!==v.fc){v.fc=fc;if(v.cartM.material.map)v.cartM.material.map.dispose();v.cartM.material.map=cartellino(p,v.tm);v.cartM.material.needsUpdate=true}
+    p_=v}
+  let p_;
+  function posa(v){const p=v.p,o=v.o;o.position.x=v.x;o.position.y=v.giu;
+    const L=v.L,incl=Math.atan2(13,L);
+    v.paia.forEach((s,i)=>{const base=p.tipo=='snowboard'?22:20;s.position.y=4;s.position.z=base;s.rotation.x=-incl;s.rotation.z=(i?-1:1)*.006+v.sw*(i?1:.72)*(p.tipo=='snowboard'?.6:1);s.corpo.scale.y=L/100;s.attacco.position.y=L*(p.tipo=='snowboard'?.5:.45);s.attacco.position.z=p.tipo=='snowboard'?1:1.6});
+    v.bast.forEach((b,i)=>{const lb=v.h*.665;b.canna.scale.y=lb/100;b.canna.position.y=lb/2;b.testa.position.y=lb;b.rotation.z=(i?1:-1)*.028+v.sw*.8});
+    v.testa.position.set(0,v.h-12.9*v.kc,17.4);v.testa.scale.setScalar(v.kc);v.testa.rotation.set(.05,v.cs*.9,v.cs*.5);
+    v.piedi.children.forEach(b=>b.scale.setScalar(v.ks));
+    v.segno.position.set(p.tipo=='sci'||p.casco?0:0,v.h+7.1,.25);
+    const pend={sci:[7.6,L*.45+10,34],snowboard:[6,L*.5+13,33],ciaspole:[11,60,15],slittino:[8,76,34]}[p.tipo];
+    v.cart.position.set(pend[0],pend[1],pend[2]);v.cart.rotation.set(-.05,.1,v.tg)}
+
+  /* ---------- muro, pavimento, luce ---------- */
+  function rumore(n,a,b,f){return foglio(n,n,(x)=>{const d=x.createImageData(n,n);let s=7;const c=()=>((s=(s*16807)%2147483647)/2147483647);
+      const g=[];for(let i=0;i<n*n;i++)g.push(c());for(let y=0;y<n;y++)for(let X=0;X<n;X++){let v=0,w=0;for(let j=-f;j<=f;j++)for(let i=-f;i<=f;i++){v+=g[((y+j+n)%n)*n+(X+i+n)%n];w++}v=a+(b-a)*(v/w*1.6-.3);const k=(y*n+X)*4;d.data[k]=d.data[k+1]=d.data[k+2]=lim(v,0,255);d.data[k+3]=255}x.putImageData(d,0,0)},true)}
+  function stanza(){
+    const e=new T.Scene();const L=(w,h,x,y,z,i,c)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c||'#fff').multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+    e.background=new T.Color(.30,.33,.35);L(9,3,-6,5,5,5.5,'#fff3df');L(2.4,9,-9,1,3,6,'#fff6ea');L(12,1.2,0,9,1,3.4);L(3,6,9,2,4,1.4,'#dff0ff');L(40,14,0,-9,0,.12,'#17454e');
+    const pm=new T.PMREMGenerator(ren);env=pm.fromScene(e,.03).texture;pm.dispose();
+    scn.environment=null;
+    const gr=rumore(256,90,180,1);gr.repeat.set(9,3.2);const gz=rumore(256,96,170,2);gz.repeat.set(12,1.6);
+    const su=new T.Mesh(new T.PlaneGeometry(1800,420),new T.MeshStandardMaterial({color:lin('#F1F2F0'),roughness:.95,bumpMap:gr,bumpScale:.35}));su.position.set(0,112+210,0);
+    const giu=new T.Mesh(new T.PlaneGeometry(1800,112),new T.MeshPhysicalMaterial({color:lin('#FFB30E'),roughness:.42,envMap:env,envMapIntensity:.22,bumpMap:gz,bumpScale:.22}));giu.position.set(0,56,0);
+    const fil=me(scatola(1800,1.6,.8,.3,1),plastica('#0E3B43',.4),0,112,.2),zoc=me(scatola(1800,9,1.8,.6,1),plastica('#0E3B43',.45),0,4.5,.6);
+    const bolli=foglio(256,256,(x,w)=>{x.fillStyle='#7f7f7f';x.fillRect(0,0,w,w);for(const[a,b]of[[64,64],[192,192]]){const g=x.createRadialGradient(a,b,20,a,b,44);g.addColorStop(0,'#d8d8d8');g.addColorStop(.7,'#c4c4c4');g.addColorStop(1,'#7f7f7f');x.fillStyle=g;x.beginPath();x.arc(a,b,44,0,7);x.fill()}},true);bolli.repeat.set(150,217);bolli.anisotropy=8;
+    const pav=new T.Mesh(new T.PlaneGeometry(1800,2660),new T.MeshStandardMaterial({color:lin('#0D4753'),roughness:.55,envMap:env,envMapIntensity:.1,bumpMap:bolli,bumpScale:1.1}));pav.rotation.x=-Math.PI/2;pav.position.set(0,0,1330);
+    [su,giu,pav].forEach(m=>{m.receiveShadow=true;scn.add(m)});scn.add(fil,zoc);
+    const venature=foglio(1024,128,(x,w,h)=>{x.fillStyle='#c79a68';x.fillRect(0,0,w,h);let s=5;const c=()=>((s=(s*16807)%2147483647)/2147483647);for(let i=0;i<70;i++){x.strokeStyle=`rgba(${100+c()*50|0},${62+c()*30|0},30,${.06+c()*.16})`;x.lineWidth=.6+c()*2.6;const y=c()*h,q=c()*9;x.beginPath();for(let k=0;k<=16;k++)x.lineTo(k*w/16,y+Math.sin(k*.7+q)*3);x.stroke()}});
+    venature.wrapS=T.RepeatWrapping;venature.repeat.set(5,1);const asse=me(scatola(1800,4,22,.6,1),new T.MeshStandardMaterial({map:venature,roughness:.55,envMap:env,envMapIntensity:.4}),0,2,13);
+    scn.add(asse);
+    sole=new T.DirectionalLight(lin('#FFF7EC'),.96);sole.position.set(-330,360,520);sole.target.position.set(60,80,0);scn.add(sole,sole.target);
+    sole.castShadow=true;const c=sole.shadow.camera;c.left=-330;c.right=330;c.top=270;c.bottom=-210;c.near=60;c.far=1300;sole.shadow.mapSize.set(telefono?1536:2560,telefono?1536:2560);sole.shadow.bias=-.0006;sole.shadow.normalBias=.35;sole.shadow.radius=telefono?2.2:3;
+    /* la finestra: sta fuori campo e si vede solo la sua ombra */
+    const f=new T.Group(),d=new T.Vector3().subVectors(sole.position,sole.target.position).normalize();f.position.copy(sole.target.position).addScaledVector(d,430);f.lookAt(sole.position);
+    const nb=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});const B=(w,h,x,y)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,4),nb);m.position.set(x,y,0);m.castShadow=true;f.add(m)};
+    const X0=-120,X1=205,Y0=-120,Y1=330;B(12,900,X0-6,0);B(12,900,(X0+X1)/2+4,0);B(900,9,0,44);B(900,9,0,190);B(400,900,X1+200,0);B(1200,400,0,Y1+200);
+    scn.add(f);finestra=f;
+    emi=new T.HemisphereLight(lin('#dfeaf2'),lin('#9a8f74'),.66);riem=new T.DirectionalLight(lin('#d7ecff'),.2);riem.position.set(300,120,500);scn.add(emi,riem)}
+
+  /* ---------- vita ---------- */
+  function avvia(c,opz){tela=c;telefono=opz.telefono;rid=opz.rid;cb=opz.cb;
+    try{ren=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!opz.prova});if(!ren.getContext())return false}catch(e){return false}
+    ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.NoToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.shadowMap.autoUpdate=false;
+    ren.setPixelRatio(Math.min(devicePixelRatio||1,opz.dpr||(telefono?1.75:2)));
+    scn=new T.Scene();scn.background=lin('#F1F2F0');cam=new T.PerspectiveCamera(15,1,200,6000);stanza();prepara();comuni=new Set(Object.values(G).flat());ok=true;return true}
+  function misura(w,h){if(!ok||(w==W&&h==H))return;W=w;H=h;ren.setSize(w,h,false);cam.aspect=w/h;chiedi()}
+  function inquadra(x,y,s,subito){if(!subito&&Math.abs(x-inq.tx)<.01&&Math.abs(y-inq.ty)<.01&&Math.abs(s-inq.ts)<.0005)return;inq.tx=x;inq.ty=y;inq.ts=s;if(subito||rid){inq.x=x;inq.y=y;inq.s=s}chiedi()}
+  function famiglia(lista,sel){if(!ok)return;
+    lista.forEach((p,i)=>{let v=P.find(q=>q.p.id===p.id);if(!v){v=nuova(p,i);if(vivo&&!rid){v.giu=34;v.vg=0;v.sw=.03}}else{const pr=v.p;v.p=p;veste(v,p);if(pr.tipo!==p.tipo&&!rid){v.giu=16;v.vg=0;v.vt+=2.4}}
+      v.tx=i*PASSO;if(!vivo||rid)v.x=v.tx;v.sel=p.id===sel});
+    for(let i=P.length-1;i>=0;i--)if(!lista.find(p=>p.id===P[i].p.id)){const v=P[i];scn.remove(v.o);P.splice(i,1)}
+    ombre=true;chiedi()}
+  let vivo=false,finestra,emi,riem,buio=0,buioT=0,posto=-1;
+  /* di giorno il sole dalla finestra, la sera la lampada del negozio (stessa luce, spostata quando è spenta) */
+  function luce(sera){buioT=sera?1:0;if(rid){buio=buioT}chiedi()}
+  function accendi(){const k=buio,n=k>.5?1:0;if(n!==posto){posto=n;finestra.visible=!n;if(n){sole.position.set(-40,430,360);sole.color.copy(lin('#FFD49A'))}else{sole.position.set(-330,360,520);sole.color.copy(lin('#FFF7EC'))}ombre=true}
+    sole.intensity=n?(k-.5)*2*.98:(1-k*2)*.96;emi.intensity=mix(.66,.36,k);emi.color.copy(lin('#dfeaf2')).lerp(lin('#8fa9cf'),k);riem.intensity=mix(.2,.1,k)}
+  function tocca(px,py,vx){if(!ok||rid)return;const a=schermoAMuro(px,py);P.forEach(v=>{const d=Math.abs(v.x-a.x);if(d<20&&a.y>0&&a.y<v.h+8){const k=lim(vx*.0011,-.05,.05)*(1-d/26);v.vs+=k*1.5;v.vt+=k*26;v.vc+=k*9}});chiedi()}
+  const schermoAMuro=(px,py)=>({x:inq.x+(px-W/2)/inq.s,y:inq.y-(py-H/2)/inq.s});
+  const muroASchermo=(x,y)=>({x:W/2+(x-inq.x-par.x*0)*inq.s,y:H/2-(y-inq.y)*inq.s});
+  function apri(poi,attesa){vivo=true;if(rid){chiedi();poi&&poi();return}apre={t:-(attesa||0),poi};P.forEach(v=>{v.vt=3.2;v.segno.material.opacity=0});chiedi()}
+  function passo(dt){let m=false;const mv=(o,k,t,q)=>{const d=o[t]-o[k];if(Math.abs(d)>.02*(q||1)){o[k]+=d*(1-Math.exp(-dt*(q==.01?6:9)));m=true}else o[k]=o[t]};
+    if(buio!==buioT){const d=dt/.8;buio=buio<buioT?Math.min(buioT,buio+d):Math.max(buioT,buio-d);m=true}
+    if(rid)dt=9;
+    mv(inq,'x','tx');mv(inq,'y','ty');mv(inq,'s','ts',.05);mv(par,'x','tx');mv(par,'y','ty');
+    P.forEach(v=>{const a=m;m=false;mv(v,'x','tx');mv(v,'h','th');mv(v,'L','tL');
+      if(!rid){const ph=v.h;const mo=(k,vk,f,z)=>{v[vk]+=(-v[k]*f-v[vk]*z)*dt;v[k]+=v[vk]*dt;if(Math.abs(v[k])>4e-4||Math.abs(v[vk])>4e-3)m=true;else v[k]=v[vk]=0};
+        const n=Math.ceil(dt/.008);const dd=dt;for(let i=0;i<n;i++){dt=dd/n;mo('sw','vs',160,5);mo('tg','vt',58,2.3);mo('cs','vc',90,5)}dt=dd;
+        if(v.giu>0||v.vg){v.vg=(v.vg||0)-820*dt;v.giu+=v.vg*dt;if(v.giu<=0){v.giu=0;v.vg=v.vg<-60?-v.vg*.22:0;v.vt+=1.4;v.vs+=.12}m=true}}else{v.giu=0}
+      if(m)ombre=true;m=m||a});
+    if(apre){apre.t+=dt;m=true;P.forEach((v,i)=>{v.segno.material.opacity=lim((apre.t-1.35-i*.22)/.4,0,1)});if(apre.t>2.6){const f=apre.poi;apre=null;f&&f()}}
+    return m}
+  function disegna(){
+    let x=inq.x,y=inq.y,s=inq.s;
+    if(apre){const t=liscio(lim(apre.t/2.3,0,1)),k=1-Math.pow(1-t,1.4),v=P[Math.min(1,P.length-1)];if(v){const zx=v.x-6.4,zy=v.L*.72,zs=s*(telefono?6.2:5);const e=Math.exp(mix(Math.log(zs),Math.log(s),k)),q=(1/e-1/zs)/(1/s-1/zs);x=mix(zx,x,q);y=mix(zy,y,q);s=e}}
+    const D=H/(2*Math.tan(cam.fov*Math.PI/360)*s);const oy=104+par.y;cam.position.set(x+par.x,oy,D);cam.setViewOffset(W,H,-par.x*s,(oy-y)*s,W,H);
+    cam.near=D*.14;cam.far=D+400;cam.updateProjectionMatrix();
+    P.forEach(posa);accendi();if(ombre){ren.shadowMap.needsUpdate=true;ombre=false}
+    ren.render(scn,cam);cb&&cb()}
+  let visibile=true,lenti=0;
+  function giro(t){raf=0;if(!visibile)return;const dt=lim((t-ultimo)/1000,.001,.05);ultimo=t;const m=passo(dt);disegna();
+    if(m&&dt>.034&&!document.documentElement.dataset.prova){if(++lenti==14&&ren.getPixelRatio()>1.1){ren.setPixelRatio(Math.max(1,ren.getPixelRatio()*.75));lenti=0}}else if(lenti)lenti--;
+    if(m)raf=requestAnimationFrame(giro)}
+  function chiedi(){if(ok&&!raf&&visibile){ultimo=performance.now()-16;raf=requestAnimationFrame(giro)}}
+  return{luce,foto(o){finestra.visible=false;cam.fov=o.fov;const c=sole.shadow.camera;c.left=-150;c.right=150;c.top=130;c.bottom=-130;c.updateProjectionMatrix();P.forEach(v=>v.cart.visible=false);ombre=true},perso(f){tela.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;f()})},al(t){if(!apre)apre={t:0};apre.t=t;P.forEach((v,i)=>{v.segno.material.opacity=lim((t-1.35-i*.22)/.4,0,1)});disegna()},dondola(){if(!rid){P.forEach((v,i)=>{v.vt+=2.4+i*.3});chiedi()}},avvia,misura,inquadra,famiglia,apri,tocca,chiedi,muroASchermo,schermoAMuro,PASSO,
+    parallasse(x,y){if(rid)return;par.tx=x*16;par.ty=y*8;chiedi()},
+    vedi(v){visibile=v;if(v)chiedi()},scuoti(id,k){const v=P.find(q=>q.p.id===id);if(v&&!rid){v.vt+=k;v.vs+=k*.03;chiedi()}},
+    alt(id){const v=P.find(q=>q.p.id===id);return v?{x:v.x,h:v.h}:null},
+    get ok(){return ok},get scala(){return inq.s},fermo(){P.forEach(v=>{v.x=v.tx;v.h=v.th;v.L=v.tL;v.sw=v.vs=v.tg=v.vt=v.cs=v.vc=v.giu=0;v.vg=0;v.segno.material.opacity=1});inq.x=inq.tx;inq.y=inq.ty;inq.s=inq.ts;par.x=par.tx;par.y=par.ty;buio=buioT;apre=null;ombre=true;disegna()},TEMI}
+})();
+
+/* ---------- attrezzi ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+const Q=new URLSearchParams(location.search),LG=['it','en','de'];
+let lang=LG.includes(Q.get('lang'))?Q.get('lang'):(LG.find(l=>(navigator.language||'').toLowerCase().startsWith(l))||'it');
+const li=()=>LG.indexOf(lang);
+const f=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!=null?o[k]:m);
+const tr=(k,o,l)=>f(TX[k][l??li()],o);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LOC=['it-IT','en-GB','de-DE'];
+const gg=(d,o,l)=>new Intl.DateTimeFormat(LOC[l??li()],o).format(d);
+const eur=n=>Number.isInteger(n)?String(n):n.toFixed(2).replace('.',lang=='en'?'.':',');
+const piu=(d,n)=>{const e=new Date(d);e.setDate(e.getDate()+n);return e};
+const RID=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const largo=()=>innerWidth>=900;
+const PASSO=45;
+
+/* ---------- misure: tutto indicativo, niente valori di regolazione ---------- */
+const MONDO={24:15,25:15.5,26:16.5,27:17,28:17.5,29:18.5,30:19,31:19.5,32:20.5,33:21,34:21.5,35:22.5,36:23,37:23.5,38:24,39:25,40:25.5,41:26,42:27,43:27.5,44:28.5,45:29,46:29.5,47:30.5,48:31};
+const mondo=eu=>MONDO[eu]||26;
+const mo=m=>String(m),sotto=(x,l)=>x.replace(/^./,c=>c.toLowerCase());      // il mondopoint si scrive col punto, come sugli scarponi
+const sa=p=>p.tipo=='slittino'||(p.ok.altezza&&(p.tipo!='ciaspole'||p.ok.peso));
+function misure(p){
+  if(p.tipo=='sci'){const k=[18,14,9,4][p.liv]+(p.altezza<140?2:0),c=Math.round(p.altezza-k);return{a:c-4,b:c+4,l:c}}
+  if(p.tipo=='snowboard'){const c=Math.round(p.altezza*.885);return{a:c-3,b:c+3,l:c}}
+  if(p.tipo=='ciaspole')return{a:p.peso<60?'S':p.peso<85?'M':'L',l:60};
+  return{l:100}}
+const bimbo=p=>p.eta<=12;
+const bastoni=p=>p.tipo=='sci'&&!(p.eta<=6||(p.eta<=9&&p.liv==0));
+const haScarponi=p=>p.tipo=='sci'||p.tipo=='snowboard';
+const vuoleCasco=p=>p.tipo!='ciaspole';
+const COL=['#0F4B58','#DB3A2A','#8CCBDD','#FF9DB4','#1D2B4F','#5FAE8B'],COLT=['#fff','#fff','#0E3B43','#0E3B43','#fff','#0E3B43'];
+
+/* ---------- stato ---------- */
+let id=0;const persona=o=>Object.assign({id:++id,tema:(id-1)%6,casco:true,scarponi:true,ok:{altezza:1,peso:1,eu:1,eta:1}},o);
+const S={gente:SITO.famiglia.map(persona),sel:0,giorni:3,primo:null,dove:'sera',ora:'17:30',copri:true,aNome:null,dorme:'',t0:0,t1:0};
+S.sel=S.gente[0].id;
+const oggi=Q.get('oggi')?new Date(Q.get('oggi')+'T12:00'):new Date();const adesso=new Date(oggi);oggi.setHours(12,0,0,0);
+{let d=piu(oggi,1);while(d.getDay()!=6)d=piu(d,1);S.primo=d}
+const sel=()=>S.gente.find(p=>p.id==S.sel)||S.gente[0];
+const parti=()=>{S.tu=performance.now();if(!S.t0)S.t0=S.tu;S.t1=0};
+
+/* ---------- conti ---------- */
+function alGiorno(p,n){const P=SITO.prezzi,i=n-1;let v=p.tipo=='sci'?(bimbo(p)?P.sciB:P.sciA)[i]:P[p.tipo][i];
+  if(haScarponi(p)&&!p.scarponi)v-=SITO.senzaScarponi;if(vuoleCasco(p)&&p.casco)v+=P.casco[i];if(S.copri)v+=SITO.copertura;return v}
+const quota=p=>alGiorno(p,S.giorni)*S.giorni,totale=()=>S.gente.reduce((a,p)=>a+quota(p),0);
+const ultimo=()=>piu(S.primo,S.giorni-1),ritiro=()=>S.dove=='sera'?piu(S.primo,-1):S.primo;
+const GL={weekday:'long',day:'numeric',month:'long'},GB={weekday:'long',day:'numeric'};
+function periodo(l){const n=S.giorni,a=S.primo,b=ultimo();if(n==1)return gg(a,GL,l);
+  return tr('dal',{a:gg(a,a.getMonth()==b.getMonth()&&l!==1?GB:GL,l),b:gg(b,GL,l),n:tr('gn',{n},l)},l)}
+const nomeP=(p,l)=>p.nome||tr('nuovo',null,l)+' '+(S.gente.indexOf(p)+1);
+const aNome=l=>S.aNome??SITO.aNome[l??li()];
+
+/* ---------- il messaggio ---------- */
+function messaggio(l){const o=[],n=S.gente.length,ora=S.ora;
+  o.push(tr('m0',{n:SITO.nome},l),'','*'+tr(n==1?'m11':'m1',{f:aNome(l),n},l)+'*',tr('mR',{g:gg(ritiro(),GL,l),o:ora},l),tr('mG',{a:periodo(l)},l),tr('mB',{g:gg(ultimo(),GB,l),o:SITO.rientro},l));
+  if(S.dorme)o.push(tr('mD',{d:S.dorme},l));
+  S.gente.forEach((p,i)=>{const m=misure(p),c=tr('mc',null,l),v=(k,u)=>p.ok[k]?p[k]+(u||''):c,q=[];
+    o.push('',`*${i+1}. ${nomeP(p,l).toUpperCase()}* ${l==2?tr(p.tipo,null,l):tr(p.tipo,null,l).toLowerCase()}`);
+    if(p.tipo=='sci'||p.tipo=='snowboard')q.push((sa(p)?tr('mis_'+p.tipo,m,l)+', ':'')+TX.scliv[l][p.liv]);
+    q.push(tr('mH',{h:v('altezza'),w:v('peso',' kg'),e:v('eta')},l));
+    if(haScarponi(p))q.push(p.ok.eu?tr(p.scarponi?'mS':'mSp',{e:p.eu,m:mondo(p.eu)},l):tr('eu',null,l)+': '+c);
+    if(p.tipo=='ciaspole'&&sa(p))q.push(tr('mis_ciaspole',m,l));if(p.tipo=='slittino')q.push(tr('mis_slittino',null,l));
+    const z=[];if(vuoleCasco(p))z.push(tr(p.casco?'mC':'mCp',null,l));if(p.tipo=='sci'&&!bastoni(p))z.push(tr('mP',null,l));if(z.length)q.push(z.join(', '));
+    o.push(...q)});
+  o.push('',tr(S.copri?'mA':'mAn',null,l),tr('mT',{t:eur(totale())},l));return o.join('\n')}
+const intero=()=>messaggio(li())+(lang=='it'?'':'\n\n----------\n'+tr('ital')+'\n\n'+messaggio(0));
+const wa=t=>'https://wa.me/'+SITO.whatsapp+(t?'?text='+encodeURIComponent(t):'');
+
+/* ---------- il muro ---------- */
+const muro=$('.muro'),tela=$('#tela'),presa=$('.presa');let fv=0,testoGiu=0,attivo=false,W=0,H=0,inSera=false,visti=0,inPronti=false;
+/* sugli sci il nome va grande: se è lungo si tengono le parole che contano e si divide sulle due tavole */
+function scritte(){const pul=x=>x.replace(/^[\s\-–|\/&,]+|[\s\-–|\/&,]+$/g,''),luogo=SITO.luogo;let s=SITO.nome;
+  if(s.length>24){s=s.replace(/\s*\([^)]*\)?/g,'').split(/\s+[-–\/]\s+|\s*[|•]\s*|\s*,\s*/).map(pul).find(x=>x&&!GENERICO(x))||'';
+    const c=s.replace(/ Di [A-Z].*$/,'').replace(/ (s\.? ?n\.? ?c\.?|s\.? ?r\.? ?l\.?|s\.? ?a\.? ?s\.?)$/i,'');if(c&&!GENERICO(c))s=c}
+  if(s.length>24){let w=s.split(' ');while(w.length>1&&GENERICO(w[0])&&!/^(da|la|il)$/i.test(w[0])&&!(/^ski$/i.test(w[0])&&!GENERICO(w[1])))w.shift();while(w.length>1&&GENERICO(w[w.length-1]))w.pop();s=w.join(' ');
+    if(s.length>24)s=w.filter((x,i)=>i<2||!GENERICO(x)||/^(di|da|del|della|la|il|al)$/i.test(x)).join(' ')}
+  if(!s)return['Noleggio sci',luogo||'Ski rental',0];
+  if(s.length>15&&/\s/.test(s)){let m=[1e9];for(let i=s.indexOf(' ');i>0;i=s.indexOf(' ',i+1)){const a=s.slice(0,i),b=s.slice(i+1),k=Math.abs(a.length-b.length)+(/(^|\s)(noleggio|nolo|da|di|del|de|la|le|il|lo|al|san|santa|e|and|&)$/i.test(a)?14:0)+(/^(e|and|&) /i.test(b)?12:0);if(k<m[0])m=[k,a,b]}return[pul(m[1]),pul(m[2]),1]}
+  return[pul(s),luogo&&!s.toLowerCase().includes(luogo.toLowerCase())?luogo:'Noleggio sci',0]}
+function perMuro(p){const m=misure(p),[sx,dx,pari]=scritte();return{id:p.id,nome:nomeP(p),altezza:p.altezza,lung:m.l,tema:p.tema,tipo:p.tipo,bimbo:p.altezza<145,casco:vuoleCasco(p)&&p.casco,scarponi:haScarponi(p)&&p.scarponi,bastoni:bastoni(p),mondo:mondo(p.eu),
+  misura:!sa(p)?'?':p.tipo=='ciaspole'?m.a:p.tipo=='slittino'?tr('posto'):String(m.l),scarpa:haScarponi(p)&&p.scarponi&&p.ok.eu?mo(mondo(p.eu)):'',segno:p.ok.altezza?String(p.altezza):'?',colore:COL[p.tema],negozio:sx,luogo:dx,pari,fv}}
+function gente3d(){if(attivo)Muro.famiglia(S.gente.map(perMuro),S.sel)}
+const scalaTitolo=gv=>Math.min(H*.79/192,W*(W<1200?.52:.56)/(gv+58));
+function quadro(subito){if(!attivo)return;W=muro.clientWidth;H=muro.clientHeight;Muro.misura(W,H);
+  const n=S.gente.length,g=(n-1)*PASSO,i=S.gente.indexOf(sel()),top=$('#componi').offsetTop,y=scrollY,big=largo();
+  let t=Math.min(1,Math.max(0,y/Math.max(1,top)));t=t*t*(3-2*t);
+  /* oltre i giorni: si vede il muro com'è all'ora del ritiro */
+  const pr=$('#pronti').getBoundingClientRect(),oltre=big?$('#quando').getBoundingClientRect().top<H*.5:pr.top<H*1.05,sera=oltre&&S.dove=='sera';if(!big&&oltre)t=0;
+  if(sera!==inSera){inSera=sera;Muro.luce(sera);muro.classList.toggle('sera',sera)}if(oltre&&!visti&&(big||pr.top<H*.55)){visti=1;Muro.dondola()}else if(!oltre)visti=0;inPronti=oltre;$('.vuoto').classList.toggle('on',y>top-40);$('.cima').classList.toggle('via',!big&&y>H*.3);$('#pronti').classList.toggle('on',pr.top<H*.2&&pr.bottom>H*.3);
+  const vis=Math.min(n,4),gv=(vis-1)*PASSO;let a,b;
+  if(big){const col=$('.foglio').offsetWidth,sh=scalaTitolo(gv),xh=W-Math.max(40,W*.045)-(gv+50)/2*sh;
+    a={s:sh,x:gv/2,px:xh,py:H*.885};const reg=W-col,s=Math.min(H*.79/192,(reg-40)/((Math.min(n,5)-1)*PASSO+62)),x=n>5?Math.min(Math.max(i*PASSO,2*PASSO),g-2*PASSO):g/2;b={s,x,px:reg/2,py:H*.885}}
+  else{const pa=Math.min(H*.872,H-86),al=Math.max(...S.gente.slice(0,4).map(p=>p.altezza))+15,s=Math.min(W/(gv+50),H*.52/186,(pa-testoGiu-4)/al),r=H*.42;a={s,x:gv/2,px:W/2,py:pa};
+    const s2=Math.min((r-66)/187,W/((Math.min(n,5)-1)*PASSO+64)),x=n>5?Math.min(Math.max(i*PASSO,2*PASSO),g-2*PASSO):g/2;b={s:s2,x,px:W/2,py:r-7}}
+  const m=(p,q)=>p+(q-p)*t,s=Math.exp(m(Math.log(a.s),Math.log(b.s))),px=m(a.px,b.px),py=m(a.py,b.py),x=m(a.x,b.x);
+  Muro.inquadra(x-(px-W/2)/s,(py-H/2)/s,s,subito);const me=S.gente.length/2,sx=Math.max(...S.gente.filter((p,i)=>i<me).map(p=>p.altezza)),dx=Math.max(0,...S.gente.filter((p,i)=>i>=me).map(p=>p.altezza));$('.vuoto').classList.toggle('dx',dx<sx&&S.gente.length>1)}
+function appoggia(){            // la terza riga del titolo poggia sulla riga dello zoccolo
+  const t=$('.cima .tit');t.style.transform='';testoGiu=t.getBoundingClientRect().bottom+scrollY;if(!largo()||!attivo)return;const h=$('h1'),z=el('span');z.style.cssText='display:inline-block;width:0;height:0';h.append(z);const cs=getComputedStyle(h),lh=parseFloat(cs.lineHeight),n=Math.round(h.offsetHeight/lh),b=z.getBoundingClientRect().bottom+scrollY;z.remove();
+  const s=scalaTitolo((Math.min(S.gente.length,4)-1)*PASSO),riga=H*.885-113.4*s,k=Math.min(n,Math.max(1,Math.round((riga-(b-(n-1)*lh))/lh)+1)),d=riga-(b-(n-k)*lh);if(Math.abs(d)<lh*.75)t.style.transform=`translateY(${d.toFixed(1)}px)`}
+function metti(){                                   // la presa segue la tacca
+  const v=Muro.alt(S.sel);if(!v)return;const q=Muro.muroASchermo(v.x,v.h),l=Muro.scala*44;presa.style.width=l.toFixed(1)+'px';presa.style.transform=`translate(${(q.x-l/2).toFixed(1)}px,${q.y.toFixed(1)}px)`;
+  const q2=scrollY>$('#componi').offsetTop*.6&&!inPronti;presa.classList.toggle('on',q2)}
+function avviaMuro(){
+  const ok=!Q.has('nowebgl')&&window.THREE&&Muro.avvia(tela,{telefono:!largo(),rid:RID,cb:metti,prova:Q.has('prova'),dpr:+Q.get('dpr')||0});
+  if(!ok){R.classList.add('piatto');R.classList.remove('chiusa');return}
+  attivo=true;if(Q.has('prova'))R.dataset.prova=1;gente3d();appoggia();quadro(true);Muro.perso(()=>R.classList.add('piatto'));
+  const via=at=>{Muro.apri(null,at);setTimeout(()=>R.classList.remove('chiusa'),RID?0:1500+at*1000)};
+  if(Q.has('fermo')){Muro.apri();Muro.fermo();R.classList.remove('chiusa');quadro(true);Muro.fermo();return}
+  if(R.classList.contains('u3d')){const o=new MutationObserver(()=>{if(!R.classList.contains('u3d')){o.disconnect();via(.65)}});o.observe(R,{attributes:true,attributeFilter:['class']})}else via(0)}
+
+/* passare la mano sugli sci, scegliere una persona, tirare la tacca */
+{let g=null,ux=0,ut=0;
+ const pos=e=>{const r=tela.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ tela.addEventListener('pointerdown',e=>{const[x,y]=pos(e);g={x,y,t:e.timeStamp,m:0};ux=x;ut=e.timeStamp});
+ tela.addEventListener('pointermove',e=>{const[x,y]=pos(e);if(!attivo)return;const dt=Math.max(8,e.timeStamp-ut),v=(x-ux)/dt*1000;if(Math.abs(x-ux)>1)Muro.tocca(x,y,v);if(g)g.m+=Math.abs(x-ux);ux=x;ut=e.timeStamp;
+   if(e.pointerType=='mouse')Muro.parallasse(x/W*2-1,-(y/H*2-1))});
+ tela.addEventListener('click',e=>{if(!attivo||!g||g.m>12)return;const[x,y]=pos(e),q=Muro.schermoAMuro(x,y),i=Math.round(q.x/PASSO),p=S.gente[i];if(p&&Math.abs(q.x-i*PASSO)<22&&q.y>0&&q.y<p.altezza+16){scegli(p.id);Muro.scuoti(p.id,1.6)}});
+ let d=null;presa.addEventListener('pointerdown',e=>{e.preventDefault();parti();presa.setPointerCapture(e.pointerId);d={y:e.clientY,h:sel().altezza}});
+ presa.addEventListener('pointermove',e=>{if(!d)return;cambia('altezza',Math.round(d.h-(e.clientY-d.y)/Muro.scala))});
+ ['pointerup','pointercancel'].forEach(k=>presa.addEventListener(k,()=>{d=null}));
+ presa.addEventListener('keydown',e=>{const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(k){e.preventDefault();parti();cambia('altezza',sel().altezza+k)}});}
+
+/* ---------- righelli ---------- */
+const LIM={altezza:[85,205],peso:[12,130],eu:[24,48],eta:[3,85]},PX={altezza:9,peso:9,eu:30,eta:9},OGNI={altezza:10,peso:10,eu:2,eta:5};
+const RL={};
+function righello(k){const r=el('div','rl'),et=el('div','et'),nm=el('span',null),b=el('b'),m=el('button','pm mn'),st=el('div','st'),me=el('div','metro'),inn=el('div','in'),pi=el('button','pm pl');m.type=pi.type='button';
+  et.append(nm,b);me.append(st);st.append(inn);r.append(et,m,me,pi);const[lo,hi]=LIM[k],u=PX[k];
+  inn.style.setProperty('--u',u+'px');
+  for(let v=Math.ceil(lo/OGNI[k])*OGNI[k];v<=hi;v+=OGNI[k]){const i=el('i',null,v);i.dataset.v=v;inn.append(i)}
+  st.tabIndex=0;st.setAttribute('role','slider');st.setAttribute('aria-valuemin',lo);st.setAttribute('aria-valuemax',hi);
+  const o={r,nm,b,st,inn,m,pi,k,muto:0,w:0,
+    lay(){const w=st.clientWidth;if(!w)return;o.w=w;inn.style.width=(hi-lo)*u+w+'px';inn.style.setProperty('--o',w/2-.75+'px');inn.querySelectorAll('i').forEach(i=>i.style.left=w/2+(i.dataset.v-lo)*u+'px');o.vai(sel()[k])},
+    vai(v){const x=(v-lo)*u;if(Math.abs(st.scrollLeft-x)>u*.45){st.scrollLeft=x;o.att=st.scrollLeft}}};
+  st.addEventListener('scroll',()=>{if(o.att!=null&&Math.abs(st.scrollLeft-o.att)<1){o.att=null;return}o.att=null;const v=Math.min(hi,Math.max(lo,Math.round(st.scrollLeft/u)+lo));if(v!=sel()[k]||!sel().ok[k]){if(!o.w)return;parti();cambia(k,v,true)}},{passive:true});
+  const pas=n=>{parti();cambia(k,sel()[k]+n)};m.onclick=()=>pas(-1);pi.onclick=()=>pas(1);
+  st.addEventListener('keydown',e=>{const n={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(n){e.preventDefault();pas(n)}});
+  let g=null;st.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){g={x:e.clientX,s:st.scrollLeft};st.setPointerCapture(e.pointerId)}});st.addEventListener('pointermove',e=>{if(g)st.scrollLeft=g.s-(e.clientX-g.x)});st.addEventListener('pointerup',()=>g=null);st.addEventListener('pointercancel',()=>g=null);
+  RL[k]=o;return r}
+function cambia(k,v,daRigo){const p=sel(),[lo,hi]=LIM[k];v=Math.min(hi,Math.max(lo,v));if(p[k]===v&&p.ok[k])return;p[k]=v;p.ok[k]=1;if(!daRigo)RL[k].vai(v);valori();gente3d();ordine()}
+function valori(){const p=sel();for(const k in RL){const o=RL[k],ok=p.ok[k];o.r.classList.toggle('no',!ok);o.nm.textContent=tr(k);o.b.textContent='';
+    if(!ok)o.b.textContent=tr('dachiedere');else{o.b.append(String(p[k]));const s=el('small',null,k=='altezza'?' cm':k=='peso'?' kg':k=='eu'?' EU':'');o.b.append(s)}
+    o.st.setAttribute('aria-label',tr(k));o.st.setAttribute('aria-valuenow',p[k]);o.m.setAttribute('aria-label',tr(k)+', '+tr('meno'));o.pi.setAttribute('aria-label',tr(k)+', '+tr('piu'));}
+  RL.eu.r.hidden=!haScarponi(p);
+  presa.setAttribute('aria-label',tr('altezza')+' '+nomeP(p));presa.setAttribute('aria-valuenow',p.altezza);
+  const m=misure(p),q=$('#esito');q.textContent='';if(!sa(p)){q.append(el('b',null,tr('manca')));return}
+  q.append(el('b',null,tr('mis_'+p.tipo,m)+(haScarponi(p)&&p.ok.eu&&p.scarponi?', '+tr('mondo',{m:mo(mondo(p.eu))}):'')));
+  q.append(el('span','nota',p.tipo=='slittino'?'':tr('indic')));if(p.tipo=='sci'&&!bastoni(p))q.append(document.createElement('br'),el('span','nota',tr('senzab')))}
+
+/* ---------- chi scia ---------- */
+function linguette(){const g=$('#gente');g.textContent='';S.gente.forEach(p=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',p.id==S.sel);b.style.setProperty('--c',COL[p.tema]);b.textContent=nomeP(p);b.onclick=()=>scegli(p.id);g.append(b)});
+  if(S.gente.length<8){const b=el('button','piu pm pl');b.type='button';b.setAttribute('aria-label',tr('agg'));b.onclick=nuova;g.append(b)}}
+function scegli(i){S.sel=i;linguette();campi();quadro();gente3d();const b=$('#gente [aria-pressed=true]');if(b&&!largo())b.scrollIntoView({block:'nearest',inline:'center',behavior:RID?'auto':'smooth'})}
+function nuova(){parti();const tm=[0,1,2,3,4,5].find(t=>!S.gente.some(p=>p.tema==t))??S.gente.length%6,p=persona({nome:'',tipo:'sci',altezza:170,peso:68,eu:41,eta:35,liv:1,ok:{}});p.tema=tm;S.gente.push(p);scegli(p.id);ordine();$('#nome').focus({preventScroll:true})}
+function campi(){const p=sel();$('#nome').value=p.nome;$('#nome').placeholder=nomeP(p);$('#togli').hidden=S.gente.length<2;
+  $$('#cosa button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.v==p.tipo);b.tabIndex=b.dataset.v==p.tipo?0:-1});$$('#liv button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.v==p.liv);b.tabIndex=b.dataset.v==p.liv?0:-1});
+  $('#liv').hidden=!haScarponi(p);$('#sCasco').hidden=!vuoleCasco(p);$('#sScarp').hidden=!haScarponi(p);$('#casco').checked=p.casco;$('#scarp').checked=p.scarponi;
+  for(const k in RL)RL[k].vai(p[k]);valori()}
+const COSE=['sci','snowboard','ciaspole','slittino'],DL=['#F1F2F0','#1F66C1','#D3301F','#10191c'];
+function radio(box,fatto){box.addEventListener('keydown',e=>{const n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!n)return;const b=[...box.querySelectorAll('button:not(:disabled)')],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const q=b[(i+n+b.length)%b.length];q.focus();q.click()})}
+
+/* ---------- giorni ---------- */
+const NS='http://www.w3.org/2000/svg';
+function sciSvg(){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 26 200');s.setAttribute('preserveAspectRatio','none');s.setAttribute('width','26');s.setAttribute('aria-hidden','true');
+  s.innerHTML='<path class="t" d="M13 1C18 1 24.6 12 24.6 27 24.6 60 20.4 78 20.4 104 20.4 140 22.6 168 23.2 192 23.3 197 21 199 13 199 5 199 2.7 197 2.8 192 3.4 168 5.6 140 5.6 104 5.6 78 1.4 60 1.4 27 1.4 12 8 1 13 1Z"/><path class="a" d="M7.6 92h10.8v13H7.6zM8.4 122h9.2v17H8.4zM9.6 105h6.8v17H9.6z"/>';return s}
+function giorni(){const b=$('#giorni');b.textContent='';for(let i=1;i<=26;i++){const d=piu(oggi,i),q=el('button');q.type='button';const k=Math.round((d-S.primo)/864e5);
+    q.append(el('span',null,gg(d,{weekday:'short'}).replace('.','')),el('b',null,d.getDate()),el('small',null,gg(d,{month:'short'}).replace('.','')));
+    q.setAttribute('aria-pressed',k==0);q.setAttribute('aria-label',gg(d,GL));if(k>0&&k<S.giorni)q.className='in';q.onclick=()=>{parti();S.primo=d;quando()};b.append(q)}
+  const h=$('#sette'),n=$('#nsette'),P=SITO.prezzi.sciA;if(!h.children.length){P.forEach((p,i)=>{const q=el('button');q.type='button';q.setAttribute('role','radio');const s=sciSvg();s.style.setProperty('--h',Math.round(p/P[0]*(largo()?250:196))+'px');q.append(el('span'),s);q.onclick=()=>{parti();S.giorni=i+1;quando()};h.append(q);n.append(el('i',null,i+1))})}
+  [...h.children].forEach((q,i)=>{q.firstChild.textContent=P[i]+' €';const on=i+1==S.giorni;q.setAttribute('aria-checked',on);q.tabIndex=on?0:-1;q.setAttribute('aria-label',(i?tr('gn',{n:i+1}):tr('g1'))+', '+tr('algiorno',{p:P[i]}));n.children[i].className=on?'on':''});
+  const z=$('#prezzog');z.textContent='';z.append(el('b',null,S.giorni>1?tr('gn',{n:S.giorni}):tr('g1')),el('span',null,tr('algiorno',{p:P[S.giorni-1]})))}
+function quando(){giorni();
+  /* se le ore di stasera sono passate si ritira la mattina */
+  const orap=adesso.getHours()*60+adesso.getMinutes()+15,passata=piu(S.primo,-1).toDateString()==oggi.toDateString()&&SITO.ritiroSera.every(t=>{const[a,b]=t.split(':');return a*60+ +b<orap});if(passata)S.dove='matt';
+  $$('#dove button').forEach(b=>{const on=b.dataset.v==S.dove;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;b.disabled=passata&&b.dataset.v=='sera';b.textContent=tr(b.dataset.v=='sera'?'sera':'matt')+', '+gg(b.dataset.v=='sera'?piu(S.primo,-1):S.primo,{weekday:'short',day:'numeric'})});
+  const o=$('#ore'),L=S.dove=='sera'?SITO.ritiroSera:SITO.ritiroMattina,r=ritiro(),og=r.toDateString()==oggi.toDateString(),min=adesso.getHours()*60+adesso.getMinutes()+15;const ch=t=>{const[a,b]=t.split(':');return og&&a*60+ +b<min};
+  if(!L.includes(S.ora)||ch(S.ora))S.ora=(L.includes('17:30')&&!ch('17:30')?'17:30':L.find(t=>!ch(t)))||L[L.length-1];
+  o.textContent='';L.forEach(t=>{const b=el('button',null,t);b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',t==S.ora);b.tabIndex=t==S.ora?0:-1;b.disabled=ch(t);b.onclick=()=>{parti();S.ora=t;quando();$('#ore [aria-checked=true]').focus({preventScroll:true})};o.append(b)});
+  $('#notaR').textContent=tr(S.dove=='sera'?'seraN':'mattN')+' '+tr('rico',{g:gg(ultimo(),GB),o:SITO.rientro});ordine()}
+
+/* ---------- ordine e lato negozio ---------- */
+function cart(p){const m=misure(p),c=el('article','cart'),i=S.gente.indexOf(p);c.style.setProperty('--c',COL[p.tema]);c.style.setProperty('--ct',COLT[p.tema]);
+  const no=el('div','no',nomeP(p)),gr=el('div','gr'),a=el('div'),b=el('div');if(nomeP(p).length>9)no.style.fontSize=Math.max(17,36*9.5/nomeP(p).length)+'px';
+  a.append(el('small',null,tr({sci:'c_sci',snowboard:'c_tav',ciaspole:'c_cia',slittino:'c_sl'}[p.tipo])),el('b',null,!sa(p)?'?':p.tipo=='slittino'?tr('posto'):p.tipo=='ciaspole'?m.a:m.a+'\u2009–\u2009'+m.b));
+  if(haScarponi(p))b.append(el('small',null,tr('c_sc')),el('b',null,p.scarponi?(p.ok.eu?mo(mondo(p.eu)):'?'):tr('c_propri')));else if(vuoleCasco(p))b.append(el('small',null,tr('c_ca')),el('b',null,p.casco?tr('c_si'):tr('c_proprio')));
+  gr.append(a,b);const d=el('dl'),v=(k,x)=>d.append(el('dt',null,k),el('dd',null,x)),q=(k,u)=>p.ok[k]?p[k]+u:'?';
+  v(tr('altezza'),q('altezza',' cm'));v(tr('peso'),q('peso',' kg'));v(tr('eta'),q('eta',''));if(haScarponi(p)){v(tr('eu'),q('eu',''));v(tr('c_ca').replace(/^./,c=>c.toUpperCase()),p.casco?tr('c_si'):tr('c_proprio'));v(tr('c_liv'),sotto(TX.lv[li()][p.liv]))}
+  c.append(el('div','oc'),no,gr,d);if(haScarponi(p)){const z=el('div','bi');[p.scarponi?'c_suola':'c_suola','c_num','c_reg'].forEach(k=>z.append(el('span',null,tr(k))));c.append(z)}
+  const G3={weekday:'short',day:'numeric',month:'short'},pi=el('div','pi',tr('c_rit',{g:gg(ritiro(),G3),o:S.ora}));pi.append(el('span',null,tr('c_rie',{n:S.giorni>1?tr('gn',{n:S.giorni}):tr('g1'),g:gg(ultimo(),{weekday:'short',day:'numeric'})})),el('small',null,aNome()+' '+(i+1)+'/'+S.gente.length+', '+SITO.nome));c.append(pi);return c}
+function grassetto(box,t){box.textContent='';t.split(/(\*[^*\n]+\*)/).forEach(x=>box.append(/^\*.+\*$/.test(x)?el('b',null,x.slice(1,-1)):x))}
+let inCoda=0;
+function ordine(){cancelAnimationFrame(inCoda);inCoda=requestAnimationFrame(()=>{
+  const u=$('#conto');u.textContent='';S.gente.forEach(p=>{const m=misure(p),l=el('li');l.style.setProperty('--c',COL[p.tema]);const z=[sa(p)?tr('mis_'+p.tipo,m):tr(p.tipo)];if(haScarponi(p))z.push(tr('c_sc')+' '+(p.scarponi?(p.ok.eu?p.eu:'?'):tr('c_propri')));if(vuoleCasco(p))z.push(tr('c_ca')+(p.casco?'':' '+tr('c_proprio')));l.append(el('i'),el('b',null,nomeP(p)),el('span',null,eur(quota(p))+' €'),el('small',null,z.join(', ')));u.append(l)});
+  $('#tot').textContent=eur(totale())+' €';$('#barraT').textContent=eur(totale())+' €';
+  const t=intero();grassetto($('#msg'),t);grassetto($('#msg2'),t);const h=wa(t);$('#manda').href=h;$('#chNome').textContent=aNome();{const s=Math.round((S.tu-S.t0)/1000);$('#comp').textContent=S.t0&&s>4&&s<600?tr('comp',{s}):''}$('.tel .ch i').textContent=(aNome().split(' ').pop()||'?').charAt(0).toUpperCase();
+  const fl=$('#filo'),st=$('#stampa');fl.textContent='';st.textContent='';S.gente.forEach(p=>{fl.append(cart(p));st.append(cart(p))});
+  /* ritiri della sera: il nostro ordine in mezzo agli altri */
+  const r=ritiro();$('#b3').textContent=tr('b3',{g:gg(r,GL)});const Mx=x=>x.replace(/^./,c=>c.toUpperCase());{const se=S.dove=='sera',[a,b]=S.ora.split(':'),t=se?520:a*60+ +b+25;$('#foto').textContent='';$('#foto').append(el('span',null,tr('foto1',{g:Mx(gg(S.primo,{weekday:'long'})),o:(t/60|0)+':'+String(t%60).padStart(2,'0')})),' ',el('span',null,tr('foto2')));$('#fotoT').textContent=tr(se?'fotoT':'fotoM')}
+  $('#prontiH').textContent=tr('pronti',{g:Mx(gg(r,{weekday:'long'})),o:S.ora});
+  const ore=S.dove=='sera'?['16:30','17:00','18:00','18:30']:['8:00','8:15','8:45','9:00'],mn=x=>{const[a,b]=x.split(':');return a*60+ +b};
+  const L=SITO.altri.map((a,i)=>({o:ore[i],n:a[0],k:a[1],z:a[2]}));const z={sci:0,snowboard:0,scarponi:0,casco:0,ciaspole:0,slittino:0};S.gente.forEach(p=>{z[p.tipo]++;if(haScarponi(p)&&p.scarponi)z.scarponi++;if(vuoleCasco(p)&&p.casco)z.casco++});
+  L.push({o:S.ora,n:aNome(),k:S.gente.length,z,v:1});L.sort((a,b)=>mn(a.o)-mn(b.o)||(a.v?-1:1));const ri=$('#ritiri');ri.textContent='';const T={};L.forEach(a=>{for(const k in a.z)T[k]=(T[k]||0)+a.z[k];const l=el('li',a.v?'v':'');l.append(el('time',null,a.o),el('b',null,a.n),el('span',null,a.k==1?'1':tr('b3p',{n:a.k})));ri.append(l)});
+  const pz=[];for(const k in TX.pz)if(T[k])pz.push(T[k]+'\u00a0'+TX.pz[k][li()][T[k]==1?0:1]);$('#prep').textContent=tr('b3s')+': '+pz.join(', ')+'.'})}
+
+/* ---------- la coda del sabato ---------- */
+const C={n:40,b:2,m:6,q:60};
+function coda(){for(const k of['n','b','m'])$('#o_'+k).textContent=C[k];$('#qv').textContent=C.q+'%';
+  const pr=Math.round(C.n*C.q/100),fu=C.n-pr,min=(pr*1.5+fu*C.m)/C.b,h=Math.round(8.5*60+min),s=$('#strada');
+  /* una persona = un paio di sci e un casco; la fila esce dalla porta e va verso la strada */
+  const big=largo(),w=s.parentNode.clientWidth,cs=getComputedStyle($('#b3')),pad=$('.coda .sx').getBoundingClientRect().left,dw=big?86:46,x0=pad+dw+(big?26:12),av=w-x0-(big?24:8),dx=Math.min(big?36:13,Math.max(big?13:7.1,av/C.n)),per=Math.floor(av/dx),rw=Math.ceil(C.n/per),hr=rw>1?(big?124:86):(big?176:118),wd=Math.min(big?14:7.4,dx*.6),sw=big?2:1.3,H=[1,.93,.8,.97,.66,.9,.86,.72,.95,.6];
+  s.setAttribute('viewBox',`0 0 ${w} ${rw*hr+(big?44:32)}`);s.style.height=rw*hr+(big?44:32)+'px';let g='',xf=x0;
+  for(let i=0;i<C.n;i++){const r=i/per|0,x=x0+(i%per)*dx+wd/2+1,y=(r+1)*hr,k=H[(i*7)%10]*(hr-wd*2.4-10),c=COL[(i*5)%4],y1=y-k,t=wd*.62;
+    const cor=`<path d="M${(x-wd/2).toFixed(1)} ${y}V${(y1+wd*.5).toFixed(1)}a${wd/2} ${wd/2} 0 0 1 ${wd} 0V${y}Z"/><circle cx="${x.toFixed(1)}" cy="${(y1-t-sw*.6).toFixed(1)}" r="${t.toFixed(1)}"/>`;
+    g+=i>=fu?`<g fill="none" stroke="#0E3B43" stroke-width="${sw*.7}" stroke-dasharray="2.5 2.5" opacity=".34">${cor}</g>`:`<g fill="${c}" stroke="#0E3B43" stroke-width="${sw}">${cor}</g><path d="M${(x-wd*.5).toFixed(1)} ${(y1-t-sw*.4).toFixed(1)}h${wd}" stroke="#0E3B43" stroke-width="${(t*.7).toFixed(1)}"/><path d="M${(x-wd*.5).toFixed(1)} ${(y-k*.42).toFixed(1)}h${wd}" stroke="#0E3B43" stroke-width="${(k*.14).toFixed(1)}"/>`;
+    if(i<fu&&r==Math.min(rw,Math.ceil(fu/per))-1)xf=x+wd/2}
+  for(let r=0;r<rw;r++)g+=`<path d="M${r?x0-6:0} ${(r+1)*hr+sw}H${w}" stroke="#0E3B43" stroke-width="${sw*1.6}"/>`;
+  g+=`<path d="M${pad} ${hr}V${(hr*.1).toFixed(0)}h${dw}V${hr}Z" fill="#0E3B43"/><circle cx="${pad+dw-(big?13:8)}" cy="${hr*.58}" r="${big?4:2.6}" fill="#FFC629"/>`;
+  if(fu){const y=rw*hr+(big?26:19),l=Math.max(xf,x0+14);g+=`<path d="M${x0} ${y}H${l}M${x0} ${y-7}v14M${l} ${y-7}v14" stroke="#D3301F" stroke-width="${big?3.4:2.6}" fill="none"/>`}
+  s.innerHTML=g;$('#qm').textContent=fu?tr('qm',{m:Math.round(fu*.8)}):tr('q0');$('#qh').textContent=tr('qh',{h:(h/60|0)+':'+String(h%60).padStart(2,'0')})}
+
+/* ---------- lingua ---------- */
+function lingua(l){lang=l;R.lang=l;$$('[data-t]').forEach(e=>{e.textContent=tr(e.dataset.t)});$$('.lingue button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+  $$('[data-nome]').forEach(e=>e.textContent=SITO.nome);$$('[data-luogo]').forEach(e=>e.textContent=SITO.luogo);
+  $$('#cosa button').forEach(b=>b.textContent=tr(b.dataset.v));$$('#liv button').forEach((b,i)=>{b.textContent='';const d=el('i');d.style.setProperty('--d',DL[i]);b.append(d,TX.lv[li()][i])});
+  $('#cosa').setAttribute('aria-label',tr('cosa'));$('#liv').setAttribute('aria-label',tr('livello'));$('#copriN').textContent=tr('assicN',{p:SITO.copertura});$('#anome').value=aNome();
+  const q=$('#faq');q.textContent='';TX.fq.forEach(([a,b])=>{const d=el('div');d.append(el('h3',null,a[li()]),el('p',null,b[li()]));q.append(d)});
+  const P=SITO.prezzi,tb=$('#lis');tb.textContent='';const th=el('thead'),r=el('tr'),bd=el('tbody');r.append(el('th'));[1,3,6].forEach(n=>r.append(el('th',null,n==1?tr('g1'):tr('gn',{n}))));th.append(r);[['l_sciA','sciA'],['l_sciB','sciB'],['l_tav','snowboard'],['l_cia','ciaspole'],['l_sl','slittino'],['l_ca','casco']].forEach(([a,b])=>{const r=el('tr'),h=el('th',null,tr(a));h.scope='row';r.append(h);[1,3,6].forEach(n=>r.append(el('td',null,P[b][n-1]*n+' €')));bd.append(r)});tb.append(th,bd);
+  $('#soloS').textContent=tr('soloS',{p:SITO.senzaScarponi});
+  $('#dvI').textContent=LINK.n||LINK.l?tr('doveV'):SITO.indirizzo[li()];$('#dvO').textContent=tr('ore',{a:SITO.apre,c:SITO.chiude});$('#mappa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SITO.nome+' '+SITO.luogo);
+  $('#ue').textContent=tr(LINK.n?'ueL':'ue');$$('.wa').forEach(a=>a.href=wa(''));$$('.barra .wa').forEach(a=>a.setAttribute('aria-label',tr('barraW')));
+  linguette();campi();quando();coda();gente3d();barra();appoggia();quadro()}
+
+/* ---------- barra sul telefono: segue il punto in cui si e' ---------- */
+let fase='';
+function barra(){const y=scrollY+innerHeight*.62,b=$('.barra'),a=$('#barraA'),A=$('#componi').offsetTop,q=$('#quando').offsetTop+A,o=$('#pronti').offsetTop+$('#pronti').offsetHeight*.35+A,o2=$('.due2').offsetTop+A,fine=$('.lassu').offsetTop,m=$('#manda').getBoundingClientRect(),um=$('.umbra').getBoundingClientRect();
+  const s=scrollY<A*.55?'su':y<q?'chi':y<Math.max(o,o2)?'quando':scrollY+innerHeight*.4<fine?'ordine':'dopo';
+  const via=s=='su'||(m.top<innerHeight&&m.bottom>0)||um.top<innerHeight*.7;b.classList.toggle('su',!via);
+  const k=s+lang;if(k!=fase){fase=k;$('#barraX').textContent=tr(s=='chi'?'av1':s=='quando'?'av2':s=='ordine'?'manda':'barra');a.dataset.s=s;$('#barraT').hidden=s!='quando'}}
+$('#barraA').addEventListener('click',e=>{e.preventDefault();const s=e.currentTarget.dataset.s;if(s=='ordine'){window.open($('#manda').href,'_blank','noopener');segna();return}$(s=='chi'?'#quando':s=='quando'?'#ordine':'#componi').scrollIntoView({behavior:RID?'auto':'smooth'})});
+function segna(){if(S.t0&&!S.t1){S.t1=performance.now();const s=Math.round((S.t1-S.t0)/1000);$('#tempo').textContent=s<100?tr('tempo',{s:Math.max(1,s)}):s<900?tr('tempoM',{m:s/60|0,s:s%60}):''}}
+
+/* ---------- avvio ---------- */
+['altezza','peso','eu','eta'].forEach(k=>$('#righelli').append(righello(k)));
+COSE.forEach(c=>{const b=el('button');b.type='button';b.dataset.v=c;b.setAttribute('role','radio');b.onclick=()=>{parti();sel().tipo=c;campi();gente3d();ordine()};$('#cosa').append(b)});
+[0,1,2,3].forEach(c=>{const b=el('button');b.type='button';b.dataset.v=c;b.setAttribute('role','radio');b.onclick=()=>{parti();sel().liv=c;campi();gente3d();ordine()};$('#liv').append(b)});
+['#cosa','#liv','#dove','#ore','#sette'].forEach(s=>radio($(s)));
+$('#nome').addEventListener('input',e=>{parti();sel().nome=e.target.value.slice(0,18);linguette();gente3d();ordine()});$('#nome').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+$('#togli').onclick=()=>{parti();const i=S.gente.indexOf(sel());S.gente.splice(i,1);scegli(S.gente[Math.max(0,i-1)].id);ordine()};
+$('#casco').onchange=e=>{parti();sel().casco=e.target.checked;gente3d();ordine()};$('#scarp').onchange=e=>{parti();sel().scarponi=e.target.checked;valori();gente3d();ordine()};
+$$('#dove button').forEach(b=>b.onclick=()=>{parti();S.dove=b.dataset.v;quando();quadro()});
+$('#copri').onchange=e=>{parti();S.copri=e.target.checked;ordine()};
+$('#anome').addEventListener('input',e=>{parti();S.aNome=e.target.value.slice(0,40);ordine()});$('#dorme').addEventListener('input',e=>{parti();S.dorme=e.target.value.slice(0,60);ordine()});
+$('#manda').addEventListener('click',segna);$('#stampaB').onclick=()=>print();
+$$('.lingue button').forEach(b=>b.onclick=()=>lingua(b.dataset.l));
+$$('.cont button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,L={n:[10,120,5],b:[1,8,1],m:[2,15,1]}[k];C[k]=Math.min(L[1],Math.max(L[0],C[k]+L[2]*b.dataset.d));coda()});$('#q').addEventListener('input',e=>{mosso=1;C.q=+e.target.value;coda()});
+/* la prima volta che si vede: la fila di oggi, poi quella con sei clienti su dieci che hanno già ordinato */
+let mosso=RID||Q.has('fermo')?1:0;if(!mosso){C.q=0;$('#q').value=0;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();let t=0;const p=()=>{if(mosso||C.q>=60)return;C.q+=5;$('#q').value=C.q;coda();t=setTimeout(p,95)};setTimeout(p,750)},{threshold:.75}).observe($('#strada'))}
+const caratteri=Promise.all([document.fonts.load('850 40px Serigrafia'),document.fonts.load('400 40px Corsivo')]).catch(()=>{});let pronti=0;caratteri.then(()=>{pronti=1;if(R.dataset.pronta){fv=1;gente3d();appoggia();quadro()}});
+Promise.race([caratteri,new Promise(r=>setTimeout(r,2500))]).then(()=>{lingua(lang);avviaMuro();for(const k in RL)RL[k].lay();
+  const g=$('#giorni [aria-pressed=true]');if(g)$('#giorni').scrollLeft=g.offsetLeft-$('#giorni').offsetLeft-60;R.dataset.pronta=1});
+let rs=0,uw=innerWidth;addEventListener('resize',()=>{if(innerWidth==uw&&!largo()&&Math.abs(innerHeight-H)<140){quadro();return}uw=innerWidth;clearTimeout(rs);rs=setTimeout(()=>{for(const k in RL)RL[k].lay();$('#sette').textContent='';$('#nsette').textContent='';giorni();coda();appoggia();quadro(true);barra()},120)});
+addEventListener('scroll',()=>{quadro();barra();if(!attivo)R.classList.toggle('sotto',scrollY>$('#componi').offsetTop*.5)},{passive:true});
+new IntersectionObserver(e=>{Muro.vedi(e[0].isIntersecting)}).observe(muro);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Muro.chiedi()});
+</script>
+</body>
+</html>
