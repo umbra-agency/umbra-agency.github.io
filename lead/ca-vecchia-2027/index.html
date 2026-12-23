@@ -100,7 +100,7 @@ $('ch').innerHTML=PZ.map(function(p){return '<button type="button" data-k="'+p[0
 var fr=$('fr'),tf=0;function dico(t,poi){clearTimeout(tf);fr.textContent=t;tf=setTimeout(function(){fr.textContent=resto()},poi||4600)}
 function quanti(){return PZ.filter(function(p){return S.on[p[0]]})}
 function resto(){var n=quanti().length;return S.piove?'Fuori piove. Qui sotto non cambia niente.':!n?'Toccate un pezzo, e guardatelo al suo posto.':n===PZ.length?'C’è tutto. Così la vedrebbero i vostri ospiti.':'Ne avete messi '+n+' su '+PZ.length+'.'}
-function metti(k,on,zitto){S.on[k]=on?1:0;var b=$('ch').querySelector('[data-k='+k+']');b.setAttribute('aria-pressed',!!on);if(P)P.metti(k,on,!zitto);if(!zitto){if(on){dico(PZ.filter(function(p){return p[0]===k})[0][2])}else dico(resto(),10);b.scrollIntoView({block:'nearest',inline:'center',behavior:U.reduce?'auto':'smooth'})}if(m)m.agg()}
+function metti(k,on,zitto){S.on[k]=on?1:0;var b=$('ch').querySelector('[data-k='+k+']');b.setAttribute('aria-pressed',!!on);if(P)P.metti(k,on,!zitto);if(!zitto){if(on){dico(PZ.filter(function(p){return p[0]===k})[0][2])}else dico(resto(),10);b.scrollIntoView({block:'nearest',inline:'center',behavior:U.reduce?'auto':'smooth'})}else fr.textContent=resto();if(m)m.agg()}
 $('ch').addEventListener('click',function(e){var b=e.target.closest('button');if(b)metti(b.dataset.k,b.getAttribute('aria-pressed')!=='true')});
 function sera(v){S.sera=v?1:0;$('bs').setAttribute('aria-pressed',!!v);if(P)P.sera(S.sera)}function piove(v){S.piove=v?1:0;$('bp').setAttribute('aria-pressed',!!v);if(P){P.piove(S.piove);P.vista()}dico(resto(),10)}
 $('bs').onclick=function(){sera(!S.sera)};$('bp').onclick=function(){piove(!S.piove)};
