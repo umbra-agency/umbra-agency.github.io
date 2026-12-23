@@ -145,6 +145,7 @@ legend{font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.012em;mar
 .zone{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .zone button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 2px 8px;font-size:15px;font-weight:650;line-height:1.1;color:var(--ink2);border-radius:var(--r)}
 .zone button b{display:block;width:20px;height:20px;border-radius:50%;margin-bottom:7px;transition:transform .25s}
+.zone button span{display:block;min-height:2.2em}
 .zone button small{font-size:14px;font-weight:500;margin-top:2px}
 .zone button[aria-checked=true]{color:var(--ink);font-weight:800}
 .zone button[aria-checked=true] b{transform:scale(1.35)}
@@ -320,6 +321,13 @@ legend{font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.012em;mar
 .barra .bt{flex:1;padding-inline:14px;font-size:17.5px}
 .barra .wa{width:58px;height:58px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
 
+/* fondo: senza le foto di discesa */
+[data-sport=fondo] .g figure,[data-sport=fondo] .alta,[data-sport=fondo] .chie figure{display:none}
+[data-sport=fondo] .g1 .num,[data-sport=fondo] .g3 .num{margin-top:0}
+[data-sport=fondo] .g1 .num{margin-left:27%}
+[data-sport=fondo] .piena img{height:86vw}
+[data-sport=fondo] .chie .cx{margin-top:0}
+
 @media(min-width:760px){
   :root{--pad:clamp(40px,7vw,100px)}
   body{font-size:18.5px}
@@ -413,6 +421,10 @@ legend{font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.012em;mar
   .ritrovo{margin-top:170px;padding:0;min-height:900px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-inline:max(var(--pad),calc((100vw - 1240px)/2))}
   .ritrovo>*{margin-inline:0}
   .piena{position:absolute!important;inset:0;max-width:none!important;margin:0}
+  .zone button span{min-height:0}
+  [data-sport=fondo] .g1 .num{margin-left:0}
+  [data-sport=fondo] .piena img{width:100%;height:100%}
+  [data-sport=fondo] .piena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#eef1f5f2 0,#eef1f5cc 40%,#eef1f500 66%);-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
   .piena img{width:122%;max-width:none;height:100%;object-position:50% 46%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
   .ritrovo .cx{grid-column:1/6;margin:0;padding:90px 0 60px;align-self:center}
   .ritrovo h2{font-size:clamp(48px,4.9vw,72px)}
@@ -803,14 +815,14 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
    LA PAGINA SU MISURA DAL LINK
    ?n=Luca+Bianchi&l=Livigno&g=m
      n  nome che si preme nella neve e nei testi        l  località
-     g  m maestro, f maestra (se manca: testi neutri)   s=1 scuola   b=1 snowboard
+     g  m maestro, f maestra (se manca: testi neutri)   s=1 scuola   b=1 snowboard   f=1 fondo
      lang  it, en, de
    I parametri sono solo testo: restano lettere, cifre e pochi segni, al massimo 40 caratteri.
    Senza parametri la pagina resta quella di Nives a Folgarida.
    ══════════════════════════════════════════════════════════════════════ */
 (function(){
   var q;try{q=new URLSearchParams(location.search)}catch(e){return}
-  if(!['n','l','g','s','b'].some(function(k){return q.has(k)}))return;
+  if(!['n','l','g','s','b','f'].some(function(k){return q.has(k)}))return;
   function si(k){var v=q.get(k);return v!==null&&v!=='0'&&v!=='no'}
   /* testo pulito: i separatori diventano «|», tutto quello che non è scrittura sparisce */
   function puro(k){var v=(q.get(k)||'').normalize('NFC').slice(0,140);
@@ -864,8 +876,8 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
   }
 
   /* ——— si scrive in SITO ——— */
-  if(!nome&&!LT&&!scuola&&!si('b')&&!q.get('g'))return;
-  var g=q.get('g');SITO.prova=true;SITO.scuola=scuola;SITO.sport=si('b')?'snowboard':'sci';
+  if(!nome&&!LT&&!scuola&&!si('b')&&!si('f')&&!q.get('g'))return;
+  var g=q.get('g');SITO.prova=true;SITO.scuola=scuola;SITO.sport=si('f')?'fondo':si('b')?'snowboard':'sci';
   if(nome){SITO.nome=nome;SITO.breve=breve;SITO.grandi=grandi;SITO.soloLuogo=soloLuogo;SITO.genere=g==='m'||g==='f'?g:'n'}else{SITO.breve=SITO.nome;if(g==='m'||g==='f')SITO.genere=g}
   if(nome||LT){SITO.luogo=L?{it:L.it,en:L.it,de:L.de}:LT;SITO.inluogo=LT?{it:L&&L.dove||regola(LT),en:inglese(L?L.it:LT),de:L&&L.dd||(L&&L.de!==L.it?'in '+L.de:tedesco(LT))}:{it:'',en:'',de:''};
     var z=L&&ZONE[L.z]?ZONE[L.z].split('|'):null;SITO.zona=z?{it:z[0],en:z[1],de:z[2]}:{it:'',en:'',de:''};SITO.lat=L?L.la:null;SITO.lon=L?L.lo:null;SITO.quota=L?L.q:null;
@@ -884,10 +896,15 @@ Dolomiti=Dolomiten;dolomites,dolomiten;46.5;11.9;1500;aa;nelle Dolomiti;;in den 
     :{it:['Qui la tua storia, con parole tue: dove hai imparato, da quanti inverni insegni, con chi lavori più volentieri. Bastano quattro righe.','E la tua foto al posto di questa: chi prenota vuole sapere che faccia cercare al ritrovo.'],
       en:['Your story goes here, in your own words: where you learned, how many winters you have been teaching, who you like working with most. Four lines are enough.','And your photo instead of this one: people booking want to know which face to look for.'],
       de:['Hier steht deine Geschichte, in deinen Worten: wo du es gelernt hast, seit wie vielen Wintern du unterrichtest, mit wem du am liebsten arbeitest. Vier Zeilen reichen.','Und dein Foto anstelle von diesem: Wer bucht, will wissen, welches Gesicht er am Treffpunkt suchen soll.']};
+  /* nel fondo ci si trova al centro fondo, e le foto di discesa non c'entrano */
+  if(SITO.sport==='fondo'){SITO.foto.cabina={f:'pista',w:1800,h:1012};SITO.ritrovo.breve={it:'al centro fondo, davanti al noleggio',en:'at the cross-country centre, by the rental desk',de:'am Langlaufzentrum, vor dem Verleih'};
+    SITO.ritrovo.passi={it:['Parcheggi al centro fondo e passi in cassa per il biglietto.','Se noleggi, fermati prima: scarpe, sci e bastoncini, dieci minuti.',scuola?'Ci si trova davanti al noleggio, dove partono i binari. Siamo lì dieci minuti prima, con la giacca {giacca}.':'Ci si trova davanti al noleggio, dove partono i binari. Sono lì dieci minuti prima, con la giacca {giacca}.'],
+      en:['Park at the cross-country centre and get your trail pass.','If you rent, stop there first: boots, skis and poles, ten minutes.',scuola?'We meet by the rental desk, where the tracks start. We are there ten minutes early, in {giacca} jackets.':'We meet by the rental desk, where the tracks start. I am there ten minutes early, in the {giacca} jacket.'],
+      de:['Park am Langlaufzentrum und hol dir die Loipenkarte.','Wenn du leihst, geh zuerst dorthin: Schuhe, Ski und Stöcke, zehn Minuten.',scuola?'Wir treffen uns vor dem Verleih, wo die Loipen beginnen. Wir sind zehn Minuten früher da, Jacke {giacca}.':'Wir treffen uns vor dem Verleih, wo die Loipen beginnen. Ich bin zehn Minuten früher da, Jacke {giacca}.']}}
   SITO.maestri=[];SITO.contatto='';
 })();
 
-if(SITO.sport==='snowboard')document.write('<script src="snowboard.js"><\/script>');
+if(SITO.sport!=='sci')document.write('<script src="'+(SITO.sport==='fondo'?'fondo':'snowboard')+'.js"><\/script>');
 /* la lingua: ?lang=en la forza, altrimenti quella del browser, altrimenti italiano */
 window.LINGUA=(function(){var q=/[?&]lang=(it|en|de)/.exec(location.search);if(q)return q[1];var n=(navigator.languages||[navigator.language||'it']);for(var i=0;i<n.length;i++){var l=String(n[i]).slice(0,2);if(l==='it'||l==='en'||l==='de')return l}return'it'})();
 document.documentElement.lang=LINGUA;document.documentElement.classList.add('js');
@@ -1107,7 +1124,7 @@ it:{
     d:[["Primo giorno","Si impara a camminare","Gli scarponi sono duri e sembrano sbagliati. Non lo sono. Prima si cammina, poi uno sci solo, poi due. A fine lezione scivoli dritto per venti metri e ti fermi a spazzaneve. Sembra poco. È la parte più difficile di tutte."],
        ["Secondo giorno","Si cade","Quasi sempre va peggio del primo: gambe dure e la testa convinta di aver già capito. Si cade quattro o cinque volte, il più delle volte da fermi. Poi, a metà mattina, giri a sinistra perché lo hai deciso tu."],
        ["Terzo giorno","Si scende","Prima seggiovia, prima blu dall'inizio alla fine. Ci metti venti minuti, da solo ne basteranno cinque. In fondo dici «un'altra». Da qui in poi servono solo chilometri."]],
-    due:"Le due tracce qui accanto: la riga pulita è di {nome}, l'altra è di chi impara."},
+    due:["Le due tracce qui accanto: la riga pulita è di {nome}, l'altra è di chi impara.","Le due tracce qui accanto: la riga pulita è del maestro, l'altra è di chi impara."]},
   dip:{h:"Il diploma, con il nome inciso nella neve", p:"Per i bambini, a fine corso. I livelli sono le tracce che si lasciano in pista: dalla prima riga dritta alle due linee sottili di chi scia sulle lamine. Scrivi il nome, scegli la traccia, manda ai nonni.",
     nome:"Il nome", es:"Matilde", scegli:"La traccia di oggi", scarica:"Scarica il diploma", manda:"Manda ai nonni", nota:"Immagine A4 a 300 punti per pollice: si stampa e si appende.", faccio:"Un momento, lo sto incidendo.", fatto:"Fatto. È nei tuoi download.",pronto:"È pronto: tocca di nuovo per mandarlo.",contatto:"Qui il tuo numero o il tuo sito",
     testata:"Diploma di sci", data:"{luogo}, {data}", anteprima:"Anteprima del diploma di {n}, livello {l}",
@@ -1181,7 +1198,7 @@ en:{
     d:[["Day one","You learn to walk","The boots are stiff and feel wrong. They are not. First you walk, then one ski, then two. By the end you glide straight for twenty metres and stop in a snowplough. It sounds like nothing. It is the hardest part of all."],
        ["Day two","You fall","It nearly always goes worse than the first: stiff legs and a head that thinks it has got it. You fall four or five times, mostly standing still. Then, halfway through the morning, you turn left because you decided to."],
        ["Day three","You ski down","First chairlift, first blue from top to bottom. It takes you twenty minutes; soon it will take five. At the bottom you say \u201cagain\u201d. From here on it is just mileage."]],
-    due:"The two tracks alongside: the clean line is {nome}'s, the other belongs to the learner."},
+    due:["The two tracks alongside: the clean line is {nome}'s, the other belongs to the learner.","The two tracks alongside: the clean line is the instructor's, the other belongs to the learner."]},
   dip:{h:"The diploma, with the name pressed into the snow", p:"For children, at the end of the course. The levels are the tracks you leave on the slope: from the first straight line to the two thin cuts of someone who skis on their edges. Type the name, pick the track, send it to the grandparents.",
     nome:"The name", es:"Matilda", scegli:"Today's track", scarica:"Download the diploma", manda:"Send to the grandparents", nota:"A4 image at 300 dots per inch: print it and hang it up.", faccio:"One moment, carving it now.", fatto:"Done. It is in your downloads.",pronto:"Ready: tap again to send it.",contatto:"Your number or website goes here",
     testata:"Ski diploma", data:"{luogo}, {data}", anteprima:"Preview of the diploma for {n}, level {l}",
@@ -1255,7 +1272,7 @@ de:{
     d:[["Erster Tag","Gehen lernen","Die Schuhe sind hart und fühlen sich falsch an. Sind sie nicht. Erst gehen, dann ein Ski, dann zwei. Am Ende gleitest du zwanzig Meter geradeaus und hältst im Pflug an. Klingt nach wenig. Es ist der schwerste Teil von allen."],
        ["Zweiter Tag","Hinfallen","Fast immer läuft er schlechter als der erste: schwere Beine und ein Kopf, der glaubt, er hätte es schon. Man fällt vier- oder fünfmal, meistens im Stehen. Dann, mitten am Vormittag, fährst du nach links, weil du es so willst."],
        ["Dritter Tag","Abfahren","Erster Sessellift, erste blaue von oben bis unten. Du brauchst zwanzig Minuten, bald reichen fünf. Unten sagst du «nochmal». Ab hier zählen nur noch Kilometer."]],
-    due:"Die zwei Spuren daneben: Die saubere Linie ist von {nome}, die andere von dem, der lernt."},
+    due:["Die zwei Spuren daneben: Die saubere Linie ist von {nome}, die andere von dem, der lernt.","Die zwei Spuren daneben: Die saubere Linie ist vom Lehrer, die andere von dem, der lernt."]},
   dip:{h:"Die Urkunde, mit dem Namen im Schnee", p:"Für Kinder, am Ende des Kurses. Die Stufen sind die Spuren, die man auf der Piste hinterlässt: vom ersten geraden Strich bis zu den zwei feinen Linien von jemandem, der auf der Kante fährt. Namen eingeben, Spur wählen, an die Großeltern schicken.",
     nome:"Der Name", es:"Mathilda", scegli:"Die Spur von heute", scarica:"Urkunde herunterladen", manda:"An die Großeltern schicken", nota:"Bild in A4 mit 300 dpi: ausdrucken und aufhängen.", faccio:"Einen Moment, sie wird gerade gezogen.", fatto:"Fertig. Sie liegt in deinen Downloads.",pronto:"Fertig: Tippe noch einmal, um sie zu schicken.",contatto:"Hier steht deine Nummer oder deine Website",
     testata:"Ski-Urkunde", data:"{luogo}, {data}", anteprima:"Vorschau der Urkunde für {n}, Stufe {l}",
@@ -1274,8 +1291,9 @@ de:{
   barra:{wa:"WhatsApp",manda:"Auf WhatsApp senden"}, alt:{lezione:"Ein Skilehrer hält ein Mädchen an der Hand, das den Pflug lernt",discesa:"Der Lehrer vorn, zwei Kinder folgen auf der Piste",cabina:"Eine Gondel mit vollem Skiköcher",bambino:"Ein Kind mit Helm fährt am Seillift hinauf",ritratto:"Im Schwung durch Neuschnee, in oranger Jacke"}, lingua:"Sprache", meteo:{0:"klar",1:"leicht bewölkt",3:"bedeckt",45:"Nebel",51:"leichter Regen",71:"Schnee",75:"starker Schneefall",95:"Gewitter"}, e:"und"
 }};
 
-/* chi insegna snowboard ha le sue parole: arrivano da snowboard.js e sostituiscono quelle dello sci */
-if(SITO.sport==='snowboard'&&window.TAVOLA)(function unisci(a,b){for(var k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])unisci(a[k],b[k]);else a[k]=b[k]}})(TX,window.TAVOLA);
+/* chi insegna snowboard o fondo ha le sue parole: arrivano da snowboard.js o fondo.js e sostituiscono quelle dello sci */
+if(SITO.sport!=='sci'&&window.TAVOLA){(function unisci(a,b){for(var k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k])unisci(a[k],b[k]);else a[k]=b[k]}})(TX,window.TAVOLA);
+  Object.keys(TX).forEach(function(l){var T=TX[l];if(T.se.d0)T.se.d[0][1]=T.se.d0;if(T.se.d2)T.se.d[2][1]=T.se.d2;if(T.prz.x)T.prz.note[2]=T.prz.x[0]})}
 
 /* ————————————————————————————————————————————————————————————————————
    NEVE · la superficie
@@ -1852,7 +1870,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
   var L=window.LINGUA,LOC={it:'it-IT',en:'en-GB',de:'de-DE'},sc=SITO.scuola?1:0,de=document.documentElement;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function prendi(k,l){return k.split('.').reduce(function(o,p){return o==null?o:o[p]},TX[l||L])}
-  function met(l){return TX[l].mestiere[SITO.sport==='snowboard'?'snowboard':'sci'][SITO.scuola?'s':SITO.genere]}
+  function met(l){return (TX[l].mestiere[SITO.sport]||TX[l].mestiere.sci)[SITO.scuola?'s':SITO.genere]}
   function riempi(s,o,l){l=l||L;var m=met(l),b={nome:SITO.breve||SITO.nome,nomec:SITO.nome,luogo:dove1(SITO.luogo,l),inluogo:SITO.inluogo?SITO.inluogo[l]:(l==='it'?/^A/.test(SITO.luogo)?'ad ':'a ':'in ')+dove1(SITO.luogo,l),mestiere:m,Mestiere:m.charAt(0).toUpperCase()+m.slice(1),lei:TX[l].lei[SITO.scuola?'s':SITO.genere],giacca:SITO.giacca.nome[l],lingue:SITO.lingue[l],quota:SITO.quota};
     for(var i=0;i<2;i++)s=s.replace(/\{(\w+)\}/g,function(z,k){return o&&o[k]!==undefined?o[k]:b[k]!==undefined?b[k]:z});return s.replace(/ +([,.])/g,'$1').replace(/ {2,}/g,' ').trim()}
   function dove1(v,l){return v&&typeof v==='object'?v[l||L]:v||''}
@@ -1913,6 +1931,10 @@ function bimbo(x0,l,cx,cy,rot,col,B){
       [[0,-5],[-6,-22],[13,-31],[8,-55],[3,-70],[-15,-70],[31,-59],[-30,-50],[44,-40]],
       [[0,-5],[-16,-16],[1,-26],[-19,-41],[-31,-51],[-43,-33],[-6,-33],[-50,-3],[24,-22]]],
     SCI=[[-34,1,30,-1,-34,1,26,8],[-36,1,28,-3,-36,1,22,9],[-34,0,30,0,-33,5,31,5],[-38,0,34,0,-37,4,35,4]];
+  /* nel fondo il terreno è dolce, non ci sono seggiovie e si va a passo alternato, spinta, pattinato */
+  var FONDO=SITO.sport==='fondo';if(FONDO){PEN=[.012,.065,.12,.19];
+    POSE=[[[0,-5],[-3,-21],[3,-38],[0,-60],[-2,-76],[-17,-43],[17,-41],[-12,-2],[25,-3],[6,-21],[8,-5]],[[-9,-5],[-19,-21],[-2,-37],[-16,-57],[-24,-71],[-36,-50],[13,-39],[-29,-3],[38,-15],[10,-24],[28,-13]],[[0,-5],[-10,-20],[10,-34],[-14,-48],[-25,-59],[-11,-27],[-6,-26],[19,-3],[25,-3],[-5,-20],[5,-5]],[[-8,-5],[-20,-20],[-3,-35],[-18,-54],[-26,-68],[-38,-60],[-8,-64],[-33,-14],[6,-16],[13,-21],[29,-15]]];
+    SCI=[[-36,1,34,-1,-32,2,38,0],[-48,1,30,-2,4,-1,56,-20],[-36,1,34,-1,-32,2,38,0],[-44,2,28,-5,6,-4,54,-27]]}
   var SCURA=SITO.giacca.colore.replace(/^#(..)(..)(..)$/,function(z,r,g,b){return'rgb('+[r,g,b].map(function(v,i){return Math.round(parseInt(v,16)*.78+[16,37,63][i]*.22)}).join(',')+')'});
   var mt={x:.375,v:0,pose:null,sci:null,w:0};
   function pendenza(u){var z=u*4,i=Math.min(3,Math.floor(z)),f=z-i,k=.18;if(f<k&&i>0)return mis(PEN[i-1],PEN[i],.5+f/k*.5);if(f>1-k&&i<3)return mis(PEN[i],PEN[i+1],(f-1+k)/k*.5);return PEN[i]}
@@ -1927,7 +1949,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
     var pali=[.29,.55,.80,.985].map(function(u){return[u*w,mt.y(u)-(mob?46:78)]}),fu='M'+pali.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L'),se='';pali.forEach(function(p){se+='<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'V'+(mt.y(p[0]/w)+2).toFixed(1)+'m-6 -'+((mt.y(p[0]/w)+2-p[1])).toFixed(1)+'h12"/>'});
     [[0,.5],[1,.28],[1,.72],[2,.5]].forEach(function(c){var a=pali[c[0]],b=pali[c[0]+1],x=a[0]+(b[0]-a[0])*c[1],y=a[1]+(b[1]-a[1])*c[1],z=mob?.62:1;se+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v'+14*z+'m'+-8*z+' 0v'+8*z+'h'+15*z+'"/>'});
     s.innerHTML='<defs><linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#eef2f8" stop-opacity=".9"/><stop offset="1" stop-color="#edeff2" stop-opacity="0"/></linearGradient></defs>'+
-      '<g fill="#7f97b6" fill-opacity=".55">'+ab+'</g><g fill="none" stroke="#5e7696" stroke-width="'+(mob?1.4:1.8)+'" stroke-linecap="round"><path d="'+fu+'" stroke-width="1"/>'+se+'</g>'+
+      '<g fill="#7f97b6" fill-opacity=".55">'+ab+'</g><g fill="none" stroke="#5e7696" stroke-width="'+(mob?1.4:1.8)+'" stroke-linecap="round"><path d="'+(FONDO?'':fu)+'" stroke-width="1"/>'+(FONDO?'':se)+'</g>'+
       '<path d="'+riga(0)+'V'+h+'H0Z" fill="url(#nv)"/>'+st+'<path d="'+riga(0)+'" fill="none" stroke="var(--ink)" stroke-width="'+(mob?2.4:3)+'"/>'+
       LIV.map(function(l,j){return'<path class="z" data-z="'+j+'" d="'+riga(0,j/4+.012,(j+1)/4-.012)+'" fill="none" stroke="'+COL[j]+'" stroke-width="'+(mob?7:9)+'" stroke-linecap="round"/>'}).join('')+'<g id="fig"></g>';
     figura();zonaSu()}
@@ -1936,7 +1958,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
     g.setAttribute('transform','translate('+x.toFixed(1)+' '+(y-1).toFixed(1)+') scale('+f+')');
     g.innerHTML='<g transform="rotate('+an.toFixed(1)+')" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
       (nb?l([[-27,-3],[-22,0],[22,0],[27,-3]],5,'var(--ink)'):l([[s[4]-5,s[5]-5],[s[4],s[5]],[s[6],s[7]]],3.4,'#5e7696')+l([[s[0]-5,s[1]-5],[s[0],s[1]],[s[2],s[3]]],3.8,'var(--ink)')+l([p[5],p[7]],1.7,'var(--ink)')+l([p[6],p[8]],1.7,'#5e7696'))+'</g>'+
-      '<g transform="rotate('+(an*.35).toFixed(1)+')" fill="none" stroke-linecap="round" stroke-linejoin="round">'+l([[p[0][0]+4,p[0][1]],[p[1][0]+5,p[1][1]],[p[2][0]+2,p[2][1]]],9,'#29415f')+l([p[3],p[6]],7.5,SCURA)+l([p[0],p[1],p[2]],9.5,'var(--ink)')+l([p[2],p[3]],16,'var(--giacca)')+l([p[3],p[5]],8,'var(--giacca)')+
+      '<g transform="rotate('+(an*.35).toFixed(1)+')" fill="none" stroke-linecap="round" stroke-linejoin="round">'+l([[p[0][0]+4,p[0][1]],[p[1][0]+5,p[1][1]],[p[2][0]+2,p[2][1]]].map(function(d,i){return p[9]?[p[10],p[9],p[2]][i]:d}),9,'#29415f')+l([p[3],p[6]],7.5,SCURA)+l([p[0],p[1],p[2]],9.5,'var(--ink)')+l([p[2],p[3]],16,'var(--giacca)')+l([p[3],p[5]],8,'var(--giacca)')+
       '<circle cx="'+p[4][0].toFixed(1)+'" cy="'+p[4][1].toFixed(1)+'" r="8.6" fill="var(--ink)"/>'+l([[p[4][0]-8,p[4][1]+.5],[p[4][0]-2.5,p[4][1]+.5]],4.4,'#fff')+'</g>'}
   function zonaSu(){var i=LIV.indexOf(S.liv);$$('#monte .z').forEach(function(z,j){z.style.opacity=j===i?1:0;z.style.transition='opacity .3s'})}
   var mraf=0;function scivola(){if(mraf)return;var t0=performance.now();mraf=requestAnimationFrame(function f(n){var dt=Math.min(.04,(n-t0)/1000);t0=n;var i=LIV.indexOf(S.liv),me=mt.tira!==undefined?mt.tira:(i+.5)/4,fer=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2006,7 +2028,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
     setE=contatore($('#pEta'),function(){return t(S.n>1||S.chi==='famiglia'?'lez.etaP':'lez.eta')},S.eta,3,14,function(v){S.eta=v;tocca();esito()});
     contatore($('#pGiorni'),function(v){return t(v===1?'lez.giorno':'lez.giorni')},S.giorni,1,7,function(v){S.giorni=v;tocca();calendario();esito()});
     setO=contatore($('#pOre'),function(v){return t(v===1?'lez.ora':'lez.ore')},S.ore,1,4,function(v){S.ore=v;tocca();fasce();esito()});
-    gruppo($('#zone'),LIV.map(function(l){return[l]}),S.liv,function(v){S.liv=v;tocca();livello();esito()},function(v){var i=LIV.indexOf(v[0]);return'<b style="background:'+(i?COL[i]:'#fff;box-shadow:inset 0 0 0 3px #8ea3c0')+'"></b>'+esc(t('lez.liv.'+v[0]))+'<small>'+Math.round(PEN[i]*100)+'%</small>'});
+    gruppo($('#zone'),LIV.map(function(l){return[l]}),S.liv,function(v){S.liv=v;tocca();livello();esito()},function(v){var i=LIV.indexOf(v[0]);return'<b style="background:'+(i?COL[i]:'#fff;box-shadow:inset 0 0 0 3px #8ea3c0')+'"></b><span>'+esc(t('lez.liv.'+v[0]))+'</span>'+(FONDO?'':'<small>'+Math.round(PEN[i]*100)+'%</small>')});
     chi();fasce();calendario();livello();esito()}
   function chi(){$('#pEta').hidden=!(S.chi==='bambino'||S.chi==='famiglia');setE(S.eta);$('#doveQ').textContent=t('lez.dove.'+S.chi);livello()}
   function fasce(){gruppo($('#fasce'),Object.keys(DA).map(function(k){return[k]}),S.fascia,function(v){S.fascia=v;tocca();esito()},function(v){var a=Math.min(DA[v[0]],16-S.ore);return'<b>'+esc(t('lez.fa.'+v[0]))+'</b><span>'+ora(a)+'\u2013'+ora(a+S.ore)+'</span><small>'+esc(t('lez.faP.'+v[0]))+'</small>'})}
@@ -2076,7 +2098,7 @@ function bimbo(x0,l,cx,cy,rot,col,B){
 
   /* foto: due misure, sotto la piega si caricano dopo */
   $$('[data-foto]').forEach(function(i){var f=SITO.foto[i.dataset.foto];i.width=f.w;i.height=f.h;i.loading='lazy';i.decoding='async';i.srcset='foto/'+f.f+'-900.webp 900w, foto/'+f.f+'-'+f.w+'.webp '+f.w+'w';i.sizes=i.closest('.alta')?'(min-width:760px) 32vw, 100vw':i.closest('.piena')||i.closest('.chie')?'100vw':'(min-width:760px) 66vw, 100vw';i.src='foto/'+f.f+'-900.webp';i.addEventListener('load',Pista.ricalcola)});
-  de.style.setProperty('--giacca',SITO.giacca.colore);
+  de.style.setProperty('--giacca',SITO.giacca.colore);de.dataset.sport=SITO.sport;
   $('#gatto').onclick=function(){Pista.gatto()};
   addEventListener('resize',function(){monte();curvaPiano()});
 
