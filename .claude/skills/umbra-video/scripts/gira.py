@@ -19,6 +19,8 @@ Campi in più: "larga" 390, "alta" 844, "scala" 1.6, "fps" 30, "lingua" "it-IT",
 "nomi" {"Nome vero":"Nome inventato"}, "dito" false per non mostrarlo, "avvio" secondi di pagina prima del primo fotogramma (1.5).
 """
 import sys,os,json,asyncio,io,math,time,threading,functools,http.server,socketserver,shutil
+import signal
+if hasattr(signal,'SIGPIPE'):signal.signal(signal.SIGPIPE,signal.SIG_DFL)
 from playwright.async_api import async_playwright
 
 def radice():

@@ -17,6 +17,8 @@ titoli: | va a capo, *…* in corsivo argento. camera: [secondo, ingrandimento, 
 "stile":"pieno" toglie telefono e testi: resta la pagina a tutto schermo, per il video da mandare al titolare ("firma": riga in fondo).
 """
 import sys,os,json,asyncio,io,subprocess,threading,http.server,socketserver,time
+import signal
+if hasattr(signal,'SIGPIPE'):signal.signal(signal.SIGPIPE,signal.SIG_DFL)
 from playwright.async_api import async_playwright
 Q=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));A=os.path.join(Q,'assets')
 class H(http.server.SimpleHTTPRequestHandler):

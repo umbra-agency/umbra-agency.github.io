@@ -18,6 +18,8 @@
  "fine":11.1}                            la scheda finale: colpo basso e campane
 """
 import numpy as np, wave, sys, json
+import signal
+if hasattr(signal,'SIGPIPE'):signal.signal(signal.SIGPIPE,signal.SIG_DFL)
 SR=44100
 rng=np.random.default_rng(7)
 N={'F2':87.31,'G2':98.0,'A2':110.0,'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.0,'A3':220.0,'B3':246.94,'C4':261.63,'D4':293.66,'E4':329.63,'G4':392.0,'A4':440.0,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,'G5':783.99,'A5':880.0}
