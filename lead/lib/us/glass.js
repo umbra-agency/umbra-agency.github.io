@@ -22,10 +22,10 @@ var G=[];if(!soon)G.push({id:'d',t:'Which '+(g.from<16?'day?':'night?'),tipo:'da
 G.push({id:'n',t:'How many of you?',tipo:'num',min:1,max:g.max||12,val:g.n||2});if(g.areas)G.push({id:'a',t:g.askA||'Where?',op:g.areas.map(function(v){return{v:v,t:v}}),val:g.areas[0]});
 G.push({id:'f',t:g.ask||'First round, already poured?',s:'Pick up to three. We’ll have them moving when you sit down.',tipo:'piu',max:3,op:PO.map(function(p){return{v:p.n,t:p.n,i:'<i class="dot" style="background:'+p.c+'"></i>',p:p.p?'$'+p.p:''}}),val:[PO[0].n]});
 P=B.passi($('ps'),{gruppi:G,on:function(){if(!P)return;if(!P.st.d&&!soon)P.st.d=B.iso(sum);if(m)m.agg();head()}});
-function head(){var q=P.st;$('sum').innerHTML=soon?W.cap(W.w(q.n))+' on the <em>opening list</em>.':W.cap(W.w(q.n))+' of you, '+B.data(q.d)+', <em>'+W.short(q.h)+'</em>.'}
-m=W.msg($('mg'),{sub:soon?'Opening list':(g.sub||'At the bar'),subject:function(){var q=P.st;return soon?'Opening list, '+q.n:'Seats for '+q.n+', '+B.data(q.d)+' at '+W.short(q.h)},text:function(){var q=P.st,f=q.f.map(function(x){var y=PO.filter(function(p){return p.n===x})[0]||{};return y.a||('a '+x)});
-  return soon?'Hi '+W.hi+'! Please put us on the opening list, '+W.w(q.n)+' of us'+(q.a?', '+W.lo(q.a):'')+'.'+(f.length?'\n\nWe already know the first round: '+W.and(f)+'.':'')+'\n\nText us when the doors open?'
-   :'Hi '+W.hi+'! '+W.cap(W.w(q.n))+' of us on '+B.data(q.d)+' at '+W.short(q.h)+(q.a?', '+W.lo(q.a):'')+'.'+(f.length?'\n\nFirst round: '+W.and(f)+'.':'')+'\n\nCan you hold it for us?'}});head();
+function head(){var q=P.st;$('sum').innerHTML=soon?(q.n<2?'You':W.cap(W.w(q.n)))+' on the <em>opening list</em>.':(q.n<2?'Just you':W.cap(W.w(q.n))+' of you')+', '+B.data(q.d)+', <em>'+W.short(q.h)+'</em>.'}
+m=W.msg($('mg'),{sub:soon?'Opening list':(g.sub||'At the bar'),subject:function(){var q=P.st;return soon?'Opening list, '+q.n:'Seats for '+q.n+', '+B.data(q.d)+' at '+W.short(q.h)},text:function(){var q=P.st,f=q.f.map(function(x){var y=PO.filter(function(p){return p.n===x})[0]||{};var l=/^[A-ZÀ-Þ][^A-Z]*$/.test(x)?x.toLowerCase():x;return y.a||((/^[aeiou0-9]/i.test(l)&&!/^\d/.test(l)?'an ':'a ')+l)}),me=q.n<2;
+  return soon?'Hi '+W.hi+'! Please put '+(me?'me on the opening list':'us on the opening list, '+W.w(q.n)+' of us')+(q.a?', '+W.lo(q.a):'')+'.'+(f.length?'\n\n'+(me?'I':'We')+' already know the first '+(g.fr?'glass':me?'one':'round')+': '+W.and(f)+'.':'')+'\n\nText '+(me?'me':'us')+' when the doors open?'
+   :'Hi '+W.hi+'! '+(me?'Just me':W.cap(W.w(q.n))+' of us')+' on '+B.data(q.d)+' at '+W.short(q.h)+(q.a?', '+W.lo(q.a):'')+'.'+(f.length?'\n\n'+(g.fr||'First '+(me?'one':'round'))+': '+W.and(f)+'.':'')+'\n\nCan you hold it for '+(me?'me':'us')+'?'}});head();
 
 /* ---------- words on the wall ---------- */
 var bg=$('bg'),bx=bg.getContext('2d'),BW=0,BH=0,SC=1,slide=0,U3=null,dirty=true;
