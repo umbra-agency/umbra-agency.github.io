@@ -8,7 +8,10 @@
  function ln(d){var L=218.3165+13.17639648*d,D=(297.8502+12.19074912*d)*R,M=(357.5291+.98560028*d)*R,m=(134.9634+13.06499295*d)*R,F=(93.2721+13.2293502*d)*R;
   var l=L+6.2888*S(m)+1.274*S(2*D-m)+.6583*S(2*D)+.2136*S(2*m)-.1851*S(M)-.1143*S(2*F)+.0588*S(2*D-2*m)+.0572*S(2*D-M-m)+.0533*S(2*D+m)+.0459*S(2*D-M)+.041*S(m-M)-.0347*S(D)-.0304*S(M+m);
   var b=5.1282*S(F)+.2806*S(m+F)+.2777*S(m-F)+.1732*S(2*D-F)+.0554*S(2*D+F-m)+.0463*S(2*D-F-m)+.0326*S(2*D+F);return eq(l*R,b*R)}
- window.CIELO={fai:function(la,lo){la*=R;
+ window.CIELO={fai:function(la,lo,tz){la*=R;
+  /* tz ("America/New_York"): fuso di quel posto. Senza, vale l'ora italiana */
+  var DF=tz&&new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+  function fz(u){var p={};DF.formatToParts(new Date(u)).forEach(function(x){p[x.type]=+x.value});return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(u/6e4)*6e4)/9e5)/4}
   function oriz(q,d,par){var H=(280.46062+360.98564737*d+lo)*R-q.ra,al=Math.asin(S(la)*S(q.de)+C(la)*C(q.de)*C(H)),az=Math.atan2(S(H),C(H)*S(la)-Math.tan(q.de)*C(la))/R+180;return {az:(az+360)%360,al:al/R-par*C(al)}}
   var X={sole:function(t){var d=gg(+t);return oriz(sl(d),d,0)},luna:function(t){var d=gg(+t);return oriz(ln(d),d,.95)},
    /* quanta luna è illuminata, e se cresce */
@@ -20,8 +23,8 @@
     var fine=t0+20*36e5;o.oro=cerca(function(t){return X.sole(t).al-6},t0,fine);o.giu=cerca(function(t){return X.sole(t).al+.83},t0,fine);o.blu=cerca(function(t){return X.sole(t).al+6},t0,fine);o.buio=cerca(function(t){return X.sole(t).al+12},t0,fine);
     o.sorge=cerca(function(t){return X.luna(t).al+.83},t0,fine,1);o.cala=cerca(function(t){return X.luna(t).al+.83},t0,fine);
     o.passa=function(az){return cerca(function(t){var g=X.luna(t).az-az;return g>180?g-360:g<-180?g+360:g},t0+3*36e5,fine,1)};return o},
-   roma:function(y,m,d,h,mi){var u=Date.UTC(y,m-1,d,h,mi);return u-X.fuso(u-36e5)*36e5},
+   roma:function(y,m,d,h,mi){var u=Date.UTC(y,m-1,d,h,mi);if(DF)return u-fz(u-fz(u)*36e5)*36e5;return u-X.fuso(u-36e5)*36e5},
    /* ora legale: dall'ultima domenica di marzo all'ultima di ottobre, all'una UTC */
-   fuso:function(u){var y=new Date(u).getUTCFullYear();function ud(m){var x=new Date(Date.UTC(y,m+1,0,1));x.setUTCDate(x.getUTCDate()-x.getUTCDay());return +x}return u>=ud(2)&&u<ud(9)?2:1},
+   fuso:function(u){if(DF)return fz(u);var y=new Date(u).getUTCFullYear();function ud(m){var x=new Date(Date.UTC(y,m+1,0,1));x.setUTCDate(x.getUTCDate()-x.getUTCDay());return +x}return u>=ud(2)&&u<ud(9)?2:1},
    ora:function(t){var x=new Date(Math.round(t/6e4)*6e4+X.fuso(t)*36e5);return x.getUTCHours()+':'+('0'+x.getUTCMinutes()).slice(-2)}};return X}}
 })();
