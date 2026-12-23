@@ -48,7 +48,9 @@ function piu(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 function pasqua(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=Math.floor((h+l-7*m+114)/31),o=(h+l-7*m+114)%31;return new Date(y,n-1,o+1,12)}
 /* le feste degli americani si aggiungono alle nostre */
 function feUSA(d){var m=d.getMonth(),g=d.getDate(),w=d.getDay();return m===6&&g===4||m===4&&w===1&&g>24||m===8&&w===1&&g<8||m===10&&w===4&&g>21&&g<29||m===10&&w===5&&g>22&&g<30}
-function festa(d){var k=(d.getMonth()+1)+'-'+d.getDate();return EN&&feUSA(d)||d.getDay()===0||d.getDay()===6||['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'].indexOf(k)>=0||iso(piu(pasqua(d.getFullYear()),1))===iso(d)}
+/* in viaggio: quei giorni non si lavora e non si consegna */
+var VIA=['2027-01-22','2027-01-26'];
+function festa(d){var k=(d.getMonth()+1)+'-'+d.getDate();return iso(d)>=VIA[0]&&iso(d)<=VIA[1]||EN&&feUSA(d)||d.getDay()===0||d.getDay()===6||['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'].indexOf(k)>=0||iso(piu(pasqua(d.getFullYear()),1))===iso(d)}
 function va(d,n){var s=n<0?-1:1,x=new Date(d);n=Math.abs(n);while(n>0){x=piu(x,s);if(!festa(x))n--}return x}
 var GS=EN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],ME=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function n1(d){return d.getDate()===1?'1°':d.getDate()}

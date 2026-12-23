@@ -8,7 +8,9 @@ function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+
 function da(s){if(!s)return null;var p=s.slice(0,10).split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
 function piu(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 function pasqua(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=Math.floor((h+l-7*m+114)/31),o=(h+l-7*m+114)%31;return new Date(y,n-1,o+1,12)}
-function festa(d){var k=(d.getMonth()+1)+'-'+d.getDate();return d.getDay()===0||d.getDay()===6||['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'].indexOf(k)>=0||iso(piu(pasqua(d.getFullYear()),1))===iso(d)}
+/* in viaggio: quei giorni non si lavora e non si consegna */
+var VIA=['2027-01-22','2027-01-26'];
+function festa(d){var k=(d.getMonth()+1)+'-'+d.getDate();return iso(d)>=VIA[0]&&iso(d)<=VIA[1]||d.getDay()===0||d.getDay()===6||['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'].indexOf(k)>=0||iso(piu(pasqua(d.getFullYear()),1))===iso(d)}
 function lavora(d,n){var x=new Date(d);while(n>0){x=piu(x,1);if(!festa(x))n--}return x}
 var GS=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],ME=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function g(d,anno){return d?GS[d.getDay()]+' '+(d.getDate()===1?'1°':d.getDate())+' '+ME[d.getMonth()]+(anno?' '+d.getFullYear():''):''}
@@ -84,7 +86,7 @@ function controlli(){var L=[],no=function(t){L.push([1,t])},ok=function(t){L.pus
  if(S.G.zona&&S.pg.gr&&!S.zona)no('C’è l’esclusiva di zona ma manca la zona.');
  var lu=fogli.filter(function(o){return o.classList.contains('no')}).length;if(lu)no(lu===1?'Una pagina ha troppo testo: è quella bordata di arancio.':lu+' pagine hanno troppo testo: sono quelle bordate di arancio.');else ok(fogli.length+' pagine, il testo ci sta.');
  var esp=(S.G.data&&S.pg.gr?+S.max:0),ac=acc(S[S.co].p);$('esp').innerHTML='<b>Quanto rischi tu:</b> '+eu(ac)+' di acconto da rendere'+(esp?', '+eu(esp)+' di penale':'')+(S.G.fermo?', una quota mensile':'')+(S.G.trenta?', e con i trenta giorni tutto l’incassato, '+eu(S[S.co].p):'')+'.';
- var on=dataOnline();$('cal').innerHTML=on?'Con la conferma '+g(en)+' e i materiali in due giorni lavorativi, si consegna entro <b>'+g(on)+'</b>. Le feste sono già tolte.':'';
+ var on=dataOnline();$('cal').innerHTML=on?'Con la conferma '+g(en)+' e i materiali in due giorni lavorativi, si consegna entro <b>'+g(on)+'</b>. Le feste e i giorni del viaggio (22–26 gennaio) sono già tolti.':'';
  $('con').innerHTML=L.sort(function(x,y){return y[0]-x[0]}).map(function(l){return '<p class="'+(l[0]?'no':'')+'"><i></i><span>'+esc(l[1])+'</span></p>'}).join('');$('msg').value=messaggio();$('apr').hidden=$('npg').hidden=S.mm==='f';
  var n=L.filter(function(l){return l[0]}).length;$('z7').textContent=n?(n===1?'una cosa da sistemare':n+' cose da sistemare'):'tutto a posto';
  $('z1').textContent=S.cl.n||'';$('z2').textContent=pl(eu(S.A.p)+' o '+eu(S.B.p));$('z3').textContent=S.v.length+' voci';$('z4').textContent=S.gg+' giorni, acconto '+S.ac+'%';$('z5').textContent=Object.keys(S.G).filter(function(k){return S.G[k]}).length+' su '+Object.keys(GAR).length;$('z6').textContent=slot().join(' o ')}
