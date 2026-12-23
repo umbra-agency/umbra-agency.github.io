@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Umbra · Preventivi A/B</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(f/s.ttf);font-display:block}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(f/i.ttf);font-display:block}
+@font-face{font-family:Archivo;src:url(f/a4.ttf);font-weight:400;font-display:block}
+@font-face{font-family:Archivo;src:url(f/a6.ttf);font-weight:640;font-display:block}
+@font-face{font-family:"Plex Mono";src:url(f/m.ttf);font-weight:500;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#0b0b0d;color:#e4e6e9;font:400 17px/1.45 Archivo,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1040px){.app{grid-template-columns:470px minmax(0,1fr)}.col{height:100vh;overflow:auto}.tabs{display:none!important}.vis{border-left:1px solid #25272c}}
+.col{padding:22px 20px 130px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h1{font:italic 400 31px/1 "Instrument Serif",serif;color:#fff}.top span{color:#8d9199;font-size:15px}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pre button,.seg button,.ghost{border:1px solid #34373e;background:#15161a;border-radius:11px;min-height:52px;padding:9px 13px;text-align:left;line-height:1.25;font-size:16px}
+.pre button.on,.seg button.on{background:#fff;border-color:#fff;color:#0b0b0d}
+.seg{display:flex;gap:7px;flex-wrap:wrap}.seg button{flex:1 0 auto;text-align:center;min-height:46px}
+details{border-top:1px solid #25272c;margin-top:0}details:last-of-type{border-bottom:1px solid #25272c}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:62px;cursor:pointer;font:400 25px/1.1 "Instrument Serif",serif;color:#fff}
+summary::-webkit-details-marker{display:none}summary small{font:400 15px/1.3 Archivo,sans-serif;color:#8d9199;text-align:right;max-width:58%}
+.in{display:grid;gap:14px;padding:4px 0 24px}
+.f{display:grid;gap:6px;min-width:0}.f>span{font-size:15px;color:#b4b8bf}
+.f input,.f textarea,.f select{width:100%;min-width:0;background:#15161a;border:1px solid #34373e;border-radius:10px;padding:11px 13px;min-height:48px;font-size:17px;line-height:1.4;color:#fff;color-scheme:dark}
+.f textarea{resize:vertical;min-height:88px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.box{border:1px solid #2b2d33;border-radius:13px;padding:14px;display:grid;gap:12px}
+.box>b{font-size:17px;color:#fff;font-weight:640}
+.vo{display:grid;gap:8px;border-top:1px solid #25272c;padding-top:14px}.vo:first-child{border:0;padding-top:0}
+.vo .g{display:grid;grid-template-columns:auto 1fr 88px 40px;gap:7px;align-items:center}
+.vo .g>button{min-height:46px;border:1px solid #34373e;background:#15161a;border-radius:9px;padding:0 10px;font-size:15px}.vo .g>button.b{background:#e4e6e9;color:#0b0b0d}
+.vo input,.vo textarea{width:100%;min-width:0;background:#15161a;border:1px solid #34373e;border-radius:9px;padding:10px 12px;min-height:46px;color:#fff;font-size:17px}.vo textarea{min-height:74px;resize:vertical;line-height:1.38}
+.ga{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:11px 0;border-top:1px solid #25272c;cursor:pointer}.ga:first-child{border:0}
+.ga input{width:22px;height:22px;accent-color:#fff;margin-top:1px}.ga b{font-weight:640;color:#fff}.ga span{grid-column:2;font-size:15.5px;color:#b4b8bf;line-height:1.35}
+.nota{font-size:15.5px;color:#b4b8bf;line-height:1.42}.nota b{color:#fff;font-weight:640}
+.ghost{text-align:center}
+.con{display:grid;gap:9px}.con p{display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:16px;line-height:1.38}.con i{width:12px;height:12px;border-radius:50%;margin:6px 0 0 4px;background:#53c08a}.con .no i{background:#ff7a59}.con .no{color:#fff}
+.bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:rgba(11,11,13,.94);border-top:1px solid #2b2d33;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.bar button{min-height:52px;border-radius:12px;border:1px solid #34373e;background:#15161a;padding:0 16px;font-size:17px;flex:1 1 auto;white-space:nowrap}.bar .p{background:#fff;color:#0b0b0d;border-color:#fff;font-weight:640}
+.tabs{display:contents}
+@media(min-width:1040px){.bar{right:auto;width:470px}}
+.vis{padding:22px 16px 140px;background:#1b1c20;min-width:0}
+@media(max-width:1039px){body[data-v="c"] .vis{position:absolute;left:-9999px;width:100vw}body[data-v="v"] .mod{display:none}}
+.fogli{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:18px;justify-items:center}
+.fo{position:relative;overflow:hidden;background:#fff;border-radius:3px}
+.fo .pg{transform-origin:0 0}
+.fo.no{outline:3px solid #ff7a59}
+/* ---- il foglio A5, stessa veste dei preventivi del 23/12 ---- */
+.pg{width:148mm;height:210mm;position:relative;overflow:hidden;padding:0 13mm;background:#fff;font:400 10.4pt/1.38 Archivo,sans-serif;color:#2b2d33;font-variant-ligatures:none;font-kerning:none;text-align:left}
+.pg h1,.pg h2,.pg h3,.pg .pr,.pg .um{font-kerning:normal}
+.pg b{font-weight:640;color:#0b0b0d}.pg a{color:inherit;text-decoration:none}.pg i{font-style:normal}
+.hd{display:flex;justify-content:space-between;align-items:center;height:19.8mm;padding-top:8.2mm;border-bottom:.3mm solid #d9dbdf}
+.um{display:inline-flex;align-items:center;gap:2.1mm;font:italic 400 15pt/1 "Instrument Serif",serif;color:#0b0b0d}.um svg{width:3.5mm;height:3.5mm;display:block}
+.hd>span{font:500 7.2pt/1 "Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#666a73}
+.k{font:500 7.6pt/1.3 "Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;color:#666a73}.pg>.k{margin-top:8.4mm}
+.pg h2{font:400 26pt/1.09 "Instrument Serif",serif;color:#0b0b0d;margin:2.3mm 0 5.2mm}.pg h2 i,.cv h1 i{font-style:italic}
+.ft{position:absolute;left:13mm;right:13mm;bottom:5.7mm;display:flex;justify-content:space-between;font:500 6.8pt/1 "Plex Mono",monospace;letter-spacing:.08em;color:#8d9199}
+.lead{font-size:10.7pt;line-height:1.43;margin:-1.2mm 0 3.6mm}.nt{font-size:9.3pt;line-height:1.42;color:#53575f;margin-top:3.6mm}
+.rw>div{display:grid;grid-template-columns:1fr auto;gap:0 4mm;padding:2.55mm 0;border-bottom:.3mm solid #dcdee2}.rw>div:first-child{padding-top:0}.rw em{font-style:normal;font-weight:640;color:#0b0b0d;white-space:nowrap;text-align:right}.rw span{grid-column:1/3}
+.pls{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm}
+.pl{border:.3mm solid #cfd2d7;border-radius:3.2mm;padding:4.3mm 4.3mm 4mm;display:flex;flex-direction:column}
+.pl h3{font:400 15pt/1.1 "Instrument Serif",serif;color:#0b0b0d;margin-top:1.7mm}.pl .pr{font:400 31pt/1 "Instrument Serif",serif;color:#0b0b0d;margin-top:1.5mm}.pl .cn{font-size:10pt;margin-top:1.1mm;line-height:1.3}
+.pl .ul{margin-top:3.5mm;border-top:.3mm solid #dcdee2;flex:1}.pl .li{position:relative;padding:1.85mm 0 1.85mm 3.9mm;border-bottom:.3mm solid #e6e8eb;font-size:9.9pt;line-height:1.32}.pl .li:last-child{border-bottom:0}
+.pl .li i{position:absolute;left:.2mm;top:3.35mm;width:1.5mm;height:1.5mm;border-radius:50%;background:#0b0b0d}.pl .li.n{color:#8d9199}.pl .li.n i{background:none;border:.3mm solid #8d9199}
+.pl .ac{font-size:10pt;margin-top:3mm;line-height:1.46}
+.pl.bk{background:#0b0b0d;border-color:#0b0b0d;color:#e4e6e9}.pl.bk h3,.pl.bk .pr,.pl.bk b{color:#fff}.pl.bk .k{color:#b9bcc2}.pl.bk .ul{border-color:#43454a}.pl.bk .li{border-color:#303237}.pl.bk .li i{background:#e4e6e9}.pl.bk .li.n i{background:none;border-color:#8d9199}
+.bx,.bq{border-radius:3.2mm;padding:4.2mm 4.6mm;margin-top:4.4mm;font-size:10.5pt;line-height:1.42;background:#f1f2f4}.bx .k{margin-bottom:1.9mm}.bx p+p{margin-top:1.5mm}
+.cta{background:#0b0b0d;border-radius:3.2mm;padding:4.5mm 5mm 4.7mm;color:#e4e6e9;margin-top:4.4mm}.cta h3{font:400 17pt/1.12 "Instrument Serif",serif;color:#fff}.cta p{font-size:10.3pt;margin-top:1.3mm}.cta a,.cta b{color:#fff;font-weight:640}
+.cp>div{display:grid;grid-template-columns:7mm 1fr auto;padding:2.5mm 0;border-bottom:.3mm solid #dcdee2}.cp>div:first-child{padding-top:0}.cp .n{font:italic 400 15pt/1 "Instrument Serif",serif;color:#8d9199}.cp b{grid-column:2;font-size:10.1pt}.cp p{grid-column:2;font-size:10.1pt;line-height:1.36;padding-right:9mm}.cp em{grid-column:3;grid-row:1;font-style:normal;font-weight:640;color:#0b0b0d;white-space:nowrap;padding-left:4mm;font-size:10.1pt;text-align:right}.cp>div.t{padding:2.3mm 0}
+.tg{font:500 6.9pt/1 "Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#666a73;border:.25mm solid #b9bcc3;border-radius:1mm;padding:.5mm 1.2mm;margin-left:1.4mm;white-space:nowrap;position:relative;top:-.3mm;display:inline-block}.tg.b{color:#fff;background:#0b0b0d;border-color:#0b0b0d}
+.ch>div{display:grid;grid-template-columns:32mm 1fr;gap:0 3mm;padding:2.7mm 0;border-bottom:.3mm solid #dcdee2}.ch>div:first-child{border-top:.3mm solid #dcdee2}.ch b{display:block;line-height:1.3}.ch small{display:block;font:500 6.9pt/1.35 "Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:#666a73;margin-top:1.1mm}.ch p{font-size:10.3pt;line-height:1.4}
+.ck>div{display:grid;grid-template-columns:7mm 1fr;padding:1.15mm 0;font-size:10.5pt;line-height:1.38}.ck i{width:4.6mm;height:4.6mm;border-radius:50%;border:.35mm solid #2b2d33;font:500 7.4pt/3.9mm "Plex Mono",monospace;text-align:center}
+.gr>div{display:grid;grid-template-columns:9.5mm 1fr;padding:3.1mm 0 3.2mm;border-bottom:.3mm solid #dcdee2}.gr>div:first-child{padding-top:.4mm}.gr .n{font:italic 400 21pt/1 "Instrument Serif",serif;color:#8d9199;margin-top:-.6mm}.gr h4{font:640 10.9pt/1.3 Archivo,sans-serif;color:#0b0b0d}.gr p{font-size:10.25pt;line-height:1.4;margin-top:.7mm}
+.al2{margin-top:2mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm}.al2>div{border-radius:2.2mm;padding:2.3mm 2.8mm 2.5mm;background:#f1f2f4}.al2>div:last-child{background:none;border:.3mm solid #d4d7dc}.al2 span{display:block;font:500 6.7pt/1.1 "Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#666a73;margin-bottom:1.1mm}.gr .al2 p{margin:0;font-size:9.85pt;line-height:1.36;color:#0b0b0d}
+.cv{background:#08080a;color:#c9ccd1}.cv .fi{position:absolute;inset:0;width:100%;height:100%;display:block}.cv .um{position:absolute;left:13mm;top:12.6mm;color:#fff;font-size:17pt;gap:2.4mm}.cv .um svg{width:3.9mm;height:3.9mm}
+.cv .cb{position:absolute;left:13mm;right:13mm;bottom:11.6mm}.cv .k{color:#9a9ea6}.cv h1{font:400 41pt/1.03 "Instrument Serif",serif;color:#fff;margin-top:2.6mm}.cv h1 i{color:#d9dbdf}.cv .in5{font-size:11pt;line-height:1.46;margin-top:5.4mm;max-width:104mm}
+.cv .cg{display:grid;grid-template-columns:61mm 61mm;border-top:.3mm solid #3a3b3f;margin-top:7.6mm}.cv .cg>div{padding:4.4mm 4mm 5.4mm 0;border-bottom:.3mm solid #3a3b3f}.cv .cg>div:nth-child(even){padding-left:4mm;padding-right:0;border-left:.3mm solid #3a3b3f}.cv .cg p{font-size:10.8pt;line-height:1.4;color:#fff;margin-top:2mm}
+.cv .who{display:grid;grid-template-columns:72mm 1fr;margin-top:6.4mm;font-size:8.3pt;line-height:1.52;color:#9a9ea6}.cv .who b{display:block;color:#fff;font-size:8.5pt}
+</style>
+</head>
+<body data-v="c">
+<div class="app">
+<main class="col mod" id="mod">
+  <div class="top"><h1>Preventivi</h1><span id="sal">si salva da solo, qui</span></div>
+  <div class="pre" id="pre"></div>
+  <div style="height:18px"></div>
+  <details open><summary>Il cliente<small id="z1"></small></summary><div class="in">
+    <label class="f"><span>Nome dell’attività</span><input data-k="cl.n" autocomplete="off" placeholder="Forno Rossi"></label>
+    <div class="r2"><label class="f"><span>Chi lo legge</span><input data-k="cl.r" autocomplete="off" placeholder="Anna"></label><label class="f"><span>Città</span><input data-k="cl.d" autocomplete="off" placeholder="Padova"></label></div>
+    <div class="f"><span>Come gli parliamo</span><div class="seg" data-s="fo"><button type="button" data-v="0">Lei</button><button type="button" data-v="1">Tu</button><button type="button" data-v="2">Voi</button></div></div>
+    <div class="r2"><label class="f"><span>Numero</span><input data-k="num" autocomplete="off"></label><label class="f"><span>Data</span><input type="date" data-k="data"></label></div>
+    <label class="f"><span>Copertina, prima riga</span><input data-k="h1"></label><label class="f"><span>Copertina, seconda riga in corsivo</span><input data-k="h2"></label>
+    <label class="f"><span>Cosa facciamo, in una frase</span><textarea data-k="fr"></textarea></label></div></details>
+  <details open><summary>Le due proposte<small id="z2"></small></summary><div class="in">
+    <div class="f"><span>Quale consigliamo</span><div class="seg" data-s="co"><button type="button" data-v="A">La A</button><button type="button" data-v="B">La B</button></div></div>
+    <div class="box"><b>Proposta A</b><label class="f"><span>Come si chiama</span><input data-k="A.t"></label><div class="r3"><label class="f"><span>Una volta €</span><input type="number" inputmode="numeric" data-k="A.p"></label><label class="f"><span>Al mese €</span><input type="number" inputmode="numeric" data-k="A.m"></label><label class="f"><span>Mesi gratis</span><input type="number" inputmode="numeric" data-k="A.x"></label></div><label class="f"><span>Cosa c’è dentro. Una riga per voce, con il meno davanti se manca</span><textarea data-k="A.i" rows="6"></textarea></label></div>
+    <div class="box"><b>Proposta B</b><label class="f"><span>Come si chiama</span><input data-k="B.t"></label><div class="r3"><label class="f"><span>Una volta €</span><input type="number" inputmode="numeric" data-k="B.p"></label><label class="f"><span>Al mese €</span><input type="number" inputmode="numeric" data-k="B.m"></label><label class="f"><span>Mesi gratis</span><input type="number" inputmode="numeric" data-k="B.x"></label></div><label class="f"><span>Cosa c’è dentro</span><textarea data-k="B.i" rows="6"></textarea></label></div>
+    <label class="f"><span>Perché consigliamo quella</span><textarea data-k="pe"></textarea></label></div></details>
+  <details><summary>Il computo<small id="z3"></small></summary><div class="in"><div id="voci" style="display:grid;gap:14px"></div><div class="r2"><button type="button" class="ghost" id="piu">Aggiungi una voce</button><button type="button" class="ghost" id="tor">Fai tornare i conti</button></div></div></details>
+  <details><summary>Tempi e soldi<small id="z4"></small></summary><div class="in">
+    <div class="r2"><label class="f"><span>Giorni lavorativi</span><input type="number" inputmode="numeric" data-k="gg"></label><label class="f"><span>Acconto %</span><input type="number" inputmode="numeric" data-k="ac"></label></div>
+    <div class="r2"><label class="f"><span>Conferma entro</span><input type="date" data-k="en"></label><label class="f"><span>Vale fino a</span><input type="date" data-k="va"></label></div>
+    <div class="r2"><label class="f"><span>Penale al giorno €</span><input type="number" inputmode="numeric" data-k="pen"></label><label class="f"><span>Penale massima €</span><input type="number" inputmode="numeric" data-k="max"></label></div>
+    <p class="nota" id="cal"></p></div></details>
+  <details><summary>Le garanzie<small id="z5"></small></summary><div class="in"><div id="gar"></div><label class="f" id="zo"><span>La zona dell’esclusiva</span><input data-k="zona" placeholder="Padova e 30 km intorno"></label><p class="nota" id="esp"></p></div></details>
+  <details><summary>Per chiudere<small id="z6"></small></summary><div class="in">
+    <div class="r2"><label class="f"><span>Prima telefonata</span><input type="datetime-local" data-k="t1"></label><label class="f"><span>Seconda</span><input type="datetime-local" data-k="t2"></label></div>
+    <label class="f"><span>Cosa serve da loro, una riga per voce</span><textarea data-k="se" rows="5"></textarea></label>
+    <div class="f"><span>Le pagine</span><div class="seg" id="pag"></div></div></div></details>
+  <details open><summary>Prima di mandarlo<small id="z7"></small></summary><div class="in"><div class="con" id="con"></div><label class="f"><span>Il messaggio che lo accompagna</span><textarea id="msg" rows="9" readonly></textarea></label><button type="button" class="ghost" id="cop">Copia il messaggio</button></div></details>
+  <details><summary>I preventivi salvati<small id="z8"></small></summary><div class="in"><div id="arc" style="display:grid;gap:8px"></div><button type="button" class="ghost" id="lin">Copia il link di questo, per aprirlo altrove</button><p class="nota">I preventivi restano su questo dispositivo. Nel link ci sono dentro i dati del cliente: è per te, non da mandare.</p></div></details>
+</main>
+<section class="vis" id="vis"><div class="fogli" id="fogli"></div></section>
+</div>
+<div class="bar"><div class="tabs"><button type="button" id="b1">Anteprima</button></div><button type="button" class="p" id="b2">Prepara il PDF</button><button type="button" id="b3" hidden>Scarica</button></div>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
