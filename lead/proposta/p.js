@@ -166,7 +166,7 @@ qu.addEventListener('pointermove',function(e){if(!tiro)return;var a=Math.max(-AP
 ['pointerup','pointercancel'].forEach(function(k){qu.addEventListener(k,function(){if(!tiro)return;tiro=0;tt=ang(sel);sveglia()})});
 $('pri').onclick=function(){partita=1;scegli(pross(-1)-1)};$('dop').onclick=function(){partita=1;scegli(pross(1)-1)};
 var rg=$('rg');rg.min=0;rg.max=N;rg.value=sel;rg.addEventListener('input',function(){var i=+rg.value;scegli(vicino(ang(i)))});
-qu.tabIndex=0;qu.setAttribute('role','slider');qu.setAttribute('aria-label','Il giorno in cui essere online');qu.addEventListener('keydown',function(e){var s=e.key==='ArrowRight'||e.key==='ArrowUp'?1:e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:0;if(s){e.preventDefault();partita=1;scegli(pross(s)-1)}});
+qu.tabIndex=0;qu.setAttribute('role','slider');qu.setAttribute('aria-label',document.documentElement.lang==='en'?'The day you want to be live':'Il giorno in cui essere online');qu.addEventListener('keydown',function(e){var s=e.key==='ArrowRight'||e.key==='ArrowUp'?1:e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:0;if(s){e.preventDefault();partita=1;scegli(pross(s)-1)}});
 var _ag=aggiorna;aggiorna=function(){_ag();qu.setAttribute('aria-valuemin',0);qu.setAttribute('aria-valuemax',N);qu.setAttribute('aria-valuenow',sel);qu.setAttribute('aria-valuetext',gio(G[sel].d))};
 /* ---------- il loro sito, nel telefono ---------- */
 $('ri').onclick=function(){var s=$('sc'),f=document.createElement('iframe'),z=s.clientWidth/390;f.title=TX.sito+P.n;f.src='../../'+P.demo.replace(/[^\w\-\/.]/g,'')+'/?nointro';f.style.width='390px';f.style.height=Math.ceil(s.clientHeight/z)+'px';f.style.transform='scale('+z+')';s.appendChild(f);this.querySelector('span').textContent=TX.apre};
