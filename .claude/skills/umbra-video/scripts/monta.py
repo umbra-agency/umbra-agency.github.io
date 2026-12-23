@@ -3,6 +3,7 @@
 
   python3 monta.py reel.json                     → <cartella>/<nome>.mp4 e <nome>-copertina.jpg
   python3 monta.py reel.json --prova 0.5,3,6     → /tmp/gira/<nome>-montaggio.jpg
+  python3 monta.py reel.json --copertina 3.6     → rifà solo la copertina, da quel secondo
 
 {"nome":"umbra-reel-dentista","etichetta":"Concept work","cartella":"/percorso/uscita","copertina":2.4,
  "scene":[{"clip":"dentista","da":0,"dura":9,"nota":"Concept site, fictional brand",
@@ -34,16 +35,22 @@ async def main(D,prova):
             if not f and prova is None:raise SystemExit('Manca la ripresa «%s»: prima gira.py'%s['clip'])
             s['max']=max(0,len(f)-1)
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=['--font-render-hinting=none','--hide-scrollbars']);g=await b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:err.append(str(e)[:160]))
+        b=await p.chromium.launch(args=['--font-render-hinting=none','--hide-scrollbars']);W=1080
+        if D.get('stile')=='pieno':                                        # la forma del telefono, non 9:16: la pagina non si deforma
+            from PIL import Image
+            w,h=Image.open('/tmp/gira/%s/f00000.jpg'%D['scene'][0]['clip']).size;W=round(1920*w/h/2)*2
+        g=await b.new_page(viewport={'width':W,'height':1920});g.on('pageerror',lambda e:err.append(str(e)[:160]))
         await g.goto('http://127.0.0.1:%d/montaggio.html'%srv.server_address[1]);r=await g.evaluate('d=>monta(d)',D);dur=r['dur']
         for a in r['avvisi']:print('TITOLO FUORI MISURA:',a)
         if prova is not None:
             from PIL import Image
             im=[]
-            for t in prova:await g.evaluate('t=>seek(t)',t);im.append(Image.open(io.BytesIO(await g.screenshot(type='jpeg',quality=88))).convert('RGB').resize((432,768)))
+            for t in prova:await g.evaluate('t=>seek(t)',t);im.append(Image.open(io.BytesIO(await g.screenshot(type='jpeg',quality=88))).convert('RGB').resize((W*768//1920,768)))
             o=Image.new('RGB',(440*len(im),768),'#777')
             for i,m in enumerate(im):o.paste(m,(i*440,0))
             o.save('/tmp/gira/%s-montaggio.jpg'%D['nome'],quality=86);print('guarda /tmp/gira/%s-montaggio.jpg'%D['nome'],'durata %.2f'%dur)
+        elif '--copertina' in sys.argv:
+            u=os.path.join(D.get('cartella','.'),D['nome']);await g.evaluate('t=>seek(t)',float(sys.argv[sys.argv.index('--copertina')+1]));await g.screenshot(path=u+'-copertina.jpg',type='jpeg',quality=92);print(u+'-copertina.jpg')
         else:
             C=D.get('cartella','.');os.makedirs(C,exist_ok=True);u=os.path.join(C,D['nome']);N=int(round(dur*fps));t0=time.time()
             su=D.get('suono');cmd=['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(fps),'-c:v','mjpeg','-i','-']+(['-i',su] if su else [])+['-vf','scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf',str(D.get('crf',18)),'-profile:v','high','-level','4.2','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv']+(['-c:a','aac','-b:a','192k','-shortest'] if su else [])+['-movflags','+faststart',u+'.mp4']

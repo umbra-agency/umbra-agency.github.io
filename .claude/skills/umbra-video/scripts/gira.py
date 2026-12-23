@@ -64,7 +64,8 @@ async def gira(S,prova=None):
     pag=S['pagina'];url=pag if pag.startswith('http') else 'http://127.0.0.1:%d/%s/'%(srv.server_address[1],pag.strip('/'));url+=('&' if '?' in url else '?')+'nointro'
     segni=[];err=[];foto={}
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=GL);c=await b.new_context(viewport={'width':W,'height':A},device_scale_factor=sc,is_mobile=W<600,has_touch=W<600,locale=S.get('lingua','it-IT'),timezone_id=S.get('fuso','Europe/Rome'))
+        li=S.get('lingua','it-IT')                                    # le date si scrivono come sul telefono di chi guarda
+        b=await p.chromium.launch(args=GL+['--lang='+li],env=dict(os.environ,LANGUAGE=li.replace('-','_'),LANG=li.replace('-','_')+'.UTF-8'));c=await b.new_context(viewport={'width':W,'height':A},device_scale_factor=sc,is_mobile=W<600,has_touch=W<600,locale=S.get('lingua','it-IT'),timezone_id=S.get('fuso','Europe/Rome'))
         await c.add_init_script(OROLOGIO);g=await c.new_page()
         g.on('pageerror',lambda e:err.append(str(e)[:160]));g.on('console',lambda m:err.append(m.text[:160]) if m.type=='error' and 'favicon' not in m.text else None)
         await g.goto(url,wait_until='load')

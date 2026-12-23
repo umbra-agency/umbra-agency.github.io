@@ -10,6 +10,7 @@
  "tocchi":[6.2,7.2],                     un suono piccolo a ogni tocco del dito
  "vetro":[5.4,6.1],                      tintinnio
  "legno":[1.2,1.8],                      colpetto secco (gli anni che passano)
+ "bussa":[0.7,1.1,1.6],                   nocche su una porta
  "rullo":[[2.1,1.1]],                    fruscio che dura (parete dipinta)
  "mare":[0,6.5],                         onde
  "trapano":{"fps":30,"k":[1,1,0.9]},     il fischio del trapano, con il volume letto dalla pagina
@@ -119,6 +120,8 @@ def mare(d):
     return np.stack(o,1)*np.clip(np.minimum(t/.6,(d-t)/.9),0,1)[:,None]
 def legno(f=900):
     t=ar(int(.12*SR));return (np.sin(2*np.pi*f*t)*np.exp(-t/.012)+.5*np.sin(2*np.pi*f*2.76*t)*np.exp(-t/.006)+rng.normal(0,1,len(t))*np.exp(-t/.002)*.3)*np.minimum(1,t/.0008)
+def bussa():
+    t=ar(int(.3*SR));return (np.sin(2*np.pi*128*t)*np.exp(-t/.05)+.7*np.sin(2*np.pi*214*t)*np.exp(-t/.032)+.35*np.sin(2*np.pi*415*t)*np.exp(-t/.014)+rng.normal(0,1,len(t))*np.exp(-t/.004)*.35)*np.minimum(1,t/.0006)
 def rullo(d):
     n=int(d*SR);t=ar(n);p=t/d;x=rng.normal(0,1,n);y=filtra(x,900+1500*np.sin(np.pi*p)+500*np.sin(2*np.pi*3.4*t));y-=filtra(y,np.full(n,260.));return y*np.sin(np.pi*p)**.6*(.75+.25*np.sin(2*np.pi*3.4*t))
 def colonna(C):
@@ -130,6 +133,7 @@ def colonna(C):
     for i,c in enumerate(C.get('vetro',[])): m.add('mel',bell(N[('E5','A5','G5','D5')[i%4]]*2,1.8,.35),c,.16,pan=(-.4,.4,-.1,.2)[i%4],send=.9)
     L_=C.get('legno',[])
     for i,c in enumerate(L_): m.add('mel',legno(560+30*i),c,.62,pan=-.25+.5*(i%2),send=.45)
+    for c in C.get('bussa',[]): m.add('drum',bussa(),c,.9,send=.35)
     for c,d in C.get('rullo',[]): m.add('fx',rullo(d),c,.5,pan=-.2,send=.15)
     if C.get('mare'): m.add('fx',mare(C['mare'][1]-C['mare'][0]),C['mare'][0],.5)
     if C.get('trapano'): m.add('fx',trapano(C['trapano']['k'],C['trapano'].get('fps',30)),0,.62)
