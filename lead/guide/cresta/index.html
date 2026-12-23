@@ -325,7 +325,7 @@ main{position:relative;z-index:2}
   #hud{padding-top:26px;padding-bottom:10px;gap:20px}.hud__n b{font-size:36px}.hud__p{height:28px}#leg{bottom:64px;font-size:13.5px}
   .dec__t .tempi{margin-top:120px}#prenota{padding-top:56vh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.passo,.passo:last-child,.hero{height:auto;min-height:100svh}.passo__t{position:relative}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}#tela{transition:opacity .9s ease!important}.passo,.passo:last-child,.hero{height:auto;min-height:100svh}.passo__t{position:relative}}
 </style>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════════════
@@ -689,7 +689,9 @@ const ASTRO=(()=>{
 })();
 
 /* ───────────── Il lavoro pesante, fuori dal filo principale ─────────────
-   Legge le quote, calcola pendenze, cielo aperto, ombre portate per ogni ora, geometria e linee. */
+   Due lavoratori con lo stesso codice: uno legge le quote e ne ricava pendenze, maglia e ombre portate; l'altro grana, cielo e montagne vicine.
+   Quello che dipende solo dalla montagna (cielo aperto, montagne vicine) arriva già calcolato nei file pronti/*.pronto.
+   Le ombre escono a strati, un'ora alla volta: prima quelle che servono per l'apertura, le altre a pagina già viva. */
 function LAVORO(){
   /* mini-inflate, usato solo dove manca DecompressionStream */
   function inflate(b){
@@ -710,14 +712,25 @@ function LAVORO(){
     if(self.DecompressionStream)try{return new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}catch(e){}
     return inflate(new Uint8Array(a))}
   /* quote: residui dal predittore W+N-NW, a zig-zag, byte bassi poi byte alti; unità 0,2 m (vicine 1 m) */
-  async function quote(u,u0){const b=await scarica(u),n=Math.round(Math.sqrt(b.length/2)),v=new Int32Array(n*n),m=n*n,h=new Float32Array(m);
-    for(let y=0,i=0;y<n;y++)for(let x=0;x<n;x++,i++){const z=b[i]|b[m+i]<<8,r=z&1?-((z+1)>>1):z>>1;v[i]=r+(y?(x?v[i-1]+v[i-n]-v[i-n-1]:v[i-n]):(x?v[i-1]:0));h[i]=v[i]*u0}
+  async function quote(u,u0){const b=await scarica(u),n=Math.round(Math.sqrt(b.length/2)),m=n*n,h=new Float32Array(m);let su=new Int32Array(n+1),giu=new Int32Array(n+1);   // riga sopra e riga attuale, con uno zero in testa
+    for(let y=0,i=0;y<n;y++){let w=0;if(!y)for(let x=0;x<n;x++,i++){const z=b[i]|b[m+i]<<8;w+=(z>>1)^-(z&1);giu[x+1]=w;h[i]=w*u0}
+      else for(let x=0;x<n;x++,i++){const z=b[i]|b[m+i]<<8;w=((z>>1)^-(z&1))+(x?w+su[x+1]-su[x]:su[1]);giu[x+1]=w;h[i]=w*u0}const t=su;su=giu;giu=t}
     return{n,h}}
-  /* mezzi float */
-  const F=new Float32Array(1),I=new Int32Array(F.buffer),half=x=>{F[0]=x;const f=I[0],s=f>>16&0x8000,e=(f>>23&255)-112,m=f&0x7fffff;return e<=0?(e<-10?s:s|(m|0x800000)>>(14-e)):e>=31?s|0x7bff:s|e<<10|m>>13};
-  function riduci(a,n,k){const q=n/k,o=new Float32Array(q*q);for(let y=0;y<q;y++)for(let x=0;x<q;x++){let s=0;for(let j=0;j<k;j++)for(let i=0;i<k;i++)s+=a[(y*k+j)*n+x*k+i];o[y*q+x]=s/(k*k)}return o}
+  /* file pronti: piani a 8 o 16 bit con predittore mediano */
+  function piano8(b,o,n){const v=new Uint8Array(n*n);for(let y=0,i=0;y<n;y++)for(let x=0;x<n;x++,i++){const z=b[o+i],r=(z>>1)^-(z&1);let p;if(y&&x){const a=v[i-1],c=v[i-n],d=a+c-v[i-n-1],lo=a<c?a:c,hi=a<c?c:a;p=d<lo?lo:d>hi?hi:d}else p=x?v[i-1]:y?v[i-n]:0;v[i]=p+r}return v}
+  function piano16(b,o,n,u0){const m=n*n,h=new Float32Array(m);let su=new Int32Array(n),giu=new Int32Array(n);for(let y=0,i=0;y<n;y++){for(let x=0;x<n;x++,i++){const z=b[o+i]|b[o+m+i]<<8,r=(z>>1)^-(z&1);let p;if(y&&x){const a=giu[x-1],c=su[x],d=a+c-su[x-1],lo=a<c?a:c,hi=a<c?c:a;p=d<lo?lo:d>hi?hi:d}else p=x?giu[x-1]:y?su[0]:0;h[i]=(giu[x]=p+r)*u0}const t=su;su=giu;giu=t}return h}
+  /* mezzi float, tutti insieme */
+  function mezzi(a){const I=new Int32Array(a.buffer,a.byteOffset,a.length),o=new Uint16Array(a.length);for(let i=0;i<o.length;i++){const f=I[i],s=f>>16&0x8000,e=(f>>23&255)-112,m=f&0x7fffff;o[i]=e<=0?(e<-10?s:s|(m|0x800000)>>(14-e)):e>=31?s|0x7bff:s|e<<10|m>>13}return o}
+  function pendenze(h,n,c){const g=new Float32Array(n*n*2),k=1/(2*c);for(let y=0,i=0;y<n;y++){const u=y?n:0,d=y<n-1?n:0,kz=u&&d?k:1/c;for(let x=0;x<n;x++,i++){const l=x?1:0,r=x<n-1?1:0;g[i*2]=(h[i+r]-h[i-l])*(l&r?k:1/c);g[i*2+1]=(h[i+d]-h[i-u])*kz}}return g}
+  function riduci(a,n,k){const q=n/k,o=new Float32Array(q*q),f=1/(k*k);if(k===1)return a;for(let y=0;y<q;y++)for(let j=0;j<k;j++){let p=(y*k+j)*n;for(let x=0,i=y*q;x<q;x++,i++){let s=0;for(let e=0;e<k;e++)s+=a[p++];o[i]+=s*f}}return o}
   function bil(a,n,x,y){x=x<0?0:x>n-1.001?n-1.001:x;y=y<0?0:y>n-1.001?n-1.001:y;const i=x|0,j=y|0,f=x-i,g=y-j,p=j*n+i;return(a[p]*(1-f)+a[p+1]*f)*(1-g)+(a[p+n]*(1-f)+a[p+n+1]*f)*g}
-  function bic(a,n,x,y){x=x<1?1:x>n-2.001?n-2.001:x;y=y<1?1:y>n-2.001?n-2.001:y;const i=x|0,j=y|0,f=x-i,g=y-j;const c=(p,q,r,s,t)=>q+.5*t*(r-p+t*(2*p-5*q+4*r-s+t*(3*(q-r)+s-p)));let v=[0,0,0,0];for(let k=0;k<4;k++){const o=(j-1+k)*n+i-1;v[k]=c(a[o],a[o+1],a[o+2],a[o+3],f)}return c(v[0],v[1],v[2],v[3],g)}
+  /* maglia: griglia fitta attorno alla salita, più rada ai bordi; bicubica separata, prima per righe poi per colonne */
+  function maglia(h,n,cell,L,N,centro){const ax=(u,c)=>{const s=u<0?-1:1,a=Math.abs(u);return c+(s<0?c+L:L-c)*s*(.5*a+.5*a*a*a)},xs=new Float64Array(N),zs=new Float64Array(N),pesi=v=>{const J=new Int32Array(N),K=new Float64Array(N*4);for(let i=0;i<N;i++){let x=(v[i]+L)/cell-.5;x=x<1?1:x>n-2.001?n-2.001:x;const j=x|0,t=x-j,t2=t*t,t3=t2*t;J[i]=j-1;K[i*4]=.5*(2*t2-t-t3);K[i*4+1]=.5*(2-5*t2+3*t3);K[i*4+2]=.5*(t+4*t2-3*t3);K[i*4+3]=.5*(t3-t2)}return[J,K]};
+    for(let i=0;i<N;i++){xs[i]=ax(i/(N-1)*2-1,centro[0]);zs[i]=ax(i/(N-1)*2-1,centro[1])}const[Jx,Kx]=pesi(xs),[Jz,Kz]=pesi(zs),R=new Float32Array(n*N),fatta=new Uint8Array(n),V=new Float32Array(N*N*3);
+    for(let j=0,p=0;j<N;j++){for(let k=0;k<4;k++){const y=Jz[j]+k;if(fatta[y])continue;fatta[y]=1;for(let i=0,o=y*N,b=y*n;i<N;i++){const q=b+Jx[i],w=i*4;R[o+i]=h[q]*Kx[w]+h[q+1]*Kx[w+1]+h[q+2]*Kx[w+2]+h[q+3]*Kx[w+3]}}
+      const o=Jz[j]*N,a=Kz[j*4],b=Kz[j*4+1],c=Kz[j*4+2],d=Kz[j*4+3],z=zs[j];for(let i=0;i<N;i++,p+=3){const q=o+i;V[p]=xs[i];V[p+1]=R[q]*a+R[q+N]*b+R[q+2*N]*c+R[q+3*N]*d;V[p+2]=z}}
+    const D=new Uint32Array((N-1)*(N-1)*6);for(let j=0,p=0;j<N-1;j++)for(let i=0,a=j*N;i<N-1;i++,a++){const b=a+1,c=a+N,d=c+1;D[p]=a;D[p+1]=c;D[p+4]=d;if(Math.abs(V[a*3+1]-V[d*3+1])<Math.abs(V[b*3+1]-V[c*3+1])){D[p+2]=d;D[p+3]=a;D[p+5]=b}else{D[p+2]=b;D[p+3]=b;D[p+4]=c;D[p+5]=d}p+=6}
+    return{V,D}}
 
   /* Ombre portate. Per una direzione della luce percorre il terreno lungo i raggi, colonna per colonna, tenendo
      la quota del piano d'ombra: il «margine» è quanto il terreno sta sopra (luce) o sotto (ombra) quel piano. */
@@ -734,71 +747,58 @@ function LAVORO(){
       for(let z=0;z<n;z++){const c=z-sh,j=Math.floor(c),t=c-j;let v=(j>=0&&j<m-1)?M[j]*(1-t)+M[j+1]*t:M[j<0?0:m-1];v=128+v*scala;out[off+base+z*st]=v<0?0:v>255?255:v}
     }}
 
-  /* rumore periodico per la grana di neve e roccia */
+  /* rumore periodico per la grana di neve e roccia: due campi soli, uno a creste e uno morbido; la mezza misura è lo stesso campo un punto sì e uno no */
   function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-  function perlin(N,P,seed){const rn=rng(seed),gx=new Float32Array(P*P),gy=new Float32Array(P*P),o=new Float32Array(N*N);for(let i=0;i<P*P;i++){const a=rn()*6.2832;gx[i]=Math.cos(a);gy[i]=Math.sin(a)}
-    const q=t=>t*t*t*(t*(t*6-15)+10);for(let y=0;y<N;y++){const Y=y/N*P,j=Y|0,v=Y-j,w=q(v),j1=(j+1)%P;for(let x=0;x<N;x++){const X=x/N*P,i=X|0,u=X-i,i1=(i+1)%P,e=q(u);
-      const a=gx[j*P+i]*u+gy[j*P+i]*v,b=gx[j*P+i1]*(u-1)+gy[j*P+i1]*v,c=gx[j1*P+i]*u+gy[j1*P+i]*(v-1),d=gx[j1*P+i1]*(u-1)+gy[j1*P+i1]*(v-1);o[y*N+x]=1.5*(a+(b-a)*e+(c-a)*w+(a-b-c+d)*e*w)}}return o}
-  function grana(N,tipo){const o=new Float32Array(N*N);let a=1,P=tipo?3:4;const K=tipo?6:7;let w=new Float32Array(N*N).fill(1);
-    for(let k=0;k<K;k++){const p=perlin(N,P,31+k*7+tipo*100);for(let i=0;i<N*N;i++){if(tipo)o[i]+=a*p[i];else{let v=1-Math.abs(p[i])*1.7;v*=v;const q=v*w[i];w[i]=Math.max(0,Math.min(1,q*1.7));o[i]+=a*q}}a*=tipo?.5:.56;P*=2}
-    let mn=1e9,mx=-1e9;for(const v of o){if(v<mn)mn=v;if(v>mx)mx=v}for(let i=0;i<N*N;i++)o[i]=(o[i]-mn)/(mx-mn);return o}
-  function tessera(N,tipo){const h=grana(N,tipo),b=grana(N/2,1-tipo),d=new Uint8Array(N*N*4),k=N*(tipo?.10:.055);let mx=0;
-    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,r=y*N+(x+1)%N,l=y*N+(x+N-1)%N,u=((y+N-1)%N)*N+x,w=((y+1)%N)*N+x;d[i*4]=Math.max(0,Math.min(255,127.5-(h[r]-h[l])*k*127));d[i*4+1]=Math.max(0,Math.min(255,127.5-(h[w]-h[u])*k*127));d[i*4+2]=h[i]*255;d[i*4+3]=b[(y>>1)*(N/2)+(x>>1)]*255}return d}
-
+  function campo(N,tipo){const o=new Float32Array(N*N),w=tipo?null:new Float32Array(N*N).fill(1),I=new Int32Array(N),U=new Float64Array(N),E=new Float64Array(N);let a=1,P=tipo?3:4;
+    for(let k=0;k<(tipo?6:7);k++){const rn=rng(31+k*7+tipo*100),gx=new Float32Array(P*P),gy=new Float32Array(P*P),q=t=>t*t*t*(t*(t*6-15)+10);for(let i=0;i<P*P;i++){const r=rn()*6.2832;gx[i]=Math.cos(r);gy[i]=Math.sin(r)}
+      for(let x=0;x<N;x++){const X=x/N*P,i=X|0;I[x]=i;U[x]=X-i;E[x]=q(X-i)}
+      for(let y=0,p=0;y<N;y++){const Y=y/N*P,j=Y|0,v=Y-j,f=q(v),r0=j*P,r1=(j+1)%P*P;for(let x=0;x<N;){const i=I[x],i1=(i+1)%P,Ax=gx[r0+i],Bx=gx[r0+i1],Cx=gx[r1+i],Dx=gx[r1+i1],Ay=gy[r0+i]*v,By=gy[r0+i1]*v,Cy=gy[r1+i]*(v-1),Dy=gy[r1+i1]*(v-1);
+        for(;x<N&&I[x]===i;x++,p++){const u=U[x],e=E[x],A=Ax*u+Ay,B=Bx*(u-1)+By,C=Cx*u+Cy,D=Dx*(u-1)+Dy,z=1.5*(A+(B-A)*e+(C-A)*f+(A-B-C+D)*e*f);
+          if(tipo)o[p]+=a*z;else{let t=1-(z<0?-z:z)*1.7;t*=t;const s=t*w[p],g=s*1.7;w[p]=g<0?0:g>1?1:g;o[p]+=a*s}}}}
+      a*=tipo?.5:.56;P*=2}return o}
+  function norma(o){let mn=1e9,mx=-1e9;for(let i=0;i<o.length;i++){const v=o[i];if(v<mn)mn=v;if(v>mx)mx=v}const k=1/(mx-mn),r=new Float32Array(o.length);for(let i=0;i<o.length;i++)r[i]=(o[i]-mn)*k;return r}
+  const meta=(o,N)=>{const M=N/2,r=new Float32Array(M*M);for(let y=0,i=0;y<M;y++)for(let x=0;x<M;x++,i++)r[i]=o[y*2*N+x*2];return norma(r)};
+  function tessera(h,b,N,tipo){const d=new Uint8ClampedArray(N*N*4),k=N*(tipo?.10:.055)*127,M=N/2;for(let y=0,i=0;y<N;y++){const u=((y+N-1)%N)*N,w=((y+1)%N)*N,r=y*N;for(let x=0;x<N;x++,i++){const p=i*4;d[p]=Math.floor(127.5-(h[r+(x+1)%N]-h[r+(x+N-1)%N])*k);d[p+1]=Math.floor(127.5-(h[w+x]-h[u+x])*k);d[p+2]=Math.floor(h[i]*255);d[p+3]=Math.floor(b[(y>>1)*M+(x>>1)]*255)}}return new Uint8Array(d.buffer)}
   function chiome(N,P){const rn=rng(77),px=[],py=[],pr=[];for(let i=0;i<P*P;i++){px.push(rn());py.push(rn());pr.push(.55+rn()*.45)}const o=new Uint8Array(N*N);
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=x/N*P,Y=y/N*P,i=X|0,j=Y|0;let m=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const I=(i+a+P)%P,J=(j+b+P)%P,k=J*P+I,dx=i+a+px[k]-X,dy=j+b+py[k]-Y,v=1-Math.sqrt(dx*dx+dy*dy)/(.78*pr[k]);if(v>m)m=v}o[y*N+x]=Math.min(255,m*255)}return o}
   let S={};
-  const fuori=(m,t)=>self.postMessage(m,t||[]);
-  let coda=Promise.resolve();self.onmessage=ev=>{coda=coda.then(()=>fai(ev.data))};
+  const fuori=(m,t)=>self.postMessage(m,t||[]),sf=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  let coda=Promise.resolve(),arrivo={};
+  self.onmessage=ev=>{const q=ev.data;if(q.fai==='terreno'){arrivo.h=quote(q.url,.2);arrivo.h.catch(()=>{});arrivo.vic=Promise.all((q.lista||[]).map(v=>quote(v.url,1).then(r=>({...v,...r})).catch(()=>null))).then(l=>l.filter(Boolean))}   // gli scaricamenti partono tutti insieme
+    if(q.fai==='cielo'||q.fai==='vicine'){arrivo[q.fai]=scarica(q.url);arrivo[q.fai].catch(()=>{})}coda=coda.then(()=>fai(q))};
   async function fai(q){try{
     if(q.fai==='terreno'){
-      const T0=performance.now(),{n,h}=await quote(q.url,.2),cell=q.lato/n;S={n,h,cell,L:q.lato};
+      const{n,h}=await arrivo.h,T0=performance.now(),cell=q.lato/n;S={n,h,cell,L:q.lato};
+      /* curvatura su 256: quanto ogni punto sporge dalla media dei vicini */
+      const h4=riduci(h,n,n/256),cur=new Uint8Array(65536),C=257,I=new Float64Array(C*C);for(let y=0;y<256;y++){let r=0;for(let x=0;x<256;x++){r+=h4[y*256+x];I[(y+1)*C+x+1]=I[y*C+x+1]+r}}
+      for(let y=0;y<256;y++){const y0=y<3?0:y-3,y1=y>252?256:y+4;for(let x=0;x<256;x++){const x0=x<3?0:x-3,x1=x>252?256:x+4,v=128+(h4[y*256+x]-(I[y1*C+x1]-I[y0*C+x1]-I[y1*C+x0]+I[y0*C+x0])/((x1-x0)*(y1-y0)))*2.2;cur[y*256+x]=v<0?0:v>255?255:v}}
+      const hc=h.slice(),{V,D}=maglia(h,n,cell,q.lato/2,q.maglia,q.centro);
       /* pendenze come gradienti, con i livelli ridotti */
-      const mips=[];let g=new Float32Array(n*n*2);
-      for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,l=x?i-1:i,r=x<n-1?i+1:i,u=y?i-n:i,d=y<n-1?i+n:i;g[i*2]=(h[r]-h[l])/((r-l)*cell);g[i*2+1]=(h[d]-h[u])/((d-u)/n*cell)}
-      for(let m=n,a=g;;){const H=new Uint16Array(m*m*2);for(let i=0;i<H.length;i++)H[i]=half(a[i]);mips.push({data:H,width:m,height:m});if(m===1)break;const k=m>>1,b=new Float32Array(k*k*2);for(let y=0;y<k;y++)for(let x=0;x<k;x++)for(let c=0;c<2;c++){const i=(y*2*m+x*2)*2+c;b[(y*k+x)*2+c]=(a[i]+a[i+2]+a[i+m*2]+a[i+m*2+2])/4}a=b;m=k}
-      /* cielo aperto (quanto cielo vede ogni punto) e curvatura, su 256 */
-      const h4=riduci(h,n,n/256),ao=new Float32Array(65536),tmp=new Uint8Array(65536),c4=q.lato/256;let W=0;
-      for(let a=0;a<12;a++)for(const[el,w]of[[4,.07],[11,.15],[21,.24],[34,.28],[52,.26]]){spazza(h4,256,c4,a*30+7,el,tmp,0,null,3);for(let i=0;i<65536;i++)ao[i]+=w*(tmp[i]-128<-12?0:tmp[i]-128>12?1:(tmp[i]-116)/24);W+=w}
-      const A=new Uint8Array(65536*2),lis=new Float32Array(65536);for(let y=0;y<256;y++)for(let x=0;x<256;x++){let s=0,k=0;for(let j=-3;j<4;j++)for(let i=-3;i<4;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>255||Y>255)continue;s+=h4[Y*256+X];k++}lis[y*256+x]=s/k}
-      for(let i=0;i<65536;i++){A[i*2]=ao[i]/W*255;A[i*2+1]=Math.max(0,Math.min(255,128+(h4[i]-lis[i])*2.2))}
-      /* geometria: griglia fitta attorno alla salita, più rada ai bordi */
-      const N=q.maglia,L=q.lato/2,V=new Float32Array(N*N*3),ax=(u,c)=>{const s=u<0?-1:1,a=Math.abs(u);return c+(s<0?c+L:L-c)*s*(.5*a+.5*a*a*a)};
-      const xs=[],zs=[];for(let i=0;i<N;i++){xs.push(ax(i/(N-1)*2-1,q.centro[0]));zs.push(ax(i/(N-1)*2-1,q.centro[1]))}
-      for(let j=0,p=0;j<N;j++)for(let i=0;i<N;i++,p+=3){const x=xs[i],z=zs[j];V[p]=x;V[p+2]=z;V[p+1]=bic(h,n,(x+L)/cell-.5,(z+L)/cell-.5)}
-      const D=new Uint32Array((N-1)*(N-1)*6);for(let j=0,p=0;j<N-1;j++)for(let i=0;i<N-1;i++){const a=j*N+i,b=a+1,c=a+N,d=c+1;if(Math.abs(V[a*3+1]-V[d*3+1])<Math.abs(V[b*3+1]-V[c*3+1])){D[p++]=a;D[p++]=c;D[p++]=d;D[p++]=a;D[p++]=d;D[p++]=b}else{D[p++]=a;D[p++]=c;D[p++]=b;D[p++]=b;D[p++]=c;D[p++]=d}}
-      const hc=h.slice();
-      fuori({fatto:'terreno',n,cell,mips,A,V,D,h:hc,ms:performance.now()-T0},[...mips.map(m=>m.data.buffer),A.buffer,V.buffer,D.buffer,hc.buffer]);
-      const a=tessera(512,0),b=tessera(512,1);const c=chiome(256,24);fuori({fatto:'grana',a,b,c},[a.buffer,b.buffer,c.buffer]);
+      const mips=[];for(let m=n,a=pendenze(h,n,cell);;){mips.push({data:mezzi(a),width:m,height:m});if(m===1)break;const k=m>>1,b=new Float32Array(k*k*2),r=m*2;for(let y=0,o=0;y<k;y++)for(let x=0,i=y*2*r;x<k;x++,i+=4,o+=2){b[o]=(a[i]+a[i+2]+a[i+r]+a[i+r+2])*.25;b[o+1]=(a[i+1]+a[i+3]+a[i+r+1]+a[i+r+3])*.25}a=b;m=k}
+      fuori({fatto:'terreno',n,cell,mips,cur,V,D,h:hc,ms:performance.now()-T0},[...mips.map(m=>m.data.buffer),cur.buffer,V.buffer,D.buffer,hc.buffer]);
     }
-    if(q.fai==='vicine'){               // montagne confinanti vere, a maglia larga; dove non ci sono dati il terreno scende sotto la nebbia
-      S.vic=[];for(const v of q.lista)try{const{n,h}=await quote(v.url,1);S.vic.push({...v,n,h})}catch(e){}
-      const L=S.L/2,Rt=6371000,G=q.griglia,V=new Float32Array(G*G*3),mir=u=>{u=Math.abs((u+L)/(2*L));const k=Math.floor(u);u-=k;return k&1?1-u:u},h4=riduci(S.h,S.n,4),n4=S.n/4,sf=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-      const alt=(x,z)=>{const e=Math.max(Math.abs(x),Math.abs(z))-L;let y=bil(h4,n4,mir(x)*n4-.5,mir(z)*n4-.5);const k=sf(e/q.cala);y=y*(1-k)+q.base*k;let W=0,Y=0,mx=0;for(const v of S.vic){const X=(x-v.x)/v.lx+.5,Z=(z-v.z)/v.lz+.5,m=Math.min(X,1-X,Z,1-Z);if(m>-.10){const g=.055*Math.sin(X*23+Z*9)+.04*Math.sin(Z*31-X*14),w=sf((m+.10)/.06),cx=X<0?0:X>1?1:X,cz=Z<0?0:Z>1?1:Z;const h=bil(v.h,v.n,cx*v.n-.5,cz*v.n-.5),d=1-sf((m+.10+g)/.27);W+=w;Y+=w*(h*(1-d)+q.base*d);mx=Math.max(mx,w)}}
-        if(W>0){const f=e<0?0:Math.min(1,e/600);y=y*(1-mx*f)+Y/W*mx*f}return y};
-      const F=q.raggio,asse=i=>{const u=i/(G-1)*2-1,a=Math.abs(u),s=u<0?-1:1;return s*(a<.22?a/.22*L:L+(F-L)*Math.pow((a-.22)/.78,1.55))},ass=[...Array(G)].map((_,i)=>asse(i));
-      for(let j=0,p=0;j<G;j++)for(let i=0;i<G;i++,p+=3){const x=ass[i],z=ass[j],d=Math.hypot(x,z),e=Math.max(Math.abs(x),Math.abs(z))-L;V[p]=x;V[p+2]=z;V[p+1]=e<-60?-9999:alt(x,z)-(e>0?d*d/(2*Rt)*.87:0)-(e<40?14:0)}
-      const D=new Uint32Array((G-1)*(G-1)*6);let k=0;for(let j=0;j<G-1;j++)for(let i=0;i<G-1;i++){const a=j*G+i,b=a+1,c=a+G,d=c+1;if(V[a*3+1]<-9000&&V[b*3+1]<-9000&&V[c*3+1]<-9000&&V[d*3+1]<-9000)continue;D[k++]=a;D[k++]=c;D[k++]=b;D[k++]=b;D[k++]=c;D[k++]=d}
-      for(let i=1;i<V.length;i+=3)if(V[i]<-9000)V[i]=bil(h4,n4,(V[i-1]+L)/(2*L)*n4-.5,(V[i+1]+L)/(2*L)*n4-.5)-90;
-      const m=q.fine,F0=q.raggioFine,B=new Float32Array(m*m),NN=new Uint16Array(m*m*2),c=2*F0/m;for(let j=0;j<m;j++)for(let i=0;i<m;i++)B[j*m+i]=alt((i+.5)*c-F0,(j+.5)*c-F0);
-      for(let j=0;j<m;j++)for(let i=0;i<m;i++){const p=j*m+i,l=i?p-1:p,r=i<m-1?p+1:p,u=j?p-m:p,w=j<m-1?p+m:p;NN[p*2]=half((B[r]-B[l])/((r-l)*c));NN[p*2+1]=half((B[w]-B[u])/((w-u)/m*c))}
-      const o=D.slice(0,k);fuori({fatto:'vicine',V,D:o,NN,m,nomi:S.vic.map(v=>v.nome)},[V.buffer,o.buffer,NN.buffer]);
+    if(q.fai==='cielo'){const b=await arrivo.cielo,{ns,na,nv}=q,m=ns*na*nv,o=new Uint16Array(m*4),L=mezzi(new Float32Array(256).map((_,i)=>Math.pow(i/255,3)));for(let i=0;i<m;i++){o[i*4]=L[b[i*3]];o[i*4+1]=L[b[i*3+1]];o[i*4+2]=L[b[i*3+2]];o[i*4+3]=0x3c00}fuori({fatto:'cielo',o},[o.buffer])}
+    if(q.fai==='grana'){const T0=performance.now(),N=512,A=campo(N,0),B=campo(N,1),a=tessera(norma(A),meta(B,N),N,0),b=tessera(norma(B),meta(A,N),N,1),c=chiome(256,24);fuori({fatto:'grana',a,b,c,ms:performance.now()-T0},[a.buffer,b.buffer,c.buffer])}
+    if(q.fai==='vicine'){               // cielo aperto della montagna e montagne confinanti vere, già pronte: qui si aprono soltanto
+      const b=await arrivo.vicine,T0=performance.now(),G=q.griglia,m=q.fine,L=q.lato/2,F=q.raggio,ao=piano8(b,0,256),Y=piano16(b,65536,G,q.unita[0]),B=piano16(b,65536+2*G*G,m,q.unita[1]),V=new Float32Array(G*G*3),D=new Uint32Array((G-1)*(G-1)*6);
+      const ass=[...Array(G)].map((_,i)=>{const u=i/(G-1)*2-1,a=Math.abs(u),s=u<0?-1:1;return s*(a<.22?a/.22*L:L+(F-L)*Math.pow((a-.22)/.78,1.55))}),dentro=ass.map(x=>Math.abs(x)-L<-60);
+      for(let j=0,p=0,i0=0;j<G;j++)for(let i=0;i<G;i++,p+=3,i0++){V[p]=ass[i];V[p+1]=Y[i0];V[p+2]=ass[j]}
+      let k=0;for(let j=0;j<G-1;j++)for(let i=0;i<G-1;i++){if(dentro[i]&&dentro[i+1]&&dentro[j]&&dentro[j+1])continue;const a=j*G+i,b=a+1,c=a+G;D[k++]=a;D[k++]=c;D[k++]=b;D[k++]=b;D[k++]=c;D[k++]=c+1}
+      const NN=mezzi(pendenze(B,m,2*q.raggioFine/m)),o=D.slice(0,k);fuori({fatto:'vicine',ao,V,D:o,NN,m,ms:performance.now()-T0},[ao.buffer,V.buffer,o.buffer,NN.buffer]);
     }
-    if(q.fai==='ombre'){                // volume spazio x tempo: q.luci = [{az,el}], n lato
-      const T0=performance.now(),k=q.n,K=q.luci.length,h=riduci(S.h,S.n,S.n/k),c=S.L/k,o=new Uint8Array(k*k*K),L=S.L/2;
-      q.luci.forEach((l,i)=>{const R=Math.PI/180,sx=Math.sin(l.az*R),sz=-Math.cos(l.az*R),te=Math.tan(l.el*R);
-        const bordo=S.vic&&S.vic.length?(x,z)=>{let m=-1e5;x-=L;z-=L;for(let d=300;d<26000;d+=d<6000?300:700){const X=x+sx*d,Z=z+sz*d;for(const v of S.vic){const a=(X-v.x)/v.lx+.5,b=(Z-v.z)/v.lz+.5;if(a>0&&b>0&&a<1&&b<1){const s=bil(v.h,v.n,a*v.n-.5,b*v.n-.5)-d*d/14646000-d*te;if(s>m)m=s}}}return m}:null;
-        spazza(h,k,c,l.az,l.el,o,i*k*k,bordo,q.scala||2,q.qmin)});
-      fuori({fatto:'ombre',chi:q.chi,o,n:k,K,ms:performance.now()-T0},[o.buffer]);
+    if(q.fai==='ombre'){                // volume spazio x tempo, uno strato per messaggio nell'ordine chiesto: q.coda = [[chi, strato, az, el]]
+      S.vic=S.vic||await arrivo.vic;const rid={},L=S.L/2,R=Math.PI/180;let T0=performance.now();
+      for(const[chi,i,az,el]of q.coda){const k=q.lati[chi],h=rid[k]||(rid[k]=riduci(S.h,S.n,S.n/k)),c=S.L/k,o=new Uint8Array(k*k),sx=Math.sin(az*R),sz=-Math.cos(az*R),te=Math.tan(el*R);
+        const bordo=S.vic.length?(x,z)=>{let m=-1e5;x-=L;z-=L;for(let d=300;d<26000;d+=d<6000?300:700){const X=x+sx*d,Z=z+sz*d;for(const v of S.vic){const a=(X-v.x)/v.lx+.5,b=(Z-v.z)/v.lz+.5;if(a>0&&b>0&&a<1&&b<1){const s=bil(v.h,v.n,a*v.n-.5,b*v.n-.5)-d*d/14646000-d*te;if(s>m)m=s}}}return m}:null;
+        spazza(h,k,c,az,el,o,0,bordo,q.scala||2,q.qmin);fuori({fatto:'strato',chi,i,n:k,o,ms:performance.now()-T0},[o.buffer]);T0=performance.now()}
     }
     if(q.fai==='punti'){                // per ogni punto, gli intervalli in cui prende il sole quel giorno
-      const n=S.n,L=S.L/2,c=S.cell,V=S.vic||[],R=Math.PI/180,D=q.luci.map(l=>({t:l.t,sx:Math.sin(l.az*R),sz:-Math.cos(l.az*R),te:Math.tan(l.el*R),el:l.el}));
+      S.vic=S.vic||await arrivo.vic;const n=S.n,L=S.L/2,c=S.cell,V=S.vic||[],R=Math.PI/180,D=q.luci.map(l=>({t:l.t,sx:Math.sin(l.az*R),sz:-Math.cos(l.az*R),te:Math.tan(l.el*R),el:l.el}));
       const quo=(x,z)=>{if(Math.abs(x)<L&&Math.abs(z)<L)return bil(S.h,n,(x+L)/c-.5,(z+L)/c-.5);for(const v of V){const a=(x-v.x)/v.lx+.5,b=(z-v.z)/v.lz+.5;if(a>0&&b>0&&a<1&&b<1)return bil(v.h,v.n,a*v.n-.5,b*v.n-.5)}return -1e4};
       const vede=(x,y,z,l)=>{if(l.el<-1.7)return false;for(let d=22;d<30000;d+=Math.max(11,d*.03))if(quo(x+l.sx*d,z+l.sz*d)-d*d/14646000>y+d*l.te)return false;return true};
       const ris=q.pts.map(p=>{const y=quo(p[0],p[1])+(p[2]||3),o=[];let su=false,a=0;D.forEach((l,i)=>{const v=vede(p[0],y,p[1],l);if(v&&!su)a=i?(l.t+D[i-1].t)/2:l.t;if(!v&&su)o.push([a,(l.t+D[i-1].t)/2]);su=v});if(su)o.push([a,D[D.length-1].t]);return o});
       fuori({fatto:'punti',id:q.id,ris});
     }
-    if(q.fai==='cielo'){const b=await scarica(q.url),{ns,na,nv}=q,o=new Uint16Array(ns*na*nv*4);for(let i=0,m=ns*na*nv;i<m;i++)for(let c=0;c<4;c++)o[i*4+c]=c===3?0x3c00:half(Math.pow(b[i*3+c]/255,3));fuori({fatto:'cielo',o},[o.buffer])}
   }catch(e){fuori({errore:String(e&&e.message||e),fai:q.fai})}}
 }
 
@@ -944,14 +944,27 @@ void main(){vec3 d=normalize(vD-uCam); vec3 c=cielo(vec3(d.x,max(d.y,-.02),d.z))
   gl_FragColor=esci(c);}`;
 
 /* ───────────── La scena: montagna, luce, salita ───────────── */
+/* cede il passo alla pagina e riprende subito: un messaggio a sé stessi, che a differenza dei timer non rallenta nelle schede in secondo piano */
+const PAUSA=(()=>{const c=new MessageChannel(),f=[];c.port1.onmessage=()=>{const g=f.shift();g&&g()};const su=ok=>{f.push(ok);c.port2.postMessage(0)};return ms=>new Promise(ok=>ms&&!document.hidden?setTimeout(ok,ms):su(ok))})();
+/* le misure del terreno: metri attorno al centro del riquadro */
+const TERRA=M=>{const R=Math.PI/180,lon0=(M.ovest+M.est)/2,lat0=(M.nord+M.sud)/2,kx=111320*Math.cos(lat0*R),kz=110950+560*Math.pow(Math.sin(lat0*R),2),LX=(M.est-M.ovest)*kx,LZ=(M.nord-M.sud)*kz;
+  return{kx,kz,LATO:(LX+LZ)/2,xz:(lat,lon)=>[(lon-lon0)*kx,-(lat-lat0)*kz],geo:(x,z)=>[lat0-z/kz,lon0+x/kx]}};
+/* i lavoratori partono subito, prima ancora che arrivi three.js: scaricano e calcolano mentre la pagina mostra l'apertura.
+   Uno per la montagna e le sue ombre, uno per grana, cielo e montagne vicine. La scena, quando nasce, trova la posta già arrivata. */
+function LAVORATORI(M,OPZ){const{kx,kz,LATO,xz}=TERRA(M),mob=OPZ.mobile,codice=URL.createObjectURL(new Blob(['('+LAVORO.toString()+')()'],{type:'text/javascript'})),W=new Worker(codice),W2=new Worker(codice),P={W,W2,posta:[],guasto:null};
+  W.onmessage=W2.onmessage=ev=>P.posta.push(ev.data);W.onerror=W2.onerror=e=>{P.guasto=e.message||'lavoratore'};
+  const abs=u=>new URL(u,location.href).href,centro=M.centro?xz(...M.centro):[0,0];
+  W.postMessage({fai:'terreno',url:abs(OPZ.dati+M.dem+'.quote'),lato:LATO,maglia:mob?420:640,centro,lista:(M.vicine||[]).map(v=>{const c=xz((v.nord+v.sud)/2,(v.ovest+v.est)/2);return{nome:v.dem,url:abs(OPZ.dati+v.dem+'-largo.quote'),x:c[0],z:c[1],lx:(v.est-v.ovest)*kx,lz:(v.nord-v.sud)*kz}})});
+  W2.postMessage({fai:'vicine',url:abs('pronti/'+OPZ.chiave+(mob?'-m':'-g')+'.pronto'),lato:LATO,griglia:mob?170:250,raggio:60000,raggioFine:30000,fine:mob?512:768,unita:[.5,1]});
+  W2.postMessage({fai:'cielo',url:abs(OPZ.dati+'cielo.tab'),ns:48,na:32,nv:48});W2.postMessage({fai:'grana'});
+  return P}
 function SCENA(tela,CFG,M,OPZ){
-  const T=THREE,R=Math.PI/180,mob=OPZ.mobile,lon0=(M.ovest+M.est)/2,lat0=(M.nord+M.sud)/2,kx=111320*Math.cos(lat0*R),kz=110950+560*Math.pow(Math.sin(lat0*R),2);
-  const LX=(M.est-M.ovest)*kx,LZ=(M.nord-M.sud)*kz,LATO=(LX+LZ)/2;
-  const xz=(lat,lon)=>[(lon-lon0)*kx,-(lat-lat0)*kz],geo=(x,z)=>[lat0-z/kz,lon0+x/kx];
+  const pausa=PAUSA;
+  const T=THREE,R=Math.PI/180,mob=OPZ.mobile,{LATO,xz,geo}=TERRA(M);
   const cielo=OPZ.cielo,NS=48,ren=new T.WebGLRenderer({canvas:tela,antialias:!0,powerPreference:'high-performance',preserveDrawingBuffer:!!OPZ.conserva});
   if(!ren.capabilities.isWebGL2)throw new Error('niente WebGL2');
   ren.autoClear=false;ren.sortObjects=true;const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,20,160000);
-  const st={pronta:false,h:null,n:0,cell:0,t:340,dati:{}};
+  const st={pronta:false,h:null,n:0,cell:0,t:undefined,passi:{},dati:{}};
   const V3=(a,b,c)=>new T.Vector3(a,b,c);
   const U={uCam:{value:V3()},uSole:{value:V3(0,1,0)},uSoleC:{value:V3()},uSu:{value:V3()},uVerso:{value:V3()},uContro:{value:V3()},uLuna:{value:V3(0,-1,0)},uLunaC:{value:V3()},uNotteC:{value:V3()},uCieloK:{value:V3()},uCieloL:{value:V3()},uCieloQ:{value:0},uCieloQL:{value:0},uEsp:{value:1},
     uNeb:{value:0},uNebH:{value:M.nebbia||1500},uNebD:{value:1},uFosc:{value:1},uSat:{value:1.18},uCaldo:{value:0},uGiornoK:{value:0},tCielo:{value:null},tNeve:{value:null}};
@@ -983,32 +996,48 @@ function SCENA(tela,CFG,M,OPZ){
     U.uEsp.value=e*gm*(OPZ.guadagno||1);const kw=Math.max(0,Math.min(1,(4-s.app)/9)),wb=[0,1,2].map(i=>WB[i]*(1-kw)+WBn[i]*kw),v=(o,a,f)=>o.value.set(a[0]*wb[0]*f,a[1]*wb[1]*f,a[2]*wb[2]*f);
     const CK=OPZ.cieloK||2.05;U.uCieloK.value.set(CK*k*wb[0],CK*k*wb[1],CK*k*wb[2]);{const b=Math.max(0,1-Math.abs(s.app-.6)/6.5);U.uSoleC.value.set(so[0]*WB[0]*(1+.10*b),so[1]*WB[1]*(1-.26*b),so[2]*WB[2]*(1+.35*b))}v(U.uSu,su,1);v(U.uVerso,ve,1);v(U.uContro,co,1);U.uSole.value.set(...d);U.uLuna.value.set(...dl);
     U.uLunaC.value.set(Lk*.80,Lk*.95,Lk*1.22);const ql_=el2q(l.h),kl=lerpT(cielo.scala,ql_)*Lk*1.5,sl=lerpT(cielo.su,ql_);U.uCieloQL.value=ql_;U.uCieloL.value.set(kl*.62,kl*.95,kl*1.32);U.uSu.value.x+=sl[0]*Lk*.7;U.uSu.value.y+=sl[1]*Lk;U.uSu.value.z+=sl[2]*Lk*1.3;U.uNotteC.value.set(Nk*.30,Nk*.78,Nk*2.1);uC.uLunaS.value.set(...ASTRO.dir(s.h,s.az));
-    const tt=((t%1440)+1440)%1440,Q=t2q(tt);UT.uOq.value=(Q*(KS-1)+.5)/KS;const ql=t2l(tt);UT.uOl.value=(ql*(tL.length-1)+.5)/tL.length;st.sole=s;st.luna=l;U.uGiornoK.value=Math.max(0,Math.min(1,(s.app-1)/8));U.uSat.value=1.18-.26*Math.max(0,1-Math.abs(s.app+5)/7);
+    const tt=((t%1440)+1440)%1440;UT.uOq.value=strato(OM.sole,t2q(tt)*(KS-1));UT.uOl.value=strato(OM.luna,t2l(tt)*(tL.length-1));st.sole=s;st.luna=l;U.uGiornoK.value=Math.max(0,Math.min(1,(s.app-1)/8));U.uSat.value=1.18-.26*Math.max(0,1-Math.abs(s.app+5)/7);
     const nb=M.nebbiaOre||[300,560,760];U.uNebD.value=tt<nb[1]||tt>1000?1:Math.max(M.nebbiaMin||0,1-(tt-nb[1])/(nb[2]-nb[1]));U.uNeb.value=tt/60;return st;
   }
-  /* ── lavoratore ── */
-  const W=new Worker(URL.createObjectURL(new Blob(['('+LAVORO.toString()+')()'],{type:'text/javascript'})));
+  /* ── lavoratori: di solito sono già al lavoro da quando è partita la pagina (LAVORATORI, più su) ── */
+  const PRE=OPZ.lavoratori||LAVORATORI(M,OPZ),W=PRE.W,W2=PRE.W2;
   const tex=(d,w,h,f,ty,i,o)=>Object.assign(new T.DataTexture(d,w,h,f,ty),{internalFormat:i,minFilter:T.LinearFilter,magFilter:T.LinearFilter,unpackAlignment:1},o||{});
   const tex3=(d,a,b,c,f,ty,i)=>Object.assign(new T.DataTexture3D(d,a,b,c),{format:f,type:ty,internalFormat:i,minFilter:T.LinearFilter,magFilter:T.LinearFilter,unpackAlignment:1,needsUpdate:true});
   const attesa={};let idp=0;const giornoLuci=(a,b,p)=>{const o=[];for(let t=a;t<=b;t+=p){const s=ASTRO.sole(ms(t),LA,LO);o.push({t,az:s.az,el:s.app})}return o};
   const soleSu=(pts,passo)=>new Promise(ok=>{const id=++idp;attesa[id]=ok;W.postMessage({fai:'punti',id,pts,luci:giornoLuci(alba-14,tram+8,passo||3)})});
-  const att={};const pronto=new Promise((ok,ko)=>{let n=0;const segna=k=>{att[k]=1;if(att.terreno&&att.grana&&att.cielo&&att.sole&&att.luna&&att.vicine){st.pronta=true;ok(st)}};
-    W.onerror=e=>ko(e);W.onmessage=ev=>{const m=ev.data;if(m.errore){console.warn('scena:',m.fai,m.errore);if(m.fai==='vicine')return segna('vicine');return ko(new Error(m.errore))}
-      if(m.fatto==='terreno'){st.h=m.h;st.n=m.n;st.cell=m.cell;const t=tex(m.mips[0].data,m.n,m.n,T.RGFormat,T.HalfFloatType,'RG16F',{minFilter:T.LinearMipmapLinearFilter,anisotropy:mob?2:8});t.mipmaps=m.mips;t.needsUpdate=true;UT.tPend.value=t;
-        UT.tCiel.value=tex(m.A,256,256,T.RGFormat,T.UnsignedByteType,'RG8',{needsUpdate:true});
-        const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(m.V,3));g.setIndex(new T.BufferAttribute(m.D,1));const o=new T.Mesh(g,mTerr);o.frustumCulled=false;o.renderOrder=0;sc.add(o);st.msT=m.ms;st.mesh=o;segna('terreno')}
+
+  /* ombre a strati: la tavola nasce vuota, ogni strato si carica quando arriva; finché manca si usa il più vicino pronto */
+  const gl=ren.getContext(),NO=512,NL=mob?256:512,volume=(n,k)=>({t:tex3(null,n,n,k,T.RedFormat,T.UnsignedByteType,'R8'),n,k,ok:new Uint8Array(k)}),OM={sole:volume(NO,KS),luna:volume(NL,tL.length)};UT.tOmbre.value=OM.sole.t;UT.tOmbreL.value=OM.luna.t;
+  const strato=(O,f)=>{const i=Math.min(O.k-2,Math.floor(f));if(O.ok[i]&&O.ok[i+1])return(f+.5)/O.k;let b=-1;for(let j=0;j<O.k;j++)if(O.ok[j]&&(b<0||Math.abs(j-f)<Math.abs(b-f)))b=j;return((b<0?f:b)+.5)/O.k};
+  function carica(m){const O=OM[m.chi],p=ren.properties.get(O.t).__webglTexture;if(!p)return;ren.state.activeTexture(gl.TEXTURE0);ren.state.bindTexture(gl.TEXTURE_3D,p);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,m.i,O.n,O.n,1,gl.RED,gl.UNSIGNED_BYTE,m.o);ren.state.unbindTexture();O.ok[m.i]=1;st.strati=(st.strati||0)+1;if(st.t!==undefined)luce(st.t);st.nuovo&&st.nuovo(m)}
+  /* prima gli strati della luce d'apertura, poi quelli che servono tornando a prima dell'alba, poi il resto del giorno e la notte */
+  function codaOmbre(){const v=[],visto={},metti=(chi,i)=>{const O=OM[chi];if(i<0||i>=O.k||visto[chi+i])return;visto[chi+i]=1;if(chi==='sole'){const s=ASTRO.sole(ms(q2t(i/(KS-1))),LA,LO);v.push([chi,i,s.az,s.app])}else{const l=ASTRO.luna(msL(tL[i]),LA,LO);v.push([chi,i,l.az,Math.max(l.h,-1)])}};
+    const a=Math.floor(t2q(OPZ.apertura)*(KS-1)),n=Math.floor(t2l(OPZ.partenza)*(tL.length-1));metti('sole',a);metti('sole',a+1);const primi=v.length;for(const i of [n,n+1,n+2])metti('luna',i);for(let i=a-1;i>=0;i--)metti('sole',i);for(let i=a+2;i<KS;i++)metti('sole',i);for(let i=0;i<tL.length;i++)metti('luna',i);return[v,primi]}
+
+  /* compilazione degli shader senza fermare la pagina: si avviano tutti, e si aspetta che la scheda grafica dica «fatto» */
+  async function scalda(){ren.debug.checkShaderErrors=false;const ext=gl.getExtension('KHR_parallel_shader_compile'),pr=[],g1=new T.BufferGeometry(),finta=DISEGNI().map(([v,f])=>new T.ShaderMaterial({vertexShader:v,fragmentShader:f,side:T.DoubleSide})),tutti=[mCielo,mTerr,mVic,...finta],prova=m=>{const s=new T.Scene();s.add(new T.Mesh(g1,m));ren.compile(s,cam)};
+    const crea=gl.createProgram,leggi=gl.getProgramParameter;gl.createProgram=function(){const p=crea.call(gl);pr.push(p);return p};
+    for(const m of tutti){if(ext)gl.getProgramParameter=function(p,k){if(k===gl.ACTIVE_UNIFORMS)throw 0;return leggi.call(gl,p,k)};try{prova(m)}catch(e){if(e!==0)throw e}finally{delete gl.getProgramParameter}await pausa()}
+    delete gl.createProgram;if(ext)while(!pr.every(p=>gl.getProgramParameter(p,ext.COMPLETION_STATUS_KHR)))await pausa(12);
+    for(const p of pr)if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('shader: '+(gl.getProgramInfoLog(p)||'').slice(0,200));
+    for(const m of tutti){prova(m);await pausa()}st.msShader=performance.now()}
+
+  const nato=performance.now(),pronto=new Promise((ok,ko)=>{const att={},[coda,primi]=codaOmbre();let primiF=0;const segna=k=>{att[k]=1;st.passi[k]=Math.round(performance.now()-nato);if(['terreno','grana','cielo','vicine','ombre','shader'].every(x=>att[x])){st.pronta=true;ok(st)}},su=(t)=>{ren.initTexture(t);return t};st.passi={};
+    su(OM.sole.t);su(OM.luna.t);scalda().then(()=>segna('shader'),ko);let ciel=null,cur=null;const cieloAperto=()=>{if(!ciel||!cur)return;const o=new Uint8Array(131072);for(let i=0;i<65536;i++){o[i*2]=ciel[i];o[i*2+1]=cur[i]}UT.tCiel.value=su(tex(o,256,256,T.RGFormat,T.UnsignedByteType,'RG8',{needsUpdate:true}))};
+    const maglia=(V,D,m,ord)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(V,3));g.setIndex(new T.BufferAttribute(D,1));const o=new T.Mesh(g,m);o.frustumCulled=false;o.renderOrder=ord;sc.add(o);return o};
+    W.onerror=W2.onerror=e=>ko(new Error(e.message||'lavoratore'));W.onmessage=W2.onmessage=ev=>{const m=ev.data;if(m.errore){console.warn('scena:',m.fai,m.errore);return ko(new Error(m.errore))}
+      if(m.fatto==='strato'){carica(m);if(++primiF===primi)segna('ombre');return}
       if(m.fatto==='punti'){const f=attesa[m.id];delete attesa[m.id];f&&f(m.ris);return}
-      if(m.fatto==='grana'){const f=d=>Object.assign(new T.DataTexture(d,512,512,T.RGBAFormat,T.UnsignedByteType),{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:mob?2:6,needsUpdate:true});st.neve=m.b;UT.tRocc.value=f(m.a);U.tNeve.value=f(m.b);UT.tAlb.value=Object.assign(new T.DataTexture(m.c,256,256,T.RedFormat,T.UnsignedByteType),{internalFormat:'R8',wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:mob?2:6,unpackAlignment:1,needsUpdate:true});segna('grana')}
-      if(m.fatto==='cielo'){U.tCielo.value=tex3(m.o,48,32,48,T.RGBAFormat,T.HalfFloatType,'RGBA16F');segna('cielo')}
-      if(m.fatto==='vicine'){const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(m.V,3));UT.tPendL.value=tex(m.NN,m.m,m.m,T.RGFormat,T.HalfFloatType,'RG16F',{needsUpdate:true});g.setIndex(new T.BufferAttribute(m.D,1));const o=new T.Mesh(g,mVic);o.frustumCulled=false;o.renderOrder=1;sc.add(o);st.vicine=o;segna('vicine')}
-      if(m.fatto==='ombre'){const x=tex3(m.o,m.n,m.n,m.K,T.RedFormat,T.UnsignedByteType,'R8');(m.chi==='sole'?UT.tOmbre:UT.tOmbreL).value=x;st['ms'+m.chi]=m.ms;segna(m.chi)}}});
-  const abs=u=>new URL(u,location.href).href,centro=M.centro?xz(...M.centro):[0,0];
-  W.postMessage({fai:'cielo',url:abs(OPZ.dati+'cielo.tab'),ns:48,na:32,nv:48});
-  W.postMessage({fai:'terreno',url:abs(OPZ.dati+M.dem+'.quote'),lato:LATO,maglia:mob?420:640,centro});
-  W.postMessage({fai:'vicine',griglia:mob?170:250,raggio:60000,raggioFine:30000,fine:mob?512:768,base:(M.nebbia||1500)-900,cala:M.cala||4200,lista:(M.vicine||[]).map(v=>{const c=xz((v.nord+v.sud)/2,(v.ovest+v.est)/2);return{nome:v.dem,url:abs(OPZ.dati+v.dem+'-largo.quote'),x:c[0],z:c[1],lx:(v.est-v.ovest)*kx,lz:(v.nord-v.sud)*kz}})});
-  const luci=[...Array(KS)].map((_,i)=>{const s=ASTRO.sole(ms(q2t(i/(KS-1))),LA,LO);return{az:s.az,el:s.app}});
-  W.postMessage({fai:'ombre',chi:'sole',n:512,luci,scala:2,qmin:M.nebbia||0});
-  W.postMessage({fai:'ombre',chi:'luna',n:mob?256:512,luci:tL.map(t=>{const l=ASTRO.luna(msL(t),LA,LO);return{az:l.az,el:Math.max(l.h,-1)}}),scala:2,qmin:M.nebbia||0});
+      if(m.fatto==='terreno'){st.h=m.h;st.n=m.n;st.cell=m.cell;st.msT=m.ms;cur=m.cur;const t=tex(m.mips[0].data,m.n,m.n,T.RGFormat,T.HalfFloatType,'RG16F',{minFilter:T.LinearMipmapLinearFilter,anisotropy:mob?2:8});t.mipmaps=m.mips;t.needsUpdate=true;UT.tPend.value=su(t);st.mesh=maglia(m.V,m.D,mTerr,0);cieloAperto();segna('terreno');
+        W.postMessage({fai:'ombre',coda,lati:{sole:NO,luna:NL},scala:2,qmin:M.nebbia||0})}
+      if(m.fatto==='grana'){const f=d=>su(Object.assign(new T.DataTexture(d,512,512,T.RGBAFormat,T.UnsignedByteType),{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:mob?2:6,needsUpdate:true}));st.neve=m.b;UT.tRocc.value=f(m.a);U.tNeve.value=f(m.b);UT.tAlb.value=su(Object.assign(new T.DataTexture(m.c,256,256,T.RedFormat,T.UnsignedByteType),{internalFormat:'R8',wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,anisotropy:mob?2:6,unpackAlignment:1,needsUpdate:true}));segna('grana')}
+      if(m.fatto==='cielo'){U.tCielo.value=su(tex3(m.o,48,32,48,T.RGBAFormat,T.HalfFloatType,'RGBA16F'));segna('cielo')}
+      if(m.fatto==='vicine'){ciel=m.ao;UT.tPendL.value=su(tex(m.NN,m.m,m.m,T.RGFormat,T.HalfFloatType,'RG16F',{needsUpdate:true}));st.vicine=maglia(m.V,m.D,mVic,1);cieloAperto();segna('vicine')}};
+    if(PRE.guasto)ko(new Error(PRE.guasto));st.posta=PRE.posta.length;for(const m of PRE.posta.splice(0))W.onmessage({data:m})});
+
+  /* primo giro a tela piccola, una cosa per volta: maglie e tavole vanno sulla scheda grafica senza un solo blocco lungo */
+  async function prepara(){const l=sc.children.filter(o=>o.visible);l.forEach(o=>o.visible=false);for(const o of l){o.visible=true;ren.render(sc,cam);o.visible=false;await pausa()}l.forEach(o=>o.visible=true);
+    await finito();const t=performance.now();ren.render(sc,cam);await finito();return performance.now()-t}   // quanto ci mette un fotogramma minuscolo: se è tanto, si parte con meno punti
 
   function H(x,z){const n=st.n,h=st.h;let a=(x+LATO/2)/st.cell-.5,b=(z+LATO/2)/st.cell-.5;a=a<0?0:a>n-1.001?n-1.001:a;b=b<0?0:b>n-1.001?n-1.001:b;const i=a|0,j=b|0,f=a-i,g=b-j,p=j*n+i;return(h[p]*(1-f)+h[p+1]*f)*(1-g)+(h[p+n]*(1-f)+h[p+n+1]*f)*g}
   function misura(w,h,pr){ren.setPixelRatio(pr);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -1016,10 +1045,13 @@ function SCENA(tela,CFG,M,OPZ){
     cam.position.set(p.x,p.y,p.z);cam.up.set(0,1,0);cam.lookAt(p.tx,p.ty,p.tz);cam.fov=p.fov;cam.updateProjectionMatrix();
     if(p.sx||p.sy){cam.projectionMatrix.elements[8]=p.sx||0;cam.projectionMatrix.elements[9]=p.sy||0;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
     cam.updateMatrixWorld();U.uCam.value.copy(cam.position);uC.uInv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse)}
-  function disegna(){ren.clear();ren.render(sc,cam)}
+  /* al massimo due fotogrammi in coda: se la scheda grafica è lenta si salta il giro, lo scorrimento resta libero */
+  let code=[];const chiedi=()=>gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),aperta=f=>{const r=gl.clientWaitSync(f,0,0);return r===gl.TIMEOUT_EXPIRED};
+  function occupata(){while(code.length&&!aperta(code[0]))gl.deleteSync(code.shift());return code.length>1}
+  function disegna(){ren.clear();ren.render(sc,cam);const f=chiedi();if(f)code.push(f);if(code.length>8)gl.deleteSync(code.shift());gl.flush()}
   /* quando la scheda grafica ha davvero finito il fotogramma */
-  const finito=()=>new Promise(ok=>{const g=ren.getContext(),f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0),t0=performance.now();g.flush();const v=()=>{const r=g.clientWaitSync(f,0,0);if(r===g.TIMEOUT_EXPIRED&&performance.now()-t0<6000)setTimeout(v,8);else{g.deleteSync(f);ok()}};setTimeout(v,8)});
-  return{soleSu,finito,st,U,UT,cam,sc,ren,pronto,luce,guarda,disegna,misura,H,xz,geo,alba,tram,LATO,ms,W};
+  const finito=()=>new Promise(ok=>{const g=ren.getContext(),f=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0),t0=performance.now();g.flush();const v=()=>{const r=g.clientWaitSync(f,0,0);if(r===g.TIMEOUT_EXPIRED&&performance.now()-t0<6000)pausa(6).then(v);else{g.deleteSync(f);ok()}};pausa(4).then(v)});
+  return{soleSu,finito,prepara,occupata,st,U,UT,cam,sc,ren,pronto,luce,guarda,disegna,misura,H,xz,geo,alba,tram,LATO,ms,W};
 }
 
 /* ───────────── La salita: traccia, persone, stelle, titolo, camera ───────────── */
@@ -1051,6 +1083,8 @@ GLSL.alberiF=`varying float vS,vL,vF; varying vec3 vP; void main(){vec2 p=gl_Poi
  vec3 S2=normalize(vec3(uSole.x,.0001,uSole.z)); vec3 n=normalize(vec3(p.x*1.1,.5,.4)); vec3 dx=normalize(cross(vec3(0.,1.,0.),uCam-vP)); vec3 N=normalize(dx*p.x*1.3+vec3(0.,.55,0.)+normalize(uCam-vP)*.7);
  float ne=smoothstep(.45,.95,1.-s)*.55*smoothstep(.02,.2,t); vec3 al=mix(vec3(.020,.032,.026),vec3(.80,.83,.87),ne);
  vec3 c=al*(uSoleC*vS*max(dot(N,uSole)*.8+.1,0.)+uSu*.75+uVerso*.15+uLunaC*vL*max(dot(N,uLuna)*.8+.1,0.)+uNotteC*1.7); gl_FragColor=vec4(esci(aria(c,vP,vS)).rgb,vF*smoothstep(0.,.05,d));}`;
+/* gli shader della salita, nello stesso ordine e con le stesse parole di SALITA: così si compilano prima, mentre arrivano le quote */
+const DISEGNI=()=>[[GLSL.lineaV,GLSL.lineaF],[GLSL.genteV,GLSL.genteF],['precision highp sampler3D;\n'+GLSL.alberiV,GLSL.comune+GLSL.alberiF],[GLSL.stelleV,GLSL.stelleF],[GLSL.titoloV,GLSL.titoloF]];
 function SALITA(S,M,OPZ){
   const T=THREE,R=Math.PI/180,{sc,cam,ren,H,xz,st,UT,U}=S,mat=(v,f,u,o)=>new T.ShaderMaterial(Object.assign({uniforms:u,vertexShader:v,fragmentShader:f,side:T.DoubleSide},o));
   /* 1. linea di mezzo, fitta ogni 8 m */
@@ -1310,9 +1344,12 @@ function PIANO(A,M){
   new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){P.chiediMeteo();o.disconnect()}},{rootMargin:'900px'}).observe($('#decidere'));
 
   /* ── scena o fotografie ── */
-  const mob=matchMedia('(pointer:coarse)').matches||innerWidth<760,tela=$('#tela'),prova=()=>{try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return false;const e=g.getExtension('WEBGL_lose_context');e&&e.loseContext();return true}catch(e){return false}};
+  const mob=matchMedia('(pointer:coarse)').matches||innerWidth<760,tela=$('#tela');
+  /* quote, montagne vicine, cielo e grana si scaricano e si calcolano da subito, mentre arrivano three.js e l'apertura */
+  const OPZ3={mobile:mob,cielo:CIELO,dati:'dem/',giorno0:P.G0,fuso:P.FUSO,conserva:qs.has('foto'),chiave:APERTURA.m};let PRE=null;
+  if(!qs.has('no3d')&&window.Worker&&window.WebGL2RenderingContext)try{PRE=LAVORATORI(M,OPZ3)}catch(e){}
   const FOTO={partenza:230,passo:98,sosta:6,sole:288,leggere:8,gradino:12,fuori:2,cima:19,giro:285,giu:17,fondo:2,sera:288,notte:314},FM=[8,12,17,19];
-  let scena=false,S=null,A=null,RG=null,PI=null,apDa=0,viva=false;const fermo=P.RID,pausa=ms=>new Promise(ok=>setTimeout(ok,ms||0));
+  let scena=false,S=null,A=null,RG=null,PI=null,apDa=0,viva=false;const fermo=P.RID,pausa=PAUSA;
 
   /* ── numeri già pronti: profilo, tempi e ora del sole non aspettano il 3D (PRONTI, più su) ── */
   const PR=SITO.salita&&APERTURA.m===SITO.montagna?null:PRONTI[APERTURA.m],oggiS=PR&&PR.d[Math.round(P.G0/864e5)];
@@ -1327,12 +1364,12 @@ function PIANO(A,M){
   const apN=document.createElement('canvas');$('#ap').append(APERTURA.cielo,apN,APERTURA.monte);
   function apertura(){if(viva)return;W=innerWidth;Hh=tela.clientHeight||innerHeight;vert=Hh>W;if((vert?'m':'g')!==APERTURA.f)APERTURA.carica();
     const i=impagina(PR?PR.y[vert?1:0]:0),L0=APERTURA.LARGO[APERTURA.f],k=Math.max(1,W/(L0*Hh)),h=APERTURA.ALTO*Hh*k,w=L0*Hh*k,metti=(e,x,y,a,b)=>{e.style.cssText+=`;left:${x.toFixed(2)}px;top:${y.toFixed(2)}px;width:${a.toFixed(2)}px;height:${b.toFixed(2)}px`};
-    for(const e of [APERTURA.cielo,APERTURA.monte])metti(e,(W-w)/2,(Hh-h)/2+i.dy,w,h);metti(apN,i.x0,i.top,i.larg,i.alt);tingi(i.c,apN,fermo?C.ST[0].t:apDa)}
+    for(const e of [APERTURA.cielo,APERTURA.monte])metti(e,(W-w)/2,(Hh-h)/2+i.dy,w,h);metti(apN,i.x0,i.top,i.larg,i.alt);tingi(i.c,apN,apDa)}
   /* il nome prende la luce di quell'ora: stessa ricetta dello shader del titolo */
   function tingi(da,a,t){const s=ASTRO.sole(P.G0+(t-P.FUSO)*6e4,M.cima.lat,M.cima.lon).app,mix=(p,q,f)=>p.map((v,i)=>v+(q[i]-v)*f),f=lim((s+.9)/3.2,0,1),ter=s<-1.2||s>9?2:1.15-f*1.4,n=lim((s+8)/8,0,1),alto=[.80+.2*n,.87+.11*n,.99+.01*n],basso=[.60+.32*n,.69+.25*n,.86+.12*n];
     a.width=da.width;a.height=da.height;const x=a.getContext('2d'),g=x.createLinearGradient(0,0,0,a.height);for(let i=0;i<=24;i++){const v=1-i/24,c=mix(mix(basso,alto,v),[1,.84,.76],sfuma(ter-.16,ter+.16,v));g.addColorStop(i/24,`rgb(${c.map(z=>Math.round(z*255)).join(' ')})`)}x.drawImage(da,0,0);x.globalCompositeOperation='source-in';x.fillStyle=g;x.fillRect(0,0,a.width,a.height)}
   const caratteri=Promise.all(['GeoS','GeoM','GeoL','Voce'].map(f=>document.fonts.load(`${f==='Voce'?400:760} 100px ${f}`))).catch(()=>{});
-  const mostrata=Promise.all([APERTURA.pronte,Promise.race([caratteri,pausa(1300)])]).then(()=>{P.adatta();P.misuraAncore();apertura();for(const e of [APERTURA.cielo,apN,APERTURA.monte])e.classList.add('si');statico()});
+  const mostrata=Promise.all([APERTURA.pronte,Promise.race([caratteri,new Promise(ok=>setTimeout(ok,1300))])]).then(()=>{P.adatta();P.misuraAncore();apertura();for(const e of [APERTURA.cielo,apN,APERTURA.monte])e.classList.add('si');segna('apertura');statico()});
 
   /* finché il 3D non c'è: l'ora e la quota seguono lo scorrimento, il nome sfuma; se il 3D tarda o manca, le fotografie */
   const TARDI=4500;
@@ -1340,21 +1377,22 @@ function PIANO(A,M){
     if(apN.classList.contains('si'))apN.style.opacity=x>.01?(1-sfuma(.38,.85,x)).toFixed(3):'';if(de.classList.contains('no3d')||performance.now()>TARDI)giraFoto(C.ST[Math.round(x)])}
   function giraFoto(s){const n=s.id==='apertura'?0:FOTO[s.id],box=$('#foto');box.classList.toggle('on',!!n);if(!n)return;let im=$(`[data-f="${n}"]`,box);if(!im){im=new Image();im.alt='';im.decoding='async';im.dataset.f=n;im.src=`img/${n}-${W<760&&FM.includes(n)?'m':'g'}.webp`;box.append(im);im.offsetWidth}$$('img',box).forEach(i=>i.classList.toggle('on',i===im))}
   setTimeout(statico,TARDI+50);
-  function senza(){scena=false;ap=null;viva=false;de.classList.add('no3d');de.classList.remove('si3d','pronta','viva');P.imposta({ST:C.ST.filter(s=>s.id!=='giro'),ordine:P.ordine.filter(k=>k!=='giro')});const y=scrollY;P.tutto();scrollTo(0,y);apertura();statico()}
+  function senza(){scena=inMostra=false;ap=null;viva=false;if(PRE){try{PRE.W.terminate();PRE.W2.terminate()}catch(e){}PRE=null}de.classList.add('no3d');de.classList.remove('si3d','pronta','viva');P.imposta({ST:C.ST.filter(s=>s.id!=='giro'),ordine:P.ordine.filter(k=>k!=='giro')});const y=scrollY;P.tutto();scrollTo(0,y);apertura();statico()}
 
-  async function parti(){
-    S=SCENA(tela,{},M,{mobile:mob,cielo:CIELO,dati:'dem/',giorno0:P.G0,fuso:P.FUSO,conserva:qs.has('foto')});P.imposta({S});await S.pronto;await caratteri;
-    A=SALITA(S,M,{mobile:mob,lampada:.5});
+  const passi={};const segna=k=>passi[k]=Math.round(performance.now());
+  async function parti(){segna('via');
+    S=SCENA(tela,{},M,{...OPZ3,apertura:apDa,partenza:C.ST[0].t,lavoratori:PRE});P.imposta({S});S.st.nuovo=()=>{sporco=true;sveglia()};await S.pronto;segna('dati');await caratteri;
+    A=SALITA(S,M,{mobile:mob,lampada:.5});segna('salita');await pausa();
     const vette=(M.orizzonte||[]).map((c,i)=>{let[x,z]=S.xz(c[2],c[3]),b=[S.H(x,z),x,z];for(let a=-9;a<10;a++)for(let k=-9;k<10;k++){const h=S.H(x+a*18,z+k*18);if(h>b[0])b=[h,x+a*18,z+k*18]}return{nome:c[0],q:c[1],x:b[1],y:b[0],z:b[2],sole:oggiS&&oggiS[2][i]||null}});
     /* salita nuova o data fuori tabella: a che ora arriva il sole su cima, cime vicine e lungo la linea si calcola qui */
     if(!PR||!oggiS){PI=PIANO(A,M);P.imposta({A,PI});const NR=70,pr=[...Array(NR+1)].map((_,i)=>{const p=A.su(i/NR);return[p[0],p[1],2]}),c0=A.su(1),sol=await S.soleSu([[c0[0],c0[1],3],...vette.map(v=>[v.x,v.z,4]),...pr],3);
       D.soleCima=sol[0].length?sol[0][0][0]:D.alba;vette.forEach((v,i)=>v.sole=sol[1+i].length?sol[1+i][0][0]:null);let rN=null;for(let i=0;i<=NR;i++){const t=PI.t(i/NR);if(sol[1+vette.length+i].some(a=>t>=a[0]&&t<=a[1])){rN=i/NR;break}}
       tappe(rN,vette);apDa=luceApertura(vette.map(v=>v.sole));const y=scrollY;P.tutto();scrollTo(0,y);apertura()}
-    RG=REGIA(S,A,M);P.imposta({RG});misura();etichette(vette);C.ridisegna=()=>{misura();etichette(vette)};
+    RG=REGIA(S,A,M);P.imposta({RG});await pausa();S.luce(apDa);S.guarda({x:0,y:4e3,z:0,tx:1e3,ty:3e3,tz:1e3,fov:30});passi.minuscolo=Math.round(await S.prepara());if(passi.minuscolo>70&&!qs.has('q')&&!manuale)q=.5;segna('caricata');misura();etichette(vette);C.ridisegna=()=>{misura();etichette(vette)};
     /* il primo disegno: stessa ora e stessa inquadratura dell'apertura pronta, così il passaggio non si vede */
     await new Promise(ok=>{const v=()=>!de.classList.contains('u3d')||document.querySelector('#uPortal .u-on')?ok():setTimeout(v,60);v()});
     const daCapo=()=>!fermo&&scrollY<innerHeight*.4&&!manuale;if(daCapo())ap={i:1e15,da:apDa,k:0};
-    scena=true;uT=u=P.uDa(scrollY);gx=0;ult=performance.now();quadro(ult,true);await S.finito();de.classList.add('pronta');setTimeout(()=>{if(scena){viva=true;de.classList.add('viva')}},1000);
+    scena=true;uT=u=P.uDa(scrollY);gx=0;ult=performance.now();quadro(ult,true);await S.finito();segna('pronta');inMostra=true;de.classList.add('pronta');setTimeout(()=>{if(scena){viva=true;de.classList.add('viva')}},1000);
     await new Promise(ok=>{const v=()=>de.classList.contains('u3d')?setTimeout(v,40):ok();v()});
     ap=ap&&daCapo()?{i:performance.now(),da:apDa,k:0}:null;sporco=true;
     sveglia();
@@ -1425,10 +1463,10 @@ function PIANO(A,M){
   const molla=e=>{if(!tr||e.pointerId!==tr.id)return;const c=tr;tr=null;de.classList.remove('tira');if(e.type==='pointerup'&&c.m<8&&performance.now()-c.t<600&&scena)leggi(e.clientX,e.clientY)};addEventListener('pointerup',molla);addEventListener('pointercancel',molla);
 
   /* ── ciclo ── */
-  let u=0,uT=0,ap=null,sporco=true,raf=0,ult=0,quieto=0,tempi=[],yP=-1;const manuale=qs.has('foto');
+  let inMostra=false,u=0,uT=0,ap=null,sporco=true,raf=0,ult=0,quieto=0,tempi=[],yP=-1;const manuale=qs.has('foto');
   const copre=()=>{const r=$('#foglio').getBoundingClientRect(),b=$('#bordo').getBoundingClientRect();return b.top+b.height*.98<=0&&r.bottom>=innerHeight};
-  function sveglia(){if(!raf&&scena&&!document.hidden&&!manuale){ult=performance.now();quieto=0;raf=requestAnimationFrame(quadro)}}
-  function quadro(now,una){raf=0;const dt=lim(now-ult,0,90);ult=now;if(copre()){if(una!==true)return;}
+  function sveglia(){if(!raf&&scena&&inMostra&&!document.hidden&&!manuale){ult=performance.now();quieto=0;raf=requestAnimationFrame(quadro)}}
+  function quadro(now,una){raf=0;if(una!==true&&S.occupata()){raf=requestAnimationFrame(quadro);return}const dv=now-ult,dt=lim(dv,0,90);ult=now;if(copre()){if(una!==true)return;}
     if(fermo){if(u!==uT||orb!==orbT)sporco=true;u=uT;orb=orbT;gx=gxT=0}const k=1-Math.exp(-dt*.0062);if(Math.abs(uT-u)>2.2)u=uT-Math.sign(uT-u)*2.2;const du=(uT-u)*k;u+=du;if(Math.abs(uT-u)<4e-4)u=uT;if(Math.abs(du)>.0006&&!tr)orbT*=Math.exp(-dt*.0022);orb+=(orbT-orb)*(1-Math.exp(-dt*.010));gx+=((viva?gxT:0)-gx)*(1-Math.exp(-dt*.003));
     if(mo.k<1){mo.k=Math.min(1,mo.k+dt/620);sporco=true}applica();
     const st=RG.stato(u);let t=st.time;
@@ -1436,7 +1474,7 @@ function PIANO(A,M){
     const vivo=!!ap||u!==uT||Math.abs(orb-orbT)>.01||Math.abs(gx-gxT)>.004||mo.k<1||!!tr;
     if(vivo||sporco||una===true){sporco=false;quieto=0;disegna(st,t)}else quieto+=dt;
     if(una===true)return;
-    if(vivo){tempi.push(dt);if(tempi.length>=26){const m=tempi.slice(4).reduce((a,b)=>a+b,0)/(tempi.length-4);tempi=[];if(m>23&&q>.5){q=Math.max(.5,q*(m>40?.68:.84));S.misura(W,Hh,prBase()*q);A.misura(W,Hh,prBase()*q);sporco=true}}}else tempi=[];
+    if(vivo){tempi.push(dv);const somma=tempi.slice(1).reduce((a,b)=>a+b,0);if(tempi.length>=26||tempi.length>3&&somma>420){const v=tempi.length>=26?tempi.slice(4):tempi.slice(1),m=v.reduce((a,b)=>a+b,0)/v.length,min=m>70?.3:.5;tempi=[];if(m>23&&q>min){q=Math.max(min,q*(m>90?.5:m>40?.68:.84));S.misura(W,Hh,prBase()*q);A.misura(W,Hh,prBase()*q);sporco=true}}}else tempi=[];
     if(vivo||quieto<260)raf=requestAnimationFrame(quadro)}
   function disegna(st,t){const a=(orb+gx*(u<.6?1.6:2.4)*(st.gira?1.4:1))*Math.PI/180;if(Math.abs(a)>1e-4){const o=st.gira?st.p:st.pv,s=Math.sin(a),c=Math.cos(a),g=v=>[o[0]+(v[0]-o[0])*c-(v[2]-o[2])*s,v[1],o[2]+(v[0]-o[0])*s+(v[2]-o[2])*c];if(!st.gira){st.p=g(st.p);st.p[1]=Math.max(st.p[1],S.H(st.p[0],st.p[2])+24)}st.t=g(st.t)}
     S.luce(t);guarda(st);A.posa(st.r,t);A.gente.visible=!(st.gira&&P.idx('giro')>0&&u>P.idb('cima')+.6&&u<P.idx('giu')-.6);A.titolo.visible=u<.86;A.uT.uVis.value=1-sfuma(.38,.85,u);
@@ -1459,9 +1497,9 @@ function PIANO(A,M){
   de.classList.add('si3d');
   /* three.min.js è «defer» e pesa più delle immagini dell'apertura: in rete arriva dopo. Si aspetta che ci sia davvero (l'evento del suo <script>), non lo stato del documento, che è già «interactive» prima che gli script defer girino */
   const libreria=new Promise(ok=>{if(window.THREE)return ok();const s=document.querySelector('script[src$="three.min.js"]');if(s){s.addEventListener('load',ok);s.addEventListener('error',ok)}addEventListener('load',ok)});
-  if(qs.has('no3d'))senza();else Promise.all([mostrata,libreria]).then(()=>pausa(30)).then(()=>{if(!window.THREE||!prova())throw new Error('niente WebGL2');return parti()}).catch(e=>{console.warn('scena non disponibile:',e&&e.message||e);senza()});
+  if(qs.has('no3d'))senza();else Promise.all([mostrata,libreria]).then(()=>pausa(30)).then(()=>{if(!window.THREE||!window.WebGL2RenderingContext)throw new Error('niente WebGL2');return parti()}).catch(e=>{console.warn('scena non disponibile:',e&&e.message||e);senza()});
   /* per le prove e per le fotografie della pagina */
-  Object.defineProperties(C,Object.getOwnPropertyDescriptors({ferma(un,tt){ap=null;de.classList.add('aperta');u=uT=un;applica();mo.k=1;const st=RG.stato(un);disegna(st,tt===undefined?st.time:tt);return{u:un,t:min2(st.time),r:st.r}},get pronta(){return scena},get u(){return u},get q(){return q},leggi,modo,get apDa(){return apDa},ora(){return{u,uT,ap:!!ap,q}}}));
+  Object.defineProperties(C,Object.getOwnPropertyDescriptors({ferma(un,tt){ap=null;de.classList.add('aperta');u=uT=un;applica();mo.k=1;const st=RG.stato(un);disegna(st,tt===undefined?st.time:tt);return{u:un,t:min2(st.time),r:st.r}},get pronta(){return scena},get u(){return u},get q(){return q},leggi,modo,get apDa(){return apDa},get tempi(){return{...passi,scena:S&&S.st.passi,strati:S&&S.st.strati}},ora(){return{u,uT,ap:!!ap,q}}}));
 })();
 
 </script>
