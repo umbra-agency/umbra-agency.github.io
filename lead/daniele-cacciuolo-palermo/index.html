@@ -466,7 +466,7 @@ function Field(cv,o){
   this.lit=function(idx){var now=performance.now(),on={},j;for(j=0;j<idx.length;j++)on[idx[j]]=j+1;
     for(var i=0;i<n;i++){var p=P[i];if(on[i]){if(!p.kt){p.kt=1;p.kd=now+(on[i]-1)*70}}else if(p.kt){p.kt=0;p.kd=now}}kick()};
   this.redraw=function(){if(size()){self.layout(cur,false)}};
-  if(o.touch){var mv=function(e){var b=cv.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top,R:o.R||64,F:RM?0:14};kick()},out=function(){ptr=null;kick()};
+  if(o.touch){var mv=function(e){var b=cv.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top,R:o.R||64,F:RM?0:14};if(o.serve){var t=performance.now(),q=ptr.R*.62,j,c,ex,ey;for(j=0;j<n;j++){c=P[j];ex=c.x-ptr.x;ey=c.y-ptr.y;if(!c.kt&&ex*ex+ey*ey<q*q){c.kt=1;c.kd=t}}}kick()},out=function(){ptr=null;kick()};
     cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',out);cv.addEventListener('pointercancel',out)}
   if('IntersectionObserver' in W){new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)kick()},{threshold:0}).observe(cv)}
   size();this.layout(cur,false);
