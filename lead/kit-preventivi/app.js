@@ -99,7 +99,9 @@ $('voci').addEventListener('click',function(e){var b=e.target.closest('button');
 $('piu').onclick=function(){S.v.push(['b','Voce nuova','',0]);voci();dopo()};
 /* il listino nuovo, da confermare: A 1.490 + 49 al mese, B 2.290 + 99, per partire 600 o 900 */
 var LIS=['sito','location','tavola','shop'];
-function listino(n){var o=BASE[S.k];if(LIS.indexOf(S.k)<0)n=0;S.A.p=n?1490:o.A.p;S.A.m=n?49:o.A.m;S.B.p=n?2290:o.B.p;S.B.m=n?99:o.B.m;S.ac=n?40:25;pari()}
+/* penale proporzionata al prezzo: 20/100 sotto i 500 €, 30/150 sotto i 1.000, poi 50/300 */
+function pena(){var a=+S.A.p;S.pen=a<500?20:a<1000?30:50;S.max=a<500?100:a<1000?150:300}
+function listino(n){var o=BASE[S.k];if(LIS.indexOf(S.k)<0)n=0;S.A.p=n?1490:o.A.p;S.A.m=n?49:o.A.m;S.B.p=n?2290:o.B.p;S.B.m=n?99:o.B.m;S.ac=n?40:25;pena();pari()}
 function qualeListino(){[].forEach.call($('lis').children,function(b){b.classList.toggle('on',(b.dataset.v==='n')===(+S.A.p===1490&&+S.B.p===2290))});$('lis').parentNode.hidden=LIS.indexOf(S.k)<0}
 $('lis').onclick=function(e){var b=e.target.closest('button');if(!b)return;listino(b.dataset.v==='n');riempi();dopo()};
 function pari(){var d=+S.A.p-som('a'),i=S.v.findIndex(function(v){return v[0]==='ab'});if(i>=0)S.v[i][3]=Math.max(0,+S.v[i][3]+d);d=+S.B.p-som('b');i=S.v.findIndex(function(v){return v[0]==='b'});if(i>=0)S.v[i][3]=Math.max(0,+S.v[i][3]+d);}
