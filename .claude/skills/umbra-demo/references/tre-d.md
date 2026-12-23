@@ -130,3 +130,24 @@ La pagina è il muro: l'oggetto ci sta appeso sopra, senza riquadro intorno.
 | Oggetti tagliati ai lati sul telefono | stessa distanza del computer | distanza divisa per il rapporto |
 | Uvetta che galleggia | punti messi a caso fuori dalla superficie | metterli con la stessa funzione della superficie, o toglierli |
 | Ombra a macchie sull'oggetto | `bias` | `bias -.0008`, `normalBias .02` |
+
+## Sei ricette del 23/12, già pronte da copiare
+
+**Nome inciso a fuoco** (`lead/barbino-giuria/tre.js`, `cucchiara`). Il nome si disegna una volta in un canvas: rosso il segno, verde l'alone. Nel materiale una riga lo scopre da sinistra a destra, e il fronte è incandescente. Così si aggiorna un numero per fotogramma, non una texture.
+```glsl
+float o=(floor((1.-q.y)*righe)+q.x)/righe, f=smoothstep(o,o+.018,P);          // P va da 0 a 1.06
+brace=m.r*f*(1.-smoothstep(0.,.13,P-o)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.011,.004),m.r*f*.95);
+```
+Faville e fumo partono dal punto `x=fract(P*righe)`, `riga=floor(P*righe)`.
+
+**Morso, taglio, foro** (`pampepato`, stesso file). Dentro il frammento `if(distance(vO,centro)<raggio*k)discard;` con due o tre sfere, materiale a due facce e, quando `!gl_FrontFacing`, il colore dell'interno. `k` da 0 a 1 fa entrare i denti. Serve `customProgramCacheKey`, altrimenti due materiali si scambiano lo shader.
+
+**Polvere da togliere col dito** (`lead/torre-fornello-2027/`). Etichetta e polvere in due canvas; il dito cancella la polvere con `globalCompositeOperation='destination-out'` nel punto UV dato dal raggio, poi si ricompone. Sopra l'etichetta un `div` invisibile con `touch-action:none`: il resto della scena lascia scorrere la pagina.
+
+**Disegno ad acquerello con il contorno a penna** (`lead/ca-vecchia-2027/portico.js`). `MeshLambertMaterial` con una sola macchia grigia per tutti, niente tone mapping, uscita lineare. Contorno: lo stesso oggetto visto da dietro, gonfiato lungo le normali (`BackSide`, spessore che cresce con la distanza); per le scatole `EdgesGeometry`. Regge otto oggetti fatti di forme semplici, e nasconde che sono semplici.
+
+**Luna e sole veri** (`lead/parco-del-principe-2027/cielo.js`). `CIELO.fai(lat,lon)` dà posizione, fase, tramonto, ora blu e il minuto in cui la luna passa sopra un punto dell'orizzonte. Controllato: due minuti di errore al massimo.
+
+**Oggetti che arrivano in scena.** Cadono in mezzo secondo, un rimbalzo piccolo, poi fermi. La camera ci va da sola e torna indietro dopo tre secondi e mezzo: chi guarda capisce dove è andato quello che ha toccato.
+
+Nomi da non usare per le variabili dello shader quando c'è `envMap`: `m0`–`m6`, `v0`–`v6`, `r0`–`r6`. Sono già macro di three r128 e l'errore che esce («no matching overloaded function») non lo dice.
