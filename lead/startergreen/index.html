@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Starter Green: sito nuovo</title>
+<meta name="claude:search" content="Anteprima del nuovo negozio online di Starter Green, sementi e concimi di Castrocaro Terme. In apertura un tosaerba da trascinare calcola quale seme serve, quante confezioni e quanto si spende. Sotto, tutti i prodotti scontornati e ordinati sugli scaffali, schede con dosi e formati, confronto tra i semi, kit prato, carrello che porta alla cassa del negozio vero, contatti e orari.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Starter Green: sito nuovo">
+<meta property="og:image" content="https://umbra-agency.github.io/lead/startergreen/og.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Semi per il prato, concimi e trattamenti. Scrivi quanti metri hai e scopri quale seme ti serve e quanto spendi.">
+<link rel="preload" href="font/sofia-xc-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#scaffali">Vai ai prodotti</a>
+<p class="anteprima">Anteprima del sito nuovo. Gli ordini si chiudono sul negozio di adesso, <a href="https://startergreen.it" target="_blank" rel="noopener">startergreen.it</a>.</p>
+<header class="cima">
+  <a class="logo" href="#inizio" aria-label="Starter Green, torna all'inizio"><img src="logo.webp" width="480" height="174" alt="Starter Green AE2000, prodotti per giardinaggio e agricoltura"></a>
+  <nav aria-label="Reparti"><a href="#semi">Semi</a><a href="#campi">Frutteti e cavalli</a><a href="#concimi">Concimi</a><a href="#cura">Cura e difesa</a><a href="#chiedi">Contatti</a></nav>
+  <button id="apri-carrello" class="carr"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 3h3l2.6 12.2h10.8L21 6.6H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9" cy="19.6" r="1.8" fill="currentColor"/><circle cx="17" cy="19.6" r="1.8" fill="currentColor"/></svg><span>Carrello</span><b id="quanti">0</b></button>
+</header>
+
+<main>
+<section class="eroe" id="inizio">
+  <div class="domanda">
+    <h1>Quanto è grande il tuo prato?</h1>
+    <p>Trascina il tosaerba e dicci com'è messo. Ti diciamo il seme giusto, quante confezioni servono e quanto spendi.</p>
+    <div class="metri">
+      <p class="mq"><b id="mq-n">300</b> <span id="mq-u">metri quadri</span></p>
+      <div class="erba"><canvas id="erba" aria-hidden="true"></canvas>
+        <input type="range" id="mq" min="0" max="200" value="86" aria-label="Metri quadri di prato">
+        <svg id="tosa" viewBox="0 0 74 56" width="74" height="56" aria-hidden="true"><path d="M8 44h50v5H8z" fill="#8f1a13"/><path d="M6 25h23v17H6z" fill="#d3281d"/><path d="M29 30h31q6 0 6 7v7H29z" fill="#d3281d"/><path d="M29 37h37v7H29z" fill="#a81f16"/><path d="M9 14h5l3 12H7z" fill="#2a2a28"/><path d="M36 30l-5 -9" stroke="#2a2a28" stroke-width="3" stroke-linecap="round"/><path d="M27 21h9" stroke="#2a2a28" stroke-width="3" stroke-linecap="round"/><path d="M15 27q-2 -12 5 -14q6 1 7 10l6 -2v4l-9 4z" fill="#f4f1e6"/><circle cx="20.500" cy="8" r="5.500" fill="#e9b98c"/><path d="M14.500 7q1 -7 7 -6.500q5 .5 5 4.500h4v2z" fill="#ffdf3d"/><circle cx="17" cy="43" r="12" fill="#1d1d1b"/><circle cx="17" cy="43" r="5.500" fill="#ffdf3d"/><circle cx="58" cy="47" r="8" fill="#1d1d1b"/><circle cx="58" cy="47" r="3.500" fill="#ffdf3d"/></svg>
+      </div>
+    </div>
+    <fieldset class="come"><legend>Com'è messo?</legend><div id="come"></div></fieldset>
+  </div>
+  <div class="vetrina">
+    <div class="scena"><img class="prato" src="prato.webp" width="1024" height="1128" alt="Prato verde e fitto davanti a una villa, con cipressi e siepi"><p class="dida">Prato vero, rifatto in tre mesi con Blue Top Overseeding</p><div class="fila" id="fila"></div></div>
+    <div class="cartello" aria-live="polite">
+      <div class="c-testo"><h2 id="r-nome"></h2><p id="r-quanti"></p><p id="r-perche"></p></div>
+      <p class="c-prezzo"><b id="r-prezzo"></b><span id="r-mq"></span></p>
+      <label class="c-conc" id="r-conc-box"><input type="checkbox" id="r-conc"><span id="r-conc-t"></span></label>
+      <button class="forte" id="r-metti">Metti nel carrello</button>
+    </div>
+  </div>
+</section>
+
+<section class="scaffali" id="scaffali">
+  <div class="filtri"><div class="chips" id="chips" role="group" aria-label="Filtra i prodotti"></div><input type="search" id="cerca" placeholder="Cerca un prodotto" aria-label="Cerca un prodotto" autocomplete="off"></div>
+  <p class="niente" id="niente" hidden></p>
+  <div id="reparti"></div>
+</section>
+
+<section class="nasce" id="confronto">
+  <div class="testo"><h2>Quale nasce per primo</h2><p>I giorni dalla semina ai primi fili d'erba e quanto costa al metro quadro, comprando il sacco grande.</p></div>
+  <div id="gara"></div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="testo"><h2>Kit prato: ne prendi tre, paghi il 30% in meno</h2><p>Scegli tre prodotti tra questi nove.</p><div id="kit-scelte" role="group" aria-label="Prodotti del kit"></div></div>
+  <div class="kit-banco"><div id="kit-posti"></div><div class="kit-conto"><p id="kit-tot" aria-live="polite"></p><a class="forte" id="kit-vai" href="https://startergreen.it" target="_blank" rel="noopener">Fai il kit su startergreen.it</a></div></div>
+</section>
+
+<section class="chiedi" id="chiedi">
+  <img src="banco.webp" width="520" height="384" loading="lazy" alt="Il banco di Starter Green, con una scatola di miscuglio per tappeto erboso e il computer">
+  <div>
+    <h2>Non sai cosa prendere? Chiama.</h2>
+    <p>Raccontaci che terreno hai e cosa ci vuoi fare: ti consigliamo noi, anche per gli ettari.</p>
+    <p class="numeri"><a href="tel:+393485836625">348 583 6625</a><a href="tel:+390543767231">0543 767231</a></p>
+    <dl><div><dt>Magazzino</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Via+Capannino+3+Castrocaro+Terme" target="_blank" rel="noopener">Via Capannino 3, Castrocaro Terme</a></dd></div><div><dt>Orari</dt><dd>Dal lunedì al venerdì, 8-12</dd></div><div><dt>Email</dt><dd><a href="mailto:info@startergreen.it">info@startergreen.it</a></dd></div></dl>
+  </div>
+</section>
+
+<section class="voci" aria-label="Recensioni dei clienti"><div id="voci"></div></section>
+</main>
+
+<footer>
+  <img src="logo.webp" width="480" height="174" loading="lazy" alt="">
+  <div><p>Starter Green AE 2000<br>Via Papa Giovanni XXIII 44<br>47011 Castrocaro Terme e Terra del Sole (FC)<br>P.IVA 02684530401</p></div>
+  <div><p>Paghi con carta, PayPal, Klarna, Satispay, Apple Pay e Google Pay.</p><p>Spediamo in tutta Italia. Prezzi con IVA inclusa.</p></div>
+  <p class="social"><a href="https://www.instagram.com/startergreen.ae2000" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/startergreen" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@startergreen4111" target="_blank" rel="noopener">YouTube</a><a href="https://startergreen.it/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a></p>
+</footer>
+
+<dialog id="scheda" aria-labelledby="s-nome"><button class="chiudi" aria-label="Chiudi la scheda">Chiudi</button><div id="scheda-corpo"></div></dialog>
+<dialog id="carrello" aria-labelledby="c-tit"><button class="chiudi" aria-label="Chiudi il carrello">Chiudi</button><div id="carrello-corpo"></div></dialog>
+<script src="dati.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
