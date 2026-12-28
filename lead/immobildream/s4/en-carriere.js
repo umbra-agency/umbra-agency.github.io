@@ -1,5 +1,13 @@
 /* Immobildream · Lavora con noi: dizionario italiano → inglese (usato da s4/lingua.js) */
 window.IDR_EN = {
+"Una agente immobiliare in giacca blu":"A real estate agent in a navy blazer",
+"Una agente immobiliare in tailleur blu":"A real estate agent in a navy suit",
+"L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The Via Dora arch and the Palazzi degli Ambasciatori, in the Coppedè quarter: our office is here",
+"Un agente immobiliare in abito blu e cravatta":"A real estate agent in a navy suit and tie",
+"Una donna in giacca nera":"A woman in a black blazer",
+"Una donna in abito blu":"A woman in a blue dress",
+"Una agente immobiliare in tailleur blu, sorridente":"A smiling real estate agent in a blue suit",
+"Una consulente immobiliare bionda, in giacca nera":"A blonde property consultant in a black blazer",
 "Una donna in giacca bianca":"A woman in a white blazer",
 "Un agente immobiliare in giacca e cravatta":"A real estate agent in a suit and tie",
 "Il presente annuncio è rivolto a tutte le persone, senza distinzione di sesso, genere e identità di genere, età, nazionalità, origine etnica, religione, convinzioni personali, disabilità e orientamento sessuale, nel rispetto del D.Lgs. 198/2006 (Codice delle pari opportunità), del D.Lgs. 96/2026 e dei D.Lgs. 215/2003 e 216/2003.":"This advertisement is addressed to everyone, without distinction of sex, gender or gender identity, age, nationality, ethnic origin, religion, personal beliefs, disability or sexual orientation, in compliance with Italian Legislative Decree 198/2006 (Equal Opportunities Code), Legislative Decree 96/2026 and Legislative Decrees 215/2003 and 216/2003.",
