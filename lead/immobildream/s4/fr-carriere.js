@@ -1,5 +1,12 @@
 /* Immobildream · Lavora con noi: dizionario italiano → francese (usato da s4/lingua.js) */
 window.IDR_FR = {
+/*29-12*/
+"Per conoscerti e fissare un colloquio di persona. Le domande con l'asterisco":"Pour vous connaître et fixer un entretien en personne. Les questions avec l'astérisque",
+"sono obbligatorie.":"sont obligatoires.",
+"Una donna sorridente in giacca blu":"Une femme souriante en veste bleue",
+"L'arco di via Dora tra i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"L'arche de via Dora entre les palais des Ambassadeurs, dans le quartier Coppedè : notre siège est ici",
+"Lavoro per agenti immobiliari a Roma · Immobildream":"Emploi pour agents immobiliers à Rome · Immobildream",
+"Lavoro per agenti immobiliari a Roma: Immobildream cerca agenti, consulenti immobiliari e team leader, esperti o alle prime acquisizioni. Un marchio di prestigio da 50 anni.":"Emploi pour agents immobiliers à Rome : Immobildream recherche des agents, des conseillers et des team leaders, expérimentés ou débutants. Une marque de prestige depuis 50 ans.",/*fine 29-12*/
 "Una agente immobiliare in giacca blu":"Une agente immobilière en veste bleue",
 "Una agente immobiliare in tailleur blu":"Une agente immobilière en tailleur bleu",
 "L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"L'arc de la via Dora et les Palazzi degli Ambasciatori, dans le quartier Coppedè : notre siège est ici",

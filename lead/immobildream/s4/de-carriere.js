@@ -1,5 +1,12 @@
 /* Immobildream · Lavora con noi: dizionario italiano → tedesco (usato da s4/lingua.js) */
 window.IDR_DE = {
+/*29-12*/
+"Per conoscerti e fissare un colloquio di persona. Le domande con l'asterisco":"Um Sie kennenzulernen und ein persönliches Gespräch zu vereinbaren. Die Fragen mit Sternchen",
+"sono obbligatorie.":"sind Pflichtfragen.",
+"Una donna sorridente in giacca blu":"Eine lächelnde Frau im blauen Blazer",
+"L'arco di via Dora tra i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"Der Bogen der via Dora zwischen den Palazzi degli Ambasciatori im Coppedè-Viertel: Hier ist unser Sitz",
+"Lavoro per agenti immobiliari a Roma · Immobildream":"Jobs für Immobilienmakler in Rom · Immobildream",
+"Lavoro per agenti immobiliari a Roma: Immobildream cerca agenti, consulenti immobiliari e team leader, esperti o alle prime acquisizioni. Un marchio di prestigio da 50 anni.":"Jobs für Immobilienmakler in Rom: Immobildream sucht Makler, Berater und Teamleiter, erfahren oder am Anfang. Seit 50 Jahren eine Marke mit Prestige.",/*fine 29-12*/
 "Una agente immobiliare in giacca blu":"Eine Immobilienmaklerin in blauem Blazer",
 "Una agente immobiliare in tailleur blu":"Eine Immobilienmaklerin in blauem Hosenanzug",
 "L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"Der Bogen der Via Dora und die Palazzi degli Ambasciatori im Coppedè-Viertel: Hier ist unser Sitz",

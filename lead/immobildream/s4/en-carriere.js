@@ -1,5 +1,12 @@
 /* Immobildream · Lavora con noi: dizionario italiano → inglese (usato da s4/lingua.js) */
 window.IDR_EN = {
+/*29-12*/
+"Per conoscerti e fissare un colloquio di persona. Le domande con l'asterisco":"To get to know you and arrange an interview in person. Questions marked with an asterisk",
+"sono obbligatorie.":"are required.",
+"Una donna sorridente in giacca blu":"A smiling woman in a navy jacket",
+"L'arco di via Dora tra i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The via Dora arch between the Ambassadors' buildings, in the Coppedè district: our office is here",
+"Lavoro per agenti immobiliari a Roma · Immobildream":"Jobs for estate agents in Rome · Immobildream",
+"Lavoro per agenti immobiliari a Roma: Immobildream cerca agenti, consulenti immobiliari e team leader, esperti o alle prime acquisizioni. Un marchio di prestigio da 50 anni.":"Jobs for estate agents in Rome: Immobildream is looking for agents, property consultants and team leaders, experienced or starting out. A prestigious brand for 50 years.",/*fine 29-12*/
 "Una agente immobiliare in giacca blu":"A real estate agent in a navy blazer",
 "Una agente immobiliare in tailleur blu":"A real estate agent in a navy suit",
 "L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The Via Dora arch and the Palazzi degli Ambasciatori, in the Coppedè quarter: our office is here",
