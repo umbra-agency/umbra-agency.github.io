@@ -24,7 +24,7 @@
     x:["Cerchiamo team leader, agenti immobiliari, consulenti immobiliari e agenti per le nuove costruzioni. Ogni ruolo ha le sue domande, e il primo colloquio si fa online, in tre minuti.","L'agente acquisisce e vende in tutta Roma. Il consulente che inizia ha un'ampia zona riservata e l'Academy con un tutor. Il team leader porta o forma il suo gruppo e lo coordina."]},
    {id:'academy',t:"L'Academy: la formazione si fa in casa",g:'2026-12-29',f:'presidente-studio',dove:['carriere'],s:"Un tutor a disposizione e le prime acquisizioni con un collega esperto.",
     x:["Chi entra in Immobildream non viene lasciato solo: c'è un'Academy interna, con un tutor a disposizione.","Le prime acquisizioni si fanno affiancati da un collega esperto. Poi si lavora in autonomia, con il marchio e la segreteria di via Dora alle spalle."]},
-   {id:'primo-colloquio',t:'Il primo colloquio online, spiegato bene',g:'2026-12-29',f:'pg-scrivania',dove:['carriere'],s:"Tre minuti, poche domande con parole sue. Poi ci si vede in via Dora.",
+   {id:'primo-colloquio',t:'Il primo colloquio online, spiegato bene',g:'2026-12-29',f:'sc-firma',dove:['carriere'],s:"Tre minuti, poche domande con parole sue. Poi ci si vede in via Dora.",
     x:["Si sceglie il ruolo e si risponde ad alcune domande sull'esperienza: incarichi acquisiti, vendite concluse, zone conosciute. Il curriculum si può allegare.","Le risposte arrivano alla direzione, che richiama per fissare un colloquio di persona in via Dora 2."]}
   ];
   function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
