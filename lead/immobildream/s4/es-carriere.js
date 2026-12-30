@@ -7,10 +7,10 @@ window.IDR_ES = {
 "L'arco di via Dora tra i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"El arco de via Dora entre los palacios de los Embajadores, en el barrio Coppedè: aquí está nuestra sede",
 "Lavoro per agenti immobiliari a Roma · Immobildream":"Trabajo para agentes inmobiliarios en Roma · Immobildream",
 "Lavoro per agenti immobiliari a Roma: Immobildream è alla ricerca di agenti esperti, consulenti immobiliari e team leader. Opportunità e carriera nel settore immobiliare.":"Trabajo para agentes inmobiliarios en Roma: Immobildream busca agentes con experiencia, asesores y team leaders. Oportunidades y carrera en el sector inmobiliario.",
-"Un agente immobiliare in giacca e cravatta al telefono, mentre prende appunti":"Un agente inmobiliario con traje y corbata al teléfono, tomando notas",
 "Una donna in giacca blu con una collana di perle":"Una mujer con chaqueta azul marino y collar de perlas",
 "Una donna in giacca scura e camicia azzurra":"Una mujer con chaqueta oscura y camisa celeste",
-"Un agente immobiliare in giacca e cravatta, sorridente":"Un agente inmobiliario con traje y corbata, sonriente",/*fine 29-12*/
+"Un agente immobiliare in giacca e cravatta, sorridente":"Un agente inmobiliario con traje y corbata, sonriente",
+"Un agente immobiliare in giacca scura, a braccia conserte":"Un agente inmobiliario con chaqueta oscura y los brazos cruzados",/*fine 29-12*/
 "Una agente immobiliare in giacca blu":"Una agente inmobiliaria con chaqueta azul",
 "Una agente immobiliare in tailleur blu":"Una agente inmobiliaria con traje azul",
 "L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"El arco de via Dora y los Palazzi degli Ambasciatori, en el barrio Coppedè: aquí está nuestra sede",
