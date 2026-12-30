@@ -6,7 +6,7 @@ window.IDR_EN = {
 "Una donna sorridente in giacca blu":"A smiling woman in a navy jacket",
 "L'arco di via Dora tra i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The via Dora arch between the Ambassadors' buildings, in the Coppedè district: our office is here",
 "Lavoro per agenti immobiliari a Roma · Immobildream":"Jobs for estate agents in Rome · Immobildream",
-"Lavoro per agenti immobiliari a Roma: Immobildream cerca agenti, consulenti immobiliari e team leader, esperti o alle prime acquisizioni. Un marchio di prestigio da 50 anni.":"Jobs for estate agents in Rome: Immobildream is looking for agents, property consultants and team leaders, experienced or starting out. A prestigious brand for 50 years.",/*fine 29-12*/
+"Lavoro per agenti immobiliari a Roma: Immobildream è alla ricerca di agenti esperti, consulenti immobiliari e team leader. Opportunità e carriera nel settore immobiliare.":"Jobs for estate agents in Rome: Immobildream is looking for experienced agents, property consultants and team leaders. Opportunities and a career in real estate.",/*fine 29-12*/
 "Una agente immobiliare in giacca blu":"A real estate agent in a navy blazer",
 "Una agente immobiliare in tailleur blu":"A real estate agent in a navy suit",
 "L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The Via Dora arch and the Palazzi degli Ambasciatori, in the Coppedè quarter: our office is here",
