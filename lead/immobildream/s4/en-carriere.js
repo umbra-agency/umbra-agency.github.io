@@ -7,10 +7,10 @@ window.IDR_EN = {
 "L'arco di via Dora tra i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The via Dora arch between the Ambassadors' buildings, in the Coppedè district: our office is here",
 "Lavoro per agenti immobiliari a Roma · Immobildream":"Jobs for estate agents in Rome · Immobildream",
 "Lavoro per agenti immobiliari a Roma: Immobildream è alla ricerca di agenti esperti, consulenti immobiliari e team leader. Opportunità e carriera nel settore immobiliare.":"Jobs for estate agents in Rome: Immobildream is looking for experienced agents, property consultants and team leaders. Opportunities and a career in real estate.",
-"Una agente immobiliare in giacca nera con le chiavi di una casa":"A real estate agent in a black blazer holding the keys to a home",
 "Un agente immobiliare in giacca e cravatta al telefono, mentre prende appunti":"A real estate agent in a suit and tie on the phone, taking notes",
 "Una donna in giacca blu con una collana di perle":"A woman in a navy blazer with a pearl necklace",
-"Una donna in giacca scura e camicia azzurra":"A woman in a dark blazer and light blue shirt",/*fine 29-12*/
+"Una donna in giacca scura e camicia azzurra":"A woman in a dark blazer and light blue shirt",
+"Un agente immobiliare in giacca e cravatta, sorridente":"A smiling real estate agent in a suit and tie",/*fine 29-12*/
 "Una agente immobiliare in giacca blu":"A real estate agent in a navy blazer",
 "Una agente immobiliare in tailleur blu":"A real estate agent in a navy suit",
 "L'arco di via Dora e i palazzi degli Ambasciatori, nel quartiere Coppedè: qui c'è la nostra sede":"The Via Dora arch and the Palazzi degli Ambasciatori, in the Coppedè quarter: our office is here",

@@ -29,6 +29,7 @@ window.IDR_EN = {
 "Un agente immobiliare in giacca, sorridente, al telefono":"A smiling estate agent in a jacket, on the phone",
 "Un agente immobiliare in giacca e cravatta davanti al portone di un palazzo":"An estate agent in jacket and tie at the front door of a building",
 "Un agente immobiliare illustra la strategia di vendita al proprietario":"An estate agent explains the sales strategy to the owner",
+"Un'agente immobiliare illustra la strategia di vendita a un proprietario":"A real estate agent explains the sales strategy to an owner",
 "La valutazione online e il sopralluogo sono senza impegno: l'incarico lo firma solo dopo, se lo ritiene.":"The online valuation and the viewing are without obligation: you sign the mandate only afterwards, if you wish.",
 "La casa si pubblica senza numero civico: l'indirizzo preciso lo diamo solo a chi viene a vederla con noi.":"Your home is published without the street number: we give the exact address only to those who come to view it with us.",
 "La pubblichiamo anche sui portali immobiliari internazionali: una casa di pregio a Roma può interessare anche a chi la cerca dall'estero.":"We also publish it on international property portals: a fine home in Rome can also interest people searching from abroad.",

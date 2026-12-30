@@ -29,6 +29,7 @@ window.IDR_FR = {
 "Un agente immobiliare in giacca, sorridente, al telefono":"Un agent immobilier en veste, souriant, au téléphone",
 "Un agente immobiliare in giacca e cravatta davanti al portone di un palazzo":"Un agent immobilier en costume-cravate devant la porte d'un immeuble",
 "Un agente immobiliare illustra la strategia di vendita al proprietario":"Un agent immobilier présente la stratégie de vente au propriétaire",
+"Un'agente immobiliare illustra la strategia di vendita a un proprietario":"Une agente immobilière présente la stratégie de vente à un propriétaire",
 "La valutazione online e il sopralluogo sono senza impegno: l'incarico lo firma solo dopo, se lo ritiene.":"L'évaluation en ligne et la visite sont sans engagement : vous ne signez le mandat qu'ensuite, si vous le souhaitez.",
 "La casa si pubblica senza numero civico: l'indirizzo preciso lo diamo solo a chi viene a vederla con noi.":"Le bien est publié sans numéro de rue : l'adresse précise n'est donnée qu'à ceux qui viennent le visiter avec nous.",
 "La pubblichiamo anche sui portali immobiliari internazionali: una casa di pregio a Roma può interessare anche a chi la cerca dall'estero.":"Nous le publions aussi sur les portails immobiliers internationaux : un bien de prestige à Rome peut aussi intéresser ceux qui cherchent depuis l'étranger.",

@@ -29,6 +29,7 @@ window.IDR_DE = {
 "Un agente immobiliare in giacca, sorridente, al telefono":"Ein lächelnder Makler im Sakko am Telefon",
 "Un agente immobiliare in giacca e cravatta davanti al portone di un palazzo":"Ein Makler in Anzug und Krawatte vor der Tür eines Gebäudes",
 "Un agente immobiliare illustra la strategia di vendita al proprietario":"Ein Makler erläutert dem Eigentümer die Verkaufsstrategie",
+"Un'agente immobiliare illustra la strategia di vendita a un proprietario":"Eine Immobilienmaklerin erläutert einem Eigentümer die Verkaufsstrategie",
 "La valutazione online e il sopralluogo sono senza impegno: l'incarico lo firma solo dopo, se lo ritiene.":"Die Online-Bewertung und die Besichtigung sind unverbindlich: Den Auftrag unterschreiben Sie erst danach, wenn Sie es wünschen.",
 "La casa si pubblica senza numero civico: l'indirizzo preciso lo diamo solo a chi viene a vederla con noi.":"Die Immobilie wird ohne Hausnummer veröffentlicht: Die genaue Adresse erhält nur, wer sie mit uns besichtigt.",
 "La pubblichiamo anche sui portali immobiliari internazionali: una casa di pregio a Roma può interessare anche a chi la cerca dall'estero.":"Wir veröffentlichen sie auch auf internationalen Immobilienportalen: Eine hochwertige Immobilie in Rom kann auch für Suchende aus dem Ausland interessant sein.",
